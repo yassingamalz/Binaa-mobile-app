@@ -19,6 +19,7 @@ class GradientButton extends StatelessWidget {
     this.textStyle,
     this.iconSize,
     this.mirrorIconInRtl = true,
+    this.horizontalPadding = BenaaSpacing.lg,
   });
 
   final String label;
@@ -28,6 +29,9 @@ class GradientButton extends StatelessWidget {
   final TextStyle? textStyle;
   final double? iconSize;
   final bool mirrorIconInRtl;
+
+  /// Space between the pill's ends and its label.
+  final double horizontalPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -58,8 +62,8 @@ class GradientButton extends StatelessWidget {
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: height),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: BenaaSpacing.lg,
+                padding: EdgeInsets.symmetric(
+                  horizontal: horizontalPadding,
                   vertical: BenaaSpacing.xs,
                 ),
                 child: Row(
@@ -74,7 +78,7 @@ class GradientButton extends StatelessWidget {
                       ),
                     ),
                     if (iconWidget != null) ...[
-                      const SizedBox(width: BenaaSpacing.md),
+                      const SizedBox(width: BenaaSpacing.sm + 4),
                       iconWidget,
                     ],
                   ],

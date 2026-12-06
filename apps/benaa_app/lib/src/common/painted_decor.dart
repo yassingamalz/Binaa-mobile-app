@@ -7,70 +7,87 @@ import 'package:material_ui/material_ui.dart';
 /// _03, BK-034): short rounded strokes on both sides of the icon and two
 /// small four-point sparkles, in the world's accent colour.
 ///
+/// BK-095: everything is painted inside this widget's box; the icon is
+/// drawn at [iconShare] of the box in the middle and the rays use the ring
+/// around it, so they never leave the tile or touch its title.
+///
 /// Decorative only: painted in standard mode, hidden in low-stimulation and
-/// high-contrast mode (no extra visual noise). Symmetric, so it needs no
-/// RTL mirroring.
+/// high-contrast mode (no extra visual noise; the icon then uses the whole
+/// box). Symmetric, so it needs no RTL mirroring.
 class WorldRays extends StatelessWidget {
-  const WorldRays({super.key, required this.color, required this.child});
+  const WorldRays({
+    super.key,
+    required this.color,
+    required this.child,
+    this.iconShare = 0.74,
+  });
 
   /// Accent colour of the world.
   final Color color;
 
-  /// The world icon; the rays are painted around its box.
+  /// The world icon.
   final Widget child;
+
+  /// Size of the icon as a share of the box.
+  final double iconShare;
 
   @override
   Widget build(BuildContext context) {
     final tokens = BenaaTokens.of(context);
     if (tokens.mode != BenaaThemeMode.standard) return child;
-    return CustomPaint(painter: _RaysPainter(color), child: child);
+    return CustomPaint(
+      painter: _RaysPainter(color, iconShare),
+      child: Center(
+        child: FractionallySizedBox(
+          widthFactor: iconShare,
+          heightFactor: iconShare,
+          child: child,
+        ),
+      ),
+    );
   }
 }
 
 class _RaysPainter extends CustomPainter {
-  _RaysPainter(this.color);
+  _RaysPainter(this.color, this.iconShare);
 
   final Color color;
+  final double iconShare;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final unit = size.shortestSide;
     final center = size.center(Offset.zero);
+    final strokeWidth = math.max(unit * 0.04, 1.5);
     final stroke = Paint()
       ..color = color.withValues(alpha: 0.8)
-      ..strokeWidth = math.max(unit * 0.055, 1.5)
+      ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round;
-    // Three rays on each side, a little above the middle (the icons sit
-    // low in their box).
+    // Rays in the ring between the icon and the box edge (minus the round
+    // stroke caps), a little above the middle (the icons sit low).
     final rx = size.width / 2;
     final ry = size.height / 2;
+    final inner = iconShare * 0.98;
     const angles = [-38.0, -8.0, 22.0];
     for (final side in [-1.0, 1.0]) {
       for (var i = 0; i < angles.length; i++) {
         final a = angles[i] * math.pi / 180;
         final dir = Offset(side * math.cos(a), math.sin(a));
-        final inner = 0.94 + (i == 1 ? 0.06 : 0);
-        final length = i == 1 ? 0.22 : 0.17;
-        final p1 = center + Offset(dir.dx * rx * inner, dir.dy * ry * inner);
-        final p2 =
-            center +
-            Offset(
-              dir.dx * rx * (inner + length),
-              dir.dy * ry * (inner + length),
-            );
-        canvas.drawLine(p1, p2, stroke);
+        final start = inner + (i == 1 ? 0.03 : 0);
+        final end = 1 - strokeWidth / unit - (i == 1 ? 0 : 0.05);
+        if (end <= start) continue;
+        canvas.drawLine(
+          center + Offset(dir.dx * rx * start, dir.dy * ry * start),
+          center + Offset(dir.dx * rx * end, dir.dy * ry * end),
+          stroke,
+        );
       }
     }
-    // Two sparkles: top start and lower end.
+    // Two sparkles: top start and lower end, inside the box.
     final fill = Paint()..color = color.withValues(alpha: 0.55);
-    _sparkle(
-      canvas,
-      center + Offset(-rx * 0.62, -ry * 0.78),
-      unit * 0.07,
-      fill,
-    );
-    _sparkle(canvas, center + Offset(rx * 0.7, ry * 0.62), unit * 0.05, fill);
+    _sparkle(canvas, center + Offset(-rx * 0.66, -ry * 0.8), unit * 0.06, fill);
+    _sparkle(canvas, center + Offset(rx * 0.72, ry * 0.72), unit * 0.045, fill);
   }
 
   void _sparkle(Canvas canvas, Offset c, double r, Paint paint) {
@@ -86,7 +103,8 @@ class _RaysPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_RaysPainter oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(_RaysPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.iconShare != iconShare;
 }
 
 /// Painted sky of the training card (BK-034): sky gradient and soft clouds

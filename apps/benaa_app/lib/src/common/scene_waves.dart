@@ -72,6 +72,65 @@ class SceneWaves extends StatelessWidget {
   }
 }
 
+/// One painted wave: its outline (in the coordinates of the painted area,
+/// already mirrored), its gradient and an optional opacity.
+@immutable
+class SceneWaveShape {
+  const SceneWaveShape(this.path, this.gradient, [this.alpha]);
+
+  final Path path;
+  final Gradient gradient;
+
+  /// Opacity of the layer; null = opaque.
+  final double? alpha;
+
+  /// Strongest opacity of the layer (layer opacity x gradient colours).
+  double get opacity =>
+      (alpha ?? 1) *
+      gradient.colors.map((c) => c.a).reduce((a, b) => a > b ? a : b);
+
+  /// Faint washes (opacity of at most 35 %) are background tints: text may
+  /// sit on them. Every other wave is solid and must never touch text,
+  /// buttons or the language switch (BK-095 layout checks).
+  bool get solid => opacity > 0.35;
+}
+
+/// The waves of [layout] for an area of [size] (the shapes [SceneWaves]
+/// paints). Used by the painter and by the BK-095 overlap checks.
+List<SceneWaveShape> sceneWaveShapes(
+  SceneWaveLayout layout,
+  Size size, {
+  bool mirror = false,
+  bool front = false,
+}) {
+  if (size.isEmpty) return const [];
+  final builder = _WaveBuilder(front: front);
+  final w = size.width;
+  final h = size.height;
+  switch (layout) {
+    case SceneWaveLayout.welcome:
+      builder._welcome(w, h);
+    case SceneWaveLayout.welcomePortrait:
+      builder._welcomePortrait(w, h);
+    case SceneWaveLayout.childHome:
+      builder._childHome(w, h);
+    case SceneWaveLayout.skillsWorld:
+      builder._skillsWorld(w, h);
+  }
+  if (!mirror) return builder.shapes;
+  final flip = Matrix4.identity()
+    ..translateByDouble(w, 0, 0, 1)
+    ..scaleByDouble(-1, 1, 1, 1);
+  return [
+    for (final shape in builder.shapes)
+      SceneWaveShape(
+        shape.path.transform(flip.storage),
+        shape.gradient,
+        shape.alpha,
+      ),
+  ];
+}
+
 class _SceneWavePainter extends CustomPainter {
   _SceneWavePainter({
     required this.layout,
@@ -82,6 +141,45 @@ class _SceneWavePainter extends CustomPainter {
   final SceneWaveLayout layout;
   final bool mirror;
   final bool front;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    if (mirror) {
+      // Flip the canvas (not the paths) so the gradients mirror too.
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
+    }
+    for (final shape in sceneWaveShapes(layout, size, front: front)) {
+      final bounds = shape.path.getBounds();
+      final paint = Paint()..shader = shape.gradient.createShader(bounds);
+      if (shape.alpha != null) {
+        canvas.saveLayer(
+          bounds,
+          Paint()..color = BenaaColors.white.withValues(alpha: shape.alpha!),
+        );
+        canvas.drawPath(shape.path, paint);
+        canvas.restore();
+      } else {
+        canvas.drawPath(shape.path, paint);
+      }
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_SceneWavePainter oldDelegate) =>
+      oldDelegate.layout != layout ||
+      oldDelegate.mirror != mirror ||
+      oldDelegate.front != front;
+}
+
+/// Builds the wave outlines in the geometry of the references.
+class _WaveBuilder {
+  _WaveBuilder({required this.front});
+
+  final bool front;
+  final List<SceneWaveShape> shapes = [];
 
   static const LinearGradient _magentaPurple = LinearGradient(
     begin: Alignment.topLeft,
@@ -107,45 +205,12 @@ class _SceneWavePainter extends CustomPainter {
     colors: [BenaaColors.tertiary, BenaaColors.tertiaryLight],
   );
 
-  void _fill(Canvas canvas, Path path, Gradient gradient, [double? alpha]) {
-    final paint = Paint()..shader = gradient.createShader(path.getBounds());
-    if (alpha != null) {
-      canvas.saveLayer(
-        path.getBounds(),
-        Paint()..color = BenaaColors.white.withValues(alpha: alpha),
-      );
-      canvas.drawPath(path, paint);
-      canvas.restore();
-    } else {
-      canvas.drawPath(path, paint);
-    }
-  }
+  void _fill(Path path, Gradient gradient, [double? alpha]) =>
+      shapes.add(SceneWaveShape(path, gradient, alpha));
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (size.isEmpty) return;
-    canvas.save();
-    if (mirror) {
-      canvas.translate(size.width, 0);
-      canvas.scale(-1, 1);
-    }
-    switch (layout) {
-      case SceneWaveLayout.welcome:
-        _welcome(canvas, size.width, size.height);
-      case SceneWaveLayout.welcomePortrait:
-        _welcomePortrait(canvas, size.width, size.height);
-      case SceneWaveLayout.childHome:
-        _childHome(canvas, size.width, size.height);
-      case SceneWaveLayout.skillsWorld:
-        _skillsWorld(canvas, size.width, size.height);
-    }
-    canvas.restore();
-  }
-
-  void _welcome(Canvas canvas, double w, double h) {
+  void _welcome(double w, double h) {
     // Faint lilac wash, top right (behind the logo).
     _fill(
-      canvas,
       Path()
         ..moveTo(w * 0.60, 0)
         ..quadraticBezierTo(w * 0.70, h * 0.30, w, h * 0.34)
@@ -156,7 +221,6 @@ class _SceneWavePainter extends CustomPainter {
 
     // Top left: soft pink tail down the left edge.
     _fill(
-      canvas,
       Path()
         ..moveTo(0, 0)
         ..lineTo(w * 0.20, 0)
@@ -167,7 +231,6 @@ class _SceneWavePainter extends CustomPainter {
     );
     // Top left: orange band under the purple corner.
     _fill(
-      canvas,
       Path()
         ..moveTo(0, 0)
         ..lineTo(w * 0.34, 0)
@@ -178,7 +241,6 @@ class _SceneWavePainter extends CustomPainter {
     );
     // Top left: magenta to purple corner.
     _fill(
-      canvas,
       Path()
         ..moveTo(0, 0)
         ..lineTo(w * 0.25, 0)
@@ -190,7 +252,6 @@ class _SceneWavePainter extends CustomPainter {
 
     // Bottom left: light magenta band, then the purple wave.
     _fill(
-      canvas,
       Path()
         ..moveTo(0, h * 0.80)
         ..quadraticBezierTo(w * 0.20, h * 0.80, w * 0.38, h * 0.90)
@@ -201,7 +262,6 @@ class _SceneWavePainter extends CustomPainter {
       0.35,
     );
     _fill(
-      canvas,
       Path()
         ..moveTo(0, h * 0.85)
         ..quadraticBezierTo(w * 0.14, h * 0.83, w * 0.28, h * 0.91)
@@ -211,34 +271,32 @@ class _SceneWavePainter extends CustomPainter {
       _purpleMagenta,
     );
 
-    // Bottom right: orange wave.
+    // Bottom right: orange wave, low in the corner under the buttons
+    // (BK-095: clear of the text column).
     _fill(
-      canvas,
       Path()
-        ..moveTo(w * 0.78, h)
-        ..quadraticBezierTo(w * 0.90, h * 0.95, w, h * 0.80)
+        ..moveTo(w * 0.80, h)
+        ..quadraticBezierTo(w * 0.92, h * 0.97, w, h * 0.86)
         ..lineTo(w, h)
         ..close(),
       _orangeSoft,
       0.55,
     );
     _fill(
-      canvas,
       Path()
-        ..moveTo(w * 0.84, h)
-        ..quadraticBezierTo(w * 0.93, h * 0.96, w, h * 0.86)
+        ..moveTo(w * 0.86, h)
+        ..quadraticBezierTo(w * 0.94, h * 0.975, w, h * 0.905)
         ..lineTo(w, h)
         ..close(),
       _orangeSoft,
     );
   }
 
-  void _welcomePortrait(Canvas canvas, double w, double h) {
+  void _welcomePortrait(double w, double h) {
     // Top corners: the landscape shapes on a band as tall as 3/4 of the
     // width.
     final band = w * 0.75;
     _fill(
-      canvas,
       Path()
         ..moveTo(0, 0)
         ..lineTo(w * 0.52, 0)
@@ -248,7 +306,6 @@ class _SceneWavePainter extends CustomPainter {
       _orange,
     );
     _fill(
-      canvas,
       Path()
         ..moveTo(0, 0)
         ..lineTo(w * 0.40, 0)
@@ -259,7 +316,6 @@ class _SceneWavePainter extends CustomPainter {
     );
     // Bottom: thin purple wave on the left, orange on the right.
     _fill(
-      canvas,
       Path()
         ..moveTo(0, h - w * 0.10)
         ..quadraticBezierTo(w * 0.25, h - w * 0.08, w * 0.50, h - w * 0.02)
@@ -269,7 +325,6 @@ class _SceneWavePainter extends CustomPainter {
       _purpleMagenta,
     );
     _fill(
-      canvas,
       Path()
         ..moveTo(w * 0.75, h)
         ..quadraticBezierTo(w * 0.90, h - w * 0.02, w, h - w * 0.10)
@@ -279,15 +334,14 @@ class _SceneWavePainter extends CustomPainter {
     );
   }
 
-  void _childHome(Canvas canvas, double w, double h) {
+  void _childHome(double w, double h) {
     if (front) {
       // Purple wave in front of the rail's bottom corner.
       _fill(
-        canvas,
         Path()
-          ..moveTo(0, h * 0.94)
-          ..quadraticBezierTo(w * 0.12, h * 0.91, w * 0.20, h * 0.96)
-          ..quadraticBezierTo(w * 0.25, h * 0.995, w * 0.31, h)
+          ..moveTo(0, h * 0.95)
+          ..quadraticBezierTo(w * 0.10, h * 0.925, w * 0.18, h * 0.965)
+          ..quadraticBezierTo(w * 0.22, h * 0.99, w * 0.27, h)
           ..lineTo(0, h)
           ..close(),
         _purpleMagenta,
@@ -296,7 +350,6 @@ class _SceneWavePainter extends CustomPainter {
     }
     // Faint lilac waves at the top.
     _fill(
-      canvas,
       Path()
         ..moveTo(w * 0.20, 0)
         ..quadraticBezierTo(w * 0.32, h * 0.20, w * 0.52, h * 0.12)
@@ -306,7 +359,6 @@ class _SceneWavePainter extends CustomPainter {
     );
     // Bottom left: lilac band and purple wave.
     _fill(
-      canvas,
       Path()
         ..moveTo(0, h * 0.82)
         ..quadraticBezierTo(w * 0.18, h * 0.86, w * 0.30, h * 0.94)
@@ -318,7 +370,6 @@ class _SceneWavePainter extends CustomPainter {
     );
     // Bottom right: orange / yellow hill.
     _fill(
-      canvas,
       Path()
         ..moveTo(w * 0.68, h)
         ..quadraticBezierTo(w * 0.84, h * 0.88, w, h * 0.84)
@@ -329,14 +380,13 @@ class _SceneWavePainter extends CustomPainter {
     );
   }
 
-  void _skillsWorld(Canvas canvas, double w, double h) {
+  void _skillsWorld(double w, double h) {
     if (front) {
       // Big purple wave in front of the rail corner and the mascot's feet.
       _fill(
-        canvas,
         Path()
-          ..moveTo(0, h * 0.935)
-          ..quadraticBezierTo(w * 0.14, h * 0.85, w * 0.27, h * 0.92)
+          ..moveTo(0, h * 0.95)
+          ..quadraticBezierTo(w * 0.14, h * 0.87, w * 0.27, h * 0.93)
           ..quadraticBezierTo(w * 0.34, h * 0.975, w * 0.42, h)
           ..lineTo(0, h)
           ..close(),
@@ -346,7 +396,6 @@ class _SceneWavePainter extends CustomPainter {
     }
     // Top left: purple corner (partly behind the rail).
     _fill(
-      canvas,
       Path()
         ..moveTo(0, 0)
         ..lineTo(w * 0.21, 0)
@@ -357,7 +406,6 @@ class _SceneWavePainter extends CustomPainter {
     );
     // Top right: small orange sliver.
     _fill(
-      canvas,
       Path()
         ..moveTo(w * 0.86, 0)
         ..quadraticBezierTo(w * 0.94, h * 0.05, w, h * 0.04)
@@ -368,7 +416,6 @@ class _SceneWavePainter extends CustomPainter {
     );
     // Bottom left: lilac band and the big purple wave.
     _fill(
-      canvas,
       Path()
         ..moveTo(0, h * 0.84)
         ..quadraticBezierTo(w * 0.24, h * 0.84, w * 0.42, h * 0.93)
@@ -380,7 +427,6 @@ class _SceneWavePainter extends CustomPainter {
     );
     // Bottom right: orange wave.
     _fill(
-      canvas,
       Path()
         ..moveTo(w * 0.80, h)
         ..quadraticBezierTo(w * 0.92, h * 0.96, w, h * 0.86)
@@ -389,10 +435,4 @@ class _SceneWavePainter extends CustomPainter {
       _orangeSoft,
     );
   }
-
-  @override
-  bool shouldRepaint(_SceneWavePainter oldDelegate) =>
-      oldDelegate.layout != layout ||
-      oldDelegate.mirror != mirror ||
-      oldDelegate.front != front;
 }

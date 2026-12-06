@@ -1,0 +1,410 @@
+// BK-095: automated overlap and clipping checks for the child screens.
+//
+// For the screen that is currently pumped, [layoutProblems] collects:
+// - text (and icon glyphs) outside the screen, or cut by a clip or the
+//   edge of a scroll view (a text fully below the fold of a scroll view
+//   that can scroll is allowed);
+// - text or a foreground element (language switch, logo, buttons, chips,
+//   tip card) that intersects a decoration: the visible part of the mascot
+//   and hero images, plants, hills, rays, sparks (widgets keyed `deco_*`),
+//   the world icons, and every solid wave of `SceneWaves` (washes of at
+//   most 35 % opacity are background tints and allowed under text);
+// - two texts that intersect each other;
+// - world icons and rays that leave their tile, and tiles or rail items
+//   that are not fully visible.
+// RenderFlex overflows are reported by the test framework itself
+// (`tester.takeException()`).
+import 'package:benaa_app/src/common/illustrations.dart';
+import 'package:benaa_app/src/common/scene_waves.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Keys of foreground elements that decorations must not cover.
+const List<String> foregroundKeys = [
+  'languageSwitch',
+  'benaaLogo',
+  'getStartedButton',
+  'signInButton',
+  'startTrainingButton',
+  'journeyStageChip',
+  'childProfileChip',
+  'skillsSettingsButton',
+  'skillsTipCard',
+];
+
+/// Pixels of tolerance (anti-aliasing, line boxes that touch).
+const double _tolerance = 1;
+
+class _Box {
+  _Box(this.name, this.rect);
+
+  final String name;
+  final Rect rect;
+
+  @override
+  String toString() => '$name ${_fmt(rect)}';
+}
+
+class _Obstacle {
+  _Obstacle(
+    this.name,
+    this.object, {
+    this.rect,
+    this.path,
+    this.background = false,
+    this.textsOnly = false,
+  });
+
+  final String name;
+  final RenderObject object;
+  final Rect? rect;
+  final Path? path;
+
+  /// Painted behind all content (see [layoutProblems]).
+  final bool background;
+
+  /// Only texts are checked (world icons next to buttons and arrows).
+  final bool textsOnly;
+}
+
+class _Front {
+  _Front(
+    this.name,
+    this.rect,
+    this.object, {
+    this.text = false,
+    this.strict = false,
+  });
+
+  final String name;
+  final Rect rect;
+  final RenderObject object;
+  final bool text;
+  final bool strict;
+}
+
+/// Whether [object] sits on an opaque surface (card, tile, rail, button)
+/// that is not also under [decoration].
+bool _onSurface(RenderObject object, RenderObject decoration) {
+  final below = <RenderObject>{};
+  for (RenderObject? o = decoration; o != null; o = o.parent) {
+    below.add(o);
+  }
+  bool opaque(Color? c) => c != null && c.a >= 0.6;
+  for (var o = object.parent; o != null; o = o.parent) {
+    if (below.contains(o)) return false;
+    final surface = switch (o) {
+      RenderDecoratedBox(:final decoration) =>
+        decoration is BoxDecoration &&
+            (opaque(decoration.color) || decoration.gradient != null),
+      RenderPhysicalShape(:final color) => opaque(color),
+      RenderPhysicalModel(:final color) => opaque(color),
+      _ => false,
+    };
+    if (surface) return true;
+  }
+  return false;
+}
+
+String _fmt(Rect r) =>
+    '(${r.left.toStringAsFixed(1)}, ${r.top.toStringAsFixed(1)}, '
+    '${r.right.toStringAsFixed(1)}, ${r.bottom.toStringAsFixed(1)})';
+
+Rect _global(RenderBox box, [Rect? local]) => MatrixUtils.transformRect(
+  box.getTransformTo(null),
+  local ?? Offset.zero & box.size,
+);
+
+bool _clips(RenderObject o) => switch (o) {
+  RenderClipRect(:final clipBehavior) => clipBehavior != Clip.none,
+  RenderClipRRect(:final clipBehavior) => clipBehavior != Clip.none,
+  RenderClipOval(:final clipBehavior) => clipBehavior != Clip.none,
+  RenderClipPath(:final clipBehavior) => clipBehavior != Clip.none,
+  RenderPhysicalShape(:final clipBehavior) => clipBehavior != Clip.none,
+  RenderPhysicalModel(:final clipBehavior) => clipBehavior != Clip.none,
+  RenderAbstractViewport() => true,
+  _ => false,
+};
+
+/// The part of [rect] (global) left visible by the clipping ancestors of
+/// [object], and the nearest scroll viewport, if any.
+(Rect, RenderAbstractViewport?) _visible(RenderObject object, Rect rect) {
+  var visible = rect;
+  RenderAbstractViewport? viewport;
+  for (var o = object.parent; o != null; o = o.parent) {
+    if (o is RenderBox && o.hasSize && _clips(o)) {
+      visible = visible.intersect(_global(o));
+      if (o is RenderAbstractViewport && viewport == null) {
+        viewport = o as RenderAbstractViewport;
+      }
+    }
+  }
+  return (visible, viewport);
+}
+
+bool _hidden(RenderObject object) {
+  for (RenderObject? o = object; o != null; o = o.parent) {
+    if (o is RenderOffstage && o.offstage) return true;
+    if (o is RenderOpacity && o.opacity == 0) return true;
+  }
+  return false;
+}
+
+bool _inside(Rect inner, Rect outer) =>
+    inner.left >= outer.left - _tolerance &&
+    inner.top >= outer.top - _tolerance &&
+    inner.right <= outer.right + _tolerance &&
+    inner.bottom <= outer.bottom + _tolerance;
+
+bool _overlaps(Rect a, Rect b) {
+  final i = a.intersect(b);
+  return i.width > _tolerance && i.height > _tolerance;
+}
+
+bool _pathOverlaps(Path path, Rect rect) {
+  final hit = Path.combine(
+    PathOperation.intersect,
+    path,
+    Path()..addRect(rect.deflate(_tolerance)),
+  ).getBounds();
+  return hit.width > _tolerance && hit.height > _tolerance;
+}
+
+String _keyName(Key? key) =>
+    key is ValueKey<String> ? key.value : (key?.toString() ?? '?');
+
+/// Texts and icon glyphs with their tight (glyph line box) global rects.
+List<(_Box, RenderParagraph)> _texts(WidgetTester tester) {
+  final result = <(_Box, RenderParagraph)>[];
+  for (final p
+      in tester.allRenderObjects.whereType<RenderParagraph>().toSet()) {
+    if (!p.attached || !p.hasSize || _hidden(p)) continue;
+    final plain = p.text.toPlainText();
+    if (plain.trim().isEmpty) continue;
+    final boxes = p.getBoxesForSelection(
+      TextSelection(baseOffset: 0, extentOffset: plain.length),
+    );
+    if (boxes.isEmpty) continue;
+    var local = boxes.first.toRect();
+    for (final b in boxes.skip(1)) {
+      local = local.expandToInclude(b.toRect());
+    }
+    // Tight glyph boxes use the font's ascent and descent, which can exceed
+    // the line box; keep the paragraph's own height.
+    local = local.intersect(Offset.zero & p.size);
+    final icon = plain.runes.every((r) => r >= 0xE000 && r <= 0xF8FF);
+    final label = icon
+        ? 'icon U+${plain.runes.first.toRadixString(16)}'
+        : '"${plain.replaceAll('\n', ' ')}"';
+    result.add((_Box(label, _global(p, local)), p));
+  }
+  return result;
+}
+
+/// Visible part of a [BenaaIllustration] (its content bounds).
+Rect? _illustrationRect(Element element) {
+  final widget = element.widget as BenaaIllustration;
+  final box = element.renderObject;
+  if (box is! RenderBox || !box.hasSize || box.size.isEmpty) return null;
+  final size = box.size;
+  final spec = widget.spec;
+  Rect image;
+  if (widget.fit == BoxFit.cover) {
+    image = Offset.zero & size;
+  } else {
+    final fitted = applyBoxFit(
+      BoxFit.contain,
+      Size(spec.aspectRatio, 1),
+      size,
+    ).destination;
+    image = Alignment.center.inscribe(fitted, Offset.zero & size);
+  }
+  var c = spec.contentBounds;
+  if (widget.isFlipped(Directionality.of(element))) {
+    c = Rect.fromLTRB(1 - c.right, c.top, 1 - c.left, c.bottom);
+  }
+  final local = Rect.fromLTRB(
+    image.left + c.left * image.width,
+    image.top + c.top * image.height,
+    image.left + c.right * image.width,
+    image.top + c.bottom * image.height,
+  );
+  return _visible(box, _global(box, local)).$1;
+}
+
+/// Problems of the current layout (empty when the layout is clean).
+List<String> layoutProblems(WidgetTester tester) {
+  final problems = <String>[];
+  final view = tester.view;
+  final screen = Offset.zero & (view.physicalSize / view.devicePixelRatio);
+
+  // Texts: inside the screen and not cut.
+  final texts = _texts(tester);
+  for (final (text, paragraph) in texts) {
+    final (visible, viewport) = _visible(paragraph, text.rect);
+    final shown = visible.intersect(screen);
+    final fullyShown =
+        _inside(text.rect, screen) && _inside(text.rect, visible);
+    if (fullyShown) continue;
+    var canScroll = false;
+    if (viewport != null && (shown.width <= 0 || shown.height <= 0)) {
+      final element = find
+          .byElementPredicate((e) => e.renderObject == paragraph)
+          .evaluate()
+          .first;
+      canScroll =
+          (Scrollable.maybeOf(element)?.position.maxScrollExtent ?? 0) > 0;
+    }
+    if (!canScroll) problems.add('cut or outside the screen: $text');
+  }
+
+  // Decorations. Background ones (back waves of the child screens,
+  // widgets keyed `deco_bg_*`) are painted behind all content: they may
+  // pass behind an opaque card or tile, so only elements that sit directly
+  // on the background are checked against them. All other decorations
+  // (mascots in cards, hero, hills, rays, sparks, icons, welcome waves,
+  // front waves) are checked against every element.
+  final obstacles = <_Obstacle>[];
+  for (final element
+      in find.byWidgetPredicate((w) => w.key is ValueKey<String>).evaluate()) {
+    final name = _keyName(element.widget.key);
+    final isIcon =
+        name.startsWith('homeWorldIcon_') || name.startsWith('worldIcon_');
+    if (!name.startsWith('deco_') && !isIcon) continue;
+    final box = element.renderObject;
+    if (box is! RenderBox || !box.hasSize) continue;
+    final rect = element.widget is BenaaIllustration
+        ? _illustrationRect(element)
+        : _visible(box, _global(box)).$1;
+    if (rect == null || rect.isEmpty) continue;
+    obstacles.add(
+      _Obstacle(
+        name,
+        box,
+        rect: rect,
+        background: name.startsWith('deco_bg_'),
+        textsOnly: isIcon,
+      ),
+    );
+  }
+  for (final element in find.byType(SceneWaves).evaluate()) {
+    final widget = element.widget as SceneWaves;
+    final paint = find
+        .descendant(
+          of: find.byWidget(widget),
+          matching: find.byType(CustomPaint),
+        )
+        .evaluate();
+    if (paint.isEmpty) continue;
+    final box = paint.first.renderObject! as RenderBox;
+    final origin = box.localToGlobal(Offset.zero);
+    final shapes = sceneWaveShapes(
+      widget.layout,
+      box.size,
+      mirror: widget.mirror,
+      front: widget.front,
+    );
+    final welcome =
+        widget.layout == SceneWaveLayout.welcome ||
+        widget.layout == SceneWaveLayout.welcomePortrait;
+    for (var i = 0; i < shapes.length; i++) {
+      if (!shapes[i].solid) continue;
+      obstacles.add(
+        _Obstacle(
+          'wave ${widget.layout.name}${widget.front ? ' front' : ''} #$i',
+          box,
+          path: shapes[i].path.shift(origin),
+          background: !welcome && !widget.front,
+        ),
+      );
+    }
+  }
+
+  // Elements that decorations must not cover: texts, icon glyphs and the
+  // foreground boxes. The language switch is checked against background
+  // decorations too, whatever is under it.
+  final front = <_Front>[
+    for (final (t, p) in texts) _Front(t.name, t.rect, p, text: true),
+  ];
+  for (final key in foregroundKeys) {
+    for (final element in find.byKey(Key(key)).evaluate()) {
+      final box = element.renderObject;
+      if (box is RenderBox && box.hasSize) {
+        front.add(
+          _Front(key, _global(box), box, strict: key == 'languageSwitch'),
+        );
+      }
+    }
+  }
+  for (final f in front) {
+    for (final o in obstacles) {
+      if (o.textsOnly && !f.text) continue;
+      if (o.background &&
+          !f.strict &&
+          (!f.text || _onSurface(f.object, o.object))) {
+        continue;
+      }
+      final hit = o.path != null
+          ? _pathOverlaps(o.path!, f.rect)
+          : _overlaps(f.rect, o.rect!);
+      if (hit) problems.add('${f.name} ${_fmt(f.rect)} overlaps ${o.name}');
+    }
+  }
+
+  // Texts do not overlap each other.
+  for (var i = 0; i < texts.length; i++) {
+    for (var j = i + 1; j < texts.length; j++) {
+      final a = texts[i].$1.rect.deflate(_tolerance);
+      final b = texts[j].$1.rect.deflate(_tolerance);
+      if (_overlaps(a, b)) {
+        problems.add('${texts[i].$1} overlaps ${texts[j].$1}');
+      }
+    }
+  }
+
+  // World icons and rays stay inside their tile; tiles and rail items are
+  // fully visible.
+  Rect? rectOf(String key) {
+    final found = find.byKey(Key(key)).evaluate();
+    if (found.isEmpty) return null;
+    final box = found.first.renderObject! as RenderBox;
+    return _global(box);
+  }
+
+  for (final icon in obstacles.where(
+    (o) => o.textsOnly || o.name.startsWith('deco_rays_'),
+  )) {
+    final world = icon.name.split('_').last;
+    final tile =
+        rectOf(
+          icon.name.startsWith('homeWorldIcon_')
+              ? 'homeWorld_$world'
+              : 'world_$world',
+        ) ??
+        rectOf('homeWorld_$world');
+    if (tile != null && !_inside(icon.rect!, tile)) {
+      problems.add(
+        '${icon.name} ${_fmt(icon.rect!)} leaves its tile ${_fmt(tile)}',
+      );
+    }
+  }
+  for (final element in find.byWidgetPredicate((w) {
+    final name = _keyName(w.key);
+    return w.key is ValueKey<String> &&
+        (name.startsWith('nav_') ||
+            name.startsWith('homeWorld_') ||
+            name.startsWith('world_'));
+  }).evaluate()) {
+    final box = element.renderObject;
+    if (box is! RenderBox || !box.hasSize) continue;
+    final rect = _global(box);
+    final (visible, _) = _visible(box, rect);
+    if (!_inside(rect, screen) || !_inside(rect, visible)) {
+      problems.add(
+        'not fully visible: ${_keyName(element.widget.key)} ${_fmt(rect)}',
+      );
+    }
+  }
+  return problems;
+}

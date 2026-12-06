@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -186,4 +188,118 @@ class JourneyStageChip extends StatelessWidget {
       ),
     );
   }
+}
+
+/// An icon above a centred title, the two centred as one group in the
+/// available box (world tiles, BK-095).
+///
+/// The title is measured first (up to two lines, with the system text
+/// scale); the icon gets the remaining height, at most [maxIconShare] of
+/// the width. If even the title does not fit (very large text), the group
+/// shrinks instead of overflowing.
+class IconTitleGroup extends StatelessWidget {
+  const IconTitleGroup({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.style,
+    this.gap = BenaaSpacing.xs,
+    this.maxIconShare = 0.62,
+  });
+
+  /// Builds the icon for a square of the given size.
+  final Widget Function(double size) icon;
+  final String title;
+  final TextStyle? style;
+
+  /// Space between the icon and the title.
+  final double gap;
+
+  /// Largest icon size as a share of the width.
+  final double maxIconShare;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final style = styleFittingWords(context, title, this.style, width);
+        final painter = TextPainter(
+          text: TextSpan(text: title, style: style),
+          textAlign: TextAlign.center,
+          textDirection: Directionality.of(context),
+          locale: Localizations.maybeLocaleOf(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 2,
+        )..layout(maxWidth: width);
+        final titleHeight = painter.height;
+        painter.dispose();
+        final iconSize = math.max(
+          0.0,
+          math.min(
+            constraints.maxHeight - titleHeight - gap,
+            width * maxIconShare,
+          ),
+        );
+        return Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              width: width,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (iconSize >= BenaaSizes.icon) ...[
+                    icon(iconSize),
+                    SizedBox(height: gap),
+                  ],
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    style: style,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// [style] with its font size reduced (never below the child minimum) so
+/// that the longest word of [text] fits in [width]: titles wrap between
+/// words and are never broken inside a word (docs/10-design-system.md
+/// section 10).
+TextStyle? styleFittingWords(
+  BuildContext context,
+  String text,
+  TextStyle? style,
+  double width,
+) {
+  if (style == null || width <= 0) return style;
+  final scaler = MediaQuery.textScalerOf(context);
+  var widest = 0.0;
+  for (final word in text.split(RegExp(r'\s+'))) {
+    if (word.isEmpty) continue;
+    final painter = TextPainter(
+      text: TextSpan(text: word, style: style),
+      textDirection: Directionality.of(context),
+      locale: Localizations.maybeLocaleOf(context),
+      textScaler: scaler,
+      maxLines: 1,
+    )..layout();
+    widest = math.max(widest, painter.width);
+    painter.dispose();
+  }
+  final size = style.fontSize ?? BenaaTypeScale.titleMedium;
+  // A small margin: the paragraph lays the word out with sub-pixel
+  // rounding.
+  final room = width - 2;
+  if (widest <= room) return style;
+  return style.copyWith(
+    fontSize: math.max(size * room / widest, BenaaTypeScale.childMinimum),
+  );
 }

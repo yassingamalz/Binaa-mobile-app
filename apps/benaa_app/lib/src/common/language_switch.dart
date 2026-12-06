@@ -1,35 +1,142 @@
+import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'locale_scope.dart';
 
-/// Arabic / English switch. Each language name is shown in its own language.
+/// Arabic / English switch (BK-095): a pill segmented control on a solid
+/// white surface, 56 dp tall with two 48 dp segments. Each language name is
+/// shown in its own language. The selected segment is filled with the
+/// primary colour and carries a check mark (state not shown by colour
+/// alone). Order follows the text direction: Arabic first (right) in RTL.
 class LanguageSwitch extends StatelessWidget {
-  const LanguageSwitch({super.key});
+  const LanguageSwitch({super.key, this.large = false});
+
+  /// Tablets: 64 dp tall with 56 dp segments and 18 dp labels.
+  final bool large;
+
+  /// Total height of the control.
+  static double heightFor({required bool large}) =>
+      _segmentHeight(large) + 2 * BenaaSpacing.xs;
+
+  static double _segmentHeight(bool large) => large
+      ? BenaaSizes.minTouchTarget + BenaaSpacing.sm
+      : BenaaSizes.minTouchTarget;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final tokens = BenaaTokens.of(context);
     final current = Localizations.localeOf(context).languageCode;
     final onChanged = BenaaLocaleScope.of(context).onLocaleChanged;
+    final highContrast = tokens.mode == BenaaThemeMode.highContrast;
+    Widget segment(String code, String label, Key key) => _Segment(
+      label: label,
+      textKey: key,
+      selected: current == code,
+      large: large,
+      onTap: () => onChanged(Locale(code)),
+    );
     return Semantics(
       label: l10n.languageLabel,
       container: true,
-      child: SegmentedButton<String>(
+      explicitChildNodes: true,
+      child: Container(
         key: const Key('languageSwitch'),
-        showSelectedIcon: false,
-        segments: [
-          ButtonSegment(
-            value: 'ar',
-            label: Text(l10n.languageArabic, key: const Key('languageAr')),
+        height: heightFor(large: large),
+        padding: const EdgeInsets.all(BenaaSpacing.xs),
+        decoration: ShapeDecoration(
+          color: tokens.surfaceCard,
+          shape: StadiumBorder(
+            side: BorderSide(
+              color: highContrast
+                  ? tokens.outline
+                  : tokens.primary.withValues(alpha: 0.3),
+              width: highContrast ? tokens.outlineWidth : 1.5,
+            ),
           ),
-          ButtonSegment(
-            value: 'en',
-            label: Text(l10n.languageEnglish, key: const Key('languageEn')),
+          shadows: tokens.cardShadow,
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            segment('ar', l10n.languageArabic, const Key('languageAr')),
+            const SizedBox(width: BenaaSpacing.xxs),
+            segment('en', l10n.languageEnglish, const Key('languageEn')),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Segment extends StatelessWidget {
+  const _Segment({
+    required this.label,
+    required this.textKey,
+    required this.selected,
+    required this.large,
+    required this.onTap,
+  });
+
+  final String label;
+  final Key textKey;
+  final bool selected;
+  final bool large;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BenaaTokens.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final foreground = selected ? tokens.onPrimary : tokens.primaryDark;
+    return Semantics(
+      button: true,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      child: Material(
+        color: selected ? tokens.primary : Colors.transparent,
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: selected ? null : onTap,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minWidth: large ? 104 : 88,
+              minHeight: LanguageSwitch._segmentHeight(large),
+            ),
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: large ? BenaaSpacing.lg - 4 : BenaaSpacing.md,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (selected) ...[
+                    Icon(
+                      Icons.check_rounded,
+                      color: foreground,
+                      size: large ? 22 : 18,
+                    ),
+                    const SizedBox(width: BenaaSpacing.xs),
+                  ],
+                  Text(
+                    label,
+                    key: textKey,
+                    maxLines: 1,
+                    style: textTheme.titleMedium?.copyWith(
+                      fontSize: large ? 18 : 16,
+                      color: foreground,
+                      fontWeight: BenaaFonts.bold,
+                      height: 1.2,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ],
-        selected: {current},
-        onSelectionChanged: (selection) => onChanged(Locale(selection.first)),
+        ),
       ),
     );
   }

@@ -105,6 +105,7 @@ class _ChildShellState extends State<ChildShell> {
                 bottom: -unit * 0.02,
                 child: IgnorePointer(
                   child: BenaaIllustration(
+                    key: const Key('deco_bg_plantsEnd'),
                     BenaaIllustrations.decoPlantsCorner,
                     width: unit * 0.24,
                     flipX: rtl,
@@ -117,6 +118,7 @@ class _ChildShellState extends State<ChildShell> {
                 bottom: unit * 0.06,
                 child: IgnorePointer(
                   child: BenaaIllustration(
+                    key: const Key('deco_bg_plantsStart'),
                     BenaaIllustrations.decoPlantsCorner,
                     width: unit * 0.22,
                     flipX: !rtl,
@@ -132,6 +134,7 @@ class _ChildShellState extends State<ChildShell> {
                 bottom: unit * 0.04,
                 child: IgnorePointer(
                   child: BenaaIllustration(
+                    key: const Key('deco_bg_bush'),
                     BenaaIllustrations.decoPlantsCorner,
                     width: unit * 0.2,
                     flipX: !rtl,
@@ -153,7 +156,9 @@ class _ChildShellState extends State<ChildShell> {
                     // Keeps the last item above the front wave.
                     bottom:
                         media.padding.bottom +
-                        (decorations && !compact ? size.height * 0.07 : 0),
+                        (decorations && !compact
+                            ? size.height * (skills ? 0.11 : 0.07)
+                            : 0),
                   ),
                 ),
                 Expanded(

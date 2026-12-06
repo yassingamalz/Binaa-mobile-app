@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
@@ -89,23 +91,30 @@ class ChildNavRail extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final itemHeight = compact ? 56.0 : 88.0;
-          final logoHeight = compact ? 64.0 : (width * 0.86).clamp(72, 112);
-          final needed =
-              ChildDestination.values.length * (itemHeight + BenaaSpacing.xs) +
-              logoHeight +
-              BenaaSpacing.lg;
-          final showLogo = constraints.maxHeight >= needed;
+          // BK-095: the six items always fit (no scrolling, nothing cut):
+          // the logo shows only when there is room for it and items of at
+          // least 64 dp; items share the rest, between 48 and 88 dp.
+          const count = 6;
+          const itemGap = 2 * BenaaSpacing.xxs;
+          final available = constraints.maxHeight - 2 * BenaaSpacing.sm;
+          final logoHeight = compact ? 56.0 : (width * 0.86).clamp(72.0, 112.0);
+          final showLogo =
+              available >=
+              logoHeight + BenaaSpacing.md + count * (64 + itemGap);
+          final forItems =
+              available - (showLogo ? logoHeight + BenaaSpacing.md : 0);
+          final itemHeight = (forItems / count - itemGap).clamp(
+            BenaaSizes.minTouchTarget,
+            compact ? 64.0 : 88.0,
+          );
           return SingleChildScrollView(
             padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.sm),
             child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: constraints.maxHeight - 2 * BenaaSpacing.sm,
-              ),
+              constraints: BoxConstraints(minHeight: math.max(0, available)),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  if (showLogo) BenaaLogo(height: logoHeight.toDouble()),
+                  if (showLogo) BenaaLogo(height: logoHeight),
                   for (final d in ChildDestination.values)
                     _RailItem(
                       key: Key('nav_${d.name}'),
@@ -164,7 +173,11 @@ class _RailItem extends StatelessWidget {
           : (standard ? tokens.primaryDark : tokens.ink),
       fontWeight: BenaaFonts.bold,
     );
-    Widget iconWidget = Icon(icon, color: foreground, size: compact ? 26 : 44);
+    Widget iconWidget = Icon(
+      icon,
+      color: foreground,
+      size: compact ? 24 : (height * 0.48).clamp(28.0, 44.0),
+    );
     if (standard && !selected) {
       // Filled glyph with a soft top-light shading, as in the references.
       iconWidget = ShaderMask(

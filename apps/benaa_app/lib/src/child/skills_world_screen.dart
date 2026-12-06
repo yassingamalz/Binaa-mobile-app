@@ -12,16 +12,20 @@ import 'child_widgets.dart';
 import 'skill_world.dart';
 
 /// Skills world (reference BK-032_05): profile chip and settings button,
-/// centred title, tip card, the pointing mascot and the 9 worlds in a 3 x 3
-/// grid.
+/// title, tip card, the pointing mascot and the 9 worlds in a 3 x 3 grid.
 ///
 /// D46: everything follows the text direction. In Arabic the profile chip
 /// and the mascot are on the RIGHT (next to the rail), the mascot points
 /// left at the grid (image flipped) and the tiles start from the right;
 /// English is the mirror (= the reference geometry). Sizes follow the
 /// reference (1076 x 672 dp content area on an 11" iPad in landscape) x
-/// [_Metrics.scale]. Phones (content narrower than 900 dp) drop the mascot,
-/// show the tip under the grid and scroll.
+/// [_Metrics.scale].
+///
+/// BK-095: the title block is centred over the grid; the screen fits
+/// without scrolling on every device. Phones (content narrower than
+/// 900 dp) drop the mascot, keep the tip card in the header and use
+/// compact tiles (icon, title, arrow; the description is read by screen
+/// readers).
 class SkillsWorldScreen extends StatelessWidget {
   /// Horizontal position of the fingertip in boy_point.png (share of the
   /// width, pointing right).
@@ -48,17 +52,21 @@ class SkillsWorldScreen extends StatelessWidget {
       builder: (context, constraints) {
         final m = _Metrics(constraints.biggest);
         final header = _Header(profile: profile, m: m, onSettings: onSettings);
+        final grid = _WorldGrid(m: m);
         if (!m.wide) {
-          return SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(m.padSide, m.padTop, m.padSide, 16),
+          return Padding(
+            padding: EdgeInsets.fromLTRB(
+              m.padSide,
+              m.padTop,
+              m.padSide,
+              m.padBottom,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 header,
                 SizedBox(height: m.gapHeaderGrid),
-                _WorldGrid(m: m, tileHeight: m.phoneTileHeight),
-                const SizedBox(height: BenaaSpacing.md),
-                _TipCard(m: m),
+                Expanded(child: grid),
               ],
             ),
           );
@@ -73,9 +81,11 @@ class SkillsWorldScreen extends StatelessWidget {
             PositionedDirectional(
               start: m.gridStart + 16 * m.scale - _fingerX * boy,
               top: constraints.maxHeight + 0.07 * boy - boy,
-              child: _MascotSparks(
+              child: _MascotWithSparks(
+                size: boy,
+                flipped: rtl,
                 child: BenaaIllustration(
-                  key: const Key('skillsMascot'),
+                  key: const Key('deco_bg_skillsMascot'),
                   BenaaIllustrations.boyPoint,
                   width: boy,
                   height: boy,
@@ -100,7 +110,7 @@ class SkillsWorldScreen extends StatelessWidget {
                       padding: EdgeInsetsDirectional.only(
                         start: m.gridStart - m.padSide,
                       ),
-                      child: _WorldGrid(m: m),
+                      child: grid,
                     ),
                   ),
                 ],
@@ -116,11 +126,14 @@ class SkillsWorldScreen extends StatelessWidget {
 /// Sizes of the skills world derived from the reference (1076 x 672 dp).
 class _Metrics {
   factory _Metrics(Size size) {
-    final s = math
-        .min(size.width / _refWidth, size.height / _refHeight)
-        .clamp(0.5, 1.3);
-    final extra = math.max(0.0, size.height - _refHeight * s);
-    return _Metrics._(size, s, extra, size.width >= 900);
+    final wide = size.width >= 900;
+    final s = wide
+        ? math
+              .min(size.width / _refWidth, size.height / _refHeight)
+              .clamp(0.5, 1.3)
+        : 0.6;
+    final extra = wide ? math.max(0.0, size.height - _refHeight * s) : 0.0;
+    return _Metrics._(size, s, extra, wide);
   }
 
   _Metrics._(this.size, this.scale, this.extra, this.wide);
@@ -132,28 +145,35 @@ class _Metrics {
   final double scale;
   final double extra;
 
-  /// Tablet composition with mascot and tip card in the header.
+  /// Tablet composition with the mascot.
   final bool wide;
 
-  double get padSide => 26 * scale;
-  double get padTop => 16 * scale + extra * 0.04;
-  double get padBottom => 34 * scale + extra * 0.04;
-  double get gapHeaderGrid => 16 * scale + extra * 0.06;
+  double get padSide => wide ? BenaaSpacing.lg * scale : BenaaSpacing.sm + 4;
+  double get padTop => wide ? 16 * scale + extra * 0.04 : BenaaSpacing.sm;
+  double get padBottom => wide ? 30 * scale + extra * 0.05 : BenaaSpacing.sm;
+  double get gapHeaderGrid =>
+      wide ? BenaaSpacing.md * scale + extra * 0.06 : BenaaSpacing.sm;
 
   /// Start edge of the grid (room for the mascot on tablets; reference:
   /// 22 % of the content width, a little more here because the mascot's
   /// arm is stretched).
   double get gridStart => wide ? size.width * 0.25 : padSide;
 
+  /// Horizontal centre of the grid (the title block is centred on it).
+  double get gridCentre => (gridStart + size.width - padSide) / 2;
+
   /// Mascot size (reference BK-032_05): the figure fills the space between
-  /// the rail and the grid; its backpack may be cut a little by the rail
-  /// edge; the fingertip just touches the first tile. About 58 % of the
-  /// screen height on an 11" iPad.
+  /// the rail and the grid; the fingertip just touches the first tile.
   double get mascotSize =>
       math.min((gridStart + 16 * scale) / 0.56, size.height * 0.62);
 
-  double get tileGap => 14 * scale;
-  double get phoneTileHeight => math.max(158 * scale, 132);
+  double get tileGap => wide ? 14 * scale : BenaaSpacing.sm;
+
+  double get chipWidth => wide ? 250 * scale : 188;
+  double get chipAvatar => wide ? 88 * scale : 56;
+  double get gearSize =>
+      math.max(wide ? 56 * scale : 0, BenaaSizes.minTouchTarget);
+  double get tipWidth => wide ? 230 * scale : 168;
 
   double font(double reference, [double min = BenaaTypeScale.childMinimum]) =>
       math.max(reference * scale, min);
@@ -179,57 +199,59 @@ class _Header extends StatelessWidget {
     final title = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          l10n.skillsWorldTitle,
-          textAlign: TextAlign.center,
-          style: textTheme.displaySmall?.copyWith(
-            fontSize: m.font(46, 22),
-            fontWeight: BenaaFonts.bold,
-            color: tokens.ink,
-            height: 1.2,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            l10n.skillsWorldTitle,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            style: textTheme.displaySmall?.copyWith(
+              fontSize: m.font(46, 22),
+              fontWeight: BenaaFonts.bold,
+              color: tokens.ink,
+              height: 1.2,
+            ),
           ),
         ),
         Text(
           l10n.skillsWorldSubtitle,
           textAlign: TextAlign.center,
+          maxLines: 2,
           style: textTheme.titleMedium?.copyWith(
             fontSize: m.font(22, 13),
             fontWeight: BenaaFonts.semiBold,
             color: tokens.ink,
+            height: 1.3,
           ),
         ),
       ],
     );
-    final gear = _SettingsButton(
-      size: math.max(60 * s, BenaaSizes.minTouchTarget),
-      onPressed: onSettings,
-    );
+    final gear = _SettingsButton(size: m.gearSize, onPressed: onSettings);
     final chip = _ProfileChip(profile: profile, m: m);
-    if (!m.wide) {
-      return Row(
-        children: [
-          chip,
-          SizedBox(width: 8 * s),
-          gear,
-          SizedBox(width: 12 * s),
-          Expanded(child: title),
-        ],
-      );
-    }
-    // D46: chip next to the rail (start side), tip card at the end.
+    final tip = SizedBox(
+      width: m.tipWidth,
+      child: _TipCard(m: m),
+    );
+    final lead = m.wide ? 4 * s : 0.0;
+    final chipGap = m.wide ? 12 * s : BenaaSpacing.sm;
+    final minGap = m.wide ? BenaaSpacing.md * s : BenaaSpacing.sm + 4;
+    // Gaps around the title so that its centre is the grid's centre
+    // (positions measured from the header's start edge).
+    final startPartEnd = lead + m.chipWidth + chipGap + m.gearSize;
+    final tipStart = m.size.width - 2 * m.padSide - m.tipWidth;
+    final shift = 2 * (m.gridCentre - m.padSide) - startPartEnd - tipStart;
+    final gapBefore = minGap + math.max(0.0, shift);
+    final gapAfter = minGap + math.max(0.0, -shift);
     return Row(
       children: [
-        SizedBox(width: 12 * s),
+        SizedBox(width: lead),
         chip,
-        SizedBox(width: 18 * s),
+        SizedBox(width: chipGap),
         gear,
-        SizedBox(width: 16 * s),
+        SizedBox(width: gapBefore),
         Expanded(child: title),
-        SizedBox(width: 16 * s),
-        SizedBox(
-          width: 240 * s,
-          child: _TipCard(m: m),
-        ),
+        SizedBox(width: gapAfter),
+        tip,
       ],
     );
   }
@@ -293,8 +315,8 @@ class _ProfileChip extends StatelessWidget {
     final tokens = BenaaTokens.of(context);
     final textTheme = Theme.of(context).textTheme;
     final s = m.scale;
-    final avatar = math.max(92 * s, 60.0);
-    final width = math.max(300 * s, 190.0);
+    final avatar = m.chipAvatar;
+    final width = m.chipWidth;
     return SizedBox(
       key: const Key('childProfileChip'),
       width: width,
@@ -376,7 +398,12 @@ class _TipCard extends StatelessWidget {
     final s = m.scale;
     return Container(
       key: const Key('skillsTipCard'),
-      padding: EdgeInsetsDirectional.fromSTEB(14 * s, 12 * s, 18 * s, 12 * s),
+      padding: EdgeInsetsDirectional.fromSTEB(
+        m.wide ? 16 * s : BenaaSpacing.sm + 2,
+        m.wide ? 12 * s : BenaaSpacing.sm,
+        m.wide ? 14 * s : BenaaSpacing.sm,
+        m.wide ? 12 * s : BenaaSpacing.sm,
+      ),
       decoration: BoxDecoration(
         color: tokens.surfaceTint,
         borderRadius: BorderRadius.circular(22 * s),
@@ -394,7 +421,7 @@ class _TipCard extends StatelessWidget {
               style: Theme.of(context).textTheme.titleSmall?.copyWith(
                 fontSize: m.font(16),
                 color: tokens.ink,
-                height: 1.35,
+                height: 1.3,
               ),
             ),
           ),
@@ -402,7 +429,7 @@ class _TipCard extends StatelessWidget {
           Icon(
             Icons.lightbulb_rounded,
             color: tokens.star,
-            size: m.font(46, 28),
+            size: m.font(44, 26),
           ),
         ],
       ),
@@ -411,39 +438,34 @@ class _TipCard extends StatelessWidget {
 }
 
 class _WorldGrid extends StatelessWidget {
-  const _WorldGrid({required this.m, this.tileHeight});
+  const _WorldGrid({required this.m});
 
   final _Metrics m;
-
-  /// Fixed tile height (phones, scrolling); null fills the height.
-  final double? tileHeight;
 
   @override
   Widget build(BuildContext context) {
     const columns = 3;
     final gap = m.tileGap;
     final worlds = SkillWorld.values;
-    Widget row(int r) => Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (var c = 0; c < columns; c++) ...[
-          if (c > 0) SizedBox(width: gap),
-          Expanded(
-            child: _WorldTile(world: worlds[r * columns + c], m: m),
-          ),
-        ],
-      ],
-    );
     final rows = worlds.length ~/ columns;
     // D46: reading order from the start side (top right in Arabic).
     return Column(
       children: [
         for (var r = 0; r < rows; r++) ...[
           if (r > 0) SizedBox(height: gap),
-          if (tileHeight != null)
-            SizedBox(height: tileHeight, child: row(r))
-          else
-            Expanded(child: row(r)),
+          Expanded(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var c = 0; c < columns; c++) ...[
+                  if (c > 0) SizedBox(width: gap),
+                  Expanded(
+                    child: _WorldTile(world: worlds[r * columns + c], m: m),
+                  ),
+                ],
+              ],
+            ),
+          ),
         ],
       ],
     );
@@ -462,10 +484,85 @@ class _WorldTile extends StatelessWidget {
     final tokens = BenaaTokens.of(context);
     final colors = world.colors.adaptTo(tokens);
     final standard = tokens.mode == BenaaThemeMode.standard;
+    final s = m.scale;
+    final radius = BorderRadius.circular(m.wide ? 28 * s : BenaaRadius.md);
+    final arrow = m.wide ? math.max(38 * s, 28.0) : 28.0;
+    final arrowInset = m.wide ? 12 * s : BenaaSpacing.sm;
+    final arrowWidget = Container(
+      width: arrow,
+      height: arrow,
+      decoration: BoxDecoration(color: colors.accent, shape: BoxShape.circle),
+      // Points to the end side (left in Arabic, D46).
+      child: Icon(
+        Icons.chevron_right_rounded,
+        color: tokens.onPrimary,
+        size: arrow * 0.72,
+      ),
+    );
+    final icon = WorldRays(
+      key: Key('deco_rays_${world.name}'),
+      color: colors.accent,
+      child: BenaaIllustration(world.icon, key: Key('worldIcon_${world.name}')),
+    );
+    return Semantics(
+      hint: m.wide ? null : world.description(l10n),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: tokens.cardShadow,
+        ),
+        child: Material(
+          color: colors.background,
+          shape: RoundedRectangleBorder(
+            borderRadius: radius,
+            side: standard
+                ? BorderSide(
+                    color: tokens.surfaceCard,
+                    width: m.wide ? 3 * s : 2,
+                  )
+                : BorderSide(color: tokens.outline, width: tokens.outlineWidth),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            key: Key('world_${world.name}'),
+            onTap: () => showComingSoon(context),
+            child: Ink(
+              decoration: standard
+                  ? BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          tokens.surfaceCard.withValues(alpha: 0.4),
+                          tokens.surfaceCard.withValues(alpha: 0),
+                        ],
+                      ),
+                    )
+                  : null,
+              child: m.wide
+                  ? _wideContent(context, icon, arrowWidget, arrow, arrowInset)
+                  : _compactContent(context, icon, arrowWidget),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// Tablets: icon with rays, centred title and description; the arrow in
+  /// the bottom end corner. The description keeps the same margin on both
+  /// sides, so it stays centred under the title.
+  Widget _wideContent(
+    BuildContext context,
+    Widget icon,
+    Widget arrowWidget,
+    double arrow,
+    double arrowInset,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = BenaaTokens.of(context);
     final textTheme = Theme.of(context).textTheme;
     final s = m.scale;
-    final radius = BorderRadius.circular(28 * s);
-    final arrow = math.max(38 * s, 28.0);
     final titleStyle = textTheme.titleLarge?.copyWith(
       fontSize: m.font(25, 15),
       fontWeight: BenaaFonts.bold,
@@ -477,159 +574,191 @@ class _WorldTile extends StatelessWidget {
       color: tokens.ink,
       height: 1.2,
     );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: radius,
-        boxShadow: tokens.cardShadow,
-      ),
-      child: Material(
-        color: colors.background,
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
-          side: standard
-              ? BorderSide(color: tokens.surfaceCard, width: 3 * s)
-              : BorderSide(color: tokens.outline, width: tokens.outlineWidth),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          key: Key('world_${world.name}'),
-          onTap: () => showComingSoon(context),
-          child: Ink(
-            decoration: standard
-                ? BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        tokens.surfaceCard.withValues(alpha: 0.4),
-                        tokens.surfaceCard.withValues(alpha: 0),
-                      ],
-                    ),
-                  )
-                : null,
-            child: Stack(
-              children: [
-                Padding(
-                  padding: EdgeInsets.fromLTRB(10 * s, 10 * s, 10 * s, 12 * s),
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(vertical: 2 * s),
-                          child: WorldRays(
-                            color: colors.accent,
-                            child: Transform.scale(
-                              scale: 1.1,
-                              child: BenaaIllustration(
-                                world.icon,
-                                key: Key('worldIcon_${world.name}'),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 4 * s),
-                      FittedBox(
+    final side = arrow + arrowInset + BenaaSpacing.xs;
+    return Stack(
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(10 * s, 10 * s, 10 * s, arrowInset),
+          child: Column(
+            children: [
+              Expanded(
+                child: Center(
+                  child: AspectRatio(aspectRatio: 1.25, child: icon),
+                ),
+              ),
+              SizedBox(height: BenaaSpacing.xs * s),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  world.title(l10n),
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: titleStyle,
+                ),
+              ),
+              SizedBox(height: BenaaSpacing.xxs * s),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: side - 10 * s),
+                child: SizedBox(
+                  height: math.max(
+                    (descriptionStyle?.fontSize ?? 14) * 2.5,
+                    arrow,
+                  ),
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => Center(
+                      child: FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: Text(
-                          world.title(l10n),
-                          textAlign: TextAlign.center,
-                          maxLines: 1,
-                          style: titleStyle,
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsetsDirectional.only(
-                          start: 6 * s,
-                          end: arrow + 6 * s,
-                        ),
                         child: SizedBox(
-                          height: math.max(
-                            (descriptionStyle?.fontSize ?? 14) * 2.5,
-                            arrow,
-                          ),
-                          child: LayoutBuilder(
-                            builder: (context, constraints) => FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: SizedBox(
-                                width: constraints.maxWidth,
-                                child: Text(
-                                  world.description(l10n),
-                                  textAlign: TextAlign.center,
-                                  maxLines: 2,
-                                  style: descriptionStyle,
-                                ),
-                              ),
-                            ),
+                          width: constraints.maxWidth,
+                          child: Text(
+                            world.description(l10n),
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            style: descriptionStyle,
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                // Arrow at the bottom end corner, pointing to the end side
-                // (left in Arabic, D46).
-                PositionedDirectional(
-                  end: 12 * s,
-                  bottom: 12 * s,
-                  child: Container(
-                    width: arrow,
-                    height: arrow,
-                    decoration: BoxDecoration(
-                      color: colors.accent,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.chevron_right_rounded,
-                      color: tokens.onPrimary,
-                      size: arrow * 0.72,
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
+        PositionedDirectional(
+          end: arrowInset,
+          bottom: arrowInset,
+          child: arrowWidget,
+        ),
+      ],
+    );
+  }
+
+  /// Phones: icon at the start, title, arrow at the end.
+  Widget _compactContent(
+    BuildContext context,
+    Widget icon,
+    Widget arrowWidget,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = BenaaTokens.of(context);
+    final title = world.title(l10n);
+    final style = Theme.of(context).textTheme.titleMedium?.copyWith(
+      fontSize: 15,
+      fontWeight: BenaaFonts.bold,
+      color: tokens.ink,
+      height: 1.15,
+    );
+    return Padding(
+      padding: const EdgeInsets.all(BenaaSpacing.xs + 2),
+      child: Row(
+        children: [
+          AspectRatio(aspectRatio: 1, child: icon),
+          const SizedBox(width: BenaaSpacing.xs),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) => FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: SizedBox(
+                  width: constraints.maxWidth,
+                  child: Text(
+                    title,
+                    maxLines: 2,
+                    style: styleFittingWords(
+                      context,
+                      title,
+                      style,
+                      constraints.maxWidth,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: BenaaSpacing.xs),
+          arrowWidget,
+        ],
       ),
     );
   }
 }
 
-/// Yellow "attention" strokes above the mascot's head (reference
-/// BK-032_05). Standard mode only; mirrored with the mascot in RTL.
-class _MascotSparks extends StatelessWidget {
-  const _MascotSparks({required this.child});
+/// The mascot with yellow "attention" strokes above its head (reference
+/// BK-032_05). The strokes are painted in their own box (key
+/// `deco_sparks`) above the image; standard mode only; mirrored with the
+/// mascot in RTL.
+class _MascotWithSparks extends StatelessWidget {
+  const _MascotWithSparks({
+    required this.size,
+    required this.flipped,
+    required this.child,
+  });
 
+  final double size;
+  final bool flipped;
   final Widget child;
+
+  /// Box of the strokes as shares of the mascot size, for the image
+  /// pointing right (head at x 0.24 – 0.63).
+  static const Rect _box = Rect.fromLTRB(0.52, -0.075, 0.735, 0.08);
 
   @override
   Widget build(BuildContext context) {
     final tokens = BenaaTokens.of(context);
     if (tokens.mode != BenaaThemeMode.standard) return child;
-    return CustomPaint(
-      foregroundPainter: _SparksPainter(
-        color: tokens.star,
-        mirror: Directionality.of(context) == TextDirection.rtl,
-      ),
-      child: child,
+    final left = flipped ? 1 - _box.right : _box.left;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        child,
+        Positioned(
+          left: left * size,
+          top: _box.top * size,
+          width: _box.width * size,
+          height: _box.height * size,
+          child: CustomPaint(
+            key: const Key('deco_sparks'),
+            painter: _SparksPainter(
+              color: tokens.star,
+              mirror: flipped,
+              mascot: size,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
 
 class _SparksPainter extends CustomPainter {
-  _SparksPainter({required this.color, required this.mirror});
+  _SparksPainter({
+    required this.color,
+    required this.mirror,
+    required this.mascot,
+  });
 
   final Color color;
   final bool mirror;
 
+  /// Size of the mascot image (the strokes are drawn in its coordinates).
+  final double mascot;
+
   @override
   void paint(Canvas canvas, Size size) {
-    final w = size.width;
+    final w = mascot;
     final paint = Paint()
       ..color = color
       ..strokeWidth = w * 0.022
       ..strokeCap = StrokeCap.round;
-    // Drawn for the image pointing right (head at x 0.24 – 0.63).
+    // Mascot coordinates -> this box.
+    final origin = Offset(
+      (mirror
+              ? 1 - _MascotWithSparks._box.right
+              : _MascotWithSparks._box.left) *
+          w,
+      _MascotWithSparks._box.top * w,
+    );
     final center = Offset(w * 0.6, w * 0.13);
     for (final degrees in [-112.0, -78.0, -44.0]) {
       final a = degrees * math.pi / 180;
@@ -640,11 +769,13 @@ class _SparksPainter extends CustomPainter {
         p1 = Offset(w - p1.dx, p1.dy);
         p2 = Offset(w - p2.dx, p2.dy);
       }
-      canvas.drawLine(p1, p2, paint);
+      canvas.drawLine(p1 - origin, p2 - origin, paint);
     }
   }
 
   @override
   bool shouldRepaint(_SparksPainter oldDelegate) =>
-      oldDelegate.color != color || oldDelegate.mirror != mirror;
+      oldDelegate.color != color ||
+      oldDelegate.mirror != mirror ||
+      oldDelegate.mascot != mascot;
 }

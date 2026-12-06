@@ -14,6 +14,7 @@ class IllustrationSpec {
     required this.directory,
     required this.fileName,
     required this.aspectRatio,
+    this.contentBounds = const Rect.fromLTRB(0, 0, 1, 1),
   });
 
   /// Asset request ID, e.g. `AR-004`.
@@ -27,6 +28,12 @@ class IllustrationSpec {
 
   /// Width / height of the final asset (from the asset request format).
   final double aspectRatio;
+
+  /// Visible (non-transparent) part of the image as fractions of its width
+  /// and height, measured on the delivered PNG (alpha > 40 / 255). Layouts
+  /// and the BK-095 overlap checks use it instead of the transparent
+  /// padding around characters and icons.
+  final Rect contentBounds;
 
   String get assetPath => '$directory/$fileName';
 
@@ -56,18 +63,21 @@ abstract final class BenaaIllustrations {
     directory: _characters,
     fileName: 'boy_cheer.png',
     aspectRatio: 1,
+    contentBounds: Rect.fromLTRB(0.245, 0.023, 0.75, 0.979),
   );
   static const boyPoint = IllustrationSpec(
     requestId: 'AR-004',
     directory: _characters,
     fileName: 'boy_point.png',
     aspectRatio: 1,
+    contentBounds: Rect.fromLTRB(0.242, 0.013, 0.847, 0.986),
   );
   static const boyWave = IllustrationSpec(
     requestId: 'AR-004',
     directory: _characters,
     fileName: 'boy_wave.png',
     aspectRatio: 1,
+    contentBounds: Rect.fromLTRB(0.249, 0.014, 0.765, 0.985),
   );
   static const boyAvatar = IllustrationSpec(
     requestId: 'AR-004',
@@ -82,7 +92,21 @@ abstract final class BenaaIllustrations {
     directory: _worlds,
     fileName: fileName,
     aspectRatio: 1,
+    contentBounds: _worldBounds[fileName] ?? const Rect.fromLTRB(0, 0, 1, 1),
   );
+
+  /// Visible part of each world icon (measured on the AR-005 files).
+  static const Map<String, Rect> _worldBounds = {
+    'world_emotions.png': Rect.fromLTRB(0.104, 0.154, 0.885, 0.883),
+    'world_focus.png': Rect.fromLTRB(0.104, 0.152, 0.896, 0.928),
+    'world_independence.png': Rect.fromLTRB(0.127, 0.1, 0.898, 0.926),
+    'world_learning.png': Rect.fromLTRB(0.035, 0.184, 0.932, 0.885),
+    'world_motor.png': Rect.fromLTRB(0.143, 0.1, 0.977, 0.934),
+    'world_shapes_colors.png': Rect.fromLTRB(0.082, 0.145, 0.92, 0.865),
+    'world_sounds.png': Rect.fromLTRB(0.061, 0.131, 0.924, 0.873),
+    'world_speech.png': Rect.fromLTRB(0.086, 0.158, 0.887, 0.881),
+    'world_thinking.png': Rect.fromLTRB(0.047, 0.107, 0.914, 0.9),
+  };
 
   // AR-006 – decorations (no placeholder: purely decorative).
   // deco_plants_corner 1024 x 1024, deco_hills 2172 x 724.
@@ -91,12 +115,14 @@ abstract final class BenaaIllustrations {
     directory: _decor,
     fileName: 'deco_plants_corner.png',
     aspectRatio: 1,
+    contentBounds: Rect.fromLTRB(0.269, 0.109, 0.99, 0.952),
   );
   static const decoHills = IllustrationSpec(
     requestId: 'AR-006',
     directory: _decor,
     fileName: 'deco_hills.png',
     aspectRatio: 2172 / 724,
+    contentBounds: Rect.fromLTRB(0, 0.472, 1, 0.872),
   );
 }
 
@@ -145,12 +171,16 @@ class BenaaIllustration extends StatelessWidget {
   /// Alignment of the image inside the box (useful with [BoxFit.cover]).
   final Alignment alignment;
 
+  /// Whether the image is drawn mirrored in [direction].
+  bool isFlipped(TextDirection direction) =>
+      flipX != (mirrorInLtr && direction == TextDirection.ltr);
+
   @override
   Widget build(BuildContext context) {
     final placeholder = showPlaceholder
         ? IllustrationPlaceholder(spec: spec, circle: circle)
         : const SizedBox.shrink();
-    final ltr = Directionality.of(context) == TextDirection.ltr;
+    final flipped = isFlipped(Directionality.of(context));
     Widget image = Image.asset(
       spec.assetPath,
       fit: fit,
@@ -160,9 +190,7 @@ class BenaaIllustration extends StatelessWidget {
         if (frame == null && !wasSynchronouslyLoaded) return placeholder;
         // Only the real image is mirrored; the placeholder label stays
         // readable.
-        return flipX != (mirrorInLtr && ltr)
-            ? Transform.flip(flipX: true, child: child)
-            : child;
+        return flipped ? Transform.flip(flipX: true, child: child) : child;
       },
       errorBuilder: (context, error, stackTrace) => placeholder,
     );
