@@ -353,7 +353,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-029, AR-001, AR-003 – AR-006
 
 ### BK-033 – Rework welcome, child home and skills world (BK-032 changes)
-- Phase: P0 · Batch: TBD · Status: Blocked – waiting for assets (AR-001, AR-003 – AR-006)
+- Phase: P0 · Batch: TBD · Status: Blocked – waiting for AR-001 (transparent logo); AR-003 – AR-006 received and integrated 2026-12-06
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want the three screens to match my references with the real logo and illustrations, so that I can approve them.

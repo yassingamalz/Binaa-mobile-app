@@ -3,7 +3,7 @@
 Images and references the user provides. ChatGPT prompts start with the style block from `design/asset-style.md` (created in Batch 04).
 
 ### AR-001 – Logo vector file
-- For: BK-019 (design system) · Status: Requested
+- For: BK-019 (design system) · Status: Requested – still missing; current file `assets/brand/logo.jpg` is a JPG with a black background (cause of "Logo su riquadro nero")
 - Files needed: original Benaa logo as SVG or AI (or PDF/EPS)
 - Format: vector; if possible also the official colour codes
 - Destination: assets/brand/
@@ -22,7 +22,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 > AR-003 – AR-006: every prompt starts with the **style block** from `design/asset-style.md` (draft, pending your approval). Paste the style block first, then the asset text. Generate one file per prompt; ask ChatGPT for a **transparent background PNG**.
 
 ### AR-003 – Welcome hero scene
-- For: BK-032 (welcome, reference BK-032_01) · Status: Requested
+- For: BK-032 (welcome, reference BK-032_01) · Status: Received (2026-12-06) – delivered 1448 × 1086 (same 4:3 ratio, smaller than 1600 × 1200, not upscaled); includes purple/orange wave corners in the image
 - Files needed: welcome_hero.png
 - Format: PNG, 1600 × 1200, soft room background included, characters on the left two thirds, calm empty space at the top
 - Destination: assets/illustrations/scenes/
@@ -30,7 +30,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: matches asset-style.md, same characters as AR-004, no text, readable at phone size
 
 ### AR-004 – Mascot boy, 3 poses + avatar
-- For: BK-032 (child home, skills world; references BK-032_03, _05) · Status: Requested
+- For: BK-032 (child home, skills world; references BK-032_03, _05) · Status: Received (2026-12-06) – 4 poses, resized 1254 → 1024, alpha OK (avatar sent twice, identical)
 - Files needed: boy_cheer.png (fist raised, happy), boy_point.png (pointing to the side, excited), boy_wave.png (waving hello), boy_avatar.png (head and shoulders, smiling, for a round avatar)
 - Format: PNG, transparent background, 1024 × 1024, centred, 10% padding
 - Destination: assets/illustrations/characters/
@@ -38,7 +38,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: same face, hair, hoodie and backpack in every pose; readable at 128 px
 
 ### AR-005 – Icons of the 9 skill worlds
-- For: BK-032 (child home, skills world) · Status: Requested
+- For: BK-032 (child home, skills world) · Status: Received (2026-12-06) – 9/9 icons, resized 1254 → 512, alpha OK, no letters or numbers
 - Files needed (one prompt each): world_thinking.png (pink brain with a small blue puzzle piece), world_focus.png (target with an arrow in the centre), world_shapes_colors.png (blue cube, orange cone, pink sphere), world_sounds.png (blue headphones with a sound wave), world_speech.png (purple and orange speech bubbles with three dots), world_motor.png (hand stacking colourful blocks), world_emotions.png (three round faces: happy yellow, sad blue, cross pink), world_learning.png (open book with colourful blank pages and an abacus – no letters or numbers), world_independence.png (toothbrush in a cup and a folded towel)
 - Format: PNG, transparent background, 512 × 512, centred, 10% padding
 - Destination: assets/illustrations/worlds/
@@ -46,7 +46,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: all 9 look like one family; readable at 96 px; no letters or numbers
 
 ### AR-006 – Soft nature decorations
-- For: BK-032 (backgrounds of child screens) · Status: Requested
+- For: BK-032 (backgrounds of child screens) · Status: Received (2026-12-06) – plants resized 1254 → 1024; hills delivered 2172 × 724 (3:1 instead of 4:1, kept as is)
 - Files needed: deco_plants_corner.png (a cluster of soft green leaves for a bottom corner), deco_hills.png (wide gentle green-yellow hills strip with a few small plants)
 - Format: PNG, transparent background; deco_plants_corner 1024 × 1024, deco_hills 2400 × 600
 - Destination: assets/illustrations/decor/

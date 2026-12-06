@@ -26,3 +26,6 @@ The interpretation in the previous entry is confirmed.
 > Ti ho messo anche le screen come ChatGPT ha suggerito, potrebbe essere una buona o brutta cosa, vedi tu, comunque questo qua è il suo suggerimento.
 
 File saved verbatim: `docs/source/Benaa_Unified_Platform_PRD_v0.1.md` (status in the file: "proposal for critical review – not approved for implementation"). Input only; it does not replace user decisions.
+
+## 2026-12-06 – Assets AR-003 – AR-006 delivered
+17 images sent without text (one duplicate: boy avatar twice). Mapped to AR-003 (hero), AR-004 (4 poses), AR-005 (9 world icons), AR-006 (2 decorations). Logo AR-001 not included.
