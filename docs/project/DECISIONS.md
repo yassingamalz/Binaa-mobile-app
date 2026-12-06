@@ -34,6 +34,8 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D27 | Free play in the skills world | Open |
 | D28 | Content authoring in the MVP | Open |
 | D29 | Gap engines #26–#28 | Open |
+| D30 | Store category | Open |
+| D31 | Crash reporting tool | Open |
 
 ### D1 – Backend
 - Status: Decided
@@ -70,7 +72,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Claude recommendation [Suggestion]: C. The center brief asks for offline activity support with synchronization.
 - User decision: "Gioca e sincronizza poi (Recommended)" – option C
 - Date decided: 2026-12-06
-- Impact: packages/data, BK-019 (NFR), BK-021
+- Impact: packages/data, BK-018 (NFR), BK-021
 
 ### D5 – Team and roles
 - Status: Decided
@@ -303,3 +305,21 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision:
 - Date decided:
 - Impact: docs/04-game-engine-catalog.md, BK-023
+
+### D30 – Store category
+- Status: Open
+- Question: List the app in Apple's Kids Category / Google Play "designed for children", or as a general app with a protected child mode? (from BK-018 Q2) It changes which store rules apply (analytics, ads, links, parental gates).
+- Options: A) Kids / Families listing  B) General listing with child mode
+- Claude recommendation [Suggestion]: none yet – to be checked against the current store policies in BK-021 and with D7.
+- User decision:
+- Date decided:
+- Impact: BK-021, D31, store release
+
+### D31 – Crash reporting tool
+- Status: Open
+- Question: Which crash/error reporting can be used without child data or third-party analytics? (from BK-018 Q4)
+- Options: A) A privacy-compatible crash tool, configured without personal data  B) Supabase logs only  C) None in child mode
+- Claude recommendation [Suggestion]: decide in BK-021 after checking options against D30 and D7.
+- User decision:
+- Date decided:
+- Impact: BK-021, NFR-REL

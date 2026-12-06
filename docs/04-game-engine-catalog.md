@@ -1,5 +1,7 @@
 # Activity and game engine catalog
 
+> **Update 2026-12-06:** D3, D4 (option C), D14 (Supabase), D15 (families), D16, D17 (option B), D18 are now decided – see `docs/project/DECISIONS.md`. Assumptions below marked pending those decisions now match the decisions.
+
 - Backlog: BK-013 · Phase 1 · Batch 02
 - Label: `needs-specialist-review`
 - Status: **Draft, pending specialist review (D6) and decision D3 (game framework).**
