@@ -43,10 +43,10 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D36 | Provisional transparent logo | Decided |
 | D37 | Batch 04 scope | Decided |
 | D38 | Wave corners in the welcome hero | Decided |
-| D39 | Tech stack libraries (state, routing, local DB) | Open |
-| D40 | Shared tablet: who may upload queued events | Open |
-| D41 | Purpose required for admin clinical reads | Open |
-| D42 | Where the specialist PIN hash is stored | Open |
+| D39 | Tech stack libraries (state, routing, local DB) | Decided |
+| D40 | Shared tablet: who may upload queued events | Decided |
+| D41 | Purpose required for admin clinical reads | Decided |
+| D42 | Where the specialist PIN hash is stored | Decided |
 | D43 | Digits on child screens | Decided |
 | D44 | English tagline | Decided |
 | D45 | Arrows, page dots and English mirroring on child screens | Decided |
@@ -54,9 +54,9 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D47 | Gate G1 split while D6 is open | Decided |
 | D48 | Which activity versions can be assigned | Decided |
 | D49 | English audio in the MVP | Decided |
-| D50 | Nature of the project (commercial or not) | Open |
-| D51 | MVP candidates at G1 | Open |
-| D52 | Order of the batches after G1 | Open |
+| D50 | Nature of the project (commercial or not) | Decided |
+| D51 | MVP candidates at G1 | Decided |
+| D52 | Order of the batches after G1 | Decided |
 
 ### D1 – Backend
 - Status: Decided
@@ -406,39 +406,39 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-033 (welcome_hero.png)
 
 ### D39 – Tech stack libraries
-- Status: Open
+- Status: Decided
 - Question: Accept Riverpod (state), go_router (routing) and drift + SQLCipher (encrypted local queue) as an ADR? (BK-021)
 - Options: A) Accept  B) Alternatives (e.g. Bloc, Isar)
 - Claude recommendation [Suggestion]: A.
-- User decision:
-- Date decided:
+- User decision: "Accetto (Recommended)" – Riverpod, go_router, drift + SQLCipher
+- Date decided: 2026-12-06
 - Impact: Phase 2 code, ADR
 
 ### D40 – Shared tablet: who may upload queued events
-- Status: Open
+- Status: Decided
 - Question: On a shared center tablet, may specialist B upload events that specialist A recorded offline, or only A? (BK-021 Q3)
 - Options: A) Any specialist assigned to the child  B) Only the specialist who recorded them
 - Claude recommendation [Suggestion]: A, with the recorder kept on each event.
-- User decision:
-- Date decided:
+- User decision: "Qualsiasi specialista del bambino (Recommended)" – option A; the recorder stays on each event
+- Date decided: 2026-12-06
 - Impact: BK-020 RLS, sync
 
 ### D41 – Purpose required for admin clinical reads
-- Status: Open
+- Status: Decided
 - Question: Must the admin state a purpose each time they open clinical data (D32)? (BK-020 Q2)
 - Options: A) Choose from a list, with "other + text"  B) Free text  C) No purpose
 - Claude recommendation [Suggestion]: A.
-- User decision:
-- Date decided:
+- User decision: "Scelta da elenco (Recommended)" – option A: list of purposes plus "other" with text, saved in the audit log
+- Date decided: 2026-12-06
 - Impact: BK-020, dashboard
 
 ### D42 – Where the specialist PIN hash is stored
-- Status: Open
+- Status: Decided
 - Question: Specialist PIN for shared tablets: hash stored on the server, or on the device only? (BK-020 Q3)
 - Options: A) Server  B) Device only
 - Claude recommendation [Suggestion]: A.
-- User decision:
-- Date decided:
+- User decision: "Sul server (Recommended)" – option A: PIN stored as a non-reversible hash on the server
+- Date decided: 2026-12-06
 - Impact: BK-020, BK-021
 
 ### D43 – Digits on child screens
@@ -503,28 +503,28 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-026 capacity, MVP content
 
 ### D50 – Nature of the project
-- Status: Open
+- Status: Decided
 - Question: Will Benaa be offered to other centers as a commercial product, shared non-profit, or is this decided after the pilot? (BK-028)
 - Options: A) Commercial later  B) Non-profit sharing  C) Decide after the pilot
 - Claude recommendation [Suggestion]: C.
-- User decision:
-- Date decided:
+- User decision: "Decido dopo il pilota (Recommended)" – option C
+- Date decided: 2026-12-06
 - Impact: BK-028, D7
 
 ### D51 – MVP candidates at G1
-- Status: Open
+- Status: Decided
 - Question: Should any of these move into the MVP (each swaps out an item of similar size): emotions engine BK-083, notifications BK-087, printable reports BK-088, off-screen tasks BK-090? (BK-023)
 - Options: A) None  B) Choose some
 - Claude recommendation [Suggestion]: A.
-- User decision:
-- Date decided:
+- User decision: "Nessuna (Recommended)" – option A: MVP stays as in docs/14
+- Date decided: 2026-12-06
 - Impact: docs/14, BACKLOG
 
 ### D52 – Order of the batches after G1
-- Status: Open
+- Status: Decided
 - Question: Option A: phases in PLAN order (foundations → engines → apps). Option B: start the engine framework early. (BK-024)
 - Options: A  B
 - Claude recommendation [Suggestion]: A.
-- User decision:
-- Date decided:
+- User decision: "A: per fasi (Recommended)" – option A
+- Date decided: 2026-12-06
 - Impact: PLAN.md, batches 06+
