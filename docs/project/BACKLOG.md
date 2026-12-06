@@ -387,7 +387,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E01 – Foundations
 
 ### BK-035 – Core domain models package
-- Phase: P2 · Batch: 07 · Status: In progress
+- Phase: P2 · Batch: 07 · Status: Done
 - Visual: no
 - Labels: phase:2, type:feature, area:backend, scope:mvp
 - Story: As the developer, I want shared pure-Dart models for child, skill, activity, assignment, plan, result event and role, so that the app, the dashboard, the engines and the content tools use one definition.
@@ -399,7 +399,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-020, BK-021, D39 [Assumption – pending D39]
 
 ### BK-036 – Supabase schema, row-level security and SQL tests
-- Phase: P2 · Batch: 07 · Status: In progress
+- Phase: P2 · Batch: 07 · Status: Done
 - Visual: no
 - Labels: phase:2, type:feature, area:backend, scope:mvp
 - Story: As the center, I want children's data stored with access enforced on the server, so that each role sees only what it is entitled to.
@@ -412,7 +412,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-035, BK-020, D14, D7, D40, D41, D42
 
 ### BK-037 – App foundations: flavors, routing, state, errors and PII-free logging
-- Phase: P2 · Batch: 07 · Status: In progress
+- Phase: P2 · Batch: 07 · Status: Done – except error reporting into Supabase in dev builds [Assumption – pending D31]; native Android flavors / iOS schemes after D21
 - Visual: no
 - Labels: phase:2, type:feature, area:child, area:parent, scope:mvp
 - Story: As the developer, I want a common app skeleton with flavors, routing, state management and safe logging, so that every module is built the same way and never leaks child data.
@@ -424,7 +424,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-029, D39, D21, D31
 
 ### BK-038 – CI guard checks
-- Phase: P2 · Batch: 07 · Status: In progress
+- Phase: P2 · Batch: 07 · Status: Done
 - Visual: no
 - Labels: phase:2, type:feature, area:backend, scope:mvp
 - Story: As the product owner, I want CI to block common rule breaks automatically, so that a one-person team does not depend on manual review for them.
@@ -436,7 +436,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-006, BK-036
 
 ### BK-039 – Design tokens in every screen and standard screen states
-- Phase: P2 · Batch: 07 · Status: In progress
+- Phase: P2 · Batch: 07 · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:2, type:feature, area:design, lang:ar, lang:en, scope:mvp
 - Story: As a child or adult user, I want every screen to follow the chosen mode (standard, low-stimulation, high contrast) and to show calm loading, empty, error and offline states, so that the app is predictable and accessible.
@@ -1069,7 +1069,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-034
 
 ### BK-096 – Small mascot in the phone training card
-- Phase: P0 · Batch: 07 · Status: In progress
+- Phase: P0 · Batch: 07 · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, lang:ar, lang:en
 - Story: As a child on a phone, I want the training card to show the mascot, so that the card looks complete like on tablets.
@@ -1079,4 +1079,17 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] No overlap with text or button (BK-095 layout checks still pass)
   - [ ] Goldens updated
 - Depends on: BK-095
+
+### BK-097 – Missing design-system tokens for the child screens
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:2, type:feature, area:design
+- Story: As the developer, I want all colours, gradients and child type sizes as mode-aware tokens, so that no screen needs per-screen numbers or exceptions in the colour audit.
+- Origin: BK-039 report (Batch 07).
+- Acceptance criteria:
+  - [ ] `primaryLight`, `tertiaryLight` in BenaaTokens; wave and painted-sky gradients as mode tokens (low-stimulation / high-contrast variants)
+  - [ ] Child type scale and layout metrics as tokens; app per-screen metrics replaced
+  - [ ] The 4 allowed exceptions in the BK-039 audit test removed
+  - [ ] Goldens updated
+- Depends on: BK-019, BK-039
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## Batch 07 – Phase 2 foundations (M2.1)
+- core_models (BK-035): pure-Dart models, enums equal to the database, result event per engine contract; 57 tests.
+- Supabase (BK-036): 12 migrations (~50 tables), RLS on every table, ingest_events, guardian_completion, admin_read_child_clinical (D41), staff PIN (D42), triggers (D48 published-only, history, immutability); 267 SQL checks pass on local PostgreSQL 16 with stand-ins.
+- App foundations (BK-037): go_router with sitemap IDs, Riverpod providers, flavors dev/staging/prod, error handling, logger without child data (marker-name test).
+- CI guards (BK-038): ARB parity, no colour literals, dependency rules, secret scan, fictional-data scan; CI jobs checks + backend (+ Supabase CLI job, unverified).
+- Tokens and states (BK-039): no raw colours in the app (audit test), standard loading/empty/error/offline/permission states for adults and children; 46 goldens.
+- Phone mascot (BK-096) and a new check for texts cut by maxLines (fixed one older clipping).
+- New: BK-097 (missing design-system tokens).
+
 ## Batch 06 – Layout fixes on the child screens (BK-095)
 - Welcome: language toggle redesigned (pill, segments ≥48 dp, solid surface, safe top-start corner, reserved space).
 - Child home: icons inside tiles, icon and title centred as a group, all tiles and the six rail items visible on phones and tablets, stats fit on small phones with 1.5× text.
