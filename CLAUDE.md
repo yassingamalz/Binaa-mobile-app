@@ -6,7 +6,7 @@ Read this file at the start of every session and follow it.
 
 - Product: **Benaa – بناء**, a bilingual (Arabic RTL default + English LTR) Flutter app for Benaa Center (children with developmental, learning and communication difficulties). Logo: the Benaa Center logo.
 - One single **modular** app (decided 2026-12-06, D10). The games are one module, named **تنمية المهارات / Skill Building** (D9). Further modules may follow (e.g. communication with parents). Features depend on the role (child, parent, specialist); the specialist/admin dashboard stays a separate web app (D2).
-- Source brief: `docs/brief.md` (the project objectives). Logo: `assets/brand/logo.jpg`.
+- Source brief: `docs/brief-center.md` (center brief, the project objectives) and `docs/brief.md` (project plan). Logo: `assets/brand/logo.jpg`.
 - Core principle: about 25 reusable, data-driven **game engines**; new exercises come from JSON config and content, not new code.
 - **No GitHub access** (company policy). Work in the local folder `benaa-kids/` exactly as if it were the repository. Use **local git** (`git init`, commits) for history. Nothing is pushed anywhere. The user moves each batch to GitHub manually.
 
