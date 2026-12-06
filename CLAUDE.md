@@ -1,10 +1,11 @@
-# Benaa Kids – Claude Code instructions (orchestrator + batches)
+# Benaa – Claude Code instructions (orchestrator + batches)
 
 Read this file at the start of every session and follow it.
 
 ## 1. Context
 
-- Product: **Benaa Kids – بناء كيدز**, a bilingual (Arabic RTL default + English LTR) Flutter app for Benaa Center (children with developmental, learning and communication difficulties).
+- Product: **Benaa – بناء**, a bilingual (Arabic RTL default + English LTR) Flutter app for Benaa Center (children with developmental, learning and communication difficulties). Logo: the Benaa Center logo.
+- One single **modular** app (decided 2026-12-06, D10). The games are one module, named **تنمية المهارات / Skill Building** (D9). Further modules may follow (e.g. communication with parents). Features depend on the role (child, parent, specialist); the specialist/admin dashboard stays a separate web app (D2).
 - Source brief: `docs/brief.md` (the project objectives). Logo: `assets/brand/logo.jpg`.
 - Core principle: about 25 reusable, data-driven **game engines**; new exercises come from JSON config and content, not new code.
 - **No GitHub access** (company policy). Work in the local folder `benaa-kids/` exactly as if it were the repository. Use **local git** (`git init`, commits) for history. Nothing is pushed anywhere. The user moves each batch to GitHub manually.
@@ -75,7 +76,7 @@ Treat `benaa-kids/` as the real, production repository from the first minute.
 ```
 
 Rules for decisions:
-- Start with D1–D8: D1 Backend, D2 Dashboards (Flutter Web or other), D3 Game framework (Flame or plain Flutter), D4 Offline strategy, D5 Team and roles, D6 Clinical owner, D7 Hosting and data protection, D8 Orientation per app (see section 9).
+- Start with D1–D10: D1 Backend, D2 Dashboards (Flutter Web or other), D3 Game framework (Flame or plain Flutter), D4 Offline strategy, D5 Team and roles, D6 Clinical owner, D7 Hosting and data protection, D8 Orientation per module/role (see section 9), D9 App and module name (Decided), D10 App structure (Decided).
 - Never mark a decision `Decided` on your own. Write the user's answer word for word, with the date.
 - Work that depends on an open decision is `Blocked`, or proceeds on a written assumption marked **[Assumption – pending Dx]**.
 - New decisions found during work are added as `Open` and listed in the batch report.
@@ -101,7 +102,7 @@ The user must see and approve anything visual before it is `Done`. Send screensh
 
 **Needs screenshots**
 - Design system: colour tokens, typography (Arabic and English), buttons, cards, icons, spacing.
-- Every new or changed screen in the child, parent, specialist and admin apps.
+- Every new or changed screen in the Benaa app (every module and role) and in the dashboard.
 - Every game engine: start, play, hint, correct and wrong feedback, end/reward states.
 - Avatars, rewards, badges, animations (key frames), splash screen and app icon.
 - Low-stimulation mode and high-contrast mode.
@@ -169,7 +170,7 @@ Illustrations, characters, avatars, backgrounds, reward art, complex icons, or a
 
 | Batch | Scope |
 | --- | --- |
-| 01 | Repo skeleton (folders per plan), this CLAUDE.md, tracking files, D1–D7 in `DECISIONS.md`, ADR template, `.github/` issue templates, `labels.yml`, CI workflow file, Melos config |
+| 01 | Repo skeleton (folders per plan), this CLAUDE.md, tracking files, D1–D10 in `DECISIONS.md`, ADR template, `.github/` issue templates, `labels.yml`, CI workflow file, Melos config |
 | 02 | Docs: vision and scope, market and competitor analysis, curriculum structure, skill taxonomy, game engine catalog |
 | 03 | Docs: personas, user journeys, sitemap, functional and non-functional requirements |
 | 04 | Docs: UX/UI design system (logo palette), database model, technical architecture |
@@ -199,7 +200,7 @@ Verify these sizes against current device specs before freezing them in the gold
 - Game engines scale their play area to the screen; touch targets never shrink below the minimum on small phones.
 - Touch targets at least 48 dp (Material) / 44 pt (Apple). [Suggestion] at least 64 dp for child game elements.
 - Respect safe areas (notch, home indicator) and system text scaling.
-- [Suggestion – pending D8] Orientation: child app landscape on phone and tablet (brief: "tablet and landscape mobile"); parent app portrait on phone, both on tablet; dashboard on tablet landscape and web.
+- [Suggestion – pending D8] Orientation: Skill Building module (child) landscape on phone and tablet (brief: "tablet and landscape mobile"); parent screens portrait on phone, both on tablet; dashboard on tablet landscape and web. In the single app this is set per screen.
 
 ## 10. Project rules
 
