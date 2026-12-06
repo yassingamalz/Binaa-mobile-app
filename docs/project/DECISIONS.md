@@ -30,6 +30,10 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D23 | Gamification adjustments to the references | Decided |
 | D24 | Rewards store (spend stars on rewards) | Open |
 | D25 | Illustrations source | Decided |
+| D26 | What parents see, and when | Open |
+| D27 | Free play in the skills world | Open |
+| D28 | Content authoring in the MVP | Open |
+| D29 | Gap engines #26–#28 | Open |
 
 ### D1 – Backend
 - Status: Decided
@@ -262,3 +266,40 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision: "Mi scrivi i prompt, le genero io (Recommended)"
 - Date decided: 2026-12-06
 - Impact: ASSET_REQUESTS.md (AR-003 – AR-006), design/asset-style.md
+
+### D26 – What parents see, and when
+- Status: Open
+- Question: Which results do parents see, and when? (from BK-031)
+- Options: A) Everything automatically after sync  B) Only what a specialist releases  C) Mixed: activity done/not done automatically; per-skill progress and notes only after specialist release
+- Claude recommendation [Suggestion]: C.
+- User decision:
+- Date decided:
+- Impact: parent area, BK-016, BK-017, BK-020
+
+### D27 – Free play in the skills world
+- Status: Open
+- Question: Can the child open any activity from the skills world, or only assigned ones? (from BK-031; affects reference BK-032_05)
+- Options: A) Assigned activities only  B) Assigned + free practice that the specialist switches on per child (off by default)  C) Any published activity
+- Claude recommendation [Suggestion]: B.
+- User decision:
+- Date decided:
+- Impact: skills world screen (BK-032), BK-016, BK-017
+- Note: BK-032 builds the skills world as UI only; the rule is applied when activities exist.
+
+### D28 – Content authoring in the MVP
+- Status: Open
+- Question: How are new exercises created in the MVP? (from BK-031)
+- Options: A) JSON files in `content/`, validated in CI, published from the dashboard  B) Activity builder screen in the dashboard
+- Claude recommendation [Suggestion]: A – much less work for one person (D5); builder after the pilot.
+- User decision:
+- Date decided:
+- Impact: BK-017, BK-021, BK-026, dashboard scope
+
+### D29 – Gap engines #26–#28
+- Status: Open
+- Question: Add the engines proposed for skills no brief engine covers (attention shifting, response inhibition – also PRD GE25 –, cause and effect)? (catalog Q9, BK-031)
+- Options: A) Keep the 25 brief engines  B) Add them as presets after the pilot, with clinical-owner approval  C) Add them to the MVP
+- Claude recommendation [Suggestion]: B.
+- User decision:
+- Date decided:
+- Impact: docs/04-game-engine-catalog.md, BK-023

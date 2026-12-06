@@ -1,7 +1,8 @@
 # 00 – Product vision and scope
 
 - Backlog: BK-009 · Phase 1 · Batch 02
-- Product: **Benaa – بناء** (D9). One modular app; the games module is **تنمية المهارات / Skill Building** (D9, D10). Specialist/admin web dashboard is a separate app (D10; technology open in D2).
+- Product: **Benaa – بناء** (D9). One modular app; the games module is **تنمية المهارات / Skill Building** (D9, D10). Specialist/admin web dashboard is a separate app (D10; Flutter Web, D2).
+- **Update 2026-12-06:** after this document was written the user decided D2 (Flutter Web), D3 (Flutter + Flame where needed), D4 (cache + sync later), D8, D11 (parental gate + specialist PIN), D14 (Supabase), D15–D18, D20, D22, D23. Where the text below calls these open or pending, `docs/project/DECISIONS.md` prevails.
 - Sources: `docs/brief-center.md` (center brief), `docs/brief.md` (project plan), `docs/project/DECISIONS.md`, `docs/project/USER_INPUT.md`, `docs/01-market-analysis.md`, `docs/03-skill-taxonomy.md`
 - Status: Draft for user review
 
@@ -77,8 +78,8 @@ Benaa – بناء  (one Flutter app, Arabic RTL default + English)
 ├── Parent area                                (parent role: progress, home plan, recommendations)
 └── Future modules, e.g. communication with parents (D9: "potrebbe essere che in futuro lo utilizziamo anche per comunicare con i parenti")
 
-Specialist / admin dashboard  (separate web app; technology open, D2)
-Backend: BaaS (D1); Supabase or Firebase open (D14)
+Specialist / admin dashboard  (separate web app; Flutter Web, D2)
+Backend: BaaS (D1); Supabase (D14)
 ```
 
 - Features shown depend on the role (child, parent, specialist).
