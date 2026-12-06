@@ -1119,3 +1119,17 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] New APK; final approval on the phone
 - Depends on: AR-010, AR-011, AR-012, BK-095, BK-098
 
+
+### BK-100 – App icon from the Benaa logo (Android, iOS, web)
+- Phase: P0 · Batch: phone test 2026-12-06 · Status: Awaiting visual approval (final approval on the phone)
+- Visual: yes
+- Labels: phase:0, type:feature, area:design
+- Story: As a user, I want the Benaa logo as the app icon, so that I recognise the app on my phone.
+- Origin: user request 2026-12-06 (verbatim): "Add the icon as app icon and update the patch"
+- Acceptance criteria:
+  - [x] Flower symbol of the provisional logo (D36) on white; word mark left out because it is unreadable at launcher size [Suggestion]
+  - [x] Android legacy + adaptive icon (safe zone), iOS AppIcon set, web favicon and icons
+  - [x] Reproducible with `python3 tool/icons/generate_app_icon.py`; master `design/app-icon/app_icon_1024.png`
+  - [ ] Regenerate from the vector logo when AR-001 arrives
+  - [ ] Checked on a phone by the user
+- Depends on: D36, AR-001
