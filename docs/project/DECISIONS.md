@@ -84,6 +84,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision:
 - Date decided:
 - Impact: D1, BK-018 (NFR), BK-020, BK-021
+- Input from BK-010 (docs/01-market-analysis.md, section on regulation, sources there): under Egypt PDPL 151/2020 children's data is sensitive and needs guardian consent; the Executive Regulations (Decision 816/2025) were reported issued on 1 Nov 2025; licences for controllers and a licence/permit for transfers to hosting outside Egypt are reported. Affects D14 (BaaS hosting region). Legal check still needed.
 
 ### D8 – Orientation per module/role
 - Status: Open
