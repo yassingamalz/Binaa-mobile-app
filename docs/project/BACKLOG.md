@@ -436,7 +436,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-006, BK-036
 
 ### BK-039 – Design tokens in every screen and standard screen states
-- Phase: P2 · Batch: 07 · Status: Awaiting visual approval
+- Phase: P2 · Batch: 07 · Status: Visual UI approved 2026-12-06; final approval after a test on the phone
 - Visual: yes
 - Labels: phase:2, type:feature, area:design, lang:ar, lang:en, scope:mvp
 - Story: As a child or adult user, I want every screen to follow the chosen mode (standard, low-stimulation, high contrast) and to show calm loading, empty, error and offline states, so that the app is predictable and accessible.
@@ -1069,7 +1069,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-034
 
 ### BK-096 – Small mascot in the phone training card
-- Phase: P0 · Batch: 07 · Status: Awaiting visual approval
+- Phase: P0 · Batch: 07 · Status: Visual UI approved 2026-12-06; final approval after a test on the phone
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, lang:ar, lang:en
 - Story: As a child on a phone, I want the training card to show the mascot, so that the card looks complete like on tablets.

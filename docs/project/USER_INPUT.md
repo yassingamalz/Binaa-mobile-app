@@ -45,3 +45,8 @@ File saved verbatim: `docs/source/Benaa_Unified_Platform_PRD_v0.1.md` (status in
 
 ## 2026-12-06 – Batch 06 review
 > BK-095: Lo guardo dopo · Card telefono: Bambino piccolo (Recommended)
+
+## 2026-12-06 – Batch 07 review
+> BK-039/BK-096: Le schermate li approvo solo provandolo dal telefono qui approvo la parte visiva ui solo
+> Motivi admin (D41): Va bene · Regole PIN (D42): Va bene
+Rule from now on: screens get final approval only after the user tests them on a phone; screenshots approve the visual UI only.

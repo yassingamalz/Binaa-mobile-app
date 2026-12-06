@@ -430,6 +430,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Claude recommendation [Suggestion]: A.
 - User decision: "Scelta da elenco (Recommended)" – option A: list of purposes plus "other" with text, saved in the audit log
 - Date decided: 2026-12-06
+- Detail: Purpose list confirmed 2026-12-06 ("Va bene"): case review, specialist absence, guardian request, quality review, safeguarding, data rights request, other + note.
 - Impact: BK-020, dashboard
 
 ### D42 – Where the specialist PIN hash is stored
@@ -439,6 +440,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Claude recommendation [Suggestion]: A.
 - User decision: "Sul server (Recommended)" – option A: PIN stored as a non-reversible hash on the server
 - Date decided: 2026-12-06
+- Detail: PIN rule confirmed 2026-12-06 ("Va bene"): 4–8 digits, locked after 5 wrong tries, unlocked by setting a new PIN.
 - Impact: BK-020, BK-021
 
 ### D43 – Digits on child screens
