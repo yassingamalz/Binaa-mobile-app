@@ -136,7 +136,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-012, D3
 
 ### BK-014 – User personas
-- Phase: P1 · Batch: 03 · Status: To do
+- Phase: P1 · Batch: 03 · Status: In progress
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the team, I want personas, so that design decisions focus on real needs.
@@ -147,7 +147,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-009
 
 ### BK-015 – User journeys
-- Phase: P1 · Batch: 03 · Status: To do
+- Phase: P1 · Batch: 03 · Status: In progress
 - Visual: yes
 - Labels: phase:1, type:docs
 - Story: As the team, I want user journeys, so that the main flows are clear before design.
@@ -158,7 +158,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-014
 
 ### BK-016 – Application sitemap
-- Phase: P1 · Batch: 03 · Status: To do
+- Phase: P1 · Batch: 03 · Status: In progress
 - Visual: yes
 - Labels: phase:1, type:docs
 - Story: As the team, I want a sitemap of the Benaa app and dashboard, so that navigation is defined.
@@ -169,7 +169,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D10, D11
 
 ### BK-017 – Functional requirements
-- Phase: P1 · Batch: 03 · Status: To do
+- Phase: P1 · Batch: 03 · Status: In progress
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the team, I want numbered functional requirements, so that features are testable.
@@ -181,7 +181,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-016
 
 ### BK-018 – Non-functional requirements
-- Phase: P1 · Batch: 03 · Status: To do
+- Phase: P1 · Batch: 03 · Status: In progress
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the team, I want non-functional requirements, so that quality, privacy and accessibility are measurable.
@@ -327,7 +327,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D10, BK-023
 
 ### BK-031 – Critical review of the ChatGPT PRD
-- Phase: P1 · Batch: 03 · Status: To do
+- Phase: P1 · Batch: 03 · Status: In progress
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the product owner, I want the PRD proposal reviewed against our decisions and docs, so that I keep the good ideas and avoid scope I cannot deliver.
@@ -337,8 +337,8 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] Own proposals marked [Suggestion]
 - Depends on: D20
 
-### BK-032 – Home screen redesign from the user's reference
-- Phase: P0 · Batch: TBD · Status: Blocked – waiting for reference (AR-002)
+### BK-032 – Welcome, child home and skills world from the user's references
+- Phase: P0 · Batch: 03 · Status: In progress
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want the home screen to follow my visual reference, so that the app looks the way the center wants.
@@ -347,4 +347,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] Reference stored in `design/references/BK-032/` (read-only)
   - [ ] Home rebuilt with design-system tokens and ARB strings, not as an image
   - [ ] Golden screenshots (ar/en, 5 devices, orientations per D8) delivered next to the reference, with a list of intentional differences
-- Depends on: BK-029, AR-002, AR-001
+- Scope (user, 2026-12-06): "Benvenuto + home bambino + mondo abilità (Recommended)" – references BK-032_01, _03, _05; other references later (after BK-016, BK-019)
+  - [ ] D22 (roles from account), D23 (no streak, no time shown to child, level renamed as journey stage), D8 (child screens landscape), RTL mirroring (nav rail on the start side, progress fills from the start side)
+  - [ ] Illustrations as labelled placeholders until AR-003 – AR-006 are delivered
+- Depends on: BK-029, AR-001, AR-003 – AR-006

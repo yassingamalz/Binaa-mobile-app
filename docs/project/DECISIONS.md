@@ -26,6 +26,10 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D19 | Assessments and play without diagnosis | Decided |
 | D20 | Center operations in scope (scheduling, finance, reception) | Decided |
 | D21 | App bundle identifier | Open |
+| D22 | Role selection | Decided |
+| D23 | Gamification adjustments to the references | Decided |
+| D24 | Rewards store (spend stars on rewards) | Open |
+| D25 | Illustrations source | Decided |
 
 ### D1 – Backend
 - Status: Decided
@@ -223,3 +227,38 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision:
 - Date decided:
 - Impact: apps/benaa_app android/ios config, store listings
+
+### D22 – Role selection
+- Status: Decided
+- Question: In the reference (BK-032_02) anyone can pick child, specialist, manager, etc. Should roles come from the account instead?
+- Options: A) Roles from the account: login, then only authorised roles; child mode starts from an adult account (D11)  B) Free choice of the 6 roles, as in the reference
+- Claude recommendation [Suggestion]: A. Reception and center manager are deferred by D20.
+- User decision: "Ruoli dall'account (Recommended)"
+- Date decided: 2026-12-06
+- Impact: BK-016, BK-017, auth in Phase 2, role-selection screen
+
+### D23 – Gamification adjustments to the references
+- Status: Decided
+- Question: Which elements of the references conflict with the brief ("avoid ... addictive engagement patterns") and must change?
+- Options: remove consecutive days; hide time from the child; keep rewards store; rename "Level 2 – 65%"
+- Claude recommendation [Suggestion]: remove streak, hide time, rename the level.
+- User decision: "Togli «giorni consecutivi», Tempo nascosto al bambino, «Livello 2 – 65%» rinominato"
+- Date decided: 2026-12-06
+- Impact: BK-032 and later achievements/completion screens; the child's level becomes a journey stage, never a developmental level
+
+### D24 – Rewards store
+- Status: Open
+- Question: Keep the rewards store where the child spends stars to unlock virtual rewards (reference BK-032_09)? The option "lo tengo" was not selected on 2026-12-06.
+- Options: A) Keep (virtual rewards only, no real purchases)  B) Remove: rewards unlock automatically at milestones
+- Claude recommendation [Suggestion]: B – rewards for effort and milestones, without a spending economy.
+- User decision:
+- Date decided:
+- Impact: rewards screen (later batch), nav item مكافأتي
+
+### D25 – Illustrations source
+- Status: Decided
+- Question: How are the illustrations of the references obtained?
+- Options: A) Claude writes prompts in ASSET_REQUESTS.md, the user generates them; grey placeholders meanwhile  B) Standard icons for now
+- User decision: "Mi scrivi i prompt, le genero io (Recommended)"
+- Date decided: 2026-12-06
+- Impact: ASSET_REQUESTS.md (AR-003 – AR-006), design/asset-style.md
