@@ -251,4 +251,56 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get worldIndependenceDescription => 'مهارات الحياة اليومية';
+
+  @override
+  String get stateLoadingTitle => 'جارٍ التحميل…';
+
+  @override
+  String get stateEmptyTitle => 'لا يوجد شيء هنا بعد';
+
+  @override
+  String get stateEmptyBody => 'ستظهر العناصر الجديدة هنا.';
+
+  @override
+  String get stateErrorTitle => 'حدث خطأ ما';
+
+  @override
+  String get stateErrorBody => 'يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get stateOfflineTitle => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get stateOfflineBody =>
+      'يمكنك متابعة استخدام التطبيق، وستتم المزامنة لاحقًا.';
+
+  @override
+  String get statePermissionTitle => 'لا تملك صلاحية الوصول';
+
+  @override
+  String get statePermissionBody => 'هذه الصفحة غير متاحة لحسابك.';
+
+  @override
+  String get stateNotFoundTitle => 'الصفحة غير موجودة';
+
+  @override
+  String get retryAction => 'حاول مرة أخرى';
+
+  @override
+  String get backToStartAction => 'العودة إلى البداية';
+
+  @override
+  String get childStateLoading => 'نستعد…';
+
+  @override
+  String get childStateEmpty => 'لا يوجد شيء هنا الآن';
+
+  @override
+  String get childStateError => 'لنحاول مرة أخرى';
+
+  @override
+  String get childStateOffline => 'نكمل اللعب، ونحفظ لاحقًا';
+
+  @override
+  String get childStatePermission => 'نحتاج مساعدة شخص كبير';
 }

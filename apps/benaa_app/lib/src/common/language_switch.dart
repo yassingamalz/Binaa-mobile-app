@@ -1,15 +1,16 @@
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'locale_scope.dart';
+import '../app/providers.dart';
 
 /// Arabic / English switch (BK-095): a pill segmented control on a solid
 /// white surface, 56 dp tall with two 48 dp segments. Each language name is
 /// shown in its own language. The selected segment is filled with the
 /// primary colour and carries a check mark (state not shown by colour
 /// alone). Order follows the text direction: Arabic first (right) in RTL.
-class LanguageSwitch extends StatelessWidget {
+class LanguageSwitch extends ConsumerWidget {
   const LanguageSwitch({super.key, this.large = false});
 
   /// Tablets: 64 dp tall with 56 dp segments and 18 dp labels.
@@ -28,11 +29,12 @@ class LanguageSwitch extends StatelessWidget {
       : BenaaSizes.minTouchTarget;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final tokens = BenaaTokens.of(context);
     final current = Localizations.localeOf(context).languageCode;
-    final onChanged = BenaaLocaleScope.of(context).onLocaleChanged;
+    final locale = ref.read(localeProvider.notifier);
+    void onChanged(Locale value) => locale.setLocale(value);
     final highContrast = tokens.mode == BenaaThemeMode.highContrast;
     Widget segment(String code, String label, Key key) => _Segment(
       label: label,
@@ -98,7 +100,8 @@ class _Segment extends StatelessWidget {
       selected: selected,
       inMutuallyExclusiveGroup: true,
       child: Material(
-        color: selected ? tokens.primary : Colors.transparent,
+        type: selected ? MaterialType.canvas : MaterialType.transparency,
+        color: selected ? tokens.primary : null,
         shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -120,7 +123,9 @@ class _Segment extends StatelessWidget {
                     Icon(
                       Icons.check_rounded,
                       color: foreground,
-                      size: large ? 22 : 18,
+                      size: large
+                          ? BenaaTypeScale.titleLarge
+                          : BenaaTypeScale.titleMedium + BenaaSpacing.xxs,
                     ),
                     const SizedBox(width: BenaaSpacing.xs),
                   ],
@@ -129,7 +134,9 @@ class _Segment extends StatelessWidget {
                     key: textKey,
                     maxLines: 1,
                     style: textTheme.titleMedium?.copyWith(
-                      fontSize: large ? 18 : 16,
+                      fontSize: large
+                          ? BenaaTypeScale.titleMedium + BenaaSpacing.xxs
+                          : BenaaTypeScale.titleMedium,
                       color: foreground,
                       fontWeight: BenaaFonts.bold,
                       height: 1.2,

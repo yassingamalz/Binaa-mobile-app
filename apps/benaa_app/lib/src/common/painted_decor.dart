@@ -119,9 +119,14 @@ class PaintedSky extends StatelessWidget {
     return IgnorePointer(
       child: ExcludeSemantics(
         child: DecoratedBox(
+          // Standard mode only (the card is flat in the other modes); the
+          // sky has no mode token yet.
           decoration: const BoxDecoration(gradient: BenaaGradients.paintedSky),
           child: CustomPaint(
-            painter: _CloudsPainter(mirror: rtl),
+            painter: _CloudsPainter(
+              mirror: rtl,
+              color: BenaaTokens.of(context).surfaceCard,
+            ),
             size: Size.infinite,
           ),
         ),
@@ -131,11 +136,14 @@ class PaintedSky extends StatelessWidget {
 }
 
 class _CloudsPainter extends CustomPainter {
-  _CloudsPainter({required this.mirror});
+  _CloudsPainter({required this.mirror, required this.color});
 
   /// Geometry is drawn for the mascot on the right (LTR end side) and
   /// mirrored in RTL.
   final bool mirror;
+
+  /// Cloud colour (card surface).
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -157,7 +165,7 @@ class _CloudsPainter extends CustomPainter {
   /// A soft cloud of overlapping circles with a flat base.
   void _cloud(Canvas canvas, Offset c, double r, double alpha) {
     final paint = Paint()
-      ..color = BenaaColors.white.withValues(alpha: alpha)
+      ..color = color.withValues(alpha: alpha)
       ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.12);
     final path = Path()
       ..addOval(
@@ -189,5 +197,5 @@ class _CloudsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CloudsPainter oldDelegate) =>
-      oldDelegate.mirror != mirror;
+      oldDelegate.mirror != mirror || oldDelegate.color != color;
 }

@@ -2,8 +2,10 @@ import 'dart:math' as math;
 
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../app/providers.dart';
 import '../common/feedback.dart';
 import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
@@ -24,26 +26,27 @@ import 'skill_world.dart';
 ///   span the full content width, so their edges line up with the cards.
 /// - Phones (landscape, short side < 600): two columns. The start column
 ///   holds the greeting, today's training and the journey statistics; the
-///   end column the journey stage and the 9 worlds in a 3 x 3 grid. The
-///   training card has no mascot there (no room next to its text).
-class ChildHomeScreen extends StatelessWidget {
-  const ChildHomeScreen({
-    super.key,
-    required this.compact,
-    this.profile = demoChildProfile,
-  });
+///   end column the journey stage and the 9 worlds in a 3 x 3 grid.
+///   BK-096: the training card shows a small cheering mascot on its end
+///   side, inside the card, next to the text (mirrored like on tablets,
+///   D46).
+class ChildHomeScreen extends ConsumerWidget {
+  const ChildHomeScreen({super.key, required this.compact, this.profile});
 
   /// Phone layout (short side < 600).
   final bool compact;
-  final DemoChildProfile profile;
+
+  /// Child shown; the current child (`currentChildProvider`) when null.
+  final DemoChildProfile? profile;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final DemoChildProfile shown = profile ?? ref.watch(currentChildProvider);
     return LayoutBuilder(
       key: const Key('childHomeScreen'),
       builder: (context, constraints) => compact
-          ? _PhoneHome(profile: profile, size: constraints.biggest)
-          : _TabletHome(profile: profile, size: constraints.biggest),
+          ? _PhoneHome(profile: shown, size: constraints.biggest)
+          : _TabletHome(profile: shown, size: constraints.biggest),
     );
   }
 }
@@ -254,15 +257,23 @@ class _TrainingCard extends StatelessWidget {
     required this.scale,
     required this.font,
     this.mascotOverflow,
+    this.smallMascot = false,
   });
 
   final DemoChildProfile profile;
   final double scale;
   final double Function(double reference, [double min]) font;
 
-  /// How far the mascot's head rises above the card; null = no mascot
-  /// (phones).
+  /// Tablets: how far the mascot's head rises above the card; null = the
+  /// big tablet mascot is not shown.
   final double? mascotOverflow;
+
+  /// Phones (BK-096): a reduced mascot inside the card on the end side.
+  final bool smallMascot;
+
+  /// Narrowest text column next to the small mascot; below it the card
+  /// shows the text only.
+  static const double _minTextWidth = 140;
 
   @override
   Widget build(BuildContext context) {
@@ -277,13 +288,29 @@ class _TrainingCard extends StatelessWidget {
       builder: (context, constraints) {
         final cardWidth = constraints.maxWidth;
         final cardHeight = constraints.maxHeight;
+        final spec = BenaaIllustrations.boyCheer;
+        final bounds = spec.contentBounds;
+        // Phones: the boy is almost as tall as the card, his feet cut by
+        // the card edge; his visible part keeps a small margin to the end edge and
+        // the text column ends before it.
+        final smallBoy = cardHeight * 0.92;
+        final smallVisibleWidth = (bounds.right - bounds.left) * smallBoy;
+        final smallReserved =
+            BenaaSpacing.sm + smallVisibleWidth + BenaaSpacing.sm;
+        final showSmall =
+            !withMascot &&
+            smallMascot &&
+            cardHeight.isFinite &&
+            cardWidth - smallReserved - BenaaSpacing.md >= _minTextWidth;
         // Text on the start half, mascot and hills on the end half.
-        final textEnd = withMascot ? cardWidth * 0.5 : 0.0;
+        final textEnd = withMascot
+            ? cardWidth * 0.5
+            : (showSmall ? smallReserved : BenaaSpacing.md);
         final text = Padding(
           padding: EdgeInsetsDirectional.fromSTEB(
             withMascot ? 28 * s : BenaaSpacing.md,
             BenaaSpacing.md * s,
-            withMascot ? textEnd : BenaaSpacing.md,
+            textEnd,
             BenaaSpacing.md * s,
           ),
           child: _FitColumn(
@@ -297,14 +324,20 @@ class _TrainingCard extends StatelessWidget {
                   ),
                   SizedBox(width: BenaaSpacing.sm * s + 2),
                   Flexible(
-                    child: Text(
-                      l10n.todayTrainingTitle,
-                      maxLines: 1,
-                      style: textTheme.titleLarge?.copyWith(
-                        fontSize: font(31, 16),
-                        fontWeight: BenaaFonts.bold,
-                        color: tokens.ink,
-                        height: 1.25,
+                    // Shrinks instead of dropping words in narrow cards
+                    // (phones with the small mascot, BK-096).
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        l10n.todayTrainingTitle,
+                        maxLines: 1,
+                        style: textTheme.titleLarge?.copyWith(
+                          fontSize: font(31, 16),
+                          fontWeight: BenaaFonts.bold,
+                          color: tokens.ink,
+                          height: 1.25,
+                        ),
                       ),
                     ),
                   ),
@@ -338,16 +371,37 @@ class _TrainingCard extends StatelessWidget {
             key: const Key('todayTrainingCard'),
             radius: BenaaRadius.lg,
             padding: EdgeInsets.zero,
-            child: text,
+            clip: showSmall,
+            child: showSmall
+                ? Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      // The boy faces the text: drawn that way in RTL,
+                      // flipped in English (D46). The transparent margin
+                      // at the end side is the same in both directions.
+                      PositionedDirectional(
+                        end: BenaaSpacing.sm - bounds.left * smallBoy,
+                        bottom:
+                            -(1 - bounds.bottom) * smallBoy - cardHeight * 0.04,
+                        child: BenaaIllustration(
+                          key: const Key('deco_trainingMascot'),
+                          spec,
+                          width: smallBoy,
+                          height: smallBoy,
+                          mirrorInLtr: true,
+                        ),
+                      ),
+                      text,
+                    ],
+                  )
+                : text,
           );
         }
         final overflow = mascotOverflow!;
         // The head-to-hip part of the image (60 %) fills the card height
         // plus the overflow; the figure is centred at 72 % of the card.
         final boy = (cardHeight + overflow) / 0.6;
-        final spec = BenaaIllustrations.boyCheer;
-        final contentCentre =
-            (spec.contentBounds.left + spec.contentBounds.right) / 2;
+        final contentCentre = (bounds.left + bounds.right) / 2;
         return Stack(
           key: const Key('todayTrainingCard'),
           clipBehavior: Clip.none,
@@ -626,13 +680,9 @@ class _Stat extends StatelessWidget {
         height: 1.2,
       ),
     );
-    final decoration = tokens
-        .cardDecoration(radius: compact ? BenaaRadius.md : 20 * scale)
-        .copyWith(
-          boxShadow: tokens.mode == BenaaThemeMode.standard
-              ? BenaaShadows.soft
-              : null,
-        );
+    final decoration = tokens.cardDecoration(
+      radius: compact ? BenaaRadius.md : 20 * scale,
+    );
     if (compact) {
       return MergeSemantics(
         child: Container(
@@ -944,7 +994,8 @@ class _PhoneHome extends StatelessWidget {
                       child: _Greeting(
                         profile: profile,
                         avatar: 52,
-                        titleSize: 18,
+                        titleSize:
+                            BenaaTypeScale.titleMedium + BenaaSpacing.xxs,
                         subtitleSize: BenaaTypeScale.childMinimum,
                         gap: BenaaSpacing.sm,
                       ),
@@ -955,6 +1006,7 @@ class _PhoneHome extends StatelessWidget {
                         profile: profile,
                         scale: 0.6,
                         font: _phoneFont,
+                        smallMascot: true,
                       ),
                     ),
                     const SizedBox(height: gap),

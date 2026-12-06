@@ -58,5 +58,22 @@
   "worldLearningName": "Learning",
   "worldLearningDescription": "First steps for school",
   "worldIndependenceName": "Independence",
-  "worldIndependenceDescription": "Everyday life skills"
+  "worldIndependenceDescription": "Everyday life skills",
+  "stateLoadingTitle": "Loading…",
+  "stateEmptyTitle": "Nothing here yet",
+  "stateEmptyBody": "New items will appear here.",
+  "stateErrorTitle": "Something went wrong",
+  "stateErrorBody": "Please try again.",
+  "stateOfflineTitle": "You are offline",
+  "stateOfflineBody": "You can keep using the app. Changes will sync later.",
+  "statePermissionTitle": "No access",
+  "statePermissionBody": "This page is not available for your account.",
+  "stateNotFoundTitle": "Page not found",
+  "retryAction": "Try again",
+  "backToStartAction": "Back to start",
+  "childStateLoading": "Getting ready…",
+  "childStateEmpty": "Nothing here right now",
+  "childStateError": "Let's try again",
+  "childStateOffline": "Let's keep playing. We'll save it later.",
+  "childStatePermission": "We need a grown-up's help"
 }

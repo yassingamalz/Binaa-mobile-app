@@ -450,6 +450,108 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مهارات الحياة اليومية'**
   String get worldIndependenceDescription;
+
+  /// Adult loading state (BK-039, SITE §1). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التحميل…'**
+  String get stateLoadingTitle;
+
+  /// Adult empty state title (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد شيء هنا بعد'**
+  String get stateEmptyTitle;
+
+  /// Adult empty state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستظهر العناصر الجديدة هنا.'**
+  String get stateEmptyBody;
+
+  /// Adult error state title; never technical details (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ ما'**
+  String get stateErrorTitle;
+
+  /// Adult error state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى المحاولة مرة أخرى.'**
+  String get stateErrorBody;
+
+  /// Adult offline state title (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت'**
+  String get stateOfflineTitle;
+
+  /// Adult offline state text: will sync later (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك متابعة استخدام التطبيق، وستتم المزامنة لاحقًا.'**
+  String get stateOfflineBody;
+
+  /// Adult permission-denied state title (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تملك صلاحية الوصول'**
+  String get statePermissionTitle;
+
+  /// Adult permission-denied state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصفحة غير متاحة لحسابك.'**
+  String get statePermissionBody;
+
+  /// Error screen for an unknown route (BK-037). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة غير موجودة'**
+  String get stateNotFoundTitle;
+
+  /// Retry button of the error states (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'حاول مرة أخرى'**
+  String get retryAction;
+
+  /// Button of the error screen that returns to the first screen (BK-037). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى البداية'**
+  String get backToStartAction;
+
+  /// Child loading state: short, calm (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'نستعد…'**
+  String get childStateLoading;
+
+  /// Child empty state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد شيء هنا الآن'**
+  String get childStateEmpty;
+
+  /// Child error state: calm, no technical text (BK-039, SITE §1). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'لنحاول مرة أخرى'**
+  String get childStateError;
+
+  /// Child offline state: play continues, results sync later (BK-039, D4). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'نكمل اللعب، ونحفظ لاحقًا'**
+  String get childStateOffline;
+
+  /// Child permission-denied state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'نحتاج مساعدة شخص كبير'**
+  String get childStatePermission;
 }
 
 class _AppLocalizationsDelegate

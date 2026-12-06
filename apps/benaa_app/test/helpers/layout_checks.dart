@@ -10,6 +10,7 @@
 //   the world icons, and every solid wave of `SceneWaves` (washes of at
 //   most 35 % opacity are background tints and allowed under text);
 // - two texts that intersect each other;
+// - texts that lose lines or words to `maxLines` (BK-096);
 // - world icons and rays that leave their tile, and tiles or rail items
 //   that are not fully visible.
 // RenderFlex overflows are reported by the test framework itself
@@ -241,6 +242,12 @@ List<String> layoutProblems(WidgetTester tester) {
 
   // Texts: inside the screen and not cut.
   final texts = _texts(tester);
+  // No text loses lines or words to maxLines (BK-096).
+  for (final (text, paragraph) in texts) {
+    if (paragraph.didExceedMaxLines) {
+      problems.add('lines dropped (maxLines): $text');
+    }
+  }
   for (final (text, paragraph) in texts) {
     final (visible, viewport) = _visible(paragraph, text.rect);
     final shown = visible.intersect(screen);

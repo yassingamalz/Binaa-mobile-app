@@ -235,4 +235,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get worldIndependenceDescription => 'Everyday life skills';
+
+  @override
+  String get stateLoadingTitle => 'Loading…';
+
+  @override
+  String get stateEmptyTitle => 'Nothing here yet';
+
+  @override
+  String get stateEmptyBody => 'New items will appear here.';
+
+  @override
+  String get stateErrorTitle => 'Something went wrong';
+
+  @override
+  String get stateErrorBody => 'Please try again.';
+
+  @override
+  String get stateOfflineTitle => 'You are offline';
+
+  @override
+  String get stateOfflineBody =>
+      'You can keep using the app. Changes will sync later.';
+
+  @override
+  String get statePermissionTitle => 'No access';
+
+  @override
+  String get statePermissionBody =>
+      'This page is not available for your account.';
+
+  @override
+  String get stateNotFoundTitle => 'Page not found';
+
+  @override
+  String get retryAction => 'Try again';
+
+  @override
+  String get backToStartAction => 'Back to start';
+
+  @override
+  String get childStateLoading => 'Getting ready…';
+
+  @override
+  String get childStateEmpty => 'Nothing here right now';
+
+  @override
+  String get childStateError => 'Let\'s try again';
+
+  @override
+  String get childStateOffline => 'Let\'s keep playing. We\'ll save it later.';
+
+  @override
+  String get childStatePermission => 'We need a grown-up\'s help';
 }

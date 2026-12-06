@@ -7,6 +7,7 @@ library;
 /// Profile and journey numbers of the demo child.
 class DemoChildProfile {
   const DemoChildProfile({
+    required this.childRef,
     required this.nameAr,
     required this.nameEn,
     required this.gender,
@@ -17,6 +18,10 @@ class DemoChildProfile {
     required this.badges,
     required this.todayActivityCount,
   });
+
+  /// Pseudonymous reference of the child (route parameter, logs). Never
+  /// derived from the name (docs/12-architecture.md §6.6).
+  final String childRef;
 
   /// Fictional first name.
   final String nameAr;
@@ -39,10 +44,16 @@ class DemoChildProfile {
   final int todayActivityCount;
 
   String nameFor(String languageCode) => languageCode == 'ar' ? nameAr : nameEn;
+
+  /// Redacted: a profile printed into a log or an error never shows the
+  /// name (NFR-PRIV-04).
+  @override
+  String toString() => 'DemoChildProfile(childRef: $childRef)';
 }
 
 /// The fictional demo child shown on the child screens.
 const DemoChildProfile demoChildProfile = DemoChildProfile(
+  childRef: 'demo',
   nameAr: 'أحمد',
   nameEn: 'Ahmad',
   gender: 'other',

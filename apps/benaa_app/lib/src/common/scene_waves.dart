@@ -54,7 +54,8 @@ class SceneWaves extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!BenaaTokens.of(context).decorativeWaves) {
+    final tokens = BenaaTokens.of(context);
+    if (!tokens.decorativeWaves) {
       return const SizedBox.shrink();
     }
     return IgnorePointer(
@@ -64,6 +65,7 @@ class SceneWaves extends StatelessWidget {
             layout: layout,
             mirror: mirror,
             front: front,
+            tokens: tokens,
           ),
           size: Size.infinite,
         ),
@@ -102,9 +104,10 @@ List<SceneWaveShape> sceneWaveShapes(
   Size size, {
   bool mirror = false,
   bool front = false,
+  BenaaTokens tokens = BenaaTokens.standard,
 }) {
   if (size.isEmpty) return const [];
-  final builder = _WaveBuilder(front: front);
+  final builder = _WaveBuilder(front: front, tokens: tokens);
   final w = size.width;
   final h = size.height;
   switch (layout) {
@@ -136,11 +139,13 @@ class _SceneWavePainter extends CustomPainter {
     required this.layout,
     required this.mirror,
     required this.front,
+    required this.tokens,
   });
 
   final SceneWaveLayout layout;
   final bool mirror;
   final bool front;
+  final BenaaTokens tokens;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -150,13 +155,19 @@ class _SceneWavePainter extends CustomPainter {
       canvas.translate(size.width, 0);
       canvas.scale(-1, 1);
     }
-    for (final shape in sceneWaveShapes(layout, size, front: front)) {
+    for (final shape in sceneWaveShapes(
+      layout,
+      size,
+      front: front,
+      tokens: tokens,
+    )) {
       final bounds = shape.path.getBounds();
       final paint = Paint()..shader = shape.gradient.createShader(bounds);
       if (shape.alpha != null) {
         canvas.saveLayer(
           bounds,
-          Paint()..color = BenaaColors.white.withValues(alpha: shape.alpha!),
+          // Layer opacity: only the alpha of the colour matters.
+          Paint()..color = tokens.surfaceCard.withValues(alpha: shape.alpha!),
         );
         canvas.drawPath(shape.path, paint);
         canvas.restore();
@@ -171,38 +182,45 @@ class _SceneWavePainter extends CustomPainter {
   bool shouldRepaint(_SceneWavePainter oldDelegate) =>
       oldDelegate.layout != layout ||
       oldDelegate.mirror != mirror ||
-      oldDelegate.front != front;
+      oldDelegate.front != front ||
+      oldDelegate.tokens != tokens;
 }
 
 /// Builds the wave outlines in the geometry of the references.
 class _WaveBuilder {
-  _WaveBuilder({required this.front});
+  _WaveBuilder({required this.front, required this.tokens});
 
   final bool front;
+
+  /// Mode tokens. Waves are painted in standard mode only
+  /// ([BenaaTokens.decorativeWaves]); the light brand tints and the lilac
+  /// wash have no mode token yet and come from the design-system brand
+  /// constants (standard values).
+  final BenaaTokens tokens;
   final List<SceneWaveShape> shapes = [];
 
-  static const LinearGradient _magentaPurple = LinearGradient(
+  LinearGradient get _magentaPurple => LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [BenaaColors.secondary, BenaaColors.primary],
+    colors: [tokens.secondary, tokens.primary],
   );
 
-  static const LinearGradient _purpleMagenta = LinearGradient(
+  LinearGradient get _purpleMagenta => LinearGradient(
     begin: Alignment.bottomLeft,
     end: Alignment.topRight,
-    colors: [BenaaColors.primaryDark, BenaaColors.primaryLight],
+    colors: [tokens.primaryDark, BenaaColors.primaryLight],
   );
 
-  static const LinearGradient _orange = LinearGradient(
+  LinearGradient get _orange => LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: [BenaaColors.tertiaryLight, BenaaColors.tertiary],
+    colors: [BenaaColors.tertiaryLight, tokens.tertiary],
   );
 
-  static const LinearGradient _orangeSoft = LinearGradient(
+  LinearGradient get _orangeSoft => LinearGradient(
     begin: Alignment.bottomLeft,
     end: Alignment.topRight,
-    colors: [BenaaColors.tertiary, BenaaColors.tertiaryLight],
+    colors: [tokens.tertiary, BenaaColors.tertiaryLight],
   );
 
   void _fill(Path path, Gradient gradient, [double? alpha]) =>

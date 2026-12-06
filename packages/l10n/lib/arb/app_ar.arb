@@ -283,5 +283,73 @@
   "worldIndependenceDescription": "مهارات الحياة اليومية",
   "@worldIndependenceDescription": {
     "description": "Skill world short description (Arabic from reference BK-032_05; English [Suggestion])."
+  },
+  "stateLoadingTitle": "جارٍ التحميل…",
+  "@stateLoadingTitle": {
+    "description": "Adult loading state (BK-039, SITE §1). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "stateEmptyTitle": "لا يوجد شيء هنا بعد",
+  "@stateEmptyTitle": {
+    "description": "Adult empty state title (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "stateEmptyBody": "ستظهر العناصر الجديدة هنا.",
+  "@stateEmptyBody": {
+    "description": "Adult empty state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "stateErrorTitle": "حدث خطأ ما",
+  "@stateErrorTitle": {
+    "description": "Adult error state title; never technical details (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "stateErrorBody": "يرجى المحاولة مرة أخرى.",
+  "@stateErrorBody": {
+    "description": "Adult error state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "stateOfflineTitle": "لا يوجد اتصال بالإنترنت",
+  "@stateOfflineTitle": {
+    "description": "Adult offline state title (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "stateOfflineBody": "يمكنك متابعة استخدام التطبيق، وستتم المزامنة لاحقًا.",
+  "@stateOfflineBody": {
+    "description": "Adult offline state text: will sync later (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "statePermissionTitle": "لا تملك صلاحية الوصول",
+  "@statePermissionTitle": {
+    "description": "Adult permission-denied state title (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "statePermissionBody": "هذه الصفحة غير متاحة لحسابك.",
+  "@statePermissionBody": {
+    "description": "Adult permission-denied state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "stateNotFoundTitle": "الصفحة غير موجودة",
+  "@stateNotFoundTitle": {
+    "description": "Error screen for an unknown route (BK-037). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "retryAction": "حاول مرة أخرى",
+  "@retryAction": {
+    "description": "Retry button of the error states (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "backToStartAction": "العودة إلى البداية",
+  "@backToStartAction": {
+    "description": "Button of the error screen that returns to the first screen (BK-037). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "childStateLoading": "نستعد…",
+  "@childStateLoading": {
+    "description": "Child loading state: short, calm (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "childStateEmpty": "لا يوجد شيء هنا الآن",
+  "@childStateEmpty": {
+    "description": "Child empty state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "childStateError": "لنحاول مرة أخرى",
+  "@childStateError": {
+    "description": "Child error state: calm, no technical text (BK-039, SITE §1). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "childStateOffline": "نكمل اللعب، ونحفظ لاحقًا",
+  "@childStateOffline": {
+    "description": "Child offline state: play continues, results sync later (BK-039, D4). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "childStatePermission": "نحتاج مساعدة شخص كبير",
+  "@childStatePermission": {
+    "description": "Child permission-denied state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center."
   }
 }

@@ -1,30 +1,47 @@
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'child/child_nav_rail.dart';
-import 'child/child_shell.dart';
-import 'common/locale_scope.dart';
-import 'welcome/welcome_screen.dart';
+import 'app/config/app_config.dart';
+import 'app/errors/crash_reporter.dart';
+import 'app/logging/benaa_logger.dart';
+import 'app/providers.dart';
+import 'app/routing/app_router.dart';
+import 'demo/demo_child_profile.dart';
 
 /// First screen of the app (tests start directly on a child screen).
 enum BenaaStartScreen { welcome, childHome, skillsWorld }
 
 /// Root widget of the Benaa app.
 ///
-/// Arabic (RTL) is the default locale; the language switch is on the
-/// welcome screen and in the settings placeholder. The choice is kept in
-/// memory only (no persistence yet).
+/// Creates the [ProviderScope] (DI root, BK-037) from its parameters and
+/// shows [BenaaRouterApp]. Arabic (RTL) is the default locale; the
+/// language switch is on the welcome screen and in the adult-gate
+/// placeholder. Locale and comfort settings are kept in memory only.
 ///
-/// Flow (BK-032, BK-033): Welcome → Get started → child home (demo data) ↔ skills
-/// world via the navigation rail.
-class BenaaApp extends StatefulWidget {
+/// Flow (BK-032, BK-033): Welcome (A02) → Get started → child home (C01,
+/// demo data) ↔ skills world (C02) via the navigation rail.
+class BenaaApp extends StatelessWidget {
   const BenaaApp({
     super.key,
+    this.config,
+    this.logger,
+    this.crashReporter,
     this.initialLocale = benaaDefaultLocale,
     this.startScreen = BenaaStartScreen.welcome,
     this.themeMode = BenaaThemeMode.standard,
+    this.child,
   });
+
+  /// Build configuration; dev configuration when null (tests).
+  final AppConfig? config;
+
+  /// PII-free logger; silent when null (tests).
+  final BenaaLogger? logger;
+
+  /// Crash reporter; no-op when null **[Assumption – pending D31]**.
+  final CrashReporter? crashReporter;
 
   /// Locale used at start-up. Tests pass a locale here.
   final Locale initialLocale;
@@ -32,40 +49,68 @@ class BenaaApp extends StatefulWidget {
   /// Screen shown at start-up. Tests use it for the child screens.
   final BenaaStartScreen startScreen;
 
-  /// Visual mode (standard, low stimulation, high contrast). The comfort
-  /// settings (D33) set it once they exist; tests pass it directly.
+  /// Visual mode (standard, low stimulation, high contrast) at start-up.
+  /// The comfort settings (D33) change it once they exist.
   final BenaaThemeMode themeMode;
 
-  @override
-  State<BenaaApp> createState() => _BenaaAppState();
-}
-
-class _BenaaAppState extends State<BenaaApp> {
-  late Locale _locale = widget.initialLocale;
-
-  void _setLocale(Locale locale) {
-    if (locale == _locale) return;
-    setState(() => _locale = locale);
-  }
+  /// Demo child (tests use a marker profile).
+  final DemoChildProfile? child;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    final profile = child ?? demoChildProfile;
+    final location = switch (startScreen) {
+      BenaaStartScreen.welcome => AppRoute.welcome.location(),
+      BenaaStartScreen.childHome => AppRoute.childHome.location(
+        childRef: profile.childRef,
+      ),
+      BenaaStartScreen.skillsWorld => AppRoute.skillsWorld.location(
+        childRef: profile.childRef,
+      ),
+    };
+    return ProviderScope(
+      // A new configuration (tests pump several apps) gets a fresh scope
+      // and router.
+      key: ValueKey((
+        config,
+        logger,
+        crashReporter,
+        initialLocale,
+        startScreen,
+        themeMode,
+        profile,
+      )),
+      overrides: [
+        if (config != null) appConfigProvider.overrideWithValue(config!),
+        if (logger != null) loggerProvider.overrideWithValue(logger!),
+        if (crashReporter != null)
+          crashReporterProvider.overrideWithValue(crashReporter!),
+        initialLocaleProvider.overrideWithValue(initialLocale),
+        initialComfortSettingsProvider.overrideWithValue(
+          ComfortSettings.forMode(themeMode),
+        ),
+        currentChildProvider.overrideWithValue(profile),
+        initialLocationProvider.overrideWithValue(location),
+      ],
+      child: const BenaaRouterApp(),
+    );
+  }
+}
+
+/// The [MaterialApp] with the router, locale and theme from the providers.
+class BenaaRouterApp extends ConsumerWidget {
+  const BenaaRouterApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: BenaaTheme.forMode(widget.themeMode),
-      locale: _locale,
+      theme: ref.watch(themeProvider),
+      locale: ref.watch(localeProvider),
       supportedLocales: benaaSupportedLocales,
       localizationsDelegates: benaaLocalizationsDelegates,
-      builder: (context, child) =>
-          BenaaLocaleScope(onLocaleChanged: _setLocale, child: child!),
-      home: switch (widget.startScreen) {
-        BenaaStartScreen.welcome => const WelcomeScreen(),
-        BenaaStartScreen.childHome => const ChildShell(),
-        BenaaStartScreen.skillsWorld => const ChildShell(
-          initial: ChildDestination.skills,
-        ),
-      },
+      routerConfig: ref.watch(routerProvider),
     );
   }
 }

@@ -167,7 +167,9 @@ class _RailItem extends StatelessWidget {
     final standard = tokens.mode == BenaaThemeMode.standard;
     final foreground = selected ? tokens.onPrimary : tokens.primary;
     final labelStyle = textTheme.labelLarge?.copyWith(
-      fontSize: compact ? BenaaTypeScale.childMinimum : 18,
+      fontSize: compact
+          ? BenaaTypeScale.childMinimum
+          : BenaaTypeScale.titleMedium + BenaaSpacing.xxs,
       color: selected
           ? tokens.onPrimary
           : (standard ? tokens.primaryDark : tokens.ink),

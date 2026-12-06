@@ -8,6 +8,16 @@ Current state (BK-029, Gate G0 starter): one home screen with the logo, the app 
 - Bundle id / application id: `com.benaacenter.benaa_app` – **[Assumption]**, to be confirmed before the first store upload (hard to change afterwards).
 - Logo: `assets/brand/logo.jpg` (copy of the repository logo; raster with black background until the vector logo arrives, AR-001).
 
+## Run and flavors (BK-037)
+
+```
+flutter run --dart-define-from-file=config/dev.json       # or staging.json / prod.json
+```
+
+- Flavors `dev` / `staging` / `prod` from `BENAA_FLAVOR` (no define = `dev`); non-secret values only in `config/*.json` (backend URL and public anon key stay empty until the Supabase projects exist).
+- Application ID per flavor (`.dev`, `.staging` suffix) in `lib/src/app/config/app_config.dart` – **[Assumption – pending D21]**; native Android flavors / iOS schemes follow once D21 is decided.
+- Foundations in `lib/src/app/`: go_router routes named after the sitemap IDs (A02, C01, C02), Riverpod providers (config, logger, locale, comfort settings), global error handlers, PII-free logger, crash reporter interface (no-op, **[Assumption – pending D31]**).
+
 ## Tests and screenshots
 
 ```

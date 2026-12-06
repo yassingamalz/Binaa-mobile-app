@@ -649,7 +649,7 @@ class _WorldTile extends StatelessWidget {
     final tokens = BenaaTokens.of(context);
     final title = world.title(l10n);
     final style = Theme.of(context).textTheme.titleMedium?.copyWith(
-      fontSize: 15,
+      fontSize: BenaaTypeScale.titleSmall + 1,
       fontWeight: BenaaFonts.bold,
       color: tokens.ink,
       height: 1.15,
@@ -669,7 +669,9 @@ class _WorldTile extends StatelessWidget {
                   width: constraints.maxWidth,
                   child: Text(
                     title,
-                    maxLines: 2,
+                    // Three short lines rather than a dropped word (long
+                    // Arabic names on narrow tiles; BK-096 maxLines check).
+                    maxLines: 3,
                     style: styleFittingWords(
                       context,
                       title,

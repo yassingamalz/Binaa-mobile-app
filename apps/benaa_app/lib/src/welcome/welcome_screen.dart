@@ -4,8 +4,8 @@ import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../child/child_shell.dart';
 import '../common/benaa_logo.dart';
+import '../common/feedback.dart';
 import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
 import '../common/language_switch.dart';
@@ -25,13 +25,17 @@ import '../common/scene_waves.dart';
 /// wave); space is reserved for it so it never covers the hero, the logo,
 /// a wave or text.
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
+  const WelcomeScreen({super.key, this.onGetStarted});
+
+  /// Opens child mode (route C01). Null when the Skill Building module is
+  /// switched off in this build: the button then says "coming soon".
+  final VoidCallback? onGetStarted;
 
   static const int _pageCount = 3;
 
   void _getStarted(BuildContext context) {
-    Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const ChildShell()));
+    final open = onGetStarted;
+    open == null ? showComingSoon(context) : open();
   }
 
   void _signIn(BuildContext context) {
@@ -103,16 +107,14 @@ class _Hero extends StatelessWidget {
       AxisDirection.down => (Alignment.topCenter, Alignment.bottomCenter),
       AxisDirection.up => (Alignment.bottomCenter, Alignment.topCenter),
     };
+    // Alpha mask: only the opacity of the colours matters.
+    final mask = BenaaTokens.of(context).ink;
     return ShaderMask(
       blendMode: BlendMode.dstIn,
       shaderCallback: (bounds) => LinearGradient(
         begin: begin,
         end: end,
-        colors: const [
-          BenaaColors.white,
-          BenaaColors.white,
-          Colors.transparent,
-        ],
+        colors: [mask, mask, mask.withValues(alpha: 0)],
         stops: [0, fadeStart, 1],
       ).createShader(bounds),
       child: BenaaIllustration(
