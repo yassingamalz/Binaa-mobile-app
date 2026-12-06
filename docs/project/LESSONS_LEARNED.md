@@ -56,3 +56,10 @@ Aggiornato: 2026-12-06. Solo fatti accaduti nel progetto; le proposte sono marca
 | L18 | Domande all'utente come scelte selezionabili: risposte rapide e registrate parola per parola in DECISIONS.md (D1–D52). | Continuare così. |
 | L19 | Numerazione roadmap e batch sfalsata di uno (roadmap "Batch 07" = prossimo Batch 08). | **[Suggestion]** Allineare la numerazione in `docs/15` o aggiungere una tabella di corrispondenza. |
 | L20 | Decisioni aperte che bloccano parti di lavoro: D6, D7, D21, D30, D31 (es. flavors nativi e ID app → D21; error reporting → D31). | Lavorare su **[Assumption – pending Dx]** e ricordarle in ogni report. |
+
+## 8. Test su telefono (2026-12-06)
+
+| # | Cosa è successo | Lezione / azione |
+|---|---|---|
+| L21 | Primo test dell'APK: barra delle notifiche visibile in orizzontale nelle schermate bambino; home giudicata "troppi contenuti messi insieme". Nessuno dei due problemi era visibile negli screenshot/golden. | Gli screenshot non mostrano barre di sistema né la percezione d'insieme su un vero telefono: testare l'APK presto, non solo a fine lavoro. Fix: BK-098 (schermo intero); rifacimento: BK-099 con nuovi riferimenti ChatGPT (AR-010 – AR-012). |
+| L22 | Tre giri di rifinitura (BK-033 → BK-034 → BK-095) su una home con troppi elementi. | Decidere prima **cosa** sta in una schermata (contenuti minimi), poi rifinire spazi e stile. |
