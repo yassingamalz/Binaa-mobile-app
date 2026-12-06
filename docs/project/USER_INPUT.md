@@ -29,3 +29,8 @@ File saved verbatim: `docs/source/Benaa_Unified_Platform_PRD_v0.1.md` (status in
 
 ## 2026-12-06 – Assets AR-003 – AR-006 delivered
 17 images sent without text (one duplicate: boy avatar twice). Mapped to AR-003 (hero), AR-004 (4 poses), AR-005 (9 world icons), AR-006 (2 decorations). Logo AR-001 not included.
+
+## 2026-12-06 – Batch 04 review
+> BK-033: Vanno bene ora per testare ma devono essere modificate per avvicinare al ref + il deve essere rrl menu deve andare a destra rovicare il tutto
+> BK-019: Approvato · Cifre: Occidentali 123 · Slogan EN: We build together
+> Fedeltà (BK-034): Proporzioni e spazi, Icone e dettagli, Bambino più grande, Colori pastello delle tessere · RTL: Sì, tutto specchiato

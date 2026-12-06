@@ -47,9 +47,10 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D40 | Shared tablet: who may upload queued events | Open |
 | D41 | Purpose required for admin clinical reads | Open |
 | D42 | Where the specialist PIN hash is stored | Open |
-| D43 | Digits on child screens | Open |
-| D44 | English tagline | Open |
-| D45 | Arrows, page dots and English mirroring on child screens | Open |
+| D43 | Digits on child screens | Decided |
+| D44 | English tagline | Decided |
+| D45 | Arrows, page dots and English mirroring on child screens | Decided |
+| D46 | Arabic layout order (supersedes D34) | Decided |
 
 ### D1 – Backend
 - Status: Decided
@@ -358,7 +359,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: P05, FR permissions, BK-020
 
 ### D34 – Layout order of the references in Arabic
-- Status: Decided
+- Status: Decided – superseded by D46 (2026-12-06)
 - Question: In Arabic, follow the exact order of the references (navigation rail on the left, tiles from the left) or mirror to the RTL start side (rail on the right)? (BK-032 review)
 - Options: A) Mirror to RTL (rail on the right)  B) Exact order of the reference
 - Claude recommendation [Suggestion]: A (RTL convention) – was implemented in BK-032.
@@ -435,28 +436,35 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-020, BK-021
 
 ### D43 – Digits on child screens
-- Status: Open
+- Status: Decided
 - Question: Arabic-Indic digits (١٢٣) or Western digits (123) in Arabic? The references use Western. (BK-019 Q3)
 - Options: A) Western  B) Arabic-Indic
 - Claude recommendation [Suggestion]: none – the center knows what children learn at school.
-- User decision:
-- Date decided:
+- User decision: "Occidentali 123"
+- Date decided: 2026-12-06
 - Impact: l10n, BK-033
 
 ### D44 – English tagline
-- Status: Open
+- Status: Decided
 - Question: English for «احنا بنبني مع بعض» (D35). Proposed: "We build together".
 - Options: A) "We build together"  B) Other text
-- User decision:
-- Date decided:
+- User decision: "We build together"
+- Date decided: 2026-12-06
 - Impact: ARB welcomeTagline
 
 ### D45 – Arrows, page dots and English mirroring on child screens
-- Status: Open
+- Status: Decided
 - Question: BK-033 keeps arrows pointing right and the current page dot on the left in Arabic, as in the references; the English welcome screen is mirrored (hero on the right). Keep?
 - Options: A) Keep as built  B) Arabic convention (arrows left, dot on the right)  C) English keeps the reference geometry too
-- User decision:
-- Date decided:
+- User decision: "Sì, tutto specchiato" – option B: in Arabic everything is mirrored (menu, tiles, arrows, page dots, pointing boy); English is the opposite
+- Date decided: 2026-12-06
 - Impact: BK-033
 
 > Note 2026-12-06: BK-020 also raised legal questions (consent of one or all guardians, effect of consent withdrawal, minimum child record fields, hosting per center). They belong to D7 and are listed in docs/11-database-model.md.
+
+### D46 – Arabic layout order (supersedes D34)
+- Status: Decided
+- Question: BK-033 review – order of the child screens in Arabic.
+- User decision: "Vanno bene ora per testare ma devono essere modificate per avvicinare al ref + il deve essere rrl menu deve andare a destra rovicare il tutto"; follow-up: "Sì, tutto specchiato" – in Arabic the menu goes on the right, tiles start from the right, and arrows, page dots and the pointing boy are mirrored (full RTL). Replaces D34.
+- Date decided: 2026-12-06
+- Impact: BK-034

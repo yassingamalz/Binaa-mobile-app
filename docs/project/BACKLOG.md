@@ -192,7 +192,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D4, D7, D11
 
 ### BK-019 – UX/UI design system
-- Phase: P1 · Batch: 04 · Status: Awaiting visual approval
+- Phase: P1 · Batch: 04 · Status: Done – approved by the user 2026-12-06 ("Approvato")
 - Visual: yes
 - Labels: phase:1, type:docs
 - Story: As a designer, I want a design system from the logo palette, so that the app looks consistent.
@@ -353,7 +353,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-029, AR-001, AR-003 – AR-006
 
 ### BK-033 – Rework welcome, child home and skills world (BK-032 changes)
-- Phase: P0 · Batch: 04 · Status: Awaiting visual approval (logo: provisional transparent version per D36; AR-001 still open)
+- Phase: P0 · Batch: 04 · Status: Done for testing – user 2026-12-06: "Vanno bene ora per testare ma devono essere modificate per avvicinare al ref"; changes in BK-034
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want the three screens to match my references with the real logo and illustrations, so that I can approve them.
@@ -365,3 +365,18 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] Tagline «احنا بنبني مع بعض» (D35)
   - [ ] New goldens next to the references, with a list of intentional differences
 - Depends on: BK-032, AR-001, AR-003 – AR-006, D34, D35
+
+### BK-034 – Child screens: closer to the references and full RTL (BK-033 changes)
+- Phase: P0 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
+- Story: As the product owner, I want the three screens closer to my references and fully mirrored in Arabic, so that I can approve them.
+- Origin: BK-033 review 2026-12-06 (D46). Areas chosen by the user: "Proporzioni e spazi", "Icone e dettagli", "Bambino più grande", "Colori pastello delle tessere".
+- Acceptance criteria:
+  - [ ] Full RTL in Arabic (D46): menu on the right, tiles from the right, arrows, page dots and pointing boy mirrored; English is the opposite
+  - [ ] Card, text and spacing sizes as in references 01, 03, 05
+  - [ ] Menu icons closer to the reference; rays/sparkles around world icons; painted sky in the training card (new asset request if needed)
+  - [ ] Bigger boy: head out of the card on child home; reference size on skills world
+  - [ ] One pastel per world tile as in reference 03 (new world-tile tokens in the design system)
+  - [ ] Western digits (D43); goldens updated with compare images
+- Depends on: BK-033, D43, D46
