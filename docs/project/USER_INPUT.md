@@ -11,3 +11,18 @@ Interpretation (to be confirmed by the user):
 2. A child plays assigned activities on a phone (e.g. at home); the center (specialists) can see and manage that child's game statistics and plan progress from the dashboard.
 
 Applied to: BK-009, BK-013, BK-017, BK-021, BK-023 (acceptance criteria); D4 (offline/sync affects when the center sees home results).
+
+## 2026-12-06 – Confirmation of "control"
+Question: "Control" here means the center sees each child's stats and progress and can change the plan and the assigned activities. Is that right?
+> Yes i conferm
+
+The interpretation in the previous entry is confirmed.
+
+## 2026-12-06 – Assessments and play without diagnosis (see D19)
+> Bk009 corretto
+> Il bambino cmq non avendo diagnosi fatte da noi può giocare lo stesso avendo solo per noi suggerimenti quando accendiamo al suo profilo
+
+## 2026-12-06 – ChatGPT PRD supplied as input
+> Ti ho messo anche le screen come ChatGPT ha suggerito, potrebbe essere una buona o brutta cosa, vedi tu, comunque questo qua è il suo suggerimento.
+
+File saved verbatim: `docs/source/Benaa_Unified_Platform_PRD_v0.1.md` (status in the file: "proposal for critical review – not approved for implementation"). Input only; it does not replace user decisions.

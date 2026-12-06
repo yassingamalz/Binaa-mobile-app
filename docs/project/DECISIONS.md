@@ -23,6 +23,8 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D16 | Numerals in Arabic content | Open |
 | D17 | Content folder layout | Open |
 | D18 | Egyptian Arabic voice-over source | Open |
+| D19 | Assessments and play without diagnosis | Decided |
+| D20 | Center operations in scope (scheduling, finance, reception) | Open |
 
 ### D1 – Backend
 - Status: Decided
@@ -190,3 +192,22 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision:
 - Date decided:
 - Impact: content production (BK-026), all engines with audio
+
+### D19 – Assessments and play without diagnosis
+- Status: Decided
+- Question: Are assessments recorded by the specialist in the dashboard, with the app never running tests, so game results are never mistaken for a diagnosis? (from BK-009)
+- Options: A) Yes  B) The app also runs assessments
+- Claude recommendation [Suggestion]: A.
+- User decision: "Bk009 corretto. Il bambino cmq non avendo diagnosi fatte da noi può giocare lo stesso avendo solo per noi suggerimenti quando accendiamo al suo profilo"
+- Interpretation (Claude): A is confirmed. A child can be assigned and play activities even without an assessment or diagnosis made by the center; any suggestions derived from play are shown only to staff when they open the child's profile, never to the child or as a diagnosis.
+- Date decided: 2026-12-06
+- Impact: BK-017, BK-020, BK-023, specialist dashboard, child profile
+
+### D20 – Center operations in scope
+- Status: Open
+- Question: The ChatGPT PRD (docs/source/Benaa_Unified_Platform_PRD_v0.1.md) adds center operations: reception, appointments, rooms, staff, packages, invoices and payments. Include them, and when?
+- Options: A) Skill Building + plans + parent area first (current plan); center operations after the pilot  B) Include scheduling in the MVP, finance later  C) Include all operations in the MVP
+- Claude recommendation [Suggestion]: A – with one person (D5) the PRD's 125 screens are not feasible for a first release; the PRD itself says to pilot a small slice first.
+- User decision:
+- Date decided:
+- Impact: BK-016, BK-017, BK-020, BK-021, BK-023, roles (receptionist, manager)

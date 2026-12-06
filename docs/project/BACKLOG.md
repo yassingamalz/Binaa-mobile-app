@@ -325,3 +325,14 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Acceptance criteria:
   - [ ] Scope defined with the user (future module, D10)
 - Depends on: D10, BK-023
+
+### BK-031 – Critical review of the ChatGPT PRD
+- Phase: P1 · Batch: 03 · Status: To do
+- Visual: no
+- Labels: phase:1, type:docs
+- Story: As the product owner, I want the PRD proposal reviewed against our decisions and docs, so that I keep the good ideas and avoid scope I cannot deliver.
+- Acceptance criteria:
+  - [ ] `docs/20-prd-review.md`: what to adopt, adapt, defer, drop; conflicts with D1, D5, D9–D19 and Batch 02 docs
+  - [ ] Screen inventory consolidated as input for BK-016 (sitemap)
+  - [ ] Own proposals marked [Suggestion]
+- Depends on: D20
