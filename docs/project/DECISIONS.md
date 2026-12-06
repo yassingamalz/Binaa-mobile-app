@@ -36,6 +36,8 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D29 | Gap engines #26–#28 | Open |
 | D30 | Store category | Open |
 | D31 | Crash reporting tool | Open |
+| D32 | Admin access to clinical data | Open |
+| D33 | Child settings editable by guardians | Open |
 
 ### D1 – Backend
 - Status: Decided
@@ -323,3 +325,21 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision:
 - Date decided:
 - Impact: BK-021, NFR-REL
+
+### D32 – Admin access to clinical data
+- Status: Open
+- Question: Can the admin role see children's clinical data (profiles, plans, results)? (from BK-017)
+- Options: A) No – whoever needs it also gets the specialist role  B) Yes
+- Claude recommendation [Suggestion]: A (least privilege, brief section 13 role-based access).
+- User decision:
+- Date decided:
+- Impact: permission table in docs/08-functional-requirements.md, BK-020, RLS rules
+
+### D33 – Child settings editable by guardians
+- Status: Open
+- Question: Which of the child's settings can guardians change? (from BK-017, personas Q6)
+- Options: A) Comfort settings only (sound, animation, low-stimulation, high contrast)  B) None  C) All, including difficulty and accommodations
+- Claude recommendation [Suggestion]: A – clinical settings stay with the specialist.
+- User decision:
+- Date decided:
+- Impact: P05, FR permissions, BK-020

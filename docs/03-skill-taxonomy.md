@@ -246,7 +246,7 @@ A game result for these skills may say little about the child's real ability. Th
 | `ATT.SUS` Sustained attention | Short, motivating rounds (brief section 11) work against measuring long attention. | A) Derive from performance over a session (consistency, brief section 9), labelled as an indicator only. |
 | `ATT.SHF`, `ATT.INH`, `COG.CAE` | No game type in brief section 5 clearly targets them. | A) Add new engine types in BK-013 (for example a rule-switch sort or a "tap only on…" game) [Suggestion]. B) Train them as secondary skills only. C) Leave out of the MVP. |
 
-[Suggestion] A general option: every result carries a **source** field (`app`, `specialist_observation`, `parent_report`) so reports never mix screen data with observed real-world performance.
+[Suggestion] A general option: every result carries a **source** field (`game`, `specialist_observation`, `parent_report` – aligned with the engine catalog 2.5 on 2026-12-06) so reports never mix screen data with observed real-world performance.
 
 ### 4.4 Other gaps noticed
 
