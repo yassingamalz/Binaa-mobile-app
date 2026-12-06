@@ -10,6 +10,7 @@ environment:
 
 workspace:
   - apps/benaa_app
+  - packages/core_models
   - packages/design_system
   - packages/l10n
 

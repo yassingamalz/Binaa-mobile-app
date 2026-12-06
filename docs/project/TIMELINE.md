@@ -10,3 +10,4 @@ Planned dates come only from the user; until then `TBD`. Actual date = date the 
 | 04 | P1 | Design system, database model, technical architecture; then BK-033 rework | TBD | 2026-12-06 | Delivered – awaiting approval |
 | 05 | P1 | Epics and stories, MVP scope, roadmap, testing, content production, specialist review, scalability → G1 + BK-034 | TBD | 2026-12-06 | Delivered – G1 scope part approved (D47); BK-034 changes → BK-095 |
 | 06 | P0 | BK-095 layout fixes on the three child screens (user request "sistemi un attimo") | TBD | 2026-12-06 | Delivered – awaiting visual approval |
+| 07 | P2 | Core models, Supabase schema + RLS tests, app foundations, CI guards, tokens in every screen, phone mascot (BK-035 – BK-039, BK-096) | TBD | – | In progress |
