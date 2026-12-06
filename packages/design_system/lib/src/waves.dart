@@ -1,12 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'effects.dart';
+import 'tokens.dart';
 
 /// Decorative soft waves drawn from the gradient tokens (references
 /// BK-032_01, _03, _05), so no background image is needed.
 ///
 /// The waves follow the text direction: [AlignmentDirectional] start / end
 /// corners swap in RTL. Purely decorative: excluded from semantics.
+///
+/// Follows [BenaaTokens]: in low-stimulation and high-contrast mode
+/// (`decorativeWaves == false`) only the flat background is painted.
 class BenaaWaveBackground extends StatelessWidget {
   const BenaaWaveBackground({super.key, this.child, this.strong = true});
 
@@ -19,6 +23,13 @@ class BenaaWaveBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = BenaaTokens.of(context);
+    if (!tokens.decorativeWaves) {
+      return DecoratedBox(
+        decoration: BoxDecoration(gradient: tokens.backgroundGradient),
+        child: child,
+      );
+    }
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return DecoratedBox(
       decoration: const BoxDecoration(gradient: BenaaGradients.background),

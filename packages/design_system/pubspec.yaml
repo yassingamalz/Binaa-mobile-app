@@ -19,7 +19,9 @@ dev_dependencies:
     sdk: flutter
 
 flutter:
-  # [Suggestion – pending BK-019] Cairo (SIL OFL 1.1, see fonts/cairo/OFL.txt):
+  # Material icons for the specimen sheets in test/ (the app declares its own).
+  uses-material-design: true
+  # [Suggestion – pending BK-019 approval] Cairo (SIL OFL 1.1, see fonts/cairo/OFL.txt):
   # one family for Arabic and Latin. Static instances (400/600/700) generated
   # from the variable font Cairo[slnt,wght].ttf of github.com/google/fonts.
   fonts:

@@ -2,17 +2,24 @@ import 'package:material_ui/material_ui.dart';
 
 import 'colors.dart';
 
-/// Soft shadows. [Suggestion – pending BK-019] One low, diffuse shadow
-/// keeps the calm look of the references (low stimulation).
+/// Soft shadows (elevation). [Suggestion – pending BK-019 approval]
+///
+/// Only two levels: one low, diffuse shadow keeps the calm look of the
+/// references. Low-stimulation and high-contrast modes use [none] (see
+/// `BenaaTokens.cardShadow`). Shadow colour is [BenaaColors.primaryDark] at
+/// 8 % / 16 % opacity, never black.
 abstract final class BenaaShadows {
+  /// Flat (level 0): low-stimulation and high-contrast modes.
+  static const List<BoxShadow> none = [];
+
   /// Cards and tiles.
   static const List<BoxShadow> soft = [
-    BoxShadow(color: Color(0x146A1B9A), blurRadius: 16, offset: Offset(0, 4)),
+    BoxShadow(color: Color(0x1468027C), blurRadius: 16, offset: Offset(0, 4)),
   ];
 
   /// Primary buttons.
   static const List<BoxShadow> button = [
-    BoxShadow(color: Color(0x296A1B9A), blurRadius: 12, offset: Offset(0, 4)),
+    BoxShadow(color: Color(0x2968027C), blurRadius: 12, offset: Offset(0, 4)),
   ];
 }
 
@@ -37,7 +44,7 @@ abstract final class BenaaGradients {
 
   /// Secondary decorative wave (orange to light orange).
   static const LinearGradient waveOrange = LinearGradient(
-    colors: [BenaaColors.tertiary, Color(0xFFFFC46B)],
+    colors: [BenaaColors.tertiary, BenaaColors.tertiaryLight],
   );
 
   /// Faint lilac wave behind content.
