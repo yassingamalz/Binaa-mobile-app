@@ -227,7 +227,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D1, D2, D3, D4
 
 ### BK-022 – Epics and user stories
-- Phase: P1 · Batch: 05 · Status: To do
+- Phase: P1 · Batch: 05 · Status: In progress
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the product owner, I want epics and stories in BACKLOG.md, so that development can be planned.
@@ -238,7 +238,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-017
 
 ### BK-023 – MVP scope
-- Phase: P1 · Batch: 05 · Status: To do
+- Phase: P1 · Batch: 05 · Status: In progress
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the product owner, I want a frozen MVP scope, so that the MVP ships.
@@ -250,7 +250,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-022, D6
 
 ### BK-024 – Development roadmap
-- Phase: P1 · Batch: 05 · Status: To do
+- Phase: P1 · Batch: 05 · Status: In progress
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the product owner, I want a roadmap, so that I can plan resources.
@@ -261,7 +261,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D1, D5
 
 ### BK-025 – Testing and validation strategy
-- Phase: P1 · Batch: 05 · Status: To do
+- Phase: P1 · Batch: 05 · Status: In progress
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the team, I want a testing strategy, so that quality is verified in both languages and devices.
@@ -272,7 +272,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: –
 
 ### BK-026 – Educational content production strategy
-- Phase: P1 · Batch: 05 · Status: To do
+- Phase: P1 · Batch: 05 · Status: In progress
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the content team, I want a production strategy, so that engines are not empty.
@@ -283,7 +283,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D5
 
 ### BK-027 – Specialist review workflow
-- Phase: P1 · Batch: 05 · Status: To do
+- Phase: P1 · Batch: 05 · Status: In progress
 - Visual: no
 - Labels: phase:1, type:docs, needs-specialist-review
 - Story: As a specialist, I want a review workflow, so that every activity (and AI content) is checked before use.
@@ -294,7 +294,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D6
 
 ### BK-028 – Scalability and commercialization strategy
-- Phase: P1 · Batch: 05 · Status: To do
+- Phase: P1 · Batch: 05 · Status: In progress
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the center director, I want a scalability plan, so that other centers can use Benaa later.
@@ -367,7 +367,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-032, AR-001, AR-003 – AR-006, D34, D35
 
 ### BK-034 – Child screens: closer to the references and full RTL (BK-033 changes)
-- Phase: P0 · Batch: TBD · Status: To do
+- Phase: P0 · Batch: 05 · Status: In progress
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want the three screens closer to my references and fully mirrored in Arabic, so that I can approve them.
