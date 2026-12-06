@@ -40,6 +40,9 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D33 | Child settings editable by guardians | Decided |
 | D34 | Layout order of the references in Arabic | Decided |
 | D35 | Welcome tagline | Decided |
+| D36 | Provisional transparent logo | Decided |
+| D37 | Batch 04 scope | Decided |
+| D38 | Wave corners in the welcome hero | Decided |
 
 ### D1 – Backend
 - Status: Decided
@@ -363,3 +366,27 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision: "Usa lo slogan del centro" – the tagline becomes «احنا بنبني مع بعض» (center brief, section 1); the other texts stay as they are
 - Date decided: 2026-12-06
 - Impact: BK-033 (ARB welcomeTagline)
+
+### D36 – Provisional transparent logo
+- Status: Decided
+- Question: The logo in the repo (logo.jpg) has a black background. How to proceed?
+- Options: A) Claude removes the black and uses it as provisional logo  B) User sends a transparent PNG
+- User decision: "Tolgo io il nero (Recommended)" – provisional PNG derived from logo.jpg; replaced by the vector file (AR-001) when it arrives
+- Date decided: 2026-12-06
+- Impact: BK-033, AR-001 stays open
+
+### D37 – Batch 04 scope
+- Status: Decided
+- Question: Which items does Batch 04 contain?
+- Options: A) BK-019 + BK-020 + BK-021, then BK-033  B) Only BK-019 + BK-033  C) BK-033 first
+- User decision: "BK-019+020+021, poi BK-033 (Recommended)"
+- Date decided: 2026-12-06
+- Impact: Batch 04 plan, TIMELINE
+
+### D38 – Wave corners in the welcome hero
+- Status: Decided
+- Question: The hero image has purple/orange waves painted in its corners, and the app draws its own. What to do?
+- Options: A) Crop them out and keep the app waves  B) Keep them and remove the app waves on that screen
+- User decision: "Le taglio via (Recommended)"
+- Date decided: 2026-12-06
+- Impact: BK-033 (welcome_hero.png)

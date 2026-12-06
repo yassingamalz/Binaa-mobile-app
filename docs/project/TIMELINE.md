@@ -7,5 +7,5 @@ Planned dates come only from the user; until then `TBD`. Actual date = date the 
 | 01 | P0 | Repo skeleton, tracking files, decisions, templates, labels, CI, Melos | TBD | 2026-12-06 | Delivered |
 | 02 | P0/P1 | Vision and scope, market analysis, curriculum, skill taxonomy, game engine catalog, starter Flutter app (BK-029) | TBD | 2026-12-06 | Delivered – BK-029 visual not approved → BK-032 |
 | 03 | P0/P1 | Personas, user journeys, sitemap, functional and non-functional requirements, PRD review (BK-031), 3 screens from references (BK-032) | TBD | 2026-12-06 | Delivered – BK-015, BK-016, BK-032 awaiting visual approval |
-| 04 | P1 | Design system, database model, technical architecture | TBD | – | Not started |
+| 04 | P1 | Design system, database model, technical architecture; then BK-033 rework | TBD | – | In progress |
 | 05 | P1 | Epics and stories, MVP scope, roadmap, testing, content production, specialist review, scalability → G1 | TBD | – | Not started |

@@ -3,7 +3,7 @@
 Images and references the user provides. ChatGPT prompts start with the style block from `design/asset-style.md` (created in Batch 04).
 
 ### AR-001 – Logo vector file
-- For: BK-019 (design system) · Status: Requested – still missing; current file `assets/brand/logo.jpg` is a JPG with a black background (cause of "Logo su riquadro nero")
+- For: BK-019 (design system) · Status: Requested – still missing; current file `assets/brand/logo.jpg` is a JPG with a black background (cause of "Logo su riquadro nero"). Provisional `apps/benaa_app/assets/brand/logo_transparent.png` derived from it on 2026-12-06 (D36)
 - Files needed: original Benaa logo as SVG or AI (or PDF/EPS)
 - Format: vector; if possible also the official colour codes
 - Destination: assets/brand/
