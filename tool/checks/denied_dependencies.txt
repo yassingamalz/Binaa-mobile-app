@@ -1,0 +1,23 @@
+# Package-name patterns (extended regex, matched against the whole name) that must never
+# appear in a pubspec.yaml or pubspec.lock, not even as a transitive dependency
+# (NFR-PRIV-05: no third-party analytics or advertising SDKs, no advertising ID).
+# [Suggestion] list; extend when new SDK families appear.
+firebase_analytics.*
+google_mobile_ads.*
+.*admob.*
+facebook_.*
+flutter_facebook.*
+appsflyer.*
+adjust_sdk.*
+branch_sdk.*|flutter_branch_sdk.*
+amplitude.*
+mixpanel.*
+segment_analytics.*|flutter_segment.*
+.*_analytics
+analytics.*
+app_tracking_transparency
+advertising_id.*|.*advertising_id
+unity_ads.*|applovin.*|ironsource.*|.*_ads
+onesignal.*
+clevertap.*
+smartlook.*|uxcam.*|hotjar.*

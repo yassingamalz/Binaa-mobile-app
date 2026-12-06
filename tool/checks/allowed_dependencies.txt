@@ -1,0 +1,14 @@
+# Third-party Dart/Flutter packages allowed in any pubspec.yaml (BK-038, NFR-PRIV-05, NFR-MAINT-09).
+# Adding a line needs a justification in the PR: licence, maintenance, privacy impact.
+# Analytics, advertising and attribution SDKs are never allowed (see denied_dependencies.txt).
+# One package name per line; '#' starts a comment. Repository packages (benaa_*) and SDK
+# packages (flutter, flutter_localizations, flutter_test, flutter_driver, integration_test)
+# are always allowed.
+flutter_lints
+flutter_riverpod
+go_router
+intl
+lints
+material_ui
+melos
+test

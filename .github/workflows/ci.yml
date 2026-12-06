@@ -60,3 +60,72 @@ jobs:
           name: golden-failures
           path: "**/test/**/failures/"
           if-no-files-found: ignore
+
+  # BK-038 – guard checks (docs/12 §12, docs/16 §4): ARB parity, no hex colours outside
+  # design_system, package dependency rules + allow-list, secret scan, fictional-data scan.
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard checks
+        run: bash tool/checks/run_all.sh
+
+  # BK-036/BK-038 – migrations, seed and RLS/trigger/RPC tests on PostgreSQL 16 with
+  # Supabase stand-ins (backend/supabase/tests/stubs). Blocking.
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres   # throw-away CI container, not a secret
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: PostgreSQL client
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q postgresql-client
+          psql --version
+      - name: Migrations, seed and SQL tests
+        run: bash backend/supabase/tests/run_local.sh
+
+  # Same migrations and tests on a real local Supabase database (Supabase CLI + Docker).
+  # [Unverified] Not run before upload (no Docker where it was written); non-blocking
+  # until it has passed once on GitHub, then remove continue-on-error.
+  backend-supabase:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start local Supabase database
+        working-directory: backend
+        run: supabase db start
+      - name: Apply migrations and seed
+        working-directory: backend
+        run: supabase db reset
+      - name: SQL tests (no stubs)
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: 54322
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: postgres
+          BENAA_TEST_EXISTING: "1"
+        run: |
+          sudo apt-get install -y -q postgresql-client
+          bash backend/supabase/tests/run_local.sh
