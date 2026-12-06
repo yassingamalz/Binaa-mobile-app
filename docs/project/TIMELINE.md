@@ -8,4 +8,5 @@ Planned dates come only from the user; until then `TBD`. Actual date = date the 
 | 02 | P0/P1 | Vision and scope, market analysis, curriculum, skill taxonomy, game engine catalog, starter Flutter app (BK-029) | TBD | 2026-12-06 | Delivered – BK-029 visual not approved → BK-032 |
 | 03 | P0/P1 | Personas, user journeys, sitemap, functional and non-functional requirements, PRD review (BK-031), 3 screens from references (BK-032) | TBD | 2026-12-06 | Delivered – BK-015, BK-016, BK-032 awaiting visual approval |
 | 04 | P1 | Design system, database model, technical architecture; then BK-033 rework | TBD | 2026-12-06 | Delivered – awaiting approval |
-| 05 | P1 | Epics and stories, MVP scope, roadmap, testing, content production, specialist review, scalability → G1 + BK-034 | TBD | 2026-12-06 | Delivered – awaiting G1 |
+| 05 | P1 | Epics and stories, MVP scope, roadmap, testing, content production, specialist review, scalability → G1 + BK-034 | TBD | 2026-12-06 | Delivered – G1 scope part approved (D47); BK-034 changes → BK-095 |
+| 06 | P0 | BK-095 layout fixes on the three child screens (user request "sistemi un attimo") | TBD | – | In progress |

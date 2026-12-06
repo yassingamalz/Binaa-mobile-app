@@ -25,7 +25,8 @@ Source: roadmap in `docs/brief.md`. Durations depend on D1 and D5.
 | 02 | BK-009 – BK-013, BK-029 | Delivered |
 | 03 | BK-014 – BK-018, BK-031, BK-032 | Delivered |
 | 04 | BK-019 – BK-021, then BK-033 | Delivered – awaiting approval |
-| 05 | BK-022 – BK-028 → G1, plus BK-034 | Delivered – awaiting G1 |
+| 05 | BK-022 – BK-028 → G1, plus BK-034 | Delivered – G1 scope part approved (D47) |
+| 06 | BK-095 | In progress |
 
 Batches after G1 are planned here once D1–D5 are decided.
 

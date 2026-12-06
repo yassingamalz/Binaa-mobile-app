@@ -1055,7 +1055,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-054, BK-082, D6
 
 ### BK-095 – Child screens: spacing, centring, overlaps, language toggle (BK-034 changes)
-- Phase: P0 · Batch: 06 · Status: To do
+- Phase: P0 · Batch: 06 · Status: In progress
 - Visual: yes
 - Labels: phase:0, type:bug, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want clean spacing and no overlaps on the three screens, so that I can approve them.
