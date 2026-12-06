@@ -87,6 +87,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] `docs/00-vision-scope.md` written in Markdown
   - [ ] Vision, goals, non-goals, users, in/out of scope; reflects D9/D10; no Facebook analysis (D12)
   - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [ ] States the core principle from USER_INPUT.md (2026-12-06): reusable engines (~25) → thousands of exercises by skill, level and individual plan; center monitors home play
 - Depends on: D9, D10, D12
 
 ### BK-010 – Market and competitor analysis
@@ -131,6 +132,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] `docs/04-game-engine-catalog.md` written in Markdown
   - [ ] 25 engines from brief section 5; skills mapped; config parameters (brief section 6); RTL behaviour
   - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [ ] Engine contract makes exercises pure data (skill, level, individual plan) – USER_INPUT.md 2026-12-06
 - Depends on: BK-012, D3
 
 ### BK-014 – User personas
@@ -175,6 +177,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] `docs/08-functional-requirements.md` written in Markdown
   - [ ] Requirements with IDs, traced to brief sections
   - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [ ] Requirements for the center to view and manage statistics of activities played at home and plan progress – USER_INPUT.md 2026-12-06
 - Depends on: BK-016
 
 ### BK-018 – Non-functional requirements
@@ -219,6 +222,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] `docs/12-architecture.md` written in Markdown
   - [ ] Alternatives evaluated (brief section 14); assumptions marked pending D1–D4
   - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [ ] Game engine framework is the central architectural component; results from home devices reach the dashboard (sync per D4) – USER_INPUT.md 2026-12-06
 - Depends on: D1, D2, D3, D4
 
 ### BK-022 – Epics and user stories
@@ -241,6 +245,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] `docs/14-mvp-scope.md` written in Markdown
   - [ ] In/out list; 5 MVP engines to be confirmed by specialists; Gate G1
   - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [ ] MVP includes the loop: specialist assigns → child plays on phone/tablet at home → center sees statistics per skill and plan – USER_INPUT.md 2026-12-06
 - Depends on: BK-022, D6
 
 ### BK-024 – Development roadmap
