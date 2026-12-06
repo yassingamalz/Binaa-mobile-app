@@ -8,11 +8,11 @@ Read this file at the start of every session and follow it.
 - One single **modular** app (decided 2026-12-06, D10). The games are one module, named **تنمية المهارات / Skill Building** (D9). Further modules may follow (e.g. communication with parents). Features depend on the role (child, parent, specialist); the specialist/admin dashboard stays a separate web app (D2).
 - Source brief: `docs/brief-center.md` (center brief, the project objectives) and `docs/brief.md` (project plan). Logo: `assets/brand/logo.jpg`.
 - Core principle: about 25 reusable, data-driven **game engines**; new exercises come from JSON config and content, not new code.
-- **No GitHub access** (company policy). Work in the local folder `benaa-kids/` exactly as if it were the repository. Use **local git** (`git init`, commits) for history. Nothing is pushed anywhere. The user moves each batch to GitHub manually.
+- **No GitHub access** (company policy). Work in the local folder `benaa/` exactly as if it were the repository. Use **local git** (`git init`, commits) for history. Nothing is pushed anywhere. The user moves each batch to GitHub manually.
 
 ## 2. Repository discipline (nothing may be lost)
 
-Treat `benaa-kids/` as the real, production repository from the first minute.
+Treat `benaa/` as the real, production repository from the first minute.
 
 - `git init` in Batch 01; `.gitignore` for Flutter build folders, IDE files, secrets and `out/`.
 - Commit after every completed task (not only at batch end). Never leave work uncommitted at the end of a session.
@@ -76,7 +76,7 @@ Treat `benaa-kids/` as the real, production repository from the first minute.
 ```
 
 Rules for decisions:
-- Start with D1–D10: D1 Backend, D2 Dashboards (Flutter Web or other), D3 Game framework (Flame or plain Flutter), D4 Offline strategy, D5 Team and roles, D6 Clinical owner, D7 Hosting and data protection, D8 Orientation per module/role (see section 9), D9 App and module name (Decided), D10 App structure (Decided).
+- Start with D1–D13 (D11 shared-device role lock, D12 Facebook analysis, D13 repository folder name added 2026-12-06). D1 Backend, D2 Dashboards (Flutter Web or other), D3 Game framework (Flame or plain Flutter), D4 Offline strategy, D5 Team and roles, D6 Clinical owner, D7 Hosting and data protection, D8 Orientation per module/role (see section 9), D9 App and module name (Decided), D10 App structure (Decided).
 - Never mark a decision `Decided` on your own. Write the user's answer word for word, with the date.
 - Work that depends on an open decision is `Blocked`, or proceeds on a written assumption marked **[Assumption – pending Dx]**.
 - New decisions found during work are added as `Open` and listed in the batch report.
@@ -216,4 +216,4 @@ Verify these sizes against current device specs before freezing them in the gold
 
 ## 11. Kickoff prompt (paste in the first session)
 
-> Read CLAUDE.md. You are the orchestrator. Set up the local repository `benaa-kids/` with git, copy the brief to `docs/brief.md` and the logo to `assets/brand/logo.jpg`, then propose the scope of Batch 01 and wait for my OK.
+> Read CLAUDE.md. You are the orchestrator. Set up the local repository `benaa/` with git, copy the brief to `docs/brief.md` and the logo to `assets/brand/logo.jpg`, then propose the scope of Batch 01 and wait for my OK.
