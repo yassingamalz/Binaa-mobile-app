@@ -66,7 +66,9 @@
 | Accounts, invitations, guardian links, specialist case assignment | – | – | W | – |
 | Consent | W own | R own | R | – |
 
-[Suggestion] An admin has no access to clinical data by role. A person who is both admin and specialist holds both roles on one account (FR-ID-04). See proposed decision PD-1.
+> Update 2026-12-06 (D32, decided by the user): the admin **does** see the center's clinical data, read-only, and every access is logged in the audit log (see `docs/11-database-model.md` §12.5). The table above predates D32: wherever an admin column shows "–" for clinical rows, D32 prevails. The original suggestion is kept below for history.
+
+~~[Suggestion] An admin has no access to clinical data by role.~~ A person who is both admin and specialist holds both roles on one account (FR-ID-04). See proposed decision PD-1 → D32.
 
 ---
 
@@ -450,12 +452,14 @@ All BK-017 acceptance criteria: IDs and brief tracing (sections 3–19); markers
 ## 23. Proposed new decisions (for the orchestrator; numbering by the orchestrator)
 
 ### PD-1 – Admin access to clinical data
+- Outcome: became D32, decided 2026-12-06 – option B (admin sees clinical data; every access logged).
 - Question: Should the admin role see children's clinical data (profiles, results, observations), or only accounts, links, consent and content?
 - Options: A) No clinical access by role; a person who needs it also holds the specialist role  B) Admin reads all clinical data of the center
 - Claude recommendation [Suggestion]: A – least privilege (B§13 RBAC, data minimisation).
 - Impact: section 2, FR-AD, BK-020, BK-021 (RLS)
 
 ### PD-2 – Child settings editable by guardians
+- Outcome: became D33, decided 2026-12-06 – option A (comfort settings only).
 - Question: Which child settings may a guardian change at home? (already personas Q6 / NFR Q5; proposed as a decision because it changes permissions)
 - Options: A) Comfort settings only (sound, animation, low-stimulation, high contrast)  B) None – specialist only  C) All settings
 - Claude recommendation [Suggestion]: A.
