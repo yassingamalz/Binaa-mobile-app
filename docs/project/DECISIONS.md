@@ -19,6 +19,10 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D12 | Facebook page analysis | Decided |
 | D13 | Repository folder name | Decided |
 | D14 | Supabase or Firebase | Open |
+| D15 | Engine build strategy | Open |
+| D16 | Numerals in Arabic content | Open |
+| D17 | Content folder layout | Open |
+| D18 | Egyptian Arabic voice-over source | Open |
 
 ### D1 – Backend
 - Status: Decided
@@ -150,3 +154,39 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision:
 - Date decided:
 - Impact: packages/data, BK-020, BK-021, D7
+
+### D15 – Engine build strategy
+- Status: Open
+- Question: Build the 25 engines as ~7 shared code families with presets, or as 25 separate engines? (docs/04-game-engine-catalog.md, Q1)
+- Options: A) ~7 families, most engines are presets  B) 25 separate engines
+- Claude recommendation [Suggestion]: A – less code to maintain for a one-person team (D5); same 25 engines for specialists.
+- User decision:
+- Date decided:
+- Impact: packages/game_engine, packages/engines, roadmap (BK-024)
+
+### D16 – Numerals in Arabic content
+- Status: Open
+- Question: In Arabic, show Western numerals (1 2 3) or Eastern Arabic numerals (١ ٢ ٣)? (catalog Q3)
+- Options: A) Eastern Arabic  B) Western  C) Setting per child, default chosen by the center
+- Claude recommendation [Suggestion]: C – to be confirmed with the clinical owner (D6), since it affects counting and number-recognition activities.
+- User decision:
+- Date decided:
+- Impact: counting and number engines, l10n, content
+
+### D17 – Content folder layout
+- Status: Open
+- Question: How is activity content stored in `content/`? (catalog Q2)
+- Options: A) One full folder per locale (`content/ar/`, `content/en/`)  B) Shared config per activity + per-locale text and audio
+- Claude recommendation [Suggestion]: B – one config per exercise, so ar and en never drift apart.
+- User decision:
+- Date decided:
+- Impact: content/README.md, engine contract, BK-026
+
+### D18 – Egyptian Arabic voice-over source
+- Status: Open
+- Question: Who records the Egyptian Arabic instructions (brief section 12), and is text-to-speech acceptable? (catalog Q6)
+- Options: A) Recorded voice (specialist or voice talent)  B) Text-to-speech  C) TTS for drafts, recorded voice for released content
+- Claude recommendation [Suggestion]: C.
+- User decision:
+- Date decided:
+- Impact: content production (BK-026), all engines with audio
