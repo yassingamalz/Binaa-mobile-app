@@ -1,0 +1,39 @@
+{
+  "@@locale": "ar",
+  "appTitle": "بناء",
+  "@appTitle": {
+    "description": "App name shown on the home screen and in the task switcher (D9)."
+  },
+  "logoSemanticLabel": "شعار مركز بناء",
+  "@logoSemanticLabel": {
+    "description": "Screen-reader label for the Benaa Center logo."
+  },
+  "welcomeMessage": "أهلًا بك! هيا نتعلم ونلعب معًا.",
+  "@welcomeMessage": {
+    "description": "Short welcome line under the app title on the home screen."
+  },
+  "skillBuildingTitle": "تنمية المهارات",
+  "@skillBuildingTitle": {
+    "description": "Name of the games module (D9)."
+  },
+  "skillBuildingSubtitle": "أنشطة وألعاب تعليمية",
+  "@skillBuildingSubtitle": {
+    "description": "One-line description on the Skill Building tile."
+  },
+  "comingSoon": "قريبًا",
+  "@comingSoon": {
+    "description": "Placeholder message shown when a module is not available yet."
+  },
+  "languageLabel": "اللغة",
+  "@languageLabel": {
+    "description": "Label of the language switch."
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Name of the Arabic language, always written in Arabic (endonym)."
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "Name of the English language, always written in English (endonym)."
+  }
+}

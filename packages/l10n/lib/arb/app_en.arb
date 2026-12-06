@@ -1,0 +1,12 @@
+{
+  "@@locale": "en",
+  "appTitle": "Benaa",
+  "logoSemanticLabel": "Benaa Center logo",
+  "welcomeMessage": "Welcome! Let's learn and play together.",
+  "skillBuildingTitle": "Skill Building",
+  "skillBuildingSubtitle": "Learning activities and games",
+  "comingSoon": "Coming soon",
+  "languageLabel": "Language",
+  "languageArabic": "العربية",
+  "languageEnglish": "English"
+}

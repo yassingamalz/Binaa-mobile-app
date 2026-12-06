@@ -1,5 +1,5 @@
 # Shared lint rules; each package includes this file.
-# [Assumption] flutter_lints is added as a dev dependency in each package.
+# flutter_lints is a dev dependency of each package.
 include: package:flutter_lints/flutter.yaml
 
 analyzer:

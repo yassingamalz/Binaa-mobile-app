@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Phase 0/1 have no Dart packages yet: skip the Flutter steps until the first pubspec exists.
+      # Skips the Flutter steps when the repository has no Dart package.
       - name: Detect Dart packages
         id: detect
         run: |
@@ -27,11 +27,14 @@ jobs:
         if: steps.detect.outputs.has_packages == 'true'
         with:
           channel: stable
+          # Pinned so golden files render the same as where they were generated.
+          # Update together with `flutter test --update-goldens`.
+          flutter-version: 3.50.2
           cache: true
 
       - name: Install Melos
         if: steps.detect.outputs.has_packages == 'true'
-        run: dart pub global activate melos
+        run: dart pub global activate melos '^8.10.0'
 
       - name: Bootstrap
         if: steps.detect.outputs.has_packages == 'true'

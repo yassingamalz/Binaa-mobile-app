@@ -21,3 +21,5 @@ google-services.json
 GoogleService-Info.plist
 # Batch packages
 out/
+# Golden test failure output (diff images)
+**/test/**/failures/
