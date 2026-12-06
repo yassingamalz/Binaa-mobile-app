@@ -38,7 +38,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Benaa Center for Children\'s Skill Development';
 
   @override
-  String get welcomeTagline => 'Rehabilitation • Development • Support';
+  String get welcomeTagline => 'We build together';
 
   @override
   String get welcomeTitle => 'Your all-in-one platform';

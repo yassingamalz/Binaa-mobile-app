@@ -32,9 +32,9 @@
   "@welcomeCenterLine": {
     "description": "Welcome screen: line under the logo. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval."
   },
-  "welcomeTagline": "تأهيل • تنمية • دعم",
+  "welcomeTagline": "احنا بنبني مع بعض",
   "@welcomeTagline": {
-    "description": "Welcome screen: tagline with three words separated by bullets. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval."
+    "description": "Welcome screen: tagline under the center line. The center slogan (D35, decided 2026-12-06; center brief section 1). English is a translation (BK-033)."
   },
   "welcomeTitle": "منصتك المتكاملة",
   "@welcomeTitle": {

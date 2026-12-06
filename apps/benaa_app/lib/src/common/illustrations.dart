@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 /// One illustration requested in `docs/project/ASSET_REQUESTS.md`.
 ///
-/// The final PNG goes to [assetPath] (declared in pubspec.yaml). Until the
-/// file exists, [BenaaIllustration] shows a labelled grey placeholder with
-/// the request ID and the file name (D25; placeholders never ship).
+/// The PNG lives at [assetPath] (declared in pubspec.yaml). All BK-033
+/// assets are delivered (AR-003 – AR-006); if a file is ever missing,
+/// [BenaaIllustration] falls back to a labelled grey placeholder with the
+/// request ID and the file name (D25; placeholders never ship).
 @immutable
 class IllustrationSpec {
   const IllustrationSpec({
@@ -33,19 +34,20 @@ class IllustrationSpec {
   String get placeholderLabel => '$requestId\n$fileName';
 }
 
-/// Catalogue of the BK-032 illustrations (AR-003 – AR-006).
+/// Catalogue of the illustrations of the welcome and child screens
+/// (AR-003 – AR-006, integrated 2026-12-06).
 abstract final class BenaaIllustrations {
   static const String _scenes = 'assets/illustrations/scenes';
   static const String _characters = 'assets/illustrations/characters';
   static const String _worlds = 'assets/illustrations/worlds';
   static const String _decor = 'assets/illustrations/decor';
 
-  // AR-003 – 1600 x 1200.
+  // AR-003 – delivered 1448 x 1086 (painted wave corners removed, D38).
   static const welcomeHero = IllustrationSpec(
     requestId: 'AR-003',
     directory: _scenes,
     fileName: 'welcome_hero.png',
-    aspectRatio: 4 / 3,
+    aspectRatio: 1448 / 1086,
   );
 
   // AR-004 – 1024 x 1024, transparent.
@@ -83,6 +85,7 @@ abstract final class BenaaIllustrations {
   );
 
   // AR-006 – decorations (no placeholder: purely decorative).
+  // deco_plants_corner 1024 x 1024, deco_hills 2172 x 724.
   static const decoPlantsCorner = IllustrationSpec(
     requestId: 'AR-006',
     directory: _decor,
@@ -93,14 +96,12 @@ abstract final class BenaaIllustrations {
     requestId: 'AR-006',
     directory: _decor,
     fileName: 'deco_hills.png',
-    aspectRatio: 4,
+    aspectRatio: 2172 / 724,
   );
 }
 
-/// Shows the final PNG of [spec] when it is bundled; otherwise (file still
-/// missing, or while loading) a labelled placeholder of the same aspect
-/// ratio. Dropping the PNG at [IllustrationSpec.assetPath] replaces the
-/// placeholder without code changes.
+/// Shows the PNG of [spec]; while it loads (or if the file were missing) a
+/// labelled placeholder of the same aspect ratio.
 class BenaaIllustration extends StatelessWidget {
   const BenaaIllustration(
     this.spec, {
@@ -111,6 +112,9 @@ class BenaaIllustration extends StatelessWidget {
     this.mirrorInLtr = false,
     this.showPlaceholder = true,
     this.circle = false,
+    this.flipX = false,
+    this.fit = BoxFit.contain,
+    this.alignment = Alignment.center,
   });
 
   final IllustrationSpec spec;
@@ -130,6 +134,17 @@ class BenaaIllustration extends StatelessWidget {
   /// Clip to a circle (avatars).
   final bool circle;
 
+  /// Always flip the image horizontally (e.g. a corner decoration used in
+  /// the opposite corner).
+  final bool flipX;
+
+  /// How the image fills the box. With [BoxFit.cover] give both [width]
+  /// and [height]; the aspect ratio of [spec] is then not enforced.
+  final BoxFit fit;
+
+  /// Alignment of the image inside the box (useful with [BoxFit.cover]).
+  final Alignment alignment;
+
   @override
   Widget build(BuildContext context) {
     final placeholder = showPlaceholder
@@ -138,13 +153,14 @@ class BenaaIllustration extends StatelessWidget {
     final ltr = Directionality.of(context) == TextDirection.ltr;
     Widget image = Image.asset(
       spec.assetPath,
-      fit: BoxFit.contain,
+      fit: fit,
+      alignment: alignment,
       excludeFromSemantics: true,
       frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
         if (frame == null && !wasSynchronouslyLoaded) return placeholder;
         // Only the real image is mirrored; the placeholder label stays
         // readable.
-        return mirrorInLtr && ltr
+        return flipX != (mirrorInLtr && ltr)
             ? Transform.flip(flipX: true, child: child)
             : child;
       },
@@ -154,7 +170,9 @@ class BenaaIllustration extends StatelessWidget {
     Widget result = SizedBox(
       width: width,
       height: height,
-      child: AspectRatio(aspectRatio: spec.aspectRatio, child: image),
+      child: fit == BoxFit.cover
+          ? image
+          : AspectRatio(aspectRatio: spec.aspectRatio, child: image),
     );
     result = semanticLabel == null
         ? ExcludeSemantics(child: result)
@@ -176,10 +194,11 @@ class IllustrationPlaceholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = BenaaTokens.of(context);
     return DecoratedBox(
       key: ValueKey('placeholder:${spec.fileName}'),
       decoration: BoxDecoration(
-        color: BenaaColors.placeholder,
+        color: tokens.placeholder,
         shape: circle ? BoxShape.circle : BoxShape.rectangle,
         borderRadius: circle ? null : BorderRadius.circular(BenaaRadius.md),
       ),
@@ -194,7 +213,7 @@ class IllustrationPlaceholder extends StatelessWidget {
               // Identifier: always LTR, whatever the app language.
               textDirection: TextDirection.ltr,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: BenaaColors.onPlaceholder,
+                color: tokens.onPlaceholder,
                 fontWeight: FontWeight.w600,
               ),
             ),

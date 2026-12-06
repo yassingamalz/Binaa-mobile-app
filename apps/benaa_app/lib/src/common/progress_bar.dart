@@ -2,12 +2,14 @@ import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Rounded progress bar that fills from the start side (right in Arabic,
-/// left in English).
+/// left in English). Colours from [BenaaTokens] (follows the comfort
+/// modes).
 class BenaaProgressBar extends StatelessWidget {
   const BenaaProgressBar({
     super.key,
     required this.value,
     required this.semanticsValue,
+    this.height = BenaaSizes.progressBarHeight,
   });
 
   /// Progress between 0 and 1.
@@ -16,15 +18,18 @@ class BenaaProgressBar extends StatelessWidget {
   /// Screen-reader text, e.g. "Stage progress 65 percent".
   final String semanticsValue;
 
+  final double height;
+
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(BenaaRadius.sm);
+    final tokens = BenaaTokens.of(context);
+    final radius = BorderRadius.circular(height / 2);
     return Semantics(
       value: semanticsValue,
       child: Container(
-        height: BenaaSizes.progressBarHeight,
+        height: height,
         decoration: BoxDecoration(
-          color: BenaaColors.progressTrack,
+          color: tokens.progressTrack,
           borderRadius: radius,
         ),
         alignment: AlignmentDirectional.centerStart,
@@ -34,7 +39,7 @@ class BenaaProgressBar extends StatelessWidget {
           heightFactor: 1,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: BenaaColors.progress,
+              color: tokens.progress,
               borderRadius: radius,
             ),
           ),

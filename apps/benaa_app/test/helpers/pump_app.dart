@@ -1,4 +1,5 @@
 import 'package:benaa_app/src/app.dart';
+import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,16 +31,21 @@ void setDevice(
   addTearDown(tester.view.reset);
 }
 
-/// Pumps the app in [locale] on [startScreen] and waits until every image
-/// has loaded (logo) or failed (illustrations not delivered yet, which then
-/// show their labelled placeholders).
+/// Pumps the app in [locale] on [startScreen] (in [themeMode]) and waits
+/// until every image (logo, illustrations) has been decoded, so goldens
+/// show the real assets.
 Future<void> pumpBenaaApp(
   WidgetTester tester,
   Locale locale, {
   BenaaStartScreen startScreen = BenaaStartScreen.welcome,
+  BenaaThemeMode themeMode = BenaaThemeMode.standard,
 }) async {
   await tester.pumpWidget(
-    BenaaApp(initialLocale: locale, startScreen: startScreen),
+    BenaaApp(
+      initialLocale: locale,
+      startScreen: startScreen,
+      themeMode: themeMode,
+    ),
   );
   await tester.runAsync(() async {
     for (final element in find.byType(Image).evaluate()) {

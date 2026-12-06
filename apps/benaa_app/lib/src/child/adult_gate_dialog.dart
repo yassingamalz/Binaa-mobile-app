@@ -14,7 +14,7 @@ Future<void> showAdultGatePlaceholder(BuildContext context) {
       final l10n = AppLocalizations.of(context);
       return AlertDialog(
         key: const Key('adultGateDialog'),
-        icon: const Icon(Icons.lock_rounded, color: BenaaColors.primary),
+        icon: Icon(Icons.lock_rounded, color: BenaaTokens.of(context).primary),
         title: Text(l10n.adultGateTitle),
         content: SingleChildScrollView(
           child: Column(

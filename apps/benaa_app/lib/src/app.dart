@@ -16,13 +16,14 @@ enum BenaaStartScreen { welcome, childHome, skillsWorld }
 /// welcome screen and in the settings placeholder. The choice is kept in
 /// memory only (no persistence yet).
 ///
-/// Flow (BK-032): Welcome → Get started → child home (demo data) ↔ skills
+/// Flow (BK-032, BK-033): Welcome → Get started → child home (demo data) ↔ skills
 /// world via the navigation rail.
 class BenaaApp extends StatefulWidget {
   const BenaaApp({
     super.key,
     this.initialLocale = benaaDefaultLocale,
     this.startScreen = BenaaStartScreen.welcome,
+    this.themeMode = BenaaThemeMode.standard,
   });
 
   /// Locale used at start-up. Tests pass a locale here.
@@ -30,6 +31,10 @@ class BenaaApp extends StatefulWidget {
 
   /// Screen shown at start-up. Tests use it for the child screens.
   final BenaaStartScreen startScreen;
+
+  /// Visual mode (standard, low stimulation, high contrast). The comfort
+  /// settings (D33) set it once they exist; tests pass it directly.
+  final BenaaThemeMode themeMode;
 
   @override
   State<BenaaApp> createState() => _BenaaAppState();
@@ -48,7 +53,7 @@ class _BenaaAppState extends State<BenaaApp> {
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: BenaaTheme.light(),
+      theme: BenaaTheme.forMode(widget.themeMode),
       locale: _locale,
       supportedLocales: benaaSupportedLocales,
       localizationsDelegates: benaaLocalizationsDelegates,

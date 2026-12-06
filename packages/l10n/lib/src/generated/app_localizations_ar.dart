@@ -37,7 +37,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeCenterLine => 'مركز بناء لتنمية مهارات الأطفال';
 
   @override
-  String get welcomeTagline => 'تأهيل • تنمية • دعم';
+  String get welcomeTagline => 'احنا بنبني مع بعض';
 
   @override
   String get welcomeTitle => 'منصتك المتكاملة';

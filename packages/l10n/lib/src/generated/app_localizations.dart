@@ -145,10 +145,10 @@ abstract class AppLocalizations {
   /// **'مركز بناء لتنمية مهارات الأطفال'**
   String get welcomeCenterLine;
 
-  /// Welcome screen: tagline with three words separated by bullets. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval.
+  /// Welcome screen: tagline under the center line. The center slogan (D35, decided 2026-12-06; center brief section 1). English is a translation (BK-033).
   ///
   /// In ar, this message translates to:
-  /// **'تأهيل • تنمية • دعم'**
+  /// **'احنا بنبني مع بعض'**
   String get welcomeTagline;
 
   /// Welcome screen: main title. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval.

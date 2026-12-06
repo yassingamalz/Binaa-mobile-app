@@ -14,28 +14,40 @@ enum ChildDestination {
   settings,
 }
 
-/// Vertical navigation rail of the child screens. Placed first in a [Row],
-/// so it sits on the start side: right in Arabic, left in English.
+/// Vertical navigation rail of the child screens (references BK-032_03 and
+/// _05): white panel with rounded corners on the content side, the logo on
+/// top and six destinations.
+///
+/// D34: the rail is on the LEFT in both languages, as in the references;
+/// [ChildShell] places it. Labels still use the app language.
 class ChildNavRail extends StatelessWidget {
   const ChildNavRail({
     super.key,
     required this.selected,
     required this.onSelected,
+    required this.width,
     required this.compact,
+    this.padding = EdgeInsets.zero,
   });
 
   final ChildDestination selected;
   final ValueChanged<ChildDestination> onSelected;
 
-  /// Phones (short side < 600): narrower rail.
+  /// Width of the panel (without [padding]).
+  final double width;
+
+  /// Phones (short side < 600): smaller items, no logo when short.
   final bool compact;
+
+  /// Safe-area padding applied inside the panel (status bar, notch).
+  final EdgeInsets padding;
 
   static IconData _icon(ChildDestination d) => switch (d) {
     ChildDestination.home => Icons.home_rounded,
     ChildDestination.skills => Icons.sports_esports_rounded,
     ChildDestination.progress => Icons.bar_chart_rounded,
     ChildDestination.achievements => Icons.emoji_events_rounded,
-    ChildDestination.rewards => Icons.redeem_rounded,
+    ChildDestination.rewards => Icons.work_rounded,
     ChildDestination.settings => Icons.settings_rounded,
   };
 
@@ -52,21 +64,38 @@ class ChildNavRail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final width = compact ? BenaaSizes.railWidthCompact : BenaaSizes.railWidth;
+    final tokens = BenaaTokens.of(context);
+    const radius = Radius.circular(BenaaRadius.xl);
     return Container(
       key: const Key('childNavRail'),
-      width: width,
-      decoration: const BoxDecoration(
-        color: BenaaColors.white,
-        borderRadius: BorderRadiusDirectional.horizontal(
-          end: Radius.circular(BenaaRadius.lg),
+      width: width + padding.left,
+      padding: padding,
+      decoration: BoxDecoration(
+        color: tokens.surfaceCard,
+        // Rounded on the content side (the rail is always on the left).
+        borderRadius: const BorderRadius.only(
+          topRight: radius,
+          bottomRight: radius,
         ),
-        boxShadow: BenaaShadows.soft,
+        border: tokens.mode == BenaaThemeMode.highContrast
+            ? Border(
+                right: BorderSide(
+                  color: tokens.outline,
+                  width: tokens.outlineWidth,
+                ),
+              )
+            : null,
+        boxShadow: tokens.cardShadow,
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final showLogo = constraints.maxHeight >= 520;
-          final itemHeight = compact ? BenaaSizes.minTouchTarget : 72.0;
+          final itemHeight = compact ? 56.0 : 88.0;
+          final logoHeight = compact ? 64.0 : (width * 0.86).clamp(72, 112);
+          final needed =
+              ChildDestination.values.length * (itemHeight + BenaaSpacing.xs) +
+              logoHeight +
+              BenaaSpacing.lg;
+          final showLogo = constraints.maxHeight >= needed;
           return SingleChildScrollView(
             padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.sm),
             child: ConstrainedBox(
@@ -76,17 +105,18 @@ class ChildNavRail extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  if (showLogo) BenaaLogo(size: width - 2 * BenaaSpacing.md),
+                  if (showLogo) BenaaLogo(height: logoHeight.toDouble()),
                   for (final d in ChildDestination.values)
                     _RailItem(
                       key: Key('nav_${d.name}'),
                       icon: _icon(d),
                       label: _label(l10n, d),
                       selected: d == selected,
-                      minHeight: itemHeight,
+                      height: itemHeight,
                       compact: compact,
-                      adultOnly: d == ChildDestination.settings,
-                      adultOnlyLabel: l10n.adultOnlyLabel,
+                      hint: d == ChildDestination.settings
+                          ? l10n.adultOnlyLabel
+                          : null,
                       onTap: () => onSelected(d),
                     ),
                 ],
@@ -105,88 +135,70 @@ class _RailItem extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.selected,
-    required this.minHeight,
+    required this.height,
     required this.compact,
-    required this.adultOnly,
-    required this.adultOnlyLabel,
+    required this.hint,
     required this.onTap,
   });
 
   final IconData icon;
   final String label;
   final bool selected;
-  final double minHeight;
+  final double height;
   final bool compact;
-  final bool adultOnly;
-  final String adultOnlyLabel;
+
+  /// Screen-reader hint (settings: grown-ups only, D11).
+  final String? hint;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final foreground = selected ? BenaaColors.white : BenaaColors.primaryDark;
+    final tokens = BenaaTokens.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final labelStyle = (compact ? textTheme.labelSmall : textTheme.labelMedium)
-        ?.copyWith(
-          color: selected ? BenaaColors.white : BenaaColors.ink,
-          fontWeight: FontWeight.w700,
-        );
-    Widget iconWidget = Icon(icon, color: foreground, size: compact ? 22 : 28);
-    if (adultOnly) {
-      // Small lock: settings are behind the adult gate (D11).
-      iconWidget = Stack(
-        clipBehavior: Clip.none,
-        children: [
-          iconWidget,
-          PositionedDirectional(
-            end: -6,
-            bottom: -4,
-            child: Icon(
-              Icons.lock_rounded,
-              size: 14,
-              color: selected ? BenaaColors.white : BenaaColors.tertiary,
-            ),
-          ),
-        ],
-      );
-    }
+    final foreground = selected ? tokens.onPrimary : tokens.primary;
+    final labelStyle = textTheme.labelLarge?.copyWith(
+      fontSize: compact ? BenaaTypeScale.childMinimum : 17,
+      color: selected ? tokens.onPrimary : tokens.ink,
+      fontWeight: BenaaFonts.bold,
+    );
+    final radius = BorderRadius.circular(
+      compact ? BenaaRadius.md : BenaaRadius.md + 4,
+    );
     return Semantics(
       selected: selected,
       button: true,
-      hint: adultOnly ? adultOnlyLabel : null,
+      hint: hint,
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: BenaaSpacing.sm,
+        padding: EdgeInsets.symmetric(
+          horizontal: compact ? BenaaSpacing.xs : BenaaSpacing.sm + 2,
           vertical: BenaaSpacing.xxs,
         ),
         child: Material(
           type: MaterialType.transparency,
           child: Ink(
-            decoration: BoxDecoration(
-              gradient: selected ? BenaaGradients.primaryButton : null,
-              borderRadius: BorderRadius.circular(BenaaRadius.md),
-            ),
+            decoration: selected
+                ? tokens.primaryButtonDecoration(radius: radius.topLeft.x)
+                : BoxDecoration(borderRadius: radius),
             child: InkWell(
               onTap: onTap,
-              borderRadius: BorderRadius.circular(BenaaRadius.md),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: minHeight,
-                  minWidth: double.infinity,
-                ),
+              borderRadius: radius,
+              child: SizedBox(
+                height: height,
+                width: double.infinity,
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    vertical: compact ? BenaaSpacing.xxs : BenaaSpacing.xs,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: BenaaSpacing.xs,
                     horizontal: BenaaSpacing.xxs,
                   ),
                   child: Column(
-                    mainAxisSize: MainAxisSize.min,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      iconWidget,
-                      if (!compact) const SizedBox(height: BenaaSpacing.xxs),
-                      FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(label, style: labelStyle, maxLines: 1),
+                      Icon(icon, color: foreground, size: compact ? 24 : 40),
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(label, style: labelStyle, maxLines: 1),
+                        ),
                       ),
                     ],
                   ),
