@@ -1,0 +1,32 @@
+# Root workspace for the Benaa monorepo, managed with Melos (pub workspaces).
+# [Assumption] Melos 7 style: configuration lives under the `melos:` key.
+# When the first package is created (Phase 2), add it to `workspace:` and add
+# `resolution: workspace` to that package's pubspec.yaml.
+name: benaa_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+# workspace:
+#   - apps/benaa_app
+#   - packages/design_system
+#   - packages/l10n
+
+dev_dependencies:
+  melos: ^7.0.0
+
+melos:
+  scripts:
+    format:check:
+      run: melos exec -- dart format --output=none --set-exit-if-changed .
+      description: Check formatting in every package.
+    analyze:
+      run: melos exec -- flutter analyze --fatal-infos
+      description: Static analysis in every package.
+    test:
+      run: melos exec --dir-exists=test -- flutter test
+      description: Unit, widget and golden tests in every package that has tests.
+    goldens:update:
+      run: melos exec --dir-exists=test -- flutter test --update-goldens
+      description: Regenerate golden files (screenshots, CLAUDE.md section 6).

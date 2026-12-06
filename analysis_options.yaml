@@ -1,0 +1,11 @@
+# Shared lint rules; each package includes this file.
+# [Assumption] flutter_lints is added as a dev dependency in each package.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
