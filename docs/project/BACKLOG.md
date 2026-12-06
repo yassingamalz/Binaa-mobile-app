@@ -211,6 +211,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] `docs/11-database-model.md` written in Markdown
   - [ ] Entities, relations, multi-tenant readiness, data minimisation
   - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [ ] Every result records its source (game data, specialist observation, parent report) – from BK-012 open question 7
 - Depends on: D1, D7
 
 ### BK-021 – Technical architecture
