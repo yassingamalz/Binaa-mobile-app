@@ -1,0 +1,39 @@
+# Supabase CLI configuration for local development (BK-036).
+# Minimal on purpose: only what the local stack needs. Values are the CLI defaults
+# unless noted. No secrets here (NFR-SEC-10); keys live in the CLI's own state.
+# [Unverified] Key names follow the Supabase CLI config format as known on 2026-12-06;
+# check with `supabase init` output of the CLI version you install.
+
+project_id = "benaa"
+
+[api]
+enabled = true
+port = 54321
+# Only `public` is exposed. Helper functions and staff_pins live in `private` (docs/11 §11).
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 16
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+# Sign-up only by invitation (FR-ID-01, BK-040).
+enable_signup = false
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[studio]
+enabled = false
+
+[analytics]
+enabled = false

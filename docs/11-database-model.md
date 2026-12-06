@@ -1,5 +1,7 @@
 # 11 – Database model
 
+> **Update 2026-12-06 (BK-036, Batch 07):** the runnable schema is in `backend/supabase/migrations/` and wins where it differs from this document: review states `draft, in_review, changes_requested, approved, published, retired` (assignable only when `published`, D48); `result_events.recorded_by` (D40, not null, falls back to the uploader); `admin_note` moved to the admin-only table `child_admin_notes`; `latest_approved_version` renamed `latest_published_version`; staff PIN hashes in `private.staff_pins` (D42); admin clinical reads with a purpose list (D41).
+
 - Backlog: BK-020 · Phase 1 · Batch 04 · Visual: no
 - Product: **Benaa – بناء** (D9). One modular Flutter app (D10) plus a Flutter Web dashboard (D2). Backend is Supabase (D1, D14).
 - Sources: `docs/project/DECISIONS.md` (D1, D4, D7, D11, D14, D16–D19, D22, D24, D26–D28, D32, D33), `docs/project/USER_INPUT.md` (the center sees and controls home-play statistics and plans), `docs/03-skill-taxonomy.md` (TAX), `docs/04-game-engine-catalog.md` (CAT, engine contract §2, result events §2.5, home monitoring §3), `docs/08-functional-requirements.md` (FR), `docs/09-non-functional-requirements.md` (NFR).
