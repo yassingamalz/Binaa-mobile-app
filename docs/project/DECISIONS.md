@@ -43,6 +43,13 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D36 | Provisional transparent logo | Decided |
 | D37 | Batch 04 scope | Decided |
 | D38 | Wave corners in the welcome hero | Decided |
+| D39 | Tech stack libraries (state, routing, local DB) | Open |
+| D40 | Shared tablet: who may upload queued events | Open |
+| D41 | Purpose required for admin clinical reads | Open |
+| D42 | Where the specialist PIN hash is stored | Open |
+| D43 | Digits on child screens | Open |
+| D44 | English tagline | Open |
+| D45 | Arrows, page dots and English mirroring on child screens | Open |
 
 ### D1 – Backend
 - Status: Decided
@@ -316,8 +323,8 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 ### D30 – Store category
 - Status: Open
 - Question: List the app in Apple's Kids Category / Google Play "designed for children", or as a general app with a protected child mode? (from BK-018 Q2) It changes which store rules apply (analytics, ads, links, parental gates).
-- Options: A) Kids / Families listing  B) General listing with child mode
-- Claude recommendation [Suggestion]: none yet – to be checked against the current store policies in BK-021 and with D7.
+- Options (BK-021, docs/12-architecture.md, store policy pages read 2026-12-06): A) Kids Category / Play children-only listing  B) General listing with a protected child mode (Apple 2.3.8 and 5.1.4 / Play Families policy may still apply)  C) Private / unlisted distribution for the pilot (rules [Unverified])
+- Claude recommendation [Suggestion]: build to the rules of option A whatever the listing; C for the pilot; choose A or B after the D7 legal check.
 - User decision:
 - Date decided:
 - Impact: BK-021, D31, store release
@@ -325,8 +332,8 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 ### D31 – Crash reporting tool
 - Status: Open
 - Question: Which crash/error reporting can be used without child data or third-party analytics? (from BK-018 Q4)
-- Options: A) A privacy-compatible crash tool, configured without personal data  B) Supabase logs only  C) None in child mode
-- Claude recommendation [Suggestion]: decide in BK-021 after checking options against D30 and D7.
+- Options (BK-021): A) Own error records in Supabase (client_errors table via the same queue; Dart errors only, no native crashes)  B) Self-hosted Sentry/GlitchTip (native crashes; one more server to run)  C) Hosted service (Sentry SaaS / Crashlytics; conflicts with NFR-PRIV-05, risky under Kids/Families rules)
+- Claude recommendation [Suggestion]: A for MVP and pilot, plus the store consoles' crash reports [Unverified]; review B after the pilot.
 - User decision:
 - Date decided:
 - Impact: BK-021, NFR-REL
@@ -390,3 +397,66 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision: "Le taglio via (Recommended)"
 - Date decided: 2026-12-06
 - Impact: BK-033 (welcome_hero.png)
+
+### D39 – Tech stack libraries
+- Status: Open
+- Question: Accept Riverpod (state), go_router (routing) and drift + SQLCipher (encrypted local queue) as an ADR? (BK-021)
+- Options: A) Accept  B) Alternatives (e.g. Bloc, Isar)
+- Claude recommendation [Suggestion]: A.
+- User decision:
+- Date decided:
+- Impact: Phase 2 code, ADR
+
+### D40 – Shared tablet: who may upload queued events
+- Status: Open
+- Question: On a shared center tablet, may specialist B upload events that specialist A recorded offline, or only A? (BK-021 Q3)
+- Options: A) Any specialist assigned to the child  B) Only the specialist who recorded them
+- Claude recommendation [Suggestion]: A, with the recorder kept on each event.
+- User decision:
+- Date decided:
+- Impact: BK-020 RLS, sync
+
+### D41 – Purpose required for admin clinical reads
+- Status: Open
+- Question: Must the admin state a purpose each time they open clinical data (D32)? (BK-020 Q2)
+- Options: A) Choose from a list, with "other + text"  B) Free text  C) No purpose
+- Claude recommendation [Suggestion]: A.
+- User decision:
+- Date decided:
+- Impact: BK-020, dashboard
+
+### D42 – Where the specialist PIN hash is stored
+- Status: Open
+- Question: Specialist PIN for shared tablets: hash stored on the server, or on the device only? (BK-020 Q3)
+- Options: A) Server  B) Device only
+- Claude recommendation [Suggestion]: A.
+- User decision:
+- Date decided:
+- Impact: BK-020, BK-021
+
+### D43 – Digits on child screens
+- Status: Open
+- Question: Arabic-Indic digits (١٢٣) or Western digits (123) in Arabic? The references use Western. (BK-019 Q3)
+- Options: A) Western  B) Arabic-Indic
+- Claude recommendation [Suggestion]: none – the center knows what children learn at school.
+- User decision:
+- Date decided:
+- Impact: l10n, BK-033
+
+### D44 – English tagline
+- Status: Open
+- Question: English for «احنا بنبني مع بعض» (D35). Proposed: "We build together".
+- Options: A) "We build together"  B) Other text
+- User decision:
+- Date decided:
+- Impact: ARB welcomeTagline
+
+### D45 – Arrows, page dots and English mirroring on child screens
+- Status: Open
+- Question: BK-033 keeps arrows pointing right and the current page dot on the left in Arabic, as in the references; the English welcome screen is mirrored (hero on the right). Keep?
+- Options: A) Keep as built  B) Arabic convention (arrows left, dot on the right)  C) English keeps the reference geometry too
+- User decision:
+- Date decided:
+- Impact: BK-033
+
+> Note 2026-12-06: BK-020 also raised legal questions (consent of one or all guardians, effect of consent withdrawal, minimum child record fields, hosting per center). They belong to D7 and are listed in docs/11-database-model.md.

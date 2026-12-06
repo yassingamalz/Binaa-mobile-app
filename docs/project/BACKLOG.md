@@ -192,7 +192,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D4, D7, D11
 
 ### BK-019 – UX/UI design system
-- Phase: P1 · Batch: 04 · Status: To do
+- Phase: P1 · Batch: 04 · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:1, type:docs
 - Story: As a designer, I want a design system from the logo palette, so that the app looks consistent.
@@ -203,7 +203,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: AR-001
 
 ### BK-020 – Database model
-- Phase: P1 · Batch: 04 · Status: To do
+- Phase: P1 · Batch: 04 · Status: Done
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As a developer, I want a data model, so that per-skill progress and plans are stored correctly.
@@ -215,7 +215,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D1, D7
 
 ### BK-021 – Technical architecture
-- Phase: P1 · Batch: 04 · Status: To do
+- Phase: P1 · Batch: 04 · Status: Done
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As a developer, I want a technical architecture, so that the code stays modular.
@@ -353,7 +353,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-029, AR-001, AR-003 – AR-006
 
 ### BK-033 – Rework welcome, child home and skills world (BK-032 changes)
-- Phase: P0 · Batch: TBD · Status: Blocked – waiting for AR-001 (transparent logo); AR-003 – AR-006 received and integrated 2026-12-06
+- Phase: P0 · Batch: 04 · Status: Awaiting visual approval (logo: provisional transparent version per D36; AR-001 still open)
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want the three screens to match my references with the real logo and illustrations, so that I can approve them.

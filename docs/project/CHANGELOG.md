@@ -1,5 +1,12 @@
 # Changelog
 
+## Batch 04 – Design system, database model, architecture; screens rework
+- Design system (BK-019): brand tokens re-sampled from the logo, standard / low-stimulation / high-contrast token sets with contrast checks, docs/10-design-system.md, final asset-style.md proposal, 40 specimen goldens.
+- Database model (BK-020): docs/11-database-model.md, ~36 core tables with RLS; SQL runs on PostgreSQL 16 with Supabase stubs, RLS smoke test.
+- Technical architecture (BK-021): docs/12-architecture.md, 6 diagrams, options for D30/D31.
+- Screens rework (BK-033): welcome, child home, skills world rebuilt to the references with the real illustrations, provisional transparent logo, D34 order, D35 tagline; 44 goldens; BK-032 tests and goldens removed (commit c9caaa6).
+- Assets AR-003 – AR-006 integrated; hero corner waves removed (D38). Decisions recorded: D36–D38. FR doc aligned with D32/D33.
+
 ## Batch 03 – Discovery docs (part 2) and screens from the user's references
 - Docs: 05-personas (10 proto-personas), 06-user-journeys (10 journeys), 07-sitemap (35 routes, 6 diagrams), 08-functional-requirements (143 FR), 09-non-functional-requirements (95 NFR), 20-prd-review.
 - App: welcome, child home and skills world rebuilt from the user's ChatGPT references (RTL-correct, D22/D23 applied), illustration placeholders AR-003 – AR-006; 40 goldens; 59 tests pass. The BK-029 home was removed (deletion is in commit c2871a0 by mistake).
