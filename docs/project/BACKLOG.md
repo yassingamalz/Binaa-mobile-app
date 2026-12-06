@@ -136,59 +136,59 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-012, D3
 
 ### BK-014 – User personas
-- Phase: P1 · Batch: 03 · Status: In progress
+- Phase: P1 · Batch: 03 · Status: Done
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the team, I want personas, so that design decisions focus on real needs.
 - Acceptance criteria:
-  - [ ] `docs/05-personas.md` written in Markdown
-  - [ ] Child (several profiles), parent, specialist, admin; fictional data only
-  - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [x] `docs/05-personas.md` written in Markdown
+  - [x] Child (several profiles), parent, specialist, admin; fictional data only
+  - [x] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
 - Depends on: BK-009
 
 ### BK-015 – User journeys
-- Phase: P1 · Batch: 03 · Status: In progress
+- Phase: P1 · Batch: 03 · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:1, type:docs
 - Story: As the team, I want user journeys, so that the main flows are clear before design.
 - Acceptance criteria:
-  - [ ] `docs/06-user-journeys.md` written in Markdown
-  - [ ] Includes the brief section 8 workflow; center and home use
-  - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [x] `docs/06-user-journeys.md` written in Markdown
+  - [x] Includes the brief section 8 workflow; center and home use
+  - [x] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
 - Depends on: BK-014
 
 ### BK-016 – Application sitemap
-- Phase: P1 · Batch: 03 · Status: In progress
+- Phase: P1 · Batch: 03 · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:1, type:docs
 - Story: As the team, I want a sitemap of the Benaa app and dashboard, so that navigation is defined.
 - Acceptance criteria:
-  - [ ] `docs/07-sitemap.md` written in Markdown
-  - [ ] Single modular app (D10) with Skill Building module and roles; dashboard; diagram
-  - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [x] `docs/07-sitemap.md` written in Markdown
+  - [x] Single modular app (D10) with Skill Building module and roles; dashboard; diagram
+  - [x] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
 - Depends on: D10, D11
 
 ### BK-017 – Functional requirements
-- Phase: P1 · Batch: 03 · Status: In progress
+- Phase: P1 · Batch: 03 · Status: Done
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the team, I want numbered functional requirements, so that features are testable.
 - Acceptance criteria:
-  - [ ] `docs/08-functional-requirements.md` written in Markdown
-  - [ ] Requirements with IDs, traced to brief sections
-  - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
-  - [ ] Requirements for the center to view and manage statistics of activities played at home and plan progress – USER_INPUT.md 2026-12-06
+  - [x] `docs/08-functional-requirements.md` written in Markdown
+  - [x] Requirements with IDs, traced to brief sections
+  - [x] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [x] Requirements for the center to view and manage statistics of activities played at home and plan progress – USER_INPUT.md 2026-12-06
 - Depends on: BK-016
 
 ### BK-018 – Non-functional requirements
-- Phase: P1 · Batch: 03 · Status: In progress
+- Phase: P1 · Batch: 03 · Status: Done
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the team, I want non-functional requirements, so that quality, privacy and accessibility are measurable.
 - Acceptance criteria:
-  - [ ] `docs/09-non-functional-requirements.md` written in Markdown
-  - [ ] Accessibility, RTL, performance, offline, privacy (brief section 13), devices
-  - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [x] `docs/09-non-functional-requirements.md` written in Markdown
+  - [x] Accessibility, RTL, performance, offline, privacy (brief section 13), devices
+  - [x] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
 - Depends on: D4, D7, D11
 
 ### BK-019 – UX/UI design system
@@ -307,7 +307,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 ## Proposed, not yet scheduled
 
 ### BK-029 – Starter Flutter app for Gate G0
-- Phase: P0 · Batch: 02 · Status: Blocked – visual not approved (2026-12-06), changes in BK-032
+- Phase: P0 · Batch: 02 · Status: Done – technical scope (CI, l10n, goldens); its home screen was replaced by BK-032 (visual not approved 2026-12-06)
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, lang:ar, lang:en
 - Story: As the team, I want a minimal Benaa app with Arabic and English and one golden test, so that CI can go green and Gate G0 can close.
@@ -327,27 +327,27 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D10, BK-023
 
 ### BK-031 – Critical review of the ChatGPT PRD
-- Phase: P1 · Batch: 03 · Status: In progress
+- Phase: P1 · Batch: 03 · Status: Done
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the product owner, I want the PRD proposal reviewed against our decisions and docs, so that I keep the good ideas and avoid scope I cannot deliver.
 - Acceptance criteria:
-  - [ ] `docs/20-prd-review.md`: what to adopt, adapt, defer, drop; conflicts with D1, D5, D9–D19 and Batch 02 docs
-  - [ ] Screen inventory consolidated as input for BK-016 (sitemap)
-  - [ ] Own proposals marked [Suggestion]
+  - [x] `docs/20-prd-review.md`: what to adopt, adapt, defer, drop; conflicts with D1, D5, D9–D19 and Batch 02 docs
+  - [x] Screen inventory consolidated as input for BK-016 (sitemap)
+  - [x] Own proposals marked [Suggestion]
 - Depends on: D20
 
 ### BK-032 – Welcome, child home and skills world from the user's references
-- Phase: P0 · Batch: 03 · Status: In progress
+- Phase: P0 · Batch: 03 · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want the home screen to follow my visual reference, so that the app looks the way the center wants.
 - Origin: BK-029 screenshots not approved on 2026-12-06; user: "Ti passo io il reference da chatgpt"
 - Acceptance criteria:
-  - [ ] Reference stored in `design/references/BK-032/` (read-only)
-  - [ ] Home rebuilt with design-system tokens and ARB strings, not as an image
-  - [ ] Golden screenshots (ar/en, 5 devices, orientations per D8) delivered next to the reference, with a list of intentional differences
+  - [x] Reference stored in `design/references/BK-032/` (read-only)
+  - [x] Home rebuilt with design-system tokens and ARB strings, not as an image
+  - [x] Golden screenshots (ar/en, 5 devices, orientations per D8) delivered next to the reference, with a list of intentional differences
 - Scope (user, 2026-12-06): "Benvenuto + home bambino + mondo abilità (Recommended)" – references BK-032_01, _03, _05; other references later (after BK-016, BK-019)
-  - [ ] D22 (roles from account), D23 (no streak, no time shown to child, level renamed as journey stage), D8 (child screens landscape), RTL mirroring (nav rail on the start side, progress fills from the start side)
-  - [ ] Illustrations as labelled placeholders until AR-003 – AR-006 are delivered
+  - [x] D22 (roles from account), D23 (no streak, no time shown to child, level renamed as journey stage), D8 (child screens landscape), RTL mirroring (nav rail on the start side, progress fills from the start side)
+  - [x] Illustrations as labelled placeholders until AR-003 – AR-006 are delivered
 - Depends on: BK-029, AR-001, AR-003 – AR-006
