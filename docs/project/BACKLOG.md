@@ -110,7 +110,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] `docs/02-curriculum.md` written in Markdown
   - [ ] 9 domains from the brief; levels by functional/developmental level, not age only
   - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
-- Depends on: D6
+- Depends on: D4, D6, D11
 
 ### BK-012 – Complete skill taxonomy
 - Phase: P1 · Batch: 02 · Status: To do
