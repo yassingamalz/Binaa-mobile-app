@@ -1130,6 +1130,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Flower symbol of the provisional logo (D36) on white; word mark left out because it is unreadable at launcher size [Suggestion]
   - [x] Android legacy + adaptive icon (safe zone), iOS AppIcon set, web favicon and icons
   - [x] Reproducible with `python3 tool/icons/generate_app_icon.py`; master `design/app-icon/app_icon_1024.png`
+  - [x] Name under the icon: «بناء» on Arabic phones, "Benaa" otherwise (Android); "Benaa" on iOS (D9)
   - [ ] Regenerate from the vector logo when AR-001 arrives
   - [ ] Checked on a phone by the user
 - Depends on: D36, AR-001
