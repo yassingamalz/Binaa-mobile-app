@@ -301,7 +301,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 ## Proposed, not yet scheduled
 
 ### BK-029 – Starter Flutter app for Gate G0
-- Phase: P0 · Batch: TBD · Status: To do
+- Phase: P0 · Batch: 02 · Status: To do
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, lang:ar, lang:en
 - Story: As the team, I want a minimal Benaa app with Arabic and English and one golden test, so that CI can go green and Gate G0 can close.
@@ -309,7 +309,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] apps/benaa_app runs with Arabic (RTL) default and English (LTR)
   - [ ] One golden test per language on phone and tablet
   - [ ] `melos run analyze` and `melos run test` pass in CI
-- Depends on: BK-006, BK-007; [Suggestion] added by Claude, scheduling pending the user's OK
+- Depends on: BK-006, BK-007; scheduled in Batch 02 by the user on 2026-12-06 ("Subito, nella Batch 02")
 
 ### BK-030 – Communication module (parents)
 - Phase: P5 · Batch: TBD · Status: To do

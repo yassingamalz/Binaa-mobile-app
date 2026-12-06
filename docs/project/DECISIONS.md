@@ -5,11 +5,11 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 
 | ID | Topic | Status |
 | --- | --- | --- |
-| D1 | Backend | Open |
+| D1 | Backend | Decided |
 | D2 | Dashboards | Open |
 | D3 | Game framework | Open |
 | D4 | Offline strategy | Open |
-| D5 | Team and roles | Open |
+| D5 | Team and roles | Decided |
 | D6 | Clinical owner | Open |
 | D7 | Hosting and data protection | Open |
 | D8 | Orientation per module/role | Open |
@@ -18,14 +18,16 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D11 | Role lock on shared devices | Open |
 | D12 | Facebook page analysis | Decided |
 | D13 | Repository folder name | Decided |
+| D14 | Supabase or Firebase | Open |
 
 ### D1 – Backend
 - Status: Open
 - Question: Which backend for the MVP?
 - Options: A) Java Spring Boot + PostgreSQL + object storage (center brief, section 14)  B) BaaS (Supabase or Firebase) (project plan)
 - Claude recommendation [Suggestion]: BaaS for the MVP if the team is small; Spring Boot if a Java team already exists. The brief asks to avoid MVP complexity. Depends on D5 and D7.
-- User decision:
-- Date decided:
+- User decision: "Supabase/Firebase (BaaS)"
+- Date decided: 2026-12-06
+- Note: the choice between Supabase and Firebase is open in D14.
 - Impact: packages/data, backend/, docs/12-architecture (BK-021), docs/11-database-model (BK-020), roadmap size
 
 ### D2 – Dashboards
@@ -60,8 +62,8 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Question: Who builds and maintains the platform (team size, Flutter skills, designer, Arabic voice talent)?
 - Options: to be provided by the user.
 - Claude recommendation [Suggestion]: none – needed to size the roadmap (BK-024).
-- User decision:
-- Date decided:
+- User decision: "Solo io con Claude Code"
+- Date decided: 2026-12-06
 - Impact: roadmap (BK-024), D1, content production (BK-026)
 
 ### D6 – Clinical owner
@@ -69,6 +71,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Question: Which specialist at Benaa Center validates the skill taxonomy and the content?
 - Options: name to be provided by the user.
 - Claude recommendation [Suggestion]: name one owner with a fixed weekly review slot (project plan, Risks).
+- User comment (2026-12-06): "Te lo dico più avanti"
 - User decision:
 - Date decided:
 - Impact: Gate G1 (specialist approves the skill taxonomy), BK-012, BK-027
@@ -137,3 +140,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision: "Sì, il nome dovrebbe essere il nome dell'applicativo."
 - Date decided: 2026-12-06
 - Impact: local folder renamed to `benaa/`; CLAUDE.md updated (BK-008); suggested GitHub repository name `benaa`
+
+### D14 – Supabase or Firebase
+- Status: Open
+- Question: D1 chose a BaaS. Which one?
+- Options: A) Supabase (PostgreSQL)  B) Firebase (Firestore)
+- Claude recommendation [Suggestion]: A – relational PostgreSQL fits per-skill progress, plans and reports (the center brief names PostgreSQL), and Supabase can also be self-hosted, which may matter for D7. To be checked against D7.
+- User decision:
+- Date decided:
+- Impact: packages/data, BK-020, BK-021, D7
