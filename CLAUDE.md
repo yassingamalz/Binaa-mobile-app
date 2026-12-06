@@ -200,7 +200,7 @@ Verify these sizes against current device specs before freezing them in the gold
 - Game engines scale their play area to the screen; touch targets never shrink below the minimum on small phones.
 - Touch targets at least 48 dp (Material) / 44 pt (Apple). [Suggestion] at least 64 dp for child game elements.
 - Respect safe areas (notch, home indicator) and system text scaling.
-- [Suggestion – pending D8] Orientation: Skill Building module (child) landscape on phone and tablet (brief: "tablet and landscape mobile"); parent screens portrait on phone, both on tablet; dashboard on tablet landscape and web. In the single app this is set per screen.
+- Orientation (decided 2026-12-06, D8): Skill Building module (child) landscape on phone and tablet (brief: "tablet and landscape mobile"); parent screens portrait on phone, both on tablet; dashboard on tablet landscape and web. In the single app this is set per screen.
 
 ## 10. Project rules
 

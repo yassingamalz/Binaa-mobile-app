@@ -6,25 +6,25 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | ID | Topic | Status |
 | --- | --- | --- |
 | D1 | Backend | Decided |
-| D2 | Dashboards | Open |
-| D3 | Game framework | Open |
-| D4 | Offline strategy | Open |
+| D2 | Dashboards | Decided |
+| D3 | Game framework | Decided |
+| D4 | Offline strategy | Decided |
 | D5 | Team and roles | Decided |
 | D6 | Clinical owner | Open |
 | D7 | Hosting and data protection | Open |
-| D8 | Orientation per module/role | Open |
+| D8 | Orientation per module/role | Decided |
 | D9 | App and module name | Decided |
 | D10 | App structure | Decided |
-| D11 | Role lock on shared devices | Open |
+| D11 | Role lock on shared devices | Decided |
 | D12 | Facebook page analysis | Decided |
 | D13 | Repository folder name | Decided |
-| D14 | Supabase or Firebase | Open |
-| D15 | Engine build strategy | Open |
-| D16 | Numerals in Arabic content | Open |
-| D17 | Content folder layout | Open |
-| D18 | Egyptian Arabic voice-over source | Open |
+| D14 | Supabase or Firebase | Decided |
+| D15 | Engine build strategy | Decided |
+| D16 | Numerals in Arabic content | Decided |
+| D17 | Content folder layout | Decided |
+| D18 | Egyptian Arabic voice-over source | Decided |
 | D19 | Assessments and play without diagnosis | Decided |
-| D20 | Center operations in scope (scheduling, finance, reception) | Open |
+| D20 | Center operations in scope (scheduling, finance, reception) | Decided |
 | D21 | App bundle identifier | Open |
 
 ### D1 – Backend
@@ -38,30 +38,30 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: packages/data, backend/, docs/12-architecture (BK-021), docs/11-database-model (BK-020), roadmap size
 
 ### D2 – Dashboards
-- Status: Open
+- Status: Decided
 - Question: Which technology for the specialist and admin dashboard?
 - Options: A) Flutter Web  B) Separate web stack (e.g. React)
 - Claude recommendation [Suggestion]: Flutter Web – one codebase, shared models, design system and l10n with the Benaa app.
-- User decision:
-- Date decided:
+- User decision: "Flutter Web (Recommended)"
+- Date decided: 2026-12-06
 - Impact: apps/dashboard, BK-021
 
 ### D3 – Game framework
-- Status: Open
+- Status: Decided
 - Question: Flame or plain Flutter widgets for the game engines?
 - Options: A) Plain Flutter for all engines  B) Flame for all engines  C) Plain Flutter for most engines, Flame only where real-time rendering is needed (maze, tracing)
 - Claude recommendation [Suggestion]: C.
-- User decision:
-- Date decided:
+- User decision: "Flutter + Flame dove serve (Recommended)" – option C
+- Date decided: 2026-12-06
 - Impact: packages/game_engine, packages/engines, BK-013, BK-021
 
 ### D4 – Offline strategy
-- Status: Open
+- Status: Decided
 - Question: How much works offline?
 - Options: A) Full offline with sync  B) Online-first  C) Cache assigned activities and queue results; sync on reconnect
 - Claude recommendation [Suggestion]: C. The center brief asks for offline activity support with synchronization.
-- User decision:
-- Date decided:
+- User decision: "Gioca e sincronizza poi (Recommended)" – option C
+- Date decided: 2026-12-06
 - Impact: packages/data, BK-019 (NFR), BK-021
 
 ### D5 – Team and roles
@@ -88,18 +88,19 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Question: Where are children's data stored, and which legal requirements apply?
 - Options: to be defined after a legal check (Egyptian Personal Data Protection Law 151/2020; GDPR where applicable – project plan).
 - Claude recommendation [Suggestion]: legal check before Phase 2; data minimisation; no analytics SDKs with child data.
+- User comment (2026-12-06): "Chiedo a un consulente" – action on the user: legal check before Phase 2
 - User decision:
 - Date decided:
 - Impact: D1, BK-018 (NFR), BK-020, BK-021
 - Input from BK-010 (docs/01-market-analysis.md, section on regulation, sources there): under Egypt PDPL 151/2020 children's data is sensitive and needs guardian consent; the Executive Regulations (Decision 816/2025) were reported issued on 1 Nov 2025; licences for controllers and a licence/permit for transfers to hosting outside Egypt are reported. Affects D14 (BaaS hosting region). Legal check still needed.
 
 ### D8 – Orientation per module/role
-- Status: Open
+- Status: Decided
 - Question: Which orientations does each part of the Benaa app support?
 - Options: A) As suggested below  B) Other
 - Claude recommendation [Suggestion]: Skill Building module (child) landscape on phone and tablet (brief: "Tablet and landscape mobile support"); parent screens portrait on phone, both on tablet; dashboard on tablet landscape and web. Set per screen in the single app.
-- User decision:
-- Date decided:
+- User decision: "Giochi orizzontali, resto libero (Recommended)" – option A
+- Date decided: 2026-12-06
 - Impact: golden test device matrix, all UI items
 
 ### D9 – App and module name
@@ -122,13 +123,13 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: apps/benaa_app replaces child_app and parent_app; sitemap (BK-016); architecture (BK-021); D11
 
 ### D11 – Role lock on shared devices
-- Status: Open
+- Status: Decided
 - Question: In the single app, how is a child kept out of the parent and specialist areas on a shared device (home tablet, center tablet with several children)?
 - Options: A) PIN for parent/specialist area  B) Parental gate (e.g. simple adult task) + PIN for specialist  C) Device login per role
 - Claude recommendation [Suggestion]: B – a parental gate for the parent area and a specialist PIN with fast child switching on center tablets.
 - User comment (2026-12-06), when asked whether to open D11: "La 2 ci sta, potrebbe essere una cosa molto buona."
-- User decision:
-- Date decided:
+- User decision: "Gate genitori + PIN specialista (Recommended)" – option B
+- Date decided: 2026-12-06
 - Impact: BK-018 (NFR), BK-016 (sitemap), auth design in Phase 2
 
 ### D12 – Facebook page analysis
@@ -150,48 +151,48 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: local folder renamed to `benaa/`; CLAUDE.md updated (BK-008); suggested GitHub repository name `benaa`
 
 ### D14 – Supabase or Firebase
-- Status: Open
+- Status: Decided
 - Question: D1 chose a BaaS. Which one?
 - Options: A) Supabase (PostgreSQL)  B) Firebase (Firestore)
 - Claude recommendation [Suggestion]: A – relational PostgreSQL fits per-skill progress, plans and reports (the center brief names PostgreSQL), and Supabase can also be self-hosted, which may matter for D7. To be checked against D7.
-- User decision:
-- Date decided:
+- User decision: "Supabase (Recommended)" – option A
+- Date decided: 2026-12-06
 - Impact: packages/data, BK-020, BK-021, D7
 
 ### D15 – Engine build strategy
-- Status: Open
+- Status: Decided
 - Question: Build the 25 engines as ~7 shared code families with presets, or as 25 separate engines? (docs/04-game-engine-catalog.md, Q1)
 - Options: A) ~7 families, most engines are presets  B) 25 separate engines
 - Claude recommendation [Suggestion]: A – less code to maintain for a one-person team (D5); same 25 engines for specialists.
-- User decision:
-- Date decided:
+- User decision: "Circa 7 famiglie (Recommended)" – option A
+- Date decided: 2026-12-06
 - Impact: packages/game_engine, packages/engines, roadmap (BK-024)
 
 ### D16 – Numerals in Arabic content
-- Status: Open
+- Status: Decided
 - Question: In Arabic, show Western numerals (1 2 3) or Eastern Arabic numerals (١ ٢ ٣)? (catalog Q3)
 - Options: A) Eastern Arabic  B) Western  C) Setting per child, default chosen by the center
 - Claude recommendation [Suggestion]: C – to be confirmed with the clinical owner (D6), since it affects counting and number-recognition activities.
-- User decision:
-- Date decided:
+- User decision: "Scelta per bambino (Recommended)" – option C
+- Date decided: 2026-12-06
 - Impact: counting and number engines, l10n, content
 
 ### D17 – Content folder layout
-- Status: Open
+- Status: Decided
 - Question: How is activity content stored in `content/`? (catalog Q2)
 - Options: A) One full folder per locale (`content/ar/`, `content/en/`)  B) Shared config per activity + per-locale text and audio
 - Claude recommendation [Suggestion]: B – one config per exercise, so ar and en never drift apart.
-- User decision:
-- Date decided:
+- User decision: "Un esercizio, testi per lingua (Recommended)" – option B
+- Date decided: 2026-12-06
 - Impact: content/README.md, engine contract, BK-026
 
 ### D18 – Egyptian Arabic voice-over source
-- Status: Open
+- Status: Decided
 - Question: Who records the Egyptian Arabic instructions (brief section 12), and is text-to-speech acceptable? (catalog Q6)
 - Options: A) Recorded voice (specialist or voice talent)  B) Text-to-speech  C) TTS for drafts, recorded voice for released content
 - Claude recommendation [Suggestion]: C.
-- User decision:
-- Date decided:
+- User decision: "Sintesi vocale per bozze, voce vera per il rilascio (Recommended)" – option C
+- Date decided: 2026-12-06
 - Impact: content production (BK-026), all engines with audio
 
 ### D19 – Assessments and play without diagnosis
@@ -205,12 +206,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-017, BK-020, BK-023, specialist dashboard, child profile
 
 ### D20 – Center operations in scope
-- Status: Open
+- Status: Decided
 - Question: The ChatGPT PRD (docs/source/Benaa_Unified_Platform_PRD_v0.1.md) adds center operations: reception, appointments, rooms, staff, packages, invoices and payments. Include them, and when?
 - Options: A) Skill Building + plans + parent area first (current plan); center operations after the pilot  B) Include scheduling in the MVP, finance later  C) Include all operations in the MVP
 - Claude recommendation [Suggestion]: A – with one person (D5) the PRD's 125 screens are not feasible for a first release; the PRD itself says to pilot a small slice first.
-- User decision:
-- Date decided:
+- User decision: "Dopo il pilota (Recommended)" – option A
+- Date decided: 2026-12-06
 - Impact: BK-016, BK-017, BK-020, BK-021, BK-023, roles (receptionist, manager)
 
 ### D21 – App bundle identifier
@@ -218,6 +219,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Question: Which identifier do the Android/iOS apps use? It is very hard to change after the first store upload. (from BK-029)
 - Options: A) com.benaacenter.benaa_app (current [Assumption])  B) Based on a domain the center owns (reverse domain)
 - Claude recommendation [Suggestion]: B if the center owns a domain; otherwise A.
+- User comment (2026-12-06): "Decido più avanti" – must be decided before the first store upload
 - User decision:
 - Date decided:
 - Impact: apps/benaa_app android/ios config, store listings

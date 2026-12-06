@@ -307,7 +307,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 ## Proposed, not yet scheduled
 
 ### BK-029 – Starter Flutter app for Gate G0
-- Phase: P0 · Batch: 02 · Status: Awaiting visual approval
+- Phase: P0 · Batch: 02 · Status: Blocked – visual not approved (2026-12-06), changes in BK-032
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, lang:ar, lang:en
 - Story: As the team, I want a minimal Benaa app with Arabic and English and one golden test, so that CI can go green and Gate G0 can close.
@@ -336,3 +336,15 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] Screen inventory consolidated as input for BK-016 (sitemap)
   - [ ] Own proposals marked [Suggestion]
 - Depends on: D20
+
+### BK-032 – Home screen redesign from the user's reference
+- Phase: P0 · Batch: TBD · Status: Blocked – waiting for reference (AR-002)
+- Visual: yes
+- Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
+- Story: As the product owner, I want the home screen to follow my visual reference, so that the app looks the way the center wants.
+- Origin: BK-029 screenshots not approved on 2026-12-06; user: "Ti passo io il reference da chatgpt"
+- Acceptance criteria:
+  - [ ] Reference stored in `design/references/BK-032/` (read-only)
+  - [ ] Home rebuilt with design-system tokens and ARB strings, not as an image
+  - [ ] Golden screenshots (ar/en, 5 devices, orientations per D8) delivered next to the reference, with a list of intentional differences
+- Depends on: BK-029, AR-002, AR-001
