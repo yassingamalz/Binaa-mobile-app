@@ -21,7 +21,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D14 | Supabase or Firebase | Open |
 
 ### D1 – Backend
-- Status: Open
+- Status: Decided
 - Question: Which backend for the MVP?
 - Options: A) Java Spring Boot + PostgreSQL + object storage (center brief, section 14)  B) BaaS (Supabase or Firebase) (project plan)
 - Claude recommendation [Suggestion]: BaaS for the MVP if the team is small; Spring Boot if a Java team already exists. The brief asks to avoid MVP complexity. Depends on D5 and D7.
@@ -58,7 +58,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: packages/data, BK-019 (NFR), BK-021
 
 ### D5 – Team and roles
-- Status: Open
+- Status: Decided
 - Question: Who builds and maintains the platform (team size, Flutter skills, designer, Arabic voice talent)?
 - Options: to be provided by the user.
 - Claude recommendation [Suggestion]: none – needed to size the roadmap (BK-024).
