@@ -259,7 +259,7 @@ void main() {
         'timeLimit': null,
       },
       'config_sha256': 'a' * 64,
-      'review_status': 'approved',
+      'review_status': 'published',
       'approved_by': _specialist,
       'approved_at': _ts,
       'published_by': _specialist,

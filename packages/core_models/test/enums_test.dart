@@ -56,7 +56,9 @@ void main() {
     expectWire(ReviewStatus.values, [
       'draft',
       'in_review',
+      'changes_requested',
       'approved',
+      'published',
       'retired',
     ], ReviewStatus.fromWire);
   });

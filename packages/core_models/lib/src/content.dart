@@ -175,11 +175,22 @@ final class ActivityVersion {
       'expected 64 lower-case hex characters',
     );
     check(
-      reviewStatus != ReviewStatus.approved ||
+      !(reviewStatus == ReviewStatus.approved ||
+              reviewStatus == ReviewStatus.published ||
+              reviewStatus == ReviewStatus.retired) ||
           (this.approvedBy != null && this.approvedAt != null),
       _m,
       'approved_by',
-      'an approved version needs approved_by and approved_at',
+      'an approved, published or retired version needs approved_by and '
+          'approved_at',
+    );
+    check(
+      (reviewStatus != ReviewStatus.published &&
+              reviewStatus != ReviewStatus.retired) ||
+          this.publishedAt != null,
+      _m,
+      'published_at',
+      'a published or retired version needs published_at (BK-036)',
     );
   }
 
@@ -285,9 +296,10 @@ final class ActivityVersion {
   /// Publication time (UTC).
   final DateTime? publishedAt;
 
-  /// Whether the version has been published. Under D48 only published
-  /// versions can be assigned.
-  bool get isPublished => publishedAt != null;
+  /// Whether the version is currently published. Under D48 only published
+  /// versions can be assigned; the database rule is
+  /// `review_status = 'published'` (BK-036).
+  bool get isPublished => reviewStatus == ReviewStatus.published;
 
   /// JSON form (snake_case column names).
   Map<String, Object?> toJson() => {

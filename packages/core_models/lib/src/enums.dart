@@ -122,8 +122,14 @@ enum ReviewStatus implements WireEnum {
   /// `in_review`
   inReview('in_review'),
 
+  /// `changes_requested` (docs/18 §2.2, BK-036)
+  changesRequested('changes_requested'),
+
   /// `approved`
   approved('approved'),
+
+  /// `published` – the only assignable state (D48)
+  published('published'),
 
   /// `retired`
   retired('retired');
