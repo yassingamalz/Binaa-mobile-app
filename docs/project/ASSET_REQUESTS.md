@@ -77,3 +77,40 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - ChatGPT prompt (paste as is): "<STYLE BLOCK> A wide calm painted landscape: soft blue sky with a few round white clouds, gentle green hills and small bushes at the bottom, detail on one third, the rest fading to very pale sky. No characters, no text, no letters, no logos. Plain, uncluttered."
 - Acceptance: matches asset-style.md
 
+> AR-010 – AR-012 (BK-099): screen references, not app assets. Paste the prompt as is (style block A is already included). Text in the images is only a guide: all UI text comes from ARB files. Ask ChatGPT for **landscape, 20:9 (phone)**; if possible a second image in **4:3 (tablet)**.
+
+### AR-010 – Child home reference, simplified
+- For: BK-099 · Status: Requested (2026-12-06)
+- Files needed: BK-099_01_child_home_reference.png (phone landscape), optional BK-099_01_child_home_tablet_reference.png
+- Format: PNG or JPG, any size
+- Destination: design/references/BK-099/
+- ChatGPT prompt (paste as is):
+  "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
+  Design the HOME screen of a children's app, phone in LANDSCAPE (20:9), Arabic right-to-left layout. VERY SIMPLE, lots of empty space, maximum 4 elements on screen:
+  1) a narrow vertical menu on the RIGHT edge with 6 simple round icons (home selected, games, progress, trophy, gift, settings), small labels;
+  2) top: a short greeting with a small round avatar of a cheerful boy about 5 years old with curly brown hair, big brown eyes and rosy cheeks, wearing a mustard-yellow hoodie, blue trousers and a purple backpack;
+  3) center: ONE big card 'today's training' with the same boy cheering and ONE very large rounded purple 'start' button with a play icon — this is the main action;
+  4) a small discreet row with only two counters: stars and medals, western digits.
+  No grid of categories, no progress bars, no percentages, no extra text, no busy decorations, calm pale background. Full screen, no phone status bar."
+- Acceptance: max 4 content groups; main action clearly dominant; RTL; matches asset-style.md
+
+### AR-011 – Skills world reference, simplified
+- For: BK-099 · Status: Requested (2026-12-06)
+- Files needed: BK-099_02_skills_world_reference.png (phone landscape), optional tablet version
+- Format: PNG or JPG, any size
+- Destination: design/references/BK-099/
+- ChatGPT prompt (paste as is):
+  "<same Style paragraph as AR-010>
+  Design the SKILLS WORLD screen of the same children's app, phone in LANDSCAPE (20:9), Arabic right-to-left layout, same narrow vertical menu on the RIGHT edge (games icon selected). A short title at the top and a calm grid of 9 large rounded tiles, each tile one soft pastel colour with ONE simple soft 3D glossy icon and a short label: thinking (brain), focus (target), shapes and colours, sounds (headphones), speech (speech bubbles), movement (blocks), feelings (faces), learning (book), independence (toothbrush and towel). Generous spacing between tiles, no mascot, no decorations, no progress bars, no percentages. Full screen, no phone status bar."
+- Acceptance: tiles large and evenly spaced; little decoration; RTL; matches asset-style.md
+
+### AR-012 – Welcome reference, simplified
+- For: BK-099 · Status: Requested (2026-12-06)
+- Files needed: BK-099_03_welcome_reference.png (phone landscape), optional tablet version
+- Format: PNG or JPG, any size
+- Destination: design/references/BK-099/
+- ChatGPT prompt (paste as is):
+  "<same Style paragraph as AR-010>
+  Design the WELCOME screen of the same children's app, phone in LANDSCAPE (20:9), Arabic right-to-left layout. Only: a logo area (leave a plain rounded placeholder, do not draw a logo), one short tagline, ONE big rounded purple 'start' button, a small pill language switch (Arabic / English) in the top corner, and on the other side a calm illustration of the same boy (curly brown hair, mustard-yellow hoodie, blue trousers, purple backpack) waving. Lots of empty space, calm pale background, no extra text, no busy decorations. Full screen, no phone status bar."
+- Acceptance: one main action; language switch never overlaps other elements; RTL; matches asset-style.md
+

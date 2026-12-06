@@ -1055,7 +1055,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-054, BK-082, D6
 
 ### BK-095 – Child screens: spacing, centring, overlaps, language toggle (BK-034 changes)
-- Phase: P0 · Batch: 06 · Status: Awaiting visual approval
+- Phase: P0 · Batch: 06 · Status: Changes requested (2026-12-06, phone test) → BK-098, BK-099
 - Visual: yes
 - Labels: phase:0, type:bug, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want clean spacing and no overlaps on the three screens, so that I can approve them.
@@ -1069,7 +1069,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-034
 
 ### BK-096 – Small mascot in the phone training card
-- Phase: P0 · Batch: 07 · Status: Visual UI approved 2026-12-06; final approval after a test on the phone
+- Phase: P0 · Batch: 07 · Status: Superseded by BK-099 (child home redesign, 2026-12-06)
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, lang:ar, lang:en
 - Story: As a child on a phone, I want the training card to show the mascot, so that the card looks complete like on tablets.
@@ -1092,4 +1092,30 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] The 4 allowed exceptions in the BK-039 audit test removed
   - [ ] Goldens updated
 - Depends on: BK-019, BK-039
+
+### BK-098 – Full screen (hide system bars) in child mode
+- Phase: P0 · Batch: phone test 2026-12-06 · Status: Done in code – final approval after a test on the phone
+- Visual: yes
+- Labels: phase:0, type:bug, area:child
+- Story: As a child, I want the child screens to fill the whole screen, so that the notification bar does not distract me.
+- Origin: phone test 2026-12-06, user (verbatim): "bruttissimo il fatto che non si nasconde la notifica quando si gira il telefono"; user choice "Sì, subito + nuovo APK (Recommended)".
+- Acceptance criteria:
+  - [x] Child screens (ChildShell) use immersive sticky mode: status and navigation bars hidden, a swipe from the edge shows them for a moment
+  - [x] Leaving the child screens restores the normal system bars
+  - [ ] Checked on a phone by the user
+- Depends on: BK-095
+
+### BK-099 – Redesign welcome, child home and skills world from new ChatGPT references (less content)
+- Phase: P0 · Batch: TBD · Status: Blocked – waiting for assets (AR-010, AR-011, AR-012)
+- Visual: yes
+- Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
+- Story: As a child, I want simpler screens with fewer things at once, so that I know what to do.
+- Origin: phone test 2026-12-06, user (verbatim): "l'applicativo secondo me è troppo brutto dal punto di vista di tanti contenuti messi insieme. Secondo me dobbiamo rifare delle schermate con ChatGPT, così hai il reference visivo e lo chiediamo poi." Screens chosen: "Home bambino, Mondo abilità, Welcome". Home content kept: "Solo 'Inizia' training di oggi (Recommended), Menu laterale, Statistiche (stelle, medaglie)". Screenshot: design/references/BK-099/BK-099_00_phone_test_child_home_before.jpg
+- Acceptance criteria:
+  - [ ] Child home: only greeting, one main "start today's training" action, stars and medals, side rail; the 9 world tiles move to the skills world screen
+  - [ ] Skills world and welcome rebuilt on the new references
+  - [ ] Full RTL (D46), western digits (D43), no percentages (D23), all text from ARB
+  - [ ] BK-095 layout checks still pass on the 5 devices, ar and en; goldens + compare images
+  - [ ] New APK; final approval on the phone
+- Depends on: AR-010, AR-011, AR-012, BK-095, BK-098
 
