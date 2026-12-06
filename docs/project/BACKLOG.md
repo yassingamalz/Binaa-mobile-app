@@ -338,7 +338,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D20
 
 ### BK-032 – Welcome, child home and skills world from the user's references
-- Phase: P0 · Batch: 03 · Status: Awaiting visual approval
+- Phase: P0 · Batch: 03 · Status: Blocked – visual not approved (2026-12-06), changes in BK-033
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want the home screen to follow my visual reference, so that the app looks the way the center wants.
@@ -351,3 +351,17 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [x] D22 (roles from account), D23 (no streak, no time shown to child, level renamed as journey stage), D8 (child screens landscape), RTL mirroring (nav rail on the start side, progress fills from the start side)
   - [x] Illustrations as labelled placeholders until AR-003 – AR-006 are delivered
 - Depends on: BK-029, AR-001, AR-003 – AR-006
+
+### BK-033 – Rework welcome, child home and skills world (BK-032 changes)
+- Phase: P0 · Batch: TBD · Status: Blocked – waiting for assets (AR-001, AR-003 – AR-006)
+- Visual: yes
+- Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
+- Story: As the product owner, I want the three screens to match my references with the real logo and illustrations, so that I can approve them.
+- Origin: BK-032 not approved on 2026-12-06. Reasons selected by the user: "Troppo diverso dal reference", "Logo su riquadro nero", "Mancano le illustrazioni", "Ordine arabo da destra". User chose: "Aspetto le immagini".
+- Acceptance criteria:
+  - [ ] Closer fidelity to references 01, 03, 05 (spacing, sizes, card shapes, colours)
+  - [ ] Layout order as in the references in Arabic (D34): rail on the left, tiles from the left
+  - [ ] Transparent logo (AR-001) and illustrations AR-003 – AR-006 integrated and checked against the requests
+  - [ ] Tagline «احنا بنبني مع بعض» (D35)
+  - [ ] New goldens next to the references, with a list of intentional differences
+- Depends on: BK-032, AR-001, AR-003 – AR-006, D34, D35

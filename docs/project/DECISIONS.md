@@ -28,16 +28,18 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D21 | App bundle identifier | Open |
 | D22 | Role selection | Decided |
 | D23 | Gamification adjustments to the references | Decided |
-| D24 | Rewards store (spend stars on rewards) | Open |
+| D24 | Rewards store (spend stars on rewards) | Decided |
 | D25 | Illustrations source | Decided |
-| D26 | What parents see, and when | Open |
-| D27 | Free play in the skills world | Open |
-| D28 | Content authoring in the MVP | Open |
-| D29 | Gap engines #26–#28 | Open |
+| D26 | What parents see, and when | Decided |
+| D27 | Free play in the skills world | Decided |
+| D28 | Content authoring in the MVP | Decided |
+| D29 | Gap engines #26–#28 | Decided |
 | D30 | Store category | Open |
 | D31 | Crash reporting tool | Open |
-| D32 | Admin access to clinical data | Open |
-| D33 | Child settings editable by guardians | Open |
+| D32 | Admin access to clinical data | Decided |
+| D33 | Child settings editable by guardians | Decided |
+| D34 | Layout order of the references in Arabic | Decided |
+| D35 | Welcome tagline | Decided |
 
 ### D1 – Backend
 - Status: Decided
@@ -255,12 +257,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-032 and later achievements/completion screens; the child's level becomes a journey stage, never a developmental level
 
 ### D24 – Rewards store
-- Status: Open
+- Status: Decided
 - Question: Keep the rewards store where the child spends stars to unlock virtual rewards (reference BK-032_09)? The option "lo tengo" was not selected on 2026-12-06.
 - Options: A) Keep (virtual rewards only, no real purchases)  B) Remove: rewards unlock automatically at milestones
 - Claude recommendation [Suggestion]: B – rewards for effort and milestones, without a spending economy.
-- User decision:
-- Date decided:
+- User decision: "No, premi automatici (Recommended)" – option B
+- Date decided: 2026-12-06
 - Impact: rewards screen (later batch), nav item مكافأتي
 
 ### D25 – Illustrations source
@@ -272,40 +274,40 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: ASSET_REQUESTS.md (AR-003 – AR-006), design/asset-style.md
 
 ### D26 – What parents see, and when
-- Status: Open
+- Status: Decided
 - Question: Which results do parents see, and when? (from BK-031)
 - Options: A) Everything automatically after sync  B) Only what a specialist releases  C) Mixed: activity done/not done automatically; per-skill progress and notes only after specialist release
 - Claude recommendation [Suggestion]: C.
-- User decision:
-- Date decided:
+- User decision: "Misto (Recommended)" – option C
+- Date decided: 2026-12-06
 - Impact: parent area, BK-016, BK-017, BK-020
 
 ### D27 – Free play in the skills world
-- Status: Open
+- Status: Decided
 - Question: Can the child open any activity from the skills world, or only assigned ones? (from BK-031; affects reference BK-032_05)
 - Options: A) Assigned activities only  B) Assigned + free practice that the specialist switches on per child (off by default)  C) Any published activity
 - Claude recommendation [Suggestion]: B.
-- User decision:
-- Date decided:
+- User decision: "Assegnate + libero se attivato (Recommended)" – option B
+- Date decided: 2026-12-06
 - Impact: skills world screen (BK-032), BK-016, BK-017
 - Note: BK-032 builds the skills world as UI only; the rule is applied when activities exist.
 
 ### D28 – Content authoring in the MVP
-- Status: Open
+- Status: Decided
 - Question: How are new exercises created in the MVP? (from BK-031)
 - Options: A) JSON files in `content/`, validated in CI, published from the dashboard  B) Activity builder screen in the dashboard
 - Claude recommendation [Suggestion]: A – much less work for one person (D5); builder after the pilot.
-- User decision:
-- Date decided:
+- User decision: "File JSON (Recommended)" – option A
+- Date decided: 2026-12-06
 - Impact: BK-017, BK-021, BK-026, dashboard scope
 
 ### D29 – Gap engines #26–#28
-- Status: Open
+- Status: Decided
 - Question: Add the engines proposed for skills no brief engine covers (attention shifting, response inhibition – also PRD GE25 –, cause and effect)? (catalog Q9, BK-031)
 - Options: A) Keep the 25 brief engines  B) Add them as presets after the pilot, with clinical-owner approval  C) Add them to the MVP
 - Claude recommendation [Suggestion]: B.
-- User decision:
-- Date decided:
+- User decision: "Dopo il pilota (Recommended)" – option B
+- Date decided: 2026-12-06
 - Impact: docs/04-game-engine-catalog.md, BK-023
 
 ### D30 – Store category
@@ -327,19 +329,37 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-021, NFR-REL
 
 ### D32 – Admin access to clinical data
-- Status: Open
+- Status: Decided
 - Question: Can the admin role see children's clinical data (profiles, plans, results)? (from BK-017)
 - Options: A) No – whoever needs it also gets the specialist role  B) Yes
 - Claude recommendation [Suggestion]: A (least privilege, brief section 13 role-based access).
-- User decision:
-- Date decided:
+- User decision: "Sì" – option B (admin sees clinical data)
+- Date decided: 2026-12-06
+- Note (Claude): this differs from the [Suggestion]; access by admins to clinical data will be audit-logged (NFR-SEC) and covered by consent text (D7).
 - Impact: permission table in docs/08-functional-requirements.md, BK-020, RLS rules
 
 ### D33 – Child settings editable by guardians
-- Status: Open
+- Status: Decided
 - Question: Which of the child's settings can guardians change? (from BK-017, personas Q6)
 - Options: A) Comfort settings only (sound, animation, low-stimulation, high contrast)  B) None  C) All, including difficulty and accommodations
 - Claude recommendation [Suggestion]: A – clinical settings stay with the specialist.
-- User decision:
-- Date decided:
+- User decision: "Solo comfort (Recommended)" – option A
+- Date decided: 2026-12-06
 - Impact: P05, FR permissions, BK-020
+
+### D34 – Layout order of the references in Arabic
+- Status: Decided
+- Question: In Arabic, follow the exact order of the references (navigation rail on the left, tiles from the left) or mirror to the RTL start side (rail on the right)? (BK-032 review)
+- Options: A) Mirror to RTL (rail on the right)  B) Exact order of the reference
+- Claude recommendation [Suggestion]: A (RTL convention) – was implemented in BK-032.
+- User decision: "Ordine arabo da destra" selected with the description "Preferisci l'ordine esatto del reference (menu a sinistra, tessere da sinistra)" – option B
+- Date decided: 2026-12-06
+- Impact: BK-033; CLAUDE.md "every screen works in RTL" still applies to text direction, alignment and reading of content
+
+### D35 – Welcome tagline
+- Status: Decided
+- Question: Approve the copy taken from the ChatGPT references?
+- Options: A) Approved  B) Use the center slogan instead of "تأهيل • تنمية • دعم"  C) Center reviews the texts
+- User decision: "Usa lo slogan del centro" – the tagline becomes «احنا بنبني مع بعض» (center brief, section 1); the other texts stay as they are
+- Date decided: 2026-12-06
+- Impact: BK-033 (ARB welcomeTagline)
