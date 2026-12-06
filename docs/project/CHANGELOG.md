@@ -1,5 +1,12 @@
 # Changelog
 
+## Batch 06 – Layout fixes on the child screens (BK-095)
+- Welcome: language toggle redesigned (pill, segments ≥48 dp, solid surface, safe top-start corner, reserved space).
+- Child home: icons inside tiles, icon and title centred as a group, all tiles and the six rail items visible on phones and tablets, stats fit on small phones with 1.5× text.
+- Skills world: title centred over the grid, bottom row not cut on phones, tile titles keep a margin.
+- Automated layout checks (93 widget tests: overlaps, clipping, centring, 48 dp, overflow) on 5 devices × ar/en; 44 goldens BK-095. BK-034 tests and goldens removed (commit 36b66e7). Work interrupted by a container restart was recovered as a WIP commit (83cb578).
+- Decisions recorded: D39–D42, D50–D52.
+
 ## Batch 05 – Epics, MVP scope, roadmap, strategies; child screens full RTL
 - Docs: 13-epics-user-stories (14 epics), 14-mvp-scope (MVP loop, 5 engines pending D6, gate checklists G1–G4), 15-roadmap (no durations, S/M/L, critical path), 16-testing-strategy, 17-content-production, 18-specialist-review, 19-scalability-commercialization.
 - Backlog: 60 stories BK-035 – BK-094 merged (48 MVP, 12 Later); labels scope:mvp / scope:later.
