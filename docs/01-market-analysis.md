@@ -1,6 +1,6 @@
 # 01 – Market and competitor analysis
 
-- Backlog: BK-010 · Phase 0 · Batch 02
+- Backlog: BK-010 · Phase 1 · Batch 02
 - Product: **Benaa – بناء** (D9), one modular app with the module **تنمية المهارات / Skill Building** (D10), plus a separate specialist/admin web dashboard (D2, open)
 - Date of research: **2026-12-06**
 - Status: Draft for user review
