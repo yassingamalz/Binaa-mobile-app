@@ -34,3 +34,7 @@ File saved verbatim: `docs/source/Benaa_Unified_Platform_PRD_v0.1.md` (status in
 > BK-033: Vanno bene ora per testare ma devono essere modificate per avvicinare al ref + il deve essere rrl menu deve andare a destra rovicare il tutto
 > BK-019: Approvato · Cifre: Occidentali 123 · Slogan EN: We build together
 > Fedeltà (BK-034): Proporzioni e spazi, Icone e dettagli, Bambino più grande, Colori pastello delle tessere · RTL: Sì, tutto specchiato
+
+## 2026-12-06 – Batch 05 review
+> BK-034: Le spazi i testi non sono brn centralizzate si sovrappongono le dhape a volte i titoli il pulsante toggle Lingua, sistemi un attimo
+> Gate G1: Approvo in 2 parti (Recommended) · Audio EN: Dipende dalla lingua rdelle impostazioni · Assegnare: Pubblicata (Recommended)

@@ -227,7 +227,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D1, D2, D3, D4
 
 ### BK-022 – Epics and user stories
-- Phase: P1 · Batch: 05 · Status: Done – pending Gate G1 approval
+- Phase: P1 · Batch: 05 · Status: Done – Gate G1 scope part approved 2026-12-06 (D47)
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the product owner, I want epics and stories in BACKLOG.md, so that development can be planned.
@@ -238,7 +238,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-017
 
 ### BK-023 – MVP scope
-- Phase: P1 · Batch: 05 · Status: Done – pending Gate G1 approval
+- Phase: P1 · Batch: 05 · Status: Done – Gate G1 scope part approved 2026-12-06 (D47)
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the product owner, I want a frozen MVP scope, so that the MVP ships.
@@ -250,7 +250,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-022, D6
 
 ### BK-024 – Development roadmap
-- Phase: P1 · Batch: 05 · Status: Done – pending Gate G1 approval
+- Phase: P1 · Batch: 05 · Status: Done – Gate G1 scope part approved 2026-12-06 (D47)
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the product owner, I want a roadmap, so that I can plan resources.
@@ -261,7 +261,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D1, D5
 
 ### BK-025 – Testing and validation strategy
-- Phase: P1 · Batch: 05 · Status: Done – pending Gate G1 approval
+- Phase: P1 · Batch: 05 · Status: Done – Gate G1 scope part approved 2026-12-06 (D47)
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the team, I want a testing strategy, so that quality is verified in both languages and devices.
@@ -272,7 +272,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: –
 
 ### BK-026 – Educational content production strategy
-- Phase: P1 · Batch: 05 · Status: Done – pending Gate G1 approval
+- Phase: P1 · Batch: 05 · Status: Done – Gate G1 scope part approved 2026-12-06 (D47)
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the content team, I want a production strategy, so that engines are not empty.
@@ -283,7 +283,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D5
 
 ### BK-027 – Specialist review workflow
-- Phase: P1 · Batch: 05 · Status: Done – pending Gate G1 approval
+- Phase: P1 · Batch: 05 · Status: Done – Gate G1 scope part approved 2026-12-06 (D47)
 - Visual: no
 - Labels: phase:1, type:docs, needs-specialist-review
 - Story: As a specialist, I want a review workflow, so that every activity (and AI content) is checked before use.
@@ -294,7 +294,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D6
 
 ### BK-028 – Scalability and commercialization strategy
-- Phase: P1 · Batch: 05 · Status: Done – pending Gate G1 approval
+- Phase: P1 · Batch: 05 · Status: Done – Gate G1 scope part approved 2026-12-06 (D47)
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the center director, I want a scalability plan, so that other centers can use Benaa later.
@@ -367,7 +367,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-032, AR-001, AR-003 – AR-006, D34, D35
 
 ### BK-034 – Child screens: closer to the references and full RTL (BK-033 changes)
-- Phase: P0 · Batch: 05 · Status: Awaiting visual approval
+- Phase: P0 · Batch: 05 · Status: Changes requested (2026-12-06) → BK-095
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want the three screens closer to my references and fully mirrored in Arabic, so that I can approve them.
@@ -1053,3 +1053,17 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Acceptance criteria:
   - [ ] NFR-A11Y-10 and NFR-A11Y-14 met in the shared play components
 - Depends on: BK-054, BK-082, D6
+
+### BK-095 – Child screens: spacing, centring, overlaps, language toggle (BK-034 changes)
+- Phase: P0 · Batch: 06 · Status: To do
+- Visual: yes
+- Labels: phase:0, type:bug, area:child, area:design, lang:ar, lang:en
+- Story: As the product owner, I want clean spacing and no overlaps on the three screens, so that I can approve them.
+- Origin: BK-034 review 2026-12-06, user (verbatim): "Le spazi i testi non sono brn centralizzate si sovrappongono le dhape a volte i titoli il pulsante toggle Lingua, sistemi un attimo"
+- Acceptance criteria:
+  - [ ] Consistent spacing; texts properly centred in tiles, cards and buttons
+  - [ ] No shape (mascot, waves, decorations, icons) overlaps titles or texts on any device of the matrix, ar and en
+  - [ ] Language toggle redesigned and placed so it never overlaps other elements
+  - [ ] Automated overlap check in the widget tests (text bounds vs decoration/mascot bounds) on all 5 devices
+  - [ ] Goldens updated with compare images
+- Depends on: BK-034
