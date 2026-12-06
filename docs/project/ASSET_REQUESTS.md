@@ -52,3 +52,28 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Destination: assets/illustrations/decor/
 - ChatGPT prompt (paste as is): "<STYLE BLOCK> Decorative element: <ELEMENT>. Soft, low contrast, calm, suitable as a background detail. Transparent background. No text, no letters, no logos. Plain, uncluttered."
 - Acceptance: does not distract; works in low-stimulation mode at reduced opacity
+
+### AR-007 – Pointing boy, bent arm (optional)
+- For: BK-034 (skills world) · Status: Proposed – optional, nothing blocked
+- Files needed: boy_point_bent.png
+- Format: PNG, transparent background, 1024 × 1024, centred, 10% padding
+- Destination: assets/illustrations/characters/
+- ChatGPT prompt (paste as is): "<STYLE BLOCK> <MASCOT BOY>, three-quarter view, upper body to mid-thigh, pointing with the index finger of a bent arm close to his cheek, happy open smile. No text, no letters, no logos. Transparent background. Plain, uncluttered."
+- Acceptance: same character as AR-004; lets the mascot keep the reference size without covering tiles
+
+### AR-008 – Leaf sprigs for tile corners (optional)
+- For: BK-034 (child home tiles) · Status: Proposed – optional
+- Files needed: deco_tile_leaves.png
+- Format: PNG, transparent background, 512 × 256
+- Destination: assets/illustrations/decor/
+- ChatGPT prompt (paste as is): "<STYLE BLOCK> A pair of small soft green leaf sprigs, one curving left and one curving right, gentle pastel greens, for the lower corners of a rounded card. No text, no letters, no logos. Transparent background. Plain, uncluttered."
+- Acceptance: matches AR-006 style
+
+### AR-009 – Training card sky scene (optional)
+- For: BK-034 (child home training card) · Status: Proposed – optional (today drawn in code)
+- Files needed: training_sky_scene.png
+- Format: PNG, opaque, 1600 × 480
+- Destination: assets/illustrations/scenes/
+- ChatGPT prompt (paste as is): "<STYLE BLOCK> A wide calm painted landscape: soft blue sky with a few round white clouds, gentle green hills and small bushes at the bottom, detail on one third, the rest fading to very pale sky. No characters, no text, no letters, no logos. Plain, uncluttered."
+- Acceptance: matches asset-style.md
+

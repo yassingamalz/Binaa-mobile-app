@@ -51,6 +51,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D44 | English tagline | Decided |
 | D45 | Arrows, page dots and English mirroring on child screens | Decided |
 | D46 | Arabic layout order (supersedes D34) | Decided |
+| D47 | Gate G1 split while D6 is open | Open |
+| D48 | Which activity versions can be assigned | Open |
+| D49 | English audio in the MVP | Open |
+| D50 | Nature of the project (commercial or not) | Open |
+| D51 | MVP candidates at G1 | Open |
+| D52 | Order of the batches after G1 | Open |
 
 ### D1 – Backend
 - Status: Decided
@@ -468,3 +474,57 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision: "Vanno bene ora per testare ma devono essere modificate per avvicinare al ref + il deve essere rrl menu deve andare a destra rovicare il tutto"; follow-up: "Sì, tutto specchiato" – in Arabic the menu goes on the right, tiles start from the right, and arrows, page dots and the pointing boy are mirrored (full RTL). Replaces D34.
 - Date decided: 2026-12-06
 - Impact: BK-034
+
+### D47 – Gate G1 split while D6 is open
+- Status: Open
+- Question: If the clinical owner (D6) is not named yet, may G1 be signed in two parts: scope now, clinical part (engines, content) before content approval? (BK-023)
+- Options: A) Split  B) Wait for D6
+- Claude recommendation [Suggestion]: A.
+- User decision:
+- Date decided:
+- Impact: G1, BK-023, BK-024
+
+### D48 – Which activity versions can be assigned
+- Status: Open
+- Question: Can a specialist assign an activity once it is "approved", or only once it is "published"? (BK-027; today FR-LIB-07, NFR-CONT-01 and docs/11 §8.2 say "approved")
+- Options: A) Published only  B) Approved
+- Claude recommendation [Suggestion]: A – one clear moment when content goes live.
+- User decision:
+- Date decided:
+- Impact: docs/08, docs/09, docs/11, docs/18
+
+### D49 – English audio in the MVP
+- Status: Open
+- Question: Do the MVP and the pilot need English audio, or Egyptian Arabic audio only (English text stays)? (BK-023, BK-026)
+- Options: A) Arabic audio only  B) Arabic and English audio
+- Claude recommendation [Suggestion]: A.
+- User decision:
+- Date decided:
+- Impact: BK-026 capacity, MVP content
+
+### D50 – Nature of the project
+- Status: Open
+- Question: Will Benaa be offered to other centers as a commercial product, shared non-profit, or is this decided after the pilot? (BK-028)
+- Options: A) Commercial later  B) Non-profit sharing  C) Decide after the pilot
+- Claude recommendation [Suggestion]: C.
+- User decision:
+- Date decided:
+- Impact: BK-028, D7
+
+### D51 – MVP candidates at G1
+- Status: Open
+- Question: Should any of these move into the MVP (each swaps out an item of similar size): emotions engine BK-083, notifications BK-087, printable reports BK-088, off-screen tasks BK-090? (BK-023)
+- Options: A) None  B) Choose some
+- Claude recommendation [Suggestion]: A.
+- User decision:
+- Date decided:
+- Impact: docs/14, BACKLOG
+
+### D52 – Order of the batches after G1
+- Status: Open
+- Question: Option A: phases in PLAN order (foundations → engines → apps). Option B: start the engine framework early. (BK-024)
+- Options: A  B
+- Claude recommendation [Suggestion]: A.
+- User decision:
+- Date decided:
+- Impact: PLAN.md, batches 06+

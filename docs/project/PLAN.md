@@ -1,6 +1,6 @@
 # Plan
 
-**Current phase:** Phase 1 – Discovery docs (Batch 04 delivered; Batch 05 next → Gate G1). Phase 0: G0 closes when CI is green on GitHub and the user approves the screenshots (BK-033).
+**Current phase:** Phase 1 – Discovery docs complete (Batch 05 delivered). Waiting for **Gate G1** (user approves, MVP scope frozen). G0 closes when CI is green on GitHub and BK-034 is approved.
 **Next:** Batch 03, after the user's OK.
 
 ## Phases and gates
@@ -25,7 +25,7 @@ Source: roadmap in `docs/brief.md`. Durations depend on D1 and D5.
 | 02 | BK-009 – BK-013, BK-029 | Delivered |
 | 03 | BK-014 – BK-018, BK-031, BK-032 | Delivered |
 | 04 | BK-019 – BK-021, then BK-033 | Delivered – awaiting approval |
-| 05 | BK-022 – BK-028 → G1, plus BK-034 | In progress |
+| 05 | BK-022 – BK-028 → G1, plus BK-034 | Delivered – awaiting G1 |
 
 Batches after G1 are planned here once D1–D5 are decided.
 

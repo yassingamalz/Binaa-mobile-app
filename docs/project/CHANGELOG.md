@@ -1,5 +1,11 @@
 # Changelog
 
+## Batch 05 – Epics, MVP scope, roadmap, strategies; child screens full RTL
+- Docs: 13-epics-user-stories (14 epics), 14-mvp-scope (MVP loop, 5 engines pending D6, gate checklists G1–G4), 15-roadmap (no durations, S/M/L, critical path), 16-testing-strategy, 17-content-production, 18-specialist-review, 19-scalability-commercialization.
+- Backlog: 60 stories BK-035 – BK-094 merged (48 MVP, 12 Later); labels scope:mvp / scope:later.
+- App (BK-034): full RTL in Arabic (D46), closer proportions, painted sky, rays, bigger mascot, one pastel per world tile (new tokens); 44 goldens; BK-033 tests and goldens removed (commit 64de08c).
+- Decisions recorded: D43–D46. Opened D47–D52. Optional asset requests AR-007 – AR-009. content/README aligned with D17.
+
 ## Batch 04 – Design system, database model, architecture; screens rework
 - Design system (BK-019): brand tokens re-sampled from the logo, standard / low-stimulation / high-contrast token sets with contrast checks, docs/10-design-system.md, final asset-style.md proposal, 40 specimen goldens.
 - Database model (BK-020): docs/11-database-model.md, ~36 core tables with RLS; SQL runs on PostgreSQL 16 with Supabase stubs, RLS smoke test.
