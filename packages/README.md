@@ -1,6 +1,6 @@
 # packages/
 
-Shared Dart/Flutter packages, managed with Melos (see root `pubspec.yaml`). No code yet.
+Shared Dart/Flutter packages, managed with Melos (see root `pubspec.yaml`). `design_system` (benaa_design_system) and `l10n` (benaa_l10n) have a starter implementation (BK-029); the others have no code yet.
 
 | Package | Purpose |
 | --- | --- |

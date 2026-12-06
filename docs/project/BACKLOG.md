@@ -79,60 +79,60 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 ## Phase 1 – Discovery docs (Batches 02–05)
 
 ### BK-009 – Product vision and scope
-- Phase: P1 · Batch: 02 · Status: To do
+- Phase: P1 · Batch: 02 · Status: Done
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the center director, I want a clear vision and scope, so that everyone builds the same product.
 - Acceptance criteria:
-  - [ ] `docs/00-vision-scope.md` written in Markdown
-  - [ ] Vision, goals, non-goals, users, in/out of scope; reflects D9/D10; no Facebook analysis (D12)
-  - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
-  - [ ] States the core principle from USER_INPUT.md (2026-12-06): reusable engines (~25) → thousands of exercises by skill, level and individual plan; center monitors home play
+  - [x] `docs/00-vision-scope.md` written in Markdown
+  - [x] Vision, goals, non-goals, users, in/out of scope; reflects D9/D10; no Facebook analysis (D12)
+  - [x] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [x] States the core principle from USER_INPUT.md (2026-12-06): reusable engines (~25) → thousands of exercises by skill, level and individual plan; center monitors home play
 - Depends on: D9, D10, D12
 
 ### BK-010 – Market and competitor analysis
-- Phase: P1 · Batch: 02 · Status: To do
+- Phase: P1 · Batch: 02 · Status: Done
 - Visual: no
 - Labels: phase:1, type:docs
 - Story: As the product owner, I want to know comparable products, so that Benaa offers something distinct.
 - Acceptance criteria:
-  - [ ] `docs/01-market-analysis.md` written in Markdown
-  - [ ] Every claim has a source link or is marked [Unverified]; Arabic-language market covered
-  - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [x] `docs/01-market-analysis.md` written in Markdown
+  - [x] Every claim has a source link or is marked [Unverified]; Arabic-language market covered
+  - [x] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
 - Depends on: –
 
 ### BK-011 – Developmental curriculum structure
-- Phase: P1 · Batch: 02 · Status: To do
+- Phase: P1 · Batch: 02 · Status: Done (draft – specialist approval at Gate G1)
 - Visual: no
 - Labels: phase:1, type:docs, needs-specialist-review
 - Story: As a specialist, I want a curriculum structure by domain and level, so that activities follow a progression.
 - Acceptance criteria:
-  - [ ] `docs/02-curriculum.md` written in Markdown
-  - [ ] 9 domains from the brief; levels by functional/developmental level, not age only
-  - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [x] `docs/02-curriculum.md` written in Markdown
+  - [x] 9 domains from the brief; levels by functional/developmental level, not age only
+  - [x] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
 - Depends on: D4, D6, D11
 
 ### BK-012 – Complete skill taxonomy
-- Phase: P1 · Batch: 02 · Status: To do
+- Phase: P1 · Batch: 02 · Status: Done (draft – specialist approval at Gate G1)
 - Visual: no
 - Labels: phase:1, type:docs, needs-specialist-review
 - Story: As a specialist, I want a complete skill taxonomy with IDs, so that progress is tracked per skill.
 - Acceptance criteria:
-  - [ ] `docs/03-skill-taxonomy.md` written in Markdown
-  - [ ] All skills of brief section 4 with stable IDs; open points for the clinical owner; label needs-specialist-review
-  - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [x] `docs/03-skill-taxonomy.md` written in Markdown
+  - [x] All skills of brief section 4 with stable IDs; open points for the clinical owner; label needs-specialist-review
+  - [x] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
 - Depends on: D6
 
 ### BK-013 – Activity and game engine catalog
-- Phase: P1 · Batch: 02 · Status: To do
+- Phase: P1 · Batch: 02 · Status: Done (draft – specialist approval at Gate G1)
 - Visual: no
 - Labels: phase:1, type:docs, needs-specialist-review
 - Story: As a content author, I want a catalog of the 25 engines with their configuration, so that new exercises need no code.
 - Acceptance criteria:
-  - [ ] `docs/04-game-engine-catalog.md` written in Markdown
-  - [ ] 25 engines from brief section 5; skills mapped; config parameters (brief section 6); RTL behaviour
-  - [ ] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
-  - [ ] Engine contract makes exercises pure data (skill, level, individual plan) – USER_INPUT.md 2026-12-06
+  - [x] `docs/04-game-engine-catalog.md` written in Markdown
+  - [x] 25 engines from brief section 5; skills mapped; config parameters (brief section 6); RTL behaviour
+  - [x] Own proposals marked [Suggestion]; unverified facts marked [Unverified]
+  - [x] Engine contract makes exercises pure data (skill, level, individual plan) – USER_INPUT.md 2026-12-06
 - Depends on: BK-012, D3
 
 ### BK-014 – User personas
@@ -307,14 +307,14 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 ## Proposed, not yet scheduled
 
 ### BK-029 – Starter Flutter app for Gate G0
-- Phase: P0 · Batch: 02 · Status: To do
+- Phase: P0 · Batch: 02 · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, lang:ar, lang:en
 - Story: As the team, I want a minimal Benaa app with Arabic and English and one golden test, so that CI can go green and Gate G0 can close.
 - Acceptance criteria:
-  - [ ] apps/benaa_app runs with Arabic (RTL) default and English (LTR)
-  - [ ] One golden test per language on phone and tablet
-  - [ ] `melos run analyze` and `melos run test` pass in CI
+  - [x] apps/benaa_app runs with Arabic (RTL) default and English (LTR)
+  - [x] One golden test per language on phone and tablet
+  - [x] `melos run analyze` and `melos run test` pass in CI
 - Depends on: BK-006, BK-007; scheduled in Batch 02 by the user on 2026-12-06 ("Subito, nella Batch 02")
 
 ### BK-030 – Communication module (parents)

@@ -25,6 +25,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D18 | Egyptian Arabic voice-over source | Open |
 | D19 | Assessments and play without diagnosis | Decided |
 | D20 | Center operations in scope (scheduling, finance, reception) | Open |
+| D21 | App bundle identifier | Open |
 
 ### D1 – Backend
 - Status: Decided
@@ -211,3 +212,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision:
 - Date decided:
 - Impact: BK-016, BK-017, BK-020, BK-021, BK-023, roles (receptionist, manager)
+
+### D21 – App bundle identifier
+- Status: Open
+- Question: Which identifier do the Android/iOS apps use? It is very hard to change after the first store upload. (from BK-029)
+- Options: A) com.benaacenter.benaa_app (current [Assumption])  B) Based on a domain the center owns (reverse domain)
+- Claude recommendation [Suggestion]: B if the center owns a domain; otherwise A.
+- User decision:
+- Date decided:
+- Impact: apps/benaa_app android/ios config, store listings

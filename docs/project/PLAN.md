@@ -1,7 +1,7 @@
 # Plan
 
-**Current phase:** Phase 0 – Repo and tooling setup (Batch 01 delivered).
-**Next:** Batch 02 (Phase 1), after the user's OK.
+**Current phase:** Phase 1 – Discovery docs (Batch 02 delivered). Phase 0: starter app done (BK-029); G0 closes when CI is green on GitHub and the user approves the screenshots.
+**Next:** Batch 03, after the user's OK.
 
 ## Phases and gates
 Source: roadmap in `docs/brief.md`. Durations depend on D1 and D5.
@@ -15,15 +15,15 @@ Source: roadmap in `docs/brief.md`. Durations depend on D1 and D5.
 | P4 – MVP | Benaa app (Skill Building + parent area, D10), specialist dashboard | G4: specialist assigns, child plays, parent sees results per skill |
 | P5 – Pilot and growth | Pilot at Benaa Center; then remaining engines, printable reports, AI, multi-center | – |
 
-**Note:** G0 needs a starter Flutter app, which is not in Batches 01–05. [Suggestion] BK-029 adds it; schedule pending the user's OK.
+**Note:** G0 needs a starter Flutter app: BK-029, delivered in Batch 02.
 
 ## Batch plan (P0 and P1)
 
 | Batch | Backlog | Status |
 | --- | --- | --- |
 | 01 | BK-001 – BK-008 | Delivered |
-| 02 | BK-009 – BK-013 | Planned |
-| 03 | BK-014 – BK-018 | Planned |
+| 02 | BK-009 – BK-013, BK-029 | Delivered |
+| 03 | BK-014 – BK-018, BK-031 | Planned |
 | 04 | BK-019 – BK-021 | Planned |
 | 05 | BK-022 – BK-028 → G1 | Planned |
 
@@ -53,3 +53,6 @@ Batches after G1 are planned here once D1–D5 are decided.
 | 18 | Educational content production strategy | docs/17-content-production.md | BK-026 |
 | 19 | Specialist review workflow | docs/18-specialist-review.md | BK-027 |
 | 20 | Scalability and commercialization strategy | docs/19-scalability-commercialization.md | BK-028 |
+
+## Inputs
+- ChatGPT PRD v0.1 (`docs/source/Benaa_Unified_Platform_PRD_v0.1.md`): input only; reviewed in BK-031; scope depends on D20.
