@@ -1,0 +1,59 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  flutter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Phase 0/1 have no Dart packages yet: skip the Flutter steps until the first pubspec exists.
+      - name: Detect Dart packages
+        id: detect
+        run: |
+          if find apps packages -name pubspec.yaml -not -path '*/.dart_tool/*' | grep -q .; then
+            echo "has_packages=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_packages=false" >> "$GITHUB_OUTPUT"
+            echo "No Dart packages yet – Flutter checks skipped."
+          fi
+
+      - uses: subosito/flutter-action@v2
+        if: steps.detect.outputs.has_packages == 'true'
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install Melos
+        if: steps.detect.outputs.has_packages == 'true'
+        run: dart pub global activate melos
+
+      - name: Bootstrap
+        if: steps.detect.outputs.has_packages == 'true'
+        run: melos bootstrap
+
+      - name: Format check
+        if: steps.detect.outputs.has_packages == 'true'
+        run: melos run format:check
+
+      - name: Analyze
+        if: steps.detect.outputs.has_packages == 'true'
+        run: melos run analyze
+
+      # Includes golden tests in Arabic (RTL) and English (LTR).
+      - name: Test
+        if: steps.detect.outputs.has_packages == 'true'
+        run: melos run test
+
+      - name: Upload golden failures
+        if: failure() && steps.detect.outputs.has_packages == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: "**/test/**/failures/"
+          if-no-files-found: ignore
