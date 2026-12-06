@@ -19,13 +19,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoSemanticLabel => 'Benaa Center logo';
 
   @override
-  String get welcomeMessage => 'Welcome! Let\'s learn and play together.';
-
-  @override
   String get skillBuildingTitle => 'Skill Building';
-
-  @override
-  String get skillBuildingSubtitle => 'Learning activities and games';
 
   @override
   String get comingSoon => 'Coming soon';
@@ -38,4 +32,207 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get welcomeCenterLine =>
+      'Benaa Center for Children\'s Skill Development';
+
+  @override
+  String get welcomeTagline => 'Rehabilitation • Development • Support';
+
+  @override
+  String get welcomeTitle => 'Your all-in-one platform';
+
+  @override
+  String get welcomeSubtitle =>
+      'Follow your child\'s development journey with a specialist team';
+
+  @override
+  String get welcomeGetStarted => 'Get started';
+
+  @override
+  String get welcomeSignIn => 'Sign in';
+
+  @override
+  String get signInComingSoon => 'Sign-in will be available later.';
+
+  @override
+  String pageIndicatorLabel(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navSkills => 'Skills';
+
+  @override
+  String get navProgress => 'My progress';
+
+  @override
+  String get navAchievements => 'Achievements';
+
+  @override
+  String get navRewards => 'Rewards';
+
+  @override
+  String get navSettings => 'Settings';
+
+  @override
+  String get adultOnlyLabel => 'Grown-ups only';
+
+  @override
+  String get adultGateTitle => 'For grown-ups';
+
+  @override
+  String get adultGateBody =>
+      'Settings are behind the grown-ups gate. The gate comes in a later version.';
+
+  @override
+  String get closeAction => 'Close';
+
+  @override
+  String childGreeting(String gender) {
+    return 'Hello, Benaa hero';
+  }
+
+  @override
+  String childGreetingSubtitle(String gender) {
+    return 'Ready for a new journey of learning and fun?';
+  }
+
+  @override
+  String journeyStage(int stage) {
+    return 'Stage $stage of my journey';
+  }
+
+  @override
+  String journeyStageProgress(int percent) {
+    return 'Stage progress $percent percent';
+  }
+
+  @override
+  String get childAvatarLabel => 'Child avatar';
+
+  @override
+  String get todayTrainingTitle => 'Today\'s training';
+
+  @override
+  String todayTrainingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count activities picked just for you to grow your skills',
+      one: '1 activity picked just for you to grow your skills',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startNow => 'Start now';
+
+  @override
+  String get myJourneyTitle => 'My journey in Benaa';
+
+  @override
+  String statActivities(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'activities completed',
+      one: 'activity completed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'stars',
+      one: 'star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statBadges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'badges',
+      one: 'badge',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillsWorldTitle => 'Skills world';
+
+  @override
+  String get homeSkillsSubtitle => 'Pick the world you want to learn in';
+
+  @override
+  String get skillsWorldSubtitle => 'Choose the area you want to grow in';
+
+  @override
+  String get skillsTip => 'Every skill is a step towards a better future';
+
+  @override
+  String get worldThinkingName => 'Thinking';
+
+  @override
+  String get worldThinkingDescription => 'Grow your thinking skills';
+
+  @override
+  String get worldFocusName => 'Focus';
+
+  @override
+  String get worldFocusDescription => 'Boost attention and focus';
+
+  @override
+  String get worldShapesColoursName => 'Shapes & colours';
+
+  @override
+  String get worldShapesColoursDescription =>
+      'Grow how you see shapes and colours';
+
+  @override
+  String get worldSoundsName => 'Sounds';
+
+  @override
+  String get worldSoundsDescription =>
+      'Grow listening and telling sounds apart';
+
+  @override
+  String get worldSpeechName => 'Speech';
+
+  @override
+  String get worldSpeechDescription => 'Grow language and communication';
+
+  @override
+  String get worldMovementName => 'Movement';
+
+  @override
+  String get worldMovementDescription => 'Grow movement skills';
+
+  @override
+  String get worldFeelingsName => 'Feelings';
+
+  @override
+  String get worldFeelingsDescription => 'Understand and handle feelings';
+
+  @override
+  String get worldLearningName => 'Learning';
+
+  @override
+  String get worldLearningDescription => 'First steps for school';
+
+  @override
+  String get worldIndependenceName => 'Independence';
+
+  @override
+  String get worldIndependenceDescription => 'Everyday life skills';
 }

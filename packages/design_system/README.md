@@ -9,6 +9,10 @@ Provisional design tokens and the Material 3 theme for the Benaa apps. Apps take
 | `BenaaSizes` | `lib/src/sizes.dart` | min touch target 48 dp; child game elements 64 dp [Suggestion] |
 | `WindowSizeClass`, `BenaaBreakpoints` | `lib/src/breakpoints.dart` | compact < 600, medium 600–839, expanded ≥ 840 |
 | `BenaaFonts` | `lib/src/typography.dart` | Cairo, Arabic + Latin |
+| `BenaaColors` (BK-032 additions) | `lib/src/colors.dart` | surfaces (lavender, warm, lilac), ink / inkMuted, outline, progress, star, success, placeholder – [Suggestion – pending BK-019], picked from the references in `design/references/BK-032/` |
+| `BenaaWorldColors` | `lib/src/world_colors.dart` | pastel background + accent of the 9 skill worlds [Suggestion – pending BK-019] |
+| `BenaaShadows`, `BenaaGradients` | `lib/src/effects.dart` | one soft shadow, button shadow; button, background and wave gradients |
+| `BenaaWaveBackground` | `lib/src/waves.dart` | decorative waves drawn with `CustomPainter` from the gradient tokens; mirrors with the text direction |
 | `BenaaTheme.light()` | `lib/src/theme.dart` | Material 3 theme built from the tokens |
 
 ## Font

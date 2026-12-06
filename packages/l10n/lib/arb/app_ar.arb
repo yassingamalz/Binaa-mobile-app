@@ -8,17 +8,9 @@
   "@logoSemanticLabel": {
     "description": "Screen-reader label for the Benaa Center logo."
   },
-  "welcomeMessage": "أهلًا بك! هيا نتعلم ونلعب معًا.",
-  "@welcomeMessage": {
-    "description": "Short welcome line under the app title on the home screen."
-  },
   "skillBuildingTitle": "تنمية المهارات",
   "@skillBuildingTitle": {
     "description": "Name of the games module (D9)."
-  },
-  "skillBuildingSubtitle": "أنشطة وألعاب تعليمية",
-  "@skillBuildingSubtitle": {
-    "description": "One-line description on the Skill Building tile."
   },
   "comingSoon": "قريبًا",
   "@comingSoon": {
@@ -35,5 +27,261 @@
   "languageEnglish": "English",
   "@languageEnglish": {
     "description": "Name of the English language, always written in English (endonym)."
+  },
+  "welcomeCenterLine": "مركز بناء لتنمية مهارات الأطفال",
+  "@welcomeCenterLine": {
+    "description": "Welcome screen: line under the logo. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval."
+  },
+  "welcomeTagline": "تأهيل • تنمية • دعم",
+  "@welcomeTagline": {
+    "description": "Welcome screen: tagline with three words separated by bullets. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval."
+  },
+  "welcomeTitle": "منصتك المتكاملة",
+  "@welcomeTitle": {
+    "description": "Welcome screen: main title. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval."
+  },
+  "welcomeSubtitle": "لمتابعة رحلة طفلك التطورية مع فريق متخصص",
+  "@welcomeSubtitle": {
+    "description": "Welcome screen: subtitle under the title. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval."
+  },
+  "welcomeGetStarted": "ابدأ الآن",
+  "@welcomeGetStarted": {
+    "description": "Welcome screen: primary button (opens the child home demo for now)."
+  },
+  "welcomeSignIn": "سجّل دخولك",
+  "@welcomeSignIn": {
+    "description": "Welcome screen: outlined sign-in button (no real sign-in yet)."
+  },
+  "signInComingSoon": "تسجيل الدخول سيتوفر لاحقًا.",
+  "@signInComingSoon": {
+    "description": "Message shown when the placeholder sign-in button is pressed."
+  },
+  "pageIndicatorLabel": "الصفحة {current} من {total}",
+  "@pageIndicatorLabel": {
+    "description": "Screen-reader label of the welcome page dots.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "navHome": "الرئيسية",
+  "@navHome": {
+    "description": "Child navigation rail: home."
+  },
+  "navSkills": "المهارات",
+  "@navSkills": {
+    "description": "Child navigation rail: skills world."
+  },
+  "navProgress": "تطوري",
+  "@navProgress": {
+    "description": "Child navigation rail: my progress (placeholder)."
+  },
+  "navAchievements": "إنجازاتي",
+  "@navAchievements": {
+    "description": "Child navigation rail: achievements (placeholder)."
+  },
+  "navRewards": "مكافأتي",
+  "@navRewards": {
+    "description": "Child navigation rail: rewards (placeholder, D24 open)."
+  },
+  "navSettings": "الإعدادات",
+  "@navSettings": {
+    "description": "Child navigation rail: settings, behind the adult gate (D11)."
+  },
+  "adultOnlyLabel": "للكبار فقط",
+  "@adultOnlyLabel": {
+    "description": "Screen-reader hint on the settings item: it is behind the adult gate (D11)."
+  },
+  "adultGateTitle": "للكبار فقط",
+  "@adultGateTitle": {
+    "description": "Title of the placeholder adult-gate dialog (D11)."
+  },
+  "adultGateBody": "الإعدادات محمية ببوابة الكبار. ستتوفر البوابة في إصدار لاحق.",
+  "@adultGateBody": {
+    "description": "Body of the placeholder adult-gate dialog (D11)."
+  },
+  "closeAction": "إغلاق",
+  "@closeAction": {
+    "description": "Generic close button."
+  },
+  "childGreeting": "{gender, select, female{أهلًا بطلة بناء} other{أهلًا بطل بناء}}",
+  "@childGreeting": {
+    "description": "Child home greeting. gender: female or other (sample data).",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "childGreetingSubtitle": "{gender, select, female{جاهزة لرحلة جديدة من التعلم والمرح؟} other{جاهز لرحلة جديدة من التعلم والمرح؟}}",
+  "@childGreetingSubtitle": {
+    "description": "Child home: line under the greeting.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyStage": "المحطة {stage} من رحلتي",
+  "@journeyStage": {
+    "description": "Journey stage chip (D23: replaces \"Level 2 – 65%\"; a stage of the app journey, never a developmental level). [Suggestion]",
+    "placeholders": {
+      "stage": {
+        "type": "int"
+      }
+    }
+  },
+  "journeyStageProgress": "تقدّم المحطة {percent} بالمئة",
+  "@journeyStageProgress": {
+    "description": "Screen-reader value of the journey stage progress bar.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "childAvatarLabel": "صورة الطفل",
+  "@childAvatarLabel": {
+    "description": "Screen-reader label of the child avatar."
+  },
+  "todayTrainingTitle": "تدريب اليوم",
+  "@todayTrainingTitle": {
+    "description": "Child home: title of the daily training card (no time is shown, D23)."
+  },
+  "todayTrainingBody": "{count, plural, =1{نشاط واحد مختار خصيصًا لك لتنمية مهاراتك} =2{نشاطان مختاران خصيصًا لك لتنمية مهاراتك} few{{count} أنشطة مختارة خصيصًا لك لتنمية مهاراتك} many{{count} نشاطًا مختارًا خصيصًا لك لتنمية مهاراتك} other{{count} نشاط مختار خصيصًا لك لتنمية مهاراتك}}",
+  "@todayTrainingBody": {
+    "description": "Child home: daily training card body.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "startNow": "ابدأ الآن",
+  "@startNow": {
+    "description": "Child home: start button of the daily training card."
+  },
+  "myJourneyTitle": "رحلتي في بناء",
+  "@myJourneyTitle": {
+    "description": "Child home: title of the journey statistics card (no streak, D23)."
+  },
+  "statActivities": "{count, plural, =1{نشاط مكتمل} =2{نشاطان مكتملان} few{أنشطة مكتملة} many{نشاطًا مكتملًا} other{نشاط مكتمل}}",
+  "@statActivities": {
+    "description": "Label under the number of completed activities.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statStars": "{count, plural, =1{نجمة} =2{نجمتان} few{نجوم} many{نجمة} other{نجمة}}",
+  "@statStars": {
+    "description": "Label under the number of stars.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "statBadges": "{count, plural, =1{وسام} =2{وسامان} few{أوسمة} many{وسامًا} other{وسام}}",
+  "@statBadges": {
+    "description": "Label under the number of badges.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillsWorldTitle": "عالم المهارات",
+  "@skillsWorldTitle": {
+    "description": "Title of the skills world (home section and screen)."
+  },
+  "homeSkillsSubtitle": "اختر العالم الذي تريد التعلّم فيه",
+  "@homeSkillsSubtitle": {
+    "description": "Child home: subtitle of the skills world section."
+  },
+  "skillsWorldSubtitle": "اختر المجال الذي تريد تطويره",
+  "@skillsWorldSubtitle": {
+    "description": "Skills world screen: subtitle."
+  },
+  "skillsTip": "كل مهارة خطوة نحو مستقبل أفضل",
+  "@skillsTip": {
+    "description": "Skills world screen: tip card. DRAFT copy from the ChatGPT reference BK-032_05 – needs user approval."
+  },
+  "worldThinkingName": "عالم التفكير",
+  "@worldThinkingName": {
+    "description": "Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion])."
+  },
+  "worldThinkingDescription": "تنمية المهارات المعرفية",
+  "@worldThinkingDescription": {
+    "description": "Skill world short description (Arabic from reference BK-032_05; English [Suggestion])."
+  },
+  "worldFocusName": "عالم التركيز",
+  "@worldFocusName": {
+    "description": "Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion])."
+  },
+  "worldFocusDescription": "تعزيز الانتباه والقدرة على التركيز",
+  "@worldFocusDescription": {
+    "description": "Skill world short description (Arabic from reference BK-032_05; English [Suggestion])."
+  },
+  "worldShapesColoursName": "عالم الأشكال والألوان",
+  "@worldShapesColoursName": {
+    "description": "Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion])."
+  },
+  "worldShapesColoursDescription": "تنمية الإدراك البصري",
+  "@worldShapesColoursDescription": {
+    "description": "Skill world short description (Arabic from reference BK-032_05; English [Suggestion])."
+  },
+  "worldSoundsName": "عالم الأصوات",
+  "@worldSoundsName": {
+    "description": "Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion])."
+  },
+  "worldSoundsDescription": "تنمية السمع والتمييز السمعي",
+  "@worldSoundsDescription": {
+    "description": "Skill world short description (Arabic from reference BK-032_05; English [Suggestion])."
+  },
+  "worldSpeechName": "عالم الكلام",
+  "@worldSpeechName": {
+    "description": "Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion])."
+  },
+  "worldSpeechDescription": "تطوير اللغة والتواصل",
+  "@worldSpeechDescription": {
+    "description": "Skill world short description (Arabic from reference BK-032_05; English [Suggestion])."
+  },
+  "worldMovementName": "عالم الحركة",
+  "@worldMovementName": {
+    "description": "Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion])."
+  },
+  "worldMovementDescription": "تنمية المهارات الحركية",
+  "@worldMovementDescription": {
+    "description": "Skill world short description (Arabic from reference BK-032_05; English [Suggestion])."
+  },
+  "worldFeelingsName": "عالم المشاعر",
+  "@worldFeelingsName": {
+    "description": "Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion])."
+  },
+  "worldFeelingsDescription": "فهم المشاعر والتعامل معها",
+  "@worldFeelingsDescription": {
+    "description": "Skill world short description (Arabic from reference BK-032_05; English [Suggestion])."
+  },
+  "worldLearningName": "عالم التعلم",
+  "@worldLearningName": {
+    "description": "Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion])."
+  },
+  "worldLearningDescription": "الأساسيات الأكاديمية",
+  "@worldLearningDescription": {
+    "description": "Skill world short description (Arabic from reference BK-032_05; English [Suggestion])."
+  },
+  "worldIndependenceName": "عالم الاستقلالية",
+  "@worldIndependenceName": {
+    "description": "Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion])."
+  },
+  "worldIndependenceDescription": "مهارات الحياة اليومية",
+  "@worldIndependenceDescription": {
+    "description": "Skill world short description (Arabic from reference BK-032_05; English [Suggestion])."
   }
 }

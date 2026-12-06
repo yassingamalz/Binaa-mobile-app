@@ -50,6 +50,23 @@ abstract final class BenaaTheme {
         fontWeight: FontWeight.w600,
         color: BenaaColors.primaryDark,
       ),
+      titleMedium: base.textTheme.titleMedium?.copyWith(
+        fontWeight: FontWeight.w600,
+        color: BenaaColors.ink,
+      ),
+      titleSmall: base.textTheme.titleSmall?.copyWith(
+        fontWeight: FontWeight.w600,
+        color: BenaaColors.ink,
+      ),
+      bodyLarge: base.textTheme.bodyLarge?.copyWith(
+        color: BenaaColors.inkMuted,
+      ),
+      bodyMedium: base.textTheme.bodyMedium?.copyWith(
+        color: BenaaColors.inkMuted,
+      ),
+      labelLarge: base.textTheme.labelLarge?.copyWith(
+        fontWeight: FontWeight.w700,
+      ),
     );
 
     return base.copyWith(
@@ -63,6 +80,24 @@ abstract final class BenaaTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(BenaaRadius.lg),
           side: BorderSide(color: colorScheme.outlineVariant),
+        ),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: BenaaColors.progress,
+        linearTrackColor: BenaaColors.progressTrack,
+        linearMinHeight: BenaaSizes.progressBarHeight,
+        borderRadius: BorderRadius.circular(BenaaRadius.sm),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: BenaaColors.primaryDark,
+          minimumSize: const Size(
+            BenaaSizes.minTouchTarget,
+            BenaaSizes.buttonHeight,
+          ),
+          side: const BorderSide(color: BenaaColors.primary),
+          shape: const StadiumBorder(),
+          textStyle: textTheme.titleMedium,
         ),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(

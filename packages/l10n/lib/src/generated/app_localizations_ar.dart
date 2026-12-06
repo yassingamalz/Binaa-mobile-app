@@ -19,13 +19,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get logoSemanticLabel => 'شعار مركز بناء';
 
   @override
-  String get welcomeMessage => 'أهلًا بك! هيا نتعلم ونلعب معًا.';
-
-  @override
   String get skillBuildingTitle => 'تنمية المهارات';
-
-  @override
-  String get skillBuildingSubtitle => 'أنشطة وألعاب تعليمية';
 
   @override
   String get comingSoon => 'قريبًا';
@@ -38,4 +32,223 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageEnglish => 'English';
+
+  @override
+  String get welcomeCenterLine => 'مركز بناء لتنمية مهارات الأطفال';
+
+  @override
+  String get welcomeTagline => 'تأهيل • تنمية • دعم';
+
+  @override
+  String get welcomeTitle => 'منصتك المتكاملة';
+
+  @override
+  String get welcomeSubtitle => 'لمتابعة رحلة طفلك التطورية مع فريق متخصص';
+
+  @override
+  String get welcomeGetStarted => 'ابدأ الآن';
+
+  @override
+  String get welcomeSignIn => 'سجّل دخولك';
+
+  @override
+  String get signInComingSoon => 'تسجيل الدخول سيتوفر لاحقًا.';
+
+  @override
+  String pageIndicatorLabel(int current, int total) {
+    return 'الصفحة $current من $total';
+  }
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navSkills => 'المهارات';
+
+  @override
+  String get navProgress => 'تطوري';
+
+  @override
+  String get navAchievements => 'إنجازاتي';
+
+  @override
+  String get navRewards => 'مكافأتي';
+
+  @override
+  String get navSettings => 'الإعدادات';
+
+  @override
+  String get adultOnlyLabel => 'للكبار فقط';
+
+  @override
+  String get adultGateTitle => 'للكبار فقط';
+
+  @override
+  String get adultGateBody =>
+      'الإعدادات محمية ببوابة الكبار. ستتوفر البوابة في إصدار لاحق.';
+
+  @override
+  String get closeAction => 'إغلاق';
+
+  @override
+  String childGreeting(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أهلًا بطلة بناء',
+      'other': 'أهلًا بطل بناء',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childGreetingSubtitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'جاهزة لرحلة جديدة من التعلم والمرح؟',
+      'other': 'جاهز لرحلة جديدة من التعلم والمرح؟',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String journeyStage(int stage) {
+    return 'المحطة $stage من رحلتي';
+  }
+
+  @override
+  String journeyStageProgress(int percent) {
+    return 'تقدّم المحطة $percent بالمئة';
+  }
+
+  @override
+  String get childAvatarLabel => 'صورة الطفل';
+
+  @override
+  String get todayTrainingTitle => 'تدريب اليوم';
+
+  @override
+  String todayTrainingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نشاط مختار خصيصًا لك لتنمية مهاراتك',
+      many: '$count نشاطًا مختارًا خصيصًا لك لتنمية مهاراتك',
+      few: '$count أنشطة مختارة خصيصًا لك لتنمية مهاراتك',
+      two: 'نشاطان مختاران خصيصًا لك لتنمية مهاراتك',
+      one: 'نشاط واحد مختار خصيصًا لك لتنمية مهاراتك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get startNow => 'ابدأ الآن';
+
+  @override
+  String get myJourneyTitle => 'رحلتي في بناء';
+
+  @override
+  String statActivities(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'نشاط مكتمل',
+      many: 'نشاطًا مكتملًا',
+      few: 'أنشطة مكتملة',
+      two: 'نشاطان مكتملان',
+      one: 'نشاط مكتمل',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'نجمة',
+      many: 'نجمة',
+      few: 'نجوم',
+      two: 'نجمتان',
+      one: 'نجمة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statBadges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'وسام',
+      many: 'وسامًا',
+      few: 'أوسمة',
+      two: 'وسامان',
+      one: 'وسام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get skillsWorldTitle => 'عالم المهارات';
+
+  @override
+  String get homeSkillsSubtitle => 'اختر العالم الذي تريد التعلّم فيه';
+
+  @override
+  String get skillsWorldSubtitle => 'اختر المجال الذي تريد تطويره';
+
+  @override
+  String get skillsTip => 'كل مهارة خطوة نحو مستقبل أفضل';
+
+  @override
+  String get worldThinkingName => 'عالم التفكير';
+
+  @override
+  String get worldThinkingDescription => 'تنمية المهارات المعرفية';
+
+  @override
+  String get worldFocusName => 'عالم التركيز';
+
+  @override
+  String get worldFocusDescription => 'تعزيز الانتباه والقدرة على التركيز';
+
+  @override
+  String get worldShapesColoursName => 'عالم الأشكال والألوان';
+
+  @override
+  String get worldShapesColoursDescription => 'تنمية الإدراك البصري';
+
+  @override
+  String get worldSoundsName => 'عالم الأصوات';
+
+  @override
+  String get worldSoundsDescription => 'تنمية السمع والتمييز السمعي';
+
+  @override
+  String get worldSpeechName => 'عالم الكلام';
+
+  @override
+  String get worldSpeechDescription => 'تطوير اللغة والتواصل';
+
+  @override
+  String get worldMovementName => 'عالم الحركة';
+
+  @override
+  String get worldMovementDescription => 'تنمية المهارات الحركية';
+
+  @override
+  String get worldFeelingsName => 'عالم المشاعر';
+
+  @override
+  String get worldFeelingsDescription => 'فهم المشاعر والتعامل معها';
+
+  @override
+  String get worldLearningName => 'عالم التعلم';
+
+  @override
+  String get worldLearningDescription => 'الأساسيات الأكاديمية';
+
+  @override
+  String get worldIndependenceName => 'عالم الاستقلالية';
+
+  @override
+  String get worldIndependenceDescription => 'مهارات الحياة اليومية';
 }

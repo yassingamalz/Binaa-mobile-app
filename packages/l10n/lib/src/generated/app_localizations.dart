@@ -109,23 +109,11 @@ abstract class AppLocalizations {
   /// **'شعار مركز بناء'**
   String get logoSemanticLabel;
 
-  /// Short welcome line under the app title on the home screen.
-  ///
-  /// In ar, this message translates to:
-  /// **'أهلًا بك! هيا نتعلم ونلعب معًا.'**
-  String get welcomeMessage;
-
   /// Name of the games module (D9).
   ///
   /// In ar, this message translates to:
   /// **'تنمية المهارات'**
   String get skillBuildingTitle;
-
-  /// One-line description on the Skill Building tile.
-  ///
-  /// In ar, this message translates to:
-  /// **'أنشطة وألعاب تعليمية'**
-  String get skillBuildingSubtitle;
 
   /// Placeholder message shown when a module is not available yet.
   ///
@@ -150,6 +138,318 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'English'**
   String get languageEnglish;
+
+  /// Welcome screen: line under the logo. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval.
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز بناء لتنمية مهارات الأطفال'**
+  String get welcomeCenterLine;
+
+  /// Welcome screen: tagline with three words separated by bullets. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأهيل • تنمية • دعم'**
+  String get welcomeTagline;
+
+  /// Welcome screen: main title. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval.
+  ///
+  /// In ar, this message translates to:
+  /// **'منصتك المتكاملة'**
+  String get welcomeTitle;
+
+  /// Welcome screen: subtitle under the title. DRAFT copy from the ChatGPT reference BK-032_01 – needs user approval.
+  ///
+  /// In ar, this message translates to:
+  /// **'لمتابعة رحلة طفلك التطورية مع فريق متخصص'**
+  String get welcomeSubtitle;
+
+  /// Welcome screen: primary button (opens the child home demo for now).
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الآن'**
+  String get welcomeGetStarted;
+
+  /// Welcome screen: outlined sign-in button (no real sign-in yet).
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك'**
+  String get welcomeSignIn;
+
+  /// Message shown when the placeholder sign-in button is pressed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول سيتوفر لاحقًا.'**
+  String get signInComingSoon;
+
+  /// Screen-reader label of the welcome page dots.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة {current} من {total}'**
+  String pageIndicatorLabel(int current, int total);
+
+  /// Child navigation rail: home.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرئيسية'**
+  String get navHome;
+
+  /// Child navigation rail: skills world.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات'**
+  String get navSkills;
+
+  /// Child navigation rail: my progress (placeholder).
+  ///
+  /// In ar, this message translates to:
+  /// **'تطوري'**
+  String get navProgress;
+
+  /// Child navigation rail: achievements (placeholder).
+  ///
+  /// In ar, this message translates to:
+  /// **'إنجازاتي'**
+  String get navAchievements;
+
+  /// Child navigation rail: rewards (placeholder, D24 open).
+  ///
+  /// In ar, this message translates to:
+  /// **'مكافأتي'**
+  String get navRewards;
+
+  /// Child navigation rail: settings, behind the adult gate (D11).
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get navSettings;
+
+  /// Screen-reader hint on the settings item: it is behind the adult gate (D11).
+  ///
+  /// In ar, this message translates to:
+  /// **'للكبار فقط'**
+  String get adultOnlyLabel;
+
+  /// Title of the placeholder adult-gate dialog (D11).
+  ///
+  /// In ar, this message translates to:
+  /// **'للكبار فقط'**
+  String get adultGateTitle;
+
+  /// Body of the placeholder adult-gate dialog (D11).
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات محمية ببوابة الكبار. ستتوفر البوابة في إصدار لاحق.'**
+  String get adultGateBody;
+
+  /// Generic close button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get closeAction;
+
+  /// Child home greeting. gender: female or other (sample data).
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أهلًا بطلة بناء} other{أهلًا بطل بناء}}'**
+  String childGreeting(String gender);
+
+  /// Child home: line under the greeting.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{جاهزة لرحلة جديدة من التعلم والمرح؟} other{جاهز لرحلة جديدة من التعلم والمرح؟}}'**
+  String childGreetingSubtitle(String gender);
+
+  /// Journey stage chip (D23: replaces "Level 2 – 65%"; a stage of the app journey, never a developmental level). [Suggestion]
+  ///
+  /// In ar, this message translates to:
+  /// **'المحطة {stage} من رحلتي'**
+  String journeyStage(int stage);
+
+  /// Screen-reader value of the journey stage progress bar.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدّم المحطة {percent} بالمئة'**
+  String journeyStageProgress(int percent);
+
+  /// Screen-reader label of the child avatar.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة الطفل'**
+  String get childAvatarLabel;
+
+  /// Child home: title of the daily training card (no time is shown, D23).
+  ///
+  /// In ar, this message translates to:
+  /// **'تدريب اليوم'**
+  String get todayTrainingTitle;
+
+  /// Child home: daily training card body.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{نشاط واحد مختار خصيصًا لك لتنمية مهاراتك} =2{نشاطان مختاران خصيصًا لك لتنمية مهاراتك} few{{count} أنشطة مختارة خصيصًا لك لتنمية مهاراتك} many{{count} نشاطًا مختارًا خصيصًا لك لتنمية مهاراتك} other{{count} نشاط مختار خصيصًا لك لتنمية مهاراتك}}'**
+  String todayTrainingBody(int count);
+
+  /// Child home: start button of the daily training card.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الآن'**
+  String get startNow;
+
+  /// Child home: title of the journey statistics card (no streak, D23).
+  ///
+  /// In ar, this message translates to:
+  /// **'رحلتي في بناء'**
+  String get myJourneyTitle;
+
+  /// Label under the number of completed activities.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{نشاط مكتمل} =2{نشاطان مكتملان} few{أنشطة مكتملة} many{نشاطًا مكتملًا} other{نشاط مكتمل}}'**
+  String statActivities(int count);
+
+  /// Label under the number of stars.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{نجمة} =2{نجمتان} few{نجوم} many{نجمة} other{نجمة}}'**
+  String statStars(int count);
+
+  /// Label under the number of badges.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{وسام} =2{وسامان} few{أوسمة} many{وسامًا} other{وسام}}'**
+  String statBadges(int count);
+
+  /// Title of the skills world (home section and screen).
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم المهارات'**
+  String get skillsWorldTitle;
+
+  /// Child home: subtitle of the skills world section.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر العالم الذي تريد التعلّم فيه'**
+  String get homeSkillsSubtitle;
+
+  /// Skills world screen: subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المجال الذي تريد تطويره'**
+  String get skillsWorldSubtitle;
+
+  /// Skills world screen: tip card. DRAFT copy from the ChatGPT reference BK-032_05 – needs user approval.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل مهارة خطوة نحو مستقبل أفضل'**
+  String get skillsTip;
+
+  /// Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم التفكير'**
+  String get worldThinkingName;
+
+  /// Skill world short description (Arabic from reference BK-032_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'تنمية المهارات المعرفية'**
+  String get worldThinkingDescription;
+
+  /// Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم التركيز'**
+  String get worldFocusName;
+
+  /// Skill world short description (Arabic from reference BK-032_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'تعزيز الانتباه والقدرة على التركيز'**
+  String get worldFocusDescription;
+
+  /// Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم الأشكال والألوان'**
+  String get worldShapesColoursName;
+
+  /// Skill world short description (Arabic from reference BK-032_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'تنمية الإدراك البصري'**
+  String get worldShapesColoursDescription;
+
+  /// Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم الأصوات'**
+  String get worldSoundsName;
+
+  /// Skill world short description (Arabic from reference BK-032_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'تنمية السمع والتمييز السمعي'**
+  String get worldSoundsDescription;
+
+  /// Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم الكلام'**
+  String get worldSpeechName;
+
+  /// Skill world short description (Arabic from reference BK-032_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'تطوير اللغة والتواصل'**
+  String get worldSpeechDescription;
+
+  /// Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم الحركة'**
+  String get worldMovementName;
+
+  /// Skill world short description (Arabic from reference BK-032_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'تنمية المهارات الحركية'**
+  String get worldMovementDescription;
+
+  /// Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم المشاعر'**
+  String get worldFeelingsName;
+
+  /// Skill world short description (Arabic from reference BK-032_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'فهم المشاعر والتعامل معها'**
+  String get worldFeelingsDescription;
+
+  /// Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم التعلم'**
+  String get worldLearningName;
+
+  /// Skill world short description (Arabic from reference BK-032_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'الأساسيات الأكاديمية'**
+  String get worldLearningDescription;
+
+  /// Skill world name (Arabic from reference BK-032_03/_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'عالم الاستقلالية'**
+  String get worldIndependenceName;
+
+  /// Skill world short description (Arabic from reference BK-032_05; English [Suggestion]).
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات الحياة اليومية'**
+  String get worldIndependenceDescription;
 }
 
 class _AppLocalizationsDelegate

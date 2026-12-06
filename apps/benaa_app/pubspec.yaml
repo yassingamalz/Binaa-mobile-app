@@ -26,3 +26,10 @@ flutter:
   uses-material-design: true
   assets:
     - assets/brand/
+    # BK-032 illustrations (AR-003 – AR-006). Drop the PNGs here with the
+    # file names of docs/project/ASSET_REQUESTS.md; until then the app shows
+    # labelled placeholders (lib/src/common/illustrations.dart).
+    - assets/illustrations/scenes/
+    - assets/illustrations/characters/
+    - assets/illustrations/worlds/
+    - assets/illustrations/decor/

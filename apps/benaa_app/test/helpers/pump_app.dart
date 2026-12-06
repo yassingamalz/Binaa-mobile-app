@@ -30,14 +30,21 @@ void setDevice(
   addTearDown(tester.view.reset);
 }
 
-/// Pumps the app in [locale] and waits until every image has decoded, so
-/// the logo appears in golden files.
-Future<void> pumpBenaaApp(WidgetTester tester, Locale locale) async {
-  await tester.pumpWidget(BenaaApp(initialLocale: locale));
+/// Pumps the app in [locale] on [startScreen] and waits until every image
+/// has loaded (logo) or failed (illustrations not delivered yet, which then
+/// show their labelled placeholders).
+Future<void> pumpBenaaApp(
+  WidgetTester tester,
+  Locale locale, {
+  BenaaStartScreen startScreen = BenaaStartScreen.welcome,
+}) async {
+  await tester.pumpWidget(
+    BenaaApp(initialLocale: locale, startScreen: startScreen),
+  );
   await tester.runAsync(() async {
     for (final element in find.byType(Image).evaluate()) {
       final image = element.widget as Image;
-      await precacheImage(image.image, element);
+      await precacheImage(image.image, element, onError: (_, _) {});
     }
   });
   await tester.pumpAndSettle();

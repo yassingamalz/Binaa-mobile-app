@@ -6,7 +6,10 @@ library;
 
 export 'src/breakpoints.dart';
 export 'src/colors.dart';
+export 'src/effects.dart';
 export 'src/sizes.dart';
 export 'src/spacing.dart';
 export 'src/theme.dart';
 export 'src/typography.dart';
+export 'src/waves.dart';
+export 'src/world_colors.dart';
