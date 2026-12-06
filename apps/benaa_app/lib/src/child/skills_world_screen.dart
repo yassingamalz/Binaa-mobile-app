@@ -587,13 +587,18 @@ class _WorldTile extends StatelessWidget {
                 ),
               ),
               SizedBox(height: BenaaSpacing.xs * s),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  world.title(l10n),
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  style: titleStyle,
+              // Same inner margin as the description side, so long
+              // titles never run to the tile edge.
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8 * s),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    world.title(l10n),
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    style: titleStyle,
+                  ),
                 ),
               ),
               SizedBox(height: BenaaSpacing.xxs * s),

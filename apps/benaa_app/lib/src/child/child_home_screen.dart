@@ -645,13 +645,16 @@ class _Stat extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(icon, color: color, size: font(30, 20)),
-                  const SizedBox(width: BenaaSpacing.xs),
-                  number,
-                ],
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, color: color, size: font(30, 20)),
+                    const SizedBox(width: BenaaSpacing.xs),
+                    number,
+                  ],
+                ),
               ),
               labelText,
             ],
@@ -926,32 +929,48 @@ class _PhoneHome extends StatelessWidget {
         children: [
           SizedBox(
             width: startWidth,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _Greeting(
-                  profile: profile,
-                  avatar: 52,
-                  titleSize: 18,
-                  subtitleSize: BenaaTypeScale.childMinimum,
-                  gap: BenaaSpacing.sm,
-                ),
-                const SizedBox(height: gap),
-                Expanded(
-                  child: _TrainingCard(
-                    profile: profile,
-                    scale: 0.6,
-                    font: _phoneFont,
-                  ),
-                ),
-                const SizedBox(height: gap),
-                _JourneyCard(
-                  profile: profile,
-                  scale: 0.6,
-                  font: _phoneFont,
-                  compact: true,
-                ),
-              ],
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // With large system text the greeting and the journey card
+                // shrink to their share instead of overflowing; at normal
+                // text sizes the caps do not bind.
+                final height = constraints.maxHeight;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _ShrinkToFit(
+                      maxHeight: height * 0.3,
+                      width: startWidth,
+                      child: _Greeting(
+                        profile: profile,
+                        avatar: 52,
+                        titleSize: 18,
+                        subtitleSize: BenaaTypeScale.childMinimum,
+                        gap: BenaaSpacing.sm,
+                      ),
+                    ),
+                    const SizedBox(height: gap),
+                    Expanded(
+                      child: _TrainingCard(
+                        profile: profile,
+                        scale: 0.6,
+                        font: _phoneFont,
+                      ),
+                    ),
+                    const SizedBox(height: gap),
+                    _ShrinkToFit(
+                      maxHeight: height * 0.4,
+                      width: startWidth,
+                      child: _JourneyCard(
+                        profile: profile,
+                        scale: 0.6,
+                        font: _phoneFont,
+                        compact: true,
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
           const SizedBox(width: BenaaSpacing.md),
@@ -983,6 +1002,31 @@ class _PhoneHome extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Lays [child] out at [width] and scales it down (never up) when it is
+/// taller than [maxHeight].
+class _ShrinkToFit extends StatelessWidget {
+  const _ShrinkToFit({
+    required this.maxHeight,
+    required this.width,
+    required this.child,
+  });
+
+  final double maxHeight;
+  final double width;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: maxHeight),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: SizedBox(width: width, child: child),
       ),
     );
   }

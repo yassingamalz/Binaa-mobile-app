@@ -15,9 +15,13 @@ class LanguageSwitch extends StatelessWidget {
   /// Tablets: 64 dp tall with 56 dp segments and 18 dp labels.
   final bool large;
 
-  /// Total height of the control.
+  /// Widest outline of the pill (high-contrast mode); the outline is
+  /// drawn inside the pill, so it is added to the height.
+  static const double _maxBorder = 2;
+
+  /// Height reserved for the control (the pill is at most this tall).
   static double heightFor({required bool large}) =>
-      _segmentHeight(large) + 2 * BenaaSpacing.xs;
+      _segmentHeight(large) + 2 * BenaaSpacing.xs + 2 * _maxBorder;
 
   static double _segmentHeight(bool large) => large
       ? BenaaSizes.minTouchTarget + BenaaSpacing.sm
@@ -43,7 +47,6 @@ class LanguageSwitch extends StatelessWidget {
       explicitChildNodes: true,
       child: Container(
         key: const Key('languageSwitch'),
-        height: heightFor(large: large),
         padding: const EdgeInsets.all(BenaaSpacing.xs),
         decoration: ShapeDecoration(
           color: tokens.surfaceCard,
