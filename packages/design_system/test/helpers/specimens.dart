@@ -657,59 +657,44 @@ class _ChildSheet extends StatelessWidget {
     );
 
     return FittedBox(
-      alignment: Alignment.topLeft,
+      alignment: AlignmentDirectional.topStart,
       fit: BoxFit.scaleDown,
-      // D34: the child screens keep the reference order in Arabic too
-      // (rail on the left, tiles from the left), so the row is LTR; the
-      // text inside stays RTL.
-      child: Directionality(
-        textDirection: TextDirection.ltr,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            rail,
-            const SizedBox(width: BenaaSpacing.lg),
-            Directionality(
-              textDirection: c.ar ? TextDirection.rtl : TextDirection.ltr,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      // D46 (supersedes D34): the child screens follow the text direction
+      // – in Arabic the rail is on the right and tiles start from the
+      // right.
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          rail,
+          const SizedBox(width: BenaaSpacing.lg),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
                 children: [
-                  Directionality(
-                    textDirection: TextDirection.ltr,
-                    child: Row(
-                      children: [
-                        for (var i = 0; i < 3; i++) ...[
-                          if (i > 0)
-                            const SizedBox(width: BenaaSizes.childTargetGap),
-                          Directionality(
-                            textDirection: c.ar
-                                ? TextDirection.rtl
-                                : TextDirection.ltr,
-                            child: tile(i),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: BenaaSpacing.md),
-                  Row(
-                    children: [
-                      target(t.secondaryDeep, Icons.circle),
-                      const SizedBox(width: BenaaSizes.childTargetGap),
-                      target(t.primary, Icons.square_rounded),
-                      const SizedBox(width: BenaaSizes.childTargetGap),
-                      target(t.tertiary, Icons.change_history_rounded),
-                      const SizedBox(width: BenaaSpacing.lg),
-                      replay,
-                    ],
-                  ),
-                  const SizedBox(height: BenaaSpacing.md),
-                  stars,
+                  for (var i = 0; i < 3; i++) ...[
+                    if (i > 0) const SizedBox(width: BenaaSizes.childTargetGap),
+                    tile(i),
+                  ],
                 ],
               ),
-            ),
-          ],
-        ),
+              const SizedBox(height: BenaaSpacing.md),
+              Row(
+                children: [
+                  target(t.secondaryDeep, Icons.circle),
+                  const SizedBox(width: BenaaSizes.childTargetGap),
+                  target(t.primary, Icons.square_rounded),
+                  const SizedBox(width: BenaaSizes.childTargetGap),
+                  target(t.tertiary, Icons.change_history_rounded),
+                  const SizedBox(width: BenaaSpacing.lg),
+                  replay,
+                ],
+              ),
+              const SizedBox(height: BenaaSpacing.md),
+              stars,
+            ],
+          ),
+        ],
       ),
     );
   }

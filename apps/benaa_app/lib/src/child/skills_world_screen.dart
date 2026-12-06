@@ -6,19 +6,27 @@ import 'package:material_ui/material_ui.dart';
 
 import '../common/feedback.dart';
 import '../common/illustrations.dart';
+import '../common/painted_decor.dart';
 import '../demo/demo_child_profile.dart';
 import 'child_widgets.dart';
 import 'skill_world.dart';
 
 /// Skills world (reference BK-032_05): profile chip and settings button,
-/// centred title, tip card, the pointing mascot on the left and the 9
-/// worlds in a 3 x 3 grid.
+/// centred title, tip card, the pointing mascot and the 9 worlds in a 3 x 3
+/// grid.
 ///
-/// D34: mascot on the LEFT and tiles in reference order from the LEFT in
-/// both languages. Sizes follow the reference (1076 x 672 dp content area
-/// on an 11" iPad in landscape) x [_Metrics.scale]. Phones (content narrower
-/// than 900 dp) drop the mascot, show the tip under the grid and scroll.
+/// D46: everything follows the text direction. In Arabic the profile chip
+/// and the mascot are on the RIGHT (next to the rail), the mascot points
+/// left at the grid (image flipped) and the tiles start from the right;
+/// English is the mirror (= the reference geometry). Sizes follow the
+/// reference (1076 x 672 dp content area on an 11" iPad in landscape) x
+/// [_Metrics.scale]. Phones (content narrower than 900 dp) drop the mascot,
+/// show the tip under the grid and scroll.
 class SkillsWorldScreen extends StatelessWidget {
+  /// Horizontal position of the fingertip in boy_point.png (share of the
+  /// width, pointing right).
+  static const double _fingerX = 0.84;
+
   const SkillsWorldScreen({
     super.key,
     required this.compact,
@@ -56,22 +64,27 @@ class SkillsWorldScreen extends StatelessWidget {
           );
         }
         final boy = m.mascotSize;
+        final rtl = Directionality.of(context) == TextDirection.rtl;
         return Stack(
           children: [
-            // Mascot on the LEFT in both languages (D34), pointing at the
-            // grid; the bottom-left wave of the shell covers its feet.
-            Positioned(
-              left: m.gridLeft + 6 * m.scale - 0.845 * boy,
-              bottom: -0.03 * boy,
-              child: BenaaIllustration(
-                key: const Key('skillsMascot'),
-                BenaaIllustrations.boyPoint,
-                width: boy,
-                height: boy,
+            // Mascot on the start side, its fingertip at the grid's start
+            // edge, pointing at the middle row; the shell's front wave
+            // covers its feet. The image points right: flipped in RTL.
+            PositionedDirectional(
+              start: m.gridStart + 16 * m.scale - _fingerX * boy,
+              top: constraints.maxHeight + 0.07 * boy - boy,
+              child: _MascotSparks(
+                child: BenaaIllustration(
+                  key: const Key('skillsMascot'),
+                  BenaaIllustrations.boyPoint,
+                  width: boy,
+                  height: boy,
+                  flipX: rtl,
+                ),
               ),
             ),
             Padding(
-              padding: EdgeInsets.fromLTRB(
+              padding: EdgeInsetsDirectional.fromSTEB(
                 m.padSide,
                 m.padTop,
                 m.padSide,
@@ -84,7 +97,9 @@ class SkillsWorldScreen extends StatelessWidget {
                   SizedBox(height: m.gapHeaderGrid),
                   Expanded(
                     child: Padding(
-                      padding: EdgeInsets.only(left: m.gridLeft - m.padSide),
+                      padding: EdgeInsetsDirectional.only(
+                        start: m.gridStart - m.padSide,
+                      ),
                       child: _WorldGrid(m: m),
                     ),
                   ),
@@ -120,17 +135,24 @@ class _Metrics {
   /// Tablet composition with mascot and tip card in the header.
   final bool wide;
 
-  double get padSide => 22 * scale;
-  double get padTop => 18 * scale + extra * 0.05;
-  double get padBottom => 30 * scale + extra * 0.05;
-  double get gapHeaderGrid => 18 * scale + extra * 0.08;
+  double get padSide => 26 * scale;
+  double get padTop => 16 * scale + extra * 0.04;
+  double get padBottom => 34 * scale + extra * 0.04;
+  double get gapHeaderGrid => 16 * scale + extra * 0.06;
 
-  /// Left edge of the grid (room for the mascot on tablets).
-  double get gridLeft => wide ? size.width * 0.255 : padSide;
+  /// Start edge of the grid (room for the mascot on tablets; reference:
+  /// 22 % of the content width, a little more here because the mascot's
+  /// arm is stretched).
+  double get gridStart => wide ? size.width * 0.25 : padSide;
 
-  double get mascotSize => (gridLeft - 6 * scale) / 0.605;
+  /// Mascot size (reference BK-032_05): the figure fills the space between
+  /// the rail and the grid; its backpack may be cut a little by the rail
+  /// edge; the fingertip just touches the first tile. About 58 % of the
+  /// screen height on an 11" iPad.
+  double get mascotSize =>
+      math.min((gridStart + 16 * scale) / 0.56, size.height * 0.62);
 
-  double get tileGap => 18 * scale;
+  double get tileGap => 14 * scale;
   double get phoneTileHeight => math.max(158 * scale, 132);
 
   double font(double reference, [double min = BenaaTypeScale.childMinimum]) =>
@@ -186,27 +208,28 @@ class _Header extends StatelessWidget {
     if (!m.wide) {
       return Row(
         children: [
-          Expanded(child: title),
-          SizedBox(width: 12 * s),
-          gear,
-          SizedBox(width: 8 * s),
           chip,
+          SizedBox(width: 8 * s),
+          gear,
+          SizedBox(width: 12 * s),
+          Expanded(child: title),
         ],
       );
     }
+    // D46: chip next to the rail (start side), tip card at the end.
     return Row(
       children: [
-        SizedBox(
-          width: 232 * s,
-          child: _TipCard(m: m),
-        ),
+        SizedBox(width: 12 * s),
+        chip,
+        SizedBox(width: 18 * s),
+        gear,
         SizedBox(width: 16 * s),
         Expanded(child: title),
         SizedBox(width: 16 * s),
-        gear,
-        SizedBox(width: 14 * s),
-        chip,
-        SizedBox(width: 20 * s),
+        SizedBox(
+          width: 240 * s,
+          child: _TipCard(m: m),
+        ),
       ],
     );
   }
@@ -279,16 +302,16 @@ class _ProfileChip extends StatelessWidget {
       child: Stack(
         children: [
           PositionedDirectional(
-            start: 0,
-            end: avatar * 0.4,
+            start: avatar * 0.4,
+            end: 0,
             top: avatar * 0.1,
             bottom: avatar * 0.1,
             child: SoftCard(
               radius: avatar,
               padding: EdgeInsetsDirectional.fromSTEB(
-                18 * s,
+                avatar * 0.72,
                 4 * s,
-                avatar * 0.7,
+                22 * s,
                 4 * s,
               ),
               child: LayoutBuilder(
@@ -330,7 +353,7 @@ class _ProfileChip extends StatelessWidget {
             ),
           ),
           PositionedDirectional(
-            end: 0,
+            start: 0,
             top: 0,
             bottom: 0,
             child: ChildAvatar(size: avatar),
@@ -361,14 +384,10 @@ class _TipCard extends StatelessWidget {
             ? Border.all(color: tokens.outline, width: tokens.outlineWidth)
             : Border.all(color: tokens.surfaceCard, width: 2),
       ),
+      // D46: the bulb sits at the end side (left in Arabic), mirroring the
+      // reference.
       child: Row(
         children: [
-          Icon(
-            Icons.lightbulb_rounded,
-            color: tokens.star,
-            size: m.font(46, 28),
-          ),
-          SizedBox(width: 10 * s),
           Expanded(
             child: Text(
               l10n.skillsTip,
@@ -378,6 +397,12 @@ class _TipCard extends StatelessWidget {
                 height: 1.35,
               ),
             ),
+          ),
+          SizedBox(width: 10 * s),
+          Icon(
+            Icons.lightbulb_rounded,
+            color: tokens.star,
+            size: m.font(46, 28),
           ),
         ],
       ),
@@ -398,36 +423,29 @@ class _WorldGrid extends StatelessWidget {
     const columns = 3;
     final gap = m.tileGap;
     final worlds = SkillWorld.values;
-    final textDirection = Directionality.of(context);
     Widget row(int r) => Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (var c = 0; c < columns; c++) ...[
           if (c > 0) SizedBox(width: gap),
           Expanded(
-            child: Directionality(
-              textDirection: textDirection,
-              child: _WorldTile(world: worlds[r * columns + c], m: m),
-            ),
+            child: _WorldTile(world: worlds[r * columns + c], m: m),
           ),
         ],
       ],
     );
     final rows = worlds.length ~/ columns;
-    // D34: reference order, starting from the LEFT in both languages.
-    return Directionality(
-      textDirection: TextDirection.ltr,
-      child: Column(
-        children: [
-          for (var r = 0; r < rows; r++) ...[
-            if (r > 0) SizedBox(height: gap),
-            if (tileHeight != null)
-              SizedBox(height: tileHeight, child: row(r))
-            else
-              Expanded(child: row(r)),
-          ],
+    // D46: reading order from the start side (top right in Arabic).
+    return Column(
+      children: [
+        for (var r = 0; r < rows; r++) ...[
+          if (r > 0) SizedBox(height: gap),
+          if (tileHeight != null)
+            SizedBox(height: tileHeight, child: row(r))
+          else
+            Expanded(child: row(r)),
         ],
-      ),
+      ],
     );
   }
 }
@@ -483,7 +501,7 @@ class _WorldTile extends StatelessWidget {
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        tokens.surfaceCard.withValues(alpha: 0.5),
+                        tokens.surfaceCard.withValues(alpha: 0.4),
                         tokens.surfaceCard.withValues(alpha: 0),
                       ],
                     ),
@@ -496,11 +514,17 @@ class _WorldTile extends StatelessWidget {
                   child: Column(
                     children: [
                       Expanded(
-                        child: Transform.scale(
-                          scale: 1.12,
-                          child: BenaaIllustration(
-                            world.icon,
-                            key: Key('worldIcon_${world.name}'),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: 2 * s),
+                          child: WorldRays(
+                            color: colors.accent,
+                            child: Transform.scale(
+                              scale: 1.1,
+                              child: BenaaIllustration(
+                                world.icon,
+                                key: Key('worldIcon_${world.name}'),
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -543,8 +567,8 @@ class _WorldTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                // Arrow at the bottom end corner (left in Arabic). It
-                // points right in both languages, as in the reference.
+                // Arrow at the bottom end corner, pointing to the end side
+                // (left in Arabic, D46).
                 PositionedDirectional(
                   end: 12 * s,
                   bottom: 12 * s,
@@ -555,13 +579,10 @@ class _WorldTile extends StatelessWidget {
                       color: colors.accent,
                       shape: BoxShape.circle,
                     ),
-                    child: Directionality(
-                      textDirection: TextDirection.ltr,
-                      child: Icon(
-                        Icons.chevron_right_rounded,
-                        color: tokens.onPrimary,
-                        size: arrow * 0.72,
-                      ),
+                    child: Icon(
+                      Icons.chevron_right_rounded,
+                      color: tokens.onPrimary,
+                      size: arrow * 0.72,
                     ),
                   ),
                 ),
@@ -572,4 +593,58 @@ class _WorldTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Yellow "attention" strokes above the mascot's head (reference
+/// BK-032_05). Standard mode only; mirrored with the mascot in RTL.
+class _MascotSparks extends StatelessWidget {
+  const _MascotSparks({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BenaaTokens.of(context);
+    if (tokens.mode != BenaaThemeMode.standard) return child;
+    return CustomPaint(
+      foregroundPainter: _SparksPainter(
+        color: tokens.star,
+        mirror: Directionality.of(context) == TextDirection.rtl,
+      ),
+      child: child,
+    );
+  }
+}
+
+class _SparksPainter extends CustomPainter {
+  _SparksPainter({required this.color, required this.mirror});
+
+  final Color color;
+  final bool mirror;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = w * 0.022
+      ..strokeCap = StrokeCap.round;
+    // Drawn for the image pointing right (head at x 0.24 – 0.63).
+    final center = Offset(w * 0.6, w * 0.13);
+    for (final degrees in [-112.0, -78.0, -44.0]) {
+      final a = degrees * math.pi / 180;
+      final dir = Offset(math.cos(a), math.sin(a));
+      var p1 = center + dir * (w * 0.1);
+      var p2 = center + dir * (w * (degrees == -78.0 ? 0.19 : 0.16));
+      if (mirror) {
+        p1 = Offset(w - p1.dx, p1.dy);
+        p2 = Offset(w - p2.dx, p2.dy);
+      }
+      canvas.drawLine(p1, p2, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SparksPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.mirror != mirror;
 }

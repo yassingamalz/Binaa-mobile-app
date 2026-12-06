@@ -117,12 +117,16 @@ class JourneyStageProgress extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          l10n.journeyStage(profile.journeyStage),
-          key: const Key('journeyStageText'),
-          style: style ?? Theme.of(context).textTheme.titleSmall,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+        // Shrinks instead of cutting the text (long English wording).
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            l10n.journeyStage(profile.journeyStage),
+            key: const Key('journeyStageText'),
+            style: style ?? Theme.of(context).textTheme.titleSmall,
+            maxLines: 1,
+          ),
         ),
         SizedBox(height: gap),
         BenaaProgressBar(

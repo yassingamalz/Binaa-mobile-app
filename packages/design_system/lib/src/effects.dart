@@ -51,4 +51,13 @@ abstract final class BenaaGradients {
   static const LinearGradient waveLilac = LinearGradient(
     colors: [Color(0x33C77DDB), Color(0x14C77DDB)],
   );
+
+  /// Painted sky of the training card (child home, BK-034): light blue at
+  /// the top fading to a pale green-white horizon. Standard mode only.
+  static const LinearGradient paintedSky = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF8FCBF4), Color(0xFFCDE8FA), Color(0xFFEAF5E2)],
+    stops: [0, 0.55, 1],
+  );
 }

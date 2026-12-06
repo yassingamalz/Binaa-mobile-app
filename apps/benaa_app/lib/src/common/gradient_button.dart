@@ -5,9 +5,10 @@ import 'package:material_ui/material_ui.dart';
 /// low-stimulation and high-contrast mode, from [BenaaTokens]) and an
 /// optional icon at the end side.
 ///
-/// [iconFollowsReference] keeps the icon pointing right in both languages,
-/// as drawn in the Arabic references (D34); otherwise icons with
-/// `matchTextDirection` mirror in RTL.
+/// D46: the icon points towards the end side – left in Arabic. Icons with
+/// `matchTextDirection` (chevrons, arrows) mirror by themselves; other
+/// directional glyphs (play) are flipped in RTL unless [mirrorIconInRtl]
+/// is false.
 class GradientButton extends StatelessWidget {
   const GradientButton({
     super.key,
@@ -17,7 +18,7 @@ class GradientButton extends StatelessWidget {
     this.height = BenaaSizes.buttonHeight,
     this.textStyle,
     this.iconSize,
-    this.iconFollowsReference = true,
+    this.mirrorIconInRtl = true,
   });
 
   final String label;
@@ -26,7 +27,7 @@ class GradientButton extends StatelessWidget {
   final double height;
   final TextStyle? textStyle;
   final double? iconSize;
-  final bool iconFollowsReference;
+  final bool mirrorIconInRtl;
 
   @override
   Widget build(BuildContext context) {
@@ -40,11 +41,9 @@ class GradientButton extends StatelessWidget {
         color: tokens.onPrimary,
         size: iconSize ?? (style?.fontSize ?? 16) * 1.3,
       );
-      if (iconFollowsReference) {
-        iconWidget = Directionality(
-          textDirection: TextDirection.ltr,
-          child: iconWidget,
-        );
+      final rtl = Directionality.of(context) == TextDirection.rtl;
+      if (rtl && mirrorIconInRtl && !icon!.matchTextDirection) {
+        iconWidget = Transform.flip(flipX: true, child: iconWidget);
       }
     }
     return Semantics(

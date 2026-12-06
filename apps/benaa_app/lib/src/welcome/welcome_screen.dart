@@ -317,21 +317,21 @@ class _WelcomeContent extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final s = scale;
     final gap = short ? 6.0 : 12 * s;
-    final primaryHeight = math.max(60 * s, BenaaSizes.minTouchTarget);
-    final secondaryHeight = math.max(50 * s, BenaaSizes.minTouchTarget);
+    final primaryHeight = math.max(64 * s, BenaaSizes.minTouchTarget);
+    final secondaryHeight = math.max(54 * s, BenaaSizes.minTouchTarget);
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: math.max(370 * s, 280)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(child: BenaaLogo(height: short ? 64 : math.max(200 * s, 72))),
+          Center(child: BenaaLogo(height: short ? 64 : math.max(218 * s, 72))),
           SizedBox(height: gap),
           Text(
             l10n.welcomeCenterLine,
             textAlign: TextAlign.center,
             style: textTheme.titleLarge?.copyWith(
-              fontSize: _font(24, 14),
+              fontSize: _font(26, 14),
               fontWeight: BenaaFonts.bold,
               color: tokens.primaryDark,
               height: 1.3,
@@ -352,7 +352,7 @@ class _WelcomeContent extends StatelessWidget {
             child: _PageDots(
               current: 0,
               count: WelcomeScreen._pageCount,
-              size: math.max(11 * s, 8),
+              size: math.max(13 * s, 8),
             ),
           ),
           SizedBox(height: gap * 1.4),
@@ -360,7 +360,7 @@ class _WelcomeContent extends StatelessWidget {
             l10n.welcomeTitle,
             textAlign: TextAlign.center,
             style: textTheme.headlineMedium?.copyWith(
-              fontSize: _font(34, 18),
+              fontSize: _font(36, 18),
               fontWeight: BenaaFonts.bold,
               color: tokens.ink,
               height: 1.3,
@@ -460,10 +460,8 @@ class _PageDots extends StatelessWidget {
     return Semantics(
       label: l10n.pageIndicatorLabel(current + 1, count),
       child: ExcludeSemantics(
-        // Current page dot on the left in both languages, as in the
-        // reference (D34).
+        // Current page dot on the start side: right in Arabic (D46).
         child: Row(
-          textDirection: TextDirection.ltr,
           mainAxisSize: MainAxisSize.min,
           children: [
             for (var i = 0; i < count; i++)

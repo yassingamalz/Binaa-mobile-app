@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../common/feedback.dart';
 import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
+import '../common/painted_decor.dart';
 import '../demo/demo_child_profile.dart';
 import 'child_widgets.dart';
 import 'skill_world.dart';
@@ -112,6 +113,17 @@ class _Metrics {
   double get journeyWidth => math.max(360 * scale, 210);
   double get gapCards => 24 * scale;
 
+  /// Width of the training card (the rest of the cards row).
+  double get trainingCardWidth =>
+      size.width - padStart - padEnd - journeyWidth - gapCards;
+
+  /// How far the mascot's head rises above the training card.
+  double get mascotOverflow => 34 * scale;
+
+  /// Size of the cheering mascot: its head-to-hip part (60 % of the image)
+  /// fills the card height plus [mascotOverflow].
+  double get trainingMascot => (cardsHeight + mascotOverflow) / 0.6;
+
   double get gapCardsSection => 16 * scale + extra * 0.08;
   double get gapSectionTiles => 12 * scale + extra * 0.04;
   double get tileHeight => math.max(118 * scale + extra * 0.18, 84);
@@ -204,108 +216,162 @@ class _TrainingCard extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final standard = tokens.mode == BenaaThemeMode.standard;
     final s = m.scale;
-    final boy = m.cardsHeight * 1.55;
-    return SoftCard(
+    final radius = 30 * s;
+    final boy = m.trainingMascot;
+    final cardWidth = m.trainingCardWidth;
+    return Stack(
       key: const Key('todayTrainingCard'),
-      radius: 30 * s,
-      padding: EdgeInsets.zero,
-      clip: true,
-      // Sky on the mascot side, fading to white behind the text.
-      gradient: LinearGradient(
-        begin: AlignmentDirectional.centerEnd,
-        end: AlignmentDirectional.centerStart,
-        colors: [
-          BenaaWorldColors.sounds.background,
-          tokens.surfaceCard,
-          tokens.surfaceTint,
-        ],
-        stops: const [0.0, 0.6, 1.0],
-      ),
-      child: Stack(
-        children: [
-          if (standard)
-            PositionedDirectional(
-              end: -m.cardsHeight * 0.4,
-              bottom: -m.cardsHeight * 0.32,
-              child: BenaaIllustration(
-                BenaaIllustrations.decoHills,
-                width: m.cardsHeight * 3.4,
-                showPlaceholder: false,
-              ),
-            ),
-          PositionedDirectional(
-            end: 0,
-            top: 2 * s,
-            child: BenaaIllustration(
-              key: const Key('trainingMascot'),
-              BenaaIllustrations.boyCheer,
-              width: boy,
-              height: boy,
-            ),
-          ),
-          Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(
-              28 * s,
-              20 * s,
-              boy * 0.74,
-              20 * s,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.edit_calendar_rounded,
-                      color: tokens.secondaryDeep,
-                      size: m.font(36, 22),
-                    ),
-                    SizedBox(width: 12 * s),
-                    Flexible(
-                      child: Text(
-                        l10n.todayTrainingTitle,
-                        style: textTheme.titleLarge?.copyWith(
-                          fontSize: m.font(30, 16),
-                          fontWeight: BenaaFonts.bold,
-                          color: tokens.ink,
+      clipBehavior: Clip.none,
+      children: [
+        // Card with the painted sky (standard mode): gradient sky, soft
+        // clouds and hills on the mascot side, fading to white behind the
+        // text (reference BK-032_03).
+        Positioned.fill(
+          child: SoftCard(
+            radius: radius,
+            padding: EdgeInsets.zero,
+            clip: true,
+            child: standard
+                ? Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      const PaintedSky(),
+                      PositionedDirectional(
+                        end: -m.cardsHeight * 0.5,
+                        bottom: -m.cardsHeight * 0.2,
+                        child: BenaaIllustration(
+                          BenaaIllustrations.decoHills,
+                          width: cardWidth * 1.25,
+                          showPlaceholder: false,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 4 * s),
-                Text(
-                  l10n.todayTrainingBody(profile.todayActivityCount),
-                  style: textTheme.bodyLarge?.copyWith(
-                    fontSize: m.font(21),
-                    color: tokens.ink,
-                  ),
-                ),
-                SizedBox(height: 14 * s),
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minWidth: 240 * s),
-                    child: GradientButton(
-                      key: const Key('startTrainingButton'),
-                      label: l10n.startNow,
-                      icon: Icons.play_arrow_rounded,
-                      height: math.max(54 * s, BenaaSizes.minTouchTarget),
-                      textStyle: textTheme.titleLarge?.copyWith(
-                        fontSize: m.font(24, 15),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: AlignmentDirectional.centerStart,
+                            end: AlignmentDirectional.centerEnd,
+                            colors: [
+                              tokens.surfaceCard.withValues(alpha: 0.92),
+                              tokens.surfaceCard.withValues(alpha: 0.7),
+                              tokens.surfaceCard.withValues(alpha: 0),
+                            ],
+                            stops: const [0, 0.36, 0.62],
+                          ),
+                        ),
                       ),
-                      onPressed: () => showComingSoon(context),
-                    ),
+                    ],
+                  )
+                : const SizedBox.expand(),
+          ),
+        ),
+        // The mascot: cut by the card at the bottom, its head rises above
+        // the top edge (reference BK-032_03). Drawn facing the text in RTL;
+        // flipped in English.
+        Positioned.fill(
+          child: ClipPath(
+            clipper: _OpenTopCardClipper(radius),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                PositionedDirectional(
+                  end: 60 * s - 0.283 * boy,
+                  top: -m.mascotOverflow,
+                  child: BenaaIllustration(
+                    key: const Key('trainingMascot'),
+                    BenaaIllustrations.boyCheer,
+                    width: boy,
+                    height: boy,
+                    mirrorInLtr: true,
                   ),
                 ),
               ],
             ),
           ),
-        ],
-      ),
+        ),
+        Padding(
+          padding: EdgeInsetsDirectional.fromSTEB(
+            26 * s,
+            18 * s,
+            cardWidth * 0.54,
+            18 * s,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    Icons.edit_calendar_rounded,
+                    color: tokens.secondaryDeep,
+                    size: m.font(38, 22),
+                  ),
+                  SizedBox(width: 12 * s),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        l10n.todayTrainingTitle,
+                        maxLines: 1,
+                        style: textTheme.titleLarge?.copyWith(
+                          fontSize: m.font(31, 16),
+                          fontWeight: BenaaFonts.bold,
+                          color: tokens.ink,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 6 * s),
+              Text(
+                l10n.todayTrainingBody(profile.todayActivityCount),
+                style: textTheme.bodyLarge?.copyWith(
+                  fontSize: m.font(20),
+                  color: tokens.ink,
+                  height: 1.4,
+                ),
+              ),
+              SizedBox(height: 16 * s),
+              GradientButton(
+                key: const Key('startTrainingButton'),
+                label: l10n.startNow,
+                icon: Icons.play_arrow_rounded,
+                height: math.max(52 * s, BenaaSizes.minTouchTarget),
+                textStyle: textTheme.titleLarge?.copyWith(
+                  fontSize: m.font(25, 15),
+                ),
+                onPressed: () => showComingSoon(context),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
+}
+
+/// The card's rounded shape, open towards the top so the mascot's head can
+/// rise above the card.
+class _OpenTopCardClipper extends CustomClipper<Path> {
+  _OpenTopCardClipper(this.radius);
+
+  final double radius;
+
+  @override
+  Path getClip(Size size) => Path()
+    ..addRRect(
+      RRect.fromRectAndCorners(
+        Rect.fromLTRB(0, -size.height, size.width, size.height),
+        bottomLeft: Radius.circular(radius),
+        bottomRight: Radius.circular(radius),
+      ),
+    );
+
+  @override
+  bool shouldReclip(_OpenTopCardClipper oldClipper) =>
+      oldClipper.radius != radius;
 }
 
 class _JourneyCard extends StatelessWidget {
@@ -436,7 +502,7 @@ class _Stat extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(icon, color: color, size: m.font(36, 22)),
+                Icon(icon, color: color, size: m.font(44, 24)),
                 Text(
                   formatChildNumber(value),
                   style: textTheme.headlineSmall?.copyWith(
@@ -475,17 +541,13 @@ class _SkillsSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final tokens = BenaaTokens.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final textDirection = Directionality.of(context);
     final worlds = SkillWorld.values;
     final s = m.scale;
 
     Widget tile(SkillWorld world, double width) => SizedBox(
       width: width,
       height: m.tileHeight,
-      child: Directionality(
-        textDirection: textDirection,
-        child: _HomeWorldTile(world: world, m: m),
-      ),
+      child: _HomeWorldTile(world: world, m: m),
     );
 
     return Column(
@@ -537,33 +599,29 @@ class _SkillsSection extends StatelessWidget {
               final gap = m.tileGap;
               final w1 = (rowWidth - 4 * gap) / 5;
               final w2 = math.min(w1 * 1.14, (rowWidth - 3 * gap) / 4);
-              // D34: tiles start from the LEFT in both languages
-              // (reference order), whatever the text direction.
-              return Directionality(
-                textDirection: TextDirection.ltr,
-                child: Column(
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        for (var i = 0; i < 5; i++) ...[
-                          if (i > 0) SizedBox(width: gap),
-                          tile(worlds[i], w1),
-                        ],
+              // D46: tiles start from the start side (RIGHT in Arabic).
+              return Column(
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      for (var i = 0; i < 5; i++) ...[
+                        if (i > 0) SizedBox(width: gap),
+                        tile(worlds[i], w1),
                       ],
-                    ),
-                    SizedBox(height: gap),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        for (var i = 5; i < worlds.length; i++) ...[
-                          if (i > 5) SizedBox(width: gap),
-                          tile(worlds[i], w2),
-                        ],
+                    ],
+                  ),
+                  SizedBox(height: gap),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      for (var i = 5; i < worlds.length; i++) ...[
+                        if (i > 5) SizedBox(width: gap),
+                        tile(worlds[i], w2),
                       ],
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
+                ],
               );
             },
           ),
@@ -617,44 +675,35 @@ class _HomeWorldTile extends StatelessWidget {
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        tokens.surfaceCard.withValues(alpha: 0.55),
+                        tokens.surfaceCard.withValues(alpha: 0.4),
                         tokens.surfaceCard.withValues(alpha: 0),
                       ],
                     ),
                   )
                 : null,
             child: Padding(
-              padding: EdgeInsets.fromLTRB(8 * s, 8 * s, 8 * s, 10 * s),
+              padding: EdgeInsets.fromLTRB(8 * s, 6 * s, 8 * s, 10 * s),
               child: Column(
                 children: [
                   Expanded(
                     // The icons have transparent padding; enlarge them to
-                    // the visual size of the reference.
+                    // the visual size of the reference (about 60 % of the
+                    // tile height).
                     child: Transform.scale(
-                      scale: 1.2,
+                      scale: 1.32,
                       child: BenaaIllustration(
                         world.icon,
                         key: Key('homeWorldIcon_${world.name}'),
                       ),
                     ),
                   ),
-                  SizedBox(height: 2 * s),
-                  SizedBox(
-                    height: (textStyle?.fontSize ?? 16) * 2.3,
-                    child: LayoutBuilder(
-                      builder: (context, constraints) => FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: SizedBox(
-                          width: constraints.maxWidth,
-                          child: Text(
-                            world.title(l10n),
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            style: textStyle,
-                          ),
-                        ),
-                      ),
-                    ),
+                  SizedBox(height: 4 * s),
+                  Text(
+                    world.title(l10n),
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: textStyle,
                   ),
                 ],
               ),

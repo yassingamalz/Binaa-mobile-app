@@ -28,10 +28,9 @@ enum SceneWaveLayout {
 /// (welcome hero, skills mascot) as in the references. Colours come from
 /// the design-system gradient tokens.
 ///
-/// The shapes are drawn in the geometry of the Arabic references; [mirror]
-/// flips them horizontally (English welcome, where the hero moves to the
-/// right). Child screens keep the reference geometry in both languages
-/// (D34).
+/// The shapes are drawn in the geometry of the references; [mirror] flips
+/// them horizontally: English welcome (hero on the right) and Arabic child
+/// screens (rail on the right, D46).
 ///
 /// Follows [BenaaTokens.decorativeWaves]: nothing is painted in
 /// low-stimulation and high-contrast mode. Purely decorative: no semantics,

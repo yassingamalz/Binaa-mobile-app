@@ -14,9 +14,9 @@ import 'skills_world_screen.dart';
 /// decorations, and the selected page. Child screens are landscape only
 /// (D8).
 ///
-/// D34: the screen geometry follows the Arabic references in both
-/// languages – rail on the LEFT, waves and plants in the reference corners.
-/// Only the page content uses the app's text direction.
+/// D46 (supersedes D34): the whole frame follows the text direction. In
+/// Arabic the rail is on the RIGHT (start side) and the waves and plants
+/// are the mirror of the references; English is the opposite.
 ///
 /// Only Home and Skills navigate; the other destinations are placeholders.
 /// Settings open the adult-gate placeholder (D11).
@@ -82,108 +82,94 @@ class _ChildShellState extends State<ChildShell> {
           )
         : ChildHomeScreen(compact: compact);
 
+    final rtl = textDirection == TextDirection.rtl;
+    final startInset = rtl ? media.padding.right : media.padding.left;
+    final layout = skills
+        ? SceneWaveLayout.skillsWorld
+        : SceneWaveLayout.childHome;
+
     return Scaffold(
       backgroundColor: tokens.surface,
       body: DecoratedBox(
         decoration: BoxDecoration(gradient: tokens.backgroundGradient),
-        // Reference geometry (D34): laid out left to right in both
-        // languages; the page restores the app's text direction.
-        child: Directionality(
-          textDirection: TextDirection.ltr,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              SceneWaves(
-                layout: skills
-                    ? SceneWaveLayout.skillsWorld
-                    : SceneWaveLayout.childHome,
-              ),
-              if (decorations && !skills) ...[
-                // Plants behind the world tiles, as in BK-032_03.
-                Positioned(
-                  right: -unit * 0.02,
-                  bottom: -unit * 0.02,
-                  child: IgnorePointer(
-                    child: BenaaIllustration(
-                      BenaaIllustrations.decoPlantsCorner,
-                      width: unit * 0.24,
-                      showPlaceholder: false,
-                    ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            // The waves are drawn for the reference geometry (rail on the
+            // left); Arabic mirrors them (D46).
+            SceneWaves(layout: layout, mirror: rtl),
+            if (decorations && !skills) ...[
+              // Plants behind the world tiles, as in BK-032_03 (mirrored).
+              PositionedDirectional(
+                end: -unit * 0.02,
+                bottom: -unit * 0.02,
+                child: IgnorePointer(
+                  child: BenaaIllustration(
+                    BenaaIllustrations.decoPlantsCorner,
+                    width: unit * 0.24,
+                    flipX: rtl,
+                    showPlaceholder: false,
                   ),
                 ),
-                Positioned(
-                  left: railWidth + media.padding.left - unit * 0.05,
-                  bottom: unit * 0.06,
-                  child: IgnorePointer(
-                    child: BenaaIllustration(
-                      BenaaIllustrations.decoPlantsCorner,
-                      width: unit * 0.22,
-                      flipX: true,
-                      showPlaceholder: false,
-                    ),
+              ),
+              PositionedDirectional(
+                start: railWidth + startInset - unit * 0.05,
+                bottom: unit * 0.06,
+                child: IgnorePointer(
+                  child: BenaaIllustration(
+                    BenaaIllustrations.decoPlantsCorner,
+                    width: unit * 0.22,
+                    flipX: !rtl,
+                    showPlaceholder: false,
+                  ),
+                ),
+              ),
+            ],
+            if (decorations && skills)
+              // Bush behind the mascot, as in BK-032_05 (mirrored).
+              PositionedDirectional(
+                start: railWidth + startInset - unit * 0.06,
+                bottom: unit * 0.04,
+                child: IgnorePointer(
+                  child: BenaaIllustration(
+                    BenaaIllustrations.decoPlantsCorner,
+                    width: unit * 0.2,
+                    flipX: !rtl,
+                    showPlaceholder: false,
+                  ),
+                ),
+              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ChildNavRail(
+                  selected: _page,
+                  onSelected: _onSelected,
+                  width: railWidth,
+                  compact: compact,
+                  padding: EdgeInsetsDirectional.only(
+                    start: startInset,
+                    top: media.padding.top,
+                    // Keeps the last item above the front wave.
+                    bottom:
+                        media.padding.bottom +
+                        (decorations && !compact ? size.height * 0.07 : 0),
+                  ),
+                ),
+                Expanded(
+                  child: MediaQuery.removePadding(
+                    context: context,
+                    removeLeft: !rtl,
+                    removeRight: rtl,
+                    child: SafeArea(left: rtl, right: !rtl, child: page),
                   ),
                 ),
               ],
-              if (decorations && skills)
-                // Bush behind the mascot, as in BK-032_05.
-                Positioned(
-                  left: railWidth + media.padding.left - unit * 0.06,
-                  bottom: unit * 0.04,
-                  child: IgnorePointer(
-                    child: BenaaIllustration(
-                      BenaaIllustrations.decoPlantsCorner,
-                      width: unit * 0.2,
-                      flipX: true,
-                      showPlaceholder: false,
-                    ),
-                  ),
-                ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Directionality(
-                    textDirection: textDirection,
-                    child: ChildNavRail(
-                      selected: _page,
-                      onSelected: _onSelected,
-                      width: railWidth,
-                      compact: compact,
-                      padding: EdgeInsets.only(
-                        left: media.padding.left,
-                        top: media.padding.top,
-                        // Keeps the last item above the front wave.
-                        bottom:
-                            media.padding.bottom +
-                            (decorations && !compact ? size.height * 0.07 : 0),
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: MediaQuery.removePadding(
-                      context: context,
-                      removeLeft: true,
-                      child: SafeArea(
-                        left: false,
-                        child: Directionality(
-                          textDirection: textDirection,
-                          child: page,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              // Front wave over the rail corner and the mascot's feet
-              // (tablets; on phones it would cover scrolling content).
-              if (!compact)
-                SceneWaves(
-                  layout: skills
-                      ? SceneWaveLayout.skillsWorld
-                      : SceneWaveLayout.childHome,
-                  front: true,
-                ),
-            ],
-          ),
+            ),
+            // Front wave over the rail corner and the mascot's feet
+            // (tablets; on phones it would cover scrolling content).
+            if (!compact) SceneWaves(layout: layout, mirror: rtl, front: true),
+          ],
         ),
       ),
     );

@@ -1,0 +1,175 @@
+import 'dart:math' as math;
+
+import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Soft rays and sparkles around a world icon (references BK-032_05 and
+/// _03, BK-034): short rounded strokes on both sides of the icon and two
+/// small four-point sparkles, in the world's accent colour.
+///
+/// Decorative only: painted in standard mode, hidden in low-stimulation and
+/// high-contrast mode (no extra visual noise). Symmetric, so it needs no
+/// RTL mirroring.
+class WorldRays extends StatelessWidget {
+  const WorldRays({super.key, required this.color, required this.child});
+
+  /// Accent colour of the world.
+  final Color color;
+
+  /// The world icon; the rays are painted around its box.
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BenaaTokens.of(context);
+    if (tokens.mode != BenaaThemeMode.standard) return child;
+    return CustomPaint(painter: _RaysPainter(color), child: child);
+  }
+}
+
+class _RaysPainter extends CustomPainter {
+  _RaysPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final unit = size.shortestSide;
+    final center = size.center(Offset.zero);
+    final stroke = Paint()
+      ..color = color.withValues(alpha: 0.8)
+      ..strokeWidth = math.max(unit * 0.055, 1.5)
+      ..strokeCap = StrokeCap.round;
+    // Three rays on each side, a little above the middle (the icons sit
+    // low in their box).
+    final rx = size.width / 2;
+    final ry = size.height / 2;
+    const angles = [-38.0, -8.0, 22.0];
+    for (final side in [-1.0, 1.0]) {
+      for (var i = 0; i < angles.length; i++) {
+        final a = angles[i] * math.pi / 180;
+        final dir = Offset(side * math.cos(a), math.sin(a));
+        final inner = 0.94 + (i == 1 ? 0.06 : 0);
+        final length = i == 1 ? 0.22 : 0.17;
+        final p1 = center + Offset(dir.dx * rx * inner, dir.dy * ry * inner);
+        final p2 =
+            center +
+            Offset(
+              dir.dx * rx * (inner + length),
+              dir.dy * ry * (inner + length),
+            );
+        canvas.drawLine(p1, p2, stroke);
+      }
+    }
+    // Two sparkles: top start and lower end.
+    final fill = Paint()..color = color.withValues(alpha: 0.55);
+    _sparkle(
+      canvas,
+      center + Offset(-rx * 0.62, -ry * 0.78),
+      unit * 0.07,
+      fill,
+    );
+    _sparkle(canvas, center + Offset(rx * 0.7, ry * 0.62), unit * 0.05, fill);
+  }
+
+  void _sparkle(Canvas canvas, Offset c, double r, Paint paint) {
+    final w = r * 0.28;
+    final path = Path()
+      ..moveTo(c.dx, c.dy - r)
+      ..quadraticBezierTo(c.dx + w * 0.4, c.dy - w * 0.4, c.dx + r, c.dy)
+      ..quadraticBezierTo(c.dx + w * 0.4, c.dy + w * 0.4, c.dx, c.dy + r)
+      ..quadraticBezierTo(c.dx - w * 0.4, c.dy + w * 0.4, c.dx - r, c.dy)
+      ..quadraticBezierTo(c.dx - w * 0.4, c.dy - w * 0.4, c.dx, c.dy - r)
+      ..close();
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(_RaysPainter oldDelegate) => oldDelegate.color != color;
+}
+
+/// Painted sky of the training card (BK-034): sky gradient and soft clouds
+/// drawn in code. The clouds gather on the end side (the mascot side);
+/// the start side stays calm behind the text.
+class PaintedSky extends StatelessWidget {
+  const PaintedSky({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    return IgnorePointer(
+      child: ExcludeSemantics(
+        child: DecoratedBox(
+          decoration: const BoxDecoration(gradient: BenaaGradients.paintedSky),
+          child: CustomPaint(
+            painter: _CloudsPainter(mirror: rtl),
+            size: Size.infinite,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CloudsPainter extends CustomPainter {
+  _CloudsPainter({required this.mirror});
+
+  /// Geometry is drawn for the mascot on the right (LTR end side) and
+  /// mirrored in RTL.
+  final bool mirror;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    canvas.save();
+    if (mirror) {
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
+    }
+    final h = size.height;
+    final w = size.width;
+    _cloud(canvas, Offset(w * 0.93, h * 0.22), h * 0.11, 0.9);
+    _cloud(canvas, Offset(w * 0.62, h * 0.12), h * 0.08, 0.75);
+    _cloud(canvas, Offset(w * 0.78, h * 0.48), h * 0.07, 0.6);
+    _cloud(canvas, Offset(w * 0.40, h * 0.30), h * 0.06, 0.45);
+    canvas.restore();
+  }
+
+  /// A soft cloud of overlapping circles with a flat base.
+  void _cloud(Canvas canvas, Offset c, double r, double alpha) {
+    final paint = Paint()
+      ..color = BenaaColors.white.withValues(alpha: alpha)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.12);
+    final path = Path()
+      ..addOval(
+        Rect.fromCircle(
+          center: c + Offset(-r * 1.1, r * 0.25),
+          radius: r * 0.7,
+        ),
+      )
+      ..addOval(Rect.fromCircle(center: c, radius: r))
+      ..addOval(
+        Rect.fromCircle(center: c + Offset(r * 1.0, r * 0.2), radius: r * 0.78),
+      )
+      ..addOval(
+        Rect.fromCircle(center: c + Offset(r * 1.8, r * 0.45), radius: r * 0.5),
+      )
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTRB(
+            c.dx - r * 1.7,
+            c.dy + r * 0.2,
+            c.dx + r * 2.2,
+            c.dy + r * 0.95,
+          ),
+          Radius.circular(r * 0.4),
+        ),
+      );
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(_CloudsPainter oldDelegate) =>
+      oldDelegate.mirror != mirror;
+}

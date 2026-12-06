@@ -18,8 +18,8 @@ enum ChildDestination {
 /// _05): white panel with rounded corners on the content side, the logo on
 /// top and six destinations.
 ///
-/// D34: the rail is on the LEFT in both languages, as in the references;
-/// [ChildShell] places it. Labels still use the app language.
+/// D46: the rail is on the start side (RIGHT in Arabic, left in English);
+/// [ChildShell] places it.
 class ChildNavRail extends StatelessWidget {
   const ChildNavRail({
     super.key,
@@ -27,7 +27,7 @@ class ChildNavRail extends StatelessWidget {
     required this.onSelected,
     required this.width,
     required this.compact,
-    this.padding = EdgeInsets.zero,
+    this.padding = EdgeInsetsDirectional.zero,
   });
 
   final ChildDestination selected;
@@ -40,14 +40,14 @@ class ChildNavRail extends StatelessWidget {
   final bool compact;
 
   /// Safe-area padding applied inside the panel (status bar, notch).
-  final EdgeInsets padding;
+  final EdgeInsetsDirectional padding;
 
   static IconData _icon(ChildDestination d) => switch (d) {
     ChildDestination.home => Icons.home_rounded,
     ChildDestination.skills => Icons.sports_esports_rounded,
     ChildDestination.progress => Icons.bar_chart_rounded,
     ChildDestination.achievements => Icons.emoji_events_rounded,
-    ChildDestination.rewards => Icons.work_rounded,
+    ChildDestination.rewards => Icons.business_center_rounded,
     ChildDestination.settings => Icons.settings_rounded,
   };
 
@@ -68,18 +68,18 @@ class ChildNavRail extends StatelessWidget {
     const radius = Radius.circular(BenaaRadius.xl);
     return Container(
       key: const Key('childNavRail'),
-      width: width + padding.left,
+      width: width + padding.start,
       padding: padding,
       decoration: BoxDecoration(
         color: tokens.surfaceCard,
-        // Rounded on the content side (the rail is always on the left).
-        borderRadius: const BorderRadius.only(
-          topRight: radius,
-          bottomRight: radius,
+        // Rounded on the content side (end side).
+        borderRadius: const BorderRadiusDirectional.only(
+          topEnd: radius,
+          bottomEnd: radius,
         ),
         border: tokens.mode == BenaaThemeMode.highContrast
-            ? Border(
-                right: BorderSide(
+            ? BorderDirectional(
+                end: BorderSide(
                   color: tokens.outline,
                   width: tokens.outlineWidth,
                 ),
@@ -155,12 +155,31 @@ class _RailItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = BenaaTokens.of(context);
     final textTheme = Theme.of(context).textTheme;
+    final standard = tokens.mode == BenaaThemeMode.standard;
     final foreground = selected ? tokens.onPrimary : tokens.primary;
     final labelStyle = textTheme.labelLarge?.copyWith(
-      fontSize: compact ? BenaaTypeScale.childMinimum : 17,
-      color: selected ? tokens.onPrimary : tokens.ink,
+      fontSize: compact ? BenaaTypeScale.childMinimum : 18,
+      color: selected
+          ? tokens.onPrimary
+          : (standard ? tokens.primaryDark : tokens.ink),
       fontWeight: BenaaFonts.bold,
     );
+    Widget iconWidget = Icon(icon, color: foreground, size: compact ? 26 : 44);
+    if (standard && !selected) {
+      // Filled glyph with a soft top-light shading, as in the references.
+      iconWidget = ShaderMask(
+        blendMode: BlendMode.srcIn,
+        shaderCallback: (bounds) => LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            Color.lerp(tokens.primary, tokens.surfaceCard, 0.32)!,
+            tokens.primaryDark,
+          ],
+        ).createShader(bounds),
+        child: iconWidget,
+      );
+    }
     final radius = BorderRadius.circular(
       compact ? BenaaRadius.md : BenaaRadius.md + 4,
     );
@@ -193,7 +212,7 @@ class _RailItem extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(icon, color: foreground, size: compact ? 24 : 40),
+                      iconWidget,
                       Flexible(
                         child: FittedBox(
                           fit: BoxFit.scaleDown,

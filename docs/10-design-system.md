@@ -2,7 +2,7 @@
 
 - Backlog: BK-019 · Phase 1 · Batch 04 · Visual: yes (screenshots in `packages/design_system/test/goldens/`)
 - Product: **Benaa – بناء** (D9), one modular app (D10); the child module **تنمية المهارات / Skill Building** is landscape on phone and tablet (D8)
-- Sources: `docs/brief-center.md` section 12, `docs/09-non-functional-requirements.md` section 3 (NFR-A11Y), `CLAUDE.md` sections 6, 7, 9, 10, `docs/project/DECISIONS.md` (D8, D23, D24, D25, D33, D34, D35, D36), the user's references `design/references/BK-032/`, the raster logo `assets/brand/logo.jpg` and the delivered illustrations in `apps/benaa_app/assets/illustrations/`
+- Sources: `docs/brief-center.md` section 12, `docs/09-non-functional-requirements.md` section 3 (NFR-A11Y), `CLAUDE.md` sections 6, 7, 9, 10, `docs/project/DECISIONS.md` (D8, D23, D24, D25, D33, D34 → D46, D35, D36), the user's references `design/references/BK-032/`, the raster logo `assets/brand/logo.jpg` and the delivered illustrations in `apps/benaa_app/assets/illustrations/`
 - Code: `packages/design_system` (`benaa_design_system`) – the single source of every value in this document
 - Status: **Draft for user review – awaiting visual approval**
 
@@ -122,23 +122,25 @@ Rules that follow from the tables:
 - `star` (`#FFC23D`, 1.61:1 on white) is decorative: a star always comes with a number or label, never alone.
 - `outlineSoft` is decorative; any component recognised only by its outline (outlined button, unselected chip) uses `outlineStrong`.
 
-### 2.4 Skill-world colours
+### 2.4 Skill-world colours (updated in BK-034)
 
-Pastel tile backgrounds with a stronger accent for the arrow button (references BK-032_03, _05) [Suggestion]. Tile titles use `ink` (lowest ratio 11.84:1 on `#ECE2FA`). White arrow icons on the accent must reach 3:1 (graphic).
+One pastel per world tile, as in references BK-032_03/_05 (user choice "Colori pastello delle tessere", 2026-12-06) [Suggestion for the exact hex values]. Contrast is WCAG; ink is `#3E1450` (standard) and `#3B2A45` (low stimulation). White arrow icons on the accent must reach 3:1 (graphic).
 
-| World | Background | Accent | White icon on accent | High-contrast accent (accent 60 %, black 40 %) |
-| --- | --- | --- | --- | --- |
-| Thinking | `#FBE3F1` | `#D94C98` | 3.86:1 pass | `#822E5B` 8.43:1 |
-| Focus | `#DDF4EA` | `#1E9A63` | 3.59:1 pass | `#125C3B` 8.02:1 |
-| Shapes & colours | `#FFF2CC` | `#B87700` (was `#D9900B`, 2.64:1) | 3.70:1 pass | `#6E4700` 8.19:1 |
-| Sounds | `#DDEBFB` | `#2C72D2` | 4.72:1 pass | `#1A447E` 9.67:1 |
-| Speech | `#FDE4DC` | `#E0583A` | 3.73:1 pass | `#863523` 8.24:1 |
-| Movement | `#ECE2FA` | `#8048CF` | 5.61:1 pass | `#4D2B7C` 10.76:1 |
-| Feelings | `#D9F3EE` | `#16998B` | 3.52:1 pass | `#0D5C53` 7.86:1 |
-| Learning | `#FFF0CF` | `#B07400` (was `#CF8A0E`, 2.88:1) | 3.93:1 pass | `#6A4600` 8.44:1 |
-| Independence | `#FCE1E7` | `#DB4468` | 4.17:1 pass | `#83293E` 8.93:1 |
+| World (colour) | Standard bg / ink | Accent / white icon / accent vs bg | Low-stim bg / ink | Low-stim accent / white | High-contrast accent (60 % accent + 40 % black) / white |
+| --- | --- | --- | --- | --- | --- |
+| Thinking (pink) | `#FBD5EE` / 11.2 | `#C93A8C` / 4.70 / 3.55 | `#F2E5ED` / 10.7 | `#A95A87` / 4.67 | `#792354` / 9.6 |
+| Focus (blue) | `#CDE5FD` / 11.4 | `#2C6FCC` / 4.94 / 3.81 | `#E2E9F1` / 10.7 | `#5075A8` / 4.72 | `#1A437A` / 9.9 |
+| Shapes & colours (yellow) | `#FEEDB8` / 12.7 | `#A86B00` / 4.40 / 3.78 | `#EEE8D5` / 10.7 | `#826126` / 5.70 | `#654000` / 9.2 |
+| Sounds (mint) | `#C8F1E4` / 12.1 | `#1A8A62` / 4.32 / 3.53 | `#DCEAE5` / 10.6 | `#33715B` / 5.75 | `#10533B` / 9.0 |
+| Speech (peach) | `#FEDCCB` / 11.5 | `#D0502F` / 4.31 / 3.35 | `#F2E6E0` / 10.7 | `#AC6553` / 4.43 | `#7D301C` / 9.1 |
+| Movement (lilac) | `#E9D5FB` / 10.8 | `#7E46CC` / 5.78 / 4.23 | `#ECE5F1` / 10.6 | `#8364AE` / 4.77 | `#4C2A7A` / 10.9 |
+| Feelings (teal) | `#BFEDEA` / 11.6 | `#138A80` / 4.22 / 3.32 | `#D7E6E4` / 10.2 | `#2E6F6A` / 5.84 | `#0B534D` / 8.9 |
+| Learning (sand) | `#F6E6C6` / 12.0 | `#9A6A1C` / 4.72 / 3.83 | `#EDE6DB` / 10.6 | `#7E6338` / 5.63 | `#5C4011` / 9.6 |
+| Independence (rose) | `#FCD0DC` / 10.7 | `#CC3A62` / 4.83 / 3.49 | `#F2E2E6` / 10.5 | `#AB5B71` / 4.70 | `#7A233B` / 9.9 |
 
-In high-contrast mode the tile background becomes white with a 2 dp black outline (`BenaaWorldColor.adaptTo(tokens)`); the illustration keeps its colours. Colour is never the only way to tell worlds apart: each has an illustration and a spoken name.
+In low-stimulation mode tiles use the calm pair (`calmBackground`, `calmAccent`). In high-contrast mode the tile background is white with black ink (21:1) and a 2 dp black outline (`BenaaWorldColor.adaptTo(tokens)`); the illustration keeps its colours. Colour is never the only way to tell worlds apart: each has an illustration and a spoken name. Unit tests: `packages/design_system/test/bk034_world_tiles_test.dart`.
+
+New gradient `BenaaGradients.paintedSky` (`#8FCBF4` → `#CDE8FA` → `#EAF5E2`) for the training card, standard mode only [Suggestion].
 
 ## 3. Typography
 
@@ -288,7 +290,7 @@ Screenshots: `BK-019_<colours|components|child_elements>_low_stimulation_*` and 
 ## 10. RTL and LTR
 
 - Arabic (default) is RTL, English LTR; text alignment, reading order, padding (`EdgeInsetsDirectional`), progress fill direction and the order of content inside cards follow the text direction.
-- **D34 exception for child screens**: in Arabic the child screens keep the **reference order** – navigation rail on the **left**, world tiles starting from the **left** – exactly as in BK-032_03/_05. The text inside each element stays RTL. (Specimen `BK-019_child_elements_ar_*` shows this order.) Parent and adult screens follow normal RTL mirroring.
+- **Child screens follow full RTL mirroring (D46, supersedes D34, 2026-12-06)**: in Arabic the navigation rail is on the **right**, world tiles start from the **right**, arrows point left, the current page dot is on the right and the pointing mascot is mirrored. English is the exact mirror. (Specimen `BK-019_child_elements_ar_*` shows this order.)
 - Icons with a direction (back, forward arrows) mirror with the text direction; media play, clocks and checkmarks do not mirror.
 - Mixed text (English words or Western digits inside Arabic) is isolated correctly (NFR-L10N-07); specimen line "بناء Benaa ١٢٣ 123".
 - No letter-spacing and no italics for Arabic; Arabic text is never truncated mid-word in child screens – layouts give it room instead.
