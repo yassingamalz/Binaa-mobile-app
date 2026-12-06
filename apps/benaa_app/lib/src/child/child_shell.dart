@@ -50,12 +50,17 @@ class _ChildShellState extends State<ChildShell> {
       DeviceOrientation.landscapeLeft,
       DeviceOrientation.landscapeRight,
     ]);
+    // Full screen in child mode (user feedback after the phone test,
+    // BK-098): status and navigation bars hidden; a swipe from the edge
+    // shows them for a moment.
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   }
 
   @override
   void dispose() {
     // Other screens are free (D8).
     SystemChrome.setPreferredOrientations(const []);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
 
