@@ -1,0 +1,21 @@
+# Labels for the benaa repository (brief.md: GitHub configuration).
+# Format: crazy-max/ghaction-github-labeler. Applied by .github/workflows/labels.yml (manual run).
+- { name: "phase:0", color: "c5def5", description: "Phase 0 – Repo and tooling setup" }
+- { name: "phase:1", color: "c5def5", description: "Phase 1 – Discovery docs" }
+- { name: "phase:2", color: "c5def5", description: "Phase 2 – Foundations" }
+- { name: "phase:3", color: "c5def5", description: "Phase 3 – Game engine framework + first 5 engines" }
+- { name: "phase:4", color: "c5def5", description: "Phase 4 – MVP" }
+- { name: "phase:5", color: "c5def5", description: "Phase 5 – Pilot and growth" }
+- { name: "type:docs", color: "0075ca", description: "Documentation" }
+- { name: "type:feature", color: "a2eeef", description: "New feature or user story" }
+- { name: "type:bug", color: "d73a4a", description: "Something is not working" }
+- { name: "type:content", color: "fbca04", description: "Activity content, images, audio" }
+- { name: "area:child", color: "8e24aa", description: "Skill Building module (child)" }
+- { name: "area:parent", color: "8e24aa", description: "Parent area of the Benaa app" }
+- { name: "area:dashboard", color: "8e24aa", description: "Specialist and admin dashboard" }
+- { name: "area:engine", color: "8e24aa", description: "Game engine framework and engines" }
+- { name: "area:backend", color: "8e24aa", description: "Backend and data" }
+- { name: "area:design", color: "8e24aa", description: "Design system and assets" }
+- { name: "lang:ar", color: "f7941d", description: "Arabic (RTL)" }
+- { name: "lang:en", color: "f7941d", description: "English (LTR)" }
+- { name: "needs-specialist-review", color: "e91e8c", description: "Needs review by the clinical owner (D6)" }
