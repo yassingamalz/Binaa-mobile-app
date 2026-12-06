@@ -1,0 +1,31 @@
+name: Game engine
+description: A reusable, data-driven game engine
+title: "BK-XXX – Engine: "
+labels: ["type:feature", "area:engine"]
+body:
+  - type: input
+    id: backlog
+    attributes: { label: Backlog ID }
+    validations: { required: true }
+  - type: input
+    id: engine
+    attributes: { label: Engine name, description: "From docs/04-game-engine-catalog.md" }
+    validations: { required: true }
+  - type: textarea
+    id: domains
+    attributes: { label: Developmental domains and skills, description: "From docs/03-skill-taxonomy.md" }
+    validations: { required: true }
+  - type: textarea
+    id: config
+    attributes: { label: Configuration schema, description: "Dataset, difficulty levels, distractors, time limit, hints, scoring, success criteria" }
+    validations: { required: true }
+  - type: textarea
+    id: rtl
+    attributes: { label: Reading direction and RTL behaviour, description: "Drag direction, sequence order in Arabic and English" }
+    validations: { required: true }
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      value: "- [ ] New exercises from JSON only, no code change\n- [ ] Screenshots: start, play, hint, correct, wrong, end (ar + en, phone + tablet)\n- [ ] Low-stimulation and high-contrast modes\n- [ ] No punishment mechanics, no leaderboards\n- [ ] Result events per skill"
+    validations: { required: true }

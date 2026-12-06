@@ -1,0 +1,23 @@
+name: Bug
+description: Something does not work as expected
+title: "Bug: "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "Do not include real child data." }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected behaviour }
+    validations: { required: true }
+  - type: dropdown
+    id: locale
+    attributes: { label: Language, options: ["Arabic (RTL)", "English (LTR)", Both] }
+  - type: input
+    id: device
+    attributes: { label: Device and orientation, description: "e.g. ipad11 landscape" }

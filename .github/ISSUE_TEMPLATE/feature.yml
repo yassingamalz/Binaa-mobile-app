@@ -1,0 +1,32 @@
+name: Feature
+description: A user story with acceptance criteria
+title: "BK-XXX – "
+labels: ["type:feature"]
+body:
+  - type: input
+    id: backlog
+    attributes: { label: Backlog ID, description: "From docs/project/BACKLOG.md, e.g. BK-012" }
+    validations: { required: true }
+  - type: dropdown
+    id: phase
+    attributes:
+      label: Phase
+      options: [P0, P1, P2, P3, P4, P5]
+    validations: { required: true }
+  - type: textarea
+    id: story
+    attributes: { label: User story, value: "As a <role>, I want <goal>, so that <benefit>." }
+    validations: { required: true }
+  - type: textarea
+    id: criteria
+    attributes: { label: Acceptance criteria, value: "- [ ] Works in Arabic (RTL) and English (LTR)\n- [ ] Works on phone and tablet\n- [ ] " }
+    validations: { required: true }
+  - type: checkboxes
+    id: visual
+    attributes:
+      label: Visual
+      options:
+        - label: Needs screenshots and user approval (CLAUDE.md section 6)
+  - type: input
+    id: depends
+    attributes: { label: Depends on, description: "BK-… / D…" }

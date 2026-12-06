@@ -1,0 +1,30 @@
+name: Content batch
+description: Activity configs, images or audio for one or more engines
+title: "BK-XXX – Content: "
+labels: ["type:content", "needs-specialist-review"]
+body:
+  - type: input
+    id: backlog
+    attributes: { label: Backlog ID }
+    validations: { required: true }
+  - type: input
+    id: engine
+    attributes: { label: Engine(s) }
+    validations: { required: true }
+  - type: textarea
+    id: skills
+    attributes: { label: Target skills and developmental level }
+    validations: { required: true }
+  - type: checkboxes
+    id: locales
+    attributes:
+      label: Locales
+      options:
+        - label: Arabic (Egyptian Arabic audio)
+        - label: English
+  - type: textarea
+    id: assets
+    attributes: { label: Assets needed, description: "Images, audio; link AR-… requests" }
+  - type: input
+    id: reviewer
+    attributes: { label: Specialist reviewer, description: "Per D6" }
