@@ -19,3 +19,5 @@
 - { name: "lang:ar", color: "f7941d", description: "Arabic (RTL)" }
 - { name: "lang:en", color: "f7941d", description: "English (LTR)" }
 - { name: "needs-specialist-review", color: "e91e8c", description: "Needs review by the clinical owner (D6)" }
+- { name: "scope:mvp", color: "0e8a16", description: "In the MVP scope (docs/14-mvp-scope.md)" }
+- { name: "scope:later", color: "c5def5", description: "After the MVP" }

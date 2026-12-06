@@ -380,3 +380,676 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
   - [ ] One pastel per world tile as in reference 03 (new world-tile tokens in the design system)
   - [ ] Western digits (D43); goldens updated with compare images
 - Depends on: BK-033, D43, D46
+
+## Stories from BK-022 (merged 2026-12-06; proposed until Gate G1)
+Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md. 60 issues BK-035 – BK-094 (48 MVP, 12 Later). Each is a [Suggestion] until the user approves the MVP scope at Gate G1. Every `Visual: yes` item needs goldens ar/en on the device matrix and the user's approval. Clinical values come from the clinical owner (D6).
+
+## Epic E01 – Foundations
+
+### BK-035 – Core domain models package
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:2, type:feature, area:backend, scope:mvp
+- Story: As the developer, I want shared pure-Dart models for child, skill, activity, assignment, plan, result event and role, so that the app, the dashboard, the engines and the content tools use one definition.
+- Acceptance criteria:
+  - [ ] `packages/core_models` created (no Flutter import, no repo dependency – docs/12-architecture.md 5.2)
+  - [ ] Models and JSON (de)serialization for the entities of docs/11-database-model.md used by the clients; skill IDs follow docs/03-skill-taxonomy.md
+  - [ ] Result event schema matches docs/04-game-engine-catalog.md 2.5 (eventId, childRef, activityVersion, source, context, device time + offset, appVersion)
+  - [ ] Unit tests for serialization round trips and enum values (`source`, `context`)
+- Depends on: BK-020, BK-021, D39 [Assumption – pending D39]
+
+### BK-036 – Supabase schema, row-level security and SQL tests
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:2, type:feature, area:backend, scope:mvp
+- Story: As the center, I want children's data stored with access enforced on the server, so that each role sees only what it is entitled to.
+- Acceptance criteria:
+  - [ ] Versioned migrations in `backend/supabase/` for the core tables of docs/11-database-model.md section 11 (tenancy, people, child, links, consent, content, plans, assignments, devices, sessions, events, releases, audit)
+  - [ ] RLS enabled on every table with child, plan or result data; policies per docs/11-database-model.md section 12 (NFR-SEC-01 – 04), including D32 (admin reads clinical data, audit-logged) and D33 (guardian edits comfort settings only)
+  - [ ] SQL tests per role (guardian, specialist, admin, unlinked user) incl. negative tests; idempotent event ingest on `eventId` (NFR-OFF-04)
+  - [ ] Seed data fictional only (NFR-PRIV-11); no real child data in any project [Assumption – pending D7]
+  - [ ] Shared-tablet upload, admin purpose and PIN storage follow the recommended options [Assumption – pending D40, D41, D42]
+- Depends on: BK-035, BK-020, D14, D7, D40, D41, D42
+
+### BK-037 – App foundations: flavors, routing, state, errors and PII-free logging
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:2, type:feature, area:child, area:parent, scope:mvp
+- Story: As the developer, I want a common app skeleton with flavors, routing, state management and safe logging, so that every module is built the same way and never leaks child data.
+- Acceptance criteria:
+  - [ ] Flavors dev / staging / prod with separate Supabase projects; bundle ID per flavor [Assumption – pending D21]
+  - [ ] Router, state management and DI per docs/12-architecture.md section 6 [Assumption – pending D39]; one feature flag per module so unfinished modules never ship
+  - [ ] Error zone and log wrapper: no child names, notes or free text in logs (NFR-PRIV-04); marker-name test proves it
+  - [ ] Error reporting into Supabase in dev builds [Assumption – pending D31]
+- Depends on: BK-029, D39, D21, D31
+
+### BK-038 – CI guard checks
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:2, type:feature, area:backend, scope:mvp
+- Story: As the product owner, I want CI to block common rule breaks automatically, so that a one-person team does not depend on manual review for them.
+- Acceptance criteria:
+  - [ ] ARB key parity ar/en (NFR-L10N-02); no hex colours outside `design_system` (NFR-MAINT-05)
+  - [ ] Package dependency rules of docs/12-architecture.md 5.2; dependency allow-list with no analytics/ads SDKs (NFR-PRIV-05)
+  - [ ] Secret scan (NFR-SEC-10) and fictional-data scan (NFR-PRIV-11)
+  - [ ] `backend` job runs migrations and RLS tests on a local Supabase [Unverified – Docker on GitHub runners to be confirmed]
+- Depends on: BK-006, BK-036
+
+### BK-039 – Design tokens in every screen and standard screen states
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:2, type:feature, area:design, lang:ar, lang:en, scope:mvp
+- Story: As a child or adult user, I want every screen to follow the chosen mode (standard, low-stimulation, high contrast) and to show calm loading, empty, error and offline states, so that the app is predictable and accessible.
+- Acceptance criteria:
+  - [ ] Existing app widgets read `BenaaTokens.of(context)` instead of fixed colours (docs/10-design-system.md section 13)
+  - [ ] Reusable state widgets: loading, empty, error with retry, offline ("will sync later", D4), permission denied – adult and child (picture-based, no technical errors) variants (docs/07-sitemap.md section 1)
+  - [ ] Golden sheets for the state widgets in the three modes
+- Depends on: BK-019, BK-034
+
+## Epic E02 – Identity, access and consent
+
+### BK-040 – Sign-in by invitation and role-based profile picker
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:2, type:feature, area:child, area:parent, lang:ar, lang:en, scope:mvp
+- Story: As a guardian or specialist invited by the center, I want to sign in and see only my own roles and linked children, so that I reach the right area without choosing a role I do not have.
+- Acceptance criteria:
+  - [ ] FR-ID-01, FR-ID-02, FR-ID-03, FR-ID-04, FR-ID-05, FR-ID-11 met (A01 splash, A02 welcome, A03 sign in incl. invitation and password recovery, A04 profile picker)
+  - [ ] A04 shows only the account's roles and linked children (D22); admin-only account sees "use the web dashboard" and sign out
+  - [ ] No sign-up form without an invitation; used or expired invitation is rejected
+  - [ ] Widget and integration tests with fictional accounts
+- Depends on: BK-036, BK-037, BK-034, D22
+
+### BK-041 – Guardian consent per child
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:2, type:feature, area:parent, lang:ar, lang:en, scope:mvp
+- Story: As a guardian, I want to give, see and withdraw consent for each of my children, so that the center processes my child's data only with my agreement.
+- Acceptance criteria:
+  - [ ] FR-ID-09 and NFR-PRIV-01 met: consent recorded per child with text version and date at first guardian sign-in (A05); view and withdraw in A06
+  - [ ] A child without consent cannot be opened in child mode on a guardian device and has no synced results
+  - [ ] Consent text is a placeholder clearly marked as such until the legal check [Assumption – pending D7]
+- Depends on: BK-040, D7
+
+### BK-042 – Adult gate and protected child mode
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:2, type:feature, area:child, area:parent, lang:ar, lang:en, scope:mvp
+- Story: As a guardian, I want my child to stay inside child mode until an adult passes a gate, so that the child cannot reach settings, the parent area or links out.
+- Acceptance criteria:
+  - [ ] FR-ID-06, FR-ID-07, FR-CM-17, NFR-SEC-05 met (A07): every exit from child mode, the rail "Settings" item and system back/gestures open the gate or return to C01
+  - [ ] Gate works for low-literacy adults (NFR-A11Y-15) and in both languages
+  - [ ] Widget tests: failed or cancelled gate returns to C01
+- Depends on: BK-040, D11
+
+### BK-043 – Specialist PIN and fast child switching on center tablets
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:2, type:feature, area:child, lang:ar, lang:en, scope:mvp
+- Story: As a specialist working with several children on one center tablet, I want to unlock with a PIN and switch child quickly, so that sessions start fast and each child's data stays separate.
+- Acceptance criteria:
+  - [ ] FR-ID-08, FR-CS-01, NFR-SEC-06 met (S01): PIN set per specialist; only assigned children listed
+  - [ ] Switching child clears the previous child's state from memory (widget test)
+  - [ ] PIN hash storage and queued-event upload follow the recommended options [Assumption – pending D42, D40]
+- Depends on: BK-040, BK-036, D11, D40, D42
+
+### BK-044 – Settings, language and sign-out data purge
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:2, type:feature, area:parent, lang:ar, lang:en, scope:mvp
+- Story: As a guardian or specialist, I want to change language and app settings and to sign out safely, so that the app fits me and no child data stays on a device I leave.
+- Acceptance criteria:
+  - [ ] A06 per docs/07-sitemap.md 2.1: language, sound, animation, low-stimulation, high contrast, profile, help, about, sign out (FR-LC-01)
+  - [ ] Sign out removes cached child data from the device (FR-ID-10, NFR-OFF-10); test proves it
+  - [ ] Language switch flips RTL/LTR without restart
+- Depends on: BK-040, BK-039
+
+## Epic E03 – Dashboard: admin and child records
+
+### BK-045 – Dashboard shell, staff sign-in and account settings
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:2, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As a specialist or admin, I want to sign in to a bilingual web dashboard with a menu for my roles, so that I can do my work from the center's computers and tablets.
+- Acceptance criteria:
+  - [ ] `apps/dashboard` (Flutter Web, D2) with sign-in, role-based menu (FR-ID-04), W11 account settings (FR-LC-05)
+  - [ ] Staff session expiry (NFR-SEC-11 MVP part); MFA only if verified as available [Unverified]
+  - [ ] Layout for web and tablet landscape; goldens at dashboard sizes in ar/en
+- Depends on: BK-036, BK-037, D2
+
+### BK-046 – Admin: users and invitations
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:2, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As the center admin, I want to invite, resend and deactivate accounts with the fixed roles, so that only people the center knows can use Benaa.
+- Acceptance criteria:
+  - [ ] FR-AD-01, FR-ID-01 met (W08): 4 fixed roles, no role editor
+  - [ ] Account and role changes written to the audit log (NFR-SEC-09)
+  - [ ] Invitation link single-use and expiring (integration test)
+- Depends on: BK-045
+
+### BK-047 – Admin: children, guardians, specialist assignment and center settings
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:2, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As the center admin, I want to create child records, link guardians and assign specialists, so that each child is connected to the right family and team.
+- Acceptance criteria:
+  - [ ] FR-CP-01, FR-CP-02, FR-CP-03, FR-AD-02, FR-AD-03, FR-AD-05 met (W09): minimal child fields, siblings, several guardians, case assignment, consent overview, center defaults (locale, numeral style – D16, D43)
+  - [ ] FR-CP-11 deactivation; deletion on request per NFR-PRIV-07 (MVP part) [Assumption – pending D7]
+  - [ ] Only fictional children in tests and goldens
+- Depends on: BK-046, BK-041, D7
+
+### BK-048 – Children list and child profile
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:2, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As a specialist, I want to see my assigned children and open a child's profile with settings and accommodations, so that I know who I work with before I build a plan.
+- Acceptance criteria:
+  - [ ] W02 lists assigned children only; W03 overview tab with developmental profile, settings and accommodations (FR-CP-04, FR-CP-06, FR-CP-09, FR-CP-10)
+  - [ ] A child with an empty profile and no assessment can still be opened and later assigned (D19)
+  - [ ] Admin access to the profile is audit-logged (D32) [Assumption – pending D41 for the purpose prompt]
+  - [ ] This is the "child profile end to end" of Gate G2
+- Depends on: BK-045, BK-047, D19, D32, D41
+
+### BK-049 – Assessment records, observations and staff-only suggestions
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a specialist, I want to record assessments and observations and see suggestions derived from play, so that I keep clinical notes next to practice data without the app making a diagnosis.
+- Acceptance criteria:
+  - [ ] FR-CP-05, FR-CP-07, FR-CP-08 met (W03 tabs): assessments are specialist entries only; observations private or releasable (D26)
+  - [ ] Suggestions visible only to assigned specialists (and audit-logged admin, D32); negative authorization tests for guardian accounts
+  - [ ] Wording reviewed against the clinical owner's banned-terms list (FR Q9) [Assumption – pending D6]
+- Depends on: BK-048, BK-071, D6, D19
+
+## Epic E04 – Offline cache and sync
+
+### BK-050 – Encrypted local cache, outbox and sync worker
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:2, type:feature, area:backend, scope:mvp
+- Story: As a child playing at home without internet, I want my assigned activities to work offline and my results to reach the center later, so that home practice is never lost.
+- Acceptance criteria:
+  - [ ] `packages/data`: encrypted local DB, cache of assignments, content bundles, assets and child settings (FR-SY-01, NFR-OFF-01) [Assumption – pending D39]
+  - [ ] Append-only outbox; sent on reconnect and app foreground with retry; idempotent by `eventId` (FR-SY-02, NFR-OFF-02 – 05, NFR-OFF-07)
+  - [ ] Server-authoritative pull of plan, assignment and setting changes; conflict rules of NFR-OFF-06; results keep their activity and plan version (FR-SY-05, FR-SY-06)
+  - [ ] Integration tests: airplane-mode play, kill-and-restart with pending queue, resend after lost reply
+- Depends on: BK-035, BK-036, D4, D39, D40
+
+### BK-051 – Sync status for families and staff
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:parent, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As a specialist, I want to see when a child's device last synced and whether results are pending, so that I know whether "no home activity" means no play or no sync.
+- Acceptance criteria:
+  - [ ] FR-SY-03, FR-SY-04, FR-SY-07, NFR-REL-06 met: "last synced" and pending count on P01 and S01; last sync and stale warning (threshold chosen by staff) in W02/W03
+  - [ ] Child mode never shows sync errors (FR-CM-18)
+- Depends on: BK-050, BK-048
+
+## Epic E05 – Game engine framework
+
+### BK-052 – Engine contract, registry, runner and result emitter
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:3, type:feature, area:engine, scope:mvp
+- Story: As the developer, I want one engine contract with a registry, a lifecycle runner and a result emitter, so that about 25 engines can be added as presets of a few families without changing the app.
+- Acceptance criteria:
+  - [ ] `packages/game_engine` per docs/12-architecture.md 8.2–8.3 and docs/04-game-engine-catalog.md 2.1, 2.4, 2.5: registry by `engineId`, lifecycle state machine, scoring hooks, difficulty hook (fixed + lock only in MVP, FR-AS-05)
+  - [ ] Results leave only through a `ResultSink` interface (no dependency on `data`); events of FR-RA-01
+  - [ ] Shared contract test suite that every preset must pass (docs/12-architecture.md 8.7); golden harness for engine states × ar/en × devices
+- Depends on: BK-035, D3, D15
+
+### BK-053 – Activity schema, content validator and CI content job
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:3, type:feature, area:engine, scope:mvp
+- Story: As a content author, I want activity JSON checked automatically against a versioned schema, so that a broken exercise never reaches a child.
+- Acceptance criteria:
+  - [ ] Versioned JSON schema for activity config and content set (FR-LIB-01, FR-LIB-02 – all brief section 6 metadata; D17 shared config + per-locale text/audio, FR-LIB-08)
+  - [ ] Dart validator CLI in `packages/content`: schema, engine params, skill IDs, asset presence per listed locale, TTS flag vs review status, asset budgets (NFR-MAINT-04, NFR-L10N-05, NFR-CONT-04)
+  - [ ] CI `content` job fails with exact field errors
+- Depends on: BK-052, D17, D18, D28
+
+### BK-054 – Shared play components
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, scope:mvp
+- Story: As a child, I want every game to give instructions by voice, hints, kind feedback and big targets in the same way, so that new games feel familiar and never punish me.
+- Acceptance criteria:
+  - [ ] Prompt player with audio autoplay and always-visible replay (FR-CM-06, NFR-A11Y-08); hint ladder (FR-CM-07); feedback and reinforcement that honour low-stimulation and sound settings (NFR-A11Y-06, -07)
+  - [ ] No punishment: neutral "try again", no lost stars, no buzzer (FR-CM-08, NFR-SAFE-02)
+  - [ ] Tap-to-place alternative for every drag (FR-CM-12, NFR-A11Y-09); direction helper for RTL/LTR (NFR-L10N-04); responsive play grid with child targets ≥ 64 dp [Suggestion] (NFR-A11Y-01, NFR-DEV-05)
+  - [ ] Goldens of hint, correct and try-again states in the three modes
+- Depends on: BK-052, BK-039
+
+## Epic E06 – MVP engines (proposal, to be confirmed by specialists – D6)
+
+### BK-055 – Choice family and "Find the odd one out" engine
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a specialist, I want a "find the odd one out" game driven by JSON, so that I can train classification and logic with many content sets.
+- Acceptance criteria:
+  - [ ] Family F1 Choice in `packages/engines/choice` with preset `ENG.ODD_ONE_OUT` (docs/04-game-engine-catalog.md 4.2 #2)
+  - [ ] Passes the contract suite; goldens for start, play, hint, correct, try again, end in ar/en, phone and tablet landscape (D8)
+  - [ ] Parameters (items, distractors, attempts) come from config; no clinical defaults in code (NFR-CONT-06)
+- Depends on: BK-054, D6 [Assumption – pending D6: engine confirmed by specialists]
+
+### BK-056 – "Match sounds with pictures" engine (Choice preset)
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a specialist, I want a sound-to-picture game, so that I can train auditory recognition and receptive vocabulary with Egyptian Arabic audio.
+- Acceptance criteria:
+  - [ ] Preset `ENG.SOUND_PICTURE` on F1 (catalog #6): audio prompt, replay, picture options
+  - [ ] Works with sound off only through a visible notice to the adult, never as a failure for the child [Suggestion]
+  - [ ] Contract suite and goldens as in BK-055
+- Depends on: BK-055, D6, D18
+
+### BK-057 – Pairing family and "Match identical objects" engine
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a specialist, I want a "match identical objects" game, so that I can train visual matching and discrimination.
+- Acceptance criteria:
+  - [ ] Family F2 Pairing in `packages/engines/pairing` with preset `ENG.MATCH_IDENTICAL` (catalog #4); tap–tap and drag with tap-to-place
+  - [ ] Contract suite and goldens as in BK-055
+- Depends on: BK-054, D6
+
+### BK-058 – "Memory matching cards" engine (Pairing preset)
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a specialist, I want a memory cards game, so that I can train visual memory with a configurable number of pairs.
+- Acceptance criteria:
+  - [ ] Preset `ENG.MEMORY_CARDS` on F2 (catalog #1): flip mode, pairs from config, calm flip animation off in low-stimulation
+  - [ ] Contract suite and goldens as in BK-055
+- Depends on: BK-057, D6
+
+### BK-059 – Slots family and "Sort objects into categories" engine
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a specialist, I want a sorting game with bins defined in JSON, so that I can train classification with everyday content (food, clothes, animals).
+- Acceptance criteria:
+  - [ ] Family F3 Slots in `packages/engines/slots` with preset `ENG.CATEGORY_SORT` (catalog #7); drag with snap and tap-to-place
+  - [ ] Bin order follows reading direction (NFR-L10N-04); goldens in ar and en show the mirrored order
+  - [ ] Contract suite and goldens as in BK-055
+- Depends on: BK-054, D6
+
+## Epic E07 – Content pipeline and MVP content
+
+### BK-060 – Publish pipeline, activity versions and the Gate G3 test
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:3, type:feature, area:backend, area:engine, scope:mvp
+- Story: As the product owner, I want approved JSON activities published as immutable versions, so that a new exercise reaches children without any code change.
+- Acceptance criteria:
+  - [ ] Bundle builder and publish function: uploads assets, inserts immutable `activity_version` (FR-LIB-06, FR-LIB-07, FR-LIB-09, FR-LIB-11, D28)
+  - [ ] Publishing blocked for TTS audio or a non-approved review status (FR-LIB-10, NFR-CONT-01, NFR-CONT-04)
+  - [ ] G3 integration test: a new activity JSON for an existing preset is validated, published to a local backend and played with a fake sink, with no `.dart` change (docs/12-architecture.md 8.5, NFR-MAINT-03)
+- Depends on: BK-053, BK-036, D28, D18
+
+### BK-061 – MVP content set: pictures, Egyptian Arabic and English audio
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:3, type:content, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a specialist, I want a small, reviewed set of activities for each MVP engine, so that the pilot children have real exercises to play.
+- Acceptance criteria:
+  - [ ] Content minimum of docs/14-mvp-scope.md section 5 authored as JSON (D17): per MVP engine at least 2 activities on its primary MVP skill [Suggestion]
+  - [ ] Shared picture bank via asset requests (ARs with ChatGPT prompts, D25); environmental sounds with a licence note (NFR-CONT-05)
+  - [ ] Arabic audio recorded Egyptian Arabic for released versions; TTS only in drafts (D18); English per docs/14-mvp-scope.md section 5
+  - [ ] Levels and criteria filled by the clinical owner; every activity `approved` by a specialist before publishing [Assumption – pending D6]
+- Depends on: BK-053, BK-026, BK-027, D6, D18, D25
+
+### BK-062 – Content review and publish screen (W10)
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As the admin or a specialist reviewer, I want to see each activity version's review status and publish approved ones, so that only reviewed content can be assigned.
+- Acceptance criteria:
+  - [ ] FR-AD-04, FR-LIB-07, FR-LIB-09 met (W10); no builder UI (D28)
+  - [ ] Publish and approval actions audit-logged (NFR-SEC-09)
+  - [ ] Staging preview of a version before approval
+- Depends on: BK-060, BK-045, D28
+
+## Epic E08 – Child mode: Skill Building
+
+### BK-063 – Child home and today's activities from the plan
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
+- Story: As a child, I want to see my avatar and today's activities and start with one big button, so that I know what to do without reading.
+- Acceptance criteria:
+  - [ ] FR-CM-01, FR-CM-02, FR-CM-18 met (C01, C03) on top of the approved BK-034 screens, now fed by the cached plan
+  - [ ] Daily list ends with "done for today" (NFR-SAFE-04); no time, no streak, journey stage instead of level (D23)
+  - [ ] Works fully offline with cached data
+- Depends on: BK-034, BK-050, BK-042
+
+### BK-064 – Skills world: assigned activities and free practice
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
+- Story: As a child, I want to open the skill worlds and find my activities, so that I can practise what my specialist chose for me.
+- Acceptance criteria:
+  - [ ] FR-CM-03 met (C02): 9 worlds = 9 domains; assigned activities shown; unassigned hidden, not locked
+  - [ ] Free practice only when switched on for this child; results tagged `free_practice` (FR-AS-08, D27)
+- Depends on: BK-063, BK-070, D27
+
+### BK-065 – Activity details, player and completion
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
+- Story: As a child, I want to hear what the game is about, play it, pause it and see a kind ending, so that playing feels safe and rewarding.
+- Acceptance criteria:
+  - [ ] FR-CM-04 – FR-CM-10 met (C04, C05, C06); player hosts any registered engine by `engineId`
+  - [ ] Pause and exit through A07; early exit keeps partial results with no guilt message (FR-RA-10)
+  - [ ] Completion shows stars for completing, no time, no score (D23, NFR-SAFE-03); audio per locale (FR-LC-02)
+  - [ ] Result events reach the outbox (integration test with BK-050)
+- Depends on: BK-063, BK-055, BK-050, BK-042
+
+### BK-066 – Comfort settings: guardian edits, child mode applies
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:child, area:parent, lang:ar, lang:en, scope:mvp
+- Story: As a guardian, I want to switch on low-stimulation, high contrast and adjust sound and animation for my child, so that play suits my child's sensory needs.
+- Acceptance criteria:
+  - [ ] FR-CM-11, FR-CM-12, FR-CM-19, FR-PA-06, FR-LC-03 met (P05 and all child screens); NFR-A11Y-05 – 07
+  - [ ] Guardian edits comfort settings only; specialist accommodations read-only (D33)
+  - [ ] Numeral setting per child for content (D16); child-screen UI digits Western (D43)
+  - [ ] Settings sync to every device of the child
+- Depends on: BK-063, BK-039, BK-050, D16, D33, D43
+
+### BK-067 – Achievements, rewards, avatar and my progress
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:child, area:design, lang:ar, lang:en, scope:mvp
+- Story: As a child, I want badges, avatar items and a picture journey of what I did, so that I feel my effort is seen without being compared.
+- Acceptance criteria:
+  - [ ] FR-CM-13 – FR-CM-16 met (C07, C08, C09): rewards unlock automatically at milestones, no store (D24); no consecutive-days badge (D23)
+  - [ ] My progress shows worlds visited and activities done, no percentages or scores (D19, D23)
+  - [ ] Reward art via asset requests; placeholders labelled until delivered (CLAUDE.md section 7)
+- Depends on: BK-065, D23, D24
+
+## Epic E09 – Plans and assignment
+
+### BK-068 – Individual plan and goals with versions (W04)
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a specialist, I want to write a plan with goals per skill and my own mastery criteria, so that practice and review are tied to the child's individual plan.
+- Acceptance criteria:
+  - [ ] FR-PL-01, FR-PL-02, FR-PL-03, FR-PL-04, FR-PL-07, FR-PL-08 met (W04)
+  - [ ] Criteria fields are empty by default; "criteria not yet set" allowed (NFR-CONT-06)
+  - [ ] Every save creates a version with author, date and reason; concurrent-edit warning
+- Depends on: BK-048, D6
+
+### BK-069 – Activity library and preview (W05)
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As a specialist, I want to search approved activities and try them myself, so that I pick the right exercise before assigning it.
+- Acceptance criteria:
+  - [ ] FR-LIB-04, FR-LIB-05 met (W05): filters by domain, skill ID, level, engine, locale
+  - [ ] Preview plays the engine in the dashboard and records no child data
+- Depends on: BK-060, BK-045, BK-055
+
+### BK-070 – Assign and configure activities (W06)
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As a specialist, I want to assign an activity to a child for the center or home with frequency, difficulty and parent guidance, so that the child practises the right thing at the right place.
+- Acceptance criteria:
+  - [ ] FR-AS-01 – FR-AS-07 and FR-AS-10 met (W06 side panel, W04 list); difficulty mode `fixed` with lock (FR-AS-05 MVP part)
+  - [ ] Free-practice switch per child, off by default (FR-AS-08, D27 option B)
+  - [ ] Pause, resume, replace, end reach the device at the next sync (integration test)
+- Depends on: BK-068, BK-069, BK-050
+
+## Epic E10 – Results, monitoring and control
+
+### BK-071 – Results aggregation per skill
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:4, type:feature, area:backend, scope:mvp
+- Story: As a specialist, I want results summarised per skill, goal and context, so that I can read home and center practice without raw logs.
+- Acceptance criteria:
+  - [ ] FR-RA-02 – FR-RA-06, FR-RA-08 (MVP part), FR-RA-10 met: brief section 9 metrics captured or derived per docs/08-functional-requirements.md 10.1
+  - [ ] Independent vs assisted never merged; source and context kept; no single overall score
+  - [ ] Criteria-met computation for "ready for review" (FR-PL-05) uses only the specialist's criteria
+  - [ ] RLS: raw trial data only for assigned specialists (FR-RA-11)
+- Depends on: BK-036, BK-050, BK-052
+
+### BK-072 – Progress and results view (W07)
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As a specialist, I want to see a child's progress per skill and per goal with drill-down to sessions and trials, so that I can decide how to update the plan.
+- Acceptance criteria:
+  - [ ] FR-MON-02 – FR-MON-05, FR-RA-07, FR-RA-09, FR-RP-01, FR-RP-05 met: per skill, per goal, home vs center, home adherence, trends over a chosen period
+  - [ ] Labelled "practice results / indicators"; no norms or diagnosis wording (NFR-SAFE-05, NFR-SAFE-06)
+  - [ ] Charts readable in RTL and LTR without colour-only meaning (NFR-A11Y-13)
+- Depends on: BK-071, BK-068
+
+### BK-073 – Specialist home and ready-for-review list (W01)
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As a specialist, I want a start page listing new home results and goals ready for review, so that I see quickly which children need my attention.
+- Acceptance criteria:
+  - [ ] FR-MON-01, FR-MON-10, FR-MON-11, FR-PL-05, FR-NT-01 met (W01, W02 columns)
+  - [ ] Mark reviewed with optional note; items leave the list
+- Depends on: BK-071, BK-048
+
+### BK-074 – Control actions and release to parents
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As a specialist, I want to change the plan, reassign activities, override difficulty and accommodations, and release summaries to parents from the results view, so that the center controls home practice.
+- Acceptance criteria:
+  - [ ] FR-MON-06 – FR-MON-09, FR-MON-12, FR-PL-06 met; every action audit-logged
+  - [ ] Release action for per-skill summaries and notes (FR-PA-05, D26)
+  - [ ] Changes reach the child's device at the next sync (integration test)
+- Depends on: BK-072, BK-070, D26
+
+## Epic E11 – Parent area
+
+### BK-075 – Parent home and child switcher (P01)
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:parent, lang:ar, lang:en, scope:mvp
+- Story: As a parent, I want a home screen per child with a short weekly summary, so that I see at a glance what my child did.
+- Acceptance criteria:
+  - [ ] FR-PA-01 met (P01); sibling switcher; portrait on phone, both on tablet (D8)
+  - [ ] Plain words for low-literacy guardians; passes on `phone_small` (NFR-DEV-07)
+- Depends on: BK-040, BK-050, BK-051
+
+### BK-076 – Home activities and weekly plan (P02)
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:parent, lang:ar, lang:en, scope:mvp
+- Story: As a parent, I want to see this week's home activities with "how to help" guidance and start child mode from there, so that I can support practice at home.
+- Acceptance criteria:
+  - [ ] FR-PA-02 and FR-AS-06 (parent side) met (P02): frequency, guidance, "start child mode" → C01
+  - [ ] Guardians cannot change plans, assignments or difficulty (FR-PA-09)
+- Depends on: BK-075, BK-070
+
+### BK-077 – Progress and recommendations for parents (P03, P04)
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:parent, lang:ar, lang:en, scope:mvp
+- Story: As a parent, I want to see which activities are done and the summaries and notes my child's specialist released, so that I follow progress without raw scores.
+- Acceptance criteria:
+  - [ ] FR-PA-03, FR-PA-04, FR-PA-08 met (P03, P04): done / not done automatic after sync; per-skill progress and notes only after release (D26)
+  - [ ] No raw trial data, staff-only suggestions, private observations or free-practice results for guardians (negative tests, NFR-PRIV-13)
+- Depends on: BK-075, BK-074, D26
+
+## Epic E12 – Center session
+
+### BK-078 – Center session overlay and adult-assisted tag (S02)
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
+- Story: As a specialist in a session, I want results tagged as center session and to mark a trial as adult-assisted with one tap, so that center and home data stay apart and assisted answers are not counted as independent.
+- Acceptance criteria:
+  - [ ] FR-CS-02, FR-CS-03 met (S02 over C05)
+  - [ ] Tag visible in W07 (FR-RA-06)
+- Depends on: BK-043, BK-065
+
+## Epic E13 – Pilot readiness
+
+### BK-079 – Privacy policy and consent texts in Arabic and English
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:parent, lang:ar, lang:en, scope:mvp
+- Story: As a guardian, I want to read the privacy policy and consent text in my language inside the app, so that I understand what the center does with my child's data.
+- Acceptance criteria:
+  - [ ] NFR-PRIV-10 met: policy and consent texts from the legal check, versioned, shown in A05 and A06
+  - [ ] Text supplied by the user / legal adviser, never written by Claude as legal advice
+- Depends on: BK-041, D7
+
+### BK-080 – Pilot hardening: security review, backups and error reporting
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:4, type:feature, area:backend, scope:mvp
+- Story: As the center, I want a security and RLS review, tested backups and privacy-safe error reporting before real children use Benaa, so that the pilot is safe.
+- Acceptance criteria:
+  - [ ] Threat model and RLS review report (NFR-SEC-14); findings fixed or accepted by the user
+  - [ ] Backups and one restore test (NFR-REL-02); recovery expectations agreed (NFR-REL-03)
+  - [ ] Error reporting without PII per the chosen tool (NFR-REL-04) [Assumption – pending D31]
+  - [ ] Production project in the region allowed by the legal check (NFR-PRIV-08, NFR-PRIV-09) [Assumption – pending D7]
+- Depends on: BK-036, BK-037, D7, D31
+
+### BK-081 – Pilot builds, distribution and performance check
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:5, type:feature, area:child, area:dashboard, scope:mvp
+- Story: As the product owner, I want signed pilot builds on the center's and families' devices and a deployed dashboard, so that the pilot can start.
+- Acceptance criteria:
+  - [ ] Android and iOS pilot builds with the final bundle ID (D21); distribution channel per D30 (recommended: private/unlisted for the pilot)
+  - [ ] Minimum OS and browsers fixed (NFR-DEV-06); performance targets benchmarked on reference devices (NFR-PERF-01 – 04, -07, -08)
+  - [ ] Dashboard deployed to the hosting allowed by D7
+- Depends on: BK-080, D21, D30, D7
+
+### BK-082 – Pilot at Benaa Center: run and feedback
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:5, type:docs, needs-specialist-review, scope:mvp
+- Story: As the center director, I want a short, structured pilot with a few specialists and families, so that we learn what works before adding engines and modules.
+- Acceptance criteria:
+  - [ ] Pilot plan: participants chosen by the center, consent collected, success indicators of docs/00-vision-scope.md section 6 accepted or changed by the user
+  - [ ] Feedback collected from specialists and guardians; bugs and requests logged as new backlog items
+  - [ ] Pilot report with the decision on what comes next (docs/15-roadmap.md P5)
+- Depends on: BK-081, D6
+
+## Epic E14 – Growth after the pilot (Later)
+
+### BK-083 – "Recognize facial emotions" engine (Choice preset)
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:5, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:later
+- Story: As a specialist, I want an emotions game, so that the social and emotional domain also has practice activities.
+- Acceptance criteria:
+  - [ ] Preset `ENG.EMOTION_FACES` on F1 (catalog #12); emotion set and style approved by the clinical owner
+  - [ ] Candidate to swap into the MVP if the specialists choose it (catalog Q16) [Assumption – pending D6]
+- Depends on: BK-055, D6
+
+### BK-084 – Remaining presets on the Choice, Pairing and Slots families
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:5, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:later
+- Story: As a specialist, I want the other engines that reuse the three MVP families, so that most of the brief's 25 engines are available with little new code.
+- Acceptance criteria:
+  - [ ] Presets for catalog #3, #5, #9, #10, #13, #17, #18, #19, #21, #24, #25 (one issue per preset when scheduled)
+  - [ ] Each preset passes the contract suite and has reviewed content
+- Depends on: BK-082, BK-055, BK-057, BK-059, D6
+
+### BK-085 – Remaining engine families: Recall, Scene, Story, Path
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:5, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:later
+- Story: As a specialist, I want the remaining engine mechanics, so that all 25 brief engines exist.
+- Acceptance criteria:
+  - [ ] F6 Recall (#15, #16), F4 Scene (#8, #14, #23), F7 Story (#20), F5 Path with Flame (#11, #22, D3) – one issue per family when scheduled
+- Depends on: BK-082, BK-052, D3, D6
+
+### BK-086 – Gap engines #26–#28
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:5, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:later
+- Story: As a specialist, I want activities for attention shifting, response inhibition and cause and effect, so that skills without a brief engine can be practised.
+- Acceptance criteria:
+  - [ ] Presets proposed in docs/04-game-engine-catalog.md 6.2, only after clinical-owner approval (D29)
+- Depends on: BK-082, D29, D6
+
+### BK-087 – Guardian notifications (A08)
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:5, type:feature, area:parent, lang:ar, lang:en, scope:later
+- Story: As a parent, I want to be told when new home activities or recommendations arrive, so that I do not miss them.
+- Acceptance criteria:
+  - [ ] FR-NT-02, FR-NT-03 met; no personal data in previews; never addressed to the child (FR-NT-04)
+- Depends on: BK-077, D30
+
+### BK-088 – Reports: printable, parent export, admin usage and audit viewer
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:5, type:feature, area:dashboard, lang:ar, lang:en, scope:later
+- Story: As a specialist or admin, I want printable reports and an audit viewer, so that I can share progress offline and check access.
+- Acceptance criteria:
+  - [ ] FR-RP-02, FR-RP-03, FR-RP-04, FR-AD-06 met; FR-RP-05 rules apply
+- Depends on: BK-072, BK-082
+
+### BK-089 – Difficulty recommendations and AI support for specialists
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:5, type:feature, area:dashboard, lang:ar, lang:en, needs-specialist-review, scope:later
+- Story: As a specialist, I want recommendations for difficulty and activities, so that I save time while I keep every decision.
+- Acceptance criteria:
+  - [ ] FR-AS-05 `recommend` / `auto_within_bounds`, FR-AI-01 – FR-AI-06 split into issues when scheduled; NFR-PRIV-12 and NFR-SAFE-08 apply
+- Depends on: BK-082, D6, D7
+
+### BK-090 – Off-screen tasks and parent guidance content
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:5, type:feature, area:parent, area:dashboard, lang:ar, lang:en, scope:later
+- Story: As a specialist, I want to assign real-world tasks and give parents general how-to-help guidance, so that practice also happens away from the screen.
+- Acceptance criteria:
+  - [ ] FR-AS-09, FR-PA-07, FR-PA-10 met
+  - [ ] May move into the MVP if the user chooses so at G1 (FR Q7)
+- Depends on: BK-070, BK-076
+
+### BK-091 – Automated retention and data export
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:5, type:feature, area:backend, scope:later
+- Story: As the center, I want retention periods applied automatically and data exports on request, so that we keep children's data no longer than allowed.
+- Acceptance criteria:
+  - [ ] NFR-PRIV-07 Later part: retention jobs and export per the legal check (D7)
+- Depends on: BK-047, D7
+
+### BK-092 – Activity builder in the dashboard
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:5, type:feature, area:dashboard, lang:ar, lang:en, scope:later
+- Story: As a content author without git, I want to build activities in the dashboard, so that the center can create content without JSON files.
+- Acceptance criteria:
+  - [ ] Builder writes the same schema as BK-053; output enters `draft` and needs specialist approval (D28 later option)
+- Depends on: BK-062, BK-082, D28
+
+### BK-093 – Multi-center and subscriptions
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:5, type:feature, area:dashboard, area:backend, lang:ar, lang:en, scope:later
+- Story: As the Benaa team, I want other centers to use the platform with their own data, so that Benaa can grow beyond one center.
+- Acceptance criteria:
+  - [ ] FR-AD-07; builds on the tenant boundary already in the model (NFR-SEC-04); scope from BK-028
+- Depends on: BK-082, BK-028, D7
+
+### BK-094 – Motor-access accommodations: switch access and whole-hand taps
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:5, type:feature, area:engine, area:child, lang:ar, lang:en, needs-specialist-review, scope:later
+- Story: As a child with motor limitations, I want to play with a switch or with imprecise taps, so that I can take part like other children.
+- Acceptance criteria:
+  - [ ] NFR-A11Y-10 and NFR-A11Y-14 met in the shared play components
+- Depends on: BK-054, BK-082, D6
