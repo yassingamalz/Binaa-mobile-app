@@ -1067,3 +1067,16 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Automated overlap check in the widget tests (text bounds vs decoration/mascot bounds) on all 5 devices
   - [ ] Goldens updated with compare images
 - Depends on: BK-034
+
+### BK-096 – Small mascot in the phone training card
+- Phase: P0 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:0, type:feature, area:child, lang:ar, lang:en
+- Story: As a child on a phone, I want the training card to show the mascot, so that the card looks complete like on tablets.
+- Origin: Batch 06 review 2026-12-06, user choice "Bambino piccolo (Recommended)".
+- Acceptance criteria:
+  - [ ] Reduced boy_cheer in the training card on phone_small and iphone (ar mirrored per D46)
+  - [ ] No overlap with text or button (BK-095 layout checks still pass)
+  - [ ] Goldens updated
+- Depends on: BK-095
+

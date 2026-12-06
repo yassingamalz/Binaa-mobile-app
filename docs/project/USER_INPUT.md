@@ -42,3 +42,6 @@ File saved verbatim: `docs/source/Benaa_Unified_Platform_PRD_v0.1.md` (status in
 ## 2026-12-06 – Open decisions answered
 > D50: Decido dopo il pilota (Recommended) · D51: Nessuna (Recommended) · D52: A: per fasi (Recommended) · D39: Accetto (Recommended)
 > D40: Qualsiasi specialista del bambino (Recommended) · D41: Scelta da elenco (Recommended) · D42: Sul server (Recommended)
+
+## 2026-12-06 – Batch 06 review
+> BK-095: Lo guardo dopo · Card telefono: Bambino piccolo (Recommended)
