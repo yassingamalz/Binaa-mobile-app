@@ -1,0 +1,58 @@
+# Lezioni imparate – Benaa (Batch 01–07 + APK di test)
+
+Aggiornato: 2026-12-06. Solo fatti accaduti nel progetto; le proposte sono marcate **[Suggestion]**.
+
+## 1. Git e disciplina del repository
+
+| # | Cosa è successo | Effetto | Lezione / azione |
+|---|---|---|---|
+| L1 | Batch 03: le cancellazioni BK-029 messe in stage da un subagente sono finite nel commit docs `c2871a0` (da solo non compila; `1d598ed` lo sistema). | Regola "cancellazioni in commit separato" violata. Storia non riscritta. | `git add <file> && git commit` committa tutto lo stage. Da allora: `git commit -- <percorsi>` sempre. |
+| L2 | Batch 07: la cancellazione di `locale_scope.dart` è finita nel commit `42ab3c1` insieme ad altre modifiche. | Stessa regola violata una seconda volta, pur con `git commit -- <percorsi>`. | Il comando non basta se il percorso cancellato è tra quelli passati. **[Suggestion]** Prima di ogni commit: `git status --short \| grep '^ D\|^D'` e, se ci sono cancellazioni, commit dedicato. |
+| L3 | Batch 06: un riavvio del container ha interrotto un subagente a metà. | Lavoro recuperato con `WIP: recovered changes` (`83cb578`) e completato da un nuovo subagente. | La regola "`git status` all'inizio, WIP se sporco" funziona. **[Suggestion]** Subagenti lunghi: commit intermedi per task. |
+
+## 2. Subagenti e orchestrazione
+
+| # | Cosa è successo | Lezione / azione |
+|---|---|---|
+| L4 | I subagenti hanno toccato lo stage git condiviso (L1). | Nel brief: "non fare commit e non toccare lo stage"; commit solo dall'orchestratore. |
+| L5 | Parallelo max 3 su percorsi separati: nessun conflitto di file nei Batch 04–07. | Mantenere la regola dei percorsi posseduti. |
+
+## 3. Coerenza tra documenti e codice
+
+| # | Cosa è successo | Lezione / azione |
+|---|---|---|
+| L6 | `docs/12` usava la tabella `events` e `ingest_events` come security invoker; lo schema BK-020 dice `result_events` e security definer. | Dopo ogni doc tecnico, confronto incrociato con migrazioni/schema prima del commit. |
+| L7 | `ReviewStatus` nei modelli mancava di `published` e `changes_requested` presenti nel database; trovato da un nuovo test di parità (fix `9adfc44`). | I test di parità enum ↔ database trovano bug reali: tenerli in CI. |
+| L8 | `docs/11` e le migrazioni BK-036 divergevano in alcuni punti. | Regola scritta: in caso di differenza vincono le migrazioni; nota nel doc. |
+
+## 4. UI, schermate e approvazione
+
+| # | Cosa è successo | Lezione / azione |
+|---|---|---|
+| L9 | BK-033: "Troppo diverso" dai riferimenti + richiesta RTL completo → BK-034. BK-034: spazi, sovrapposizioni, toggle lingua → BK-095. | Tre giri sulla stessa schermata. Misurare proporzioni sui riferimenti e testare sovrapposizioni/centratura **prima** della consegna (introdotto in BK-095: 93 test di layout). |
+| L10 | Regola dell'utente (2026-12-06): gli screenshot approvano solo la parte visiva; l'approvazione finale delle schermate avviene solo provando su telefono. | Ogni item UI richiede anche una build installabile (APK) per chiudersi `Done`. |
+| L11 | Due nuovi controlli in Batch 07 hanno trovato testi tagliati da limiti di righe. | I test automatici di overflow/taglio vanno su tutte le lingue e tutti i device della matrice. |
+
+## 5. Asset e immagini
+
+| # | Cosa è successo | Lezione / azione |
+|---|---|---|
+| L12 | Pulizia hero: il primo riempimento ha copiato il verde della pianta nel cielo; rifatto con fit di gradiente ai minimi quadrati. | Controllare sempre a occhio il risultato di un ritocco automatico prima di integrarlo. |
+| L13 | Copie dei riferimenti fallite per glob sbagliati. | Usare i nomi reali dei file (`ls`) invece di pattern presunti. |
+
+## 6. Ambiente e strumenti
+
+| # | Cosa è successo | Lezione / azione |
+|---|---|---|
+| L14 | `initdb` di PostgreSQL falliva per permessi nello scratchpad e in `/home/postgres`. | Usare `/var/tmp/pgbenaa` di proprietà dell'utente postgres. |
+| L15 | Prima SQL BK-020 falliva per tabelle mancanti; corretto, poi 0 errori e smoke test RLS. | Eseguire sempre l'SQL su PostgreSQL locale, non solo rileggerlo. |
+| L16 | APK: Android SDK assente; installato in `/home/user/android-sdk`. Primo build fallito per HTTP 429 da Maven Central; riuscito al retry. | Errori di rete 429 ⇒ retry con attesa prima di cambiare configurazione. Il container è effimero: l'SDK va reinstallato in una nuova sessione. **[Suggestion]** salvarlo in uno script di setup dell'ambiente. |
+| L17 | Non verificati finora: Supabase reale, CI su GitHub, build iOS, app su telefono vero. | Scriverlo sempre nel report; mai dichiarare un controllo non eseguito. |
+
+## 7. Project management
+
+| # | Cosa è successo | Lezione / azione |
+|---|---|---|
+| L18 | Domande all'utente come scelte selezionabili: risposte rapide e registrate parola per parola in DECISIONS.md (D1–D52). | Continuare così. |
+| L19 | Numerazione roadmap e batch sfalsata di uno (roadmap "Batch 07" = prossimo Batch 08). | **[Suggestion]** Allineare la numerazione in `docs/15` o aggiungere una tabella di corrispondenza. |
+| L20 | Decisioni aperte che bloccano parti di lavoro: D6, D7, D21, D30, D31 (es. flavors nativi e ID app → D21; error reporting → D31). | Lavorare su **[Assumption – pending Dx]** e ricordarle in ogni report. |
