@@ -11,6 +11,8 @@ import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
 import '../common/painted_decor.dart';
 import '../demo/demo_child_profile.dart';
+import 'child_nav_rail.dart';
+import 'child_shell.dart';
 import 'child_widgets.dart';
 import 'skill_world.dart';
 
@@ -361,7 +363,10 @@ class _TrainingCard extends StatelessWidget {
                 textStyle: textTheme.titleLarge?.copyWith(
                   fontSize: font(25, 15),
                 ),
-                onPressed: () => showComingSoon(context),
+                onPressed: () => ChildShell.openComingSoon(
+                  context,
+                  highlight: ChildDestination.home,
+                ),
               ),
             ],
           ),
@@ -918,7 +923,10 @@ class _HomeWorldTile extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           key: Key('homeWorld_${world.name}'),
-          onTap: () => showComingSoon(context),
+          onTap: () => ChildShell.openComingSoon(
+            context,
+            highlight: ChildDestination.home,
+          ),
           child: Ink(
             decoration: standard
                 ? BoxDecoration(

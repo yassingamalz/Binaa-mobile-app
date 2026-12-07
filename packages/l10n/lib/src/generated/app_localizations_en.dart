@@ -288,4 +288,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get childStatePermission => 'We need a grown-up\'s help';
+
+  @override
+  String get comingSoonBody =>
+      'We are working on new activities and features for you.';
+
+  @override
+  String get comingSoonBackHome => 'Back to home';
+
+  @override
+  String get comingSoonExplore => 'Explore current activities';
+
+  @override
+  String get comingSoonUpdateBadge => 'New update coming soon';
+
+  @override
+  String get comingSoonLookForward => 'Look forward to fun updates soon';
+
+  @override
+  String get splashSemanticLabel => 'Benaa is loading';
+
+  @override
+  String get backAction => 'Back';
+
+  @override
+  String get pickerTitle => 'Where would you like to go?';
+
+  @override
+  String get pickerSubtitle => 'Choose the right path for you to start';
+
+  @override
+  String get pickerParent => 'Parent';
+
+  @override
+  String get pickerSpecialist => 'Specialist';
+
+  @override
+  String get languageToggleShort => 'ع';
+
+  @override
+  String get languageToggleLabel => 'Switch to Arabic';
+
+  @override
+  String pickerCardIndicatorLabel(int current, int total) {
+    return 'Card $current of $total';
+  }
+
+  @override
+  String pickerShowCard(int number) {
+    return 'Show card $number';
+  }
 }

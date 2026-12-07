@@ -31,6 +31,22 @@ void setDevice(
   addTearDown(tester.view.reset);
 }
 
+/// Like `pumpAndSettle`, but also ends while the welcome screen (BK-103)
+/// keeps its waves moving: pumps frames of 100 ms until nothing is
+/// scheduled any more, for at most [limit].
+Future<void> settle(
+  WidgetTester tester, {
+  Duration limit = const Duration(seconds: 4),
+}) async {
+  const step = Duration(milliseconds: 100);
+  await tester.pump();
+  var elapsed = Duration.zero;
+  while (tester.binding.hasScheduledFrame && elapsed < limit) {
+    await tester.pump(step);
+    elapsed += step;
+  }
+}
+
 /// Pumps the app in [locale] on [startScreen] (in [themeMode]) and waits
 /// until every image (logo, illustrations) has been decoded, so goldens
 /// show the real assets.
@@ -53,5 +69,119 @@ Future<void> pumpBenaaApp(
       await precacheImage(image.image, element, onError: (_, _) {});
     }
   });
+  await settle(tester);
+}
+
+/// Opens the coming-soon page from the rail and waits for its images.
+Future<void> pumpComingSoon(
+  WidgetTester tester,
+  Locale locale, {
+  BenaaThemeMode themeMode = BenaaThemeMode.standard,
+  String from = 'progress',
+}) async {
+  await pumpBenaaApp(
+    tester,
+    locale,
+    startScreen: BenaaStartScreen.childHome,
+    themeMode: themeMode,
+  );
+  await tester.tap(find.byKey(Key('nav_$from')));
   await tester.pumpAndSettle();
+  await tester.runAsync(() async {
+    for (final element in find.byType(Image).evaluate()) {
+      final image = element.widget as Image;
+      await precacheImage(image.image, element, onError: (_, _) {});
+    }
+  });
+  await tester.pumpAndSettle();
+}
+
+/// Pumps the app on the splash (A01, BK-102), waits for the scene image and
+/// advances the animation to [elapsed] after the first frame (the splash
+/// loops its waves, so `pumpAndSettle` would not return before it ends).
+Future<void> pumpSplash(
+  WidgetTester tester,
+  Locale locale, {
+  BenaaThemeMode themeMode = BenaaThemeMode.standard,
+  Duration elapsed = Duration.zero,
+}) async {
+  await tester.pumpWidget(
+    BenaaApp(
+      initialLocale: locale,
+      startScreen: BenaaStartScreen.splash,
+      themeMode: themeMode,
+    ),
+  );
+  await tester.runAsync(() async {
+    for (final element in find.byType(Image).evaluate()) {
+      final image = element.widget as Image;
+      await precacheImage(image.image, element, onError: (_, _) {});
+    }
+  });
+  // The first pump starts the clock of the splash animations.
+  await tester.pump();
+  if (elapsed > Duration.zero) await tester.pump(elapsed);
+}
+
+/// Opens the portrait coming-soon page (BK-103) from the [area] card of
+/// the picker A04 and waits for its images.
+Future<void> pumpPortraitComingSoon(
+  WidgetTester tester,
+  Locale locale, {
+  BenaaThemeMode themeMode = BenaaThemeMode.standard,
+  String area = 'parent',
+}) async {
+  await pumpBenaaApp(
+    tester,
+    locale,
+    startScreen: BenaaStartScreen.picker,
+    themeMode: themeMode,
+  );
+  await showPickerCard(tester, area);
+  await tester.tap(find.byKey(Key('pickerCard_$area')));
+  await settle(tester);
+  await tester.runAsync(() async {
+    for (final element in find.byType(Image).evaluate()) {
+      final image = element.widget as Image;
+      await precacheImage(image.image, element, onError: (_, _) {});
+    }
+  });
+  await settle(tester);
+}
+
+/// From the welcome screen: "start now" → picker A04 (BK-103) → the
+/// Skill Building card (child mode, C01 when the module is on).
+Future<void> startSkillBuilding(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const Key('getStartedButton')));
+  await settle(tester);
+  await tester.tap(find.byKey(const Key('getStartedButton')));
+  await settle(tester);
+  await showPickerCard(tester, 'skillBuilding');
+  await tester.tap(find.byKey(const Key('pickerCard_skillBuilding')));
+}
+
+/// Swipes the pages of cards of the picker A04 (BK-103, two cards per
+/// page) until the page with the [area] card is shown (a tap on it then
+/// opens its area). In tablet landscape all cards are in view: nothing to
+/// do.
+Future<void> showPickerCard(WidgetTester tester, String area) async {
+  final card = find.byKey(Key('pickerCard_$area'), skipOffstage: false);
+  final carousel = find.byKey(const Key('pickerCarousel'));
+  if (carousel.evaluate().isEmpty) return;
+  for (var i = 0; i < 6; i++) {
+    final view = tester.getRect(carousel);
+    final x = card.evaluate().isEmpty
+        ? double.infinity
+        : tester.getCenter(card).dx;
+    if (x > view.left && x < view.right) return;
+    // A page on the right comes into view when the row moves left. A page
+    // not built yet is further on in the reading direction.
+    final rtl =
+        Directionality.of(tester.element(carousel)) == TextDirection.rtl;
+    final right = x.isFinite ? x > view.right : !rtl;
+    final page = view.width;
+    await tester.drag(carousel, Offset(right ? -page * 0.6 : page * 0.6, 0));
+    await settle(tester);
+  }
+  throw StateError('card $area did not come into view');
 }

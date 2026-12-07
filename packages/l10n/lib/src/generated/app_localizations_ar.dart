@@ -303,4 +303,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get childStatePermission => 'نحتاج مساعدة شخص كبير';
+
+  @override
+  String get comingSoonBody => 'نعمل الآن على إضافة أنشطة وميزات جديدة لك';
+
+  @override
+  String get comingSoonBackHome => 'العودة للرئيسية';
+
+  @override
+  String get comingSoonExplore => 'استكشف الأنشطة الحالية';
+
+  @override
+  String get comingSoonUpdateBadge => 'تحديث جديد قريباً';
+
+  @override
+  String get comingSoonLookForward => 'ترقب تحديثات ممتعة قريباً';
+
+  @override
+  String get splashSemanticLabel => 'بناء، جارٍ التحميل';
+
+  @override
+  String get backAction => 'رجوع';
+
+  @override
+  String get pickerTitle => 'اختر إلى أين تذهب؟';
+
+  @override
+  String get pickerSubtitle => 'حدّد المسار المناسب لك للبدء';
+
+  @override
+  String get pickerParent => 'ولي الأمر';
+
+  @override
+  String get pickerSpecialist => 'الأخصائي';
+
+  @override
+  String get languageToggleShort => 'EN';
+
+  @override
+  String get languageToggleLabel => 'التبديل إلى اللغة الإنجليزية';
+
+  @override
+  String pickerCardIndicatorLabel(int current, int total) {
+    return 'البطاقة $current من $total';
+  }
+
+  @override
+  String pickerShowCard(int number) {
+    return 'اعرض البطاقة $number';
+  }
 }

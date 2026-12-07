@@ -10,8 +10,9 @@ import 'app/providers.dart';
 import 'app/routing/app_router.dart';
 import 'demo/demo_child_profile.dart';
 
-/// First screen of the app (tests start directly on a child screen).
-enum BenaaStartScreen { welcome, childHome, skillsWorld }
+/// First screen of the app: the splash (A01, BK-102) in the real app;
+/// tests may start directly on the welcome or a child screen.
+enum BenaaStartScreen { splash, welcome, picker, childHome, skillsWorld }
 
 /// Root widget of the Benaa app.
 ///
@@ -20,8 +21,9 @@ enum BenaaStartScreen { welcome, childHome, skillsWorld }
 /// language switch is on the welcome screen and in the adult-gate
 /// placeholder. Locale and comfort settings are kept in memory only.
 ///
-/// Flow (BK-032, BK-033): Welcome (A02) → Get started → child home (C01,
-/// demo data) ↔ skills world (C02) via the navigation rail.
+/// Flow (BK-032, BK-033, BK-102, BK-103): Splash (A01) → Welcome (A02) →
+/// Get started → picker (A04) → Skill Building → child home (C01, demo
+/// data) ↔ skills world (C02) via the navigation rail.
 class BenaaApp extends StatelessWidget {
   const BenaaApp({
     super.key,
@@ -29,7 +31,7 @@ class BenaaApp extends StatelessWidget {
     this.logger,
     this.crashReporter,
     this.initialLocale = benaaDefaultLocale,
-    this.startScreen = BenaaStartScreen.welcome,
+    this.startScreen = BenaaStartScreen.splash,
     this.themeMode = BenaaThemeMode.standard,
     this.child,
   });
@@ -60,7 +62,9 @@ class BenaaApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final profile = child ?? demoChildProfile;
     final location = switch (startScreen) {
+      BenaaStartScreen.splash => AppRoute.splash.location(),
       BenaaStartScreen.welcome => AppRoute.welcome.location(),
+      BenaaStartScreen.picker => AppRoute.picker.location(),
       BenaaStartScreen.childHome => AppRoute.childHome.location(
         childRef: profile.childRef,
       ),

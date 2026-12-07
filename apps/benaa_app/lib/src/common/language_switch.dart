@@ -1,9 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/providers.dart';
+import 'portrait_backdrop.dart';
 
 /// Arabic / English switch (BK-095): a pill segmented control on a solid
 /// white surface, 56 dp tall with two 48 dp segments. Each language name is
@@ -147,6 +150,77 @@ class _Segment extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Language button of the welcome screen (BK-103, user review
+/// 2026-12-07: the "English" pill was "molto brutto"): the white rounded
+/// square of the picker back button ([PortraitSquareButton], rule R7)
+/// with the short name of the other language in bold purple – "EN" in
+/// Arabic, "ع" in English. A tap switches to it. Screen readers hear
+/// [AppLocalizations.languageToggleLabel]. Keys: `languageSwitch` (the
+/// square) and `languageEn` / `languageAr` (the label of the language it
+/// opens).
+class LanguageToggleButton extends ConsumerWidget {
+  const LanguageToggleButton({super.key, this.large = false});
+
+  /// Tablets: 56 dp instead of 48 dp.
+  final bool large;
+
+  static double _fontSize(bool large) => large ? 22 : 19;
+
+  static TextStyle? _style(BuildContext context, bool large) =>
+      Theme.of(context).textTheme.titleMedium?.copyWith(
+        fontSize: _fontSize(large),
+        fontWeight: BenaaFonts.bold,
+        height: 1.2,
+      );
+
+  /// Side of the square in [context] (text scale included), so layouts
+  /// can reserve its place before building it.
+  static double sideOf(BuildContext context, {required bool large}) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: AppLocalizations.of(context).languageToggleShort,
+        style: _style(context, large),
+      ),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final base = large
+        ? BenaaSizes.minTouchTarget + BenaaSpacing.sm
+        : BenaaSizes.minTouchTarget;
+    final side = math.max(
+      base,
+      math.max(painter.width, painter.height) + BenaaSpacing.md,
+    );
+    painter.dispose();
+    return side.ceilToDouble();
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final palette = BenaaPickerPalette.of(BenaaTokens.of(context));
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final target = arabic ? const Locale('en') : const Locale('ar');
+    final side = sideOf(context, large: large);
+    return PortraitSquareButton(
+      decorationKey: const Key('languageSwitch'),
+      semanticLabel: l10n.languageToggleLabel,
+      width: side,
+      height: side,
+      onPressed: () => ref.read(localeProvider.notifier).setLocale(target),
+      child: Text(
+        l10n.languageToggleShort,
+        key: Key(arabic ? 'languageEn' : 'languageAr'),
+        maxLines: 1,
+        softWrap: false,
+        textAlign: TextAlign.center,
+        style: _style(context, large)?.copyWith(color: palette.backButtonIcon),
       ),
     );
   }

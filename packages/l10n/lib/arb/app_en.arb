@@ -75,5 +75,20 @@
   "childStateEmpty": "Nothing here right now",
   "childStateError": "Let's try again",
   "childStateOffline": "Let's keep playing. We'll save it later.",
-  "childStatePermission": "We need a grown-up's help"
+  "childStatePermission": "We need a grown-up's help",
+  "comingSoonBody": "We are working on new activities and features for you.",
+  "comingSoonBackHome": "Back to home",
+  "comingSoonExplore": "Explore current activities",
+  "comingSoonUpdateBadge": "New update coming soon",
+  "comingSoonLookForward": "Look forward to fun updates soon",
+  "splashSemanticLabel": "Benaa is loading",
+  "backAction": "Back",
+  "pickerTitle": "Where would you like to go?",
+  "pickerSubtitle": "Choose the right path for you to start",
+  "pickerParent": "Parent",
+  "pickerSpecialist": "Specialist",
+  "languageToggleShort": "ع",
+  "languageToggleLabel": "Switch to Arabic",
+  "pickerCardIndicatorLabel": "Card {current} of {total}",
+  "pickerShowCard": "Show card {number}"
 }

@@ -22,7 +22,7 @@ flutter:
   # Material icons for the specimen sheets in test/ (the app declares its own).
   uses-material-design: true
   # [Suggestion – pending BK-019 approval] Cairo (SIL OFL 1.1, see fonts/cairo/OFL.txt):
-  # one family for Arabic and Latin. Static instances (400/600/700) generated
+  # one family for Arabic and Latin. Static instances (400/600/700/900) generated
   # from the variable font Cairo[slnt,wght].ttf of github.com/google/fonts.
   fonts:
     - family: Cairo
@@ -33,3 +33,6 @@ flutter:
           weight: 600
         - asset: fonts/cairo/Cairo-Bold.ttf
           weight: 700
+        # BK-103 (2026-12-07): heaviest weight for the picker title ("più bold").
+        - asset: fonts/cairo/Cairo-Black.ttf
+          weight: 900

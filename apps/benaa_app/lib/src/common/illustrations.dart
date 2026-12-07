@@ -49,12 +49,63 @@ abstract final class BenaaIllustrations {
   static const String _worlds = 'assets/illustrations/worlds';
   static const String _decor = 'assets/illustrations/decor';
 
-  // AR-003 – delivered 1448 x 1086 (painted wave corners removed, D38).
-  static const welcomeHero = IllustrationSpec(
-    requestId: 'AR-003',
+  // AR-015 – welcome scene (BK-103): the portrait background
+  // BK-103_01b cropped to y 400–1080 (shelf, boy, specialist with the
+  // blocks and the wave under the table). The top corner wave and the
+  // bottom wave band are painted in code. Content (plant, characters,
+  // table and wave) starts 8 % below the top; the strip above is the
+  // plain lilac wall, where the tagline and page dots sit as in the
+  // reference.
+  static const welcomePortraitScene = IllustrationSpec(
+    requestId: 'AR-015',
     directory: _scenes,
-    fileName: 'welcome_hero.png',
-    aspectRatio: 1448 / 1086,
+    fileName: 'welcome_portrait_scene.png',
+    aspectRatio: 941 / 680,
+    // The bottom 5 % fades out on the screen (2 % is under the title).
+    contentBounds: Rect.fromLTRB(0, 0.08, 1, 0.98),
+  );
+
+  // AR-016 / AR-017 – picker cards (BK-103, A04): the picture inside the
+  // white frame of each card of BK-103_02 / BK-103_03 (the rounded
+  // corners still hold a bit of the outside: clipped in code). Characters
+  // on the left, the empty side (for the title) on the right.
+  static const pickerCardSkills = IllustrationSpec(
+    requestId: 'AR-016',
+    directory: _scenes,
+    fileName: 'picker_card_skills.png',
+    aspectRatio: 810 / 434,
+  );
+  static const pickerCardParent = IllustrationSpec(
+    requestId: 'AR-016',
+    directory: _scenes,
+    fileName: 'picker_card_parent.png',
+    aspectRatio: 809 / 380,
+  );
+  static const pickerCardSpecialist = IllustrationSpec(
+    requestId: 'AR-017',
+    directory: _scenes,
+    fileName: 'picker_card_specialist.png',
+    aspectRatio: 1465 / 720,
+  );
+
+  // AR-016 – picker background (BK-103, A04, user review 2026-12-07):
+  // BK-103_02c (no waves) with the cards removed: soft lilac gradient,
+  // clouds left and right at the top, leaf sprigs in the bottom corners.
+  // The waves are painted in code on top of it.
+  static const pickerBackground = IllustrationSpec(
+    requestId: 'AR-016',
+    directory: _scenes,
+    fileName: 'picker_background.png',
+    aspectRatio: 941 / 1671,
+  );
+
+  // AR-014 – splash scene (BK-102): the reference BK-102_01 cropped to
+  // the top 941 x 1455 (bar and bottom waves are painted in code).
+  static const splashScene = IllustrationSpec(
+    requestId: 'AR-014',
+    directory: _scenes,
+    fileName: 'splash_scene.png',
+    aspectRatio: 941 / 1455,
   );
 
   // AR-004 – 1024 x 1024, transparent.

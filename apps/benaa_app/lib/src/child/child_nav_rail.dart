@@ -16,12 +16,13 @@ enum ChildDestination {
   settings,
 }
 
-/// Vertical navigation rail of the child screens (references BK-032_03 and
-/// _05): white panel with rounded corners on the content side, the logo on
-/// top and six destinations.
+/// Vertical navigation rail of the child screens (BK-101, reference
+/// BK-101_01): a white floating panel with rounded corners, the logo on
+/// top and six destinations (icon above label); the selected item is a
+/// filled purple pill with a white icon and label.
 ///
 /// D46: the rail is on the start side (RIGHT in Arabic, left in English);
-/// [ChildShell] places it.
+/// [ChildShell] places it with a margin to the screen edges.
 class ChildNavRail extends StatelessWidget {
   const ChildNavRail({
     super.key,
@@ -29,20 +30,16 @@ class ChildNavRail extends StatelessWidget {
     required this.onSelected,
     required this.width,
     required this.compact,
-    this.padding = EdgeInsetsDirectional.zero,
   });
 
   final ChildDestination selected;
   final ValueChanged<ChildDestination> onSelected;
 
-  /// Width of the panel (without [padding]).
+  /// Width of the panel.
   final double width;
 
   /// Phones (short side < 600): smaller items, no logo when short.
   final bool compact;
-
-  /// Safe-area padding applied inside the panel (status bar, notch).
-  final EdgeInsetsDirectional padding;
 
   static IconData _icon(ChildDestination d) => switch (d) {
     ChildDestination.home => Icons.home_rounded,
@@ -67,25 +64,18 @@ class ChildNavRail extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = BenaaTokens.of(context);
-    const radius = Radius.circular(BenaaRadius.xl);
+    final verticalPadding = compact ? BenaaSpacing.xs : BenaaSpacing.sm;
     return Container(
       key: const Key('childNavRail'),
-      width: width + padding.start,
-      padding: padding,
+      width: width,
       decoration: BoxDecoration(
         color: tokens.surfaceCard,
-        // Rounded on the content side (end side).
-        borderRadius: const BorderRadiusDirectional.only(
-          topEnd: radius,
-          bottomEnd: radius,
+        // Floating panel, rounded on every corner (BK-101).
+        borderRadius: BorderRadius.circular(
+          compact ? BenaaRadius.lg : BenaaRadius.xl,
         ),
         border: tokens.mode == BenaaThemeMode.highContrast
-            ? BorderDirectional(
-                end: BorderSide(
-                  color: tokens.outline,
-                  width: tokens.outlineWidth,
-                ),
-              )
+            ? Border.all(color: tokens.outline, width: tokens.outlineWidth)
             : null,
         boxShadow: tokens.cardShadow,
       ),
@@ -96,7 +86,7 @@ class ChildNavRail extends StatelessWidget {
           // least 64 dp; items share the rest, between 48 and 88 dp.
           const count = 6;
           const itemGap = 2 * BenaaSpacing.xxs;
-          final available = constraints.maxHeight - 2 * BenaaSpacing.sm;
+          final available = constraints.maxHeight - 2 * verticalPadding;
           final logoHeight = compact ? 56.0 : (width * 0.86).clamp(72.0, 112.0);
           final showLogo =
               available >=
@@ -108,7 +98,7 @@ class ChildNavRail extends StatelessWidget {
             compact ? 64.0 : 88.0,
           );
           return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.sm),
+            padding: EdgeInsets.symmetric(vertical: verticalPadding),
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: math.max(0, available)),
               child: Column(

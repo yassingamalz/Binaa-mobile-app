@@ -50,3 +50,23 @@ File saved verbatim: `docs/source/Benaa_Unified_Platform_PRD_v0.1.md` (status in
 > BK-039/BK-096: Le schermate li approvo solo provandolo dal telefono qui approvo la parte visiva ui solo
 > Motivi admin (D41): Va bene · Regole PIN (D42): Va bene
 Rule from now on: screens get final approval only after the user tests them on a phone; screenshots approve the visual UI only.
+
+## 2026-12-06 – Phone test and BK-101 review
+> Phone test: bruttissimo il fatto che non si nasconde la notifica quando si gira il telefono [...] l'applicativo secondo me è troppo brutto dal punto di vista di tanti contenuti messi insieme. Secondo me dobbiamo rifare delle schermate con ChatGPT, così hai il reference visivo e lo chiediamo poi.
+> BK-101: Le schermate sono buffer, devono matchare un attimo quello che avevamo pensato nel riferimento. Quindi stoppa un attimo perché dobbiamo rifare le schermate. Non stoppi quello che gira già, e per le nuove modifiche dobbiamo avere soltanto il file delle modifiche, non tutto, proprio solo la parte della modifica.
+Rules from now on:
+- Screen work is paused until the user sends the new references; screens must match the reference.
+- Packages contain only the files of the new modification (no full-repo zip), split into parts of at most 30 MB.
+
+## 2026-12-06 – Screen rules, inventory, splash, portrait entry
+> dobbiamo definire delle regole generali per le schermate. Le schermate devono essere playful [...] molto vivaci. [...] dobbiamo avere lo scheletro del colore proprio di tutto [...] ma devono comunque corrispondere allo stile dell'app. [...] Dobbiamo iniziare da lì, è proprio da zero. [...] adesso definiamo anche tutte le schermate che dobbiamo fare, e queste decisioni, queste informazioni le dobbiamo mettere anche sul repository [...] Dobbiamo tornare anche un attimo indietro per fare lo splash screen, che deve essere anche essa vivace. Il fatto che quando si iniziano i giochi si passa subito allo schermata orizzontale, secondo me è sbagliato. Il verticale deve entrare, start now [...] Lì si inizia solo a ruotare la schermata.
+> Answers: Rotazione "Sì, così (Recommended)" · Nome giochi "تنمية المهارات / Skill Building" · Nome genitori "ولي الأمر / Parent" · Da zero "Dipende dalla scteen che facciamo e la logica"
+Written into: docs/21-screen-guidelines.md, docs/22-screen-inventory.md, D53–D55, BK-102–BK-104, AR-014–AR-016.
+
+## 2026-12-07 – BK-103 review and picker card shape
+> Ma perché le dimensioni sono sempre diverse? Perché non segui il reference come ti mandato?
+> Allora, le nostre schermate sembrano che hanno tanta negative spaces. Il dimensionamento deve allargare un attimo le nostre cose. [...] dobbiamo avere pulsanti che vanno con il resto dell'app, non proprio del riferimento. [...] Le card, per non avere una card così tolta a metà, possono essere swapped, no, scorrevole, quindi da fare swapping.
+> Card picker: "Card larghe come reference (Recommended)"
+> No, le card devono essere le due che erano nel riferimento, poi si scorre verso destra o sinistra, swap, e si trova l'altra, e poi uno spazio sotto per un'altra card.
+> Conferma layout: "Sì, così" (pagina 1 = due card del riferimento; pagina 2 = الأخصائي + spazio per una card futura; pallini)
+Written into: docs/21 R5–R7, BK-103.

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../common/feedback.dart';
 import '../common/illustrations.dart';
+import '../common/orientation_lock.dart';
 import '../common/scene_waves.dart';
 import 'adult_gate_dialog.dart';
 import 'child_nav_rail.dart';
@@ -16,40 +17,91 @@ import 'child_nav_rail.dart';
 /// Arabic the rail is on the RIGHT (start side) and the waves and plants
 /// are the mirror of the references; English is the opposite.
 ///
-/// Only Home and Skills navigate (go_router routes C01 and C02, BK-037);
-/// the other destinations are placeholders. Settings and the system back
-/// button open the adult-gate placeholder (D11): child mode is never left
-/// without an adult.
+/// Home and Skills navigate to their go_router routes (C01, C02, BK-037).
+/// BK-101: progress, achievements and rewards open the one generic
+/// coming-soon page (route C-COMING) with the tapped item highlighted;
+/// the screens open it for their own placeholders through
+/// [ChildShell.openComingSoon]. Settings and the system back button open
+/// the adult-gate placeholder (D11): child mode is never left without an
+/// adult.
 class ChildShell extends StatefulWidget {
   const ChildShell({
     super.key,
     required this.destination,
     required this.onNavigate,
     required this.child,
+    this.onComingSoon,
+    this.scene = ChildScene.home,
   });
 
-  /// Selected rail item ([ChildDestination.home] or
-  /// [ChildDestination.skills]); follows the current route.
+  /// Selected rail item; follows the current route (on the coming-soon
+  /// page: the destination that opened it).
   final ChildDestination destination;
 
   /// Opens the route of a navigating destination (home, skills).
   final ValueChanged<ChildDestination> onNavigate;
 
+  /// Opens the coming-soon page with the given rail item highlighted. When
+  /// null, placeholders show the "coming soon" message instead.
+  final ValueChanged<ChildDestination>? onComingSoon;
+
+  /// Background decorations of the current page.
+  final ChildScene scene;
+
   /// The page of the current route.
   final Widget child;
+
+  /// Opens the coming-soon page from a screen inside the shell, with
+  /// [highlight] selected in the rail (BK-101). Outside a shell (or without
+  /// a coming-soon route) it shows the "coming soon" message.
+  static void openComingSoon(
+    BuildContext context, {
+    required ChildDestination highlight,
+  }) {
+    final open = context
+        .dependOnInheritedWidgetOfExactType<_ChildShellScope>()
+        ?.onComingSoon;
+    if (open == null) {
+      showComingSoon(context);
+    } else {
+      open(highlight);
+    }
+  }
 
   @override
   State<ChildShell> createState() => _ChildShellState();
 }
 
+/// Background decorations of a child page.
+enum ChildScene {
+  /// Child home (BK-032_03 waves and plants).
+  home,
+
+  /// Skills world (BK-032_05 waves and bush).
+  skills,
+
+  /// Generic coming-soon page (BK-101): home waves, plants at the end
+  /// corner only.
+  comingSoon,
+}
+
+class _ChildShellScope extends InheritedWidget {
+  const _ChildShellScope({required this.onComingSoon, required super.child});
+
+  final ValueChanged<ChildDestination>? onComingSoon;
+
+  @override
+  bool updateShouldNotify(_ChildShellScope oldWidget) =>
+      oldWidget.onComingSoon != onComingSoon;
+}
+
 class _ChildShellState extends State<ChildShell> {
+  late final Object _landscapeLock;
+
   @override
   void initState() {
     super.initState();
-    SystemChrome.setPreferredOrientations(const [
-      DeviceOrientation.landscapeLeft,
-      DeviceOrientation.landscapeRight,
-    ]);
+    _landscapeLock = OrientationLock.request(OrientationLock.landscape);
     // Full screen in child mode (user feedback after the phone test,
     // BK-098): status and navigation bars hidden; a swipe from the edge
     // shows them for a moment.
@@ -58,8 +110,8 @@ class _ChildShellState extends State<ChildShell> {
 
   @override
   void dispose() {
-    // Other screens are free (D8).
-    SystemChrome.setPreferredOrientations(const []);
+    // Back to the orientation of the next screen, or free (D8, D53).
+    OrientationLock.release(_landscapeLock);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
@@ -68,13 +120,24 @@ class _ChildShellState extends State<ChildShell> {
     switch (destination) {
       case ChildDestination.home:
       case ChildDestination.skills:
-        if (destination != widget.destination) widget.onNavigate(destination);
+        // From the coming-soon page the highlighted item (home or skills,
+        // when a tile opened it) navigates back to its own page.
+        final onPage =
+            destination == widget.destination &&
+            widget.scene != ChildScene.comingSoon;
+        if (!onPage) widget.onNavigate(destination);
       case ChildDestination.settings:
         showAdultGatePlaceholder(context);
       case ChildDestination.progress:
       case ChildDestination.achievements:
       case ChildDestination.rewards:
-        showComingSoon(context);
+        final open = widget.onComingSoon;
+        if (open == null) {
+          showComingSoon(context);
+        } else if (destination != widget.destination ||
+            widget.scene != ChildScene.comingSoon) {
+          open(destination);
+        }
     }
   }
 
@@ -85,13 +148,19 @@ class _ChildShellState extends State<ChildShell> {
     final size = media.size;
     final compact = size.shortestSide < BenaaBreakpoints.medium;
     final railWidth = compact ? 84.0 : 118.0;
+    // BK-101: the rail is a floating panel with a margin to the screen
+    // edges (reference BK-101_01).
+    final railMargin = compact ? BenaaSpacing.sm : BenaaSpacing.md;
+    final railVerticalMargin = compact ? BenaaSpacing.xs : BenaaSpacing.md;
     final textDirection = Directionality.of(context);
-    final skills = widget.destination == ChildDestination.skills;
+    final skills = widget.scene == ChildScene.skills;
+    final comingSoon = widget.scene == ChildScene.comingSoon;
     final decorations = tokens.decorativeWaves;
     final unit = size.shortestSide;
 
     final rtl = textDirection == TextDirection.rtl;
     final startInset = rtl ? media.padding.right : media.padding.left;
+    final railEdge = startInset + railMargin + railWidth;
     final layout = skills
         ? SceneWaveLayout.skillsWorld
         : SceneWaveLayout.childHome;
@@ -127,24 +196,25 @@ class _ChildShellState extends State<ChildShell> {
                     ),
                   ),
                 ),
-                PositionedDirectional(
-                  start: railWidth + startInset - unit * 0.05,
-                  bottom: unit * 0.06,
-                  child: IgnorePointer(
-                    child: BenaaIllustration(
-                      key: const Key('deco_bg_plantsStart'),
-                      BenaaIllustrations.decoPlantsCorner,
-                      width: unit * 0.22,
-                      flipX: !rtl,
-                      showPlaceholder: false,
+                if (!comingSoon)
+                  PositionedDirectional(
+                    start: railEdge - unit * 0.05,
+                    bottom: unit * 0.06,
+                    child: IgnorePointer(
+                      child: BenaaIllustration(
+                        key: const Key('deco_bg_plantsStart'),
+                        BenaaIllustrations.decoPlantsCorner,
+                        width: unit * 0.22,
+                        flipX: !rtl,
+                        showPlaceholder: false,
+                      ),
                     ),
                   ),
-                ),
               ],
               if (decorations && skills)
                 // Bush behind the mascot, as in BK-032_05 (mirrored).
                 PositionedDirectional(
-                  start: railWidth + startInset - unit * 0.06,
+                  start: railEdge - unit * 0.06,
                   bottom: unit * 0.04,
                   child: IgnorePointer(
                     child: BenaaIllustration(
@@ -159,20 +229,23 @@ class _ChildShellState extends State<ChildShell> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  ChildNavRail(
-                    selected: widget.destination,
-                    onSelected: _onSelected,
-                    width: railWidth,
-                    compact: compact,
+                  Padding(
                     padding: EdgeInsetsDirectional.only(
-                      start: startInset,
-                      top: media.padding.top,
-                      // Keeps the last item above the front wave.
+                      start: startInset + railMargin,
+                      top: media.padding.top + railVerticalMargin,
+                      // Keeps the panel above the front wave.
                       bottom:
                           media.padding.bottom +
+                          railVerticalMargin +
                           (decorations && !compact
                               ? size.height * (skills ? 0.11 : 0.07)
                               : 0),
+                    ),
+                    child: ChildNavRail(
+                      selected: widget.destination,
+                      onSelected: _onSelected,
+                      width: railWidth,
+                      compact: compact,
                     ),
                   ),
                   Expanded(
@@ -183,7 +256,10 @@ class _ChildShellState extends State<ChildShell> {
                       child: SafeArea(
                         left: rtl,
                         right: !rtl,
-                        child: widget.child,
+                        child: _ChildShellScope(
+                          onComingSoon: widget.onComingSoon,
+                          child: widget.child,
+                        ),
                       ),
                     ),
                   ),

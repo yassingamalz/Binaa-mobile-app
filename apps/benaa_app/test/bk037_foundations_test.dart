@@ -121,14 +121,14 @@ void main() {
       final sink = RingBufferLogSink();
       await tester.pumpWidget(
         BenaaApp(
+          startScreen: BenaaStartScreen.welcome,
           logger: BenaaLogger(sinks: [sink]),
           initialLocale: const Locale('en'),
           child: markerChild,
         ),
       );
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byKey(const Key('getStartedButton')));
-      await tester.tap(find.byKey(const Key('getStartedButton')));
+      await settle(tester);
+      await startSkillBuilding(tester);
       await tester.pumpAndSettle();
       final context = tester.element(find.byKey(const Key('childHomeScreen')));
       expect(GoRouter.of(context).state.uri.path, '/child/c-0001/home');
@@ -149,15 +149,20 @@ void main() {
     testWidgets('unknown location shows the error screen with a way back', (
       tester,
     ) async {
-      await tester.pumpWidget(const BenaaApp(initialLocale: Locale('en')));
-      await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        const BenaaApp(
+          startScreen: BenaaStartScreen.welcome,
+          initialLocale: Locale('en'),
+        ),
+      );
+      await settle(tester);
       final context = tester.element(find.byKey(const Key('welcomeScreen')));
       GoRouter.of(context).go('/does-not-exist');
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('routeErrorScreen')), findsOneWidget);
       expect(find.text('Page not found'), findsOneWidget);
       await tester.tap(find.byKey(const Key('stateActionButton')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('welcomeScreen')), findsOneWidget);
     });
 
@@ -167,17 +172,20 @@ void main() {
             .copyWith({BenaaModule.skillBuilding: false}),
       );
       await tester.pumpWidget(
-        BenaaApp(config: config, initialLocale: const Locale('en')),
+        BenaaApp(
+          config: config,
+          startScreen: BenaaStartScreen.welcome,
+          initialLocale: const Locale('en'),
+        ),
       );
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byKey(const Key('getStartedButton')));
-      await tester.tap(find.byKey(const Key('getStartedButton')));
+      await settle(tester);
+      await startSkillBuilding(tester);
       await tester.pump();
       expect(find.text('Coming soon'), findsOneWidget);
 
-      final context = tester.element(find.byKey(const Key('welcomeScreen')));
+      final context = tester.element(find.byKey(const Key('pickerScreen')));
       GoRouter.of(context).go('/child/demo/home');
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('routeErrorScreen')), findsOneWidget);
     });
 
@@ -258,15 +266,15 @@ void main() {
       // language change.
       await tester.pumpWidget(
         BenaaApp(
+          startScreen: BenaaStartScreen.welcome,
           logger: logger,
           crashReporter: reporter,
           initialLocale: const Locale('en'),
           child: markerChild,
         ),
       );
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byKey(const Key('getStartedButton')));
-      await tester.tap(find.byKey(const Key('getStartedButton')));
+      await settle(tester);
+      await startSkillBuilding(tester);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('nav_skills')));
       await tester.pumpAndSettle();

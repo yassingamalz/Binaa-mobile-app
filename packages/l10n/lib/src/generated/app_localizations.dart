@@ -552,6 +552,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'نحتاج مساعدة شخص كبير'**
   String get childStatePermission;
+
+  /// BK-101: short explanation on the generic coming-soon page (C-COMING), under the title comingSoon. Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'نعمل الآن على إضافة أنشطة وميزات جديدة لك'**
+  String get comingSoonBody;
+
+  /// BK-101: primary button of the coming-soon page; opens the child home (C01).
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة للرئيسية'**
+  String get comingSoonBackHome;
+
+  /// BK-101: secondary button of the coming-soon page; opens the skills world (C02). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'استكشف الأنشطة الحالية'**
+  String get comingSoonExplore;
+
+  /// BK-101: small pill with a bell above the title of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث جديد قريباً'**
+  String get comingSoonUpdateBadge;
+
+  /// BK-101: soft pill with sparkles under the explanation of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترقب تحديثات ممتعة قريباً'**
+  String get comingSoonLookForward;
+
+  /// BK-102: screen-reader label of the splash screen (A01) while the app loads. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'بناء، جارٍ التحميل'**
+  String get splashSemanticLabel;
+
+  /// BK-103: screen-reader label of the rounded back button (picker A04, portrait coming-soon page).
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get backAction;
+
+  /// BK-103: title of the portrait picker A04 (reference BK-103_02).
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر إلى أين تذهب؟'**
+  String get pickerTitle;
+
+  /// BK-103: subtitle under the title of the picker A04 (reference BK-103_02).
+  ///
+  /// In ar, this message translates to:
+  /// **'حدّد المسار المناسب لك للبدء'**
+  String get pickerSubtitle;
+
+  /// BK-103: picker card of the parent area (D54).
+  ///
+  /// In ar, this message translates to:
+  /// **'ولي الأمر'**
+  String get pickerParent;
+
+  /// BK-103: picker card of the specialist area (D57).
+  ///
+  /// In ar, this message translates to:
+  /// **'الأخصائي'**
+  String get pickerSpecialist;
+
+  /// BK-103 welcome: short label of the language button, the language it switches to (Arabic UI shows EN, English UI shows ع).
+  ///
+  /// In ar, this message translates to:
+  /// **'EN'**
+  String get languageToggleShort;
+
+  /// BK-103 welcome: screen-reader label of the language button (switches to the other language).
+  ///
+  /// In ar, this message translates to:
+  /// **'التبديل إلى اللغة الإنجليزية'**
+  String get languageToggleLabel;
+
+  /// BK-103 picker: screen-reader label of the dots under the card carousel.
+  ///
+  /// In ar, this message translates to:
+  /// **'البطاقة {current} من {total}'**
+  String pickerCardIndicatorLabel(int current, int total);
+
+  /// BK-103 picker: screen-reader label of one dot under the card carousel (tap shows that card).
+  ///
+  /// In ar, this message translates to:
+  /// **'اعرض البطاقة {number}'**
+  String pickerShowCard(int number);
 }
 
 class _AppLocalizationsDelegate

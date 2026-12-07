@@ -2,6 +2,10 @@
 // (BK-032, reworked in BK-033, BK-034 and BK-095: D46 full RTL, D35
 // tagline, D36 logo, real illustrations, D43 Western digits; BK-095
 // spacing, centring, overlap and clipping checks, language switch).
+// BK-103: the welcome screen was rebuilt in portrait; its layout,
+// language pill and orientation checks moved to bk103_widget_test.dart.
+// The welcome keeps its waves moving, so tests on it use `settle`
+// instead of `pumpAndSettle`.
 import 'package:benaa_app/src/app.dart';
 import 'package:benaa_app/src/common/illustrations.dart';
 import 'package:benaa_app/src/common/scene_waves.dart';
@@ -29,8 +33,10 @@ void main() {
   testWidgets('default locale is Arabic and the welcome screen is RTL', (
     tester,
   ) async {
-    await tester.pumpWidget(const BenaaApp());
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      const BenaaApp(startScreen: BenaaStartScreen.welcome),
+    );
+    await settle(tester);
     final context = tester.element(find.byKey(const Key('welcomeScreen')));
     expect(Localizations.localeOf(context), const Locale('ar'));
     expect(Directionality.of(context), TextDirection.rtl);
@@ -41,33 +47,41 @@ void main() {
   testWidgets('language switch on the welcome screen changes to English', (
     tester,
   ) async {
-    await tester.pumpWidget(const BenaaApp());
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      const BenaaApp(startScreen: BenaaStartScreen.welcome),
+    );
+    await settle(tester);
     await tester.tap(find.byKey(const Key('languageEn')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     final context = tester.element(find.byKey(const Key('welcomeScreen')));
     expect(Directionality.of(context), TextDirection.ltr);
     expect(find.text('Get started'), findsOneWidget);
   });
 
   testWidgets('sign in is a placeholder', (tester) async {
-    await tester.pumpWidget(const BenaaApp(initialLocale: Locale('en')));
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      const BenaaApp(
+        startScreen: BenaaStartScreen.welcome,
+        initialLocale: Locale('en'),
+      ),
+    );
+    await settle(tester);
     await tester.ensureVisible(find.byKey(const Key('signInButton')));
     await tester.tap(find.byKey(const Key('signInButton')));
     await tester.pump();
     expect(find.text('Sign-in will be available later.'), findsOneWidget);
   });
 
-  testWidgets('Get started opens the child home', (tester) async {
+  testWidgets('Get started → picker → Skill Building opens the child home', (
+    tester,
+  ) async {
     setDevice(tester, _tablet, Orientation.landscape);
-    await tester.pumpWidget(const BenaaApp());
-    await tester.pumpAndSettle();
-    // The test font (no real glyphs) is wider than the bundled font, so the text
-    // column may scroll here.
-    await tester.ensureVisible(find.byKey(const Key('getStartedButton')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('getStartedButton')));
+    await tester.pumpWidget(
+      const BenaaApp(startScreen: BenaaStartScreen.welcome),
+    );
+    await settle(tester);
+    // Through the picker A04 (BK-103).
+    await startSkillBuilding(tester);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
     expect(find.byKey(const Key('childNavRail')), findsOneWidget);
@@ -85,12 +99,13 @@ void main() {
       final screenWidth =
           tester.view.physicalSize.width / tester.view.devicePixelRatio;
       final rail = tester.getRect(find.byKey(const Key('childNavRail')));
+      // BK-101: a floating panel with a small margin to the start edge.
       if (code == 'ar') {
         // Arabic: rail on the RIGHT.
-        expect(rail.right, greaterThan(screenWidth - 1));
+        expect(rail.right, greaterThan(screenWidth - 24));
         expect(rail.left, greaterThan(screenWidth * 3 / 4));
       } else {
-        expect(rail.left, lessThan(1));
+        expect(rail.left, lessThan(24));
         expect(rail.right, lessThan(screenWidth / 4));
       }
 
@@ -157,11 +172,13 @@ void main() {
   }
 
   testWidgets('D35: welcome tagline is the center slogan', (tester) async {
-    await tester.pumpWidget(const BenaaApp());
-    await tester.pumpAndSettle();
+    await tester.pumpWidget(
+      const BenaaApp(startScreen: BenaaStartScreen.welcome),
+    );
+    await settle(tester);
     expect(find.text('احنا بنبني مع بعض'), findsOneWidget);
     await tester.tap(find.byKey(const Key('languageEn')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text('We build together'), findsOneWidget);
   });
 
@@ -185,7 +202,8 @@ void main() {
     expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
   });
 
-  testWidgets('placeholder destinations show "coming soon"', (tester) async {
+  testWidgets('placeholder destinations open the "coming soon" page '
+      '(BK-101)', (tester) async {
     setDevice(tester, _tablet, Orientation.landscape);
     await pumpBenaaApp(
       tester,
@@ -193,7 +211,8 @@ void main() {
       startScreen: BenaaStartScreen.childHome,
     );
     await tester.tap(find.byKey(const Key('nav_rewards')));
-    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
     expect(find.text('Coming soon'), findsOneWidget);
   });
 
@@ -252,7 +271,7 @@ void main() {
     expect(find.byType(IllustrationPlaceholder), findsNothing);
     expect(assetNames(tester), {
       'assets/brand/logo_transparent.png',
-      'assets/illustrations/scenes/welcome_hero.png',
+      'assets/illustrations/scenes/welcome_portrait_scene.png',
     });
 
     await pumpBenaaApp(
@@ -366,13 +385,16 @@ void main() {
       expect(layoutProblems(tester), isEmpty);
     }
 
-    for (final start in BenaaStartScreen.values) {
-      final orientations = start == BenaaStartScreen.welcome
-          ? Orientation.values
-          : const [Orientation.landscape];
+    // Child screens (landscape, D8). The splash and welcome screens have
+    // their own checks (bk102, bk103).
+    const childScreens = [
+      BenaaStartScreen.childHome,
+      BenaaStartScreen.skillsWorld,
+    ];
+    for (final start in childScreens) {
       for (final code in ['ar', 'en']) {
         for (final device in testDevices) {
-          for (final orientation in orientations) {
+          for (final orientation in const [Orientation.landscape]) {
             testWidgets(
               'no overlap or clipping: ${start.name} $code ${device.id} '
               '${orientation.name}',
@@ -393,7 +415,7 @@ void main() {
       BenaaThemeMode.lowStimulation,
       BenaaThemeMode.highContrast,
     ]) {
-      for (final start in BenaaStartScreen.values) {
+      for (final start in childScreens) {
         for (final device in [testDevices.first, _ipad11]) {
           testWidgets(
             'no overlap or clipping in ${mode.name}: ${start.name} '
@@ -414,17 +436,21 @@ void main() {
     testWidgets('the overlap check finds a text on a solid wave', (
       tester,
     ) async {
-      // Self-test of the checker: the welcome text column moved onto the
-      // big corner wave must be reported.
+      // Self-test of the checker: a text moved onto the purple corner wave
+      // of the skills world must be reported.
       setDevice(tester, _ipad11, Orientation.landscape);
-      await pumpBenaaApp(tester, const Locale('ar'));
+      await pumpBenaaApp(
+        tester,
+        const Locale('ar'),
+        startScreen: BenaaStartScreen.childHome,
+      );
       expect(layoutProblems(tester), isEmpty);
       await tester.pumpWidget(
         const Directionality(
           textDirection: TextDirection.ltr,
           child: Stack(
             children: [
-              SceneWaves(layout: SceneWaveLayout.welcome),
+              SceneWaves(layout: SceneWaveLayout.skillsWorld),
               Positioned(left: 4, top: 4, child: Text('on the wave')),
             ],
           ),
@@ -434,37 +460,6 @@ void main() {
       expect(problems, isNotEmpty);
       expect(problems.first, contains('on the wave'));
     });
-
-    for (final device in testDevices) {
-      for (final orientation in Orientation.values) {
-        testWidgets('language switch: 48 dp segments in the top start '
-            'corner of the safe area (${device.id} ${orientation.name})', (
-          tester,
-        ) async {
-          setDevice(tester, device, orientation);
-          await pumpBenaaApp(tester, const Locale('ar'));
-          final size = device.sizeFor(orientation);
-          final insets = device.insetsFor(orientation);
-          final pill = tester.getRect(find.byKey(const Key('languageSwitch')));
-          expect(pill.height, greaterThanOrEqualTo(56));
-          for (final key in ['languageAr', 'languageEn']) {
-            final segment = tester.getRect(
-              find.ancestor(
-                of: find.byKey(Key(key)),
-                matching: find.byType(InkWell),
-              ),
-            );
-            expect(segment.height, greaterThanOrEqualTo(48));
-            final label = tester.widget<Text>(find.byKey(Key(key)));
-            expect(label.style?.fontSize, greaterThanOrEqualTo(16));
-          }
-          // Arabic: start = right.
-          expect(pill.right, lessThanOrEqualTo(size.width - insets.right - 16));
-          expect(pill.right, greaterThan(size.width * 0.6));
-          expect(pill.top, greaterThanOrEqualTo(insets.top + 16));
-        });
-      }
-    }
 
     for (final device in testDevices) {
       testWidgets('home tiles: icon and title centred as one group '

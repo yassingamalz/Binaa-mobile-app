@@ -3,14 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 /// Which reference screen the waves are drawn for.
 enum SceneWaveLayout {
-  /// BK-032_01: big magenta / purple corner top-left with an orange band,
-  /// purple wave bottom-left, orange wave bottom-right.
-  welcome,
-
-  /// BK-032_01 adapted to portrait: the same top-left corner (sized by the
-  /// width) and thin bottom waves, so the buttons stay clear.
-  welcomePortrait,
-
   /// BK-032_03: purple wave bottom-left, orange hill bottom-right, faint
   /// lilac waves at the top.
   childHome,
@@ -25,12 +17,13 @@ enum SceneWaveLayout {
 ///
 /// Unlike `BenaaWaveBackground` (design system) this paints the waves only,
 /// with a transparent background, so it can sit *above* an illustration
-/// (welcome hero, skills mascot) as in the references. Colours come from
+/// (skills mascot) as in the references. Colours come from
 /// the design-system gradient tokens.
 ///
 /// The shapes are drawn in the geometry of the references; [mirror] flips
-/// them horizontally: English welcome (hero on the right) and Arabic child
-/// screens (rail on the right, D46).
+/// them horizontally: Arabic child screens (rail on the right, D46). The
+/// welcome screen has its own moving waves since BK-103
+/// (`welcome/welcome_waves.dart`).
 ///
 /// Follows [BenaaTokens.decorativeWaves]: nothing is painted in
 /// low-stimulation and high-contrast mode. Purely decorative: no semantics,
@@ -48,8 +41,7 @@ class SceneWaves extends StatelessWidget {
 
   /// Child screens: false paints the layers behind the content, true only
   /// the purple wave in the bottom-left corner that the references draw in
-  /// front of the rail and the mascot. Ignored by [SceneWaveLayout.welcome]
-  /// (one layer above the hero, below the text).
+  /// front of the rail and the mascot.
   final bool front;
 
   @override
@@ -111,10 +103,6 @@ List<SceneWaveShape> sceneWaveShapes(
   final w = size.width;
   final h = size.height;
   switch (layout) {
-    case SceneWaveLayout.welcome:
-      builder._welcome(w, h);
-    case SceneWaveLayout.welcomePortrait:
-      builder._welcomePortrait(w, h);
     case SceneWaveLayout.childHome:
       builder._childHome(w, h);
     case SceneWaveLayout.skillsWorld:
@@ -225,132 +213,6 @@ class _WaveBuilder {
 
   void _fill(Path path, Gradient gradient, [double? alpha]) =>
       shapes.add(SceneWaveShape(path, gradient, alpha));
-
-  void _welcome(double w, double h) {
-    // Faint lilac wash, top right (behind the logo).
-    _fill(
-      Path()
-        ..moveTo(w * 0.60, 0)
-        ..quadraticBezierTo(w * 0.70, h * 0.30, w, h * 0.34)
-        ..lineTo(w, 0)
-        ..close(),
-      BenaaGradients.waveLilac,
-    );
-
-    // Top left: soft pink tail down the left edge.
-    _fill(
-      Path()
-        ..moveTo(0, 0)
-        ..lineTo(w * 0.20, 0)
-        ..quadraticBezierTo(w * 0.04, h * 0.18, 0, h * 0.46)
-        ..close(),
-      _magentaPurple,
-      0.35,
-    );
-    // Top left: orange band under the purple corner.
-    _fill(
-      Path()
-        ..moveTo(0, 0)
-        ..lineTo(w * 0.34, 0)
-        ..quadraticBezierTo(w * 0.27, h * 0.09, w * 0.15, h * 0.13)
-        ..quadraticBezierTo(w * 0.05, h * 0.16, 0, h * 0.27)
-        ..close(),
-      _orange,
-    );
-    // Top left: magenta to purple corner.
-    _fill(
-      Path()
-        ..moveTo(0, 0)
-        ..lineTo(w * 0.25, 0)
-        ..quadraticBezierTo(w * 0.20, h * 0.08, w * 0.11, h * 0.12)
-        ..quadraticBezierTo(w * 0.03, h * 0.15, 0, h * 0.25)
-        ..close(),
-      _magentaPurple,
-    );
-
-    // Bottom left: light magenta band, then the purple wave.
-    _fill(
-      Path()
-        ..moveTo(0, h * 0.80)
-        ..quadraticBezierTo(w * 0.20, h * 0.80, w * 0.38, h * 0.90)
-        ..quadraticBezierTo(w * 0.50, h * 0.97, w * 0.66, h)
-        ..lineTo(0, h)
-        ..close(),
-      _magentaPurple,
-      0.35,
-    );
-    _fill(
-      Path()
-        ..moveTo(0, h * 0.85)
-        ..quadraticBezierTo(w * 0.14, h * 0.83, w * 0.28, h * 0.91)
-        ..quadraticBezierTo(w * 0.44, h * 0.99, w * 0.60, h)
-        ..lineTo(0, h)
-        ..close(),
-      _purpleMagenta,
-    );
-
-    // Bottom right: orange wave, low in the corner under the buttons
-    // (BK-095: clear of the text column).
-    _fill(
-      Path()
-        ..moveTo(w * 0.80, h)
-        ..quadraticBezierTo(w * 0.92, h * 0.97, w, h * 0.86)
-        ..lineTo(w, h)
-        ..close(),
-      _orangeSoft,
-      0.55,
-    );
-    _fill(
-      Path()
-        ..moveTo(w * 0.86, h)
-        ..quadraticBezierTo(w * 0.94, h * 0.975, w, h * 0.905)
-        ..lineTo(w, h)
-        ..close(),
-      _orangeSoft,
-    );
-  }
-
-  void _welcomePortrait(double w, double h) {
-    // Top corners: the landscape shapes on a band as tall as 3/4 of the
-    // width.
-    final band = w * 0.75;
-    _fill(
-      Path()
-        ..moveTo(0, 0)
-        ..lineTo(w * 0.52, 0)
-        ..quadraticBezierTo(w * 0.40, band * 0.12, w * 0.22, band * 0.17)
-        ..quadraticBezierTo(w * 0.07, band * 0.21, 0, band * 0.36)
-        ..close(),
-      _orange,
-    );
-    _fill(
-      Path()
-        ..moveTo(0, 0)
-        ..lineTo(w * 0.40, 0)
-        ..quadraticBezierTo(w * 0.30, band * 0.10, w * 0.16, band * 0.15)
-        ..quadraticBezierTo(w * 0.05, band * 0.19, 0, band * 0.32)
-        ..close(),
-      _magentaPurple,
-    );
-    // Bottom: thin purple wave on the left, orange on the right.
-    _fill(
-      Path()
-        ..moveTo(0, h - w * 0.10)
-        ..quadraticBezierTo(w * 0.25, h - w * 0.08, w * 0.50, h - w * 0.02)
-        ..quadraticBezierTo(w * 0.60, h, w * 0.70, h)
-        ..lineTo(0, h)
-        ..close(),
-      _purpleMagenta,
-    );
-    _fill(
-      Path()
-        ..moveTo(w * 0.75, h)
-        ..quadraticBezierTo(w * 0.90, h - w * 0.02, w, h - w * 0.10)
-        ..lineTo(w, h)
-        ..close(),
-      _orangeSoft,
-    );
-  }
 
   void _childHome(double w, double h) {
     if (front) {

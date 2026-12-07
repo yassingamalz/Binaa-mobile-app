@@ -6,7 +6,7 @@
 //   that can scroll is allowed);
 // - text or a foreground element (language switch, logo, buttons, chips,
 //   tip card) that intersects a decoration: the visible part of the mascot
-//   and hero images, plants, hills, rays, sparks (widgets keyed `deco_*`),
+//   and scene images, plants, hills, rays, sparks (widgets keyed `deco_*`),
 //   the world icons, and every solid wave of `SceneWaves` (washes of at
 //   most 35 % opacity are background tints and allowed under text);
 // - two texts that intersect each other;
@@ -17,6 +17,7 @@
 // (`tester.takeException()`).
 import 'package:benaa_app/src/common/illustrations.dart';
 import 'package:benaa_app/src/common/scene_waves.dart';
+import 'package:benaa_app/src/welcome/welcome_waves.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,6 +33,15 @@ const List<String> foregroundKeys = [
   'childProfileChip',
   'skillsSettingsButton',
   'skillsTipCard',
+  // BK-101 coming-soon page.
+  'comingSoonHeader',
+  'comingSoonUpdateBadge',
+  'comingSoonLookForward',
+  'comingSoonBackHomeButton',
+  'comingSoonExploreButton',
+  // BK-103 picker A04 and portrait coming-soon page.
+  'pickerBackButton',
+  'portraitBackButton',
 ];
 
 /// Pixels of tolerance (anti-aliasing, line boxes that touch).
@@ -129,11 +139,20 @@ bool _clips(RenderObject o) => switch (o) {
 };
 
 /// The part of [rect] (global) left visible by the clipping ancestors of
-/// [object], and the nearest scroll viewport, if any.
-(Rect, RenderAbstractViewport?) _visible(RenderObject object, Rect rect) {
+/// [object], and the nearest scroll viewport, if any. With [viewports]
+/// false the clips of scroll views are ignored (content past the fold).
+(Rect, RenderAbstractViewport?) _visible(
+  RenderObject object,
+  Rect rect, {
+  bool viewports = true,
+}) {
   var visible = rect;
   RenderAbstractViewport? viewport;
   for (var o = object.parent; o != null; o = o.parent) {
+    if (!viewports && o is RenderAbstractViewport) {
+      viewport ??= o;
+      continue;
+    }
     if (o is RenderBox && o.hasSize && _clips(o)) {
       visible = visible.intersect(_global(o));
       if (o is RenderAbstractViewport && viewport == null) {
@@ -255,9 +274,26 @@ List<String> layoutProblems(WidgetTester tester) {
         _inside(text.rect, screen) && _inside(text.rect, visible);
     if (fullyShown) continue;
     var canScroll = false;
-    if (viewport != null && (shown.width <= 0 || shown.height <= 0)) {
+    // A text that is only cut by the edge of a scroll view that can
+    // scroll (the fold) can be scrolled into view: allowed (BK-103, large
+    // text on the welcome screen).
+    // The same for the side edges of a horizontal scroll view (the
+    // picker carousel, BK-103: the titles of the neighbour cards).
+    final horizontal =
+        viewport is RenderViewportBase &&
+        axisDirectionToAxis(viewport.axisDirection) == Axis.horizontal;
+    final atFold =
+        viewport != null &&
+        (horizontal ||
+            (text.rect.left >= screen.left - _tolerance &&
+                text.rect.right <= screen.right + _tolerance)) &&
+        _inside(text.rect, _visible(paragraph, text.rect, viewports: false).$1);
+    if (viewport != null && (atFold || shown.width <= 0 || shown.height <= 0)) {
       final element = find
-          .byElementPredicate((e) => e.renderObject == paragraph)
+          .byElementPredicate(
+            (e) => e.renderObject == paragraph,
+            skipOffstage: false,
+          )
           .evaluate()
           .first;
       canScroll =
@@ -312,9 +348,6 @@ List<String> layoutProblems(WidgetTester tester) {
       mirror: widget.mirror,
       front: widget.front,
     );
-    final welcome =
-        widget.layout == SceneWaveLayout.welcome ||
-        widget.layout == SceneWaveLayout.welcomePortrait;
     for (var i = 0; i < shapes.length; i++) {
       if (!shapes[i].solid) continue;
       obstacles.add(
@@ -322,8 +355,33 @@ List<String> layoutProblems(WidgetTester tester) {
           'wave ${widget.layout.name}${widget.front ? ' front' : ''} #$i',
           box,
           path: shapes[i].path.shift(origin),
-          background: !welcome && !widget.front,
+          background: !widget.front,
         ),
+      );
+    }
+  }
+
+  // The moving waves of the welcome screen, the picker and the portrait
+  // coming-soon page (BK-103), at the phase shown.
+  for (final element
+      in find
+          .byWidgetPredicate(
+            (w) => w is CustomPaint && w.painter is WelcomeWavesPainter,
+          )
+          .evaluate()) {
+    final paint = element.widget as CustomPaint;
+    final painter = paint.painter! as WelcomeWavesPainter;
+    final box = element.renderObject! as RenderBox;
+    if (!box.hasSize) continue;
+    final origin = box.localToGlobal(Offset.zero);
+    for (final (layer, path) in WelcomeWaves.paths(
+      box.size,
+      phase: painter.phase,
+      mirror: painter.mirror,
+      set: painter.set,
+    )) {
+      obstacles.add(
+        _Obstacle('wave ${layer.name}', box, path: path.shift(origin)),
       );
     }
   }
@@ -345,6 +403,9 @@ List<String> layoutProblems(WidgetTester tester) {
     }
   }
   for (final f in front) {
+    // Only the part left visible by clips and scroll views counts.
+    final shown = _visible(f.object, f.rect).$1;
+    if (shown.width <= _tolerance || shown.height <= _tolerance) continue;
     for (final o in obstacles) {
       if (o.textsOnly && !f.text) continue;
       if (o.background &&
@@ -353,8 +414,8 @@ List<String> layoutProblems(WidgetTester tester) {
         continue;
       }
       final hit = o.path != null
-          ? _pathOverlaps(o.path!, f.rect)
-          : _overlaps(f.rect, o.rect!);
+          ? _pathOverlaps(o.path!, shown)
+          : _overlaps(shown, o.rect!);
       if (hit) problems.add('${f.name} ${_fmt(f.rect)} overlaps ${o.name}');
     }
   }

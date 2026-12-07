@@ -19,6 +19,7 @@ abstract final class BenaaFonts {
     'packages/$package/fonts/cairo/Cairo-Regular.ttf',
     'packages/$package/fonts/cairo/Cairo-SemiBold.ttf',
     'packages/$package/fonts/cairo/Cairo-Bold.ttf',
+    'packages/$package/fonts/cairo/Cairo-Black.ttf',
   ];
 
   /// Bundled weights. Other weights are synthesised by the engine and
@@ -26,13 +27,19 @@ abstract final class BenaaFonts {
   static const FontWeight regular = FontWeight.w400;
   static const FontWeight semiBold = FontWeight.w600;
   static const FontWeight bold = FontWeight.w700;
+
+  /// Heaviest bundled weight (Cairo Black, instanced at wght 900 from the
+  /// same variable font). Only for big display titles (BK-103 picker
+  /// title, user review 2026-12-07: "più bold").
+  static const FontWeight black = FontWeight.w900;
 }
 
 /// Type scale in logical pixels (font size / weight), one scale for Arabic
 /// and English. [Suggestion – pending BK-019 approval]
 ///
 /// Sizes are the Material 3 defaults, so existing layouts keep their
-/// metrics; weights are limited to the bundled 400 / 600 / 700. Cairo has
+/// metrics; text styles use the bundled 400 / 600 / 700 (900 only for big
+/// display titles, [BenaaFonts.black]). Cairo has
 /// tall Arabic ascenders and descenders, so the line height comes from the
 /// font (no fixed `height`), which keeps diacritics unclipped.
 abstract final class BenaaTypeScale {

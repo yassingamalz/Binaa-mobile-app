@@ -1,9 +1,13 @@
 /// Routing with go_router (BK-037, D39; docs/12-architecture.md §6.3).
 ///
 /// Route names are the screen IDs of docs/07-sitemap.md §2. Only screens
-/// that exist are registered: A02 welcome, C01 child home, C02 skills
-/// world. Child routes exist only while the Skill Building module flag is
-/// on. Unknown locations show the calm error screen.
+/// that exist are registered: A01 splash (initial location, BK-102), A02
+/// welcome, A04 picker (BK-103), A-COMING (portrait coming-soon page of
+/// the picker cards without screens yet), C01 child home, C02 skills
+/// world, and C-COMING, the one generic coming-soon page (BK-101) shown for
+/// every child destination or tile not developed yet. Child routes exist
+/// only while the Skill Building module flag is on. Unknown locations show
+/// the calm error screen.
 library;
 
 import 'package:benaa_design_system/benaa_design_system.dart';
@@ -16,8 +20,13 @@ import '../../child/adult_gate_dialog.dart';
 import '../../child/child_home_screen.dart';
 import '../../child/child_nav_rail.dart';
 import '../../child/child_shell.dart';
+import '../../child/coming_soon_screen.dart';
 import '../../child/skills_world_screen.dart';
+import '../../common/feedback.dart';
 import '../../common/states/benaa_state_view.dart';
+import '../../picker/picker_screen.dart';
+import '../../picker/portrait_coming_soon_screen.dart';
+import '../../splash/splash_screen.dart';
 import '../../welcome/welcome_screen.dart';
 import '../config/app_config.dart';
 import '../logging/benaa_logger.dart';
@@ -26,14 +35,31 @@ import '../providers.dart';
 /// A route of the app: sitemap screen ID (used as the go_router name) and
 /// path.
 enum AppRoute {
-  /// A02 – Welcome (free orientation).
+  /// A01 – Splash (BK-102): first screen, portrait on phones (D53); opens
+  /// A02 when the loading bar is full.
+  splash('A01', '/splash'),
+
+  /// A02 – Welcome (portrait on phones, D53); "start now" opens A04.
   welcome('A02', '/welcome'),
+
+  /// A04 – Picker (BK-103): Skill Building, Parent, Specialist cards;
+  /// portrait on phones (D53).
+  picker('A04', '/picker'),
+
+  /// A-COMING – portrait coming-soon page for the picker cards whose area
+  /// does not exist yet (parent, specialist). Query parameter
+  /// [pickerAreaParameter]: the card that opened it.
+  pickerComingSoon('A-COMING', '/coming-soon'),
 
   /// C01 – Child home (landscape, D8).
   childHome('C01', '/child/:childRef/home'),
 
   /// C02 – Skills world (landscape, D8).
-  skillsWorld('C02', '/child/:childRef/skills');
+  skillsWorld('C02', '/child/:childRef/skills'),
+
+  /// C-COMING – generic coming-soon page inside the child shell (BK-101).
+  /// Query parameter [comingSoonFromParameter]: the rail item to highlight.
+  comingSoon('C-COMING', '/child/:childRef/coming-soon');
 
   const AppRoute(this.id, this.path);
 
@@ -53,10 +79,29 @@ enum AppRoute {
   }
 }
 
-/// Location shown at start-up. Overridden by tests.
-final initialLocationProvider = Provider<String>(
-  (ref) => AppRoute.welcome.path,
-);
+/// Query parameter of [AppRoute.pickerComingSoon]: name of the
+/// [PickerArea] whose card opened the page.
+const String pickerAreaParameter = 'area';
+
+/// Query parameter of [AppRoute.comingSoon]: name of the
+/// [ChildDestination] highlighted in the rail.
+const String comingSoonFromParameter = 'from';
+
+/// Rail item highlighted for the child route of [state].
+ChildDestination _railDestination(GoRouterState state) {
+  final name = state.topRoute?.name;
+  if (name == AppRoute.skillsWorld.id) return ChildDestination.skills;
+  if (name == AppRoute.comingSoon.id) {
+    final from = state.uri.queryParameters[comingSoonFromParameter];
+    for (final d in ChildDestination.values) {
+      if (d.name == from) return d;
+    }
+  }
+  return ChildDestination.home;
+}
+
+/// Location shown at start-up: the splash (BK-102). Overridden by tests.
+final initialLocationProvider = Provider<String>((ref) => AppRoute.splash.path);
 
 /// The app router (one per [ProviderScope]).
 final routerProvider = Provider<GoRouter>((ref) {
@@ -92,17 +137,57 @@ GoRouter createAppRouter({
     errorBuilder: (context, state) => const RouteErrorScreen(),
     routes: [
       GoRoute(
+        name: AppRoute.splash.id,
+        path: AppRoute.splash.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: SplashScreen(
+            // No session logic yet: always the welcome screen (docs/07).
+            onFinished: () => context.goNamed(AppRoute.welcome.id),
+          ),
+        ),
+      ),
+      GoRoute(
         name: AppRoute.welcome.id,
         path: AppRoute.welcome.path,
         pageBuilder: (context, state) => NoTransitionPage<void>(
           key: state.pageKey,
           child: WelcomeScreen(
-            onGetStarted: childMode
-                ? () => context.goNamed(
-                    AppRoute.childHome.id,
-                    pathParameters: {'childRef': childRef},
-                  )
-                : null,
+            onGetStarted: () => context.goNamed(AppRoute.picker.id),
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.picker.id,
+        path: AppRoute.picker.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: PickerScreen(
+            onBack: () => context.goNamed(AppRoute.welcome.id),
+            onSelected: (area) => switch (area) {
+              // Child mode turns phones to landscape (D53).
+              PickerArea.skillBuilding =>
+                childMode
+                    ? context.goNamed(
+                        AppRoute.childHome.id,
+                        pathParameters: {'childRef': childRef},
+                      )
+                    : showComingSoon(context),
+              PickerArea.parent || PickerArea.specialist => context.goNamed(
+                AppRoute.pickerComingSoon.id,
+                queryParameters: {pickerAreaParameter: area.name},
+              ),
+            },
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.pickerComingSoon.id,
+        path: AppRoute.pickerComingSoon.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: PortraitComingSoonScreen(
+            onBack: () => context.goNamed(AppRoute.picker.id),
           ),
         ),
       ),
@@ -110,15 +195,24 @@ GoRouter createAppRouter({
         ShellRoute(
           builder: (context, state, child) {
             final ref = state.pathParameters['childRef'] ?? childRef;
+            final top = state.topRoute?.name;
             return ChildShell(
-              destination: state.topRoute?.name == AppRoute.skillsWorld.id
-                  ? ChildDestination.skills
-                  : ChildDestination.home,
+              destination: _railDestination(state),
+              scene: top == AppRoute.skillsWorld.id
+                  ? ChildScene.skills
+                  : top == AppRoute.comingSoon.id
+                  ? ChildScene.comingSoon
+                  : ChildScene.home,
               onNavigate: (destination) => context.goNamed(
                 destination == ChildDestination.skills
                     ? AppRoute.skillsWorld.id
                     : AppRoute.childHome.id,
                 pathParameters: {'childRef': ref},
+              ),
+              onComingSoon: (highlight) => context.goNamed(
+                AppRoute.comingSoon.id,
+                pathParameters: {'childRef': ref},
+                queryParameters: {comingSoonFromParameter: highlight.name},
               ),
               child: child,
             );
@@ -142,6 +236,27 @@ GoRouter createAppRouter({
                   onSettings: () => showAdultGatePlaceholder(context),
                 ),
               ),
+            ),
+            GoRoute(
+              name: AppRoute.comingSoon.id,
+              path: AppRoute.comingSoon.path,
+              pageBuilder: (context, state) {
+                final ref = state.pathParameters['childRef'] ?? childRef;
+                return NoTransitionPage<void>(
+                  key: state.pageKey,
+                  child: ComingSoonScreen(
+                    compact: _compact(context),
+                    onBackHome: () => context.goNamed(
+                      AppRoute.childHome.id,
+                      pathParameters: {'childRef': ref},
+                    ),
+                    onExplore: () => context.goNamed(
+                      AppRoute.skillsWorld.id,
+                      pathParameters: {'childRef': ref},
+                    ),
+                  ),
+                );
+              },
             ),
           ],
         ),

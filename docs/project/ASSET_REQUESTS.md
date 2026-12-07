@@ -105,7 +105,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: tiles large and evenly spaced; little decoration; RTL; matches asset-style.md
 
 ### AR-012 – Welcome reference, simplified
-- For: BK-099 · Status: Requested (2026-12-06)
+- For: BK-099 · Status: Superseded by AR-015 (portrait welcome, D53)
 - Files needed: BK-099_03_welcome_reference.png (phone landscape), optional tablet version
 - Format: PNG or JPG, any size
 - Destination: design/references/BK-099/
@@ -114,3 +114,44 @@ Images and references the user provides. ChatGPT prompts start with the style bl
   Design the WELCOME screen of the same children's app, phone in LANDSCAPE (20:9), Arabic right-to-left layout. Only: a logo area (leave a plain rounded placeholder, do not draw a logo), one short tagline, ONE big rounded purple 'start' button, a small pill language switch (Arabic / English) in the top corner, and on the other side a calm illustration of the same boy (curly brown hair, mustard-yellow hoodie, blue trousers, purple backpack) waving. Lots of empty space, calm pale background, no extra text, no busy decorations. Full screen, no phone status bar."
 - Acceptance: one main action; language switch never overlaps other elements; RTL; matches asset-style.md
 
+
+### AR-013 – Coming-soon scene and laurel branches
+- For: BK-101 · Status: Received (2026-12-06), integrated in BK-101
+- Files: assets/illustrations/scenes/coming_soon_scene.png (transparent, 1448 × 1062); assets/illustrations/decor/laurel_left.png, laurel_right.png (white background removed and split by Claude Code from the delivered image)
+- Note: the scene has Arabic text «قريباً» on the sign and the logo on the flag (CLAUDE.md §7: no text inside images). In English the sign stays Arabic.
+- Optional follow-up [Suggestion] – same scene with an EMPTY sign, prompt (paste with the image attached):
+  "Same illustration, identical in every detail, but the wooden sign is blank: no letters, no text. Keep the transparent background."
+
+> AR-014 – AR-016 (D53: portrait on phone). Screen references, not app assets. Paste the prompt as is. Ask for **portrait 9:19.5 (phone)**. The style paragraph is the same as in AR-010. Text in the image is only a guide.
+
+### AR-014 – Splash screen reference (lively)
+- For: BK-102 · Status: Received 2026-12-07 (design/references/BK-102/BK-102_01_splash_reference.png); used as the splash picture, cropped above the bar (assets/illustrations/scenes/splash_scene.png)
+- Files needed: BK-102_01_splash_reference.png
+- Destination: design/references/BK-102/
+- ChatGPT prompt (paste as is):
+  "<same Style paragraph as AR-010>
+  Design the SPLASH screen of the same children's app 'Benaa', phone in PORTRAIT (9:19.5). Lively and playful but in the app style: light blush-to-lilac gradient background, soft purple–magenta and orange waves in the corners, a large plain rounded area in the centre for the logo (do not draw a logo, leave it empty), a few soft clouds, stars and plants around, the cheerful boy (curly brown hair, mustard-yellow hoodie, blue trousers, purple backpack) jumping happily near the bottom, a small soft loading indicator. No text, no letters. Full screen, no phone status bar."
+- Acceptance: lively, brand colours, empty logo area, matches docs/21
+
+### AR-015 – Welcome reference, portrait
+- For: BK-103 · Status: Received 2026-12-07 (BK-103_01 full screen, BK-103_01b background without text); scene cropped to assets/illustrations/scenes/welcome_portrait_scene.png · Replaces AR-012 (landscape)
+- Files needed: BK-103_01_welcome_portrait_reference.png
+- Destination: design/references/BK-103/
+- ChatGPT prompt (paste as is; attach BK-032_01_welcome_reference.png as style reference):
+  "<same Style paragraph as AR-010>
+  Redesign the attached WELCOME screen for a phone in PORTRAIT (9:19.5), same style, colours and characters, Arabic right-to-left. From top to bottom: a plain rounded logo area (do not draw a logo), a short title and subtitle area, the illustration of the boy building blocks with the friendly specialist in a purple hijab, page dots, one big purple pill button 'start now', one white outlined pill button 'sign in', a small pill language switch in the top corner. Corner waves purple–magenta and orange. Playful and lively but not crowded. Full screen, no phone status bar."
+- Acceptance: same style as BK-032_01; portrait; RTL
+
+### AR-016 – Picker reference, portrait (Skill Building / Parent)
+- For: BK-103 · Status: Received 2026-12-07 (BK-103_02 full screen, BK-103_02b without text); card pictures cropped to assets/illustrations/scenes/picker_card_skills.png and picker_card_parent.png
+- Files needed: BK-103_02_picker_portrait_reference.png
+- Destination: design/references/BK-103/
+- ChatGPT prompt (paste as is; attach BK-032_02_role_selection_reference.png as style reference):
+  "<same Style paragraph as AR-010>
+  Redesign the attached ROLE SELECTION screen for a phone in PORTRAIT (9:19.5), same style, Arabic right-to-left. Only TWO big rounded cards, one above the other: card 1 'Skill Building' with the cheerful boy and a few glossy toy icons (blocks, puzzle piece, star); card 2 'Parent' with the friendly father with a short beard and grey sweater and the mother with a purple hijab. Logo area at the top (plain, do not draw a logo), short title, a back button. Corner waves purple–magenta and orange, light blush background. Playful and lively, large touch areas. Full screen, no phone status bar."
+- Acceptance: two cards only (D54); portrait; RTL
+
+### AR-017 – Specialist card picture and specialist character
+- For: BK-103 (A04 third card «الأخصائي»), later S01 · Status: Received 2026-12-07
+- Files: design/references/BK-103/BK-103_03_specialist_card_reference.png → cropped to assets/illustrations/scenes/picker_card_specialist.png; transparent character → assets/illustrations/characters/specialist_desk.png
+- Also received: BK-103_02c_picker_portrait_background_no_waves.png (picker background without waves)

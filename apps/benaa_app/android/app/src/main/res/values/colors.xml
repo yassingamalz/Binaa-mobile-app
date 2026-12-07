@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- BK-102: native launch screen background, close to the light lilac
+         sky of the splash reference (design/references/BK-102). Same value
+         as BenaaSplashPalette.standard.skyMiddle in packages/design_system. -->
+    <color name="splash_background">#F3E3FC</color>
+</resources>

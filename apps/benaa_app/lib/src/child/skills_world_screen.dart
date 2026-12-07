@@ -4,10 +4,11 @@ import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../common/feedback.dart';
 import '../common/illustrations.dart';
 import '../common/painted_decor.dart';
 import '../demo/demo_child_profile.dart';
+import 'child_nav_rail.dart';
+import 'child_shell.dart';
 import 'child_widgets.dart';
 import 'skill_world.dart';
 
@@ -169,7 +170,7 @@ class _Metrics {
 
   double get tileGap => wide ? 14 * scale : BenaaSpacing.sm;
 
-  double get chipWidth => wide ? 250 * scale : 188;
+  double get chipWidth => wide ? 250 * scale : 176;
   double get chipAvatar => wide ? 88 * scale : 56;
   double get gearSize =>
       math.max(wide ? 56 * scale : 0, BenaaSizes.minTouchTarget);
@@ -525,7 +526,10 @@ class _WorldTile extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             key: Key('world_${world.name}'),
-            onTap: () => showComingSoon(context),
+            onTap: () => ChildShell.openComingSoon(
+              context,
+              highlight: ChildDestination.skills,
+            ),
             child: Ink(
               decoration: standard
                   ? BoxDecoration(

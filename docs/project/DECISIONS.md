@@ -133,6 +133,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision: "Giochi orizzontali, resto libero (Recommended)" – option A
 - Date decided: 2026-12-06
 - Impact: golden test device matrix, all UI items
+- Update 2026-12-06: for phones the entry flow is portrait and landscape starts only inside Skill Building – see D53.
 
 ### D9 – App and module name
 - Status: Decided
@@ -530,3 +531,49 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision: "A: per fasi (Recommended)" – option A
 - Date decided: 2026-12-06
 - Impact: PLAN.md, batches 06+
+
+### D53 – Orientation: portrait entry, landscape only inside Skill Building (updates D8 for phones)
+- Status: Decided
+- Question: Should the app go to landscape as soon as the child starts, or only when entering the games module?
+- Options: A) Phone portrait for splash, welcome, picker and parent area; landscape only inside the Skill Building module; tablet free outside the module  B) Also tablet portrait outside the module
+- Claude recommendation [Suggestion]: A.
+- User decision (2026-12-06, original message): "Il fatto che quando si iniziano i giochi si passa subito allo schermata orizzontale, secondo me è sbagliato. Il verticale deve entrare, start now, come abbiamo fatto, e lì ci sono le diverse schermate. [...] Lì si inizia solo a ruotare la schermata."
+- User decision (follow-up question): "Sì, così (Recommended)" – option A
+- Date decided: 2026-12-06
+- Impact: docs/21, docs/22, BK-103, all entry screens; D8 stays valid for the games module
+
+### D54 – Tiles of the portrait picker (A04)
+- Status: Decided
+- Question: Names of the tiles after "ابدأ الآن".
+- Options: games module: تنمية المهارات / عالم المهارات / ألعابي · parents: ولي الأمر / أولياء الأمور / عائلتي
+- Claude recommendation [Suggestion]: عالم المهارات; parents: none.
+- User decision: games module "تنمية المهارات / Skill Building"; parents "ولي الأمر / Parent"
+- Date decided: 2026-12-06
+- Impact: A04, BK-103, ARB
+
+### D55 – How much to redo per screen ("da zero")
+- Status: Decided
+- Question: Redo only the graphics (keep routes, tokens, l10n, tests) or also the screen structure?
+- Options: A) Only graphics  B) Also structure
+- Claude recommendation [Suggestion]: A.
+- User decision: "Dipende dalla scteen che facciamo e la logica"
+- Date decided: 2026-12-06
+- Impact: decided per screen in its backlog item (docs/21 §4)
+
+### D56 – Picker (A04): tap on the card enters, no «متابعة» button
+- Status: Decided
+- Question: In the portrait picker, select a card and confirm with «متابعة» (as in the reference), or enter directly by tapping the card?
+- Options: A) Select + «متابعة»  B) Tap enters, no «متابعة»
+- Claude recommendation [Suggestion]: B.
+- User decision (2026-12-07, original message): "Secondo me non serve mutabà. Poi tra l'altro non so se qua ci saranno altri moduli che dobbiamo vedere adesso."
+- Date decided: 2026-12-07
+- Impact: BK-103 (A04); the list of cards must accept more modules later (D10)
+
+### D57 – Third card «الأخصائي / Specialist» in the picker (A04)
+- Status: Decided
+- Question: Add the specialist as a third card under «تنمية المهارات» and «ولي الأمر»?
+- Options: A) Yes, third card (opens «قريبًا» until S01 exists)  B) Later
+- Claude recommendation [Suggestion]: A.
+- User decision (2026-12-07): sent the specialist pictures (AR-017), then "Sì, terza card (Recommended)"
+- Date decided: 2026-12-07
+- Impact: BK-103 (A04), S01 later

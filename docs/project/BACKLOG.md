@@ -1134,3 +1134,63 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Regenerate from the vector logo when AR-001 arrives
   - [ ] Checked on a phone by the user
 - Depends on: D36, AR-001
+
+### BK-101 – Child rail in the new style + one reusable "coming soon" page
+- Phase: P0 · Batch: phone test 2026-12-06 · Status: Changes requested (2026-12-06): screens must match the reference; paused until new references
+- Visual: yes
+- Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
+- Story: As a child, I want a clear side menu and a friendly page when a part is not ready, so that I always know where I am and how to go back.
+- Origin: user 2026-12-06 (verbatim): "Per il navbar utilizzi questo stile qua, per gli elementi utilizzi quelli che avevi già tu, non fare una precisa per coming soon, tanto sarà quello che sarà inserito da diverse parti che non sono sviluppati." Reference: design/references/BK-101/BK-101_01_rail_and_coming_soon_reference.png
+- Acceptance criteria:
+  - [ ] Rail as in the reference: white rounded panel at the start edge (right in Arabic, D46), logo on top, icon + label per item, selected item = filled purple rounded pill with white icon and label
+  - [ ] No "coming soon" item in the rail; the existing 6 destinations stay
+  - [ ] One generic coming-soon page (C-COMING) shown for every destination or tile not yet developed (progress, achievements, rewards, tiles, "see all"), instead of the snackbar
+  - [ ] Built only with existing assets (boy illustrations, icons, decorations); no new art
+  - [ ] No percentage (D23); text from ARB ar/en; tokens only; low-stimulation and high-contrast modes
+  - [ ] BK-095 layout checks pass; goldens on the 5 devices, ar/en, plus compare image with the reference
+- Depends on: BK-095, BK-098
+
+### BK-102 – Lively splash screen (A01)
+- Phase: P0 · Batch: TBD · Status: Awaiting visual approval (final approval on the phone)
+- User instruction 2026-12-07 (verbatim): "Se non ci fa perdere stile dell'app, secondo me possiamo già utilizzare la foto com'è, facendo solo che la barra sotto si riempie. Le parti sotto, quelle della parte verbal, giallo eccetera, possono essere anche come delle onde che anche loro stanno riempiendo all'inizio del splash screen. Non riempiendo, stanno muovendo come waves."
+- Visual: yes
+- Labels: phase:0, type:feature, area:shared, area:design, lang:ar, lang:en
+- Story: As a user, I want a lively Benaa splash when the app opens, so that the app feels friendly from the first second.
+- Origin: user 2026-12-06 (verbatim): "Dobbiamo tornare anche un attimo indietro per fare lo splash screen, che deve essere anche essa vivace."
+- Acceptance criteria:
+  - [ ] Native launch screen (Android, iOS) with the brand background colour only, no logo (user 2026-12-07), then a Flutter splash matching the AR-014 reference, portrait on phone (D53)
+  - [ ] Short, calm animation [Suggestion]; respects low-stimulation (no animation) and high contrast
+  - [ ] Goes to A02 (no session) as in docs/07
+  - [ ] Screenshots + compare; final approval on the phone
+- Update 2026-12-07, user (verbatim): "appena si apre l'applicativo si vede il logo dell'applicativo per un secondo come splash screen. Questo è sbagliato. Toglilo. [...] questa qua è la schermata che abbiamo utilizzato come splash screen senza il logo, così metti tu il logo per non avere un logo sfocato. Metti il logo che abbiamo nelle stesse dimensioni che avevamo prima e sempre avendo il wave sotto" → native launch screen without logo (also Android 12+ system splash); picture without logo (BK-102_02); provisional logo file drawn at the same place and size.
+- Approach (D55): new screen
+- Depends on: AR-014, docs/21
+
+### BK-103 – Portrait entry: welcome (A02) and picker (A04), rotation only on entering Skill Building
+- Review 2026-12-07, user (verbatim): "le nostre schermate sembrano che hanno tanta negative spaces. Il dimensionamento deve allargare un attimo le nostre cose. Poi il pulsante d'inglese è molto brutto. [...] il logo deve andare un attimo verso il su. Il logo e il font devono essere ancora più grandi [...] il camera e i pulsanti di iniziare ora e fare il login devono andare verso il basso un po' e devono anche essi essere un po' più grandi, anche del font non sono ben centralizzati. Idea, dobbiamo avere pulsanti che vanno con il resto dell'app, non proprio del riferimento. [...] nel secondo stessa cosa, cioè hai tolto il background che ti avevo passato, che era molto figo. Il logo deve essere ancora più grande in alto. Il font dove vuoi andare deve essere più bold. Le card [...] possono essere [...] scorrevole, quindi da fare swapping."
+- Rework 1 delivered 2026-12-07 (commit a4fff58, APK 8): screen filled (R6), app buttons (R7), EN square button, picker background back, cards in a carousel with dots.
+- Picker cards, user answer 2026-12-07 (verbatim): "Card larghe come reference (Recommended)" – wide card as in the reference, title on the empty side of the picture, no stretched sky; carousel with dots kept; cards bigger to fill the screen (R6).
+- Correction 2026-12-07, user (verbatim): "No, le card devono essere le due che erano nel riferimento, poi si scorre verso destra o sinistra, swap, e si trova l'altra, e poi uno spazio sotto per un'altra card." Confirmed layout (answer "Sì, così"): page 1 = the two reference cards stacked («تنمية المهارات», «ولي الأمر»), wide as in the reference; swipe → page 2 = «الأخصائي» on top and free space below for a future card; page dots.
+- Phase: P0 · Batch: TBD · Status: Awaiting visual approval (final approval on the phone, APK 9) – rework 2 done 2026-12-07: page 1 = two reference cards, page 2 = «الأخصائي» + free slot – A02 welcome and A04 picker built; «ولي الأمر» and «الأخصائي» open the portrait coming-soon page (A-COMING)
+- User instruction 2026-12-07 (verbatim): "Vai, procedi. Le parti sopra e sotto come sempre sono di wave che devono muoversi leggermente."
+- Approach A02 (D55): new portrait structure (the landscape layout of BK-095 does not fit); routes, tokens, l10n kept
+- Visual: yes
+- Labels: phase:0, type:feature, area:shared, area:child, area:parent, lang:ar, lang:en
+- Story: As a child or parent, I want to enter the app in portrait and choose Skill Building or Parent, so that the phone rotates only when the games start.
+- Origin: user 2026-12-06 (D53, D54).
+- Acceptance criteria:
+  - [ ] A02 welcome in portrait on phone matching AR-015; "ابدأ الآن" → A04
+  - [ ] A04 in portrait with tiles «تنمية المهارات / Skill Building» and «ولي الأمر / Parent» (D54), matching AR-016
+  - [ ] «تنمية المهارات» → rotation to landscape and C01; «ولي الأمر» → parent area placeholder (portrait)
+  - [ ] Tablet free outside the module (D53)
+  - [ ] Screenshots + compare; final approval on the phone
+- Approach (D55): to decide at the start of the item
+- Depends on: AR-015, AR-016, D53, D54, BK-102
+
+### BK-104 – Screen guidelines and screen inventory
+- Phase: P0 · Batch: phone test 2026-12-06 · Status: Done (docs/21, docs/22) – to review by the user
+- Visual: no
+- Labels: phase:0, type:docs, area:design
+- Story: As the product owner, I want written rules and a list of all screens, so that every screen follows the same style and nothing is forgotten.
+- Origin: user 2026-12-06 (verbatim): "dobbiamo definire delle regole generali per le schermate [...] adesso definiamo anche tutte le schermate che dobbiamo fare, e queste decisioni, queste informazioni le dobbiamo mettere anche sul repository, dobbiamo seguire da lì."
+- Depends on: D53, D54, D55

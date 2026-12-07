@@ -1,5 +1,6 @@
 // Golden screenshots of BK-095 (CLAUDE.md section 6), replacing BK-034:
-// - welcome: 2 languages x 5 devices x 2 orientations = 20 (free, D8)
+// - the welcome goldens moved to bk103_golden_test.dart (portrait rebuild,
+//   BK-103)
 // - child_home, skills_world: 2 languages x 5 devices x landscape = 20 (D8)
 // - child_home in low-stimulation and high-contrast mode: ipad11 landscape,
 //   2 languages = 4
@@ -17,7 +18,6 @@ void main() {
   setUpAll(loadTestFonts);
 
   const screens = {
-    'welcome': BenaaStartScreen.welcome,
     'child_home': BenaaStartScreen.childHome,
     'skills_world': BenaaStartScreen.skillsWorld,
   };
@@ -46,9 +46,7 @@ void main() {
   }
 
   for (final MapEntry(key: screen, value: startScreen) in screens.entries) {
-    final orientations = startScreen == BenaaStartScreen.welcome
-        ? Orientation.values
-        : const [Orientation.landscape];
+    const orientations = [Orientation.landscape];
     for (final languageCode in ['ar', 'en']) {
       for (final device in testDevices) {
         for (final orientation in orientations) {

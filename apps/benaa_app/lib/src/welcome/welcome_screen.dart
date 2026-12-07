@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../common/benaa_logo.dart';
@@ -9,36 +10,83 @@ import '../common/feedback.dart';
 import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
 import '../common/language_switch.dart';
-import '../common/scene_waves.dart';
+import '../common/orientation_lock.dart';
+import '../common/secondary_button.dart';
+import 'welcome_waves.dart';
 
-/// Welcome screen (reference BK-032_01). Free orientation (D8).
+/// Welcome screen A02 (BK-103, reference BK-103_01 in portrait).
 ///
-/// Landscape: the hero scene fills the end side (left in Arabic, as in the
-/// reference) and fades out towards the text column, which it never
-/// enters; the app's waves are painted over the hero corners (D38).
-/// Portrait: language bar on top, then the hero, then text and buttons.
-/// English mirrors the composition (hero on the right, scene flipped so the
-/// child stays on the outer side).
+/// Top to bottom as in the reference: logo, centre line, tagline, page
+/// dots, the painted scene (boy and specialist at the table), the big
+/// title, the subtitle, the purple "start now" pill and the outlined
+/// "sign in" pill. The soft blush / lilac background, the purple, magenta
+/// and orange wave in the top corner and the purple / orange wave band at
+/// the bottom are painted in code and move gently (still in
+/// low-stimulation mode and with the OS "reduce motion" setting).
 ///
-/// BK-095: the language switch sits in the top start corner, inside the
-/// safe area, on the text side (away from the hero and the big corner
-/// wave); space is reserved for it so it never covers the hero, the logo,
-/// a wave or text.
-class WelcomeScreen extends StatelessWidget {
+/// Arabic: corner wave top left, language pill top right. English mirrors
+/// the whole layout (D46); the scene is never flipped (the logo on the
+/// specialist's coat).
+///
+/// Phones: portrait only while the welcome screen is shown (D53); tablets
+/// are free and use two columns in landscape (texts on the start side,
+/// scene on the other, like BK-032_01).
+class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key, this.onGetStarted});
 
-  /// Opens child mode (route C01). Null when the Skill Building module is
-  /// switched off in this build: the button then says "coming soon".
+  /// Opens the picker A04 (BK-103). Null: the button says "coming soon".
   final VoidCallback? onGetStarted;
 
-  static const int _pageCount = 3;
+  static const int pageCount = 3;
 
-  void _getStarted(BuildContext context) {
-    final open = onGetStarted;
+  @override
+  State<WelcomeScreen> createState() => _WelcomeScreenState();
+}
+
+class _WelcomeScreenState extends State<WelcomeScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _waves = AnimationController(
+    vsync: this,
+    duration: WelcomeWaves.period,
+  );
+  Object? _portraitLock;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_portraitLock == null &&
+        MediaQuery.sizeOf(context).shortestSide < BenaaBreakpoints.medium) {
+      // Phones: portrait on the welcome screen (D53). Tablets stay free.
+      _portraitLock = OrientationLock.request(OrientationLock.portrait);
+    }
+    final moving =
+        BenaaTokens.of(context).idleAnimations &&
+        !MediaQuery.disableAnimationsOf(context);
+    if (moving && !_waves.isAnimating) {
+      _waves.repeat();
+    } else if (!moving && _waves.isAnimating) {
+      _waves
+        ..stop()
+        ..value = 0;
+    }
+  }
+
+  @override
+  void dispose() {
+    _waves.dispose();
+    final lock = _portraitLock;
+    // Free again, unless the next screen (child mode) already asked for
+    // its own orientation.
+    if (lock != null) OrientationLock.release(lock);
+    super.dispose();
+  }
+
+  void _getStarted() {
+    final open = widget.onGetStarted;
     open == null ? showComingSoon(context) : open();
   }
 
-  void _signIn(BuildContext context) {
+  void _signIn() {
     final l10n = AppLocalizations.of(context);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -48,511 +96,994 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tokens = BenaaTokens.of(context);
+    final palette = BenaaWelcomePalette.of(tokens);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Scaffold(
       key: const Key('welcomeScreen'),
-      backgroundColor: tokens.surface,
-      body: DecoratedBox(
-        decoration: BoxDecoration(gradient: tokens.backgroundGradient),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final size = constraints.biggest;
-            final padding = MediaQuery.paddingOf(context);
-            final landscape = size.width > size.height;
-            final usableHeight = size.height - padding.vertical;
-            final short = landscape && usableHeight < 500;
-            final scale = landscape
-                ? math
-                      .min(size.width / 1194, usableHeight / 760)
-                      .clamp(0.45, 1.3)
-                : math
-                      .min(size.width / 560, usableHeight / 1100)
-                      .clamp(0.6, 1.2);
-            final content = _WelcomeContent(
-              scale: scale,
-              short: short,
-              onGetStarted: () => _getStarted(context),
-              onSignIn: () => _signIn(context),
-            );
-            return landscape
-                ? _LandscapeLayout(size: size, content: content, short: short)
-                : _PortraitLayout(size: size, content: content);
-          },
-        ),
+      backgroundColor: palette.backgroundCenter,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final size = constraints.biggest;
+          if (size.isEmpty) return const SizedBox.shrink();
+          final actions = _Actions(
+            onGetStarted: _getStarted,
+            onSignIn: _signIn,
+          );
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  // Lilac on the corner-wave side, blush in the middle.
+                  gradient: LinearGradient(
+                    begin: rtl ? Alignment.centerLeft : Alignment.centerRight,
+                    end: rtl ? Alignment.centerRight : Alignment.centerLeft,
+                    colors: [
+                      palette.backgroundEdge,
+                      palette.backgroundCenter,
+                      palette.backgroundCenter,
+                      palette.backgroundEdgeOpposite,
+                    ],
+                    stops: const [0, 0.35, 0.7, 1],
+                  ),
+                ),
+              ),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: AnimatedBuilder(
+                    animation: _waves,
+                    builder: (context, _) => CustomPaint(
+                      key: const Key('welcomeWaves'),
+                      painter: WelcomeWavesPainter(
+                        palette: palette,
+                        phase: _waves.value * 2 * math.pi,
+                        mirror: !rtl,
+                        outlineWidth: tokens.outlineWidth,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              if (size.width > size.height)
+                _LandscapeLayout(size: size, actions: actions)
+              else
+                _PortraitLayout(size: size, actions: actions),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-/// Hero scene that fades out towards [fadeTowards] (the text side).
-class _Hero extends StatelessWidget {
-  const _Hero({
-    required this.alignment,
-    required this.fadeTowards,
-    required this.fadeStart,
+/// Callbacks of the two buttons.
+class _Actions {
+  const _Actions({required this.onGetStarted, required this.onSignIn});
+
+  final VoidCallback onGetStarted;
+  final VoidCallback onSignIn;
+}
+
+/// Sizes of the reference (BK-103_01, 864 × 1536 px), multiplied by the
+/// one screen scale [s] (screen dp per reference px). Only the touch
+/// targets have a minimum (48 dp). Used as is in landscape (tablets).
+///
+/// Portrait uses [_Metrics.portrait]: the user review of 2026-12-07 (rule
+/// R6, "il dimensionamento deve allargare un attimo le nostre cose")
+/// enlarges the reference sizes – logo × 1.28, centre line and tagline
+/// × 1.18, title × 1.13, subtitle × 1.12, buttons taller and wider with
+/// bigger labels – and the free height is shared out between the groups
+/// ([_PortraitPlan]).
+class _Metrics {
+  const _Metrics(this.s) : _portrait = false;
+
+  const _Metrics.portrait(this.s) : _portrait = true;
+
+  final double s;
+  final bool _portrait;
+
+  /// Width of the reference.
+  static const double referenceWidth = 864;
+
+  /// Height of the reference.
+  static const double referenceHeight = 1536;
+
+  /// Height of the text column without the scene (landscape).
+  static const double columnHeight = 980;
+
+  // Reference measurements (px of BK-103_01, 864 × 1536): logo visible
+  // 45–292, centre line glyphs 300–349 (468 wide), tagline 360–394, dots
+  // 427–446 (19 px), scene 367–992, title glyphs 993–1045 (482 wide),
+  // subtitle 1081–1169 (499 wide), "start now" 140–723 × 1213–1313,
+  // "sign in" 137–725 × 1339–1421. Font sizes and the gaps between the
+  // text boxes were fitted so the glyphs land on these measurements.
+  double _grow(double portraitFactor) => _portrait ? portraitFactor : 1;
+
+  double get topGap => 24 * s;
+  double get logoTop => 35 * s;
+  double get logoHeight => math.max(267 * s * _grow(1.28), 96);
+  double get afterLogo => _portrait ? 6 * s : 13 * s;
+  double get centerLineSize => 34 * s * _grow(1.18);
+  double get afterCenterLine => 14 * s;
+  double get taglineSize => 25 * s * _grow(1.18);
+  double get beforeDots => _portrait ? 30 * s : 44 * s;
+  double get dotSize => 19 * s * _grow(1.1);
+  double get dotGap => 8 * s;
+  double get afterScene => 3 * s;
+  double get titleSize => 62.8 * s * _grow(1.13);
+  double get afterTitle => 14 * s;
+  double get subtitleSize => 45 * s * _grow(1.12);
+  double get beforeButtons => 36 * s;
+  double get buttonWidth => _portrait ? 743 * s : 585 * s;
+
+  /// Both pills have the same height and label (rule R7).
+  double get buttonHeight => _portrait
+      ? math.max(132 * s, BenaaSizes.buttonHeight)
+      : math.max(100 * s, BenaaSizes.minTouchTarget);
+  double get buttonLabelSize => _portrait ? 44 * s : 36 * s;
+  double get betweenButtons =>
+      _portrait ? math.max(30 * s, BenaaSpacing.sm) : math.max(21 * s, 8);
+
+  /// Scene top above the tagline top in the reference (px).
+  double get sceneLead => 7 * s;
+}
+
+/// Part of the logo box below the visible logo (transparent margin and
+/// the thin tail of the letters).
+const double _logoBottomMargin = 0.08;
+
+/// Tablets get the larger language button.
+bool _largeButton(Size size) => size.shortestSide >= BenaaBreakpoints.medium;
+
+/// Largest empty band between two groups, as a share of the screen height
+/// (rule R6).
+const double _maxBand = 0.06;
+
+/// How much taller than its own aspect the scene may get (it then covers
+/// its box and loses a little at the sides; the characters stay whole).
+const double _sceneGrowth = 0.15;
+
+/// Vertical plan of the portrait layout: the sizes of the groups at the
+/// current text scale and the gaps between them. The free height first
+/// makes the scene taller (up to [_sceneGrowth]), then goes to the gaps,
+/// each at most [_maxBand] of the screen height; what is left goes above
+/// the logo and below the buttons.
+class _PortraitPlan {
+  _PortraitPlan({
+    required this.m,
+    required this.sceneTop,
+    required this.sceneHeight,
+    required this.gaps,
+    required this.fits,
   });
 
-  final Alignment alignment;
+  factory _PortraitPlan.of(
+    BuildContext context, {
+    required _Metrics m,
+    required double contentWidth,
+    required double available,
+    required double screenHeight,
+  }) {
+    final textWidth = contentWidth - 2 * BenaaSpacing.md;
+    double measure(String text, TextStyle? style, double width) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textAlign: TextAlign.center,
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout(maxWidth: width);
+      final height = painter.height;
+      painter.dispose();
+      return height;
+    }
 
-  /// Edge that fades to transparent.
-  final AxisDirection fadeTowards;
+    final l10n = AppLocalizations.of(context);
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final logo = m.logoHeight * (1 - _logoBottomMargin);
+    final centerLine = measure(
+      l10n.welcomeCenterLine,
+      _centerLineStyle(context, m),
+      textWidth,
+    );
+    final tagline = measure(
+      l10n.welcomeTagline,
+      _taglineStyle(context, m),
+      textWidth,
+    );
+    final title = measure(
+      l10n.welcomeTitle,
+      _titleStyle(context, m),
+      textWidth,
+    );
+    final subtitle = measure(
+      l10n.welcomeSubtitle,
+      _subtitleStyle(context, m),
+      _subtitleWidth(m, textWidth, arabic: arabic),
+    );
+    final buttonLabel = measure(
+      l10n.welcomeGetStarted,
+      _buttonStyle(context, m),
+      double.infinity,
+    );
+    final button = math.max(m.buttonHeight, buttonLabel + 2 * BenaaSpacing.xs);
+    final buttons = 2 * button + m.betweenButtons;
+    final textBlock = tagline + m.beforeDots + m.dotSize;
+    final baseScene = contentWidth / _sceneAspect;
 
-  /// Share of the size that stays fully opaque.
-  final double fadeStart;
+    // Base gaps: logo | centre line | scene block | title | subtitle |
+    // buttons | bottom.
+    final gaps = [m.afterLogo, 6 * m.s, 0.0, m.afterTitle, 28 * m.s, 0.0];
+    double blockHeight(double sceneHeight) {
+      final top = _SceneBlock.sceneTopFor(m, textBlock, sceneHeight);
+      return top + sceneHeight * (1 - _SceneBlock.bottomOverlap);
+    }
 
-  @override
-  Widget build(BuildContext context) {
-    final (begin, end) = switch (fadeTowards) {
-      AxisDirection.right => (Alignment.centerLeft, Alignment.centerRight),
-      AxisDirection.left => (Alignment.centerRight, Alignment.centerLeft),
-      AxisDirection.down => (Alignment.topCenter, Alignment.bottomCenter),
-      AxisDirection.up => (Alignment.bottomCenter, Alignment.topCenter),
-    };
-    // Alpha mask: only the opacity of the colours matters.
-    final mask = BenaaTokens.of(context).ink;
-    return ShaderMask(
-      blendMode: BlendMode.dstIn,
-      shaderCallback: (bounds) => LinearGradient(
-        begin: begin,
-        end: end,
-        colors: [mask, mask, mask.withValues(alpha: 0)],
-        stops: [0, fadeStart, 1],
-      ).createShader(bounds),
-      child: BenaaIllustration(
-        key: const Key('deco_welcomeHero'),
-        BenaaIllustrations.welcomeHero,
-        width: double.infinity,
-        height: double.infinity,
-        fit: BoxFit.cover,
-        alignment: alignment,
-        // Child on the outer side in both languages.
-        mirrorInLtr: true,
-      ),
+    double used(double sceneHeight) =>
+        logo +
+        centerLine +
+        blockHeight(sceneHeight) +
+        title +
+        subtitle +
+        buttons +
+        gaps.fold(0.0, (a, b) => a + b);
+
+    // Two dp of safety for rounding in the text layout.
+    var free = available - used(baseScene) - 2;
+    if (free < 0) {
+      return _PortraitPlan(
+        m: m,
+        sceneTop: _SceneBlock.sceneTopFor(m, textBlock, baseScene),
+        sceneHeight: baseScene,
+        gaps: gaps,
+        fits: false,
+      );
+    }
+    // 1. A taller scene.
+    final grow = math.min(free, baseScene * _sceneGrowth);
+    final sceneHeight = baseScene + grow;
+    free = available - used(sceneHeight) - 2;
+    // 2. The gaps between the groups, each at most _maxBand of the height
+    //    (weights: scene and title get less, the buttons and the space
+    //    under them more, so they move down).
+    const weights = [0.6, 1.0, 0.6, 0.5, 1.2, 1.0];
+    final cap = screenHeight * _maxBand;
+    for (var round = 0; round < 4 && free > 0.5; round++) {
+      final open = [
+        for (var i = 0; i < gaps.length; i++)
+          if (gaps[i] < cap - 0.01) i,
+      ];
+      if (open.isEmpty) break;
+      final total = open.fold(0.0, (a, i) => a + weights[i]);
+      var given = 0.0;
+      for (final i in open) {
+        final add = math.min(free * weights[i] / total, cap - gaps[i]);
+        gaps[i] += add;
+        given += add;
+      }
+      free -= given;
+    }
+    return _PortraitPlan(
+      m: m,
+      sceneTop: _SceneBlock.sceneTopFor(m, textBlock, sceneHeight),
+      sceneHeight: sceneHeight,
+      gaps: gaps,
+      fits: true,
     );
   }
+
+  final _Metrics m;
+  final double sceneTop;
+  final double sceneHeight;
+
+  /// logo | centre line | scene block | title | subtitle | buttons | end.
+  final List<double> gaps;
+
+  /// False: the groups need more than the screen height (large text); the
+  /// page scrolls.
+  final bool fits;
 }
 
-/// Margin around the language switch (inside the safe area).
-const double _switchMargin = BenaaSpacing.md;
+/// Width / height of the welcome scene.
+double get _sceneAspect => BenaaIllustrations.welcomePortraitScene.aspectRatio;
 
-/// Tablets get the large language switch.
-bool _largeSwitch(Size size) => size.shortestSide >= BenaaBreakpoints.medium;
-
-/// Height reserved at the top of the safe area for the language switch.
-double _switchBand(Size size) =>
-    LanguageSwitch.heightFor(large: _largeSwitch(size)) + 2 * _switchMargin;
-
-/// Language switch in the top start corner of the safe area.
-class _LanguageCorner extends StatelessWidget {
-  const _LanguageCorner({required this.size});
+/// Portrait (phones, and tablets held upright): the reference order and
+/// proportions (R5) scaled by s = screen width / 864 on phones
+/// (s = min(width / 864, height / 1536) on tablets), enlarged and spread
+/// over the whole height (R6, [_PortraitPlan]): the logo just under the
+/// status bar, the scene and the buttons lower and bigger, the bottom wave
+/// band below the buttons. Scrolls only when the text is very large.
+class _PortraitLayout extends StatelessWidget {
+  const _PortraitLayout({required this.size, required this.actions});
 
   final Size size;
+  final _Actions actions;
 
   @override
   Widget build(BuildContext context) {
-    return PositionedDirectional(
-      start: 0,
-      top: 0,
-      child: SafeArea(
-        bottom: false,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.only(
-            start: _switchMargin + BenaaSpacing.xs,
-            top: _switchMargin,
-          ),
-          child: LanguageSwitch(large: _largeSwitch(size)),
-        ),
-      ),
-    );
-  }
-}
-
-class _LandscapeLayout extends StatelessWidget {
-  const _LandscapeLayout({
-    required this.size,
-    required this.content,
-    required this.short,
-  });
-
-  final Size size;
-  final Widget content;
-
-  /// Phones in landscape: compact text column.
-  final bool short;
-
-  @override
-  Widget build(BuildContext context) {
-    final rtl = Directionality.of(context) == TextDirection.rtl;
-    // The text column and the hero share the width without overlapping;
-    // the column keeps its share next to a notch.
     final padding = MediaQuery.paddingOf(context);
+    final width = size.width - padding.horizontal;
+    final phone = size.shortestSide < BenaaBreakpoints.medium;
+    var s = phone
+        ? width / _Metrics.referenceWidth
+        : math.min(
+            width / _Metrics.referenceWidth,
+            (size.height - padding.vertical) / _Metrics.referenceHeight,
+          );
+    late _Metrics m;
+    late double contentWidth;
+    late double top;
+    late double buttonWidth;
+    late double bottom;
+    late _PortraitPlan plan;
+    // Tablets: the enlarged groups must fit the height; the scale shrinks
+    // in small steps until they do (phones keep the width scale and scroll
+    // only with large text).
+    for (var step = 0; step < 8; step++) {
+      m = _Metrics.portrait(s);
+      contentWidth = math.min(width, _Metrics.referenceWidth * s * 1.1);
+      final logoWidth = m.logoHeight * benaaLogoAspectRatio;
+      final logoLeft = (size.width - logoWidth) / 2;
+      // The logo just under the status bar, clear of the corner wave.
+      top = math.max(
+        padding.top + BenaaSpacing.xxs,
+        WelcomeWaves.cornerDepth(size, logoLeft, logoLeft + logoWidth) +
+            BenaaSpacing.xs,
+      );
+      buttonWidth = math.min(m.buttonWidth, contentWidth - 2 * 16);
+      final buttonLeft = (size.width - buttonWidth) / 2;
+      bottom = math.max(
+        padding.bottom,
+        WelcomeWaves.bandHeight(size, buttonLeft, buttonLeft + buttonWidth) +
+            BenaaSpacing.xs,
+      );
+      plan = _PortraitPlan.of(
+        context,
+        m: m,
+        contentWidth: contentWidth,
+        available: size.height - top - bottom,
+        screenHeight: size.height,
+      );
+      if (phone || plan.fits) break;
+      s *= 0.95;
+    }
+    if (!plan.fits) {
+      // Large text: the page scrolls; its top edge stays under the corner
+      // wave so nothing scrolls into it.
+      top = math.max(
+        top,
+        WelcomeWaves.cornerDepth(
+              size,
+              BenaaSpacing.md,
+              size.width - BenaaSpacing.md,
+            ) +
+            BenaaSpacing.xs,
+      );
+    }
+    final g = plan.gaps;
+    final column = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _TopBar(
+          width: width,
+          logoHeight: m.logoHeight,
+          largeButton: _largeButton(size),
+        ),
+        SizedBox(height: g[0]),
+        _CenterLine(m: m, width: contentWidth),
+        SizedBox(height: g[1]),
+        _SceneBlock(
+          m: m,
+          width: contentWidth,
+          sceneTop: plan.sceneTop,
+          sceneHeight: plan.sceneHeight,
+          fadeSides: contentWidth < size.width - 1,
+        ),
+        SizedBox(height: g[2]),
+        _Texts(m: m, width: contentWidth, gap: g[3]),
+        SizedBox(height: g[4]),
+        _Buttons(m: m, width: buttonWidth, actions: actions),
+        SizedBox(height: g[5]),
+      ],
+    );
+    return Padding(
+      padding: EdgeInsets.only(
+        top: top,
+        left: padding.left,
+        right: padding.right,
+        bottom: bottom,
+      ),
+      child: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: constraints.maxHeight,
+              minWidth: constraints.maxWidth,
+            ),
+            // Groups that fit: what the plan left over is split above the
+            // logo and under the buttons.
+            child: Align(alignment: Alignment.center, child: column),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Landscape (tablets; phones only for a moment while they rotate): texts
+/// and buttons on the start side, the scene on the other side.
+class _LandscapeLayout extends StatelessWidget {
+  const _LandscapeLayout({required this.size, required this.actions});
+
+  final Size size;
+  final _Actions actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final padding = MediaQuery.paddingOf(context);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final startInset = rtl ? padding.right : padding.left;
-    final textWidth = size.width * (short ? 0.44 : 0.42) + startInset;
-    final heroWidth = size.width - textWidth;
-    // Clear of the orange waves in the bottom start corner.
-    final bottomClear = size.height * (short ? 0.1 : 0.08);
+    final endInset = rtl ? padding.left : padding.right;
+    final columnWidth = size.width * 0.46 - startInset;
+    // The text column is on the right in Arabic, on the left in English.
+    final columnLeft = rtl ? size.width - startInset - columnWidth : startInset;
+    final band = WelcomeWaves.bandHeight(
+      size,
+      columnLeft,
+      columnLeft + columnWidth,
+    );
+    final bottom = math.max(padding.bottom, band + BenaaSpacing.sm);
+    final available = size.height - padding.top - bottom;
+    final s = math.min(
+      math.min(columnWidth / 700, available / _Metrics.columnHeight),
+      0.9,
+    );
+    final m = _Metrics(s);
+    final contentWidth = math.min(columnWidth, 720 * s);
+    // The scene: in the other side, between the waves.
+    final sceneSide = size.width - columnWidth - startInset - endInset;
+    final sceneWidth = sceneSide - 2 * BenaaSpacing.md;
+    final sceneBottom = math.max(
+      padding.bottom,
+      WelcomeWaves.bandHeight(
+            size,
+            rtl ? endInset : size.width - endInset - sceneSide,
+            rtl ? endInset + sceneSide : size.width - endInset,
+          ) *
+          0.5,
+    );
+    final column = Padding(
+      padding: EdgeInsets.only(top: padding.top, bottom: bottom),
+      child: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: IntrinsicHeight(
+              child: Column(
+                children: [
+                  SizedBox(height: m.topGap * 0.5),
+                  _TopBar(
+                    width: columnWidth,
+                    logoHeight: m.logoHeight,
+                    largeButton: _largeButton(size),
+                  ),
+                  const Spacer(),
+                  SizedBox(height: m.afterLogo),
+                  _CenterLine(m: m, width: contentWidth),
+                  SizedBox(height: m.afterCenterLine),
+                  _Tagline(m: m, width: contentWidth),
+                  SizedBox(height: m.beforeDots),
+                  _PageDots(m: m),
+                  const Spacer(),
+                  SizedBox(height: m.beforeButtons),
+                  _Texts(m: m, width: contentWidth),
+                  const Spacer(),
+                  SizedBox(height: m.beforeButtons),
+                  _Buttons(
+                    m: m,
+                    width: math.min(
+                      m.buttonWidth,
+                      contentWidth - 2 * BenaaSpacing.md,
+                    ),
+                    actions: actions,
+                  ),
+                  const Spacer(),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
     return Stack(
       fit: StackFit.expand,
       children: [
         PositionedDirectional(
-          end: 0,
-          top: 0,
-          bottom: 0,
-          width: heroWidth,
-          child: _Hero(
-            // Keeps the child and the specialist in view (the image is
-            // wider than the area); mirrored with the image in English.
-            alignment: const Alignment(-0.45, 0.5),
-            fadeTowards: rtl ? AxisDirection.right : AxisDirection.left,
-            fadeStart: 0.82,
-          ),
+          end: endInset + BenaaSpacing.md,
+          top: padding.top,
+          bottom: sceneBottom,
+          width: sceneWidth,
+          child: Center(child: _Scene(width: sceneWidth, fadeSides: true)),
         ),
-        SceneWaves(layout: SceneWaveLayout.welcome, mirror: !rtl),
         PositionedDirectional(
-          start: 0,
+          start: startInset,
           top: 0,
           bottom: 0,
-          width: textWidth,
-          child: SafeArea(
+          width: columnWidth,
+          child: column,
+        ),
+      ],
+    );
+  }
+}
+
+/// Logo in the middle and the language button in the top corner opposite
+/// the corner wave (start side: right in Arabic), level with the top of
+/// the logo. When the button does not fit beside the logo (very large
+/// text), it goes above it.
+class _TopBar extends StatelessWidget {
+  const _TopBar({
+    required this.width,
+    required this.logoHeight,
+    required this.largeButton,
+  });
+
+  final double width;
+  final double logoHeight;
+  final bool largeButton;
+
+  @override
+  Widget build(BuildContext context) {
+    final side = LanguageToggleButton.sideOf(context, large: largeButton);
+    final logoWidth = logoHeight * benaaLogoAspectRatio;
+    const margin = BenaaSpacing.md;
+    final logo = BenaaLogo(height: logoHeight);
+    final button = LanguageToggleButton(large: largeButton);
+    final beside = (width - logoWidth) / 2 >= side + margin + BenaaSpacing.xs;
+    if (beside) {
+      return SizedBox(
+        width: width,
+        // The logo image ends with a transparent strip: the next element
+        // may start over it.
+        height: math.max(logoHeight * (1 - _logoBottomMargin), side),
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(top: 0, left: 0, right: 0, child: Center(child: logo)),
+            PositionedDirectional(start: margin, top: 0, child: button),
+          ],
+        ),
+      );
+    }
+    return _ExactWidth(
+      width: width,
+      child: Column(
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerStart,
             child: Padding(
-              padding: EdgeInsets.only(
-                top: _switchBand(size) - _switchMargin,
-                bottom: bottomClear,
-              ),
-              child: LayoutBuilder(
-                builder: (context, constraints) => SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: short ? BenaaSpacing.md : BenaaSpacing.lg,
-                  ),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      minHeight: constraints.maxHeight,
-                    ),
-                    child: Center(child: content),
-                  ),
+              padding: const EdgeInsetsDirectional.only(start: margin),
+              child: button,
+            ),
+          ),
+          const SizedBox(height: BenaaSpacing.sm),
+          logo,
+        ],
+      ),
+    );
+  }
+}
+
+TextStyle? _centerLineStyle(BuildContext context, _Metrics m) {
+  final palette = BenaaWelcomePalette.of(BenaaTokens.of(context));
+  return Theme.of(context).textTheme.titleLarge?.copyWith(
+    fontSize: m.centerLineSize,
+    fontWeight: BenaaFonts.bold,
+    color: palette.heading,
+    height: 1.3,
+  );
+}
+
+class _CenterLine extends StatelessWidget {
+  const _CenterLine({required this.m, required this.width});
+
+  final _Metrics m;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    return _ExactWidth(
+      width: width - 2 * BenaaSpacing.md,
+      child: Text(
+        AppLocalizations.of(context).welcomeCenterLine,
+        key: const Key('welcomeCenterLine'),
+        textAlign: TextAlign.center,
+        style: _centerLineStyle(context, m),
+      ),
+    );
+  }
+}
+
+TextStyle? _taglineStyle(BuildContext context, _Metrics m) {
+  final palette = BenaaWelcomePalette.of(BenaaTokens.of(context));
+  return Theme.of(context).textTheme.bodyLarge
+      ?.copyWith(fontSize: m.taglineSize, color: palette.body, height: 1.3);
+}
+
+/// The center slogan (D35, D44) where the reference shows its tagline.
+class _Tagline extends StatelessWidget {
+  const _Tagline({required this.m, required this.width});
+
+  final _Metrics m;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    return _ExactWidth(
+      width: width - 2 * BenaaSpacing.md,
+      child: Text(
+        AppLocalizations.of(context).welcomeTagline,
+        key: const Key('welcomeTagline'),
+        textAlign: TextAlign.center,
+        style: _taglineStyle(context, m),
+      ),
+    );
+  }
+}
+
+/// Tagline and page dots over the plain top strip of the scene, as in the
+/// reference. If the text grows (system text size), the scene moves down
+/// so the dots stay above the characters.
+class _SceneBlock extends StatelessWidget {
+  const _SceneBlock({
+    required this.m,
+    required this.width,
+    required this.sceneTop,
+    required this.sceneHeight,
+    required this.fadeSides,
+  });
+
+  final _Metrics m;
+  final double width;
+
+  /// Top of the scene below the top of the tagline ([sceneTopFor]).
+  final double sceneTop;
+  final double sceneHeight;
+  final bool fadeSides;
+
+  /// The tagline and the dots end above this share of the scene height
+  /// (the dots may touch the top of the window arch, as in the reference).
+  static const double _clearTop = 0.14;
+
+  /// Share of the scene height (its faded bottom edge) under the title.
+  static const double bottomOverlap = 0.016;
+
+  /// Top of a scene of [sceneHeight] under a tagline and dots of
+  /// [textBlock] height.
+  static double sceneTopFor(_Metrics m, double textBlock, double sceneHeight) =>
+      math.max(m.sceneLead, textBlock - _clearTop * sceneHeight);
+
+  @override
+  Widget build(BuildContext context) {
+    return _ExactWidth(
+      width: width,
+      child: Stack(
+        alignment: Alignment.topCenter,
+        children: [
+          Padding(
+            padding: EdgeInsets.only(top: sceneTop),
+            // The faded bottom edge of the scene may lie under the title
+            // (as in the reference): the block ends [bottomOverlap]
+            // before the scene does.
+            child: SizedBox(
+              height: sceneHeight * (1 - bottomOverlap),
+              child: OverflowBox(
+                alignment: Alignment.topCenter,
+                maxHeight: sceneHeight,
+                child: _Scene(
+                  width: width,
+                  height: sceneHeight,
+                  fadeSides: fadeSides,
                 ),
               ),
             ),
           ),
-        ),
-        _LanguageCorner(size: size),
-      ],
-    );
-  }
-}
-
-class _PortraitLayout extends StatelessWidget {
-  const _PortraitLayout({required this.size, required this.content});
-
-  final Size size;
-  final Widget content;
-
-  @override
-  Widget build(BuildContext context) {
-    final rtl = Directionality.of(context) == TextDirection.rtl;
-    final padding = MediaQuery.paddingOf(context);
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        CustomMultiChildLayout(
-          delegate: _PortraitDelegate(
-            // Language band, then the hero below it (never under the
-            // switch).
-            heroTop: padding.top + _switchBand(size),
-            // Clear of the thin bottom waves.
-            bottomClear: math.max(size.width * 0.12, padding.bottom),
-            side: BenaaSpacing.lg,
-          ),
-          children: [
-            LayoutId(
-              id: _PortraitPart.hero,
-              child: const _Hero(
-                alignment: Alignment(-0.3, 0.7),
-                fadeTowards: AxisDirection.down,
-                fadeStart: 0.78,
-              ),
-            ),
-            LayoutId(
-              id: _PortraitPart.waves,
-              child: SceneWaves(
-                layout: SceneWaveLayout.welcomePortrait,
-                mirror: !rtl,
-              ),
-            ),
-            LayoutId(id: _PortraitPart.content, child: content),
-          ],
-        ),
-        _LanguageCorner(size: size),
-      ],
-    );
-  }
-}
-
-enum _PortraitPart { hero, waves, content }
-
-/// Portrait: the text block keeps its natural height; the hero takes the
-/// space left above it (at most 36 % of the screen height), so nothing
-/// scrolls or overlaps on any phone or tablet.
-class _PortraitDelegate extends MultiChildLayoutDelegate {
-  _PortraitDelegate({
-    required this.heroTop,
-    required this.bottomClear,
-    required this.side,
-  });
-
-  final double heroTop;
-  final double bottomClear;
-  final double side;
-
-  @override
-  void performLayout(Size size) {
-    layoutChild(_PortraitPart.waves, BoxConstraints.tight(size));
-    positionChild(_PortraitPart.waves, Offset.zero);
-    final content = layoutChild(
-      _PortraitPart.content,
-      BoxConstraints(maxWidth: math.max(0, size.width - 2 * side)),
-    );
-    final available = size.height - heroTop - bottomClear;
-    final gap = size.height * 0.02;
-    final hero = (available - content.height - 2 * gap).clamp(
-      size.height * 0.16,
-      size.height * 0.36,
-    );
-    layoutChild(
-      _PortraitPart.hero,
-      BoxConstraints.tight(Size(size.width, hero)),
-    );
-    positionChild(_PortraitPart.hero, Offset(0, heroTop));
-    // Text block centred in the space below the hero.
-    final rest = available - hero;
-    positionChild(
-      _PortraitPart.content,
-      Offset(
-        (size.width - content.width) / 2,
-        heroTop + hero + math.max(0, (rest - content.height) / 2),
-      ),
-    );
-  }
-
-  @override
-  bool shouldRelayout(_PortraitDelegate oldDelegate) =>
-      oldDelegate.heroTop != heroTop ||
-      oldDelegate.bottomClear != bottomClear ||
-      oldDelegate.side != side;
-}
-
-class _WelcomeContent extends StatelessWidget {
-  const _WelcomeContent({
-    required this.scale,
-    required this.short,
-    required this.onGetStarted,
-    required this.onSignIn,
-  });
-
-  /// Reference scale (1.0 = 11" iPad in landscape).
-  final double scale;
-
-  /// Short screens (phones in landscape): smaller logo and gaps.
-  final bool short;
-  final VoidCallback onGetStarted;
-  final VoidCallback onSignIn;
-
-  double _font(double reference, [double min = BenaaTypeScale.childMinimum]) =>
-      math.max(reference * scale, min);
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    final s = scale;
-    // One spacing unit: 12 dp at the reference scale, 6 dp on short phones.
-    final gap = short ? BenaaSpacing.xs : 12 * s;
-    final buttonHeight = math.max(60 * s, BenaaSizes.minTouchTarget);
-    final getStarted = GradientButton(
-      key: const Key('getStartedButton'),
-      label: l10n.welcomeGetStarted,
-      icon: Icons.chevron_right_rounded,
-      height: buttonHeight,
-      horizontalPadding: short ? BenaaSpacing.md : BenaaSpacing.lg,
-      textStyle: textTheme.titleLarge?.copyWith(fontSize: _font(24, 15)),
-      onPressed: onGetStarted,
-    );
-    final signIn = OutlinedButton(
-      key: const Key('signInButton'),
-      style: OutlinedButton.styleFrom(
-        minimumSize: Size(BenaaSizes.minTouchTarget, buttonHeight),
-        padding: const EdgeInsets.symmetric(horizontal: BenaaSpacing.md),
-        backgroundColor: tokens.surfaceCard.withValues(alpha: 0.85),
-        foregroundColor: tokens.ink,
-        side: BorderSide(
-          color: tokens.mode == BenaaThemeMode.highContrast
-              ? tokens.ink
-              : tokens.primary.withValues(alpha: 0.6),
-          width: tokens.outlineWidth,
-        ),
-      ),
-      onPressed: onSignIn,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Flexible(
-            child: Text(
-              l10n.welcomeSignIn,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              style: textTheme.titleMedium?.copyWith(
-                fontSize: _font(21, 14),
-                fontWeight: BenaaFonts.bold,
-                color: tokens.ink,
-              ),
-            ),
-          ),
-          const SizedBox(width: BenaaSpacing.sm),
-          Icon(
-            Icons.person_outline_rounded,
-            color: tokens.ink,
-            size: _font(26, 20),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _Tagline(m: m, width: width),
+              SizedBox(height: m.beforeDots),
+              _PageDots(m: m),
+            ],
           ),
         ],
       ),
     );
-    return ConstrainedBox(
-      constraints: BoxConstraints(
-        maxWidth: short ? double.infinity : math.max(400 * s, 300),
+  }
+}
+
+/// The painted scene, faded into the background at the top and bottom
+/// edges (and at the sides when it is narrower than the screen). Never
+/// mirrored. Decorative. A [height] above the scene's own aspect makes it
+/// cover the box (a little of the shelf and the cupboard is cut at the
+/// sides; the characters stay whole).
+class _Scene extends StatelessWidget {
+  const _Scene({required this.width, required this.fadeSides, this.height});
+
+  final double width;
+  final double? height;
+  final bool fadeSides;
+
+  @override
+  Widget build(BuildContext context) {
+    // Alpha masks: only the opacity of the colours matters.
+    final mask = BenaaTokens.of(context).ink;
+    final clear = mask.withValues(alpha: 0);
+    final natural = width / _sceneAspect;
+    final h = height ?? natural;
+    Widget scene = h > natural + 0.5
+        ? BenaaIllustration(
+            BenaaIllustrations.welcomePortraitScene,
+            key: const Key('deco_welcomeScene'),
+            width: width,
+            height: h,
+            fit: BoxFit.cover,
+          )
+        : BenaaIllustration(
+            BenaaIllustrations.welcomePortraitScene,
+            key: const Key('deco_welcomeScene'),
+            width: width,
+          );
+    scene = ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (bounds) => LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [clear, mask, mask, clear],
+        stops: const [0, 0.07, 0.95, 1],
+      ).createShader(bounds),
+      child: scene,
+    );
+    if (fadeSides) {
+      scene = ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (bounds) => LinearGradient(
+          colors: [clear, mask, mask, clear],
+          stops: const [0, 0.07, 0.93, 1],
+        ).createShader(bounds),
+        child: scene,
+      );
+    }
+    return scene;
+  }
+}
+
+TextStyle? _titleStyle(BuildContext context, _Metrics m) {
+  final palette = BenaaWelcomePalette.of(BenaaTokens.of(context));
+  return Theme.of(context).textTheme.headlineMedium?.copyWith(
+    fontSize: m.titleSize,
+    fontWeight: BenaaFonts.bold,
+    color: palette.heading,
+    height: 1.25,
+  );
+}
+
+TextStyle? _subtitleStyle(BuildContext context, _Metrics m) {
+  final palette = BenaaWelcomePalette.of(BenaaTokens.of(context));
+  return Theme.of(context).textTheme.bodyLarge
+      ?.copyWith(fontSize: m.subtitleSize, color: palette.body, height: 1.15);
+}
+
+/// Two balanced subtitle lines as in the reference: about 12.5 (Arabic)
+/// or 17 (English) times the font size.
+double _subtitleWidth(_Metrics m, double max, {required bool arabic}) =>
+    math.min(max, m.subtitleSize * (arabic ? 12.5 : 17));
+
+/// Big title and the two-line subtitle, [gap] apart.
+class _Texts extends StatelessWidget {
+  const _Texts({required this.m, required this.width, this.gap});
+
+  final _Metrics m;
+  final double width;
+
+  /// Between title and subtitle; null = the reference gap.
+  final double? gap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final textWidth = width - 2 * BenaaSpacing.md;
+    return _ExactWidth(
+      width: textWidth,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            l10n.welcomeTitle,
+            key: const Key('welcomeTitle'),
+            textAlign: TextAlign.center,
+            style: _titleStyle(context, m),
+          ),
+          SizedBox(height: gap ?? m.afterTitle),
+          _ExactWidth(
+            width: _subtitleWidth(m, textWidth, arabic: arabic),
+            child: Text(
+              l10n.welcomeSubtitle,
+              key: const Key('welcomeSubtitle'),
+              textAlign: TextAlign.center,
+              style: _subtitleStyle(context, m),
+            ),
+          ),
+        ],
       ),
+    );
+  }
+}
+
+TextStyle? _buttonStyle(BuildContext context, _Metrics m) =>
+    Theme.of(context).textTheme.titleLarge
+        ?.copyWith(fontSize: m.buttonLabelSize, height: 1.2);
+
+/// "Start now" and "sign in": the app's own pill buttons ([GradientButton]
+/// and [SecondaryButton], rule R7) – same height, label size and weight,
+/// the label in the middle of the pill and the icon on its end side
+/// (chevron and person).
+class _Buttons extends StatelessWidget {
+  const _Buttons({required this.m, required this.width, required this.actions});
+
+  final _Metrics m;
+
+  /// Width of the pills.
+  final double width;
+  final _Actions actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final style = _buttonStyle(context, m);
+    return _ExactWidth(
+      width: width,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Center(child: BenaaLogo(height: short ? 48 : math.max(200 * s, 72))),
-          SizedBox(height: gap),
-          Text(
-            l10n.welcomeCenterLine,
-            textAlign: TextAlign.center,
-            style: textTheme.titleLarge?.copyWith(
-              fontSize: _font(26, 15),
-              fontWeight: BenaaFonts.bold,
-              color: tokens.primaryDark,
-              height: 1.3,
-            ),
+          GradientButton(
+            key: const Key('getStartedButton'),
+            label: l10n.welcomeGetStarted,
+            icon: Icons.chevron_right_rounded,
+            height: m.buttonHeight,
+            textStyle: style,
+            centerLabel: true,
+            horizontalPadding: BenaaSpacing.md,
+            onPressed: actions.onGetStarted,
           ),
-          SizedBox(height: gap * 0.25),
-          Text(
-            l10n.welcomeTagline,
-            key: const Key('welcomeTagline'),
-            textAlign: TextAlign.center,
-            style: textTheme.bodyLarge?.copyWith(
-              fontSize: _font(19, 13),
-              color: tokens.inkMuted,
-              height: 1.3,
-            ),
+          SizedBox(height: m.betweenButtons),
+          SecondaryButton(
+            key: const Key('signInButton'),
+            label: l10n.welcomeSignIn,
+            icon: Icons.person_outline_rounded,
+            height: m.buttonHeight,
+            textStyle: style,
+            centerLabel: true,
+            horizontalPadding: BenaaSpacing.md,
+            onPressed: actions.onSignIn,
           ),
-          SizedBox(height: gap),
-          Center(
-            child: _PageDots(
-              current: 0,
-              count: WelcomeScreen._pageCount,
-              size: math.max(12 * s, 8),
-            ),
-          ),
-          SizedBox(height: gap),
-          Text(
-            l10n.welcomeTitle,
-            textAlign: TextAlign.center,
-            style: textTheme.headlineMedium?.copyWith(
-              fontSize: _font(36, 18),
-              fontWeight: BenaaFonts.bold,
-              color: tokens.ink,
-              height: 1.25,
-            ),
-          ),
-          SizedBox(height: gap * 0.5),
-          Center(
-            child: ConstrainedBox(
-              // Breaks the subtitle in two balanced lines as in the
-              // reference.
-              constraints: BoxConstraints(
-                maxWidth: short
-                    // Phones in landscape: one line.
-                    ? double.infinity
-                    // Two balanced lines: about 13 (Arabic) or 16.5
-                    // (English) times the font size.
-                    : _font(21, 13) *
-                          (Localizations.localeOf(context).languageCode == 'ar'
-                              ? 13
-                              : 16.5),
-              ),
-              child: Text(
-                l10n.welcomeSubtitle,
-                key: const Key('welcomeSubtitle'),
-                textAlign: TextAlign.center,
-                style: textTheme.bodyLarge?.copyWith(
-                  fontSize: _font(21, 13),
-                  color: tokens.inkMuted,
-                  height: 1.4,
-                ),
-              ),
-            ),
-          ),
-          SizedBox(height: gap * 2),
-          if (short)
-            // Phones in landscape: both buttons on one row (primary first).
-            Row(
-              children: [
-                Expanded(child: getStarted),
-                const SizedBox(width: BenaaSpacing.sm),
-                Expanded(child: signIn),
-              ],
-            )
-          else ...[
-            getStarted,
-            SizedBox(height: gap * 1.2),
-            signIn,
-          ],
         ],
       ),
     );
   }
 }
 
-/// Page dots of the welcome pages (only page 1 exists for now). Round dots
-/// as in the reference; the current one is purple.
+/// Page dots of the welcome pages (only page 1 exists for now). The
+/// current page is on the start side (right in Arabic, D46).
 class _PageDots extends StatelessWidget {
-  const _PageDots({
-    required this.current,
-    required this.count,
-    required this.size,
-  });
+  const _PageDots({required this.m});
 
-  final int current;
-  final int count;
-  final double size;
+  final _Metrics m;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = BenaaTokens.of(context);
+    final palette = BenaaWelcomePalette.of(tokens);
+    const current = 0;
+    final outline = palette.waveOutline;
     return Semantics(
-      label: l10n.pageIndicatorLabel(current + 1, count),
+      label: l10n.pageIndicatorLabel(current + 1, WelcomeScreen.pageCount),
       child: ExcludeSemantics(
-        // Current page dot on the start side: right in Arabic (D46).
         child: Row(
+          key: const Key('welcomePageDots'),
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (var i = 0; i < count; i++)
+            for (var i = 0; i < WelcomeScreen.pageCount; i++)
               Container(
-                margin: EdgeInsets.symmetric(horizontal: size * 0.35),
-                width: size,
-                height: size,
+                margin: EdgeInsets.symmetric(horizontal: m.dotGap / 2),
+                width: m.dotSize,
+                height: m.dotSize,
                 decoration: BoxDecoration(
-                  color: i == current ? tokens.primary : tokens.progressTrack,
+                  color: i == current ? palette.dotActive : palette.dotInactive,
                   shape: BoxShape.circle,
+                  border: outline == null
+                      ? null
+                      : Border.all(color: outline, width: 1.5),
                 ),
               ),
           ],
         ),
       ),
     );
+  }
+}
+
+/// A box of exactly [width] (or less, if the parent is narrower) whose
+/// intrinsic height is measured at that width. `SizedBox(width: ...)`
+/// would measure its child at the width of the parent, which is wrong for
+/// wrapping texts inside the `IntrinsicHeight` of the layouts.
+class _ExactWidth extends SingleChildRenderObjectWidget {
+  const _ExactWidth({required this.width, super.child});
+
+  final double width;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) =>
+      _RenderExactWidth(width);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderExactWidth renderObject,
+  ) {
+    renderObject.width = width;
+  }
+}
+
+class _RenderExactWidth extends RenderProxyBox {
+  _RenderExactWidth(this._width);
+
+  double _width;
+  set width(double value) {
+    if (value == _width) return;
+    _width = value;
+    markNeedsLayout();
+  }
+
+  double _widthIn(double max) => math.max(0, math.min(_width, max));
+
+  @override
+  double computeMinIntrinsicWidth(double height) => _width;
+
+  @override
+  double computeMaxIntrinsicWidth(double height) => _width;
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      child?.getMinIntrinsicHeight(_widthIn(width)) ?? 0;
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      child?.getMaxIntrinsicHeight(_widthIn(width)) ?? 0;
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final w = _widthIn(constraints.maxWidth);
+    final childSize =
+        child?.getDryLayout(constraints.copyWith(minWidth: w, maxWidth: w)) ??
+        Size.zero;
+    return constraints.constrain(Size(w, childSize.height));
+  }
+
+  @override
+  void performLayout() {
+    final w = _widthIn(constraints.maxWidth);
+    final child = this.child;
+    if (child == null) {
+      size = constraints.constrain(Size(w, 0));
+      return;
+    }
+    child.layout(
+      constraints.copyWith(minWidth: w, maxWidth: w),
+      parentUsesSize: true,
+    );
+    size = constraints.constrain(Size(w, child.size.height));
   }
 }
