@@ -42,12 +42,6 @@ class SplashScreen extends StatefulWidget {
   /// Longest wait for the splash pictures before the bar starts anyway.
   static const Duration maxImageWait = Duration(seconds: 2);
 
-  /// True in the real app (bootstrap): the first frame is held, so the
-  /// native launch screen stays, until the splash pictures are decoded;
-  /// then the splash appears whole, without a pale half-drawn moment
-  /// (phone test 2026-12-08). Tests leave it false.
-  static bool holdNativeLaunchScreen = false;
-
   /// One slow wave cycle (0.25 loops per second, well below
   /// [BenaaMotion.maxLoopsPerSecond]).
   static const Duration wavePeriod = Duration(seconds: 4);
@@ -109,10 +103,6 @@ class _SplashScreenState extends State<SplashScreen>
   /// of the next screens (welcome, picker) in the background, so they do
   /// not appear one after the other.
   void _prepareImages() {
-    if (SplashScreen.holdNativeLaunchScreen && !_holdingFirstFrame) {
-      _holdingFirstFrame = true;
-      WidgetsBinding.instance.deferFirstFrame();
-    }
     _imageWait = Timer(SplashScreen.maxImageWait, _start);
     void ignore(Object _, StackTrace? _) {}
     Future.wait([
@@ -136,18 +126,9 @@ class _SplashScreenState extends State<SplashScreen>
 
   void _start() {
     _imageWait?.cancel();
-    _releaseFirstFrame();
     if (_ready || !mounted) return;
     setState(() => _ready = true);
     _progress?.forward();
-  }
-
-  bool _holdingFirstFrame = false;
-
-  void _releaseFirstFrame() {
-    if (!_holdingFirstFrame) return;
-    _holdingFirstFrame = false;
-    WidgetsBinding.instance.allowFirstFrame();
   }
 
   void _onStatus(AnimationStatus status) {
@@ -169,7 +150,6 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void dispose() {
     _imageWait?.cancel();
-    _releaseFirstFrame();
     _progress?.dispose();
     _waves.dispose();
     final lock = _portraitLock;
