@@ -4,7 +4,9 @@
 - New screen A-ROTATE between the picker and Skill Building when the screen is in portrait: a drawn phone turns, one sentence (ARB), the module opens by itself in landscape, small «Continue» after 3 s for phones with rotation locked, back to the picker; tablets in landscape go straight in.
 - Look A chosen by the user (D63): welcome background and waves, logo at the welcome's place.
 - Spoken guidance (D64): Gemini voices Laomedeia (Arabic, Egyptian) and Puck (English), sentence 1 [Assumption – pending the sentence choice]; plays once, tap on the phone repeats, not automatic in low-stimulation mode. New dependency `just_audio`.
-- Checks: flutter analyze clean, 688 tests pass (27 new, 16 new goldens), guard checks pass. Not checked on a real phone.
+- English voice generated again without any prefix (the first one still said "Say excitedly"); version chosen by the user.
+- Checks: flutter analyze clean, 688 tests pass (27 new, 16 new goldens), guard checks pass. APK tested by the user on the phone and approved (2026-12-08).
+- Also: rule D65 (questions in an artifact or as interactive questions, CLAUDE.md §11); BK-110 boy/girl choice as placeholder (D66 open).
 
 ## Review fixes 2026-12-08 – splash, welcome, picker (BK-105, BK-106)
 - Phone test 2026-12-08: splash shows at once (no pale frame, no status bar at launch); welcome buttons text only (user choice V3), subtitle on balanced lines.

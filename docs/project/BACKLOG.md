@@ -1254,7 +1254,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 
 
 ### BK-109 – "Turn your phone" screen before Skill Building (A-ROTATE)
-- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (screenshots and voice; final check on the phone, APK) – look A chosen by the user 2026-12-08 (D63); voice Laomedeia (ar) and Puck (en), D64
+- Phase: P2 · Batch: TBD · Status: Done – approved by the user 2026-12-08 after the phone test (interactive question, answer: "Approved") – look A chosen by the user 2026-12-08 (D63); voice Laomedeia (ar) and Puck (en), D64
 - Visual: yes
 - Labels: type:feature, area:entry, area:child, lang:ar, lang:en
 - Story: As a child, I want a calm picture that shows me how to turn the phone, so that I know what to do before the games open in landscape.
@@ -1269,8 +1269,8 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Low-stimulation mode: slower turn, no wave movement; system "reduce motion": still picture
   - [x] Arabic and English: the same places (as BK-108); no overlap or cut text on the 5 devices, normal and double system text
   - [x] Widget tests (27) and goldens (16: 5 devices portrait × ar/en, low-stimulation, high-contrast, 2 animation frames)
-  - [ ] Screenshots and voice approved by the user; sentence 1 confirmed or changed [Assumption – pending D64]
-  - [ ] Final check on the phone (APK): rotation, «Continue» with rotation locked, voice
+  - [x] Screenshots approved ("Gli screenshot vanno bene"); voices chosen (D64)
+  - [x] Final check on the phone (APK 2026-12-08): "Approved"
   - [x] Spoken sentence (user 2026-12-08: "poi la metti anche un audio"), lively voice from the Gemini API, in the app language (D49); sentence and voice chosen by the user from design/explorations/2026-12-08_rotate_phone/voice/
 - Voice fix 2026-12-08: the user heard "Say excitedly" at the start of the English clip (the first transcription check had missed it). English generated again with no prefix at all and checked word by word with timestamps; the Arabic clip passed the same check.
 - Implementation notes: the voice plays once 0.3 s after the screen opens (not in low-stimulation mode), a tap on the phone plays it again, it stops when the screen goes; files assets/audio/<ar|en>/rotate_phone.mp3 (trimmed, loudness −16 LUFS, checked by transcription); player `just_audio` (new dependency, MIT, local files only), silent in tests.
