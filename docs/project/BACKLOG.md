@@ -1290,14 +1290,15 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D66, BK-109, D7
 
 ### BK-111 – Same sizes on every phone, larger set on tablets (D61 C)
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval
 - Visual: yes
 - Labels: type:refactor, area:entry, area:design, lang:ar, lang:en
 - Story: As a user, I want text, buttons and logo to keep the same size on every phone, so that the app feels the same on a small and a big phone.
 - Origin: user 2026-12-08, D61: "C: same size + tablet (Recommended)"
 - Acceptance criteria:
-  - [ ] Portrait screens (splash A01, welcome A02, picker A04, coming soon A-COMING, rotate A-ROTATE): text, buttons, logo and back button in fixed dp on phones (short side < 600); pictures and spaces adapt to the screen
-  - [ ] Tablets (short side ≥ 600): one slightly larger fixed set [Suggestion: ×1.25]
-  - [ ] D58 (text at most 1.15×) and the BK-105/BK-108/BK-109 checks still pass on the 5 devices, ar/en, font 1.0/2.0
-  - [ ] Goldens updated; before/after screenshots on phone_small, iphone and ipad11; check on the phone
+  - [x] Portrait screens (welcome A02, picker A04, coming soon A-COMING, rotate A-ROTATE): text, buttons, logo and back button at the sizes of a 393-dp phone on every phone (short side < 600); a narrower phone (360 dp) gets a little less so nothing wraps or is cut; pictures and spaces adapt to the screen. Splash A01 unchanged: it is one picture scaled by height.
+  - [x] Tablets (short side ≥ 600): one larger fixed set [Suggestion: ×1.25] – factor to be confirmed by the user on the screenshots
+  - [x] D58 (text at most 1.15×) and the BK-105/BK-108/BK-109 checks still pass on the 5 devices, ar/en, font 1.0/2.0 (691 tests pass; new test test/bk111_fixed_sizes_test.dart)
+  - [x] Goldens updated (only the 20 tablet portrait goldens change; phone_small, iphone and landscape unchanged); before/after sheets in design/explorations/2026-12-08_fixed_sizes/
+  - [ ] Check on the phone (APK) and user approval
 - Depends on: D61, D58

@@ -165,9 +165,6 @@ class _Metrics {
   /// Width of the reference.
   static const double referenceWidth = 864;
 
-  /// Height of the reference.
-  static const double referenceHeight = 1536;
-
   /// Height of the text column without the scene (landscape).
   static const double columnHeight = 980;
 
@@ -368,8 +365,9 @@ class _PortraitPlan {
 double get _sceneAspect => BenaaIllustrations.welcomePortraitScene.aspectRatio;
 
 /// Portrait (phones, and tablets held upright): the reference order and
-/// proportions (R5) scaled by s = screen width / 864 on phones
-/// (s = min(width / 864, height / 1536) on tablets), enlarged and spread
+/// proportions (R5) at the fixed sizes of D61 C ([FixedSizes]): the same
+/// on every phone, larger on tablets, a little smaller only on a screen
+/// too short for them (small phones), enlarged and spread
 /// over the whole height (R6, [_PortraitPlan]): the logo just under the
 /// status bar, the scene and the buttons lower and bigger, the bottom wave
 /// band below the buttons. Scrolls only when the text is very large.
@@ -383,13 +381,9 @@ class _PortraitLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final padding = MediaQuery.paddingOf(context);
     final width = size.width - padding.horizontal;
-    final phone = size.shortestSide < BenaaBreakpoints.medium;
-    var s = phone
-        ? width / _Metrics.referenceWidth
-        : math.min(
-            width / _Metrics.referenceWidth,
-            (size.height - padding.vertical) / _Metrics.referenceHeight,
-          );
+    // Text, buttons and logo: the same on every phone, larger on tablets
+    // (D61 C).
+    var s = FixedSizes.scale(_Metrics.referenceWidth, size);
     late _Metrics m;
     late double contentWidth;
     late double top;
@@ -405,9 +399,8 @@ class _PortraitLayout extends StatelessWidget {
     for (final scaler in [systemScaler, TextScaler.noScaling]) {
       textScaler = scaler;
       s = baseScale;
-      // Tablets: the enlarged groups must fit the height; the scale shrinks
-      // in small steps until they do (phones keep the width scale and scroll
-      // only with very large text).
+      // The groups must fit the height: on a short screen (small phones,
+      // tablets) the scale shrinks in small steps until they do (D61 C).
       for (var step = 0; step < 8; step++) {
         // The logo keeps the size and place it has on the picker
         // ([EntryHeader]), whatever the text scale.
@@ -433,7 +426,7 @@ class _PortraitLayout extends StatelessWidget {
           screenHeight: size.height,
           textScaler: textScaler,
         );
-        if (phone || plan.fits) break;
+        if (plan.fits) break;
         s *= 0.95;
       }
       if (plan.fits) break;

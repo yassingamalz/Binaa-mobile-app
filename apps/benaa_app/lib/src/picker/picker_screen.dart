@@ -517,14 +517,9 @@ class _PortraitLayout extends StatelessWidget {
     final size = a.size;
     final padding = MediaQuery.paddingOf(context);
     final width = size.width - padding.horizontal;
-    final phone = size.shortestSide < BenaaBreakpoints.medium;
-    // Tablets: the header keeps a phone-like share of the height.
-    final s = phone
-        ? width / _Metrics.referenceWidth
-        : math.min(
-            width / _Metrics.referenceWidth,
-            size.height / _Metrics.referenceHeight,
-          );
+    // Text, buttons and logo: the same on every phone, larger on tablets
+    // (D61 C).
+    final s = FixedSizes.scale(_Metrics.referenceWidth, size);
     final maxCard = width * _maxCardShare;
     final referenceCard = math.min(_referenceCardWidth * s, maxCard);
     final bottom = math.max(
@@ -604,30 +599,9 @@ class _PortraitLayout extends StatelessWidget {
       );
     }
 
-    var p = plan(metrics(s));
-    // Still height left (cards and gaps at their largest): the header
-    // (logo, title, subtitle) grows with it, up to 25 %, so no band opens
-    // at the top or bottom (R6).
-    // The title keeps its number of lines (no new line break).
-    int titleLines(_Metrics m) {
-      final style = _titleStyle(context, m);
-      final line = MediaQuery.textScalerOf(context)
-          .scale(m.titleSize * (style?.height ?? 1.3));
-      return (_titleHeight(context, m, width) / line).round();
-    }
-
-    final lines = titleLines(p.m);
-    for (var i = 0; i < 4 && p.fits && p.free > 1; i++) {
-      var grow = math.min(1 + p.free / p.header, 1.25 * s / p.m.s);
-      if (grow <= 1.001) break;
-      var bigger = plan(metrics(p.m.s * grow));
-      while (grow > 1.002 && (!bigger.fits || titleLines(bigger.m) > lines)) {
-        grow = 1 + (grow - 1) / 2;
-        bigger = plan(metrics(p.m.s * grow));
-      }
-      if (grow <= 1.002) break;
-      p = bigger;
-    }
+    // Text, buttons and logo keep their sizes (D61 C): height left over
+    // goes to the cards (above) and to the gaps, never to the header.
+    final p = plan(metrics(s));
     // Still left (tall screens): spread under the header – above the
     // cards, above the dots and under them – so the logo stays where it is
     // on the welcome screen.

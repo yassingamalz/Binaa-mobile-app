@@ -17,18 +17,10 @@ abstract final class EntryHeader {
   /// Height of the welcome reference.
   static const double referenceHeight = 1536;
 
-  /// Scale of the welcome reference on a screen of [size]: width / 864 on
-  /// phones, min(width / 864, height / 1536) on tablets.
-  static double scale(Size size, EdgeInsets padding) {
-    final width = size.width - padding.horizontal;
-    if (size.shortestSide < BenaaBreakpoints.medium) {
-      return width / referenceWidth;
-    }
-    return math.min(
-      width / referenceWidth,
-      (size.height - padding.vertical) / referenceHeight,
-    );
-  }
+  /// Scale of the welcome reference for text, buttons and logo: the same
+  /// on every phone, one larger set on tablets (D61 C, [FixedSizes]).
+  static double scale(Size size, EdgeInsets padding) =>
+      FixedSizes.scale(referenceWidth, size);
 
   /// Height of the logo box (the logo file, transparent margin included).
   static double logoHeight(Size size, EdgeInsets padding) =>
@@ -48,4 +40,26 @@ abstract final class EntryHeader {
   /// touches the logo (phone test 2026-12-08).
   static double gapBelowLogo(Size size, EdgeInsets padding) =>
       math.max(36 * scale(size, padding), BenaaSpacing.md + BenaaSpacing.xs);
+}
+
+/// Sizes of text, buttons and logos on the entry screens (D61, user choice
+/// C of 2026-12-08): the same on every phone – the size they have on the
+/// iPhone-class phone the references were fitted on – and one slightly
+/// larger set on tablets. Pictures, waves and spaces still follow the
+/// screen.
+abstract final class FixedSizes {
+  /// Width (dp) of the phone whose sizes every phone gets.
+  static const double phoneWidth = 393;
+
+  /// Tablets (short side ≥ 600): this much larger than phones
+  /// [Suggestion].
+  static const double tabletFactor = 1.25;
+
+  /// Screen dp per pixel of a reference [referenceWidth] px wide, for
+  /// text, buttons and logos on a screen of [size]. A phone narrower than
+  /// [phoneWidth] gets a little less, so that nothing is cut or wraps.
+  static double scale(double referenceWidth, Size size) =>
+      size.shortestSide < BenaaBreakpoints.medium
+          ? math.min(size.shortestSide, phoneWidth) / referenceWidth
+          : phoneWidth / referenceWidth * tabletFactor;
 }

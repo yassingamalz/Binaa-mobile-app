@@ -1,5 +1,11 @@
 # Changelog
 
+
+## BK-111 – Same sizes on every phone (D61 C) – 2026-12-08
+- New `FixedSizes` (common/entry_header.dart): text, buttons, logo and back button on the welcome, picker, coming-soon and rotate screens keep the sizes of a 393-dp phone on every phone; narrower phones get a little less; tablets one ×1.25 set.
+- The picker header no longer grows on tall screens; spare height goes to the cards and gaps.
+- 20 tablet goldens updated; phone and landscape goldens unchanged. New test bk111_fixed_sizes_test.dart. Status: Awaiting visual approval.
+
 ## BK-109 – "Turn your phone" screen with voice (2026-12-08)
 - New screen A-ROTATE between the picker and Skill Building when the screen is in portrait: a drawn phone turns, one sentence (ARB), the module opens by itself in landscape, small «Continue» after 3 s for phones with rotation locked, back to the picker; tablets in landscape go straight in.
 - Look A chosen by the user (D63): welcome background and waves, logo at the welcome's place.

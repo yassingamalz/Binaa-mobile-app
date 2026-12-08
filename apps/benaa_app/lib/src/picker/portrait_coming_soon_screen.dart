@@ -4,6 +4,7 @@ import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../child/coming_soon_screen.dart';
+import '../common/entry_header.dart';
 import '../common/portrait_backdrop.dart';
 import '../welcome/welcome_waves.dart';
 
@@ -58,7 +59,8 @@ class _Layout extends StatelessWidget {
   Widget build(BuildContext context) {
     final padding = MediaQuery.paddingOf(context);
     final compact = size.shortestSide < BenaaBreakpoints.medium;
-    final s = size.width / WelcomeWaves.referenceWidth;
+    // Back button: the same on every phone, larger on tablets (D61 C).
+    final s = FixedSizes.scale(WelcomeWaves.referenceWidth, size);
     final side = compact
         ? BenaaSpacing.md
         : math.max(BenaaSpacing.xl, size.width * 0.06);
