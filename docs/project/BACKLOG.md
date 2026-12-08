@@ -1121,7 +1121,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 
 
 ### BK-100 – App icon from the Benaa logo (Android, iOS, web)
-- Phase: P0 · Batch: phone test 2026-12-06 · Status: Awaiting visual approval (final approval on the phone)
+- Phase: P0 · Batch: phone test 2026-12-06 · Status: Done – approved on the phone (2026-12-08, interactive question, answer word for word: "BK-100 + BK-102,BK-105,BK-106,BK-107"); regeneration from the vector logo stays open with AR-001
 - Visual: yes
 - Labels: phase:0, type:feature, area:design
 - Story: As a user, I want the Benaa logo as the app icon, so that I recognise the app on my phone.
@@ -1132,7 +1132,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Reproducible with `python3 tool/icons/generate_app_icon.py`; master `design/app-icon/app_icon_1024.png`
   - [x] Name under the icon: «بناء» on Arabic phones, "Benaa" otherwise (Android); "Benaa" on iOS (D9)
   - [ ] Regenerate from the vector logo when AR-001 arrives
-  - [ ] Checked on a phone by the user
+  - [x] Checked on a phone by the user (2026-12-08)
 - Depends on: D36, AR-001
 
 ### BK-101 – Child rail in the new style + one reusable "coming soon" page
@@ -1151,7 +1151,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-095, BK-098
 
 ### BK-102 – Lively splash screen (A01)
-- Phase: P0 · Batch: TBD · Status: Awaiting visual approval (final approval on the phone)
+- Phase: P0 · Batch: TBD · Status: Done – approved on the phone (2026-12-08, interactive question, answer word for word: "BK-100 + BK-102,BK-105,BK-106,BK-107")
 - User instruction 2026-12-07 (verbatim): "Se non ci fa perdere stile dell'app, secondo me possiamo già utilizzare la foto com'è, facendo solo che la barra sotto si riempie. Le parti sotto, quelle della parte verbal, giallo eccetera, possono essere anche come delle onde che anche loro stanno riempiendo all'inizio del splash screen. Non riempiendo, stanno muovendo come waves."
 - Visual: yes
 - Labels: phase:0, type:feature, area:shared, area:design, lang:ar, lang:en
@@ -1196,7 +1196,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D53, D54, D55
 
 ### BK-105 – Review fixes on splash, welcome and picker (build check 2026-12-08)
-- Phase: P0 · Batch: review 2026-12-08 · Status: Awaiting visual approval
+- Phase: P0 · Batch: review 2026-12-08 · Status: Done – approved on the phone (2026-12-08, interactive question, answer word for word: "BK-100 + BK-102,BK-105,BK-106,BK-107")
 - Visual: yes
 - Labels: phase:0, type:bug, area:shared, lang:ar, lang:en
 - Story: As a child or parent, I want the first screens to look finished on every phone and tablet and with every font size, so that the app feels reliable from the first second.
@@ -1209,12 +1209,12 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Tablets: the sides of the welcome scene melt into the background (no picture edge)
   - [x] Picker: title rays clear of the screen edges
   - [x] No text overlaps another text, a character or a decoration, and no text is cut, on every screen × 5 devices × orientations × ar/en × font 1.0/2.0 (user 2026-12-08: "i testi non devono sovrapporsi")
-  - [ ] Screenshots before/after approved by the user
+  - [x] Approved by the user on the phone (2026-12-08)
 - Not changed (user decisions): picker page 2 keeps the free slot under «الأخصائي» (BK-103 correction 2026-12-07); on tablets the screens keep the reference proportion centred (R5); the English picker title stays on two lines (one line would need a shorter English text).
 - Depends on: BK-102, BK-103, D58
 
 ### BK-106 – Status bar hidden on every screen
-- Phase: P0 · Batch: review 2026-12-08 · Status: Awaiting visual approval (check on the phone, APK)
+- Phase: P0 · Batch: review 2026-12-08 · Status: Done – approved on the phone (2026-12-08, interactive question, answer word for word: "BK-100 + BK-102,BK-105,BK-106,BK-107")
 - Visual: yes
 - Labels: phase:0, type:bug, area:shared
 - Story: As a user, I want the app full screen everywhere, so that the content is shown completely.
@@ -1223,18 +1223,18 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Status and navigation bars hidden on splash, welcome, picker, coming-soon and child screens (sticky immersive)
   - [x] Hidden again when the app returns to the foreground and 3 s after a swipe showed them
   - [x] Android launch theme without status bar, content beside the camera cutout; iOS status bar hidden
-  - [ ] Checked on the phone (APK)
+  - [x] Checked on the phone (2026-12-08)
 - Depends on: BK-098, D59
 
 ### BK-107 – Rename the app from «Benaa» to «Binaa»
-- Phase: P2 · Batch: TBD · Status: Awaiting visual approval
+- Phase: P2 · Batch: TBD · Status: Done – approved on the phone (2026-12-08, interactive question, answer word for word: "BK-100 + BK-102,BK-105,BK-106,BK-107"); code names and application ID moved to BK-112 (D60)
 - Visual: yes
 - Labels: type:chore, lang:en
 - Story: As the center, I want the app called «Binaa» in Latin letters, so that the name matches how we write it.
 - Acceptance criteria:
   - [x] App name under the icon (Android, iOS), web title and English UI texts say «Binaa» (2026-12-08)
-  - [ ] Scope of code names and application ID as decided in D60
-  - [ ] Screenshots AR/EN of the changed screens approved by the user
+  - [x] Scope of code names and application ID as decided in D60: later, before the store release → BK-112
+  - [x] Approved by the user on the phone (2026-12-08)
 - Note: spelling «Binaa» confirmed by the user on 2026-12-08 (D60). Scope A done; scope B (code names, application ID) open.
 - Depends on: D60 (scope)
 
@@ -1276,14 +1276,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Implementation notes: the voice plays once 0.3 s after the screen opens (not in low-stimulation mode), a tap on the phone plays it again, it stops when the screen goes; files assets/audio/<ar|en>/rotate_phone.mp3 (trimmed, loudness −16 LUFS, checked by transcription); player `just_audio` (new dependency, MIT, local files only), silent in tests.
 - Depends on: D8, D53, BK-108, D63, D64
 
-### BK-110 – Boy / girl choice before Skill Building (placeholder)
-- Phase: P2 · Batch: TBD · Status: To do – placeholder (user 2026-12-08)
+### BK-110 – Boy / girl choice before Skill Building
+- Phase: P2 · Batch: TBD · Status: Blocked – waiting for assets (AR-018 girl, AR-019 screen reference); D66 decided 2026-12-08 (C)
 - Visual: yes
 - Labels: type:feature, area:entry, area:child, lang:ar, lang:en
 - Story: As a child, I want the app to speak to me as a boy or as a girl, so that the voice feels like it is talking to me.
 - Origin: user 2026-12-08 (original message): "Magari anche possiamo mettere un selettore di ragazzo o ragazza anche quando hai fatto andiamo a giocare, si fa 2 moduli tipo ragazza o ragazzo, così si hanno poi quando gli chiede di girare il telefono 2 noti diversi. Metterlo come placeholder per il momento e mettere anche nel backlog"
-- Acceptance criteria (draft, to confirm with D66):
-  - [ ] After «تنمية المهارات» two cards «ولد / Boy» and «بنت / Girl» (text from ARB, pictures by asset request), or the value from the child profile when it exists
+- Acceptance criteria (D66 C, user 2026-12-08: "C: cards now, profile later (Recommended)"):
+  - [ ] After «تنمية المهارات» two cards «ولد / Boy» and «بنت / Girl» (text from ARB, pictures from AR-019), remembered on the device; later the value comes from the child profile
   - [ ] The choice picks the spoken sentence: Arabic «يا بطل» / «يا بطلة» (second Arabic clip, same voice Laomedeia); English unchanged
   - [ ] Stored only on the device until the child profile exists (no child data in logs, CLAUDE.md section 10)
   - [ ] Goldens ar/en on the device matrix; screenshots approved; check on the phone
@@ -1300,5 +1300,18 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Tablets (short side ≥ 600): one larger fixed set, ×1.5 the phone sizes (user answer 2026-12-08, interactive question, word for word: "×1.5 (Recommended)"; first version ×1.25)
   - [x] D58 (text at most 1.15×) and the BK-105/BK-108/BK-109 checks still pass on the 5 devices, ar/en, font 1.0/2.0 (691 tests pass; new test test/bk111_fixed_sizes_test.dart)
   - [x] Goldens updated (only the 20 tablet portrait goldens change; phone_small, iphone and landscape unchanged); before/after sheets in design/explorations/2026-12-08_fixed_sizes/
-  - [ ] Check on the phone (APK) and user approval (2026-12-08: "Not tested yet")
+  - [ ] Check on the phone (APK) and user approval (2026-12-08: "Not tested yet"; then "Test with BK-099 APK (Recommended)" – checked with the BK-099 APK)
 - Depends on: D61, D58
+
+### BK-112 – Code names and application ID «benaa» → «binaa» before the first store release
+- Phase: P2 · Batch: before the first store release · Status: To do
+- Visual: no
+- Labels: type:chore
+- Story: As the center, I want the package names, folders and application ID to say «binaa», so that the store listing and the code match the app name.
+- Origin: D60 scope, user 2026-12-08 (interactive question, answer word for word): "Later, before store (Recommended)"
+- Acceptance criteria:
+  - [ ] Package and folder names, `benaa_app`, Android applicationId / iOS bundle ID `com.benaacenter.benaa_app` renamed (exact new ID confirmed by the user first)
+  - [ ] Note in the batch report: the renamed app installs as a new app; test phones remove the old one
+  - [ ] flutter analyze and all tests pass; CI guards updated
+- Depends on: D60, BK-107
+

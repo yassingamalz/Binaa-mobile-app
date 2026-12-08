@@ -1,5 +1,10 @@
 # Changelog
 
+## Step 1 of BK-099 – screens vs references, pictures to generate (2026-12-08)
+- Session branch brought to 3adb8ac (fast-forward). Screen sheets app vs reference in design/explorations/2026-12-08_screen_sheets/ (goldens, no new render).
+- Review page «Binaa – screens and pictures to generate» with tick boxes: AR-010/011 prompts updated to the portrait family; AR-018 – AR-027 proposed (girl character, boy/girl screen, empty coming-soon sign, C03–C09 references); AR-012, AR-007, AR-008, AR-009 proposed to close.
+- User answers (interactive questions): BK-100, BK-102, BK-105, BK-106, BK-107 approved on the phone (Done); BK-111 checked with the BK-099 APK; D60 scope decided (later, before store → BK-112); D66 decided (C: cards now, profile later).
+
 
 ## BK-111 – Same sizes on every phone (D61 C) – 2026-12-08
 - New `FixedSizes` (common/entry_header.dart): text, buttons, logo and back button on the welcome, picker, coming-soon and rotate screens keep the sizes of a 393-dp phone on every phone; narrower phones get a little less; tablets one ×1.5 set (user choice; first version ×1.25).

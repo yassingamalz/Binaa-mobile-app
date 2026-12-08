@@ -596,7 +596,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-106
 
 ### D60 – Latin spelling of the app name: «Binaa», not «Benaa»
-- Status: Decided (spelling); scope Open (A applied for now)
+- Status: Decided
 - Question: How is بناء written in Latin letters, and where does the change apply?
 - Options for the scope: A) Only what the user sees (app name under the icon, English texts, store name)  B) A + code names (package names, folders, `benaa_app`, Android/iOS application ID `com.benaacenter.benaa_app`)
 - Claude recommendation [Suggestion]: A now; B only before the first store release, because a new application ID installs as a different app on the device.
@@ -604,8 +604,9 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User confirmation (2026-12-08, voice message, original words): "il nome dell'app deve essere Bina, non Bina con la I"
 - Spelling confirmed (2026-12-08, original message): "Binaa"
 - User request (2026-12-08, original message): "metti il nome" – applied by Claude to scope A (what the user sees: app name under the icon, English texts, web title) **[Assumption – pending D60 scope]**; code names and application ID unchanged.
-- Date decided: 2026-12-08 (spelling)
-- Impact: BK-107
+- User decision on the scope (2026-12-08, interactive question, answer word for word): "Later, before store (Recommended)" – code names and application ID stay «benaa» now; they change once, just before the first store release (BK-112).
+- Date decided: 2026-12-08 (spelling and scope)
+- Impact: BK-107, BK-112
 
 ### D61 – Same size on every phone, or scaled with the screen width?
 - Status: Decided
@@ -663,13 +664,14 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: CLAUDE.md section 11, every batch report
 
 ### D66 – Boy / girl choice before Skill Building
-- Status: Open
+- Status: Decided
 - Question: The user proposed (2026-12-08, original message): "Magari anche possiamo mettere un selettore di ragazzo o ragazza anche quando hai fatto andiamo a giocare, si fa 2 moduli tipo ragazza o ragazzo, così si hanno poi quando gli chiede di girare il telefono 2 noti diversi. Metterlo come placeholder per il momento e mettere anche nel backlog". Open points: where exactly the choice appears (after «تنمية المهارات» on the picker, or once in the child profile), whether it is asked every time or remembered on the device, and how it fits the child profile and consent (D7) when the backend exists.
 - Options: A) Two cards «ولد / بنت» after «تنمية المهارات», remembered on the device  B) Part of the child profile set by the parent or specialist (no question to the child)  C) A first, B when profiles exist
 - Claude recommendation [Suggestion]: C.
 - User decision (for now, 2026-12-08): "la parola al maschile va bene anche quello lì" – the masculine «يا بطل» stays until the choice exists; the choice is a backlog placeholder (BK-110).
-- Date decided:
-- Impact: BK-110, BK-109 (second Arabic voice «يا بطلة»; English needs no change)
+- User decision (2026-12-08, interactive question, answer word for word): "C: cards now, profile later (Recommended)" – two cards «ولد / بنت» after «تنمية المهارات», remembered on the device; later taken from the child profile set by the parent or specialist.
+- Date decided: 2026-12-08
+- Impact: BK-110, BK-109 (second Arabic voice «يا بطلة»; English needs no change), AR-018, AR-019
 
 ### D67 – Side of the corner buttons in Arabic and English
 - Status: Decided
