@@ -205,7 +205,9 @@ class _Metrics {
   double get afterLogo => _portrait ? 6 * s : 13 * s;
   double get centerLineSize => 34 * s * _grow(1.18);
   double get afterCenterLine => 14 * s;
-  double get taglineSize => 25 * s * _grow(1.18);
+  // Tagline: 30 px in the reference scale (its glyphs measure 34 px);
+  // 25 px was hard to read on phones (BK-105).
+  double get taglineSize => 30 * s * _grow(1.18);
   double get beforeDots => _portrait ? 30 * s : 44 * s;
   double get dotSize => 19 * s * _grow(1.1);
   double get dotGap => 8 * s;
@@ -723,8 +725,12 @@ class _CenterLine extends StatelessWidget {
 
 TextStyle? _taglineStyle(BuildContext context, _Metrics m) {
   final palette = BenaaWelcomePalette.of(BenaaTokens.of(context));
-  return Theme.of(context).textTheme.bodyLarge
-      ?.copyWith(fontSize: m.taglineSize, color: palette.body, height: 1.3);
+  return Theme.of(context).textTheme.bodyLarge?.copyWith(
+    fontSize: m.taglineSize,
+    fontWeight: BenaaFonts.semiBold,
+    color: palette.body,
+    height: 1.3,
+  );
 }
 
 /// The center slogan (D35, D44) where the reference shows its tagline.
@@ -862,11 +868,16 @@ class _Scene extends StatelessWidget {
       child: scene,
     );
     if (fadeSides) {
+      // Tablets: the picture is narrower than the screen; its sides melt
+      // into the background over a wide, eased band so no edge of the
+      // picture shows (BK-105, review 2026-12-07).
+      final half = mask.withValues(alpha: 0.5);
+      final most = mask.withValues(alpha: 0.85);
       scene = ShaderMask(
         blendMode: BlendMode.dstIn,
         shaderCallback: (bounds) => LinearGradient(
-          colors: [clear, mask, mask, clear],
-          stops: const [0, 0.07, 0.93, 1],
+          colors: [clear, half, most, mask, mask, most, half, clear],
+          stops: const [0, 0.1, 0.16, 0.22, 0.78, 0.84, 0.9, 1],
         ).createShader(bounds),
         child: scene,
       );
