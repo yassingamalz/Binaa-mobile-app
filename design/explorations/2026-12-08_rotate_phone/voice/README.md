@@ -19,4 +19,4 @@ excitable, Laomedeia – upbeat, Leda – youthful.
 Files: `<lang>_phrase<N>_<voice>.mp3` (one sentence), `listen/<lang>_<voice>_3_phrases.mp3`
 (the three sentences one after the other, for listening).
 
-Status: waiting for the user's choice (sentence + voice, Arabic and English). D64 open.
+Status: the user chose Laomedeia for Arabic and Puck for English (D64); sentence 1 used until the user names one. In the app: apps/benaa_app/assets/audio/<ar|en>/rotate_phone.mp3.

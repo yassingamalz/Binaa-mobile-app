@@ -3,55 +3,50 @@ import 'dart:math' as math;
 
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../common/benaa_logo.dart';
 import '../common/entry_header.dart';
-import '../common/gradient_button.dart';
 import '../common/orientation_lock.dart';
 import '../common/portrait_backdrop.dart';
 import '../common/secondary_button.dart';
+import '../common/shared_text_height.dart';
+import '../common/voice_prompts.dart';
 import '../welcome/welcome_background.dart';
 import '../welcome/welcome_waves.dart';
 import 'rotating_phone.dart';
 
-/// The three looks of the rotate-phone screen shown to the user to choose
-/// one (BK-109, examples of 2026-12-08). Only the chosen look stays.
-enum RotatePhoneLook {
-  /// A – welcome background and waves, the logo at its usual place, the
-  /// phone in the middle, the small «Continue» link at the bottom.
-  logo,
-
-  /// B – welcome background and waves, one white card with the phone,
-  /// the sentence and the «Continue» button.
-  card,
-
-  /// C – plain calm background without waves or logo: only the phone,
-  /// the sentence and a small «Continue».
-  plain,
-}
-
-/// Look used by the app while the user chooses (examples only).
-RotatePhoneLook debugRotatePhoneLook = RotatePhoneLook.logo;
-
-/// A-ROTATE – "turn your phone" (BK-109): shown on a phone held in
-/// portrait between the picker A04 and Skill Building, which is landscape
-/// only (D8, D53).
+/// A-ROTATE – "turn your phone" (BK-109, look A chosen by the user on
+/// 2026-12-08, D63): shown on a screen in portrait between the picker A04
+/// and Skill Building, which is landscape only (D8, D53).
+///
+/// Welcome background and waves, the logo at the place it has on the
+/// welcome and the picker (D62), a phone that turns, one short sentence
+/// and a small «Continue».
 ///
 /// The screen leaves the orientation free, so the app turns with the
 /// phone: as soon as it is in landscape, [onDone] opens the module. When
 /// the phone's auto-rotation is locked the app cannot turn by itself; the
-/// small «Continue» button (shown after [continueDelay]) opens the module,
-/// which then turns the app to landscape. A screen that is already in
-/// landscape (tablets, phones held sideways) calls [onDone] at once.
-class RotatePhoneScreen extends StatefulWidget {
+/// small «Continue» (shown after [continueDelay]) opens the module, which
+/// then turns the app to landscape. A screen that is already in landscape
+/// calls [onDone] at once.
+///
+/// Voice (D64): the sentence [voicePrompt] is spoken once when the screen
+/// opens (not in low-stimulation mode); a tap on the phone plays it again.
+class RotatePhoneScreen extends ConsumerStatefulWidget {
   const RotatePhoneScreen({
     super.key,
     required this.onDone,
     required this.onBack,
-    this.look = RotatePhoneLook.logo,
     this.continueDelay = const Duration(seconds: 3),
   });
+
+  /// Name of the spoken sentence (`assets/audio/<language>/`).
+  static const String voicePrompt = 'rotate_phone';
+
+  /// Wait before the sentence is spoken: the page has faded in.
+  static const Duration voiceDelay = Duration(milliseconds: 300);
 
   /// Opens Skill Building (C01).
   final VoidCallback onDone;
@@ -59,17 +54,15 @@ class RotatePhoneScreen extends StatefulWidget {
   /// Back to the picker A04.
   final VoidCallback onBack;
 
-  final RotatePhoneLook look;
-
   /// Time before «Continue» appears: a child who turns the phone at once
   /// never sees it.
   final Duration continueDelay;
 
   @override
-  State<RotatePhoneScreen> createState() => _RotatePhoneScreenState();
+  ConsumerState<RotatePhoneScreen> createState() => _RotatePhoneScreenState();
 }
 
-class _RotatePhoneScreenState extends State<RotatePhoneScreen>
+class _RotatePhoneScreenState extends ConsumerState<RotatePhoneScreen>
     with TickerProviderStateMixin {
   late final AnimationController _waves = AnimationController(
     vsync: this,
@@ -80,13 +73,17 @@ class _RotatePhoneScreenState extends State<RotatePhoneScreen>
     duration: RotatingPhone.period,
   );
   final Object _freeOrientation = OrientationLock.request(const []);
+  late final VoicePrompts _voice;
   Timer? _continueTimer;
+  Timer? _voiceTimer;
   bool _showContinue = false;
+  bool _voiceScheduled = false;
   bool _done = false;
 
   @override
   void initState() {
     super.initState();
+    _voice = ref.read(voicePromptsProvider);
     _continueTimer = Timer(widget.continueDelay, () {
       if (mounted) setState(() => _showContinue = true);
     });
@@ -120,12 +117,28 @@ class _RotatePhoneScreenState extends State<RotatePhoneScreen>
     }
     if (MediaQuery.orientationOf(context) == Orientation.landscape) {
       _finish();
+      return;
     }
+    // Spoken once, not in low-stimulation mode (a tap still plays it).
+    if (!_voiceScheduled && tokens.idleAnimations) {
+      _voiceScheduled = true;
+      final locale = Localizations.localeOf(context);
+      _voiceTimer = Timer(RotatePhoneScreen.voiceDelay, () {
+        if (mounted && !_done) {
+          _voice.play(RotatePhoneScreen.voicePrompt, locale);
+        }
+      });
+    }
+  }
+
+  void _speak() {
+    _voice.play(RotatePhoneScreen.voicePrompt, Localizations.localeOf(context));
   }
 
   void _finish() {
     if (_done) return;
     _done = true;
+    _voiceTimer?.cancel();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) widget.onDone();
     });
@@ -134,6 +147,8 @@ class _RotatePhoneScreenState extends State<RotatePhoneScreen>
   @override
   void dispose() {
     _continueTimer?.cancel();
+    _voiceTimer?.cancel();
+    _voice.stop();
     _waves.dispose();
     _phone.dispose();
     OrientationLock.release(_freeOrientation);
@@ -154,21 +169,10 @@ class _RotatePhoneScreenState extends State<RotatePhoneScreen>
         body: Stack(
           fit: StackFit.expand,
           children: [
-            if (widget.look == RotatePhoneLook.plain)
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [tokens.backgroundTop, tokens.backgroundBottom],
-                  ),
-                ),
-              )
-            else
-              WelcomeBackground(
-                waves: _waves,
-                wavesKey: const Key('rotatePhoneWaves'),
-              ),
+            WelcomeBackground(
+              waves: _waves,
+              wavesKey: const Key('rotatePhoneWaves'),
+            ),
             LayoutBuilder(
               builder: (context, constraints) {
                 final size = constraints.biggest;
@@ -179,11 +183,11 @@ class _RotatePhoneScreenState extends State<RotatePhoneScreen>
                 }
                 return _Layout(
                   size: size,
-                  look: widget.look,
                   phone: _phone,
                   showContinue: _showContinue,
-                  onContinue: widget.onDone,
+                  onContinue: _finish,
                   onBack: widget.onBack,
+                  onPhoneTap: _speak,
                 );
               },
             ),
@@ -197,19 +201,22 @@ class _RotatePhoneScreenState extends State<RotatePhoneScreen>
 class _Layout extends StatelessWidget {
   const _Layout({
     required this.size,
-    required this.look,
     required this.phone,
     required this.showContinue,
     required this.onContinue,
     required this.onBack,
+    required this.onPhoneTap,
   });
 
   final Size size;
-  final RotatePhoneLook look;
   final Animation<double> phone;
   final bool showContinue;
   final VoidCallback onContinue;
   final VoidCallback onBack;
+  final VoidCallback onPhoneTap;
+
+  /// Height of «Continue».
+  static const double _continueHeight = BenaaSizes.minTouchTarget + 4;
 
   @override
   Widget build(BuildContext context) {
@@ -218,228 +225,128 @@ class _Layout extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final s = EntryHeader.scale(size, padding);
     final side = math.max(BenaaSpacing.lg, size.width * 0.08);
-    final wavesBottom = look == RotatePhoneLook.plain
-        ? padding.bottom + BenaaSpacing.lg
-        : math.max(
-            padding.bottom,
-            WelcomeWaves.bandHeight(size, side, size.width - side),
-          ) +
-          BenaaSpacing.md;
+    final wavesBottom =
+        math.max(
+          padding.bottom,
+          WelcomeWaves.bandHeight(size, side, size.width - side),
+        ) +
+        BenaaSpacing.md;
     final buttonTop = padding.top + math.max(27 * s, BenaaSpacing.sm);
     final buttonHeight = math.max(76 * s, BenaaSizes.minTouchTarget);
-    final message = Text(
-      l10n.rotatePhoneMessage,
-      key: const Key('rotatePhoneMessage'),
-      textAlign: TextAlign.center,
-      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-        fontSize: math.max(64 * s, 22),
-        fontWeight: BenaaFonts.black,
-        color: BenaaPickerPalette.of(tokens).title,
-        height: 1.3,
-      ),
-    );
-    final continueButton = _ContinueButton(
-      visible: showContinue,
-      look: look,
-      onPressed: onContinue,
-      label: l10n.rotatePhoneContinue,
-    );
-    final back = PositionedDirectional(
-      start: math.max(36 * s, BenaaSpacing.sm + 4),
-      top: buttonTop,
-      child: PortraitBackButton(
-        key: const Key('rotatePhoneBackButton'),
-        width: math.max(108 * s, 56),
-        height: buttonHeight,
-        onPressed: onBack,
-      ),
-    );
-    final phoneSize = math.min(size.width * 0.62, size.height * 0.34);
-    final animation = Semantics(
-      image: true,
-      label: l10n.rotatePhoneSemanticLabel,
-      child: RotatingPhone(
-        key: const Key('rotatingPhone'),
-        animation: phone,
-        size: phoneSize,
-      ),
-    );
+    final logoTop = EntryHeader.logoTop(size, padding);
+    final logoHeight = EntryHeader.logoHeight(size, padding);
+    final contentTop =
+        logoTop + logoHeight + EntryHeader.gapBelowLogo(size, padding);
+    final textWidth = size.width - 2 * side;
 
-    switch (look) {
-      case RotatePhoneLook.logo:
-        final logoTop = EntryHeader.logoTop(size, padding);
-        final logoHeight = EntryHeader.logoHeight(size, padding);
-        final contentTop =
-            logoTop + logoHeight + EntryHeader.gapBelowLogo(size, padding);
-        return Stack(
-          children: [
-            Positioned(
-              top: logoTop,
-              left: 0,
-              right: 0,
-              child: Center(child: BenaaLogo(height: logoHeight)),
-            ),
-            back,
-            Positioned(
-              top: contentTop,
-              left: side,
-              right: side,
-              bottom: wavesBottom,
-              child: Column(
-                children: [
-                  Expanded(child: Center(child: animation)),
-                  message,
-                  const SizedBox(height: BenaaSpacing.lg),
-                  continueButton,
-                ],
+    final style = Theme.of(context).textTheme.headlineMedium?.copyWith(
+      fontSize: math.max(64 * s, 22),
+      fontWeight: BenaaFonts.black,
+      color: BenaaPickerPalette.of(tokens).title,
+      height: 1.3,
+    );
+    final textScaler = MediaQuery.textScalerOf(context);
+    // As tall as the longest language, so the phone and «Continue» keep
+    // their places in Arabic and English (as BK-108).
+    final messageHeight = tallestInAppLanguages(
+      (l10n, direction) => measureTextHeight(
+        l10n.rotatePhoneMessage,
+        style: style,
+        width: textWidth,
+        direction: direction,
+        textScaler: textScaler,
+      ),
+    );
+    final continueStyle = Theme.of(context).textTheme.titleMedium
+        ?.copyWith(fontWeight: BenaaFonts.bold);
+
+    return Stack(
+      children: [
+        Positioned(
+          top: logoTop,
+          left: 0,
+          right: 0,
+          child: Center(child: BenaaLogo(height: logoHeight)),
+        ),
+        PositionedDirectional(
+          start: math.max(36 * s, BenaaSpacing.sm + 4),
+          top: buttonTop,
+          child: PortraitBackButton(
+            key: const Key('rotatePhoneBackButton'),
+            width: math.max(108 * s, 56),
+            height: buttonHeight,
+            onPressed: onBack,
+          ),
+        ),
+        Positioned(
+          top: contentTop,
+          left: side,
+          right: side,
+          bottom: wavesBottom,
+          child: Column(
+            children: [
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    final phoneSize = math.min(
+                      math.min(box.maxWidth, box.maxHeight),
+                      math.min(size.width * 0.62, size.height * 0.34),
+                    );
+                    return Center(
+                      child: Semantics(
+                        button: true,
+                        label: l10n.rotatePhoneSemanticLabel,
+                        hint: l10n.rotatePhoneReplayHint,
+                        child: GestureDetector(
+                          key: const Key('rotatingPhoneTap'),
+                          behavior: HitTestBehavior.opaque,
+                          onTap: onPhoneTap,
+                          child: RotatingPhone(
+                            key: const Key('rotatingPhone'),
+                            animation: phone,
+                            size: phoneSize,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
               ),
-            ),
-          ],
-        );
-      case RotatePhoneLook.card:
-        final cardTop = buttonTop + buttonHeight + BenaaSpacing.lg;
-        return Stack(
-          children: [
-            back,
-            Positioned(
-              top: cardTop,
-              left: side * 0.6,
-              right: side * 0.6,
-              bottom: wavesBottom,
-              child: Center(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: tokens.surfaceCard,
-                    borderRadius: BorderRadius.circular(BenaaRadius.xl),
-                    boxShadow: tokens.cardShadow,
-                    border: tokens.mode == BenaaThemeMode.highContrast
-                        ? Border.all(
-                            color: tokens.outline,
-                            width: tokens.outlineWidth,
-                          )
-                        : null,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      BenaaSpacing.lg,
-                      BenaaSpacing.xl,
-                      BenaaSpacing.lg,
-                      BenaaSpacing.lg,
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        animation,
-                        const SizedBox(height: BenaaSpacing.lg),
-                        message,
-                        const SizedBox(height: BenaaSpacing.lg),
-                        continueButton,
-                      ],
+              SharedTextBox(
+                height: messageHeight,
+                child: Text(
+                  l10n.rotatePhoneMessage,
+                  key: const Key('rotatePhoneMessage'),
+                  textAlign: TextAlign.center,
+                  style: style,
+                ),
+              ),
+              const SizedBox(height: BenaaSpacing.lg),
+              SizedBox(
+                height: _continueHeight,
+                child: AnimatedOpacity(
+                  opacity: showContinue ? 1 : 0,
+                  duration: BenaaMotion.long,
+                  child: IgnorePointer(
+                    ignoring: !showContinue,
+                    child: ExcludeSemantics(
+                      excluding: !showContinue,
+                      child: SecondaryButton(
+                        key: const Key('rotatePhoneContinue'),
+                        label: l10n.rotatePhoneContinue,
+                        onPressed: onContinue,
+                        height: _continueHeight,
+                        textStyle: continueStyle,
+                        horizontalPadding: BenaaSpacing.xl,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
-        );
-      case RotatePhoneLook.plain:
-        return Stack(
-          children: [
-            back,
-            Positioned(
-              top: buttonTop + buttonHeight,
-              left: side,
-              right: side,
-              bottom: wavesBottom,
-              child: Column(
-                children: [
-                  const Spacer(),
-                  RotatingPhone(
-                    key: const Key('rotatingPhone'),
-                    animation: phone,
-                    size: phoneSize * 1.15,
-                  ),
-                  const SizedBox(height: BenaaSpacing.xl),
-                  message,
-                  const Spacer(),
-                  continueButton,
-                ],
-              ),
-            ),
-          ],
-        );
-    }
-  }
-}
-
-/// «Continue»: small, so the turning phone stays the main message. Fades
-/// in after the delay; keeps its place before, so nothing moves.
-class _ContinueButton extends StatelessWidget {
-  const _ContinueButton({
-    required this.visible,
-    required this.look,
-    required this.onPressed,
-    required this.label,
-  });
-
-  final bool visible;
-  final RotatePhoneLook look;
-  final VoidCallback onPressed;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
-    final textStyle = Theme.of(context).textTheme.titleMedium?.copyWith(
-      fontWeight: BenaaFonts.bold,
-    );
-    final Widget button = switch (look) {
-      RotatePhoneLook.card => GradientButton(
-        label: label,
-        onPressed: onPressed,
-        height: BenaaSizes.minTouchTarget + 4,
-        textStyle: textStyle?.copyWith(color: tokens.onPrimary),
-        horizontalPadding: BenaaSpacing.xl,
-      ),
-      RotatePhoneLook.logo => SecondaryButton(
-        label: label,
-        onPressed: onPressed,
-        height: BenaaSizes.minTouchTarget + 4,
-        textStyle: textStyle,
-        horizontalPadding: BenaaSpacing.xl,
-      ),
-      RotatePhoneLook.plain => TextButton(
-        onPressed: onPressed,
-        style: TextButton.styleFrom(
-          minimumSize: const Size(
-            BenaaSizes.minTouchTarget * 2,
-            BenaaSizes.minTouchTarget,
-          ),
-          foregroundColor: tokens.primary,
-        ),
-        child: Text(
-          label,
-          style: textStyle?.copyWith(
-            color: tokens.primary,
-            decoration: TextDecoration.underline,
-            decorationColor: tokens.primary,
+            ],
           ),
         ),
-      ),
-    };
-    return AnimatedOpacity(
-      opacity: visible ? 1 : 0,
-      duration: BenaaMotion.long,
-      child: IgnorePointer(
-        ignoring: !visible,
-        child: ExcludeSemantics(
-          excluding: !visible,
-          child: KeyedSubtree(
-            key: const Key('rotatePhoneContinue'),
-            child: button,
-          ),
-        ),
-      ),
+      ],
     );
   }
 }

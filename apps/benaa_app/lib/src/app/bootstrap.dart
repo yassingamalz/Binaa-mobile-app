@@ -5,6 +5,7 @@ import '../app.dart';
 import 'config/app_config.dart';
 import 'errors/crash_reporter.dart';
 import 'errors/error_handling.dart';
+import '../common/voice_prompts.dart';
 import 'logging/benaa_logger.dart';
 
 /// Composition root (BK-037, docs/12-architecture.md §6.4): reads the
@@ -24,5 +25,12 @@ void bootstrap({AppConfig? config}) {
   ).install();
   logger.info('app', 'started', {'flavor': appConfig.flavor});
   // Keep the native launch screen until the splash pictures are ready.
-  runApp(BenaaApp(config: appConfig, logger: logger, crashReporter: reporter));
+  runApp(
+    BenaaApp(
+      config: appConfig,
+      logger: logger,
+      crashReporter: reporter,
+      voicePrompts: JustAudioVoicePrompts(),
+    ),
+  );
 }

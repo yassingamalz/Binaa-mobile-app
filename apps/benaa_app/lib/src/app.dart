@@ -9,6 +9,7 @@ import 'app/logging/benaa_logger.dart';
 import 'app/providers.dart';
 import 'app/routing/app_router.dart';
 import 'common/full_screen.dart';
+import 'common/voice_prompts.dart';
 import 'demo/demo_child_profile.dart';
 
 /// First screen of the app: the splash (A01, BK-102) in the real app;
@@ -38,6 +39,7 @@ class BenaaApp extends StatelessWidget {
     this.config,
     this.logger,
     this.crashReporter,
+    this.voicePrompts,
     this.initialLocale = benaaDefaultLocale,
     this.startScreen = BenaaStartScreen.splash,
     this.themeMode = BenaaThemeMode.standard,
@@ -46,6 +48,9 @@ class BenaaApp extends StatelessWidget {
 
   /// Build configuration; dev configuration when null (tests).
   final AppConfig? config;
+
+  /// Spoken guidance (BK-109); silent when null (tests).
+  final VoicePrompts? voicePrompts;
 
   /// PII-free logger; silent when null (tests).
   final BenaaLogger? logger;
@@ -88,6 +93,7 @@ class BenaaApp extends StatelessWidget {
         config,
         logger,
         crashReporter,
+        voicePrompts,
         initialLocale,
         startScreen,
         themeMode,
@@ -98,6 +104,8 @@ class BenaaApp extends StatelessWidget {
         if (logger != null) loggerProvider.overrideWithValue(logger!),
         if (crashReporter != null)
           crashReporterProvider.overrideWithValue(crashReporter!),
+        if (voicePrompts != null)
+          voicePromptsProvider.overrideWithValue(voicePrompts!),
         initialLocaleProvider.overrideWithValue(initialLocale),
         initialComfortSettingsProvider.overrideWithValue(
           ComfortSettings.forMode(themeMode),

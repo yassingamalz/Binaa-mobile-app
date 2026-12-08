@@ -1254,20 +1254,23 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 
 
 ### BK-109 – "Turn your phone" screen before Skill Building (A-ROTATE)
-- Phase: P2 · Batch: TBD · Status: In progress – three looks sent to the user (A logo, B card, C plain), waiting for the choice
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (screenshots and voice; final check on the phone, APK) – look A chosen by the user 2026-12-08 (D63); voice Laomedeia (ar) and Puck (en), D64
 - Visual: yes
 - Labels: type:feature, area:entry, area:child, lang:ar, lang:en
 - Story: As a child, I want a calm picture that shows me how to turn the phone, so that I know what to do before the games open in landscape.
 - Origin: user 2026-12-08 (original message): "una schermata "gira il telefono" prima di entrare in Skill Building (orizzontale, D8). Animazione semplice di un telefono che ruota, frase breve in arabo e inglese dagli ARB, passaggio automatico quando il telefono è in orizzontale, un piccolo pulsante "Continua" se la rotazione è bloccata, mai mostrata sui tablet già in orizzontale, calma anche in modalità bassa stimolazione. Fammi 2–3 esempi come schermate (arabo e inglese, telefono), io scelgo, poi la implementi con test e golden."
 - Examples: design/explorations/2026-12-08_rotate_phone/
 - Acceptance criteria:
-  - [ ] Picker «تنمية المهارات» in portrait → A-ROTATE; screen already in landscape (tablets, phone held sideways) → C01 directly, A-ROTATE never shown
-  - [ ] A phone drawn with the tokens turns a quarter, calm (no flashing, no bounce); one short sentence from the ARB files (ar, en)
-  - [ ] The orientation is free on A-ROTATE: when the phone is in landscape, C01 opens by itself
-  - [ ] Small «متابعة / Continue» after 3 s for phones with rotation locked; it opens C01, which turns the app to landscape
-  - [ ] Back button and system back → picker
-  - [ ] Low-stimulation mode: slower turn, no wave movement; system "reduce motion": still picture
-  - [ ] Arabic and English: the same places (as BK-108); no overlap or cut text on the 5 devices, normal and double system text
-  - [ ] Widget tests and goldens (5 devices portrait × ar/en, low-stimulation, high-contrast); screenshots approved by the user; final check on the phone (APK)
-  - [ ] Spoken sentence (user 2026-12-08: "poi la metti anche un audio"), lively voice from the Gemini API, in the app language (D49); sentence and voice chosen by the user from design/explorations/2026-12-08_rotate_phone/voice/
-- Depends on: D8, D53, BK-108, D64
+  - [x] Picker «تنمية المهارات» in portrait → A-ROTATE; screen already in landscape (tablets, phone held sideways) → C01 directly, A-ROTATE never shown
+  - [x] A phone drawn with the tokens turns a quarter, calm (no flashing, no bounce); one short sentence from the ARB files (ar, en)
+  - [x] The orientation is free on A-ROTATE: when the phone is in landscape, C01 opens by itself
+  - [x] Small «متابعة / Continue» after 3 s for phones with rotation locked; it opens C01, which turns the app to landscape
+  - [x] Back button and system back → picker
+  - [x] Low-stimulation mode: slower turn, no wave movement; system "reduce motion": still picture
+  - [x] Arabic and English: the same places (as BK-108); no overlap or cut text on the 5 devices, normal and double system text
+  - [x] Widget tests (27) and goldens (16: 5 devices portrait × ar/en, low-stimulation, high-contrast, 2 animation frames)
+  - [ ] Screenshots and voice approved by the user; sentence 1 confirmed or changed [Assumption – pending D64]
+  - [ ] Final check on the phone (APK): rotation, «Continue» with rotation locked, voice
+  - [x] Spoken sentence (user 2026-12-08: "poi la metti anche un audio"), lively voice from the Gemini API, in the app language (D49); sentence and voice chosen by the user from design/explorations/2026-12-08_rotate_phone/voice/
+- Implementation notes: the voice plays once 0.3 s after the screen opens (not in low-stimulation mode), a tap on the phone plays it again, it stops when the screen goes; files assets/audio/<ar|en>/rotate_phone.mp3 (trimmed, loudness −16 LUFS, checked by transcription); player `just_audio` (new dependency, MIT, local files only), silent in tests.
+- Depends on: D8, D53, BK-108, D63, D64

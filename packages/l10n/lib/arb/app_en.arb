@@ -93,5 +93,6 @@
   "pickerShowCard": "Show card {number}",
   "rotatePhoneMessage": "Turn your phone to start playing",
   "rotatePhoneContinue": "Continue",
-  "rotatePhoneSemanticLabel": "A phone turning sideways"
+  "rotatePhoneSemanticLabel": "A phone turning sideways",
+  "rotatePhoneReplayHint": "Tap to listen again"
 }

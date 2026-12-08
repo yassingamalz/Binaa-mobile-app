@@ -19,6 +19,7 @@ dependencies:
   benaa_core_models: any
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.5
+  just_audio: ^0.10.6
 
 dev_dependencies:
   flutter_test:
@@ -29,6 +30,9 @@ flutter:
   uses-material-design: true
   assets:
     - assets/brand/
+    # Spoken guidance per language (BK-109, D49, D64).
+    - assets/audio/ar/
+    - assets/audio/en/
     # Illustrations AR-003 – AR-006 (integrated 2026-12-06, used by BK-033;
     # catalogue in lib/src/common/illustrations.dart).
     - assets/illustrations/scenes/

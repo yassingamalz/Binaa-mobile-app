@@ -436,5 +436,9 @@
   "rotatePhoneSemanticLabel": "صورة هاتف يدور إلى الوضع الأفقي",
   "@rotatePhoneSemanticLabel": {
     "description": "BK-109: screen-reader label of the turning-phone animation."
+  },
+  "rotatePhoneReplayHint": "اضغط للاستماع مرة أخرى",
+  "@rotatePhoneReplayHint": {
+    "description": "BK-109: screen-reader hint of the turning phone: a tap plays the spoken sentence again."
   }
 }

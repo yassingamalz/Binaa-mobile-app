@@ -627,17 +627,17 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 
 
 ### D63 – Look of the "turn your phone" screen (A-ROTATE)
-- Status: Open
+- Status: Decided
 - Question: Which of the three looks should the rotate-phone screen take? (BK-109)
 - Options: A) Welcome background and waves, logo at its usual place, phone in the middle, outlined «Continue»  B) Welcome background and waves, one white card with phone, sentence and filled «Continue»  C) Plain soft background without waves or logo, bigger phone, «Continue» as a small link
 - Examples: design/explorations/2026-12-08_rotate_phone/
 - Claude recommendation [Suggestion]: A – the logo stays where it was on the welcome and the picker, so only the content changes (as D62); the phone is the one big thing on the screen.
-- User decision:
-- Date decided:
+- User decision (2026-12-08, original message): "Sì, sì, lo stile dell'app da rotatoria è la A, te lo confermo." – option A
+- Date decided: 2026-12-08
 - Impact: BK-109
 
 ### D64 – Spoken guidance with generated voices (Google text-to-speech)
-- Status: Open
+- Status: Decided in part (voices for app guidance); scope vs D18 Open
 - Question: The user proposed (2026-12-08, original message): "possiamo generare con l'API di Google che abbiamo voci che possono essere utilizzate, voci gentili che possono essere utilizzate per dare al bambino di indicazioni o consigli. Non so se lo dobbiamo utilizzare già nel welcome screen per dire marhaban bikum fi bine, seleziona lingua o qualcosa di quello." Where should generated voices be used, and may they ship in released versions? D18 says today: text-to-speech for drafts, recorded voice for released content.
 - Options: A) Keep D18: generated voices only for drafts and tests, recorded voice for release  B) Generated voices allowed in release for short app phrases (navigation, "turn your phone", praise), recorded voice for activity instructions  C) Generated voices everywhere, recorded voice later where the center asks for it
 - Where [Suggestion]: not on the welcome and the picker (adults choose there, the phone may be in a waiting room, and a voice on every start gets tiring); yes on the screens of the child: A-ROTATE ("turn the phone", useful for a child who does not read yet), the child home, praise and instructions in the games. Always with a replay button and the sound setting; never automatic in low-stimulation mode unless the parent turns it on.
@@ -645,6 +645,9 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - To check before deciding [Unverified]: whether the Google voices speak Egyptian Arabic or only Modern Standard Arabic, and whether the terms of the user's Google account allow shipping the generated audio in the app.
 - Claude recommendation [Suggestion]: B, after hearing two or three sample phrases in Arabic and English.
 - Samples (2026-12-08): user asked (original message) "poi la metti anche un audio, genero con Gemini API, magari mi fai vedere quali esempi prima così ti seleziono, chi dice con una voce vivace che dà emozione al bambino, giriamo il telefono per iniziare a giocare, campione". 3 sentences × 4 voices × ar/en generated with the Gemini API: design/explorations/2026-12-08_rotate_phone/voice/
-- User decision:
-- Date decided:
-- Impact: D18, D49, BK-109 (optional voice), docs/17 Q5, BK-026
+- User decision (2026-12-08, original messages): "Allora, per l'arabo vorrei utilizzare la voce la home, la terza. Per l'inglese vorrei utilizzare la voce book, che è la prima." · "E metti anche le indicazioni vocali, così nell'utilizzo dell'app le persone o un ragazzo sa cosa chiede quella schermata." – generated voices are used for the spoken guidance of the app screens, starting with A-ROTATE: Arabic voice Laomedeia, English voice Puck (Claude's reading of "la home" and "book").
+- Sentence: the user did not name one of the three; Claude used sentence 1 (closest to the user's own words "giriamo il telefono per iniziare a giocare, campione") **[Assumption – pending the user's choice of sentence]**.
+- Still open: whether D18 (recorded voice for released activity instructions) changes too; the masculine «يا بطل» for girls; the on-screen text (Modern Standard Arabic) differs from the spoken sentence (Egyptian Arabic); the Gemini terms for shipping generated audio [Unverified].
+- Note on generation (2026-12-08): the Gemini voice models of the user's key (gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-3.1-flash-tts-preview) refuse a separate style instruction ("Developer instruction is not enabled for this model"); the style goes as a short prefix in the text, so every clip is checked by a transcription before use.
+- Date decided: 2026-12-08 (guidance voices); rest open
+- Impact: D18, D49, BK-109, docs/17 Q5, BK-026

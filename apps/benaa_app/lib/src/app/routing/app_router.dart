@@ -176,8 +176,7 @@ GoRouter createAppRouter({
               PickerArea.skillBuilding =>
                 !childMode
                     ? showComingSoon(context)
-                    : MediaQuery.orientationOf(context) ==
-                          Orientation.landscape
+                    : MediaQuery.orientationOf(context) == Orientation.landscape
                     ? context.goNamed(
                         AppRoute.childHome.id,
                         pathParameters: {'childRef': childRef},
@@ -208,7 +207,6 @@ GoRouter createAppRouter({
           pageBuilder: (context, state) => _entryPage(
             state,
             RotatePhoneScreen(
-              look: debugRotatePhoneLook,
               onBack: () => context.goNamed(AppRoute.picker.id),
               onDone: () => context.goNamed(
                 AppRoute.childHome.id,

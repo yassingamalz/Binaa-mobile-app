@@ -1,5 +1,11 @@
 # Changelog
 
+## BK-109 – "Turn your phone" screen with voice (2026-12-08)
+- New screen A-ROTATE between the picker and Skill Building when the screen is in portrait: a drawn phone turns, one sentence (ARB), the module opens by itself in landscape, small «Continue» after 3 s for phones with rotation locked, back to the picker; tablets in landscape go straight in.
+- Look A chosen by the user (D63): welcome background and waves, logo at the welcome's place.
+- Spoken guidance (D64): Gemini voices Laomedeia (Arabic, Egyptian) and Puck (English), sentence 1 [Assumption – pending the sentence choice]; plays once, tap on the phone repeats, not automatic in low-stimulation mode. New dependency `just_audio`.
+- Checks: flutter analyze clean, 688 tests pass (27 new, 16 new goldens), guard checks pass. Not checked on a real phone.
+
 ## Review fixes 2026-12-08 – splash, welcome, picker (BK-105, BK-106)
 - Phone test 2026-12-08: splash shows at once (no pale frame, no status bar at launch); welcome buttons text only (user choice V3), subtitle on balanced lines.
 - Welcome: clear gap between logo and centre line (portrait); language button L1 (user choice): pill with globe and the other language's full name, short name on narrow phones (replaced: the full name, smaller text on narrow phones).

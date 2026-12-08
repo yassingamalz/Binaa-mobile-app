@@ -8,6 +8,8 @@ flutter_lints
 flutter_riverpod
 go_router
 intl
+# just_audio: spoken instructions and guidance (BK-109, docs/12 prompt player); MIT, local asset files only, no network or analytics.
+just_audio
 lints
 material_ui
 melos

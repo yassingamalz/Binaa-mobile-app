@@ -28,4 +28,4 @@ Same in all three looks:
 `examples_preview_test.dart.txt`: the temporary test that made the pictures
 (copy to `apps/benaa_app/test/` and run with `--update-goldens`).
 
-Status: waiting for the user's choice.
+Status: the user chose A on 2026-12-08 (D63); implemented in BK-109. Looks B and C and the preview switch were removed from the code; `examples_preview_test.dart.txt` works only with commit 0786657 or earlier.

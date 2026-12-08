@@ -347,4 +347,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rotatePhoneSemanticLabel => 'A phone turning sideways';
+
+  @override
+  String get rotatePhoneReplayHint => 'Tap to listen again';
 }

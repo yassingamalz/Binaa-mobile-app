@@ -361,4 +361,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rotatePhoneSemanticLabel => 'صورة هاتف يدور إلى الوضع الأفقي';
+
+  @override
+  String get rotatePhoneReplayHint => 'اضغط للاستماع مرة أخرى';
 }

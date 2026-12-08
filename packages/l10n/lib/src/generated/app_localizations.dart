@@ -660,6 +660,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'صورة هاتف يدور إلى الوضع الأفقي'**
   String get rotatePhoneSemanticLabel;
+
+  /// BK-109: screen-reader hint of the turning phone: a tap plays the spoken sentence again.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط للاستماع مرة أخرى'**
+  String get rotatePhoneReplayHint;
 }
 
 class _AppLocalizationsDelegate
