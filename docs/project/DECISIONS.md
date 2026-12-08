@@ -615,6 +615,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision (2026-12-08, interactive question, answer word for word): "C: same size + tablet (Recommended)"
 - Date decided: 2026-12-08
 - Impact: BK-103 (welcome, picker), BK-102 (splash), BK-109, later all portrait screens; golden tests → BK-111
+- Follow-up (2026-12-08, interactive question on the BK-111 screenshots, answer word for word): tablet size "×1.5 (Recommended)" – tablets use the phone sizes ×1.5.
 
 ### D62 – Welcome and picker: same logo place and background
 - Status: Decided

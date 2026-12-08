@@ -51,9 +51,9 @@ abstract final class FixedSizes {
   /// Width (dp) of the phone whose sizes every phone gets.
   static const double phoneWidth = 393;
 
-  /// Tablets (short side ≥ 600): this much larger than phones
-  /// [Suggestion].
-  static const double tabletFactor = 1.25;
+  /// Tablets (short side ≥ 600): this much larger than phones (user
+  /// choice of 2026-12-08: ×1.5).
+  static const double tabletFactor = 1.5;
 
   /// Screen dp per pixel of a reference [referenceWidth] px wide, for
   /// text, buttons and logos on a screen of [size]. A phone narrower than

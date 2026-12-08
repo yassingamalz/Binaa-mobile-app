@@ -1297,8 +1297,8 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Origin: user 2026-12-08, D61: "C: same size + tablet (Recommended)"
 - Acceptance criteria:
   - [x] Portrait screens (welcome A02, picker A04, coming soon A-COMING, rotate A-ROTATE): text, buttons, logo and back button at the sizes of a 393-dp phone on every phone (short side < 600); a narrower phone (360 dp) gets a little less so nothing wraps or is cut; pictures and spaces adapt to the screen. Splash A01 unchanged: it is one picture scaled by height.
-  - [x] Tablets (short side ≥ 600): one larger fixed set [Suggestion: ×1.25] – factor to be confirmed by the user on the screenshots
+  - [x] Tablets (short side ≥ 600): one larger fixed set, ×1.5 the phone sizes (user answer 2026-12-08, interactive question, word for word: "×1.5 (Recommended)"; first version ×1.25)
   - [x] D58 (text at most 1.15×) and the BK-105/BK-108/BK-109 checks still pass on the 5 devices, ar/en, font 1.0/2.0 (691 tests pass; new test test/bk111_fixed_sizes_test.dart)
   - [x] Goldens updated (only the 20 tablet portrait goldens change; phone_small, iphone and landscape unchanged); before/after sheets in design/explorations/2026-12-08_fixed_sizes/
-  - [ ] Check on the phone (APK) and user approval
+  - [ ] Check on the phone (APK) and user approval (2026-12-08: "Not tested yet")
 - Depends on: D61, D58

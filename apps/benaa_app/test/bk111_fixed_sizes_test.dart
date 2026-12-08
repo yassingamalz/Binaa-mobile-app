@@ -91,8 +91,8 @@ void main() {
     final phone = await _measure(tester, _phones.first);
     final tablet = await _measure(tester, _ipad);
     for (final key in ['logo', 'pickerTitle', 'rotateMessage']) {
-      expect(tablet[key]!, greaterThan(phone[key]! * 1.1), reason: key);
-      expect(tablet[key]!, lessThan(phone[key]! * 1.4), reason: key);
+      expect(tablet[key]!, greaterThan(phone[key]! * 1.3), reason: key);
+      expect(tablet[key]!, lessThan(phone[key]! * 1.7), reason: key);
     }
   });
 

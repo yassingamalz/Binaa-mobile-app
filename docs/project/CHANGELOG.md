@@ -2,7 +2,7 @@
 
 
 ## BK-111 – Same sizes on every phone (D61 C) – 2026-12-08
-- New `FixedSizes` (common/entry_header.dart): text, buttons, logo and back button on the welcome, picker, coming-soon and rotate screens keep the sizes of a 393-dp phone on every phone; narrower phones get a little less; tablets one ×1.25 set.
+- New `FixedSizes` (common/entry_header.dart): text, buttons, logo and back button on the welcome, picker, coming-soon and rotate screens keep the sizes of a 393-dp phone on every phone; narrower phones get a little less; tablets one ×1.5 set (user choice; first version ×1.25).
 - The picker header no longer grows on tall screens; spare height goes to the cards and gaps.
 - 20 tablet goldens updated; phone and landscape goldens unchanged. New test bk111_fixed_sizes_test.dart. Status: Awaiting visual approval.
 
