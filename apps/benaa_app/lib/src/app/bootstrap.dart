@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../splash/splash_screen.dart';
 import 'config/app_config.dart';
 import 'errors/crash_reporter.dart';
 import 'errors/error_handling.dart';
@@ -23,5 +24,7 @@ void bootstrap({AppConfig? config}) {
     flavor: appConfig.flavor,
   ).install();
   logger.info('app', 'started', {'flavor': appConfig.flavor});
+  // Keep the native launch screen until the splash pictures are ready.
+  SplashScreen.holdNativeLaunchScreen = true;
   runApp(BenaaApp(config: appConfig, logger: logger, crashReporter: reporter));
 }

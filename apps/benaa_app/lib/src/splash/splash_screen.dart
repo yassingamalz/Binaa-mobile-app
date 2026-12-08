@@ -42,8 +42,11 @@ class SplashScreen extends StatefulWidget {
   /// Longest wait for the splash pictures before the bar starts anyway.
   static const Duration maxImageWait = Duration(seconds: 2);
 
-  /// Fade-in of the logo and the scene once they are decoded.
-  static const Duration appearDuration = Duration(milliseconds: 250);
+  /// True in the real app (bootstrap): the first frame is held, so the
+  /// native launch screen stays, until the splash pictures are decoded;
+  /// then the splash appears whole, without a pale half-drawn moment
+  /// (phone test 2026-12-08). Tests leave it false.
+  static bool holdNativeLaunchScreen = false;
 
   /// One slow wave cycle (0.25 loops per second, well below
   /// [BenaaMotion.maxLoopsPerSecond]).
@@ -65,7 +68,7 @@ class _SplashScreenState extends State<SplashScreen>
   bool _finished = false;
 
   /// True once the logo and the scene are decoded (or [maxImageWait] has
-  /// passed): only then do they fade in and the bar start, so the splash
+  /// passed): only then are they shown and the bar starts, so the splash
   /// never opens on an empty sky (BK-105).
   bool _ready = false;
   Timer? _imageWait;
@@ -106,6 +109,10 @@ class _SplashScreenState extends State<SplashScreen>
   /// of the next screens (welcome, picker) in the background, so they do
   /// not appear one after the other.
   void _prepareImages() {
+    if (SplashScreen.holdNativeLaunchScreen && !_holdingFirstFrame) {
+      _holdingFirstFrame = true;
+      WidgetsBinding.instance.deferFirstFrame();
+    }
     _imageWait = Timer(SplashScreen.maxImageWait, _start);
     void ignore(Object _, StackTrace? _) {}
     Future.wait([
@@ -129,9 +136,18 @@ class _SplashScreenState extends State<SplashScreen>
 
   void _start() {
     _imageWait?.cancel();
+    _releaseFirstFrame();
     if (_ready || !mounted) return;
     setState(() => _ready = true);
     _progress?.forward();
+  }
+
+  bool _holdingFirstFrame = false;
+
+  void _releaseFirstFrame() {
+    if (!_holdingFirstFrame) return;
+    _holdingFirstFrame = false;
+    WidgetsBinding.instance.allowFirstFrame();
   }
 
   void _onStatus(AnimationStatus status) {
@@ -153,6 +169,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void dispose() {
     _imageWait?.cancel();
+    _releaseFirstFrame();
     _progress?.dispose();
     _waves.dispose();
     final lock = _portraitLock;
@@ -188,11 +205,9 @@ class _SplashScreenState extends State<SplashScreen>
                 children: [
                   Positioned.fill(child: _Sky(palette: palette)),
                   Positioned.fill(
-                    child: AnimatedOpacity(
+                    child: Visibility.maintain(
                       key: const Key('splashContent'),
-                      opacity: _ready ? 1 : 0,
-                      duration: SplashScreen.appearDuration,
-                      curve: Curves.easeOut,
+                      visible: _ready,
                       child: Stack(
                         clipBehavior: Clip.hardEdge,
                         children: [
@@ -236,10 +251,8 @@ class _SplashScreenState extends State<SplashScreen>
                     child: OverflowBox(
                       maxWidth: double.infinity,
                       maxHeight: double.infinity,
-                      child: AnimatedOpacity(
-                        opacity: _ready ? 1 : 0,
-                        duration: SplashScreen.appearDuration,
-                        curve: Curves.easeOut,
+                      child: Visibility.maintain(
+                        visible: _ready,
                         child: BenaaLogo(
                           height: layout.logoRect.height * _logoFileHeight,
                         ),
