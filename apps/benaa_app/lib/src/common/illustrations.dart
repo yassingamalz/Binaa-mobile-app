@@ -177,8 +177,12 @@ abstract final class BenaaIllustrations {
   );
 }
 
-/// Shows the PNG of [spec]; while it loads (or if the file were missing) a
-/// labelled placeholder of the same aspect ratio.
+/// Fade-in of an illustration that was not in the image cache yet.
+const Duration illustrationFadeIn = Duration(milliseconds: 220);
+
+/// Shows the PNG of [spec]: an empty box of the same size while it loads,
+/// then the picture fades in; a labelled placeholder only if the file is
+/// missing (development).
 class BenaaIllustration extends StatelessWidget {
   const BenaaIllustration(
     this.spec, {
@@ -238,10 +242,19 @@ class BenaaIllustration extends StatelessWidget {
       alignment: alignment,
       excludeFromSemantics: true,
       frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
-        if (frame == null && !wasSynchronouslyLoaded) return placeholder;
-        // Only the real image is mirrored; the placeholder label stays
-        // readable.
-        return flipped ? Transform.flip(flipX: true, child: child) : child;
+        // While the file loads the box stays empty and the picture fades
+        // in (BK-105: the labelled placeholder flashed on the welcome
+        // screen). The placeholder is shown only if the file is missing.
+        final shown = flipped
+            ? Transform.flip(flipX: true, child: child)
+            : child;
+        if (wasSynchronouslyLoaded) return shown;
+        return AnimatedOpacity(
+          opacity: frame == null ? 0 : 1,
+          duration: illustrationFadeIn,
+          curve: Curves.easeOut,
+          child: shown,
+        );
       },
       errorBuilder: (context, error, stackTrace) => placeholder,
     );

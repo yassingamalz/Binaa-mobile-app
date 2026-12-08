@@ -59,6 +59,13 @@ void main() {
     expect(find.byKey(const Key('splashScreen')), findsOneWidget);
     expect(find.byKey(const Key('welcomeScreen')), findsNothing);
 
+    // The pictures are not decoded in this test: the bar waits for them
+    // (BK-105), at most maxImageWait, and stays empty meanwhile.
+    await tester.pump(SplashScreen.maxImageWait - const Duration(seconds: 1));
+    expect(_fill(tester), 0);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+
     // Bar full, still on the splash during the short hold.
     await tester.pump(SplashScreen.fillDuration);
     expect(find.byKey(const Key('splashScreen')), findsOneWidget);

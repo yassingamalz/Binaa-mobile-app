@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:benaa_design_system/benaa_design_system.dart';
@@ -38,6 +39,12 @@ class SplashScreen extends StatefulWidget {
   /// Pause with the full bar before the welcome screen.
   static const Duration holdDuration = Duration(milliseconds: 300);
 
+  /// Longest wait for the splash pictures before the bar starts anyway.
+  static const Duration maxImageWait = Duration(seconds: 2);
+
+  /// Fade-in of the logo and the scene once they are decoded.
+  static const Duration appearDuration = Duration(milliseconds: 250);
+
   /// One slow wave cycle (0.25 loops per second, well below
   /// [BenaaMotion.maxLoopsPerSecond]).
   static const Duration wavePeriod = Duration(seconds: 4);
@@ -57,6 +64,12 @@ class _SplashScreenState extends State<SplashScreen>
   Object? _portraitLock;
   bool _finished = false;
 
+  /// True once the logo and the scene are decoded (or [maxImageWait] has
+  /// passed): only then do they fade in and the bar start, so the splash
+  /// never opens on an empty sky (BK-105).
+  bool _ready = false;
+  Timer? _imageWait;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -71,16 +84,14 @@ class _SplashScreenState extends State<SplashScreen>
       _fill = reduceMotion
           ? SplashScreen.reducedFillDuration
           : SplashScreen.fillDuration;
-      _progress =
-          AnimationController(
-              vsync: this,
-              duration: _fill + SplashScreen.holdDuration,
-              // The timing above already follows "reduce motion"; do not
-              // let the framework shorten it again.
-              animationBehavior: AnimationBehavior.preserve,
-            )
-            ..addStatusListener(_onStatus)
-            ..forward();
+      _progress = AnimationController(
+        vsync: this,
+        duration: _fill + SplashScreen.holdDuration,
+        // The timing above already follows "reduce motion"; do not
+        // let the framework shorten it again.
+        animationBehavior: AnimationBehavior.preserve,
+      )..addStatusListener(_onStatus);
+      _prepareImages();
     }
     if (moving && !_waves.isAnimating) {
       _waves.repeat();
@@ -89,6 +100,38 @@ class _SplashScreenState extends State<SplashScreen>
         ..stop()
         ..value = 0;
     }
+  }
+
+  /// Decodes the splash pictures before the bar starts, and the pictures
+  /// of the next screens (welcome, picker) in the background, so they do
+  /// not appear one after the other.
+  void _prepareImages() {
+    _imageWait = Timer(SplashScreen.maxImageWait, _start);
+    void ignore(Object _, StackTrace? _) {}
+    Future.wait([
+      precacheImage(
+        AssetImage(BenaaIllustrations.splashScene.assetPath),
+        context,
+        onError: ignore,
+      ),
+      precacheImage(const AssetImage(benaaLogoAsset), context, onError: ignore),
+    ]).whenComplete(_start);
+    for (final spec in const [
+      BenaaIllustrations.welcomePortraitScene,
+      BenaaIllustrations.pickerBackground,
+      BenaaIllustrations.pickerCardSkills,
+      BenaaIllustrations.pickerCardParent,
+      BenaaIllustrations.pickerCardSpecialist,
+    ]) {
+      precacheImage(AssetImage(spec.assetPath), context, onError: ignore);
+    }
+  }
+
+  void _start() {
+    _imageWait?.cancel();
+    if (_ready || !mounted) return;
+    setState(() => _ready = true);
+    _progress?.forward();
   }
 
   void _onStatus(AnimationStatus status) {
@@ -109,6 +152,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void dispose() {
+    _imageWait?.cancel();
     _progress?.dispose();
     _waves.dispose();
     final lock = _portraitLock;
@@ -143,17 +187,33 @@ class _SplashScreenState extends State<SplashScreen>
                 clipBehavior: Clip.hardEdge,
                 children: [
                   Positioned.fill(child: _Sky(palette: palette)),
-                  if (layout.wide) ...[
-                    Positioned.fromRect(
-                      rect: scene.shift(Offset(-scene.width, 0)),
-                      child: _SceneMirror(left: true, tokens: tokens),
+                  Positioned.fill(
+                    child: AnimatedOpacity(
+                      key: const Key('splashContent'),
+                      opacity: _ready ? 1 : 0,
+                      duration: SplashScreen.appearDuration,
+                      curve: Curves.easeOut,
+                      child: Stack(
+                        clipBehavior: Clip.hardEdge,
+                        children: [
+                          if (layout.wide) ...[
+                            Positioned.fromRect(
+                              rect: scene.shift(Offset(-scene.width, 0)),
+                              child: _SceneMirror(left: true, tokens: tokens),
+                            ),
+                            Positioned.fromRect(
+                              rect: scene.shift(Offset(scene.width, 0)),
+                              child: _SceneMirror(left: false, tokens: tokens),
+                            ),
+                          ],
+                          Positioned.fromRect(
+                            rect: scene,
+                            child: const _Scene(),
+                          ),
+                        ],
+                      ),
                     ),
-                    Positioned.fromRect(
-                      rect: scene.shift(Offset(scene.width, 0)),
-                      child: _SceneMirror(left: false, tokens: tokens),
-                    ),
-                  ],
-                  Positioned.fromRect(rect: scene, child: const _Scene()),
+                  ),
                   Positioned.fill(
                     child: AnimatedBuilder(
                       animation: _waves,
@@ -176,8 +236,13 @@ class _SplashScreenState extends State<SplashScreen>
                     child: OverflowBox(
                       maxWidth: double.infinity,
                       maxHeight: double.infinity,
-                      child: BenaaLogo(
-                        height: layout.logoRect.height * _logoFileHeight,
+                      child: AnimatedOpacity(
+                        opacity: _ready ? 1 : 0,
+                        duration: SplashScreen.appearDuration,
+                        curve: Curves.easeOut,
+                        child: BenaaLogo(
+                          height: layout.logoRect.height * _logoFileHeight,
+                        ),
                       ),
                     ),
                   ),
