@@ -1,11 +1,11 @@
 {
-    "name": "benaa_app",
-    "short_name": "benaa_app",
+    "name": "Binaa",
+    "short_name": "Binaa",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Benaa – بناء app (Benaa Center)",
+    "description": "Binaa – بناء app (Binaa Center)",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -158,71 +158,89 @@ class _Segment extends StatelessWidget {
 /// 2026-12-08): a white pill with a globe and the full name of the other
 /// language – "English" in Arabic, "العربية" in English. A tap switches
 /// to it. Screen readers hear [AppLocalizations.languageToggleLabel].
-/// [compact]: the short name ("EN" / "ع") instead, for screens too
-/// narrow for the full name beside the logo.
+/// On a narrow screen the name gets smaller (down to [minFontSize]) so it
+/// fits in [maxWidth]; it is never shortened (user 2026-12-08).
 /// Keys: `languageSwitch` (the pill) and `languageEn` / `languageAr` (the
 /// label of the language it opens).
 class LanguageToggleButton extends ConsumerWidget {
   const LanguageToggleButton({
     super.key,
     this.large = false,
-    this.compact = false,
+    this.maxWidth = double.infinity,
   });
 
   /// Tablets: 56 dp high instead of 48 dp.
   final bool large;
 
-  /// Short name of the language instead of the full name.
-  final bool compact;
+  /// Room for the pill; the name gets smaller to fit it.
+  final double maxWidth;
+
+  /// Smallest font size of the language name.
+  static const double minFontSize = 12;
 
   static double _fontSize(bool large) => large ? 20 : 17;
 
-  static TextStyle? _style(BuildContext context, bool large) =>
+  static TextStyle? _style(BuildContext context, double fontSize) =>
       Theme.of(context).textTheme.titleMedium?.copyWith(
-        fontSize: _fontSize(large),
+        fontSize: fontSize,
         fontWeight: BenaaFonts.bold,
         height: 1.2,
       );
 
-  static String _label(BuildContext context, bool compact) {
+  static String _label(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    if (compact) return l10n.languageToggleShort;
     final arabic = Localizations.localeOf(context).languageCode == 'ar';
     return arabic ? l10n.languageEnglish : l10n.languageArabic;
   }
-
-  static double _iconSize(bool large) => _fontSize(large) * 1.3;
 
   static const double _iconGap = BenaaSpacing.xs + 2;
 
   static double _padding(bool large) =>
       large ? BenaaSpacing.md + BenaaSpacing.xs : BenaaSpacing.md - 2;
 
-  /// Size of the pill in [context] (text scale included), so layouts can
-  /// reserve its place before building it.
-  static Size sizeOf(
+  /// Font size, then pill size, in [context] (text scale included), so
+  /// layouts can reserve its place before building it.
+  static ({double fontSize, Size size}) layoutOf(
     BuildContext context, {
     required bool large,
-    bool compact = false,
+    double maxWidth = double.infinity,
   }) {
-    final painter = TextPainter(
-      text: TextSpan(
-        text: _label(context, compact),
-        style: _style(context, large),
-      ),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-      maxLines: 1,
-    )..layout();
     final base = large
         ? BenaaSizes.minTouchTarget + BenaaSpacing.sm
         : BenaaSizes.minTouchTarget;
-    final height = math.max(base, painter.height + BenaaSpacing.md);
-    final width =
-        painter.width + _iconSize(large) + _iconGap + 2 * _padding(large);
-    painter.dispose();
-    return Size(math.max(width, height).ceilToDouble(), height.ceilToDouble());
+    ({double fontSize, Size size}) measure(double fontSize) {
+      final painter = TextPainter(
+        text: TextSpan(text: _label(context), style: _style(context, fontSize)),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      final height = math.max(base, painter.height + BenaaSpacing.md);
+      final width =
+          painter.width + fontSize * 1.3 + _iconGap + 2 * _padding(large);
+      painter.dispose();
+      return (
+        fontSize: fontSize,
+        size: Size(
+          math.max(width, height).ceilToDouble(),
+          height.ceilToDouble(),
+        ),
+      );
+    }
+
+    var result = measure(_fontSize(large));
+    while (result.size.width > maxWidth && result.fontSize > minFontSize) {
+      result = measure(math.max(minFontSize, result.fontSize - 0.5));
+    }
+    return result;
   }
+
+  /// Size of the pill (see [layoutOf]).
+  static Size sizeOf(
+    BuildContext context, {
+    required bool large,
+    double maxWidth = double.infinity,
+  }) => layoutOf(context, large: large, maxWidth: maxWidth).size;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -232,7 +250,8 @@ class LanguageToggleButton extends ConsumerWidget {
     final outline = palette.cardOutline;
     final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final target = arabic ? const Locale('en') : const Locale('ar');
-    final size = sizeOf(context, large: large, compact: compact);
+    final layout = layoutOf(context, large: large, maxWidth: maxWidth);
+    final size = layout.size;
     final radius = BorderRadius.circular(size.height / 2);
     final color = palette.backButtonIcon;
     return Semantics(
@@ -268,15 +287,18 @@ class LanguageToggleButton extends ConsumerWidget {
                 Icon(
                   Icons.language_rounded,
                   color: color,
-                  size: _iconSize(large),
+                  size: layout.fontSize * 1.3,
                 ),
                 const SizedBox(width: _iconGap),
                 Text(
-                  _label(context, compact),
+                  _label(context),
                   key: Key(arabic ? 'languageEn' : 'languageAr'),
                   maxLines: 1,
                   softWrap: false,
-                  style: _style(context, large)?.copyWith(color: color),
+                  style: _style(
+                    context,
+                    layout.fontSize,
+                  )?.copyWith(color: color),
                 ),
               ],
             ),

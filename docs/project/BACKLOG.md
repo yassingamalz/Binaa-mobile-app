@@ -1227,13 +1227,13 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-098, D59
 
 ### BK-107 – Rename the app from «Benaa» to «Binaa»
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval
 - Visual: yes
 - Labels: type:chore, lang:en
 - Story: As the center, I want the app called «Binaa» in Latin letters, so that the name matches how we write it.
 - Acceptance criteria:
-  - [ ] App name under the icon (Android, iOS) and English UI texts say «Binaa»
+  - [x] App name under the icon (Android, iOS), web title and English UI texts say «Binaa» (2026-12-08)
   - [ ] Scope of code names and application ID as decided in D60
   - [ ] Screenshots AR/EN of the changed screens approved by the user
-- Note: spelling «Binaa» confirmed by the user on 2026-12-08 (D60); scope still open.
+- Note: spelling «Binaa» confirmed by the user on 2026-12-08 (D60). Scope A done; scope B (code names, application ID) open.
 - Depends on: D60 (scope)

@@ -589,16 +589,17 @@ void main() {
     expect(find.text('ابدأ الآن'), findsOneWidget);
   });
 
-  testWidgets('language button: short name on a small phone, where the '
-      'full name does not fit beside the logo', (tester) async {
+  testWidgets('language button: full name also on a small phone (smaller '
+      'text, never "EN" / "ع")', (tester) async {
     setDevice(tester, _phoneSmall, Orientation.portrait);
     await pumpBenaaApp(tester, const Locale('ar'));
     expect(_rect(tester, 'languageSwitch').height, greaterThanOrEqualTo(48));
-    expect(find.text('EN'), findsOneWidget);
-    expect(find.text('English'), findsNothing);
+    expect(find.text('English'), findsOneWidget);
+    expect(find.text('EN'), findsNothing);
     await tester.tap(find.byKey(const Key('languageEn')));
     await settle(tester);
-    expect(find.text('ع'), findsOneWidget);
+    expect(find.text('العربية'), findsOneWidget);
+    expect(find.text('ع'), findsNothing);
   });
 
   testWidgets('language button: screen-reader label from the ARB files', (

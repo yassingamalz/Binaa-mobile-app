@@ -13,10 +13,10 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Benaa';
+  String get appTitle => 'Binaa';
 
   @override
-  String get logoSemanticLabel => 'Benaa Center logo';
+  String get logoSemanticLabel => 'Binaa Center logo';
 
   @override
   String get skillBuildingTitle => 'Skill Building';
@@ -35,7 +35,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeCenterLine =>
-      'Benaa Center for Children\'s Skill Development';
+      'Binaa Center for Children\'s Skill Development';
 
   @override
   String get welcomeTagline => 'We build together';
@@ -94,7 +94,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String childGreeting(String gender) {
-    return 'Hello, Benaa hero';
+    return 'Hello, Binaa hero';
   }
 
   @override
@@ -133,7 +133,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startNow => 'Start now';
 
   @override
-  String get myJourneyTitle => 'My journey in Benaa';
+  String get myJourneyTitle => 'My journey in Binaa';
 
   @override
   String statActivities(int count) {
@@ -306,7 +306,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get comingSoonLookForward => 'Look forward to fun updates soon';
 
   @override
-  String get splashSemanticLabel => 'Benaa is loading';
+  String get splashSemanticLabel => 'Binaa is loading';
 
   @override
   String get backAction => 'Back';

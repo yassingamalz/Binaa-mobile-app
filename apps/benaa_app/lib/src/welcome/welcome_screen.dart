@@ -659,19 +659,15 @@ class _TopBar extends StatelessWidget {
     final logoWidth = logoHeight * benaaLogoAspectRatio;
     const margin = BenaaSpacing.md;
     final free = (width - logoWidth) / 2 - margin - BenaaSpacing.xs;
-    // The full language name when it fits beside the logo, else the short
-    // one (narrow phones).
-    final full = LanguageToggleButton.sizeOf(context, large: largeButton);
-    final compact = full.width > free;
-    final size = compact
-        ? LanguageToggleButton.sizeOf(
-            context,
-            large: largeButton,
-            compact: true,
-          )
-        : full;
+    // The language name gets smaller to fit beside the logo (narrow
+    // phones); it is never shortened.
+    final size = LanguageToggleButton.sizeOf(
+      context,
+      large: largeButton,
+      maxWidth: free,
+    );
     final logo = BenaaLogo(height: logoHeight);
-    final button = LanguageToggleButton(large: largeButton, compact: compact);
+    final button = LanguageToggleButton(large: largeButton, maxWidth: free);
     final beside = free >= size.width;
     if (beside) {
       return SizedBox(
@@ -696,7 +692,8 @@ class _TopBar extends StatelessWidget {
             alignment: AlignmentDirectional.centerStart,
             child: Padding(
               padding: const EdgeInsetsDirectional.only(start: margin),
-              child: button,
+              // Above the logo: the whole width is free.
+              child: LanguageToggleButton(large: largeButton),
             ),
           ),
           const SizedBox(height: BenaaSpacing.sm),

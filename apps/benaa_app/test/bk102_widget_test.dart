@@ -264,7 +264,7 @@ void main() {
 
   for (final (code, label) in [
     ('ar', 'بناء، جارٍ التحميل'),
-    ('en', 'Benaa is loading'),
+    ('en', 'Binaa is loading'),
   ]) {
     testWidgets('semantics label in $code', (tester) async {
       final handle = tester.ensureSemantics();
