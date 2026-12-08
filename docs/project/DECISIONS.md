@@ -577,3 +577,20 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision (2026-12-07): sent the specialist pictures (AR-017), then "Sì, terza card (Recommended)"
 - Date decided: 2026-12-07
 - Impact: BK-103 (A04), S01 later
+
+### D58 – System font size and screen size do not change the layout
+- Status: Decided
+- Question: How should the screens react when the system font size or the screen size changes?
+- Options: A) Follow the system font fully (the screens scroll and words may break)  B) Keep the layout; the text grows only a little
+- Claude recommendation [Suggestion]: B, text at most 1.15× (smaller system fonts followed as they are); a screen whose groups would not fit goes back to the reference text size instead of scrolling.
+- User decision (2026-12-08, original message): "devi mantenere le dimensioni dell'applicativo a seconda anche del cambiamento di schermo, cambiamento di fonte delle varie schermate."
+- Date decided: 2026-12-08
+- Impact: BK-105; replaces the "text scale 1.5" layout rule of the earlier batches (layout checks now run at system 2.0 and must equal 1.15). The limit 1.15 is Claude's proposal and can be changed.
+
+### D59 – No status bar in the app
+- Status: Decided
+- Question: Show the status (notification) bar outside child mode?
+- Options: A) Hidden on every screen  B) Hidden only in child mode (BK-098)
+- User decision (2026-12-08, original message): "Il notification bar a volte si vede, questo non dovrebbe essere fatto, quindi deve nascondersi così il contenuto si vede per bene."
+- Date decided: 2026-12-08
+- Impact: BK-106

@@ -1194,3 +1194,33 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Story: As the product owner, I want written rules and a list of all screens, so that every screen follows the same style and nothing is forgotten.
 - Origin: user 2026-12-06 (verbatim): "dobbiamo definire delle regole generali per le schermate [...] adesso definiamo anche tutte le schermate che dobbiamo fare, e queste decisioni, queste informazioni le dobbiamo mettere anche sul repository, dobbiamo seguire da lì."
 - Depends on: D53, D54, D55
+
+### BK-105 – Review fixes on splash, welcome and picker (build check 2026-12-08)
+- Phase: P0 · Batch: review 2026-12-08 · Status: Awaiting visual approval
+- Visual: yes
+- Labels: phase:0, type:bug, area:shared, lang:ar, lang:en
+- Story: As a child or parent, I want the first screens to look finished on every phone and tablet and with every font size, so that the app feels reliable from the first second.
+- Origin: user 2026-12-08 (verbatim): "sistemi queste cosa, devi mantenere le dimensioni dell'applicativo a seconda anche del cambiamento di schermo, cambiamento di fonte delle varie schermate." Findings from the web build of 2026-12-07 (screenshots compared with the references).
+- Acceptance criteria:
+  - [x] No labelled grey placeholder while a picture loads (welcome showed "AR-015 welcome_portrait_scene.png"); placeholder only when the file is missing
+  - [x] Splash does not open on an empty sky: the bar starts once logo and scene are decoded (at most 2 s); welcome and picker pictures decoded during the splash
+  - [x] System font size: text grows at most 1.15×, layout unchanged at 2.0×, nothing pushed off the screen, no word broken (D58)
+  - [x] Welcome tagline readable (30 px of the reference scale, semi-bold)
+  - [x] Tablets: the sides of the welcome scene melt into the background (no picture edge)
+  - [x] Picker: title rays clear of the screen edges
+  - [ ] Screenshots before/after approved by the user
+- Not changed (user decisions): picker page 2 keeps the free slot under «الأخصائي» (BK-103 correction 2026-12-07); on tablets the screens keep the reference proportion centred (R5); the English picker title stays on two lines (one line would need a shorter English text).
+- Depends on: BK-102, BK-103, D58
+
+### BK-106 – Status bar hidden on every screen
+- Phase: P0 · Batch: review 2026-12-08 · Status: Awaiting visual approval (check on the phone, APK)
+- Visual: yes
+- Labels: phase:0, type:bug, area:shared
+- Story: As a user, I want the app full screen everywhere, so that the content is shown completely.
+- Origin: user 2026-12-08 (verbatim): "Il notification bar a volte si vede, questo non dovrebbe essere fatto, quindi deve nascondersi così il contenuto si vede per bene." (D59)
+- Acceptance criteria:
+  - [x] Status and navigation bars hidden on splash, welcome, picker, coming-soon and child screens (sticky immersive)
+  - [x] Hidden again when the app returns to the foreground and 3 s after a swipe showed them
+  - [x] Android launch theme without status bar, content beside the camera cutout; iOS status bar hidden
+  - [ ] Checked on the phone (APK)
+- Depends on: BK-098, D59
