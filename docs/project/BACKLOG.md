@@ -1208,6 +1208,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Welcome tagline readable (30 px of the reference scale, semi-bold)
   - [x] Tablets: the sides of the welcome scene melt into the background (no picture edge)
   - [x] Picker: title rays clear of the screen edges
+  - [x] No text overlaps another text, a character or a decoration, and no text is cut, on every screen × 5 devices × orientations × ar/en × font 1.0/2.0 (user 2026-12-08: "i testi non devono sovrapporsi")
   - [ ] Screenshots before/after approved by the user
 - Not changed (user decisions): picker page 2 keeps the free slot under «الأخصائي» (BK-103 correction 2026-12-07); on tablets the screens keep the reference proportion centred (R5); the English picker title stays on two lines (one line would need a shorter English text).
 - Depends on: BK-102, BK-103, D58

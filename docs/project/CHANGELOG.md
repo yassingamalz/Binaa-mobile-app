@@ -5,7 +5,8 @@
 - No grey placeholder while pictures load; splash starts once its pictures are ready.
 - System font size no longer changes the layout (at most 1.15×, D58); test at 2.0 on 3 devices × ar/en.
 - Welcome tagline readable; tablet scene edges faded. Picker title rays clear of the screen edges.
-- Checks: flutter analyze clean, 431 tests pass (goldens BK-103 welcome/picker updated).
+- No overlapping or cut text: 188-case check over all screens, devices, orientations, languages and font sizes; skills world texts shrink instead of being cut.
+- Checks: flutter analyze clean, 619 tests pass (goldens BK-103 welcome/picker updated).
 
 ## Batch 07 – Phase 2 foundations (M2.1)
 - core_models (BK-035): pure-Dart models, enums equal to the database, result event per engine contract; 57 tests.
