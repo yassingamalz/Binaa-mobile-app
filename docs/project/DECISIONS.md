@@ -606,3 +606,13 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User request (2026-12-08, original message): "metti il nome" – applied by Claude to scope A (what the user sees: app name under the icon, English texts, web title) **[Assumption – pending D60 scope]**; code names and application ID unchanged.
 - Date decided: 2026-12-08 (spelling)
 - Impact: BK-107
+
+### D61 – Same size on every phone, or scaled with the screen width?
+- Status: Open
+- Question: The user noticed (2026-12-08) that things change size from one phone to another ("le cose stanno cambiando da una dimensione del telefono all'altra. Secondo me deve mantenere dimensione, o sbaglio?"). Today the portrait screens scale everything with the screen width (rule R5, from the reference images).
+- Options: A) Keep scaling with the width (same picture on every phone, bigger phones show everything bigger)  B) Text, buttons and logo keep the same size on every phone; pictures and spaces adapt (bigger phones show more room)  C) B with a slightly larger set on tablets
+- Claude recommendation [Suggestion]: C – the usual practice on Android and iOS; text stays the same size the user chose in the system settings, and buttons do not grow huge on large phones.
+- User decision:
+- Date decided:
+- Impact: BK-103 (welcome, picker), BK-102 (splash), later all portrait screens; golden tests
+
