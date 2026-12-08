@@ -1,0 +1,364 @@
+// TEMPORARY: example pictures of the child rail styles for the user to
+// choose (BK-099, D68). The rail is drawn by Flutter with the app tokens and
+// ARB labels; the content area shows the AR-011 reference without rail
+// (BK-099_02_v4) only as a stand-in for the screen. Removed once a style
+// is chosen (kept as .txt in design/explorations/2026-12-08_rail_styles/).
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:benaa_app/src/child/child_nav_rail.dart';
+import 'package:benaa_app/src/common/benaa_logo.dart';
+import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'helpers/devices.dart';
+import 'helpers/pump_app.dart';
+import 'helpers/test_fonts.dart';
+
+enum RailStyle {
+  aFloatNarrow,
+  bEdgeNarrow,
+  cIconsOnly,
+  dWideFloat,
+  eWidePills,
+  fHamburgerClosed,
+  fHamburgerOpen,
+}
+
+late Uint8List _content;
+
+void main() {
+  setUpAll(() async {
+    await loadTestFonts();
+    _content = File(
+      '../../design/references/BK-099/BK-099_02_v4_skills_world_no_rail.png',
+    ).readAsBytesSync();
+  });
+  final devices = {for (final d in testDevices) d.id: d};
+  for (final style in RailStyle.values) {
+    for (final lang in ['ar', 'en']) {
+      for (final deviceId in ['iphone', 'ipad11']) {
+        final name = 'rail_${style.name}_${lang}_$deviceId';
+        testWidgets(name, (tester) async {
+          setDevice(tester, devices[deviceId]!, Orientation.landscape);
+          await tester.pumpWidget(
+            MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: BenaaTheme.light(),
+              locale: Locale(lang),
+              supportedLocales: AppLocalizations.supportedLocales,
+              localizationsDelegates: benaaLocalizationsDelegates,
+              home: _Preview(style: style),
+            ),
+          );
+          await tester.runAsync(() async {
+            for (final element in find.byType(Image).evaluate()) {
+              final image = element.widget as Image;
+              await precacheImage(image.image, element, onError: (_, _) {});
+            }
+          });
+          await tester.pump();
+          expect(tester.takeException(), isNull);
+          await expectLater(
+            find.byType(MaterialApp),
+            matchesGoldenFile('preview_rail/$name.png'),
+          );
+        });
+      }
+    }
+  }
+}
+
+class _Preview extends StatelessWidget {
+  const _Preview({required this.style});
+
+  final RailStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BenaaTokens.of(context);
+    final media = MediaQuery.of(context);
+    final tablet = media.size.shortestSide >= BenaaBreakpoints.medium;
+    final k = tablet ? 1.5 : 1.0;
+    final safe = media.padding;
+    final startInset = Directionality.of(context) == TextDirection.rtl
+        ? safe.right
+        : safe.left;
+    final content = Image.memory(
+      _content,
+      fit: BoxFit.contain,
+      width: double.infinity,
+      height: double.infinity,
+    );
+    const selected = ChildDestination.skills;
+
+    Widget withRail(Widget rail, {bool edge = false}) => Row(
+      children: [
+        if (edge)
+          rail
+        else
+          Padding(
+            padding: EdgeInsetsDirectional.only(
+              start: startInset + BenaaSpacing.sm,
+              top: safe.top + BenaaSpacing.sm,
+              bottom: safe.bottom + BenaaSpacing.sm,
+            ),
+            child: rail,
+          ),
+        Expanded(child: content),
+      ],
+    );
+
+    final Widget body = switch (style) {
+      RailStyle.aFloatNarrow => withRail(
+        ChildNavRail(
+          selected: selected,
+          onSelected: (_) {},
+          width: tablet ? 126 : 84,
+          compact: !tablet,
+        ),
+      ),
+      RailStyle.bEdgeNarrow => withRail(
+        _Panel(
+          width: (tablet ? 126 : 84) + startInset,
+          edge: true,
+          startInset: startInset,
+          tablet: tablet,
+          child: _Items(selected: selected, k: k, layout: _ItemLayout.stacked),
+        ),
+        edge: true,
+      ),
+      RailStyle.cIconsOnly => withRail(
+        _Panel(
+          width: (tablet ? 96 : 76).toDouble(),
+          tablet: tablet,
+          child: _Items(selected: selected, k: k, layout: _ItemLayout.iconOnly),
+        ),
+      ),
+      RailStyle.dWideFloat => withRail(
+        _Panel(
+          width: 176 * k,
+          tablet: tablet,
+          child: _Items(selected: selected, k: k, layout: _ItemLayout.row),
+        ),
+      ),
+      RailStyle.eWidePills => withRail(
+        SizedBox(
+          width: 176 * k,
+          child: _Items(
+            selected: selected,
+            k: k,
+            layout: _ItemLayout.pills,
+            logo: tablet,
+          ),
+        ),
+      ),
+      RailStyle.fHamburgerClosed || RailStyle.fHamburgerOpen => Stack(
+        children: [
+          Positioned.fill(child: content),
+          PositionedDirectional(
+            start: startInset + BenaaSpacing.md,
+            top: safe.top + BenaaSpacing.md,
+            child: Container(
+              width: 56 * k,
+              height: 56 * k,
+              decoration: tokens.primaryButtonDecoration(radius: 18 * k),
+              child: Icon(Icons.menu_rounded, color: tokens.onPrimary, size: 30 * k),
+            ),
+          ),
+          if (style == RailStyle.fHamburgerOpen) ...[
+            Positioned.fill(
+              child: ColoredBox(color: tokens.ink.withValues(alpha: 0.35)),
+            ),
+            PositionedDirectional(
+              start: 0,
+              top: 0,
+              bottom: 0,
+              child: _Panel(
+                width: 220 * k + startInset,
+                edge: true,
+                startInset: startInset,
+                tablet: tablet,
+                child: _Items(selected: selected, k: k, layout: _ItemLayout.row),
+              ),
+            ),
+          ],
+        ],
+      ),
+    };
+    return Scaffold(backgroundColor: tokens.backgroundTop, body: body);
+  }
+}
+
+class _Panel extends StatelessWidget {
+  const _Panel({
+    required this.width,
+    required this.tablet,
+    required this.child,
+    this.edge = false,
+    this.startInset = 0,
+  });
+
+  final double width;
+  final bool tablet;
+  final bool edge;
+  final double startInset;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BenaaTokens.of(context);
+    const r = Radius.circular(BenaaRadius.xl);
+    return Container(
+      width: width,
+      height: double.infinity,
+      padding: EdgeInsetsDirectional.only(
+        start: startInset,
+        top: BenaaSpacing.sm,
+        bottom: BenaaSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: tokens.surfaceCard,
+        borderRadius: edge
+            ? const BorderRadiusDirectional.only(topEnd: r, bottomEnd: r)
+                .resolve(Directionality.of(context))
+            : BorderRadius.circular(BenaaRadius.xl),
+        boxShadow: tokens.cardShadow,
+      ),
+      child: Column(
+        children: [
+          if (tablet) ...[
+            const SizedBox(height: BenaaSpacing.md),
+            const BenaaLogo(height: 84),
+          ],
+          Expanded(child: child),
+        ],
+      ),
+    );
+  }
+}
+
+enum _ItemLayout { stacked, iconOnly, row, pills }
+
+class _Items extends StatelessWidget {
+  const _Items({
+    required this.selected,
+    required this.k,
+    required this.layout,
+    this.logo = false,
+  });
+
+  final ChildDestination selected;
+  final double k;
+  final _ItemLayout layout;
+  final bool logo;
+
+  static const _icons = {
+    ChildDestination.home: Icons.home_rounded,
+    ChildDestination.skills: Icons.sports_esports_rounded,
+    ChildDestination.progress: Icons.bar_chart_rounded,
+    ChildDestination.achievements: Icons.emoji_events_rounded,
+    ChildDestination.rewards: Icons.business_center_rounded,
+    ChildDestination.settings: Icons.settings_rounded,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = BenaaTokens.of(context);
+    final labels = {
+      ChildDestination.home: l10n.navHome,
+      ChildDestination.skills: l10n.navSkills,
+      ChildDestination.progress: l10n.navProgress,
+      ChildDestination.achievements: l10n.navAchievements,
+      ChildDestination.rewards: l10n.navRewards,
+      ChildDestination.settings: l10n.navSettings,
+    };
+    final textStyle = Theme.of(context).textTheme.labelLarge!.copyWith(
+      fontSize: 13 * k + (layout == _ItemLayout.stacked ? 0 : 2),
+      fontWeight: BenaaFonts.bold,
+    );
+    Widget item(ChildDestination d) {
+      final on = d == selected;
+      final fg = on ? tokens.onPrimary : tokens.primary;
+      final label = Text(
+        labels[d]!,
+        maxLines: 1,
+        style: textStyle.copyWith(color: on ? tokens.onPrimary : tokens.primaryDark),
+      );
+      final icon = Icon(_icons[d], color: fg, size: 26 * k);
+      final Widget inner = switch (layout) {
+        _ItemLayout.stacked => Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [icon, FittedBox(fit: BoxFit.scaleDown, child: label)],
+        ),
+        _ItemLayout.iconOnly => Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            icon,
+            if (on) FittedBox(fit: BoxFit.scaleDown, child: label),
+          ],
+        ),
+        _ItemLayout.row || _ItemLayout.pills => Row(
+          children: [
+            SizedBox(width: 14 * k),
+            icon,
+            SizedBox(width: 12 * k),
+            Flexible(child: FittedBox(fit: BoxFit.scaleDown, child: label)),
+          ],
+        ),
+      };
+      final radius = BorderRadius.circular(
+        layout == _ItemLayout.pills || layout == _ItemLayout.row ? 999 : 16 * k,
+      );
+      return Expanded(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: layout == _ItemLayout.pills ? 0 : 6 * k,
+            vertical: (layout == _ItemLayout.pills ? 4 : 2) * k,
+          ),
+          child: DecoratedBox(
+            decoration: on
+                ? tokens.primaryButtonDecoration(radius: radius.topLeft.x)
+                : layout == _ItemLayout.pills
+                ? BoxDecoration(
+                    color: tokens.surfaceCard,
+                    borderRadius: radius,
+                    boxShadow: tokens.cardShadow,
+                  )
+                : BoxDecoration(borderRadius: radius),
+            child: SizedBox(width: double.infinity, child: inner),
+          ),
+        ),
+      );
+    }
+
+    final count = ChildDestination.values.length;
+    return Column(
+      children: [
+        if (logo) ...[
+          const SizedBox(height: BenaaSpacing.md),
+          const BenaaLogo(height: 84),
+          const SizedBox(height: BenaaSpacing.md),
+        ],
+        Expanded(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 8.0 * k),
+            child: Column(
+              children: [
+                for (final d in ChildDestination.values) item(d),
+                // Rows: keep item height near 56 dp on tall tablets.
+                if (layout != _ItemLayout.stacked &&
+                    layout != _ItemLayout.iconOnly &&
+                    count > 0)
+                  const SizedBox.shrink(),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

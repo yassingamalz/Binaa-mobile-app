@@ -681,3 +681,14 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision (2026-12-08, interactive question, answer word for word): "Mirrored as now (Recommended)"
 - Date decided: 2026-12-08
 - Impact: none (confirms D46 for the corner buttons)
+
+### D68 – Side menu (rail) of the child screens C01–C09
+- Status: Open (style); logo, game screens and icons Decided
+- Question: The new references show four different menus (narrow rail with icon above label, wide rail with icon beside label, one white pill per item, hamburger button, no rail). Which one does the app use?
+- Options: A) narrow floating panel, icon above label (BK-101, today)  B) narrow panel against the screen edge  C) icons only, label on the selected item  D) wide panel, icon beside label  E) wide, one white pill per item  F) hamburger button. Examples: design/explorations/2026-12-08_rail_styles/
+- Claude recommendation [Suggestion]: A or B – six items always visible for a child who does not read yet, little width on a phone in landscape.
+- User answers (2026-12-08, interactive questions, word for word): style "Show me different styles and i will select it"; logo "Tablet only (Recommended)"; game screens C05/C06 "No rail, full screen (Recommended)"; icons "Simple purple icons (Recommended)".
+- User decision (style):
+- Date decided:
+- Impact: BK-099, BK-101, C03–C09
+
