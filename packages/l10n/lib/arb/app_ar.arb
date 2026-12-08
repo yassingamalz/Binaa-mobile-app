@@ -440,5 +440,49 @@
   "rotatePhoneReplayHint": "اضغط للاستماع مرة أخرى",
   "@rotatePhoneReplayHint": {
     "description": "BK-109: screen-reader hint of the turning phone: a tap plays the spoken sentence again."
+  },
+  "childHomeHello": "{gender, select, female{أهلًا يا بطلة} other{أهلًا يا بطل}}",
+  "@childHomeHello": {
+    "description": "Child home C01 (BK-099): greeting next to the avatar. gender: female or other.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "todayTrainingSubtitle": "لننمِّ مهارة جديدة معًا",
+  "@todayTrainingSubtitle": {
+    "description": "Child home C01 (BK-099): line under 'Today's training' on the training card."
+  },
+  "startTraining": "ابدأ",
+  "@startTraining": {
+    "description": "Child home C01 (BK-099): big button on the training card (one word, play icon)."
+  },
+  "homeStarsLabel": "{count, plural, =0{لا نجوم بعد} =1{نجمة واحدة} =2{نجمتان} few{{count} نجوم} many{{count} نجمة} other{{count} نجمة}}",
+  "@homeStarsLabel": {
+    "description": "Child home C01 (BK-099): screen-reader label of the stars counter (the counter shows the number and a star).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeBadgesLabel": "{count, plural, =0{لا أوسمة بعد} =1{وسام واحد} =2{وسامان} few{{count} أوسمة} many{{count} وسامًا} other{{count} وسام}}",
+  "@homeBadgesLabel": {
+    "description": "Child home C01 (BK-099): screen-reader label of the badges counter (the counter shows the number and a medal).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skillsWorldDiscover": "{gender, select, female{اكتشفي المهارات وتدرّبي عليها} other{اكتشف المهارات وتدرّب عليها}}",
+  "@skillsWorldDiscover": {
+    "description": "Skills world C02 (BK-099): line under the title. gender: female or other.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
   }
 }

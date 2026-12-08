@@ -16,7 +16,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../child/adult_gate_dialog.dart';
 import '../../child/child_home_screen.dart';
 import '../../child/child_nav_rail.dart';
 import '../../child/child_shell.dart';
@@ -255,10 +254,7 @@ GoRouter createAppRouter({
               path: AppRoute.skillsWorld.path,
               pageBuilder: (context, state) => NoTransitionPage<void>(
                 key: state.pageKey,
-                child: SkillsWorldScreen(
-                  compact: _compact(context),
-                  onSettings: () => showAdultGatePlaceholder(context),
-                ),
+                child: SkillsWorldScreen(compact: _compact(context)),
               ),
             ),
             GoRoute(

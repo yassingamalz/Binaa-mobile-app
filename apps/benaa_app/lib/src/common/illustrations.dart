@@ -108,6 +108,18 @@ abstract final class BenaaIllustrations {
     aspectRatio: 941 / 1455,
   );
 
+  // AR-010 – picture of today's training card on the child home (C01,
+  // BK-099): the card of the reference BK-099_01c (no text) cropped to its
+  // inside, the blank button shape painted over with the background,
+  // 1200 x 390. The cheering boy is on the LEFT (end side in Arabic); it is
+  // flipped in English.
+  static const childHomeTraining = IllustrationSpec(
+    requestId: 'AR-010',
+    directory: _scenes,
+    fileName: 'child_home_training.jpg',
+    aspectRatio: 1200 / 390,
+  );
+
   // AR-004 – 1024 x 1024, transparent.
   static const boyCheer = IllustrationSpec(
     requestId: 'AR-004',

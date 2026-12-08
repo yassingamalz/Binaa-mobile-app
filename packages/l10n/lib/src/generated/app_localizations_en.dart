@@ -350,4 +350,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rotatePhoneReplayHint => 'Tap to listen again';
+
+  @override
+  String childHomeHello(String gender) {
+    return 'Hello, hero';
+  }
+
+  @override
+  String get todayTrainingSubtitle => 'Let\'s grow a new skill together';
+
+  @override
+  String get startTraining => 'Start';
+
+  @override
+  String homeStarsLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+      zero: 'No stars yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeBadgesLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count badges',
+      one: '1 badge',
+      zero: 'No badges yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skillsWorldDiscover(String gender) {
+    return 'Discover the skills and practise them';
+  }
 }

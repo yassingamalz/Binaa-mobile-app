@@ -393,7 +393,7 @@ void main() {
       );
       await _tapCard(tester, 'skillBuilding', wait: false);
       setDevice(tester, _iphone, Orientation.landscape);
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
       expect(_routeId(tester, 'childHomeScreen'), 'C01');
     });
@@ -777,7 +777,7 @@ void main() {
       expect(orientations().last, ['DeviceOrientation.portraitUp']);
       await _tapCard(tester, 'skillBuilding', wait: false);
       setDevice(tester, _iphone, Orientation.landscape);
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
       expect(orientations().last, [
         'DeviceOrientation.landscapeLeft',

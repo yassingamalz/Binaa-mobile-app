@@ -364,4 +364,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rotatePhoneReplayHint => 'اضغط للاستماع مرة أخرى';
+
+  @override
+  String childHomeHello(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أهلًا يا بطلة',
+      'other': 'أهلًا يا بطل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get todayTrainingSubtitle => 'لننمِّ مهارة جديدة معًا';
+
+  @override
+  String get startTraining => 'ابدأ';
+
+  @override
+  String homeStarsLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نجمة',
+      many: '$count نجمة',
+      few: '$count نجوم',
+      two: 'نجمتان',
+      one: 'نجمة واحدة',
+      zero: 'لا نجوم بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeBadgesLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count وسام',
+      many: '$count وسامًا',
+      few: '$count أوسمة',
+      two: 'وسامان',
+      one: 'وسام واحد',
+      zero: 'لا أوسمة بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skillsWorldDiscover(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اكتشفي المهارات وتدرّبي عليها',
+      'other': 'اكتشف المهارات وتدرّب عليها',
+    });
+    return '$_temp0';
+  }
 }

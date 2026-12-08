@@ -129,12 +129,12 @@ void main() {
       );
       await settle(tester);
       await startSkillBuilding(tester);
-      await tester.pumpAndSettle();
+      await settle(tester);
       final context = tester.element(find.byKey(const Key('childHomeScreen')));
       expect(GoRouter.of(context).state.uri.path, '/child/c-0001/home');
 
       await tester.tap(find.byKey(const Key('nav_skills')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('skillsWorldScreen')), findsOneWidget);
       final routes = sink.records
           .where((r) => r.event == 'route_changed')
@@ -158,7 +158,7 @@ void main() {
       await settle(tester);
       final context = tester.element(find.byKey(const Key('welcomeScreen')));
       GoRouter.of(context).go('/does-not-exist');
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('routeErrorScreen')), findsOneWidget);
       expect(find.text('Page not found'), findsOneWidget);
       await tester.tap(find.byKey(const Key('stateActionButton')));
@@ -199,7 +199,7 @@ void main() {
         startScreen: BenaaStartScreen.childHome,
       );
       await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('adultGateDialog')), findsOneWidget);
       expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
     });
@@ -275,15 +275,15 @@ void main() {
       );
       await settle(tester);
       await startSkillBuilding(tester);
-      await tester.pumpAndSettle();
+      await settle(tester);
       await tester.tap(find.byKey(const Key('nav_skills')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       await tester.tap(find.byKey(const Key('nav_home')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       await tester.tap(find.byKey(const Key('nav_settings')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       await tester.tap(find.byKey(const Key('languageAr')));
-      await tester.pumpAndSettle();
+      await settle(tester);
 
       // Errors whose messages contain the marker.
       handler.handleError(

@@ -29,10 +29,11 @@ const List<String> foregroundKeys = [
   'getStartedButton',
   'signInButton',
   'startTrainingButton',
-  'journeyStageChip',
-  'childProfileChip',
-  'skillsSettingsButton',
-  'skillsTipCard',
+  // BK-099 child home C01.
+  'childAvatar',
+  'todayTrainingCard',
+  'starsCounter',
+  'badgesCounter',
   // BK-101 coming-soon page.
   'comingSoonHeader',
   'comingSoonUpdateBadge',
@@ -362,7 +363,8 @@ List<String> layoutProblems(WidgetTester tester) {
   }
 
   // The moving waves of the welcome screen, the picker and the portrait
-  // coming-soon page (BK-103), at the phase shown.
+  // coming-soon page (BK-103), at the phase shown. In the child shell
+  // (BK-099) they are painted behind the rail, cards and tiles: background.
   for (final element
       in find
           .byWidgetPredicate(
@@ -381,7 +383,12 @@ List<String> layoutProblems(WidgetTester tester) {
       set: painter.set,
     )) {
       obstacles.add(
-        _Obstacle('wave ${layer.name}', box, path: path.shift(origin)),
+        _Obstacle(
+          'wave ${layer.name}',
+          box,
+          path: path.shift(origin),
+          background: paint.key == const Key('childShellWaves'),
+        ),
       );
     }
   }

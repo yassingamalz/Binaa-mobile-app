@@ -1,5 +1,5 @@
-// Widget tests of BK-101: the restyled child rail (floating panel on the
-// start side, D46) and the one generic coming-soon page (C-COMING) opened
+// Widget tests of BK-101: the child rail (BK-099 / D68 B: panel against
+// the start edge, D46) and the one generic coming-soon page (C-COMING) opened
 // by the rail and by the placeholders inside the child screens.
 import 'dart:ui' show Tristate;
 
@@ -52,7 +52,7 @@ void main() {
         startScreen: BenaaStartScreen.childHome,
       );
       await tester.tap(find.byKey(Key('nav_$from')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
       expect(find.byKey(const Key('childHomeScreen')), findsNothing);
       // The rail stays visible; only the tapped item is selected.
@@ -75,7 +75,7 @@ void main() {
     await pumpComingSoon(tester, const Locale('ar'));
     expect(_selected(tester, 'progress'), isTrue);
     await tester.tap(find.byKey(const Key('nav_rewards')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
     expect(_selected(tester, 'rewards'), isTrue);
     expect(_selected(tester, 'progress'), isFalse);
@@ -165,7 +165,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await pumpComingSoon(tester, const Locale('en'));
     await tester.tap(find.byKey(const Key('comingSoonBackHomeButton')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
     expect(find.byKey(const Key('comingSoonScreen')), findsNothing);
     expect(_selected(tester, 'home'), isTrue);
@@ -177,7 +177,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await pumpComingSoon(tester, const Locale('en'));
     await tester.tap(find.byKey(const Key('comingSoonExploreButton')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('skillsWorldScreen')), findsOneWidget);
     expect(_selected(tester, 'skills'), isTrue);
     handle.dispose();
@@ -188,7 +188,7 @@ void main() {
     setDevice(tester, _tablet, Orientation.landscape);
     await pumpComingSoon(tester, const Locale('en'));
     await tester.tap(find.byKey(const Key('nav_settings')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('adultGateDialog')), findsOneWidget);
     expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
   });
@@ -202,15 +202,15 @@ void main() {
       const Locale('en'),
       startScreen: BenaaStartScreen.childHome,
     );
-    for (final key in ['homeWorld_thinking', 'startTrainingButton']) {
+    for (final key in ['startTrainingButton']) {
       await tester.tap(find.byKey(Key(key)));
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
       expect(_selected(tester, 'home'), isTrue, reason: key);
       expect(find.byType(SnackBar), findsNothing);
       // Home in the rail goes back to the child home.
       await tester.tap(find.byKey(const Key('nav_home')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
     }
     handle.dispose();
@@ -226,12 +226,12 @@ void main() {
       startScreen: BenaaStartScreen.skillsWorld,
     );
     await tester.tap(find.byKey(const Key('world_focus')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
     expect(_selected(tester, 'skills'), isTrue);
     // Skills in the rail goes back to the skills world.
     await tester.tap(find.byKey(const Key('nav_skills')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('skillsWorldScreen')), findsOneWidget);
     handle.dispose();
   });
@@ -242,7 +242,7 @@ void main() {
     setDevice(tester, _tablet, Orientation.landscape);
     await pumpComingSoon(tester, const Locale('en'));
     await tester.binding.handlePopRoute();
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('adultGateDialog')), findsOneWidget);
   });
 
@@ -325,28 +325,52 @@ void main() {
 
     for (final device in testDevices) {
       for (final code in ['ar', 'en']) {
-        testWidgets('rail: floating panel on the start side, six 48 dp items '
-            'visible ($code ${device.id})', (tester) async {
+        testWidgets('rail (D68 B): panel against the start edge, six 48 dp '
+            'items inside the safe area ($code ${device.id})', (tester) async {
           setDevice(tester, device, Orientation.landscape);
           await pumpComingSoon(tester, Locale(code));
           final size = device.sizeFor(Orientation.landscape);
           final insets = device.insetsFor(Orientation.landscape);
           final rail = tester.getRect(find.byKey(const Key('childNavRail')));
-          // A margin to the screen edges (floating panel, BK-101).
-          expect(rail.top, greaterThan(insets.top));
-          expect(rail.bottom, lessThan(size.height - insets.bottom));
+          // Full height, flush with the start edge (D68 B).
+          expect(rail.top, 0);
+          expect(rail.bottom, size.height);
+          final startInset = code == 'ar' ? insets.right : insets.left;
           if (code == 'ar') {
-            expect(rail.right, lessThan(size.width - insets.right));
+            expect(rail.right, size.width);
             expect(rail.left, greaterThan(size.width * 0.75));
           } else {
-            expect(rail.left, greaterThan(insets.left));
+            expect(rail.left, 0);
             expect(rail.right, lessThan(size.width * 0.25));
           }
+          // Logo on tablets only (D68).
+          final tablet = size.shortestSide >= 600;
+          expect(
+            find.descendant(
+              of: find.byKey(const Key('childNavRail')),
+              matching: find.byKey(const Key('benaaLogo')),
+            ),
+            tablet ? findsOneWidget : findsNothing,
+          );
           for (final d in _destinations) {
             final item = tester.getRect(find.byKey(Key('nav_$d')));
             expect(item.height, greaterThanOrEqualTo(48), reason: d);
-            expect(item.top, greaterThanOrEqualTo(rail.top), reason: d);
-            expect(item.bottom, lessThanOrEqualTo(rail.bottom), reason: d);
+            expect(item.top, greaterThanOrEqualTo(insets.top), reason: d);
+            expect(
+              item.bottom,
+              lessThanOrEqualTo(size.height - insets.bottom),
+              reason: d,
+            );
+            // Items stay clear of the notch side.
+            if (code == 'ar') {
+              expect(
+                item.right,
+                lessThanOrEqualTo(size.width - startInset),
+                reason: d,
+              );
+            } else {
+              expect(item.left, greaterThanOrEqualTo(startInset), reason: d);
+            }
           }
         });
       }

@@ -2,19 +2,19 @@ import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../common/feedback.dart';
-import '../common/illustrations.dart';
 import '../common/orientation_lock.dart';
-import '../common/scene_waves.dart';
+import '../welcome/welcome_background.dart';
+import '../welcome/welcome_waves.dart';
 import 'adult_gate_dialog.dart';
 import 'child_nav_rail.dart';
 
-/// Frame of the child screens: navigation rail, background waves and
-/// decorations, and the selected page. Child screens are landscape only
-/// (D8).
+/// Frame of the child screens: navigation rail, background with moving
+/// waves, and the selected page. Child screens are landscape only (D8).
 ///
 /// D46 (supersedes D34): the whole frame follows the text direction. In
-/// Arabic the rail is on the RIGHT (start side) and the waves and plants
-/// are the mirror of the references; English is the opposite.
+/// Arabic the rail is on the RIGHT (start side); English is the opposite.
+/// BK-099 / D68 B: the rail is a narrow panel against the start edge; the
+/// background is the welcome background (references BK-099_01, _02).
 ///
 /// Home and Skills navigate to their go_router routes (C01, C02, BK-037).
 /// BK-101: progress, achievements and rewards open the one generic
@@ -44,7 +44,7 @@ class ChildShell extends StatefulWidget {
   /// null, placeholders show the "coming soon" message instead.
   final ValueChanged<ChildDestination>? onComingSoon;
 
-  /// Background decorations of the current page.
+  /// Kind of the current page (home, skills, coming soon).
   final ChildScene scene;
 
   /// The page of the current route.
@@ -67,20 +67,23 @@ class ChildShell extends StatefulWidget {
     }
   }
 
+  /// Width of the rail items column (D68 B), without the safe-area inset.
+  static const double railWidthPhone = 84;
+  static const double railWidthTablet = 126;
+
   @override
   State<ChildShell> createState() => _ChildShellState();
 }
 
-/// Background decorations of a child page.
+/// Kind of child page shown in the shell.
 enum ChildScene {
-  /// Child home (BK-032_03 waves and plants).
+  /// Child home (C01).
   home,
 
-  /// Skills world (BK-032_05 waves and bush).
+  /// Skills world (C02).
   skills,
 
-  /// Generic coming-soon page (BK-101): home waves, plants at the end
-  /// corner only.
+  /// Generic coming-soon page (BK-101).
   comingSoon,
 }
 
@@ -94,8 +97,17 @@ class _ChildShellScope extends InheritedWidget {
       oldWidget.onComingSoon != onComingSoon;
 }
 
-class _ChildShellState extends State<ChildShell> {
+class _ChildShellState extends State<ChildShell>
+    with SingleTickerProviderStateMixin {
   late final Object _landscapeLock;
+
+  /// Moving waves of the background (BK-099: the welcome waves, as in the
+  /// new references); still in low-stimulation mode and when the system
+  /// asks for less motion.
+  late final AnimationController _waves = AnimationController(
+    vsync: this,
+    duration: WelcomeWaves.period,
+  );
 
   @override
   void initState() {
@@ -106,7 +118,23 @@ class _ChildShellState extends State<ChildShell> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final moving =
+        BenaaTokens.of(context).idleAnimations &&
+        !MediaQuery.disableAnimationsOf(context);
+    if (moving && !_waves.isAnimating) {
+      WelcomeWaves.repeatShared(_waves);
+    } else if (!moving && _waves.isAnimating) {
+      _waves
+        ..stop()
+        ..value = 0;
+    }
+  }
+
+  @override
   void dispose() {
+    _waves.dispose();
     // Back to the orientation of the next screen, or free (D8, D53).
     OrientationLock.release(_landscapeLock);
     super.dispose();
@@ -141,25 +169,9 @@ class _ChildShellState extends State<ChildShell> {
   Widget build(BuildContext context) {
     final tokens = BenaaTokens.of(context);
     final media = MediaQuery.of(context);
-    final size = media.size;
-    final compact = size.shortestSide < BenaaBreakpoints.medium;
-    final railWidth = compact ? 84.0 : 118.0;
-    // BK-101: the rail is a floating panel with a margin to the screen
-    // edges (reference BK-101_01).
-    final railMargin = compact ? BenaaSpacing.sm : BenaaSpacing.md;
-    final railVerticalMargin = compact ? BenaaSpacing.xs : BenaaSpacing.md;
-    final textDirection = Directionality.of(context);
-    final skills = widget.scene == ChildScene.skills;
-    final comingSoon = widget.scene == ChildScene.comingSoon;
-    final decorations = tokens.decorativeWaves;
-    final unit = size.shortestSide;
-
-    final rtl = textDirection == TextDirection.rtl;
+    final compact = media.size.shortestSide < BenaaBreakpoints.medium;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final startInset = rtl ? media.padding.right : media.padding.left;
-    final railEdge = startInset + railMargin + railWidth;
-    final layout = skills
-        ? SceneWaveLayout.skillsWorld
-        : SceneWaveLayout.childHome;
 
     return PopScope(
       // System back in child mode opens the adult gate (D11).
@@ -169,104 +181,50 @@ class _ChildShellState extends State<ChildShell> {
       },
       child: Scaffold(
         backgroundColor: tokens.surface,
-        body: DecoratedBox(
-          decoration: BoxDecoration(gradient: tokens.backgroundGradient),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // The waves are drawn for the reference geometry (rail on the
-              // left); Arabic mirrors them (D46).
-              SceneWaves(layout: layout, mirror: rtl),
-              if (decorations && !skills) ...[
-                // Plants behind the world tiles, as in BK-032_03 (mirrored).
-                PositionedDirectional(
-                  end: -unit * 0.02,
-                  bottom: -unit * 0.02,
-                  child: IgnorePointer(
-                    child: BenaaIllustration(
-                      key: const Key('deco_bg_plantsEnd'),
-                      BenaaIllustrations.decoPlantsCorner,
-                      width: unit * 0.24,
-                      flipX: rtl,
-                      showPlaceholder: false,
-                    ),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            // BK-099: the welcome background (gradient and moving waves),
+            // mirrored with the text direction (D46).
+            WelcomeBackground(
+              waves: _waves,
+              wavesKey: const Key('childShellWaves'),
+            ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // D68 B: the rail is flush with the start edge.
+                ChildNavRail(
+                  selected: widget.destination,
+                  onSelected: _onSelected,
+                  width: compact
+                      ? ChildShell.railWidthPhone
+                      : ChildShell.railWidthTablet,
+                  compact: compact,
+                  startInset: startInset,
+                  verticalInsets: EdgeInsets.only(
+                    top: media.padding.top,
+                    bottom: media.padding.bottom,
                   ),
                 ),
-                if (!comingSoon)
-                  PositionedDirectional(
-                    start: railEdge - unit * 0.05,
-                    bottom: unit * 0.06,
-                    child: IgnorePointer(
-                      child: BenaaIllustration(
-                        key: const Key('deco_bg_plantsStart'),
-                        BenaaIllustrations.decoPlantsCorner,
-                        width: unit * 0.22,
-                        flipX: !rtl,
-                        showPlaceholder: false,
+                Expanded(
+                  child: MediaQuery.removePadding(
+                    context: context,
+                    removeLeft: !rtl,
+                    removeRight: rtl,
+                    child: SafeArea(
+                      left: rtl,
+                      right: !rtl,
+                      child: _ChildShellScope(
+                        onComingSoon: widget.onComingSoon,
+                        child: widget.child,
                       ),
                     ),
                   ),
+                ),
               ],
-              if (decorations && skills)
-                // Bush behind the mascot, as in BK-032_05 (mirrored).
-                PositionedDirectional(
-                  start: railEdge - unit * 0.06,
-                  bottom: unit * 0.04,
-                  child: IgnorePointer(
-                    child: BenaaIllustration(
-                      key: const Key('deco_bg_bush'),
-                      BenaaIllustrations.decoPlantsCorner,
-                      width: unit * 0.2,
-                      flipX: !rtl,
-                      showPlaceholder: false,
-                    ),
-                  ),
-                ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Padding(
-                    padding: EdgeInsetsDirectional.only(
-                      start: startInset + railMargin,
-                      top: media.padding.top + railVerticalMargin,
-                      // Keeps the panel above the front wave.
-                      bottom:
-                          media.padding.bottom +
-                          railVerticalMargin +
-                          (decorations && !compact
-                              ? size.height * (skills ? 0.11 : 0.07)
-                              : 0),
-                    ),
-                    child: ChildNavRail(
-                      selected: widget.destination,
-                      onSelected: _onSelected,
-                      width: railWidth,
-                      compact: compact,
-                    ),
-                  ),
-                  Expanded(
-                    child: MediaQuery.removePadding(
-                      context: context,
-                      removeLeft: !rtl,
-                      removeRight: rtl,
-                      child: SafeArea(
-                        left: rtl,
-                        right: !rtl,
-                        child: _ChildShellScope(
-                          onComingSoon: widget.onComingSoon,
-                          child: widget.child,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              // Front wave over the rail corner and the mascot's feet
-              // (tablets; on phones it would cover scrolling content).
-              if (!compact)
-                SceneWaves(layout: layout, mirror: rtl, front: true),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

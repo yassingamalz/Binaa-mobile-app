@@ -2,6 +2,9 @@
 // (BK-032, reworked in BK-033, BK-034 and BK-095: D46 full RTL, D35
 // tagline, D36 logo, real illustrations, D43 Western digits; BK-095
 // spacing, centring, overlap and clipping checks, language switch).
+// BK-099: C01 and C02 rebuilt on the new references (rail D68 B, moving
+// waves); the child checks here follow the new layout, the BK-099 sizes
+// and goldens are in bk099_widget_test.dart and bk099_golden_test.dart.
 // BK-103: the welcome screen was rebuilt in portrait; its layout,
 // language pill and orientation checks moved to bk103_widget_test.dart.
 // The welcome keeps its waves moving, so tests on it use `settle`
@@ -82,14 +85,14 @@ void main() {
     await settle(tester);
     // Through the picker A04 (BK-103).
     await startSkillBuilding(tester);
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
     expect(find.byKey(const Key('childNavRail')), findsOneWidget);
   });
 
   for (final code in ['ar', 'en']) {
-    testWidgets('D46: navigation rail on the start side in $code and '
-        'progress fills from the start side', (tester) async {
+    testWidgets('D46: navigation rail on the start side in $code; the '
+        'training picture is flipped in English', (tester) async {
       setDevice(tester, _tablet, Orientation.landscape);
       await pumpBenaaApp(
         tester,
@@ -99,32 +102,33 @@ void main() {
       final screenWidth =
           tester.view.physicalSize.width / tester.view.devicePixelRatio;
       final rail = tester.getRect(find.byKey(const Key('childNavRail')));
-      // BK-101: a floating panel with a small margin to the start edge.
+      // D68 B: a panel against the start edge.
       if (code == 'ar') {
         // Arabic: rail on the RIGHT.
-        expect(rail.right, greaterThan(screenWidth - 24));
+        expect(rail.right, screenWidth);
         expect(rail.left, greaterThan(screenWidth * 3 / 4));
       } else {
-        expect(rail.left, lessThan(24));
+        expect(rail.left, 0);
         expect(rail.right, lessThan(screenWidth / 4));
       }
-
-      final chip = find.byKey(const Key('journeyStageChip'));
-      final fillFinder = find.descendant(
-        of: chip,
-        matching: find.byKey(const Key('progressFill')),
+      // The picture is drawn for Arabic (boy on the end side); English
+      // flips it, so the text is always on the start side of the card.
+      final picture = tester.widget<BenaaIllustration>(
+        find.byKey(const Key('trainingPicture')),
       );
-      final fill = tester.getRect(fillFinder);
-      final track = tester.getRect(
-        find.ancestor(of: fillFinder, matching: find.byType(Container)).first,
+      expect(picture.flipX, code == 'en');
+      final avatar = tester.getRect(find.byKey(const Key('childAvatar')));
+      final hello = tester.getRect(find.byKey(const Key('childHomeHello')));
+      final button = tester.getRect(
+        find.byKey(const Key('startTrainingButton')),
       );
-      // Fill touches the start edge of the bar: right in RTL, left in LTR.
-      expect(fill.width, greaterThan(0));
-      expect(fill.width, lessThan(track.width));
+      final card = tester.getRect(find.byKey(const Key('todayTrainingCard')));
       if (code == 'ar') {
-        expect(fill.right, moreOrLessEquals(track.right));
+        expect(avatar.center.dx, greaterThan(hello.center.dx));
+        expect(button.center.dx, greaterThan(card.center.dx));
       } else {
-        expect(fill.left, moreOrLessEquals(track.left));
+        expect(avatar.center.dx, lessThan(hello.center.dx));
+        expect(button.center.dx, lessThan(card.center.dx));
       }
     });
 
@@ -135,7 +139,7 @@ void main() {
       await pumpBenaaApp(
         tester,
         Locale(code),
-        startScreen: BenaaStartScreen.childHome,
+        startScreen: BenaaStartScreen.skillsWorld,
       );
       final ar = code == 'ar';
       // `before(a, b)`: a comes first in reading order (right of b in
@@ -143,31 +147,17 @@ void main() {
       void before(Rect a, Rect b) => ar
           ? expect(a.center.dx, greaterThan(b.center.dx))
           : expect(a.center.dx, lessThan(b.center.dx));
-      Rect home(String name) =>
-          tester.getRect(find.byKey(Key('homeWorld_$name')));
-      before(home('thinking'), home('focus'));
-      before(home('focus'), home('speech'));
-      before(home('movement'), home('independence'));
-      // The rail comes first (start side), then the tiles.
-      final rail = tester.getRect(find.byKey(const Key('childNavRail')));
-      before(rail, home('thinking'));
-
-      await tester.tap(find.byKey(const Key('nav_skills')));
-      await tester.pumpAndSettle();
       Rect rect(String name) => tester.getRect(find.byKey(Key('world_$name')));
+      // 5 + 4 tiles (reference BK-099_02).
       before(rect('thinking'), rect('focus'));
       before(rect('focus'), rect('shapesColours'));
-      expect(rect('sounds').top, greaterThan(rect('thinking').top));
-      // Mascot between the rail and the grid (right of the grid in
-      // Arabic), its image flipped in Arabic so it points at the grid.
-      final mascot = tester.getRect(
-        find.byKey(const Key('deco_bg_skillsMascot')),
-      );
-      before(mascot, rect('thinking'));
-      final boy = tester.widget<BenaaIllustration>(
-        find.byKey(const Key('deco_bg_skillsMascot')),
-      );
-      expect(boy.flipX, ar);
+      before(rect('sounds'), rect('speech'));
+      expect(rect('speech').top, rect('thinking').top);
+      expect(rect('movement').top, greaterThan(rect('thinking').bottom));
+      before(rect('movement'), rect('independence'));
+      // The rail comes first (start side), then the tiles.
+      final rail = tester.getRect(find.byKey(const Key('childNavRail')));
+      before(rail, rect('thinking'));
     });
   }
 
@@ -192,13 +182,13 @@ void main() {
     expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('nav_skills')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('skillsWorldScreen')), findsOneWidget);
     expect(find.byKey(const Key('childHomeScreen')), findsNothing);
-    expect(find.text('Choose the area you want to grow in'), findsOneWidget);
+    expect(find.text('Discover the skills and practise them'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('nav_home')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
   });
 
@@ -211,7 +201,7 @@ void main() {
       startScreen: BenaaStartScreen.childHome,
     );
     await tester.tap(find.byKey(const Key('nav_rewards')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
     expect(find.text('Coming soon'), findsOneWidget);
   });
@@ -225,12 +215,12 @@ void main() {
       startScreen: BenaaStartScreen.childHome,
     );
     await tester.tap(find.byKey(const Key('nav_settings')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byKey(const Key('adultGateDialog')), findsOneWidget);
     expect(find.text('For grown-ups'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('languageAr')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text('للكبار فقط'), findsWidgets);
   });
 
@@ -251,8 +241,6 @@ void main() {
         for (final text in _allTexts(tester)) {
           expect(forbidden.hasMatch(text), isFalse, reason: text);
         }
-        // The journey stage replaces the level (D23).
-        expect(find.byKey(const Key('journeyStageText')), findsOneWidget);
       });
     }
   }
@@ -283,16 +271,15 @@ void main() {
     final home = assetNames(tester);
     expect(home, contains('assets/brand/logo_transparent.png'));
     expect(home, isNot(contains('assets/brand/logo.jpg')));
-    expect(home, contains('assets/illustrations/characters/boy_cheer.png'));
     expect(home, contains('assets/illustrations/characters/boy_avatar.png'));
-    expect(home, contains('assets/illustrations/decor/deco_hills.png'));
-    expect(home, contains('assets/illustrations/decor/deco_plants_corner.png'));
+    expect(
+      home,
+      contains('assets/illustrations/scenes/child_home_training.jpg'),
+    );
 
     await tester.tap(find.byKey(const Key('nav_skills')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.byType(IllustrationPlaceholder), findsNothing);
-    final skills = assetNames(tester);
-    expect(skills, contains('assets/illustrations/characters/boy_point.png'));
     for (final (name, file) in [
       ('thinking', 'world_thinking'),
       ('focus', 'world_focus'),
@@ -316,19 +303,6 @@ void main() {
         'assets/illustrations/worlds/$file.png',
       );
     }
-  });
-
-  testWidgets('settings button in the skills world header opens the adult '
-      'gate', (tester) async {
-    setDevice(tester, _tablet, Orientation.landscape);
-    await pumpBenaaApp(
-      tester,
-      const Locale('en'),
-      startScreen: BenaaStartScreen.skillsWorld,
-    );
-    await tester.tap(find.byKey(const Key('skillsSettingsButton')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('adultGateDialog')), findsOneWidget);
   });
 
   for (final start in BenaaStartScreen.values) {
@@ -461,44 +435,6 @@ void main() {
       expect(problems.first, contains('on the wave'));
     });
 
-    for (final device in testDevices) {
-      testWidgets('home tiles: icon and title centred as one group '
-          '(${device.id})', (tester) async {
-        setDevice(tester, device, Orientation.landscape);
-        await pumpBenaaApp(
-          tester,
-          const Locale('en'),
-          startScreen: BenaaStartScreen.childHome,
-        );
-        for (final world in [
-          'thinking',
-          'shapesColours',
-          'movement',
-          'independence',
-        ]) {
-          final tile = tester.getRect(find.byKey(Key('homeWorld_$world')));
-          final icon = tester.getRect(find.byKey(Key('homeWorldIcon_$world')));
-          final title = tester.getRect(
-            find.descendant(
-              of: find.byKey(Key('homeWorld_$world')),
-              matching: find.byType(Text),
-            ),
-          );
-          expect(icon.center.dx, moreOrLessEquals(tile.center.dx, epsilon: 2));
-          expect(title.center.dx, moreOrLessEquals(tile.center.dx, epsilon: 2));
-          final group = icon.expandToInclude(title);
-          expect(
-            group.center.dy,
-            moreOrLessEquals(tile.center.dy, epsilon: 3),
-            reason: world,
-          );
-          // Room under the title.
-          expect(tile.bottom - title.bottom, greaterThanOrEqualTo(4));
-          expect(icon.top, greaterThanOrEqualTo(tile.top));
-        }
-      });
-    }
-
     testWidgets('all six rail items are visible on a small phone', (
       tester,
     ) async {
@@ -523,7 +459,7 @@ void main() {
       }
     });
 
-    testWidgets('skills world title is centred over the grid on tablets', (
+    testWidgets('skills world title is centred over the tiles on tablets', (
       tester,
     ) async {
       for (final device in testDevices.skip(2)) {
@@ -535,9 +471,7 @@ void main() {
         );
         final title = tester.getRect(find.text('Skills world'));
         final first = tester.getRect(find.byKey(const Key('world_thinking')));
-        final last = tester.getRect(
-          find.byKey(const Key('world_shapesColours')),
-        );
+        final last = tester.getRect(find.byKey(const Key('world_speech')));
         final gridCentre = (first.left + last.right) / 2;
         expect(
           title.center.dx,

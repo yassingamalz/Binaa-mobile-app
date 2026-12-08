@@ -739,7 +739,7 @@ void main() {
       expect(orientations().last, ['DeviceOrientation.portraitUp']);
       await tester.tap(find.byKey(const Key('pickerCard_skillBuilding')));
       setDevice(tester, _iphone, Orientation.landscape);
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
       // The welcome and picker screens give back their locks without
       // undoing the landscape lock of child mode.
@@ -755,7 +755,7 @@ void main() {
       await pumpBenaaApp(tester, const Locale('en'));
       final context = tester.element(find.byKey(const Key('welcomeScreen')));
       GoRouter.of(context).go('/does-not-exist');
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byKey(const Key('routeErrorScreen')), findsOneWidget);
       expect(orientations().last, isEmpty);
     });

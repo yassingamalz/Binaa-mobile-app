@@ -16,13 +16,16 @@ enum ChildDestination {
   settings,
 }
 
-/// Vertical navigation rail of the child screens (BK-101, reference
-/// BK-101_01): a white floating panel with rounded corners, the logo on
-/// top and six destinations (icon above label); the selected item is a
-/// filled purple pill with a white icon and label.
+/// Vertical navigation rail of the child screens (D68, style B "narrow at
+/// the edge", BK-099): a white panel against the start edge of the screen,
+/// full height, rounded only on its inner corners; six destinations (icon
+/// above label, simple purple icons); the selected item is a filled purple
+/// pill with a white icon and label. The logo is shown on tablets only
+/// (D68).
 ///
-/// D46: the rail is on the start side (RIGHT in Arabic, left in English);
-/// [ChildShell] places it with a margin to the screen edges.
+/// D46: the rail is on the start side (RIGHT in Arabic, left in English).
+/// The panel reaches under the start safe-area inset ([startInset]); its
+/// items stay inside the safe area.
 class ChildNavRail extends StatelessWidget {
   const ChildNavRail({
     super.key,
@@ -30,16 +33,25 @@ class ChildNavRail extends StatelessWidget {
     required this.onSelected,
     required this.width,
     required this.compact,
+    this.startInset = 0,
+    this.verticalInsets = EdgeInsets.zero,
   });
 
   final ChildDestination selected;
   final ValueChanged<ChildDestination> onSelected;
 
-  /// Width of the panel.
+  /// Width of the items column (the panel is [startInset] wider).
   final double width;
 
-  /// Phones (short side < 600): smaller items, no logo when short.
+  /// Phones (short side < 600): smaller items, no logo (D68).
   final bool compact;
+
+  /// Safe-area inset on the start side: the panel covers it, the items
+  /// start after it.
+  final double startInset;
+
+  /// Safe-area insets at the top and bottom, kept free of items.
+  final EdgeInsets verticalInsets;
 
   static IconData _icon(ChildDestination d) => switch (d) {
     ChildDestination.home => Icons.home_rounded,
@@ -65,32 +77,47 @@ class ChildNavRail extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final tokens = BenaaTokens.of(context);
     final verticalPadding = compact ? BenaaSpacing.xs : BenaaSpacing.sm;
+    final radius = Radius.circular(compact ? BenaaRadius.lg : BenaaRadius.xl);
+    final highContrast = tokens.mode == BenaaThemeMode.highContrast;
+    final outline = BorderSide(
+      color: tokens.outline,
+      width: tokens.outlineWidth,
+    );
     return Container(
       key: const Key('childNavRail'),
-      width: width,
+      width: width + startInset,
+      height: double.infinity,
+      padding: EdgeInsetsDirectional.only(
+        start: startInset,
+        top: verticalInsets.top,
+        bottom: verticalInsets.bottom,
+      ),
       decoration: BoxDecoration(
         color: tokens.surfaceCard,
-        // Floating panel, rounded on every corner (BK-101).
-        borderRadius: BorderRadius.circular(
-          compact ? BenaaRadius.lg : BenaaRadius.xl,
-        ),
-        border: tokens.mode == BenaaThemeMode.highContrast
-            ? Border.all(color: tokens.outline, width: tokens.outlineWidth)
-            : null,
+        // Against the start edge: only the inner corners are rounded (D68).
+        borderRadius: BorderRadiusDirectional.only(
+          topEnd: radius,
+          bottomEnd: radius,
+        ).resolve(Directionality.of(context)),
+        // Flutter draws rounded borders only when all sides are alike; the
+        // side against the screen edge is not visible anyway.
+        border: highContrast ? Border.fromBorderSide(outline) : null,
         boxShadow: tokens.cardShadow,
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
-          // BK-095: the six items always fit (no scrolling, nothing cut):
-          // the logo shows only when there is room for it and items of at
-          // least 64 dp; items share the rest, between 48 and 88 dp.
+          // BK-095: the six items always fit (no scrolling, nothing cut).
+          // D68: the logo shows on tablets only, when there is room for it
+          // and items of at least 64 dp; items share the rest, between 48
+          // and 88 dp.
           const count = 6;
           const itemGap = 2 * BenaaSpacing.xxs;
           final available = constraints.maxHeight - 2 * verticalPadding;
           final logoHeight = compact ? 56.0 : (width * 0.86).clamp(72.0, 112.0);
           final showLogo =
+              !compact &&
               available >=
-              logoHeight + BenaaSpacing.md + count * (64 + itemGap);
+                  logoHeight + BenaaSpacing.md + count * (64 + itemGap);
           final forItems =
               available - (showLogo ? logoHeight + BenaaSpacing.md : 0);
           final itemHeight = (forItems / count - itemGap).clamp(

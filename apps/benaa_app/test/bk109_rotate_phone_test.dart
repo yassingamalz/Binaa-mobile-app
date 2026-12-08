@@ -88,7 +88,7 @@ void main() {
       setDevice(tester, _iphone, Orientation.portrait);
       await _openFromPicker(tester);
       setDevice(tester, _iphone, Orientation.landscape);
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(_key('childHomeScreen'), findsOneWidget);
       expect(_key('rotatePhoneScreen'), findsNothing);
     });
@@ -102,7 +102,7 @@ void main() {
       await tester.tap(_key('pickerCard_skillBuilding'));
       await tester.pump();
       expect(_key('rotatePhoneScreen'), findsNothing);
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(_key('childHomeScreen'), findsOneWidget);
     });
 
@@ -166,7 +166,7 @@ void main() {
       await tester.pump();
       // The phone turns the app (the test turns the view).
       setDevice(tester, _iphone, Orientation.landscape);
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(_key('childHomeScreen'), findsOneWidget);
       expect(orientations().last, [
         'DeviceOrientation.landscapeLeft',
@@ -189,7 +189,7 @@ void main() {
       await tester.tap(_key('rotatingPhoneTap'));
       expect(voice.played, ['rotate_phone/en', 'rotate_phone/en']);
       setDevice(tester, _iphone, Orientation.landscape);
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(voice.stops, greaterThanOrEqualTo(1));
     });
 
@@ -227,7 +227,7 @@ void main() {
       final voice = _FakeVoice();
       setDevice(tester, _iphone, Orientation.landscape);
       await _pump(tester, voice: voice);
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(voice.played, isEmpty);
       expect(_key('childHomeScreen'), findsOneWidget);
     });

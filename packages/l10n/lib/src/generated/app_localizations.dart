@@ -666,6 +666,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اضغط للاستماع مرة أخرى'**
   String get rotatePhoneReplayHint;
+
+  /// Child home C01 (BK-099): greeting next to the avatar. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أهلًا يا بطلة} other{أهلًا يا بطل}}'**
+  String childHomeHello(String gender);
+
+  /// Child home C01 (BK-099): line under 'Today's training' on the training card.
+  ///
+  /// In ar, this message translates to:
+  /// **'لننمِّ مهارة جديدة معًا'**
+  String get todayTrainingSubtitle;
+
+  /// Child home C01 (BK-099): big button on the training card (one word, play icon).
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ'**
+  String get startTraining;
+
+  /// Child home C01 (BK-099): screen-reader label of the stars counter (the counter shows the number and a star).
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا نجوم بعد} =1{نجمة واحدة} =2{نجمتان} few{{count} نجوم} many{{count} نجمة} other{{count} نجمة}}'**
+  String homeStarsLabel(int count);
+
+  /// Child home C01 (BK-099): screen-reader label of the badges counter (the counter shows the number and a medal).
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا أوسمة بعد} =1{وسام واحد} =2{وسامان} few{{count} أوسمة} many{{count} وسامًا} other{{count} وسام}}'**
+  String homeBadgesLabel(int count);
+
+  /// Skills world C02 (BK-099): line under the title. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اكتشفي المهارات وتدرّبي عليها} other{اكتشف المهارات وتدرّب عليها}}'**
+  String skillsWorldDiscover(String gender);
 }
 
 class _AppLocalizationsDelegate

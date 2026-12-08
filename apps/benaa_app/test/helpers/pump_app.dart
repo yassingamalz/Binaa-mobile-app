@@ -86,14 +86,14 @@ Future<void> pumpComingSoon(
     themeMode: themeMode,
   );
   await tester.tap(find.byKey(Key('nav_$from')));
-  await tester.pumpAndSettle();
+  await settle(tester);
   await tester.runAsync(() async {
     for (final element in find.byType(Image).evaluate()) {
       final image = element.widget as Image;
       await precacheImage(image.image, element, onError: (_, _) {});
     }
   });
-  await tester.pumpAndSettle();
+  await settle(tester);
 }
 
 /// Pumps the app on the splash (A01, BK-102), waits for the scene image and
