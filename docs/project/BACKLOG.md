@@ -1235,5 +1235,5 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] App name under the icon (Android, iOS) and English UI texts say «Binaa»
   - [ ] Scope of code names and application ID as decided in D60
   - [ ] Screenshots AR/EN of the changed screens approved by the user
-- Note: the user asked again on 2026-12-08 to keep this in the backlog; the exact Latin spelling («Binaa») is checked with the user before the work starts (D60).
+- Note: spelling «Binaa» confirmed by the user on 2026-12-08 (D60); scope still open.
 - Depends on: D60 (scope)

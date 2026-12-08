@@ -601,6 +601,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Options for the scope: A) Only what the user sees (app name under the icon, English texts, store name)  B) A + code names (package names, folders, `benaa_app`, Android/iOS application ID `com.benaacenter.benaa_app`)
 - Claude recommendation [Suggestion]: A now; B only before the first store release, because a new application ID installs as a different app on the device.
 - User decision (2026-12-08, original message): "L'app deve essere binaa not benaa" · "Lo fai dopo"
-- User confirmation (2026-12-08, voice message, original words): "il nome dell'app deve essere Bina, non Bina con la I" – read by Claude as «Binaa», consistent with the first message; to be confirmed by the user before BK-107 starts.
+- User confirmation (2026-12-08, voice message, original words): "il nome dell'app deve essere Bina, non Bina con la I"
+- Spelling confirmed (2026-12-08, original message): "Binaa"
 - Date decided: 2026-12-08 (spelling)
 - Impact: BK-107
