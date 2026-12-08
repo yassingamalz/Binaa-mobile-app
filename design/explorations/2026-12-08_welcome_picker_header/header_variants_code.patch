@@ -1,0 +1,317 @@
+diff --git a/apps/benaa_app/lib/src/common/brand_header.dart b/apps/benaa_app/lib/src/common/brand_header.dart
+new file mode 100644
+index 0000000..965df2b
+--- /dev/null
++++ b/apps/benaa_app/lib/src/common/brand_header.dart
+@@ -0,0 +1,36 @@
++// TEMPORARY: shared logo place for the user's choice (not committed).
++import 'dart:math' as math;
++
++import 'package:benaa_design_system/benaa_design_system.dart';
++import 'package:material_ui/material_ui.dart';
++
++import '../welcome/welcome_waves.dart';
++import 'benaa_logo.dart';
++
++/// 0 = as now; 1 = picker like welcome; 2 = welcome like picker.
++const int headerVariant = int.fromEnvironment('HEADER_VARIANT');
++
++WelcomeWaveSet get sharedWaveSet =>
++    headerVariant == 2 ? WelcomeWaveSet.picker : WelcomeWaveSet.welcome;
++
++({double top, double height}) sharedLogoFrame(BuildContext context, Size size) {
++  final padding = MediaQuery.paddingOf(context);
++  final width = size.width - padding.horizontal;
++  final phone = size.shortestSide < BenaaBreakpoints.medium;
++  double height;
++  if (headerVariant == 1) {
++    final s = phone ? width / 864 : math.min(width / 864, size.height / 1536);
++    height = math.max(267 * s * 1.28, 96);
++  } else {
++    final s = phone ? width / 941 : math.min(width / 941, size.height / 1672);
++    height = 240 * s * 1.35 * 1.1;
++  }
++  final logoWidth = height * benaaLogoAspectRatio;
++  final left = (size.width - logoWidth) / 2;
++  final top = math.max(
++    padding.top + BenaaSpacing.xxs,
++    WelcomeWaves.cornerDepth(size, left, left + logoWidth, set: sharedWaveSet) +
++        BenaaSpacing.xs,
++  );
++  return (top: top, height: height);
++}
+diff --git a/apps/benaa_app/lib/src/common/portrait_backdrop.dart b/apps/benaa_app/lib/src/common/portrait_backdrop.dart
+index f1bc1eb..0a807b5 100644
+--- a/apps/benaa_app/lib/src/common/portrait_backdrop.dart
++++ b/apps/benaa_app/lib/src/common/portrait_backdrop.dart
+@@ -25,8 +25,12 @@ class PortraitBackdrop extends StatefulWidget {
+     required this.wavesKey,
+     required this.child,
+     this.image,
++    this.welcomeLook = false,
+   });
+ 
++  /// TEMPORARY (header variants): the welcome background instead.
++  final bool welcomeLook;
++
+   /// Painted background under the waves (standard and low-stimulation
+   /// mode); null = the gradient of the palette.
+   final IllustrationSpec? image;
+@@ -81,6 +85,7 @@ class _PortraitBackdropState extends State<PortraitBackdrop>
+     final tokens = BenaaTokens.of(context);
+     final palette = BenaaPickerPalette.of(tokens);
+     final rtl = Directionality.of(context) == TextDirection.rtl;
++    if (widget.welcomeLook) return _welcomeLook(context, tokens, rtl);
+     final image = widget.image;
+     final showImage =
+         image != null && tokens.mode != BenaaThemeMode.highContrast;
+@@ -128,6 +133,47 @@ class _PortraitBackdropState extends State<PortraitBackdrop>
+       ],
+     );
+   }
++
++  Widget _welcomeLook(BuildContext context, BenaaTokens tokens, bool rtl) {
++    final palette = BenaaWelcomePalette.of(tokens);
++    return Stack(
++      fit: StackFit.expand,
++      children: [
++        DecoratedBox(
++          decoration: BoxDecoration(
++            gradient: LinearGradient(
++              begin: rtl ? Alignment.centerLeft : Alignment.centerRight,
++              end: rtl ? Alignment.centerRight : Alignment.centerLeft,
++              colors: [
++                palette.backgroundEdge,
++                palette.backgroundCenter,
++                palette.backgroundCenter,
++                palette.backgroundEdgeOpposite,
++              ],
++              stops: const [0, 0.35, 0.7, 1],
++            ),
++          ),
++        ),
++        Positioned.fill(
++          child: IgnorePointer(
++            child: AnimatedBuilder(
++              animation: _waves,
++              builder: (context, _) => CustomPaint(
++                key: widget.wavesKey,
++                painter: WelcomeWavesPainter(
++                  palette: palette,
++                  phase: _waves.value * 2 * math.pi,
++                  mirror: !rtl,
++                  outlineWidth: tokens.outlineWidth,
++                ),
++              ),
++            ),
++          ),
++        ),
++        widget.child,
++      ],
++    );
++  }
+ }
+ 
+ /// The painted background, covering the screen. To keep the clouds at
+diff --git a/apps/benaa_app/lib/src/picker/picker_screen.dart b/apps/benaa_app/lib/src/picker/picker_screen.dart
+index 6ad268e..5a1c4f4 100644
+--- a/apps/benaa_app/lib/src/picker/picker_screen.dart
++++ b/apps/benaa_app/lib/src/picker/picker_screen.dart
+@@ -5,6 +5,7 @@ import 'package:benaa_l10n/benaa_l10n.dart';
+ import 'package:material_ui/material_ui.dart';
+ 
+ import '../common/benaa_logo.dart';
++import '../common/brand_header.dart';
+ import '../common/illustrations.dart';
+ import '../common/portrait_backdrop.dart';
+ import '../welcome/welcome_waves.dart';
+@@ -195,6 +196,7 @@ class _PickerScreenState extends State<PickerScreen> {
+         body: PortraitBackdrop(
+           wavesKey: const Key('pickerWaves'),
+           image: BenaaIllustrations.pickerBackground,
++          welcomeLook: headerVariant == 1,
+           child: LayoutBuilder(
+             builder: (context, constraints) {
+               final size = constraints.biggest;
+@@ -271,8 +273,10 @@ class _Metrics {
+   static const double referenceWidth = 941;
+   static const double referenceHeight = 1672;
+ 
+-  double get logoHeight => 240 * s * 1.35 * logoGrow;
+-  double get afterLogo => 6 * s;
++  double get logoHeight => _pickerLogoOverride ?? 240 * s * 1.35 * logoGrow;
++  double get afterLogo => headerVariant == 0
++      ? 6 * s
++      : math.max(36 * s, BenaaSpacing.md + BenaaSpacing.xs);
+   double get titleSize => 68.3 * s * 1.12;
+   double get afterTitle => 2 * s;
+   double get subtitleSize => 35.9 * s * 1.05;
+@@ -336,17 +340,13 @@ double _measure(
+ 
+ /// Logo top: just under the status bar, clear of the corner wave.
+ double _logoTop(BuildContext context, Size size, _Metrics m) {
++  if (headerVariant != 0) return sharedLogoFrame(context, size).top;
+   final padding = MediaQuery.paddingOf(context);
+   final logoWidth = m.logoHeight * benaaLogoAspectRatio;
+   final left = (size.width - logoWidth) / 2;
+   return math.max(
+     padding.top + BenaaSpacing.xxs,
+-    WelcomeWaves.cornerDepth(
+-          size,
+-          left,
+-          left + logoWidth,
+-          set: WelcomeWaveSet.picker,
+-        ) +
++    WelcomeWaves.cornerDepth(size, left, left + logoWidth, set: _pickerSet) +
+         BenaaSpacing.xs,
+   );
+ }
+@@ -434,6 +434,9 @@ class _PortraitLayout extends StatelessWidget {
+   @override
+   Widget build(BuildContext context) {
+     final size = a.size;
++    _pickerLogoOverride = headerVariant == 0
++        ? null
++        : sharedLogoFrame(context, size).height;
+     final padding = MediaQuery.paddingOf(context);
+     final width = size.width - padding.horizontal;
+     final phone = size.shortestSide < BenaaBreakpoints.medium;
+@@ -452,7 +455,7 @@ class _PortraitLayout extends StatelessWidget {
+             size,
+             (size.width - maxCard) / 2,
+             (size.width + maxCard) / 2,
+-            set: WelcomeWaveSet.picker,
++            set: _pickerSet,
+           ) +
+           BenaaSpacing.xxs,
+     );
+@@ -625,7 +628,9 @@ class _PortraitLayout extends StatelessWidget {
+               minWidth: constraints.maxWidth,
+             ),
+             child: Align(
+-              alignment: fits ? Alignment.center : Alignment.topCenter,
++              alignment: fits && headerVariant == 0
++                  ? Alignment.center
++                  : Alignment.topCenter,
+               child: column,
+             ),
+           ),
+@@ -714,7 +719,7 @@ class _LandscapeLayout extends StatelessWidget {
+             size,
+             left,
+             left + contentWidth,
+-            set: WelcomeWaveSet.picker,
++            set: _pickerSet,
+           ) +
+           BenaaSpacing.sm,
+     );
+@@ -1321,3 +1326,8 @@ class _UnderlinePainter extends CustomPainter {
+   bool shouldRepaint(_UnderlinePainter oldDelegate) =>
+       oldDelegate.color != color || oldDelegate.strokeWidth != strokeWidth;
+ }
++
++// TEMPORARY (header variants).
++double? _pickerLogoOverride;
++WelcomeWaveSet get _pickerSet =>
++    headerVariant == 1 ? WelcomeWaveSet.welcome : WelcomeWaveSet.picker;
+diff --git a/apps/benaa_app/lib/src/welcome/welcome_screen.dart b/apps/benaa_app/lib/src/welcome/welcome_screen.dart
+index fa20f69..1ec1a3d 100644
+--- a/apps/benaa_app/lib/src/welcome/welcome_screen.dart
++++ b/apps/benaa_app/lib/src/welcome/welcome_screen.dart
+@@ -6,6 +6,8 @@ import 'package:flutter/rendering.dart';
+ import 'package:material_ui/material_ui.dart';
+ 
+ import '../common/benaa_logo.dart';
++import '../common/brand_header.dart';
++import '../common/portrait_backdrop.dart';
+ import '../common/feedback.dart';
+ import '../common/gradient_button.dart';
+ import '../common/illustrations.dart';
+@@ -109,6 +111,13 @@ class _WelcomeScreenState extends State<WelcomeScreen>
+             onGetStarted: _getStarted,
+             onSignIn: _signIn,
+           );
++          if (headerVariant == 2 && size.width <= size.height) {
++            return PortraitBackdrop(
++              wavesKey: const Key('welcomeWaves'),
++              image: BenaaIllustrations.pickerBackground,
++              child: _PortraitLayout(size: size, actions: actions),
++            );
++          }
+           return Stack(
+             fit: StackFit.expand,
+             children: [
+@@ -201,12 +210,13 @@ class _Metrics {
+ 
+   double get topGap => 24 * s;
+   double get logoTop => 35 * s;
+-  double get logoHeight => math.max(267 * s * _grow(1.28), 96);
++  double get logoHeight =>
++      _welcomeLogoOverride ?? math.max(267 * s * _grow(1.28), 96);
+ 
+   /// Between the logo and the centre line. Portrait: a clear gap so the
+   /// wordmark never touches the text (phone test 2026-12-08).
+   double get afterLogo =>
+-      _portrait ? math.max(22 * s, BenaaSpacing.sm + BenaaSpacing.xs) : 13 * s;
++      _portrait ? math.max(36 * s, BenaaSpacing.md + BenaaSpacing.xs) : 13 * s;
+   double get centerLineSize => 34 * s * _grow(1.18);
+   double get afterCenterLine => 14 * s;
+   // Tagline: 30 px in the reference scale (its glyphs measure 34 px);
+@@ -406,6 +416,8 @@ class _PortraitLayout extends StatelessWidget {
+ 
+   @override
+   Widget build(BuildContext context) {
++    final shared = headerVariant == 0 ? null : sharedLogoFrame(context, size);
++    _welcomeLogoOverride = shared?.height;
+     final padding = MediaQuery.paddingOf(context);
+     final width = size.width - padding.horizontal;
+     final phone = size.shortestSide < BenaaBreakpoints.medium;
+@@ -441,14 +453,25 @@ class _PortraitLayout extends StatelessWidget {
+         // The logo just under the status bar, clear of the corner wave.
+         top = math.max(
+           padding.top + BenaaSpacing.xxs,
+-          WelcomeWaves.cornerDepth(size, logoLeft, logoLeft + logoWidth) +
++          WelcomeWaves.cornerDepth(
++                size,
++                logoLeft,
++                logoLeft + logoWidth,
++                set: sharedWaveSet,
++              ) +
+               BenaaSpacing.xs,
+         );
++        if (shared != null) top = shared.top;
+         buttonWidth = math.min(m.buttonWidth, contentWidth - 2 * 16);
+         final buttonLeft = (size.width - buttonWidth) / 2;
+         bottom = math.max(
+           padding.bottom,
+-          WelcomeWaves.bandHeight(size, buttonLeft, buttonLeft + buttonWidth) +
++          WelcomeWaves.bandHeight(
++                size,
++                buttonLeft,
++                buttonLeft + buttonWidth,
++                set: sharedWaveSet,
++              ) +
+               BenaaSpacing.xs,
+         );
+         plan = _PortraitPlan.of(
+@@ -519,7 +542,12 @@ class _PortraitLayout extends StatelessWidget {
+             ),
+             // Groups that fit: what the plan left over is split above the
+             // logo and under the buttons.
+-            child: Align(alignment: Alignment.center, child: column),
++            child: Align(
++              alignment: headerVariant == 0
++                  ? Alignment.center
++                  : Alignment.topCenter,
++              child: column,
++            ),
+           ),
+         ),
+       ),
+@@ -1158,3 +1186,6 @@ class _RenderExactWidth extends RenderProxyBox {
+     size = constraints.constrain(Size(w, child.size.height));
+   }
+ }
++
++// TEMPORARY (header variants).
++double? _welcomeLogoOverride;
