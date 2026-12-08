@@ -608,13 +608,13 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-107
 
 ### D61 – Same size on every phone, or scaled with the screen width?
-- Status: Open
+- Status: Decided
 - Question: The user noticed (2026-12-08) that things change size from one phone to another ("le cose stanno cambiando da una dimensione del telefono all'altra. Secondo me deve mantenere dimensione, o sbaglio?"). Today the portrait screens scale everything with the screen width (rule R5, from the reference images).
 - Options: A) Keep scaling with the width (same picture on every phone, bigger phones show everything bigger)  B) Text, buttons and logo keep the same size on every phone; pictures and spaces adapt (bigger phones show more room)  C) B with a slightly larger set on tablets
 - Claude recommendation [Suggestion]: C – the usual practice on Android and iOS; text stays the same size the user chose in the system settings, and buttons do not grow huge on large phones.
-- User decision:
-- Date decided:
-- Impact: BK-103 (welcome, picker), BK-102 (splash), later all portrait screens; golden tests
+- User decision (2026-12-08, interactive question, answer word for word): "C: same size + tablet (Recommended)"
+- Date decided: 2026-12-08
+- Impact: BK-103 (welcome, picker), BK-102 (splash), BK-109, later all portrait screens; golden tests → BK-111
 
 ### D62 – Welcome and picker: same logo place and background
 - Status: Decided
@@ -669,3 +669,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision (for now, 2026-12-08): "la parola al maschile va bene anche quello lì" – the masculine «يا بطل» stays until the choice exists; the choice is a backlog placeholder (BK-110).
 - Date decided:
 - Impact: BK-110, BK-109 (second Arabic voice «يا بطلة»; English needs no change)
+
+### D67 – Side of the corner buttons in Arabic and English
+- Status: Decided
+- Question: Corner buttons (back, language) swap sides with the language today – top right in Arabic, top left in English (D46). Keep it?
+- Options: A) Mirrored as now  B) Same side in both languages
+- Claude recommendation [Suggestion]: A.
+- User decision (2026-12-08, interactive question, answer word for word): "Mirrored as now (Recommended)"
+- Date decided: 2026-12-08
+- Impact: none (confirms D46 for the corner buttons)
