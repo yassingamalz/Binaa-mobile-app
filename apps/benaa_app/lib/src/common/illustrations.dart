@@ -120,6 +120,16 @@ abstract final class BenaaIllustrations {
     aspectRatio: 1200 / 390,
   );
 
+  // AR-010 – the boy's hair above the card in BK-099_01c (x 300–800,
+  // y 176–252), transparent: drawn over the card's top edge so the boy
+  // comes out of the card as in the reference. 500 x 76.
+  static const childHomeTrainingTop = IllustrationSpec(
+    requestId: 'AR-010',
+    directory: _scenes,
+    fileName: 'child_home_training_top.png',
+    aspectRatio: 500 / 76,
+  );
+
   // AR-004 – 1024 x 1024, transparent.
   static const boyCheer = IllustrationSpec(
     requestId: 'AR-004',

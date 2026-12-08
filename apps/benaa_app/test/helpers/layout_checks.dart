@@ -31,7 +31,6 @@ const List<String> foregroundKeys = [
   'startTrainingButton',
   // BK-099 child home C01.
   'childAvatar',
-  'todayTrainingCard',
   'starsCounter',
   'badgesCounter',
   // BK-101 coming-soon page.

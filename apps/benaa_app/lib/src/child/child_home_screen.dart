@@ -263,7 +263,7 @@ class _TrainingCard extends StatelessWidget {
       ),
     );
 
-    return Container(
+    final card = Container(
       key: const Key('todayTrainingCard'),
       padding: EdgeInsets.all(m.cardBorder),
       decoration: BoxDecoration(
@@ -280,7 +280,8 @@ class _TrainingCard extends StatelessWidget {
               BenaaIllustrations.childHomeTraining,
               key: const Key('trainingPicture'),
               fit: BoxFit.cover,
-              alignment: Alignment.centerLeft,
+              // Top aligned: the cut-out above the card always meets it.
+              alignment: Alignment.topLeft,
               flipX: ltr,
             ),
             Align(
@@ -308,7 +309,122 @@ class _TrainingCard extends StatelessWidget {
         ),
       ),
     );
+
+    // As in the reference, the boy comes out of the card: his hair rises
+    // over the top edge, with golden sparks by the raised fist.
+    return LayoutBuilder(
+      builder: (context, box) {
+        final innerWidth = box.maxWidth - 2 * m.cardBorder;
+        final innerHeight = box.maxHeight - 2 * m.cardBorder;
+        // Scale of the picture (BoxFit.cover, top left) in dp per source
+        // pixel of BK-099_01c.
+        final s = math.max(
+          innerWidth / _PictureGeometry.width,
+          innerHeight / _PictureGeometry.height,
+        );
+        // Left edge in the Arabic picture (boy on the left); English
+        // flips the picture, so positions are mirrored.
+        double left(double sourceX, double sourceWidth) {
+          final x = (sourceX - _PictureGeometry.left) * s;
+          return m.cardBorder + (ltr ? innerWidth - x - sourceWidth * s : x);
+        }
+
+        const top = _PictureGeometry.top;
+        final hairTop = BenaaIllustrations.childHomeTrainingTop;
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(child: card),
+            Positioned(
+              left: left(_PictureGeometry.hairLeft, _PictureGeometry.hairWidth),
+              top: m.cardBorder - (top - _PictureGeometry.hairTop) * s,
+              width: _PictureGeometry.hairWidth * s,
+              height: (top - _PictureGeometry.hairTop) * s,
+              child: IgnorePointer(
+                child: BenaaIllustration(
+                  hairTop,
+                  key: const Key('deco_trainingBoyTop'),
+                  fit: BoxFit.fill,
+                  flipX: ltr,
+                  showPlaceholder: false,
+                ),
+              ),
+            ),
+            if (!highContrast)
+              Positioned(
+                left: left(
+                  _PictureGeometry.sparksLeft,
+                  _PictureGeometry.sparks,
+                ),
+                top: m.cardBorder + (_PictureGeometry.sparksTop - top) * s,
+                width: _PictureGeometry.sparks * s,
+                height: _PictureGeometry.sparks * s,
+                child: IgnorePointer(
+                  child: CustomPaint(
+                    key: const Key('deco_trainingSparks'),
+                    painter: _SparksPainter(color: tokens.star, pointLeft: ltr),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
   }
+}
+
+/// Where the card picture and its cut-out come from in the reference
+/// BK-099_01c (source pixels): the picture is the inside of the card, the
+/// cut-out the boy's hair above it.
+abstract final class _PictureGeometry {
+  static const double left = 166;
+  static const double top = 252;
+  static const double width = 1348;
+  static const double height = 438;
+  static const double hairLeft = 300;
+  static const double hairTop = 176;
+  static const double hairWidth = 500;
+
+  /// Box of the sparks, up and to the side of the raised fist.
+  static const double sparksLeft = 755;
+  static const double sparksTop = 200;
+  static const double sparks = 110;
+}
+
+/// Three short golden strokes fanning out from the raised fist (bottom
+/// corner of the box on the boy's side) – reference BK-099_01.
+class _SparksPainter extends CustomPainter {
+  _SparksPainter({required this.color, required this.pointLeft});
+
+  final Color color;
+
+  /// English: the picture is flipped, the sparks fan out to the left.
+  final bool pointLeft;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = size.width * 0.09
+      ..strokeCap = StrokeCap.round;
+    final w = size.width;
+    final h = size.height;
+    double x(double v) => pointLeft ? w - v : v;
+    for (final degrees in [72.0, 47.0, 22.0]) {
+      final a = degrees * math.pi / 180;
+      final from = 0.38 * w;
+      final to = 0.88 * w;
+      canvas.drawLine(
+        Offset(x(math.cos(a) * from), h - math.sin(a) * from),
+        Offset(x(math.cos(a) * to), h - math.sin(a) * to),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SparksPainter old) =>
+      old.color != color || old.pointLeft != pointLeft;
 }
 
 class _Counters extends StatelessWidget {
