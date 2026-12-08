@@ -202,7 +202,11 @@ class _Metrics {
   double get topGap => 24 * s;
   double get logoTop => 35 * s;
   double get logoHeight => math.max(267 * s * _grow(1.28), 96);
-  double get afterLogo => _portrait ? 6 * s : 13 * s;
+
+  /// Between the logo and the centre line. Portrait: a clear gap so the
+  /// wordmark never touches the text (phone test 2026-12-08).
+  double get afterLogo =>
+      _portrait ? math.max(22 * s, BenaaSpacing.sm + BenaaSpacing.xs) : 13 * s;
   double get centerLineSize => 34 * s * _grow(1.18);
   double get afterCenterLine => 14 * s;
   // Tagline: 30 px in the reference scale (its glyphs measure 34 px);
@@ -652,18 +656,29 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final side = LanguageToggleButton.sideOf(context, large: largeButton);
     final logoWidth = logoHeight * benaaLogoAspectRatio;
     const margin = BenaaSpacing.md;
+    final free = (width - logoWidth) / 2 - margin - BenaaSpacing.xs;
+    // The full language name when it fits beside the logo, else the short
+    // one (narrow phones).
+    final full = LanguageToggleButton.sizeOf(context, large: largeButton);
+    final compact = full.width > free;
+    final size = compact
+        ? LanguageToggleButton.sizeOf(
+            context,
+            large: largeButton,
+            compact: true,
+          )
+        : full;
     final logo = BenaaLogo(height: logoHeight);
-    final button = LanguageToggleButton(large: largeButton);
-    final beside = (width - logoWidth) / 2 >= side + margin + BenaaSpacing.xs;
+    final button = LanguageToggleButton(large: largeButton, compact: compact);
+    final beside = free >= size.width;
     if (beside) {
       return SizedBox(
         width: width,
         // The logo image ends with a transparent strip: the next element
         // may start over it.
-        height: math.max(logoHeight * (1 - _logoBottomMargin), side),
+        height: math.max(logoHeight * (1 - _logoBottomMargin), size.height),
         child: Stack(
           clipBehavior: Clip.none,
           children: [

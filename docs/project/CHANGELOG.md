@@ -2,6 +2,7 @@
 
 ## Review fixes 2026-12-08 – splash, welcome, picker (BK-105, BK-106)
 - Phone test 2026-12-08: splash shows at once (no pale frame, no status bar at launch); welcome buttons text only (user choice V3), subtitle on balanced lines.
+- Welcome: clear gap between logo and centre line (portrait); language button L1 (user choice): pill with globe and the other language's full name, short name on narrow phones.
 - Status bar hidden on every screen, also after returning to the app; Android/iOS launch without status bar (BK-106, D59).
 - No grey placeholder while pictures load; splash starts once its pictures are ready.
 - System font size no longer changes the layout (at most 1.15×, D58); test at 2.0 on 3 devices × ar/en.

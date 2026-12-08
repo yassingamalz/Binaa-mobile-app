@@ -558,27 +558,47 @@ void main() {
     });
   }
 
-  testWidgets('language button: 48 dp square like the back button, "EN" '
-      'switches to English, "ع" back to Arabic', (tester) async {
-    setDevice(tester, _phoneSmall, Orientation.portrait);
+  testWidgets('language button (L1): globe and full name of the other '
+      'language; "English" switches to English, "العربية" back', (
+    tester,
+  ) async {
+    setDevice(tester, _iphone, Orientation.portrait);
     await pumpBenaaApp(tester, const Locale('ar'));
     final button = _rect(tester, 'languageSwitch');
     expect(button.height, greaterThanOrEqualTo(48));
-    expect(button.width, closeTo(button.height, 0.5));
-    expect(find.text('EN'), findsOneWidget);
-    expect(find.text('English'), findsNothing);
+    expect(button.width, greaterThan(button.height));
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('languageSwitch')),
+        matching: find.byIcon(Icons.language_rounded),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('English'), findsOneWidget);
     await tester.tap(find.byKey(const Key('languageEn')));
     await settle(tester);
     var context = tester.element(find.byKey(const Key('welcomeScreen')));
     expect(Directionality.of(context), TextDirection.ltr);
     expect(find.text('Get started'), findsOneWidget);
     expect(find.text('We build together'), findsOneWidget);
-    expect(find.text('ع'), findsOneWidget);
+    expect(find.text('العربية'), findsOneWidget);
     await tester.tap(find.byKey(const Key('languageAr')));
     await settle(tester);
     context = tester.element(find.byKey(const Key('welcomeScreen')));
     expect(Directionality.of(context), TextDirection.rtl);
     expect(find.text('ابدأ الآن'), findsOneWidget);
+  });
+
+  testWidgets('language button: short name on a small phone, where the '
+      'full name does not fit beside the logo', (tester) async {
+    setDevice(tester, _phoneSmall, Orientation.portrait);
+    await pumpBenaaApp(tester, const Locale('ar'));
+    expect(_rect(tester, 'languageSwitch').height, greaterThanOrEqualTo(48));
+    expect(find.text('EN'), findsOneWidget);
+    expect(find.text('English'), findsNothing);
+    await tester.tap(find.byKey(const Key('languageEn')));
+    await settle(tester);
+    expect(find.text('ع'), findsOneWidget);
   });
 
   testWidgets('language button: screen-reader label from the ARB files', (

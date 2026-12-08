@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/providers.dart';
-import 'portrait_backdrop.dart';
 
 /// Arabic / English switch (BK-095): a pill segmented control on a solid
 /// white surface, 56 dp tall with two 48 dp segments. Each language name is
@@ -155,21 +154,28 @@ class _Segment extends StatelessWidget {
   }
 }
 
-/// Language button of the welcome screen (BK-103, user review
-/// 2026-12-07: the "English" pill was "molto brutto"): the white rounded
-/// square of the picker back button ([PortraitSquareButton], rule R7)
-/// with the short name of the other language in bold purple – "EN" in
-/// Arabic, "ع" in English. A tap switches to it. Screen readers hear
-/// [AppLocalizations.languageToggleLabel]. Keys: `languageSwitch` (the
-/// square) and `languageEn` / `languageAr` (the label of the language it
-/// opens).
+/// Language button of the welcome screen (user choice L1, phone test
+/// 2026-12-08): a white pill with a globe and the full name of the other
+/// language – "English" in Arabic, "العربية" in English. A tap switches
+/// to it. Screen readers hear [AppLocalizations.languageToggleLabel].
+/// [compact]: the short name ("EN" / "ع") instead, for screens too
+/// narrow for the full name beside the logo.
+/// Keys: `languageSwitch` (the pill) and `languageEn` / `languageAr` (the
+/// label of the language it opens).
 class LanguageToggleButton extends ConsumerWidget {
-  const LanguageToggleButton({super.key, this.large = false});
+  const LanguageToggleButton({
+    super.key,
+    this.large = false,
+    this.compact = false,
+  });
 
-  /// Tablets: 56 dp instead of 48 dp.
+  /// Tablets: 56 dp high instead of 48 dp.
   final bool large;
 
-  static double _fontSize(bool large) => large ? 22 : 19;
+  /// Short name of the language instead of the full name.
+  final bool compact;
+
+  static double _fontSize(bool large) => large ? 20 : 17;
 
   static TextStyle? _style(BuildContext context, bool large) =>
       Theme.of(context).textTheme.titleMedium?.copyWith(
@@ -178,49 +184,104 @@ class LanguageToggleButton extends ConsumerWidget {
         height: 1.2,
       );
 
-  /// Side of the square in [context] (text scale included), so layouts
-  /// can reserve its place before building it.
-  static double sideOf(BuildContext context, {required bool large}) {
+  static String _label(BuildContext context, bool compact) {
+    final l10n = AppLocalizations.of(context);
+    if (compact) return l10n.languageToggleShort;
+    final arabic = Localizations.localeOf(context).languageCode == 'ar';
+    return arabic ? l10n.languageEnglish : l10n.languageArabic;
+  }
+
+  static double _iconSize(bool large) => _fontSize(large) * 1.3;
+
+  static const double _iconGap = BenaaSpacing.xs + 2;
+
+  static double _padding(bool large) =>
+      large ? BenaaSpacing.md + BenaaSpacing.xs : BenaaSpacing.md - 2;
+
+  /// Size of the pill in [context] (text scale included), so layouts can
+  /// reserve its place before building it.
+  static Size sizeOf(
+    BuildContext context, {
+    required bool large,
+    bool compact = false,
+  }) {
     final painter = TextPainter(
       text: TextSpan(
-        text: AppLocalizations.of(context).languageToggleShort,
+        text: _label(context, compact),
         style: _style(context, large),
       ),
-      textDirection: TextDirection.ltr,
+      textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
       maxLines: 1,
     )..layout();
     final base = large
         ? BenaaSizes.minTouchTarget + BenaaSpacing.sm
         : BenaaSizes.minTouchTarget;
-    final side = math.max(
-      base,
-      math.max(painter.width, painter.height) + BenaaSpacing.md,
-    );
+    final height = math.max(base, painter.height + BenaaSpacing.md);
+    final width =
+        painter.width + _iconSize(large) + _iconGap + 2 * _padding(large);
     painter.dispose();
-    return side.ceilToDouble();
+    return Size(math.max(width, height).ceilToDouble(), height.ceilToDouble());
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final palette = BenaaPickerPalette.of(BenaaTokens.of(context));
+    final tokens = BenaaTokens.of(context);
+    final palette = BenaaPickerPalette.of(tokens);
+    final outline = palette.cardOutline;
     final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final target = arabic ? const Locale('en') : const Locale('ar');
-    final side = sideOf(context, large: large);
-    return PortraitSquareButton(
-      decorationKey: const Key('languageSwitch'),
-      semanticLabel: l10n.languageToggleLabel,
-      width: side,
-      height: side,
-      onPressed: () => ref.read(localeProvider.notifier).setLocale(target),
-      child: Text(
-        l10n.languageToggleShort,
-        key: Key(arabic ? 'languageEn' : 'languageAr'),
-        maxLines: 1,
-        softWrap: false,
-        textAlign: TextAlign.center,
-        style: _style(context, large)?.copyWith(color: palette.backButtonIcon),
+    final size = sizeOf(context, large: large, compact: compact);
+    final radius = BorderRadius.circular(size.height / 2);
+    final color = palette.backButtonIcon;
+    return Semantics(
+      button: true,
+      label: l10n.languageToggleLabel,
+      excludeSemantics: true,
+      child: Container(
+        key: const Key('languageSwitch'),
+        width: size.width,
+        height: size.height,
+        decoration: BoxDecoration(
+          color: palette.backButtonFill,
+          borderRadius: radius,
+          border: outline == null
+              ? Border.all(color: palette.cardFrame, width: 1.5)
+              : Border.all(color: outline, width: tokens.outlineWidth),
+          boxShadow: [
+            BoxShadow(
+              color: palette.cardShadow,
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            borderRadius: radius,
+            onTap: () => ref.read(localeProvider.notifier).setLocale(target),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.language_rounded,
+                  color: color,
+                  size: _iconSize(large),
+                ),
+                const SizedBox(width: _iconGap),
+                Text(
+                  _label(context, compact),
+                  key: Key(arabic ? 'languageEn' : 'languageAr'),
+                  maxLines: 1,
+                  softWrap: false,
+                  style: _style(context, large)?.copyWith(color: color),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
