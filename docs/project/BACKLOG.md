@@ -1239,7 +1239,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D60 (scope)
 
 ### BK-108 – Welcome and picker: one logo place, one background, cards come in
-- Phase: P2 · Batch: TBD · Status: Awaiting visual approval
+- Phase: P2 · Batch: TBD · Status: Done – approved by the user 2026-12-08 ("E preparami l'APK di questo qua, confermato. Anzi, non prepari l'APK, confermalo, pushi")
 - Visual: yes
 - Labels: type:feature, area:entry, lang:ar, lang:en
 - Story: As a parent, I want the picker to look like the welcome screen with only the content changing, so that the app feels calm and connected.
@@ -1249,6 +1249,6 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] The text under the logo keeps a clear gap (at least 16 dp under the visible logo)
   - [x] Welcome ⇄ picker cross-fade (300 ms); the cards come in one after the other (900 ms), still in low-stimulation mode and with "reduce motion"
   - [x] Arabic and English: the logo, the scene, the buttons, the cards and the dots keep the same place and size (every device, normal and double system text); each text box is as tall as the longest language; the English picker title stays on one line (user 2026-12-08). Only the corner buttons change sides (D46)
-  - [ ] Screenshots and animation frames approved by the user
+  - [x] Screenshots and animation frames approved by the user (2026-12-08)
 - Depends on: D62
 
