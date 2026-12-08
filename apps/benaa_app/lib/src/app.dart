@@ -102,6 +102,14 @@ class BenaaApp extends StatelessWidget {
   }
 }
 
+/// Largest text scale the app applies, whatever the system font size
+/// (D58, user 2026-12-08: "devi mantenere le dimensioni dell'applicativo a
+/// seconda anche del cambiamento di schermo, cambiamento di fonte"). The
+/// screens are drawn from references at a fixed proportion; a larger
+/// system font enlarges the text by at most 15 % and the layout stays the
+/// same. Smaller system fonts are followed as they are.
+const double benaaMaxTextScale = 1.15;
+
 /// The [MaterialApp] with the router, locale and theme from the providers.
 class BenaaRouterApp extends ConsumerWidget {
   const BenaaRouterApp({super.key});
@@ -116,9 +124,12 @@ class BenaaRouterApp extends ConsumerWidget {
       supportedLocales: benaaSupportedLocales,
       localizationsDelegates: benaaLocalizationsDelegates,
       routerConfig: ref.watch(routerProvider),
-      // System bars hidden on every screen (BK-106, D59).
-      builder: (context, child) =>
-          BenaaFullScreen(child: child ?? const SizedBox.shrink()),
+      // System bars hidden on every screen (BK-106, D59); the system font
+      // size changes the text only a little and never the layout (D58).
+      builder: (context, child) => MediaQuery.withClampedTextScaling(
+        maxScaleFactor: benaaMaxTextScale,
+        child: BenaaFullScreen(child: child ?? const SizedBox.shrink()),
+      ),
     );
   }
 }

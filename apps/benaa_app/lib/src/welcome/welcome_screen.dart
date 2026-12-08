@@ -263,6 +263,7 @@ class _PortraitPlan {
     required double contentWidth,
     required double available,
     required double screenHeight,
+    required TextScaler textScaler,
   }) {
     final textWidth = contentWidth - 2 * BenaaSpacing.md;
     double measure(String text, TextStyle? style, double width) {
@@ -270,7 +271,7 @@ class _PortraitPlan {
         text: TextSpan(text: text, style: style),
         textAlign: TextAlign.center,
         textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
+        textScaler: textScaler,
       )..layout(maxWidth: width);
       final height = painter.height;
       painter.dispose();
@@ -415,36 +416,48 @@ class _PortraitLayout extends StatelessWidget {
     late double buttonWidth;
     late double bottom;
     late _PortraitPlan plan;
-    // Tablets: the enlarged groups must fit the height; the scale shrinks
-    // in small steps until they do (phones keep the width scale and scroll
-    // only with large text).
-    for (var step = 0; step < 8; step++) {
-      m = _Metrics.portrait(s);
-      contentWidth = math.min(width, _Metrics.referenceWidth * s * 1.1);
-      final logoWidth = m.logoHeight * benaaLogoAspectRatio;
-      final logoLeft = (size.width - logoWidth) / 2;
-      // The logo just under the status bar, clear of the corner wave.
-      top = math.max(
-        padding.top + BenaaSpacing.xxs,
-        WelcomeWaves.cornerDepth(size, logoLeft, logoLeft + logoWidth) +
-            BenaaSpacing.xs,
-      );
-      buttonWidth = math.min(m.buttonWidth, contentWidth - 2 * 16);
-      final buttonLeft = (size.width - buttonWidth) / 2;
-      bottom = math.max(
-        padding.bottom,
-        WelcomeWaves.bandHeight(size, buttonLeft, buttonLeft + buttonWidth) +
-            BenaaSpacing.xs,
-      );
-      plan = _PortraitPlan.of(
-        context,
-        m: m,
-        contentWidth: contentWidth,
-        available: size.height - top - bottom,
-        screenHeight: size.height,
-      );
-      if (phone || plan.fits) break;
-      s *= 0.95;
+    final systemScaler = MediaQuery.textScalerOf(context);
+    var textScaler = systemScaler;
+    final baseScale = s;
+    // A larger system font first (D58); if the groups do not fit the
+    // screen with it, the text goes back to its reference size so the page
+    // keeps its layout instead of scrolling.
+    for (final scaler in [systemScaler, TextScaler.noScaling]) {
+      textScaler = scaler;
+      s = baseScale;
+      // Tablets: the enlarged groups must fit the height; the scale shrinks
+      // in small steps until they do (phones keep the width scale and scroll
+      // only with very large text).
+      for (var step = 0; step < 8; step++) {
+        m = _Metrics.portrait(s);
+        contentWidth = math.min(width, _Metrics.referenceWidth * s * 1.1);
+        final logoWidth = m.logoHeight * benaaLogoAspectRatio;
+        final logoLeft = (size.width - logoWidth) / 2;
+        // The logo just under the status bar, clear of the corner wave.
+        top = math.max(
+          padding.top + BenaaSpacing.xxs,
+          WelcomeWaves.cornerDepth(size, logoLeft, logoLeft + logoWidth) +
+              BenaaSpacing.xs,
+        );
+        buttonWidth = math.min(m.buttonWidth, contentWidth - 2 * 16);
+        final buttonLeft = (size.width - buttonWidth) / 2;
+        bottom = math.max(
+          padding.bottom,
+          WelcomeWaves.bandHeight(size, buttonLeft, buttonLeft + buttonWidth) +
+              BenaaSpacing.xs,
+        );
+        plan = _PortraitPlan.of(
+          context,
+          m: m,
+          contentWidth: contentWidth,
+          available: size.height - top - bottom,
+          screenHeight: size.height,
+          textScaler: textScaler,
+        );
+        if (phone || plan.fits) break;
+        s *= 0.95;
+      }
+      if (plan.fits) break;
     }
     if (!plan.fits) {
       // Large text: the page scrolls; its top edge stays under the corner
@@ -485,7 +498,7 @@ class _PortraitLayout extends StatelessWidget {
         SizedBox(height: g[5]),
       ],
     );
-    return Padding(
+    final page = Padding(
       padding: EdgeInsets.only(
         top: top,
         left: padding.left,
@@ -505,6 +518,11 @@ class _PortraitLayout extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (textScaler == systemScaler) return page;
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: textScaler),
+      child: page,
     );
   }
 }
