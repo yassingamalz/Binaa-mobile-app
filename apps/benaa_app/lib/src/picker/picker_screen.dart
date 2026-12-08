@@ -851,9 +851,13 @@ class _Title extends StatelessWidget {
   final _Metrics m;
   final double width;
 
+  /// Margin between the rays and the screen edges (BK-105: the rays
+  /// touched the edges on phones once the title had grown).
+  static double sideMargin(_Metrics m) => math.max(24 * m.s, BenaaSpacing.sm);
+
   /// Width left for the text between the rays.
   static double textWidth(_Metrics m, double width) =>
-      width - 2 * (m.rayWidth + m.rayGap);
+      width - 2 * (m.rayWidth + m.rayGap + sideMargin(m));
 
   @override
   Widget build(BuildContext context) {
@@ -878,8 +882,9 @@ class _Title extends StatelessWidget {
         ),
       ),
     );
-    return SizedBox(
+    return Container(
       width: width,
+      padding: EdgeInsets.symmetric(horizontal: sideMargin(m)),
       child: Row(
         // The rays frame the title on both sides in both directions.
         textDirection: TextDirection.ltr,
