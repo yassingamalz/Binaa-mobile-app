@@ -1252,3 +1252,21 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Screenshots and animation frames approved by the user (2026-12-08)
 - Depends on: D62
 
+
+### BK-109 – "Turn your phone" screen before Skill Building (A-ROTATE)
+- Phase: P2 · Batch: TBD · Status: In progress – three looks sent to the user (A logo, B card, C plain), waiting for the choice
+- Visual: yes
+- Labels: type:feature, area:entry, area:child, lang:ar, lang:en
+- Story: As a child, I want a calm picture that shows me how to turn the phone, so that I know what to do before the games open in landscape.
+- Origin: user 2026-12-08 (original message): "una schermata "gira il telefono" prima di entrare in Skill Building (orizzontale, D8). Animazione semplice di un telefono che ruota, frase breve in arabo e inglese dagli ARB, passaggio automatico quando il telefono è in orizzontale, un piccolo pulsante "Continua" se la rotazione è bloccata, mai mostrata sui tablet già in orizzontale, calma anche in modalità bassa stimolazione. Fammi 2–3 esempi come schermate (arabo e inglese, telefono), io scelgo, poi la implementi con test e golden."
+- Examples: design/explorations/2026-12-08_rotate_phone/
+- Acceptance criteria:
+  - [ ] Picker «تنمية المهارات» in portrait → A-ROTATE; screen already in landscape (tablets, phone held sideways) → C01 directly, A-ROTATE never shown
+  - [ ] A phone drawn with the tokens turns a quarter, calm (no flashing, no bounce); one short sentence from the ARB files (ar, en)
+  - [ ] The orientation is free on A-ROTATE: when the phone is in landscape, C01 opens by itself
+  - [ ] Small «متابعة / Continue» after 3 s for phones with rotation locked; it opens C01, which turns the app to landscape
+  - [ ] Back button and system back → picker
+  - [ ] Low-stimulation mode: slower turn, no wave movement; system "reduce motion": still picture
+  - [ ] Arabic and English: the same places (as BK-108); no overlap or cut text on the 5 devices, normal and double system text
+  - [ ] Widget tests and goldens (5 devices portrait × ar/en, low-stimulation, high-contrast); screenshots approved by the user; final check on the phone (APK)
+- Depends on: D8, D53, BK-108

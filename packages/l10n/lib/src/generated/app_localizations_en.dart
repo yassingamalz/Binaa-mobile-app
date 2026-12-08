@@ -338,4 +338,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String pickerShowCard(int number) {
     return 'Show card $number';
   }
+
+  @override
+  String get rotatePhoneMessage => 'Turn your phone to start playing';
+
+  @override
+  String get rotatePhoneContinue => 'Continue';
+
+  @override
+  String get rotatePhoneSemanticLabel => 'A phone turning sideways';
 }

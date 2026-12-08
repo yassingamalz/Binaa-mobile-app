@@ -26,6 +26,7 @@ import '../../common/feedback.dart';
 import '../../common/states/benaa_state_view.dart';
 import '../../picker/picker_screen.dart';
 import '../../picker/portrait_coming_soon_screen.dart';
+import '../../rotate/rotate_phone_screen.dart';
 import '../../splash/splash_screen.dart';
 import '../../welcome/welcome_screen.dart';
 import '../config/app_config.dart';
@@ -50,6 +51,10 @@ enum AppRoute {
   /// does not exist yet (parent, specialist). Query parameter
   /// [pickerAreaParameter]: the card that opened it.
   pickerComingSoon('A-COMING', '/coming-soon'),
+
+  /// A-ROTATE – "turn your phone" (BK-109): between the picker and
+  /// Skill Building when the screen is in portrait (D8, D53).
+  rotatePhone('A-ROTATE', '/rotate'),
 
   /// C01 – Child home (landscape, D8).
   childHome('C01', '/child/:childRef/home'),
@@ -165,14 +170,19 @@ GoRouter createAppRouter({
           PickerScreen(
             onBack: () => context.goNamed(AppRoute.welcome.id),
             onSelected: (area) => switch (area) {
-              // Child mode turns phones to landscape (D53).
+              // Child mode is landscape (D8, D53): a screen in portrait
+              // first asks to turn the phone (BK-109); tablets already in
+              // landscape go straight in.
               PickerArea.skillBuilding =>
-                childMode
+                !childMode
+                    ? showComingSoon(context)
+                    : MediaQuery.orientationOf(context) ==
+                          Orientation.landscape
                     ? context.goNamed(
                         AppRoute.childHome.id,
                         pathParameters: {'childRef': childRef},
                       )
-                    : showComingSoon(context),
+                    : context.goNamed(AppRoute.rotatePhone.id),
               PickerArea.parent || PickerArea.specialist => context.goNamed(
                 AppRoute.pickerComingSoon.id,
                 queryParameters: {pickerAreaParameter: area.name},
@@ -191,6 +201,22 @@ GoRouter createAppRouter({
           ),
         ),
       ),
+      if (childMode)
+        GoRoute(
+          name: AppRoute.rotatePhone.id,
+          path: AppRoute.rotatePhone.path,
+          pageBuilder: (context, state) => _entryPage(
+            state,
+            RotatePhoneScreen(
+              look: debugRotatePhoneLook,
+              onBack: () => context.goNamed(AppRoute.picker.id),
+              onDone: () => context.goNamed(
+                AppRoute.childHome.id,
+                pathParameters: {'childRef': childRef},
+              ),
+            ),
+          ),
+        ),
       if (childMode)
         ShellRoute(
           builder: (context, state, child) {

@@ -90,5 +90,8 @@
   "languageToggleShort": "ع",
   "languageToggleLabel": "Switch to Arabic",
   "pickerCardIndicatorLabel": "Card {current} of {total}",
-  "pickerShowCard": "Show card {number}"
+  "pickerShowCard": "Show card {number}",
+  "rotatePhoneMessage": "Turn your phone to start playing",
+  "rotatePhoneContinue": "Continue",
+  "rotatePhoneSemanticLabel": "A phone turning sideways"
 }

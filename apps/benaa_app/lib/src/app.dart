@@ -13,7 +13,14 @@ import 'demo/demo_child_profile.dart';
 
 /// First screen of the app: the splash (A01, BK-102) in the real app;
 /// tests may start directly on the welcome or a child screen.
-enum BenaaStartScreen { splash, welcome, picker, childHome, skillsWorld }
+enum BenaaStartScreen {
+  splash,
+  welcome,
+  picker,
+  rotatePhone,
+  childHome,
+  skillsWorld,
+}
 
 /// Root widget of the Benaa app.
 ///
@@ -66,6 +73,7 @@ class BenaaApp extends StatelessWidget {
       BenaaStartScreen.splash => AppRoute.splash.location(),
       BenaaStartScreen.welcome => AppRoute.welcome.location(),
       BenaaStartScreen.picker => AppRoute.picker.location(),
+      BenaaStartScreen.rotatePhone => AppRoute.rotatePhone.location(),
       BenaaStartScreen.childHome => AppRoute.childHome.location(
         childRef: profile.childRef,
       ),

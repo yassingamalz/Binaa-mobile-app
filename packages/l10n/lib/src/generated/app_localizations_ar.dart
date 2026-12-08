@@ -352,4 +352,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String pickerShowCard(int number) {
     return 'اعرض البطاقة $number';
   }
+
+  @override
+  String get rotatePhoneMessage => 'أدِر الهاتف لنبدأ اللعب';
+
+  @override
+  String get rotatePhoneContinue => 'متابعة';
+
+  @override
+  String get rotatePhoneSemanticLabel => 'صورة هاتف يدور إلى الوضع الأفقي';
 }

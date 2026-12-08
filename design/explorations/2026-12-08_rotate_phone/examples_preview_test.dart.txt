@@ -1,0 +1,60 @@
+// TEMPORARY: example pictures of the rotate-phone screen for the user to
+// choose (BK-109). Removed once a look is chosen.
+import 'package:benaa_app/src/app.dart';
+import 'package:benaa_app/src/rotate/rotate_phone_screen.dart';
+import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'helpers/devices.dart';
+import 'helpers/pump_app.dart';
+import 'helpers/test_fonts.dart';
+
+void main() {
+  setUpAll(loadTestFonts);
+  final devices = {for (final d in testDevices) d.id: d};
+  for (final look in RotatePhoneLook.values) {
+    for (final lang in ['ar', 'en']) {
+      for (final deviceId in ['iphone', 'phone_small']) {
+        for (final (frame, ms) in [('upright', 3960), ('turning', 4970), ('sideways', 6120)]) {
+          if (deviceId == 'phone_small' && frame != 'upright') continue;
+          for (final mode in BenaaThemeMode.values) {
+            if (mode != BenaaThemeMode.standard &&
+                (frame != 'upright' || deviceId != 'iphone')) {
+              continue;
+            }
+            final name =
+                'example_${look.name}_${lang}_${deviceId}_${frame}_${mode.name}';
+            testWidgets(name, (tester) async {
+              debugRotatePhoneLook = look;
+              addTearDown(() => debugRotatePhoneLook = RotatePhoneLook.logo);
+              setDevice(tester, devices[deviceId]!, Orientation.portrait);
+              await tester.pumpWidget(
+                BenaaApp(
+                  initialLocale: Locale(lang),
+                  startScreen: BenaaStartScreen.rotatePhone,
+                  themeMode: mode,
+                ),
+              );
+              await tester.runAsync(() async {
+                for (final element in find.byType(Image).evaluate()) {
+                  final image = element.widget as Image;
+                  await precacheImage(image.image, element, onError: (_, _) {});
+                }
+              });
+              await tester.pump();
+              for (var i = 0; i < ms ~/ 20; i++) {
+                await tester.pump(const Duration(milliseconds: 20));
+              }
+              expect(tester.takeException(), isNull);
+              await expectLater(
+                find.byType(MaterialApp),
+                matchesGoldenFile('preview_bk109/$name.png'),
+              );
+            });
+          }
+        }
+      }
+    }
+  }
+}

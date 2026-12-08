@@ -625,3 +625,25 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Date decided: 2026-12-08
 - Impact: BK-108; the picker background picture (BK-103_02c) is no longer shown; D61 (sizes on different phones) still open
 
+
+### D63 – Look of the "turn your phone" screen (A-ROTATE)
+- Status: Open
+- Question: Which of the three looks should the rotate-phone screen take? (BK-109)
+- Options: A) Welcome background and waves, logo at its usual place, phone in the middle, outlined «Continue»  B) Welcome background and waves, one white card with phone, sentence and filled «Continue»  C) Plain soft background without waves or logo, bigger phone, «Continue» as a small link
+- Examples: design/explorations/2026-12-08_rotate_phone/
+- Claude recommendation [Suggestion]: A – the logo stays where it was on the welcome and the picker, so only the content changes (as D62); the phone is the one big thing on the screen.
+- User decision:
+- Date decided:
+- Impact: BK-109
+
+### D64 – Spoken guidance with generated voices (Google text-to-speech)
+- Status: Open
+- Question: The user proposed (2026-12-08, original message): "possiamo generare con l'API di Google che abbiamo voci che possono essere utilizzate, voci gentili che possono essere utilizzate per dare al bambino di indicazioni o consigli. Non so se lo dobbiamo utilizzare già nel welcome screen per dire marhaban bikum fi bine, seleziona lingua o qualcosa di quello." Where should generated voices be used, and may they ship in released versions? D18 says today: text-to-speech for drafts, recorded voice for released content.
+- Options: A) Keep D18: generated voices only for drafts and tests, recorded voice for release  B) Generated voices allowed in release for short app phrases (navigation, "turn your phone", praise), recorded voice for activity instructions  C) Generated voices everywhere, recorded voice later where the center asks for it
+- Where [Suggestion]: not on the welcome and the picker (adults choose there, the phone may be in a waiting room, and a voice on every start gets tiring); yes on the screens of the child: A-ROTATE ("turn the phone", useful for a child who does not read yet), the child home, praise and instructions in the games. Always with a replay button and the sound setting; never automatic in low-stimulation mode unless the parent turns it on.
+- How [Suggestion]: phrases generated once by Claude Code or the user, saved as audio files in the app per language (D49), checked by the center before release; no child data sent to Google; no live calls from the app.
+- To check before deciding [Unverified]: whether the Google voices speak Egyptian Arabic or only Modern Standard Arabic, and whether the terms of the user's Google account allow shipping the generated audio in the app.
+- Claude recommendation [Suggestion]: B, after hearing two or three sample phrases in Arabic and English.
+- User decision:
+- Date decided:
+- Impact: D18, D49, BK-109 (optional voice), docs/17 Q5, BK-026

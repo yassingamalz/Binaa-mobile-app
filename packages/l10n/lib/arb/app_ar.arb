@@ -424,5 +424,17 @@
         "type": "int"
       }
     }
+  },
+  "rotatePhoneMessage": "أدِر الهاتف لنبدأ اللعب",
+  "@rotatePhoneMessage": {
+    "description": "BK-109: short sentence of the rotate-phone screen (A-ROTATE) shown on phones in portrait before Skill Building opens in landscape (D8, D53). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "rotatePhoneContinue": "متابعة",
+  "@rotatePhoneContinue": {
+    "description": "BK-109: small button of the rotate-phone screen for phones whose auto-rotation is locked; opens Skill Building (the app turns to landscape)."
+  },
+  "rotatePhoneSemanticLabel": "صورة هاتف يدور إلى الوضع الأفقي",
+  "@rotatePhoneSemanticLabel": {
+    "description": "BK-109: screen-reader label of the turning-phone animation."
   }
 }

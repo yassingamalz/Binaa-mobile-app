@@ -642,6 +642,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اعرض البطاقة {number}'**
   String pickerShowCard(int number);
+
+  /// BK-109: short sentence of the rotate-phone screen (A-ROTATE) shown on phones in portrait before Skill Building opens in landscape (D8, D53). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدِر الهاتف لنبدأ اللعب'**
+  String get rotatePhoneMessage;
+
+  /// BK-109: small button of the rotate-phone screen for phones whose auto-rotation is locked; opens Skill Building (the app turns to landscape).
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get rotatePhoneContinue;
+
+  /// BK-109: screen-reader label of the turning-phone animation.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة هاتف يدور إلى الوضع الأفقي'**
+  String get rotatePhoneSemanticLabel;
 }
 
 class _AppLocalizationsDelegate
