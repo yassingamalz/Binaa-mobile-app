@@ -8,6 +8,7 @@ import '../common/benaa_logo.dart';
 import '../common/entry_header.dart';
 import '../common/illustrations.dart';
 import '../common/portrait_backdrop.dart';
+import '../common/shared_text_height.dart';
 import '../welcome/welcome_waves.dart';
 
 /// The areas a person can open from the picker A04 (D54, D57). More
@@ -354,22 +355,82 @@ TextStyle? _subtitleStyle(BuildContext context, _Metrics m) {
   );
 }
 
-double _measure(
+/// The title on one line in every language, so the cards are at the same
+/// place in Arabic and English (user 2026-12-08): the font gets smaller,
+/// down to [_titleMinShare] of its size, until the title fits between the
+/// rays. Its line keeps the height of the full size ([StrutStyle]).
+({TextStyle? style, StrutStyle strut}) _fittedTitle(
   BuildContext context,
-  String text,
-  TextStyle? style,
-  double width,
-) {
-  final painter = TextPainter(
-    text: TextSpan(text: text, style: style),
-    textAlign: TextAlign.center,
-    textDirection: Directionality.of(context),
-    textScaler: MediaQuery.textScalerOf(context),
-  )..layout(maxWidth: math.max(width, 1));
-  final height = painter.height;
-  painter.dispose();
-  return height;
+  _Metrics m,
+  double width, {
+  String? text,
+  TextDirection? direction,
+}) {
+  final base = _titleStyle(context, m);
+  final strut = StrutStyle(
+    fontSize: m.titleSize,
+    height: base?.height ?? 1.3,
+    forceStrutHeight: true,
+  );
+  final available = _Title.textWidth(m, width);
+  final title = text ?? AppLocalizations.of(context).pickerTitle;
+  double lineWidth(TextStyle? style) {
+    final painter = TextPainter(
+      text: TextSpan(text: title, style: style),
+      textDirection: direction ?? Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout();
+    final w = painter.width;
+    painter.dispose();
+    return w;
+  }
+
+  var style = base;
+  var size = m.titleSize;
+  while (lineWidth(style) > available && size > m.titleSize * _titleMinShare) {
+    size = math.max(size * 0.96, m.titleSize * _titleMinShare);
+    style = base?.copyWith(fontSize: size);
+  }
+  return (style: style, strut: strut);
 }
+
+/// Smallest size of the title, as a share of its size.
+const double _titleMinShare = 0.7;
+
+/// Height of the title (see [_fittedTitle]) in the tallest app language,
+/// so the cards stay at the same place in Arabic and English also when
+/// one language needs two lines (large system text).
+double _titleHeight(BuildContext context, _Metrics m, double width) =>
+    tallestInAppLanguages((l10n, direction) {
+      final title = _fittedTitle(
+        context,
+        m,
+        width,
+        text: l10n.pickerTitle,
+        direction: direction,
+      );
+      return measureTextHeight(
+        l10n.pickerTitle,
+        style: title.style,
+        strut: title.strut,
+        width: _Title.textWidth(m, width),
+        direction: direction,
+        textScaler: MediaQuery.textScalerOf(context),
+      );
+    });
+
+/// Height of the subtitle in the tallest app language.
+double _subtitleHeight(BuildContext context, _Metrics m, double width) =>
+    tallestInAppLanguages(
+      (l10n, direction) => measureTextHeight(
+        l10n.pickerSubtitle,
+        style: _subtitleStyle(context, m),
+        width: _Subtitle.widthOf(width),
+        direction: direction,
+        textScaler: MediaQuery.textScalerOf(context),
+      ),
+    );
 
 /// Logo top: just under the status bar, clear of the corner wave.
 double _logoTop(BuildContext context, Size size, _Metrics m) {
@@ -392,22 +453,11 @@ class _Top extends StatelessWidget {
 
   /// Height of the block at the current text scale.
   static double heightOf(BuildContext context, _Metrics m, double width) {
-    final l10n = AppLocalizations.of(context);
     return _Header.heightOf(m, width) +
         m.afterLogo +
-        _measure(
-          context,
-          l10n.pickerTitle,
-          _titleStyle(context, m),
-          _Title.textWidth(m, width),
-        ) +
+        _titleHeight(context, m, width) +
         m.afterTitle +
-        _measure(
-          context,
-          l10n.pickerSubtitle,
-          _subtitleStyle(context, m),
-          _Subtitle.widthOf(width),
-        );
+        _subtitleHeight(context, m, width);
   }
 
   @override
@@ -563,13 +613,7 @@ class _PortraitLayout extends StatelessWidget {
       final style = _titleStyle(context, m);
       final line = MediaQuery.textScalerOf(context)
           .scale(m.titleSize * (style?.height ?? 1.3));
-      final height = _measure(
-        context,
-        AppLocalizations.of(context).pickerTitle,
-        style,
-        _Title.textWidth(m, width),
-      );
-      return (height / line).round();
+      return (_titleHeight(context, m, width) / line).round();
     }
 
     final lines = titleLines(p.m);
@@ -900,6 +944,7 @@ class _Title extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = BenaaPickerPalette.of(BenaaTokens.of(context));
+    final title = _fittedTitle(context, m, width);
     final rayWidth = m.rayWidth;
     final rayHeight = m.rayHeight;
     final gap = m.rayGap;
@@ -931,14 +976,18 @@ class _Title extends StatelessWidget {
           rays('left', left: true),
           SizedBox(width: gap),
           Flexible(
-            child: Semantics(
-              header: true,
-              child: Text(
-                AppLocalizations.of(context).pickerTitle,
-                key: const Key('pickerTitle'),
-                textAlign: TextAlign.center,
-                textDirection: Directionality.of(context),
-                style: _titleStyle(context, m),
+            child: SharedTextBox(
+              height: _titleHeight(context, m, width),
+              child: Semantics(
+                header: true,
+                child: Text(
+                  AppLocalizations.of(context).pickerTitle,
+                  key: const Key('pickerTitle'),
+                  textAlign: TextAlign.center,
+                  textDirection: Directionality.of(context),
+                  style: title.style,
+                  strutStyle: title.strut,
+                ),
               ),
             ),
           ),
@@ -962,11 +1011,14 @@ class _Subtitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       width: widthOf(width),
-      child: Text(
-        AppLocalizations.of(context).pickerSubtitle,
-        key: const Key('pickerSubtitle'),
-        textAlign: TextAlign.center,
-        style: _subtitleStyle(context, m),
+      child: SharedTextBox(
+        height: _subtitleHeight(context, m, width),
+        child: Text(
+          AppLocalizations.of(context).pickerSubtitle,
+          key: const Key('pickerSubtitle'),
+          textAlign: TextAlign.center,
+          style: _subtitleStyle(context, m),
+        ),
       ),
     );
   }

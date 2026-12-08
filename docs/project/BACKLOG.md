@@ -1248,6 +1248,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] The picker uses the welcome background and waves; the waves go on without a jump
   - [x] The text under the logo keeps a clear gap (at least 16 dp under the visible logo)
   - [x] Welcome ⇄ picker cross-fade (300 ms); the cards come in one after the other (900 ms), still in low-stimulation mode and with "reduce motion"
+  - [x] Arabic and English: the logo, the scene, the buttons, the cards and the dots keep the same place and size (every device, normal and double system text); each text box is as tall as the longest language; the English picker title stays on one line (user 2026-12-08). Only the corner buttons change sides (D46)
   - [ ] Screenshots and animation frames approved by the user
 - Depends on: D62
 

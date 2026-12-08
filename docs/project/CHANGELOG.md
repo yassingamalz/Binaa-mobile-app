@@ -6,6 +6,7 @@
 - BK-107: the app is called «Binaa» in English (app name, web title, English texts); code names unchanged.
 - Splash: no longer holds the Android launch screen while the pictures load (it made the plain lilac start screen last longer).
 - BK-108 (D62, choice A): the picker takes the welcome background and waves; the logo has the same size and place on both screens, with a clear gap under it; welcome ⇄ picker cross-fade, the picker cards come in one after the other.
+- BK-108 follow-up: the same places in Arabic and English – each text box is as tall as the longest language, the English picker title fits on one line (font down to 70 %); new test for every device at normal and double system text.
 - Status bar hidden on every screen, also after returning to the app; Android/iOS launch without status bar (BK-106, D59).
 - No grey placeholder while pictures load; splash starts once its pictures are ready.
 - System font size no longer changes the layout (at most 1.15×, D58); test at 2.0 on 3 devices × ar/en.

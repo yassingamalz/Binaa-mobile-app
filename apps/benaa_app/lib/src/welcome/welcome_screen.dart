@@ -13,6 +13,7 @@ import '../common/illustrations.dart';
 import '../common/language_switch.dart';
 import '../common/orientation_lock.dart';
 import '../common/secondary_button.dart';
+import '../common/shared_text_height.dart';
 import 'welcome_background.dart';
 import 'welcome_waves.dart';
 
@@ -266,26 +267,12 @@ class _PortraitPlan {
 
     final l10n = AppLocalizations.of(context);
     final logo = m.logoHeight * (1 - _logoBottomMargin);
-    final centerLine = measure(
-      l10n.welcomeCenterLine,
-      _centerLineStyle(context, m),
-      textWidth,
-    );
-    final tagline = measure(
-      l10n.welcomeTagline,
-      _taglineStyle(context, m),
-      textWidth,
-    );
-    final title = measure(
-      l10n.welcomeTitle,
-      _titleStyle(context, m),
-      textWidth,
-    );
-    final subtitle = measure(
-      l10n.welcomeSubtitle,
-      _subtitleStyle(context, m),
-      _subtitleWidth(context, m, textWidth, textScaler: textScaler),
-    );
+    // Text heights in the tallest language: the same places in Arabic and
+    // English.
+    final centerLine = _centerLineHeight(context, m, textWidth, textScaler);
+    final tagline = _taglineHeight(context, m, textWidth, textScaler);
+    final title = _titleHeight(context, m, textWidth, textScaler);
+    final subtitle = _subtitleHeight(context, m, textWidth, textScaler);
     final buttonLabel = measure(
       l10n.welcomeGetStarted,
       _buttonStyle(context, m),
@@ -709,13 +696,22 @@ class _CenterLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textWidth = width - 2 * BenaaSpacing.md;
     return _ExactWidth(
-      width: width - 2 * BenaaSpacing.md,
-      child: Text(
-        AppLocalizations.of(context).welcomeCenterLine,
-        key: const Key('welcomeCenterLine'),
-        textAlign: TextAlign.center,
-        style: _centerLineStyle(context, m),
+      width: textWidth,
+      child: SharedTextBox(
+        height: _centerLineHeight(
+          context,
+          m,
+          textWidth,
+          MediaQuery.textScalerOf(context),
+        ),
+        child: Text(
+          AppLocalizations.of(context).welcomeCenterLine,
+          key: const Key('welcomeCenterLine'),
+          textAlign: TextAlign.center,
+          style: _centerLineStyle(context, m),
+        ),
       ),
     );
   }
@@ -740,13 +736,22 @@ class _Tagline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textWidth = width - 2 * BenaaSpacing.md;
     return _ExactWidth(
-      width: width - 2 * BenaaSpacing.md,
-      child: Text(
-        AppLocalizations.of(context).welcomeTagline,
-        key: const Key('welcomeTagline'),
-        textAlign: TextAlign.center,
-        style: _taglineStyle(context, m),
+      width: textWidth,
+      child: SharedTextBox(
+        height: _taglineHeight(
+          context,
+          m,
+          textWidth,
+          MediaQuery.textScalerOf(context),
+        ),
+        child: Text(
+          AppLocalizations.of(context).welcomeTagline,
+          key: const Key('welcomeTagline'),
+          textAlign: TextAlign.center,
+          style: _taglineStyle(context, m),
+        ),
       ),
     );
   }
@@ -900,6 +905,78 @@ TextStyle? _subtitleStyle(BuildContext context, _Metrics m) {
       ?.copyWith(fontSize: m.subtitleSize, color: palette.body, height: 1.15);
 }
 
+/// Height of the centre line in the tallest app language.
+double _centerLineHeight(
+  BuildContext context,
+  _Metrics m,
+  double width,
+  TextScaler scaler,
+) => tallestInAppLanguages(
+  (l10n, direction) => measureTextHeight(
+    l10n.welcomeCenterLine,
+    style: _centerLineStyle(context, m),
+    width: width,
+    direction: direction,
+    textScaler: scaler,
+  ),
+);
+
+/// Height of the tagline in the tallest app language.
+double _taglineHeight(
+  BuildContext context,
+  _Metrics m,
+  double width,
+  TextScaler scaler,
+) => tallestInAppLanguages(
+  (l10n, direction) => measureTextHeight(
+    l10n.welcomeTagline,
+    style: _taglineStyle(context, m),
+    width: width,
+    direction: direction,
+    textScaler: scaler,
+  ),
+);
+
+/// Height of the title in the tallest app language.
+double _titleHeight(
+  BuildContext context,
+  _Metrics m,
+  double width,
+  TextScaler scaler,
+) => tallestInAppLanguages(
+  (l10n, direction) => measureTextHeight(
+    l10n.welcomeTitle,
+    style: _titleStyle(context, m),
+    width: width,
+    direction: direction,
+    textScaler: scaler,
+  ),
+);
+
+/// Height of the subtitle in the tallest app language, each language in
+/// its own box width ([_subtitleWidth]).
+double _subtitleHeight(
+  BuildContext context,
+  _Metrics m,
+  double width,
+  TextScaler scaler,
+) => tallestInAppLanguages(
+  (l10n, direction) => measureTextHeight(
+    l10n.welcomeSubtitle,
+    style: _subtitleStyle(context, m),
+    width: _subtitleWidth(
+      context,
+      m,
+      width,
+      textScaler: scaler,
+      text: l10n.welcomeSubtitle,
+      direction: direction,
+    ),
+    direction: direction,
+    textScaler: scaler,
+  ),
+);
+
 /// Width of the subtitle box: the narrowest width that keeps the text on
 /// as few lines as the full [max] width allows, and on at least two lines
 /// as in the reference. The lines are then of about the same length, so a
@@ -909,16 +986,18 @@ double _subtitleWidth(
   _Metrics m,
   double max, {
   TextScaler? textScaler,
+  String? text,
+  TextDirection? direction,
 }) {
-  final text = AppLocalizations.of(context).welcomeSubtitle;
+  final subtitle = text ?? AppLocalizations.of(context).welcomeSubtitle;
   final style = _subtitleStyle(context, m);
   final scaler = textScaler ?? MediaQuery.textScalerOf(context);
-  final direction = Directionality.of(context);
+  final textDirection = direction ?? Directionality.of(context);
   int lines(double width) {
     final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
+      text: TextSpan(text: subtitle, style: style),
       textAlign: TextAlign.center,
-      textDirection: direction,
+      textDirection: textDirection,
       textScaler: scaler,
     )..layout(maxWidth: width);
     final count = painter.computeLineMetrics().length;
@@ -955,25 +1034,32 @@ class _Texts extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textWidth = width - 2 * BenaaSpacing.md;
+    final scaler = MediaQuery.textScalerOf(context);
     return _ExactWidth(
       width: textWidth,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            l10n.welcomeTitle,
-            key: const Key('welcomeTitle'),
-            textAlign: TextAlign.center,
-            style: _titleStyle(context, m),
+          SharedTextBox(
+            height: _titleHeight(context, m, textWidth, scaler),
+            child: Text(
+              l10n.welcomeTitle,
+              key: const Key('welcomeTitle'),
+              textAlign: TextAlign.center,
+              style: _titleStyle(context, m),
+            ),
           ),
           SizedBox(height: gap ?? m.afterTitle),
-          _ExactWidth(
-            width: _subtitleWidth(context, m, textWidth),
-            child: Text(
-              l10n.welcomeSubtitle,
-              key: const Key('welcomeSubtitle'),
-              textAlign: TextAlign.center,
-              style: _subtitleStyle(context, m),
+          SharedTextBox(
+            height: _subtitleHeight(context, m, textWidth, scaler),
+            child: _ExactWidth(
+              width: _subtitleWidth(context, m, textWidth),
+              child: Text(
+                l10n.welcomeSubtitle,
+                key: const Key('welcomeSubtitle'),
+                textAlign: TextAlign.center,
+                style: _subtitleStyle(context, m),
+              ),
             ),
           ),
         ],

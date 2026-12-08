@@ -47,6 +47,63 @@ void main() {
     }
   }
 
+  // Arabic and English: the same places for the logo, the scene, the
+  // buttons, the cards and the dots (user 2026-12-08); only the corner
+  // buttons change sides (D46).
+  const welcomeKeys = [
+    'benaaLogo',
+    'welcomeCenterLine',
+    'welcomeTitle',
+    'deco_welcomeScene',
+    'getStartedButton',
+    'signInButton',
+  ];
+  const textKeys = {'welcomeCenterLine', 'welcomeTitle', 'pickerTitle'};
+  const pickerKeys = [
+    'benaaLogo',
+    'pickerTitle',
+    'pickerCard_skillBuilding',
+    'pickerCard_parent',
+    'pickerPageDots',
+  ];
+  for (final device in testDevices) {
+    for (final textScale in const [1.0, 2.0]) {
+      testWidgets('${device.id}, system text $textScale: the same places in '
+          'Arabic and English', (tester) async {
+        setDevice(tester, device, Orientation.portrait);
+        tester.platformDispatcher.textScaleFactorTestValue = textScale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        for (final (screen, keys) in [
+          (BenaaStartScreen.welcome, welcomeKeys),
+          (BenaaStartScreen.picker, pickerKeys),
+        ]) {
+          final places = <String, Map<String, Rect>>{};
+          for (final code in ['ar', 'en']) {
+            await pumpBenaaApp(tester, Locale(code), startScreen: screen);
+            places[code] = {for (final k in keys) k: _rect(tester, k)};
+          }
+          for (final k in keys) {
+            final ar = places['ar']![k]!;
+            final en = places['en']![k]!;
+            // A text keeps its middle; its own width and height depend
+            // on the words of each language.
+            final pairs = textKeys.contains(k)
+                ? [(ar.center.dy, en.center.dy)]
+                : [
+                    (ar.left, en.left),
+                    (ar.top, en.top),
+                    (ar.width, en.width),
+                    (ar.height, en.height),
+                  ];
+            for (final (a, b) in pairs) {
+              expect(b, closeTo(a, 0.5), reason: '${screen.name} $k');
+            }
+          }
+        }
+      });
+    }
+  }
+
   testWidgets('the picker has the welcome background and waves', (
     tester,
   ) async {

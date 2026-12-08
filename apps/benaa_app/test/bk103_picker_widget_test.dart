@@ -887,11 +887,7 @@ void main() {
         final logo = _rect(tester, 'benaaLogo');
         final card = _rect(tester, 'pickerCard_skillBuilding');
         final lower = _rect(tester, 'pickerCard_parent');
-        final band = WelcomeWaves.bandHeight(
-          size,
-          card.left,
-          card.right,
-          );
+        final band = WelcomeWaves.bandHeight(size, card.left, card.right);
         final dots = tester
             .widgetList<Container>(
               find.descendant(
