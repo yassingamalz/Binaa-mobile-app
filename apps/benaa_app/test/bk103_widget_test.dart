@@ -445,28 +445,23 @@ void main() {
             ? expect(first.center.dx, greaterThan(other.center.dx))
             : expect(first.center.dx, lessThan(other.center.dx));
       }
-      // The app's pill buttons (R7): chevron and person icon at the end
-      // side, the label exactly in the middle of the pill.
+      // The app's pill buttons (R7), text only (user choice V3,
+      // 2026-12-08): no icon, the label exactly in the middle of the pill.
       Rect inButton(String button, Finder of) => tester.getRect(
         find.descendant(of: find.byKey(Key(button)), matching: of),
       );
-      final chevron = inButton(
-        'getStartedButton',
-        find.byIcon(Icons.chevron_right_rounded),
-      );
-      final startLabel = inButton('getStartedButton', find.byType(Text));
-      final person = inButton(
-        'signInButton',
-        find.byIcon(Icons.person_outline_rounded),
-      );
-      final signInLabel = inButton('signInButton', find.byType(Text));
-      if (rtl) {
-        expect(chevron.center.dx, lessThan(startLabel.left));
-        expect(person.center.dx, lessThan(signInLabel.left));
-      } else {
-        expect(chevron.center.dx, greaterThan(startLabel.right));
-        expect(person.center.dx, greaterThan(signInLabel.right));
+      for (final button in ['getStartedButton', 'signInButton']) {
+        expect(
+          find.descendant(
+            of: find.byKey(Key(button)),
+            matching: find.byType(Icon),
+          ),
+          findsNothing,
+          reason: button,
+        );
       }
+      final startLabel = inButton('getStartedButton', find.byType(Text));
+      final signInLabel = inButton('signInButton', find.byType(Text));
       for (final (button, label) in [
         ('getStartedButton', startLabel),
         ('signInButton', signInLabel),

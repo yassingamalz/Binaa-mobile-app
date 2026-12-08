@@ -281,7 +281,6 @@ class _PortraitPlan {
     }
 
     final l10n = AppLocalizations.of(context);
-    final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final logo = m.logoHeight * (1 - _logoBottomMargin);
     final centerLine = measure(
       l10n.welcomeCenterLine,
@@ -301,7 +300,7 @@ class _PortraitPlan {
     final subtitle = measure(
       l10n.welcomeSubtitle,
       _subtitleStyle(context, m),
-      _subtitleWidth(m, textWidth, arabic: arabic),
+      _subtitleWidth(context, m, textWidth, textScaler: textScaler),
     );
     final buttonLabel = measure(
       l10n.welcomeGetStarted,
@@ -902,10 +901,46 @@ TextStyle? _subtitleStyle(BuildContext context, _Metrics m) {
       ?.copyWith(fontSize: m.subtitleSize, color: palette.body, height: 1.15);
 }
 
-/// Two balanced subtitle lines as in the reference: about 12.5 (Arabic)
-/// or 17 (English) times the font size.
-double _subtitleWidth(_Metrics m, double max, {required bool arabic}) =>
-    math.min(max, m.subtitleSize * (arabic ? 12.5 : 17));
+/// Width of the subtitle box: the narrowest width that keeps the text on
+/// as few lines as the full [max] width allows, and on at least two lines
+/// as in the reference. The lines are then of about the same length, so a
+/// single word never stays alone on the last line (phone test 2026-12-08).
+double _subtitleWidth(
+  BuildContext context,
+  _Metrics m,
+  double max, {
+  TextScaler? textScaler,
+}) {
+  final text = AppLocalizations.of(context).welcomeSubtitle;
+  final style = _subtitleStyle(context, m);
+  final scaler = textScaler ?? MediaQuery.textScalerOf(context);
+  final direction = Directionality.of(context);
+  int lines(double width) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textAlign: TextAlign.center,
+      textDirection: direction,
+      textScaler: scaler,
+    )..layout(maxWidth: width);
+    final count = painter.computeLineMetrics().length;
+    painter.dispose();
+    return count;
+  }
+
+  final target = math.max(lines(max), 2);
+  var tooNarrow = 0.0;
+  var wideEnough = max;
+  while (wideEnough - tooNarrow > 1) {
+    final mid = (tooNarrow + wideEnough) / 2;
+    if (lines(mid) > target) {
+      tooNarrow = mid;
+    } else {
+      wideEnough = mid;
+    }
+  }
+  // A little slack so rounding never pushes a word to a new line.
+  return math.min(max, wideEnough + 2);
+}
 
 /// Big title and the two-line subtitle, [gap] apart.
 class _Texts extends StatelessWidget {
@@ -920,7 +955,6 @@ class _Texts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final arabic = Localizations.localeOf(context).languageCode == 'ar';
     final textWidth = width - 2 * BenaaSpacing.md;
     return _ExactWidth(
       width: textWidth,
@@ -935,7 +969,7 @@ class _Texts extends StatelessWidget {
           ),
           SizedBox(height: gap ?? m.afterTitle),
           _ExactWidth(
-            width: _subtitleWidth(m, textWidth, arabic: arabic),
+            width: _subtitleWidth(context, m, textWidth),
             child: Text(
               l10n.welcomeSubtitle,
               key: const Key('welcomeSubtitle'),
@@ -955,8 +989,8 @@ TextStyle? _buttonStyle(BuildContext context, _Metrics m) =>
 
 /// "Start now" and "sign in": the app's own pill buttons ([GradientButton]
 /// and [SecondaryButton], rule R7) – same height, label size and weight,
-/// the label in the middle of the pill and the icon on its end side
-/// (chevron and person).
+/// text only, the label in the middle of the pill (user choice V3, phone
+/// test 2026-12-08).
 class _Buttons extends StatelessWidget {
   const _Buttons({required this.m, required this.width, required this.actions});
 
@@ -979,10 +1013,8 @@ class _Buttons extends StatelessWidget {
           GradientButton(
             key: const Key('getStartedButton'),
             label: l10n.welcomeGetStarted,
-            icon: Icons.chevron_right_rounded,
             height: m.buttonHeight,
             textStyle: style,
-            centerLabel: true,
             horizontalPadding: BenaaSpacing.md,
             onPressed: actions.onGetStarted,
           ),
@@ -990,10 +1022,8 @@ class _Buttons extends StatelessWidget {
           SecondaryButton(
             key: const Key('signInButton'),
             label: l10n.welcomeSignIn,
-            icon: Icons.person_outline_rounded,
             height: m.buttonHeight,
             textStyle: style,
-            centerLabel: true,
             horizontalPadding: BenaaSpacing.md,
             onPressed: actions.onSignIn,
           ),
