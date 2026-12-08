@@ -1106,19 +1106,21 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-095
 
 ### BK-099 – Redesign welcome, child home and skills world from new ChatGPT references (less content)
-- Phase: P0 · Batch: TBD · Status: Blocked – waiting for assets (AR-010, AR-011, AR-012)
+- Phase: P0 · Batch: TBD · Status: Awaiting visual approval (2026-12-08) – C01 and C02 rebuilt; APK for the phone test
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As a child, I want simpler screens with fewer things at once, so that I know what to do.
 - Origin: phone test 2026-12-06, user (verbatim): "l'applicativo secondo me è troppo brutto dal punto di vista di tanti contenuti messi insieme. Secondo me dobbiamo rifare delle schermate con ChatGPT, così hai il reference visivo e lo chiediamo poi." Screens chosen: "Home bambino, Mondo abilità, Welcome". Home content kept: "Solo 'Inizia' training di oggi (Recommended), Menu laterale, Statistiche (stelle, medaglie)". Screenshot: design/references/BK-099/BK-099_00_phone_test_child_home_before.jpg
+- References: AR-010 (BK-099_01, _01b, _01c), AR-011 (BK-099_02 and variants); rail D68 B. Welcome: done in BK-103 (AR-015, portrait), AR-012 closed.
 - Acceptance criteria:
-  - [ ] Child home: only greeting, one main "start today's training" action, stars and medals, side rail; the 9 world tiles move to the skills world screen
-  - [ ] Skills world and welcome rebuilt on the new references
-  - [ ] Full RTL (D46), western digits (D43), no percentages (D23), all text from ARB
-  - [ ] BK-095 layout checks still pass on the 5 devices, ar and en; goldens + compare images
+  - [x] Child home: only greeting, one main "start today's training" action, stars and medals, side rail; the 9 world tiles move to the skills world screen
+  - [x] Skills world rebuilt on the new reference (5 + 4 tiles, title with rays); welcome rebuilt in BK-103
+  - [x] Rail D68 B: narrow panel against the start edge, logo on tablets only, simple purple icons
+  - [x] Full RTL (D46), western digits (D43), no percentages (D23), all text from ARB; D61 fixed sizes
+  - [x] Layout checks pass on the 5 devices, ar and en, standard / low-stimulation / high-contrast, text scale; 36 BK-099 goldens + before/after sheets (design/explorations/2026-12-08_bk099_before_after/)
   - [ ] New APK; final approval on the phone
-- Depends on: AR-010, AR-011, AR-012, BK-095, BK-098
-
+- Intentional differences from the reference: world names are the taxonomy names (ARB), not the reference labels; the counters show the demo child's numbers (320 stars, 5 badges); the play sign sits after the word «ابدأ» as on every app button; the tile names wrap on two lines.
+- Depends on: AR-010, AR-011, BK-095, BK-098, D68
 
 ### BK-100 – App icon from the Benaa logo (Android, iOS, web)
 - Phase: P0 · Batch: phone test 2026-12-06 · Status: Done – approved on the phone (2026-12-08, interactive question, answer word for word: "BK-100 + BK-102,BK-105,BK-106,BK-107"); regeneration from the vector logo stays open with AR-001
@@ -1136,7 +1138,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D36, AR-001
 
 ### BK-101 – Child rail in the new style + one reusable "coming soon" page
-- Phase: P0 · Batch: phone test 2026-12-06 · Status: Changes requested (2026-12-06): screens must match the reference; paused until new references
+- Phase: P0 · Batch: phone test 2026-12-06 · Status: In progress – rail done in BK-099 (D68 B, 2026-12-08); coming-soon page still to redo on the new family (AR-020 empty sign not delivered)
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As a child, I want a clear side menu and a friendly page when a part is not ready, so that I always know where I am and how to go back.

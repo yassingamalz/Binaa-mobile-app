@@ -80,7 +80,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 > AR-010 – AR-012 (BK-099): screen references, not app assets. AR-010/011 prompts replaced on 2026-12-08 (below); the old ones are in git history. Paste the prompt as is (style block A is already included). Text in the images is only a guide: all UI text comes from ARB files. Ask ChatGPT for **landscape, 20:9 (phone)**; if possible a second image in **4:3 (tablet)**.
 
 ### AR-010 – Child home (C01) reference, landscape – new family
-- For: BK-099 · Status: Requested (2026-12-06); prompt updated 2026-12-08 to the new portrait family (welcome waves, palette, rail logo place, boy, D61) – waiting for the user's choice in the review page
+- For: BK-099 · Status: Integrated (2026-12-08) – received: BK-099_01 phone, BK-099_01b tablet, BK-099_01c without text (design/references/BK-099/). Card picture cropped from 01c, blank button painted over → apps/benaa_app/assets/illustrations/scenes/child_home_training.jpg (1200 × 390). Note: 01c still had a blank button and two blank counter pills (not fully text-free)
 - Files needed: BK-099_01_child_home_reference.png (phone 20:9); BK-099_01b_child_home_tablet_reference.png (tablet 4:3); BK-099_01c_child_home_no_text.png (phone, no text – I crop the card picture from it)
 - Format: PNG or JPG, any size, landscape
 - Destination: design/references/BK-099/
@@ -103,7 +103,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: Max 4 groups; the start button clearly dominant; rail on the right; same waves, palette and boy as the welcome/picker; nothing oversized (D61).
 
 ### AR-011 – Skills world (C02) reference, landscape – new family
-- For: BK-099 · Status: Requested (2026-12-06); prompt updated 2026-12-08 to the new portrait family (welcome waves, palette, rail logo place, boy, D61) – waiting for the user's choice in the review page
+- For: BK-099 · Status: Integrated as reference (2026-12-08) – received 4 variants (rail, rail pills, hamburger, no rail; design/references/BK-099/BK-099_02*); rail chosen by the user: D68 B. C02 is built in Flutter (AR-005 icons); world names stay the taxonomy names (ARB), not the reference labels. Tablet version: not delivered (not needed, the layout adapts)
 - Files needed: BK-099_02_skills_world_reference.png (phone 20:9); BK-099_02b_skills_world_tablet_reference.png (tablet 4:3)
 - Format: PNG or JPG, any size, landscape
 - Destination: design/references/BK-099/
@@ -123,7 +123,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: Tiles large and evenly spaced; little decoration; same icons as AR-005 (already in the app); rail on the right; same family as the welcome.
 
 ### AR-012 – Welcome reference, simplified
-- For: BK-099 · Status: Superseded by AR-015 (portrait welcome, D53)
+- For: BK-099 · Status: Closed (2026-12-08) – superseded by AR-015 (portrait welcome, D53); user answer on the review page «Binaa – screens and pictures to generate», word for word: "agree" (close proposal)
 - Files needed: BK-099_03_welcome_reference.png (phone landscape), optional tablet version
 - Format: PNG or JPG, any size
 - Destination: design/references/BK-099/
@@ -177,7 +177,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 > AR-018 – AR-027 (proposed 2026-12-08, review page «Binaa – screens and pictures to generate»): order of need 1–12 together with AR-010/011. AR-018 – AR-020 are needed now (BK-110, BK-101); AR-021 – AR-027 are for later screens (C03–C09). Status stays Proposed until the user ticks «will generate / later / skip».
 
 ### AR-018 – Girl character matching the boy – 3 poses + avatar
-- For: BK-110 (boy/girl choice), later every child screen · Status: Proposed 2026-12-08
+- For: BK-110 (boy/girl choice), later every child screen · Status: Received (2026-12-08) – needs cleanup: avatar 1254² RGBA OK; the 3 poses are 1024 × 1536 with a glow halo and no fully opaque alpha (design/references/BK-110/AR-018_*_as_delivered.png). Either cleaned in code or generated again
 - Files needed: girl_wave.png (waving hello); girl_cheer.png (fist raised, happy); girl_point.png (pointing to the side, excited); girl_avatar.png (head and shoulders, smiling)
 - Format: PNG, transparent background, 1024 × 1024, centred, 10 % padding
 - Destination: apps/benaa_app/assets/illustrations/characters/
@@ -195,7 +195,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: Same family and proportions as boy_*.png; same face/hair/clothes in every pose; readable at 128 px. Hair and clothes are my proposal – change them in your note.
 
 ### AR-019 – Boy / girl choice screen (A-GENDER) reference, portrait
-- For: BK-110 – only if D66 is A or C · Status: Proposed 2026-12-08
+- For: BK-110 – only if D66 is A or C · Status: Received (2026-12-08) – BK-110_01 and 01b without text. Note: the boy there has eyelashes and does not look like boy_wave (AR-004); the app uses the AR-004 boy
 - Files needed: BK-110_01_gender_choice_reference.png; BK-110_01b_gender_choice_no_text.png (I crop the two card pictures from it)
 - Format: PNG or JPG, portrait 9:19.5
 - Destination: design/references/BK-110/
@@ -211,7 +211,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: Two cards only, same size as the picker cards; logo place as welcome/picker (D62); neutral card colours.
 
 ### AR-020 – Coming-soon scene with an EMPTY sign
-- For: BK-101 (English shows the Arabic word «قريباً» today) – follow-up of AR-013 · Status: Proposed 2026-12-08
+- For: BK-101 (English shows the Arabic word «قريباً» today) – follow-up of AR-013 · Status: Requested – not delivered yet (2026-12-08)
 - Files needed: coming_soon_scene.png (replaces the current file)
 - Format: PNG, transparent background, same size as today (1448 × 1062)
 - Destination: apps/benaa_app/assets/illustrations/scenes/
@@ -221,7 +221,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: Identical scene; empty sign and plain flag; I place «قريبًا / Soon» on the sign in Flutter.
 
 ### AR-021 – Today's activities (C03) reference, landscape
-- For: after BK-099 – what «ابدأ» opens · Status: Proposed 2026-12-08 – later
+- For: after BK-099 – what «ابدأ» opens · Status: Received (2026-12-08) – design/references/C03/
 - Files needed: C03_01_today_activities_reference.png (phone 20:9)
 - Format: PNG or JPG, landscape
 - Destination: design/references/C03/
@@ -235,7 +235,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: 3 cards, one clear next action, same family.
 
 ### AR-022 – Activity details (C04) – redo in the new family
-- For: engines phase (BK-032_04 has the rail on the left, level and duration chips, much text) · Status: Proposed 2026-12-08 – later
+- For: engines phase (BK-032_04 has the rail on the left, level and duration chips, much text) · Status: Requested – not delivered yet (2026-12-08)
 - Files needed: C04_01_activity_details_reference.png
 - Format: PNG or JPG, landscape 20:9
 - Destination: design/references/C04/
@@ -249,7 +249,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: One action; speaker button for the voice (D64); same family.
 
 ### AR-023 – Activity player (C05) – full screen, with feedback state
-- For: engines phase (BK-032_06 shows the rail, level, 4/10 bar and three buttons) · Status: Proposed 2026-12-08 – later
+- For: engines phase (BK-032_06 shows the rail, level, 4/10 bar and three buttons) · Status: Received (2026-12-08) – design/references/C05/ (player and correct-answer state). Note: the child has eyelashes (a mix of boy and girl); the app keeps the AR-004 boy and AR-018 girl
 - Files needed: C05_01_player_reference.png; C05_01b_player_correct_reference.png
 - Format: PNG or JPG, landscape 20:9
 - Destination: design/references/C05/
@@ -265,7 +265,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: No rail, big answer cards, calm feedback (no punishment), same family.
 
 ### AR-024 – Activity completed (C06) – new family (optional)
-- For: engines phase (BK-032_07 is close; mainly the rail side and the time card) · Status: Proposed 2026-12-08 – later
+- For: engines phase (BK-032_07 is close; mainly the rail side and the time card) · Status: Received (2026-12-08) – design/references/C06/. Note: the child has eyelashes (a mix of boy and girl); the app keeps the AR-004 boy and AR-018 girl
 - Files needed: C06_01_completed_reference.png
 - Format: PNG or JPG, landscape 20:9
 - Destination: design/references/C06/
@@ -279,7 +279,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: Calm celebration; no time pressure; same family.
 
 ### AR-025 – Achievements (C07) – simplified, new family
-- For: later (BK-032_08 shows 65 % – D23 – and text inside badges) · Status: Proposed 2026-12-08 – later
+- For: later (BK-032_08 shows 65 % – D23 – and text inside badges) · Status: Received (2026-12-08) – design/references/C07/. Note: the child has eyelashes (a mix of boy and girl); the app keeps the AR-004 boy and AR-018 girl
 - Files needed: C07_01_achievements_reference.png
 - Format: PNG or JPG, landscape 20:9
 - Destination: design/references/C07/
@@ -293,7 +293,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: No percentage (D23); labels outside the art; same family.
 
 ### AR-026 – Rewards (C08) – simplified, new family
-- For: later (BK-032_09 shows 65 % and three tabs) · Status: Proposed 2026-12-08 – later
+- For: later (BK-032_09 shows 65 % and three tabs) · Status: Received (2026-12-08) – design/references/C08/. Note: the child has eyelashes (a mix of boy and girl); the app keeps the AR-004 boy and AR-018 girl
 - Files needed: C08_01_rewards_reference.png
 - Format: PNG or JPG, landscape 20:9
 - Destination: design/references/C08/
@@ -307,7 +307,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: No percentage (D23); one row of rewards; same family.
 
 ### AR-027 – My progress (C09) – first reference
-- For: later (no reference yet; today shows coming soon) · Status: Proposed 2026-12-08 – later
+- For: later (no reference yet; today shows coming soon) · Status: Received (2026-12-08) – design/references/C09/. Note: the child has eyelashes (a mix of boy and girl); the app keeps the AR-004 boy and AR-018 girl
 - Files needed: C09_01_progress_reference.png
 - Format: PNG or JPG, landscape 20:9
 - Destination: design/references/C09/

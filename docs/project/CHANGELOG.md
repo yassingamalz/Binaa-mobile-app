@@ -1,5 +1,13 @@
 # Changelog
 
+## BK-099 – Child home C01 and skills world C02 rebuilt (2026-12-08)
+- Rail D68 B (user choice "B – narrow at the edge"): white panel against the start edge, full height, rounded inner corners, logo on tablets only, simple purple icons.
+- Child screens use the welcome background with moving waves (still in low-stimulation mode).
+- C01: «أهلًا يا بطل» with avatar, one card «تدريب اليوم» with the boy picture (from AR-010 BK-099_01c), big «ابدأ» button (opens coming soon until C03), stars and badges counters. C02: «عالم المهارات» between golden rays, line under it, 9 world tiles 5 + 4.
+- D61 sizes (393-dp phone, ×1.5 on tablets); 6 new ARB keys ar/en.
+- Tests: 36 new goldens, BK-099 widget tests; BK-095 child goldens deleted (own commit); BK-101 goldens updated (same shell). Checks: flutter analyze clean, 707 tests pass, guard checks pass. Format check flags apps/benaa_app/lib/src/common/entry_header.dart (not changed here; formatter version).
+- Asset requests: AR-010/011 integrated, AR-012 closed (user "agree"), AR-018/019/021/023–027 received; AR-020 and AR-022 not delivered.
+
 ## Step 1 of BK-099 – screens vs references, pictures to generate (2026-12-08)
 - Session branch brought to 3adb8ac (fast-forward). Screen sheets app vs reference in design/explorations/2026-12-08_screen_sheets/ (goldens, no new render).
 - Review page «Binaa – screens and pictures to generate» with tick boxes: AR-010/011 prompts updated to the portrait family; AR-018 – AR-027 proposed (girl character, boy/girl screen, empty coming-soon sign, C03–C09 references); AR-012, AR-007, AR-008, AR-009 proposed to close.

@@ -24,8 +24,8 @@ Legend – Reference: ✅ exists · 🟡 exists but landscape/needs a portrait v
 
 | ID | Screen | Reference | Code today | Next step |
 |---|---|---|---|---|
-| C01 | Child home / الرئيسية – content per user choice of 2026-12-06: start today's training, side menu, stars and medals | ✅ BK-032_03 (old family) · AR-010 needed (prompt updated 2026-12-08) | old (BK-095/096) | BK-099 |
-| C02 | Skills world / عالم المهارات (9 worlds) | ✅ BK-032_05 (old family) · AR-011 needed (prompt updated 2026-12-08) | old (BK-095) | BK-099 |
+| C01 | Child home / الرئيسية – content per user choice of 2026-12-06: start today's training, side menu, stars and medals | ✅ AR-010 BK-099_01 / _01b (new family) | rebuilt 2026-12-08 (BK-099, awaiting approval) | BK-099 |
+| C02 | Skills world / عالم المهارات (9 worlds) | ✅ AR-011 BK-099_02 (new family; rail D68 B) | rebuilt 2026-12-08 (BK-099, awaiting approval) | BK-099 |
 | C-COMING | Coming soon / قريبًا (one page for every part not developed) | ✅ BK-101_01 | built, changes requested (match the reference) | BK-101 |
 | C03 | Today's activities (sheet) | part of BK-032_03 | — | later |
 | C04 | Activity details | ✅ BK-032_04 | — | later |
