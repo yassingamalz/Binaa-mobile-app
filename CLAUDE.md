@@ -214,6 +214,14 @@ Verify these sizes against current device specs before freezing them in the gold
 
 - Phone and tablet support (section 9) and screenshots for visual work (section 6) are part of "Done" for every UI item.
 
-## 11. Kickoff prompt (paste in the first session)
+## 11. Questions and requests to the user
+
+Rule from the user (2026-12-08, D65): every question or request to the user goes
+- **either** in an artifact (a page) where the user answers directly, with room for a note next to each answer,
+- **or** as interactive questions in the chat (selectable options; the user can always add a note).
+
+Never leave questions only as plain text at the end of a reply. Write the answers into the tracking files word for word, as for decisions (section 4).
+
+## 12. Kickoff prompt (paste in the first session)
 
 > Read CLAUDE.md. You are the orchestrator. Set up the local repository `benaa/` with git, copy the brief to `docs/brief.md` and the logo to `assets/brand/logo.jpg`, then propose the scope of Batch 01 and wait for my OK.

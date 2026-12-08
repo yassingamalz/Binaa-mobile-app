@@ -13,6 +13,7 @@ Legend – Reference: ✅ exists · 🟡 exists but landscape/needs a portrait v
 | A03 | Sign in / تسجيل الدخول | Portrait | ❌ | — | later (BK-040) |
 | A04 | Profile / area picker / اختيار – cards «تنمية المهارات», «ولي الأمر», «الأخصائي» (D54, D56, D57), tap enters | Portrait | ✅ BK-103_02, BK-103_03 | built (BK-103), awaiting approval | BK-103 |
 | A-ROTATE | Turn your phone / أدِر الهاتف – between the picker and Skill Building, only when the screen is in portrait | Portrait (free, turns with the phone) | look A chosen (D63), design/explorations/2026-12-08_rotate_phone | built with voice (BK-109), awaiting approval | BK-109 |
+| A-GENDER | Boy / girl choice (ولد / بنت) before Skill Building – placeholder | Portrait | ❌ | — | BK-110, D66 |
 | A-COMING | Coming soon outside child mode (portrait), for parent and specialist until built | Portrait | ✅ BK-101_01 (content) | built (BK-103) | – |
 | A05 | Consent / الموافقة | Portrait | ❌ | — | later (BK-041, D7) |
 | A06 | Settings / الإعدادات | Portrait | ❌ | — | later (BK-044) |

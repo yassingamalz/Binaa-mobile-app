@@ -647,7 +647,24 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Samples (2026-12-08): user asked (original message) "poi la metti anche un audio, genero con Gemini API, magari mi fai vedere quali esempi prima così ti seleziono, chi dice con una voce vivace che dà emozione al bambino, giriamo il telefono per iniziare a giocare, campione". 3 sentences × 4 voices × ar/en generated with the Gemini API: design/explorations/2026-12-08_rotate_phone/voice/
 - User decision (2026-12-08, original messages): "Allora, per l'arabo vorrei utilizzare la voce la home, la terza. Per l'inglese vorrei utilizzare la voce book, che è la prima." · "E metti anche le indicazioni vocali, così nell'utilizzo dell'app le persone o un ragazzo sa cosa chiede quella schermata." – generated voices are used for the spoken guidance of the app screens, starting with A-ROTATE: Arabic voice Laomedeia, English voice Puck (Claude's reading of "la home" and "book").
 - Sentence: the user did not name one of the three; Claude used sentence 1 (closest to the user's own words "giriamo il telefono per iniziare a giocare, campione") **[Assumption – pending the user's choice of sentence]**.
-- Still open: whether D18 (recorded voice for released activity instructions) changes too; the masculine «يا بطل» for girls; the on-screen text (Modern Standard Arabic) differs from the spoken sentence (Egyptian Arabic); the Gemini terms for shipping generated audio [Unverified].
+- Still open: whether D18 (recorded voice for released activity instructions) changes too; the Gemini terms for shipping generated audio [Unverified].
+- User answers (2026-12-08, original message): "la voce in inglese è sbagliata, porta ancora la prima parte dell'indicazione. La voce arabo sia corretta [...] lasci adesso le parole in arabo tradizionale come abbiamo messo, la parola al maschile va bene anche quello lì." – on-screen text stays in Modern Standard Arabic; masculine «يا بطل» kept for now (boy/girl choice: D66, BK-110). English clip generated again without any prefix (Puck, sentence 1).
 - Note on generation (2026-12-08): the Gemini voice models of the user's key (gemini-3.8-flash-tts, gemini-3.8-flash-lite-tts, gemini-3.1-flash-tts-preview) refuse a separate style instruction ("Developer instruction is not enabled for this model"); the style goes as a short prefix in the text, so every clip is checked by a transcription before use.
 - Date decided: 2026-12-08 (guidance voices); rest open
 - Impact: D18, D49, BK-109, docs/17 Q5, BK-026
+
+### D65 – How questions and requests reach the user
+- Status: Decided
+- Question: How should Claude Code ask the user questions and requests?
+- User decision (2026-12-08, original message): "Per le prossime volte metti anche questa regola generale nel repository. Le domande o le richieste devono avvenire in un artefatto in cui ti do le risposte direttamente lì, almeno se servono a qualcosa le ho messo anche lì come nota, o in forma di domande interattive qua."
+- Date decided: 2026-12-08
+- Impact: CLAUDE.md section 11, every batch report
+
+### D66 – Boy / girl choice before Skill Building
+- Status: Open
+- Question: The user proposed (2026-12-08, original message): "Magari anche possiamo mettere un selettore di ragazzo o ragazza anche quando hai fatto andiamo a giocare, si fa 2 moduli tipo ragazza o ragazzo, così si hanno poi quando gli chiede di girare il telefono 2 noti diversi. Metterlo come placeholder per il momento e mettere anche nel backlog". Open points: where exactly the choice appears (after «تنمية المهارات» on the picker, or once in the child profile), whether it is asked every time or remembered on the device, and how it fits the child profile and consent (D7) when the backend exists.
+- Options: A) Two cards «ولد / بنت» after «تنمية المهارات», remembered on the device  B) Part of the child profile set by the parent or specialist (no question to the child)  C) A first, B when profiles exist
+- Claude recommendation [Suggestion]: C.
+- User decision (for now, 2026-12-08): "la parola al maschile va bene anche quello lì" – the masculine «يا بطل» stays until the choice exists; the choice is a backlog placeholder (BK-110).
+- Date decided:
+- Impact: BK-110, BK-109 (second Arabic voice «يا بطلة»; English needs no change)

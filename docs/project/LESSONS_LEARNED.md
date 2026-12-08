@@ -63,3 +63,10 @@ Aggiornato: 2026-12-06. Solo fatti accaduti nel progetto; le proposte sono marca
 |---|---|---|
 | L21 | Primo test dell'APK: barra delle notifiche visibile in orizzontale nelle schermate bambino; home giudicata "troppi contenuti messi insieme". Nessuno dei due problemi era visibile negli screenshot/golden. | Gli screenshot non mostrano barre di sistema né la percezione d'insieme su un vero telefono: testare l'APK presto, non solo a fine lavoro. Fix: BK-098 (schermo intero); rifacimento: BK-099 con nuovi riferimenti ChatGPT (AR-010 – AR-012). |
 | L22 | Tre giri di rifinitura (BK-033 → BK-034 → BK-095) su una home con troppi elementi. | Decidere prima **cosa** sta in una schermata (contenuti minimi), poi rifinire spazi e stile. |
+
+## 9. Voci generate (2026-12-08)
+
+| # | Cosa è successo | Lezione / azione |
+|---|---|---|
+| L23 | Le istruzioni di tono nel testo ("Say excitedly…") venivano a volte lette dalla voce; i modelli vocali Gemini della chiave rifiutano l'istruzione separata. Il primo controllo con trascrizione non ha visto "Say excitedly" all'inizio della clip inglese: l'ha sentito l'utente. | Generare senza prefisso quando possibile; controllare ogni clip con una trascrizione parola per parola con i tempi ("every single word, including quiet words at the start"); l'ultimo controllo resta l'ascolto dell'utente. |
+| L24 | Domande lasciate come testo in fondo alla risposta. | Regola D65: domande in un artefatto o come domande interattive (CLAUDE.md §11). |

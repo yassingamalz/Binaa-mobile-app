@@ -1272,5 +1272,19 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Screenshots and voice approved by the user; sentence 1 confirmed or changed [Assumption – pending D64]
   - [ ] Final check on the phone (APK): rotation, «Continue» with rotation locked, voice
   - [x] Spoken sentence (user 2026-12-08: "poi la metti anche un audio"), lively voice from the Gemini API, in the app language (D49); sentence and voice chosen by the user from design/explorations/2026-12-08_rotate_phone/voice/
+- Voice fix 2026-12-08: the user heard "Say excitedly" at the start of the English clip (the first transcription check had missed it). English generated again with no prefix at all and checked word by word with timestamps; the Arabic clip passed the same check.
 - Implementation notes: the voice plays once 0.3 s after the screen opens (not in low-stimulation mode), a tap on the phone plays it again, it stops when the screen goes; files assets/audio/<ar|en>/rotate_phone.mp3 (trimmed, loudness −16 LUFS, checked by transcription); player `just_audio` (new dependency, MIT, local files only), silent in tests.
 - Depends on: D8, D53, BK-108, D63, D64
+
+### BK-110 – Boy / girl choice before Skill Building (placeholder)
+- Phase: P2 · Batch: TBD · Status: To do – placeholder (user 2026-12-08)
+- Visual: yes
+- Labels: type:feature, area:entry, area:child, lang:ar, lang:en
+- Story: As a child, I want the app to speak to me as a boy or as a girl, so that the voice feels like it is talking to me.
+- Origin: user 2026-12-08 (original message): "Magari anche possiamo mettere un selettore di ragazzo o ragazza anche quando hai fatto andiamo a giocare, si fa 2 moduli tipo ragazza o ragazzo, così si hanno poi quando gli chiede di girare il telefono 2 noti diversi. Metterlo come placeholder per il momento e mettere anche nel backlog"
+- Acceptance criteria (draft, to confirm with D66):
+  - [ ] After «تنمية المهارات» two cards «ولد / Boy» and «بنت / Girl» (text from ARB, pictures by asset request), or the value from the child profile when it exists
+  - [ ] The choice picks the spoken sentence: Arabic «يا بطل» / «يا بطلة» (second Arabic clip, same voice Laomedeia); English unchanged
+  - [ ] Stored only on the device until the child profile exists (no child data in logs, CLAUDE.md section 10)
+  - [ ] Goldens ar/en on the device matrix; screenshots approved; check on the phone
+- Depends on: D66, BK-109, D7
