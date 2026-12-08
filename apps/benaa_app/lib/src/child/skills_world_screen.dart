@@ -214,15 +214,24 @@ class _Header extends StatelessWidget {
             ),
           ),
         ),
-        Text(
-          l10n.skillsWorldSubtitle,
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          style: textTheme.titleMedium?.copyWith(
-            fontSize: m.font(22, 13),
-            fontWeight: BenaaFonts.semiBold,
-            color: tokens.ink,
-            height: 1.3,
+        LayoutBuilder(
+          builder: (context, constraints) => Text(
+            l10n.skillsWorldSubtitle,
+            textAlign: TextAlign.center,
+            maxLines: 2,
+            // Smaller rather than cut with a large system font (BK-105).
+            style: styleFittingLines(
+              context,
+              l10n.skillsWorldSubtitle,
+              textTheme.titleMedium?.copyWith(
+                fontSize: m.font(22, 13),
+                fontWeight: BenaaFonts.semiBold,
+                color: tokens.ink,
+                height: 1.3,
+              ),
+              constraints.maxWidth,
+              maxLines: 2,
+            ),
           ),
         ),
       ],
@@ -623,7 +632,14 @@ class _WorldTile extends StatelessWidget {
                             world.description(l10n),
                             textAlign: TextAlign.center,
                             maxLines: 2,
-                            style: descriptionStyle,
+                            // Smaller rather than cut (BK-105).
+                            style: styleFittingLines(
+                              context,
+                              world.description(l10n),
+                              descriptionStyle,
+                              constraints.maxWidth,
+                              maxLines: 2,
+                            ),
                           ),
                         ),
                       ),

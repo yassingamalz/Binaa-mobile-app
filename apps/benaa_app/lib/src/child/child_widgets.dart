@@ -269,6 +269,38 @@ class IconTitleGroup extends StatelessWidget {
   }
 }
 
+/// [style] with its font size reduced (never below the child minimum)
+/// until [text] fits in [maxLines] lines of [width]: the text is never cut
+/// or ellipsised (BK-105, D58: large system fonts).
+TextStyle? styleFittingLines(
+  BuildContext context,
+  String text,
+  TextStyle? style,
+  double width, {
+  required int maxLines,
+}) {
+  if (style == null || width <= 0 || !width.isFinite) return style;
+  final scaler = MediaQuery.textScalerOf(context);
+  var size = style.fontSize ?? BenaaTypeScale.titleMedium;
+  for (var i = 0; i < 20; i++) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: style.copyWith(fontSize: size),
+      ),
+      textDirection: Directionality.of(context),
+      locale: Localizations.maybeLocaleOf(context),
+      textScaler: scaler,
+      maxLines: maxLines,
+    )..layout(maxWidth: width - 2);
+    final fits = !painter.didExceedMaxLines;
+    painter.dispose();
+    if (fits || size <= BenaaTypeScale.childMinimum) break;
+    size = math.max(size * 0.94, BenaaTypeScale.childMinimum);
+  }
+  return style.copyWith(fontSize: size);
+}
+
 /// [style] with its font size reduced (never below the child minimum) so
 /// that the longest word of [text] fits in [width]: titles wrap between
 /// words and are never broken inside a word (docs/10-design-system.md
