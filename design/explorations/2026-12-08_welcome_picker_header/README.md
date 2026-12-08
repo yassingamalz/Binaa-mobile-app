@@ -18,4 +18,4 @@ the real app (web build), phone 412 × 915, Arabic and English.
   (`--dart-define=HEADER_VARIANT=1|2`); not in the app. Apply with
   `git apply` from the repository root.
 
-Status: waiting for the user's choice (A or B) and decision D61.
+Status: the user chose A on 2026-12-08 (D62); implemented in BK-108. D61 still open.

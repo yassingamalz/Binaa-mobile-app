@@ -1237,3 +1237,17 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Screenshots AR/EN of the changed screens approved by the user
 - Note: spelling «Binaa» confirmed by the user on 2026-12-08 (D60). Scope A done; scope B (code names, application ID) open.
 - Depends on: D60 (scope)
+
+### BK-108 – Welcome and picker: one logo place, one background, cards come in
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval
+- Visual: yes
+- Labels: type:feature, area:entry, lang:ar, lang:en
+- Story: As a parent, I want the picker to look like the welcome screen with only the content changing, so that the app feels calm and connected.
+- Acceptance criteria:
+  - [x] The logo has the same size and place on the welcome screen and the picker (portrait, every device of the matrix)
+  - [x] The picker uses the welcome background and waves; the waves go on without a jump
+  - [x] The text under the logo keeps a clear gap (at least 16 dp under the visible logo)
+  - [x] Welcome ⇄ picker cross-fade (300 ms); the cards come in one after the other (900 ms), still in low-stimulation mode and with "reduce motion"
+  - [ ] Screenshots and animation frames approved by the user
+- Depends on: D62
+

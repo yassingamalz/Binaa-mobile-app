@@ -616,3 +616,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Date decided:
 - Impact: BK-103 (welcome, picker), BK-102 (splash), later all portrait screens; golden tests
 
+### D62 – Welcome and picker: same logo place and background
+- Status: Decided
+- Question: How should the welcome screen and the picker look alike, so the logo does not move and the background does not change between them?
+- Options: A) The picker takes the welcome background; logo at the welcome size and place on both  B) The welcome takes the picker background (clouds and leaves) and a scene without background; logo at the picker size and place
+- Examples: design/explorations/2026-12-08_welcome_picker_header/
+- User decision (2026-12-08, original message): "No, it's okay. Proceed with A."
+- Date decided: 2026-12-08
+- Impact: BK-108; the picker background picture (BK-103_02c) is no longer shown; D61 (sizes on different phones) still open
+
