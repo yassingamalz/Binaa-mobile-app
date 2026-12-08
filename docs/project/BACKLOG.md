@@ -1269,4 +1269,5 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Low-stimulation mode: slower turn, no wave movement; system "reduce motion": still picture
   - [ ] Arabic and English: the same places (as BK-108); no overlap or cut text on the 5 devices, normal and double system text
   - [ ] Widget tests and goldens (5 devices portrait × ar/en, low-stimulation, high-contrast); screenshots approved by the user; final check on the phone (APK)
-- Depends on: D8, D53, BK-108
+  - [ ] Spoken sentence (user 2026-12-08: "poi la metti anche un audio"), lively voice from the Gemini API, in the app language (D49); sentence and voice chosen by the user from design/explorations/2026-12-08_rotate_phone/voice/
+- Depends on: D8, D53, BK-108, D64

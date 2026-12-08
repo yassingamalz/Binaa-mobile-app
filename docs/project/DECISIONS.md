@@ -644,6 +644,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - How [Suggestion]: phrases generated once by Claude Code or the user, saved as audio files in the app per language (D49), checked by the center before release; no child data sent to Google; no live calls from the app.
 - To check before deciding [Unverified]: whether the Google voices speak Egyptian Arabic or only Modern Standard Arabic, and whether the terms of the user's Google account allow shipping the generated audio in the app.
 - Claude recommendation [Suggestion]: B, after hearing two or three sample phrases in Arabic and English.
+- Samples (2026-12-08): user asked (original message) "poi la metti anche un audio, genero con Gemini API, magari mi fai vedere quali esempi prima così ti seleziono, chi dice con una voce vivace che dà emozione al bambino, giriamo il telefono per iniziare a giocare, campione". 3 sentences × 4 voices × ar/en generated with the Gemini API: design/explorations/2026-12-08_rotate_phone/voice/
 - User decision:
 - Date decided:
 - Impact: D18, D49, BK-109 (optional voice), docs/17 Q5, BK-026
