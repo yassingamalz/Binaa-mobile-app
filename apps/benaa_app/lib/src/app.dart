@@ -8,6 +8,7 @@ import 'app/errors/crash_reporter.dart';
 import 'app/logging/benaa_logger.dart';
 import 'app/providers.dart';
 import 'app/routing/app_router.dart';
+import 'common/full_screen.dart';
 import 'demo/demo_child_profile.dart';
 
 /// First screen of the app: the splash (A01, BK-102) in the real app;
@@ -115,6 +116,9 @@ class BenaaRouterApp extends ConsumerWidget {
       supportedLocales: benaaSupportedLocales,
       localizationsDelegates: benaaLocalizationsDelegates,
       routerConfig: ref.watch(routerProvider),
+      // System bars hidden on every screen (BK-106, D59).
+      builder: (context, child) =>
+          BenaaFullScreen(child: child ?? const SizedBox.shrink()),
     );
   }
 }

@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../common/benaa_logo.dart';
@@ -21,7 +20,7 @@ import 'splash_waves.dart';
 /// logic yet, docs/07).
 ///
 /// Phones: portrait only while the splash is shown (D53); tablets are
-/// free. Full screen without system bars, like child mode (BK-098).
+/// free. The system bars are hidden for the whole app (BK-106).
 /// Low-stimulation mode and the OS "reduce motion" setting keep the waves
 /// still; with reduce motion the bar also fills quickly.
 class SplashScreen extends StatefulWidget {
@@ -57,13 +56,6 @@ class _SplashScreenState extends State<SplashScreen>
   Duration _fill = SplashScreen.fillDuration;
   Object? _portraitLock;
   bool _finished = false;
-
-  @override
-  void initState() {
-    super.initState();
-    // Full screen during the splash, like child mode (BK-098).
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
-  }
 
   @override
   void didChangeDependencies() {
@@ -125,7 +117,6 @@ class _SplashScreenState extends State<SplashScreen>
       // asked for its own (D53).
       OrientationLock.release(lock);
     }
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
 

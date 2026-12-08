@@ -296,7 +296,9 @@ void main() {
     ];
 
     testWidgets('phone: portrait and full screen during the splash, then '
-        'still portrait (welcome, BK-103) and edge to edge', (tester) async {
+        'still portrait (welcome, BK-103) and still full screen (BK-106)', (
+      tester,
+    ) async {
       setDevice(tester, _iphone, Orientation.portrait);
       await pumpSplash(tester, const Locale('ar'));
       expect(orientations(), [
@@ -311,7 +313,8 @@ void main() {
       // gives back its request without freeing the orientation.
       expect(orientations(), isNot(contains(isEmpty)));
       expect(orientations().last, ['DeviceOrientation.portraitUp']);
-      expect(uiModes().last, 'SystemUiMode.edgeToEdge');
+      // The system bars stay hidden after the splash (BK-106).
+      expect(uiModes(), isNot(contains('SystemUiMode.edgeToEdge')));
     });
 
     testWidgets('tablet: orientation stays free', (tester) async {
@@ -322,7 +325,7 @@ void main() {
       await tester.pump(_total);
       await settle(tester);
       expect(orientations(), isEmpty);
-      expect(uiModes().last, 'SystemUiMode.edgeToEdge');
+      expect(uiModes(), isNot(contains('SystemUiMode.edgeToEdge')));
     });
   });
 }

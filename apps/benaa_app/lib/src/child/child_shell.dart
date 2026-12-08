@@ -1,5 +1,4 @@
 import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../common/feedback.dart';
@@ -102,17 +101,14 @@ class _ChildShellState extends State<ChildShell> {
   void initState() {
     super.initState();
     _landscapeLock = OrientationLock.request(OrientationLock.landscape);
-    // Full screen in child mode (user feedback after the phone test,
-    // BK-098): status and navigation bars hidden; a swipe from the edge
-    // shows them for a moment.
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    // Full screen (BK-098): the system bars are hidden for the whole app
+    // by BenaaFullScreen (BK-106).
   }
 
   @override
   void dispose() {
     // Back to the orientation of the next screen, or free (D8, D53).
     OrientationLock.release(_landscapeLock);
-    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
 
