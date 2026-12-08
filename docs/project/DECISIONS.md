@@ -594,3 +594,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision (2026-12-08, original message): "Il notification bar a volte si vede, questo non dovrebbe essere fatto, quindi deve nascondersi così il contenuto si vede per bene."
 - Date decided: 2026-12-08
 - Impact: BK-106
+
+### D60 – Latin spelling of the app name: «Binaa», not «Benaa»
+- Status: Decided (spelling); scope Open
+- Question: How is بناء written in Latin letters, and where does the change apply?
+- Options for the scope: A) Only what the user sees (app name under the icon, English texts, store name)  B) A + code names (package names, folders, `benaa_app`, Android/iOS application ID `com.benaacenter.benaa_app`)
+- Claude recommendation [Suggestion]: A now; B only before the first store release, because a new application ID installs as a different app on the device.
+- User decision (2026-12-08, original message): "L'app deve essere binaa not benaa" · "Lo fai dopo"
+- Date decided: 2026-12-08 (spelling)
+- Impact: BK-107

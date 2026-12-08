@@ -1225,3 +1225,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Android launch theme without status bar, content beside the camera cutout; iOS status bar hidden
   - [ ] Checked on the phone (APK)
 - Depends on: BK-098, D59
+
+### BK-107 – Rename the app from «Benaa» to «Binaa»
+- Phase: P2 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:chore, lang:en
+- Story: As the center, I want the app called «Binaa» in Latin letters, so that the name matches how we write it.
+- Acceptance criteria:
+  - [ ] App name under the icon (Android, iOS) and English UI texts say «Binaa»
+  - [ ] Scope of code names and application ID as decided in D60
+  - [ ] Screenshots AR/EN of the changed screens approved by the user
+- Depends on: D60 (scope)
