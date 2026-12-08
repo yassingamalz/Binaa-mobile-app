@@ -13,7 +13,7 @@ Legend – Reference: ✅ exists · 🟡 exists but landscape/needs a portrait v
 | A03 | Sign in / تسجيل الدخول | Portrait | ❌ | — | later (BK-040) |
 | A04 | Profile / area picker / اختيار – cards «تنمية المهارات», «ولي الأمر», «الأخصائي» (D54, D56, D57), tap enters | Portrait | ✅ BK-103_02, BK-103_03 | built (BK-103), awaiting approval | BK-103 |
 | A-ROTATE | Turn your phone / أدِر الهاتف – between the picker and Skill Building, only when the screen is in portrait | Portrait (free, turns with the phone) | look A chosen (D63), design/explorations/2026-12-08_rotate_phone | built with voice (BK-109), approved 2026-12-08 | – |
-| A-GENDER | Boy / girl choice (ولد / بنت) before Skill Building – placeholder | Portrait | ❌ | — | BK-110, D66 |
+| A-GENDER | Boy / girl choice (ولد / بنت) before Skill Building – placeholder | Portrait | ❌ AR-018 (girl), AR-019 (screen) proposed | — | BK-110, D66 |
 | A-COMING | Coming soon outside child mode (portrait), for parent and specialist until built | Portrait | ✅ BK-101_01 (content) | built (BK-103) | – |
 | A05 | Consent / الموافقة | Portrait | ❌ | — | later (BK-041, D7) |
 | A06 | Settings / الإعدادات | Portrait | ❌ | — | later (BK-044) |
@@ -24,8 +24,8 @@ Legend – Reference: ✅ exists · 🟡 exists but landscape/needs a portrait v
 
 | ID | Screen | Reference | Code today | Next step |
 |---|---|---|---|---|
-| C01 | Child home / الرئيسية – content per user choice of 2026-12-06: start today's training, side menu, stars and medals | ✅ BK-032_03 (base) · AR-010 optional | old (BK-095/096) | BK-099 |
-| C02 | Skills world / عالم المهارات (9 worlds) | ✅ BK-032_05 · AR-011 optional | old (BK-095) | BK-099 |
+| C01 | Child home / الرئيسية – content per user choice of 2026-12-06: start today's training, side menu, stars and medals | ✅ BK-032_03 (old family) · AR-010 needed (prompt updated 2026-12-08) | old (BK-095/096) | BK-099 |
+| C02 | Skills world / عالم المهارات (9 worlds) | ✅ BK-032_05 (old family) · AR-011 needed (prompt updated 2026-12-08) | old (BK-095) | BK-099 |
 | C-COMING | Coming soon / قريبًا (one page for every part not developed) | ✅ BK-101_01 | built, changes requested (match the reference) | BK-101 |
 | C03 | Today's activities (sheet) | part of BK-032_03 | — | later |
 | C04 | Activity details | ✅ BK-032_04 | — | later |

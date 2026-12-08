@@ -77,32 +77,50 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - ChatGPT prompt (paste as is): "<STYLE BLOCK> A wide calm painted landscape: soft blue sky with a few round white clouds, gentle green hills and small bushes at the bottom, detail on one third, the rest fading to very pale sky. No characters, no text, no letters, no logos. Plain, uncluttered."
 - Acceptance: matches asset-style.md
 
-> AR-010 – AR-012 (BK-099): screen references, not app assets. Paste the prompt as is (style block A is already included). Text in the images is only a guide: all UI text comes from ARB files. Ask ChatGPT for **landscape, 20:9 (phone)**; if possible a second image in **4:3 (tablet)**.
+> AR-010 – AR-012 (BK-099): screen references, not app assets. AR-010/011 prompts replaced on 2026-12-08 (below); the old ones are in git history. Paste the prompt as is (style block A is already included). Text in the images is only a guide: all UI text comes from ARB files. Ask ChatGPT for **landscape, 20:9 (phone)**; if possible a second image in **4:3 (tablet)**.
 
-### AR-010 – Child home reference, simplified
-- For: BK-099 · Status: Requested (2026-12-06)
-- Files needed: BK-099_01_child_home_reference.png (phone landscape), optional BK-099_01_child_home_tablet_reference.png
-- Format: PNG or JPG, any size
+### AR-010 – Child home (C01) reference, landscape – new family
+- For: BK-099 · Status: Requested (2026-12-06); prompt updated 2026-12-08 to the new portrait family (welcome waves, palette, rail logo place, boy, D61) – waiting for the user's choice in the review page
+- Files needed: BK-099_01_child_home_reference.png (phone 20:9); BK-099_01b_child_home_tablet_reference.png (tablet 4:3); BK-099_01c_child_home_no_text.png (phone, no text – I crop the card picture from it)
+- Format: PNG or JPG, any size, landscape
 - Destination: design/references/BK-099/
-- ChatGPT prompt (paste as is):
+- Attach in ChatGPT: design/references/BK-103/BK-103_01_welcome_portrait_reference.png; design/references/BK-103/BK-103_02_picker_portrait_reference.png; design/references/BK-101/BK-101_01_rail_and_coming_soon_reference.png; apps/benaa_app/assets/illustrations/characters/boy_cheer.png
+- ChatGPT prompt 1/3 (paste as is):
   "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
-  Design the HOME screen of a children's app, phone in LANDSCAPE (20:9), Arabic right-to-left layout. VERY SIMPLE, lots of empty space, maximum 4 elements on screen:
-  1) a narrow vertical menu on the RIGHT edge with 6 simple round icons (home selected, games, progress, trophy, gift, settings), small labels;
-  2) top: a short greeting with a small round avatar of a cheerful boy about 5 years old with curly brown hair, big brown eyes and rosy cheeks, wearing a mustard-yellow hoodie, blue trousers and a purple backpack;
-  3) center: ONE big card 'today's training' with the same boy cheering and ONE very large rounded purple 'start' button with a play icon — this is the main action;
-  4) a small discreet row with only two counters: stars and medals, western digits.
-  No grid of categories, no progress bars, no percentages, no extra text, no busy decorations, calm pale background. Full screen, no phone status bar."
-- Acceptance: max 4 content groups; main action clearly dominant; RTL; matches asset-style.md
 
-### AR-011 – Skills world reference, simplified
-- For: BK-099 · Status: Requested (2026-12-06)
-- Files needed: BK-099_02_skills_world_reference.png (phone landscape), optional tablet version
-- Format: PNG or JPG, any size
+  Same family as the attached app screens: light blush-to-lilac background; soft flowing waves in the corners – purple-to-magenta on the top-left and bottom-left, orange on the top-right and bottom-right – that frame the screen and never cover content; white rounded cards with a very soft purple shadow; deep purple #7B0192 pill buttons with white text; dark purple titles. The same cheerful boy as in the attached pictures: about 5 years old, curly brown hair, big brown eyes, rosy cheeks, mustard-yellow hoodie with white drawstrings, blue trousers, purple backpack. Real app proportions: normal readable text, one clearly dominant button about 56 px tall on a phone, touch areas at least 48 px, nothing oversized, lots of calm space. Keep any text short; it is only a guide.
+
+  Design the CHILD HOME screen of this app for a phone in LANDSCAPE (20:9, like 852 × 393 points), Arabic right-to-left. Very simple, only 4 groups:
+  1) a white rounded side menu on the RIGHT edge, as in the attached rail picture: a plain rounded area at its top for the logo (do not draw a logo), then 6 items, each a simple icon with a short label (home, skills, my progress, achievements, rewards, settings); the selected item is a filled deep purple pill with a white icon and label – home selected;
+  2) top: a short greeting «أهلًا يا بطل» next to a small round avatar of the boy;
+  3) centre: ONE wide white card «تدريب اليوم» with a soft outdoor picture of the boy cheering with a raised fist on the left part of the card, one short line of subtitle, and ONE large deep purple pill button «ابدأ» with a play icon – the main action of the screen;
+  4) a small row with only two counters: stars and medals, western digits.
+  No grid of skill tiles, no progress bars, no percentages, no level, no extra text, no busy decorations. Full screen, no phone status bar."
+- ChatGPT prompt 2/3 (paste as is, same chat):
+  "Now the same screen for a TABLET in LANDSCAPE (4:3, like 1194 × 834 points): the same elements and places, a little larger, more calm space. Full screen, no status bar."
+- ChatGPT prompt 3/3 (paste as is, same chat):
+  "Now the phone image again, identical, but without any text, letters, numbers, icons or logo area: keep only the background, the waves, the cards, the button shapes and the picture of the boy."
+- Acceptance: Max 4 groups; the start button clearly dominant; rail on the right; same waves, palette and boy as the welcome/picker; nothing oversized (D61).
+
+### AR-011 – Skills world (C02) reference, landscape – new family
+- For: BK-099 · Status: Requested (2026-12-06); prompt updated 2026-12-08 to the new portrait family (welcome waves, palette, rail logo place, boy, D61) – waiting for the user's choice in the review page
+- Files needed: BK-099_02_skills_world_reference.png (phone 20:9); BK-099_02b_skills_world_tablet_reference.png (tablet 4:3)
+- Format: PNG or JPG, any size, landscape
 - Destination: design/references/BK-099/
-- ChatGPT prompt (paste as is):
-  "<same Style paragraph as AR-010>
-  Design the SKILLS WORLD screen of the same children's app, phone in LANDSCAPE (20:9), Arabic right-to-left layout, same narrow vertical menu on the RIGHT edge (games icon selected). A short title at the top and a calm grid of 9 large rounded tiles, each tile one soft pastel colour with ONE simple soft 3D glossy icon and a short label: thinking (brain), focus (target), shapes and colours, sounds (headphones), speech (speech bubbles), movement (blocks), feelings (faces), learning (book), independence (toothbrush and towel). Generous spacing between tiles, no mascot, no decorations, no progress bars, no percentages. Full screen, no phone status bar."
-- Acceptance: tiles large and evenly spaced; little decoration; RTL; matches asset-style.md
+- Attach in ChatGPT: design/references/BK-103/BK-103_01_welcome_portrait_reference.png; design/references/BK-101/BK-101_01_rail_and_coming_soon_reference.png; design/references/BK-032/BK-032_05_skills_world_reference.png (for the 9 icons)
+- ChatGPT prompt 1/2 (paste as is):
+  "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
+
+  Same family as the attached app screens: light blush-to-lilac background; soft flowing waves in the corners – purple-to-magenta on the top-left and bottom-left, orange on the top-right and bottom-right – that frame the screen and never cover content; white rounded cards with a very soft purple shadow; deep purple #7B0192 pill buttons with white text; dark purple titles. The same cheerful boy as in the attached pictures: about 5 years old, curly brown hair, big brown eyes, rosy cheeks, mustard-yellow hoodie with white drawstrings, blue trousers, purple backpack. Real app proportions: normal readable text, one clearly dominant button about 56 px tall on a phone, touch areas at least 48 px, nothing oversized, lots of calm space. Keep any text short; it is only a guide.
+
+  Design the SKILLS WORLD screen of this app for a phone in LANDSCAPE (20:9, like 852 × 393 points), Arabic right-to-left.
+  1) a white rounded side menu on the RIGHT edge, as in the attached rail picture: a plain rounded area at its top for the logo (do not draw a logo), then 6 items, each a simple icon with a short label (home, skills, my progress, achievements, rewards, settings); the selected item is a filled deep purple pill with a white icon and label – skills selected;
+  2) a short title «عالم المهارات» with one short subtitle line at the top;
+  3) 9 large rounded tiles in two rows (5 on top, 4 below, the second row centred), generous equal spacing; each tile one soft pastel colour with ONE soft 3D glossy icon – the same 9 icons as in the attached skills world picture (brain with puzzle piece, target, cube-cone-sphere, headphones, speech bubbles, hand stacking blocks, three faces, open book with abacus, toothbrush cup and towel) – and a one- or two-word label under it. The learning icon has NO letters or numbers.
+  No mascot, no progress bars, no percentages, no stars on tiles, no extra decorations inside the tiles. Full screen, no phone status bar."
+- ChatGPT prompt 2/2 (paste as is, same chat):
+  "Now the same screen for a TABLET in LANDSCAPE (4:3, like 1194 × 834 points): same elements, tiles a little larger, more space. Full screen, no status bar."
+- Acceptance: Tiles large and evenly spaced; little decoration; same icons as AR-005 (already in the app); rail on the right; same family as the welcome.
 
 ### AR-012 – Welcome reference, simplified
 - For: BK-099 · Status: Superseded by AR-015 (portrait welcome, D53)
@@ -155,3 +173,151 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - For: BK-103 (A04 third card «الأخصائي»), later S01 · Status: Received 2026-12-07
 - Files: design/references/BK-103/BK-103_03_specialist_card_reference.png → cropped to assets/illustrations/scenes/picker_card_specialist.png; transparent character → assets/illustrations/characters/specialist_desk.png
 - Also received: BK-103_02c_picker_portrait_background_no_waves.png (picker background without waves)
+
+> AR-018 – AR-027 (proposed 2026-12-08, review page «Binaa – screens and pictures to generate»): order of need 1–12 together with AR-010/011. AR-018 – AR-020 are needed now (BK-110, BK-101); AR-021 – AR-027 are for later screens (C03–C09). Status stays Proposed until the user ticks «will generate / later / skip».
+
+### AR-018 – Girl character matching the boy – 3 poses + avatar
+- For: BK-110 (boy/girl choice), later every child screen · Status: Proposed 2026-12-08
+- Files needed: girl_wave.png (waving hello); girl_cheer.png (fist raised, happy); girl_point.png (pointing to the side, excited); girl_avatar.png (head and shoulders, smiling)
+- Format: PNG, transparent background, 1024 × 1024, centred, 10 % padding
+- Destination: apps/benaa_app/assets/illustrations/characters/
+- Attach in ChatGPT: apps/benaa_app/assets/illustrations/characters/boy_wave.png; apps/benaa_app/assets/illustrations/characters/boy_cheer.png
+- ChatGPT prompt 1/4 (paste as is):
+  "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs. No text, no letters, no numbers, no logos, no watermark.
+
+  Character: a cheerful girl about 5 years old, the same age, size and drawing style as the attached boy, dark brown curly hair in two soft puffs tied with orange hair ties, big brown eyes, rosy cheeks, wearing a soft pink hoodie with white drawstrings, blue trousers and a purple backpack. Pose: waving hello with one hand, happy open smile. Full body, three-quarter front view, the same framing and size as the attached boy. Transparent background. Plain, uncluttered."
+- ChatGPT prompt 2/4 (paste as is, same chat):
+  "Same girl, identical face, hair and clothes. Pose: both fists raised, cheering, very happy. Full body. Transparent background. No text."
+- ChatGPT prompt 3/4 (paste as is, same chat):
+  "Same girl, identical face, hair and clothes. Pose: pointing to the side with one hand, excited. Full body. Transparent background. No text."
+- ChatGPT prompt 4/4 (paste as is, same chat):
+  "Same girl, identical face, hair and clothes. Head and shoulders only, smiling, centred so it fits inside a circle. Transparent background. No text."
+- Acceptance: Same family and proportions as boy_*.png; same face/hair/clothes in every pose; readable at 128 px. Hair and clothes are my proposal – change them in your note.
+
+### AR-019 – Boy / girl choice screen (A-GENDER) reference, portrait
+- For: BK-110 – only if D66 is A or C · Status: Proposed 2026-12-08
+- Files needed: BK-110_01_gender_choice_reference.png; BK-110_01b_gender_choice_no_text.png (I crop the two card pictures from it)
+- Format: PNG or JPG, portrait 9:19.5
+- Destination: design/references/BK-110/
+- Attach in ChatGPT: design/references/BK-103/BK-103_02_picker_portrait_reference.png; apps/benaa_app/assets/illustrations/characters/boy_wave.png; girl_wave.png (from AR-018)
+- ChatGPT prompt 1/2 (paste as is):
+  "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
+
+  Same family as the attached app screens: light blush-to-lilac background; soft flowing waves in the corners – purple-to-magenta on the top-left and bottom-left, orange on the top-right and bottom-right – that frame the screen and never cover content; white rounded cards with a very soft purple shadow; deep purple #7B0192 pill buttons with white text; dark purple titles. The same cheerful boy as in the attached pictures: about 5 years old, curly brown hair, big brown eyes, rosy cheeks, mustard-yellow hoodie with white drawstrings, blue trousers, purple backpack. Real app proportions: normal readable text, one clearly dominant button about 56 px tall on a phone, touch areas at least 48 px, nothing oversized, lots of calm space. Keep any text short; it is only a guide.
+
+  Redesign the attached PICKER screen as a CHOICE screen for a phone in PORTRAIT (9:19.5), Arabic right-to-left: same background, waves, plain rounded logo area at the top (do not draw a logo) and the same back button. A short title «من سيلعب اليوم؟». Two big rounded cards one above the other, the same size and style as the attached picker cards: card 1 «ولد» with the attached boy happily waving in a soft outdoor scene; card 2 «بنت» with the attached girl happily waving in the same kind of scene. Both cards use the SAME soft colours (no blue-for-boys / pink-for-girls backgrounds). Full screen, no phone status bar."
+- ChatGPT prompt 2/2 (paste as is, same chat):
+  "Now the same image, identical, without any text, letters or logo area: keep the background, waves, cards and both characters."
+- Acceptance: Two cards only, same size as the picker cards; logo place as welcome/picker (D62); neutral card colours.
+
+### AR-020 – Coming-soon scene with an EMPTY sign
+- For: BK-101 (English shows the Arabic word «قريباً» today) – follow-up of AR-013 · Status: Proposed 2026-12-08
+- Files needed: coming_soon_scene.png (replaces the current file)
+- Format: PNG, transparent background, same size as today (1448 × 1062)
+- Destination: apps/benaa_app/assets/illustrations/scenes/
+- Attach in ChatGPT: apps/benaa_app/assets/illustrations/scenes/coming_soon_scene.png
+- ChatGPT prompt 1/1 (paste as is):
+  "Same illustration as the attached one, identical in every detail, but the wooden sign is blank (no letters, no text) and the purple flag is plain (no logo). Keep the transparent background."
+- Acceptance: Identical scene; empty sign and plain flag; I place «قريبًا / Soon» on the sign in Flutter.
+
+### AR-021 – Today's activities (C03) reference, landscape
+- For: after BK-099 – what «ابدأ» opens · Status: Proposed 2026-12-08 – later
+- Files needed: C03_01_today_activities_reference.png (phone 20:9)
+- Format: PNG or JPG, landscape
+- Destination: design/references/C03/
+- Attach in ChatGPT: BK-099_01_child_home_reference.png (from AR-010)
+- ChatGPT prompt 1/1 (paste as is):
+  "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
+
+  Same family as the attached app screens: light blush-to-lilac background; soft flowing waves in the corners – purple-to-magenta on the top-left and bottom-left, orange on the top-right and bottom-right – that frame the screen and never cover content; white rounded cards with a very soft purple shadow; deep purple #7B0192 pill buttons with white text; dark purple titles. The same cheerful boy as in the attached pictures: about 5 years old, curly brown hair, big brown eyes, rosy cheeks, mustard-yellow hoodie with white drawstrings, blue trousers, purple backpack. Real app proportions: normal readable text, one clearly dominant button about 56 px tall on a phone, touch areas at least 48 px, nothing oversized, lots of calm space. Keep any text short; it is only a guide.
+
+  Design the TODAY'S TRAINING screen that opens after «ابدأ» on the attached home, phone in LANDSCAPE (20:9), Arabic right-to-left, same side menu on the right (home selected). A short title «تدريب اليوم» and THREE big rounded activity cards in one row; each card: one soft 3D glossy picture of the activity (memory cards, odd one out with fruits, sounds with headphones), a two-word name, and a small check mark when done (first card done). The next card to play has a deep purple «العب» pill button. No percentages, no levels, no timers. Full screen, no phone status bar."
+- Acceptance: 3 cards, one clear next action, same family.
+
+### AR-022 – Activity details (C04) – redo in the new family
+- For: engines phase (BK-032_04 has the rail on the left, level and duration chips, much text) · Status: Proposed 2026-12-08 – later
+- Files needed: C04_01_activity_details_reference.png
+- Format: PNG or JPG, landscape 20:9
+- Destination: design/references/C04/
+- Attach in ChatGPT: BK-099_01_child_home_reference.png (from AR-010); design/references/BK-032/BK-032_04_activity_details_memory_reference.png
+- ChatGPT prompt 1/1 (paste as is):
+  "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
+
+  Same family as the attached app screens: light blush-to-lilac background; soft flowing waves in the corners – purple-to-magenta on the top-left and bottom-left, orange on the top-right and bottom-right – that frame the screen and never cover content; white rounded cards with a very soft purple shadow; deep purple #7B0192 pill buttons with white text; dark purple titles. The same cheerful boy as in the attached pictures: about 5 years old, curly brown hair, big brown eyes, rosy cheeks, mustard-yellow hoodie with white drawstrings, blue trousers, purple backpack. Real app proportions: normal readable text, one clearly dominant button about 56 px tall on a phone, touch areas at least 48 px, nothing oversized, lots of calm space. Keep any text short; it is only a guide.
+
+  Simplify the attached ACTIVITY DETAILS screen in the family of the attached home, phone in LANDSCAPE (20:9), Arabic right-to-left, side menu on the RIGHT. Only: the activity name at the top; one big preview of the game (8 face-down cards with cute animals, two turned); next to it the boy with a small speech bubble and a round speaker button; ONE big purple pill button «ابدأ». No level, no duration, no goal chips, no steps list. Full screen, no phone status bar."
+- Acceptance: One action; speaker button for the voice (D64); same family.
+
+### AR-023 – Activity player (C05) – full screen, with feedback state
+- For: engines phase (BK-032_06 shows the rail, level, 4/10 bar and three buttons) · Status: Proposed 2026-12-08 – later
+- Files needed: C05_01_player_reference.png; C05_01b_player_correct_reference.png
+- Format: PNG or JPG, landscape 20:9
+- Destination: design/references/C05/
+- Attach in ChatGPT: BK-099_01_child_home_reference.png (from AR-010); design/references/BK-032/BK-032_06_activity_play_odd_one_out_reference.png
+- ChatGPT prompt 1/2 (paste as is):
+  "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
+
+  Same family as the attached app screens: light blush-to-lilac background; soft flowing waves in the corners – purple-to-magenta on the top-left and bottom-left, orange on the top-right and bottom-right – that frame the screen and never cover content; white rounded cards with a very soft purple shadow; deep purple #7B0192 pill buttons with white text; dark purple titles. The same cheerful boy as in the attached pictures: about 5 years old, curly brown hair, big brown eyes, rosy cheeks, mustard-yellow hoodie with white drawstrings, blue trousers, purple backpack. Real app proportions: normal readable text, one clearly dominant button about 56 px tall on a phone, touch areas at least 48 px, nothing oversized, lots of calm space. Keep any text short; it is only a guide.
+
+  Redesign the attached ODD ONE OUT game screen in the family of the attached home, phone in LANDSCAPE (20:9), Arabic right-to-left, FULL SCREEN WITHOUT the side menu so the child can focus. Top: a small round pause button in the right corner and a row of 10 small dots for progress (4 filled). Centre: one instruction pill «اختر المختلف» with a round speaker button, under it 4 big rounded white answer cards (3 apples and 1 banana), each at least 120 px. The boy pointing, small, on the left edge. No points, no level, no timer. Full screen, no phone status bar."
+- ChatGPT prompt 2/2 (paste as is, same chat):
+  "Now the same screen right after the correct answer: the banana card with a soft green border and a small check mark, a calm green pill «أحسنت!» under the cards, two or three small stars around it. Nothing else changes."
+- Acceptance: No rail, big answer cards, calm feedback (no punishment), same family.
+
+### AR-024 – Activity completed (C06) – new family (optional)
+- For: engines phase (BK-032_07 is close; mainly the rail side and the time card) · Status: Proposed 2026-12-08 – later
+- Files needed: C06_01_completed_reference.png
+- Format: PNG or JPG, landscape 20:9
+- Destination: design/references/C06/
+- Attach in ChatGPT: design/references/BK-032/BK-032_07_activity_completed_reference.png; BK-099_01_child_home_reference.png (from AR-010)
+- ChatGPT prompt 1/1 (paste as is):
+  "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
+
+  Same family as the attached app screens: light blush-to-lilac background; soft flowing waves in the corners – purple-to-magenta on the top-left and bottom-left, orange on the top-right and bottom-right – that frame the screen and never cover content; white rounded cards with a very soft purple shadow; deep purple #7B0192 pill buttons with white text; dark purple titles. The same cheerful boy as in the attached pictures: about 5 years old, curly brown hair, big brown eyes, rosy cheeks, mustard-yellow hoodie with white drawstrings, blue trousers, purple backpack. Real app proportions: normal readable text, one clearly dominant button about 56 px tall on a phone, touch areas at least 48 px, nothing oversized, lots of calm space. Keep any text short; it is only a guide.
+
+  Redesign the attached ACTIVITY COMPLETED screen in the family of the attached home, phone in LANDSCAPE (20:9), Arabic right-to-left, no side menu. A big golden star with a purple ribbon «أحسنت!», under it three big stars earned (3 of 3), the boy cheering on the left, and two pill buttons: «نشاط جديد» (filled purple) and «العودة» (white outlined). No timer, no score table. Full screen, no phone status bar."
+- Acceptance: Calm celebration; no time pressure; same family.
+
+### AR-025 – Achievements (C07) – simplified, new family
+- For: later (BK-032_08 shows 65 % – D23 – and text inside badges) · Status: Proposed 2026-12-08 – later
+- Files needed: C07_01_achievements_reference.png
+- Format: PNG or JPG, landscape 20:9
+- Destination: design/references/C07/
+- Attach in ChatGPT: BK-099_01_child_home_reference.png (from AR-010); design/references/BK-032/BK-032_08_achievements_reference.png
+- ChatGPT prompt 1/1 (paste as is):
+  "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
+
+  Same family as the attached app screens: light blush-to-lilac background; soft flowing waves in the corners – purple-to-magenta on the top-left and bottom-left, orange on the top-right and bottom-right – that frame the screen and never cover content; white rounded cards with a very soft purple shadow; deep purple #7B0192 pill buttons with white text; dark purple titles. The same cheerful boy as in the attached pictures: about 5 years old, curly brown hair, big brown eyes, rosy cheeks, mustard-yellow hoodie with white drawstrings, blue trousers, purple backpack. Real app proportions: normal readable text, one clearly dominant button about 56 px tall on a phone, touch areas at least 48 px, nothing oversized, lots of calm space. Keep any text short; it is only a guide.
+
+  Simplify the attached ACHIEVEMENTS screen in the family of the attached home, phone in LANDSCAPE (20:9), Arabic right-to-left, side menu on the RIGHT (achievements selected). Title «إنجازاتي», then a calm grid of 8 round soft 3D medals (6 earned in colour, 2 locked in soft grey with a small lock), each with a one-word label UNDER it (not on the medal). No percentages, no progress bars, no tabs. Full screen, no phone status bar."
+- Acceptance: No percentage (D23); labels outside the art; same family.
+
+### AR-026 – Rewards (C08) – simplified, new family
+- For: later (BK-032_09 shows 65 % and three tabs) · Status: Proposed 2026-12-08 – later
+- Files needed: C08_01_rewards_reference.png
+- Format: PNG or JPG, landscape 20:9
+- Destination: design/references/C08/
+- Attach in ChatGPT: BK-099_01_child_home_reference.png (from AR-010); design/references/BK-032/BK-032_09_rewards_reference.png
+- ChatGPT prompt 1/1 (paste as is):
+  "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
+
+  Same family as the attached app screens: light blush-to-lilac background; soft flowing waves in the corners – purple-to-magenta on the top-left and bottom-left, orange on the top-right and bottom-right – that frame the screen and never cover content; white rounded cards with a very soft purple shadow; deep purple #7B0192 pill buttons with white text; dark purple titles. The same cheerful boy as in the attached pictures: about 5 years old, curly brown hair, big brown eyes, rosy cheeks, mustard-yellow hoodie with white drawstrings, blue trousers, purple backpack. Real app proportions: normal readable text, one clearly dominant button about 56 px tall on a phone, touch areas at least 48 px, nothing oversized, lots of calm space. Keep any text short; it is only a guide.
+
+  Simplify the attached REWARDS screen in the family of the attached home, phone in LANDSCAPE (20:9), Arabic right-to-left, side menu on the RIGHT (rewards selected). Title «مكافآتي», one small pill with a star and «320», then 4 big rounded reward cards in one row (headphones, books, puzzle, trophy as soft 3D glossy objects) each with a small star price. No tabs, no level, no percentage. Full screen, no phone status bar."
+- Acceptance: No percentage (D23); one row of rewards; same family.
+
+### AR-027 – My progress (C09) – first reference
+- For: later (no reference yet; today shows coming soon) · Status: Proposed 2026-12-08 – later
+- Files needed: C09_01_progress_reference.png
+- Format: PNG or JPG, landscape 20:9
+- Destination: design/references/C09/
+- Attach in ChatGPT: BK-099_01_child_home_reference.png (from AR-010)
+- ChatGPT prompt 1/1 (paste as is):
+  "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
+
+  Same family as the attached app screens: light blush-to-lilac background; soft flowing waves in the corners – purple-to-magenta on the top-left and bottom-left, orange on the top-right and bottom-right – that frame the screen and never cover content; white rounded cards with a very soft purple shadow; deep purple #7B0192 pill buttons with white text; dark purple titles. The same cheerful boy as in the attached pictures: about 5 years old, curly brown hair, big brown eyes, rosy cheeks, mustard-yellow hoodie with white drawstrings, blue trousers, purple backpack. Real app proportions: normal readable text, one clearly dominant button about 56 px tall on a phone, touch areas at least 48 px, nothing oversized, lots of calm space. Keep any text short; it is only a guide.
+
+  Design a child-friendly MY PROGRESS screen in the family of the attached home, phone in LANDSCAPE (20:9), Arabic right-to-left, side menu on the RIGHT (progress selected). Title «تطوري». A gentle winding path across the screen with 9 round stops, one per skill world (same soft 3D icons), the stops already visited in colour with a small star, the next one glowing softly, the rest pale; the boy standing on the current stop. No numbers, no percentages, no charts, no scores. Full screen, no phone status bar."
+- Acceptance: No numbers or percentages (D23, no diagnosis); same family.
+
+> Proposed to close (2026-12-08, waiting for the user): AR-012 – Close – Superseded by AR-015 (Superseded by AR-015 (portrait welcome, D53); the welcome is built and BK-108 approved.); AR-007 – Close – Rejected (no longer needed) (Was for the old skills world (BK-034) with a mascot; the new C02 (AR-011) has no mascot. boy_point.png covers C05 if needed.); AR-008 – Close – Rejected (no longer needed) (Was for the old home tile grid; the new C01 has no tiles and the new C02 tiles have no decorations.); AR-009 – Close – Replaced by AR-010 file c (The training card picture will come from AR-010 (no-text image, file c). Re-open only if that picture does not work.)
