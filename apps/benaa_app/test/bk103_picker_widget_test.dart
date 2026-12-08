@@ -177,8 +177,9 @@ void main() {
     );
     expect(dots, findsNWidgets(2));
     expect(_activeDot(tester), 0);
-    // The painted background of the reference (BK-103_02c).
-    expect(find.byKey(const Key('pickerBackgroundImage')), findsOneWidget);
+    // The welcome background (user choice A, 2026-12-08): no painted
+    // picture of its own.
+    expect(find.byKey(const Key('pickerBackgroundImage')), findsNothing);
     // The title in the heaviest weight of the app font.
     final title = tester.widget<Text>(find.byKey(const Key('pickerTitle')));
     expect(title.style?.fontWeight, BenaaFonts.black);
@@ -519,7 +520,6 @@ void main() {
         screen.size,
         first.left,
         first.right,
-        set: WelcomeWaveSet.picker,
       );
       expect(first.bottom, lessThanOrEqualTo(screen.height - band));
       // Every card title inside its card, off the characters.
@@ -698,7 +698,7 @@ void main() {
       final a = painter().phase;
       await tester.pump(const Duration(seconds: 1));
       expect(painter().phase, isNot(a));
-      expect(painter().set, WelcomeWaveSet.picker);
+      expect(painter().set, WelcomeWaveSet.welcome);
       expect(painter().mirror, isFalse);
 
       await tester.pumpWidget(
@@ -713,7 +713,9 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(painter().phase, b);
       expect(painter().mirror, isTrue);
-      expect(painter().picker, BenaaPickerPalette.lowStimulation);
+      // The welcome waves and colours (user choice A, 2026-12-08).
+      expect(painter().picker, isNull);
+      expect(painter().palette, BenaaWelcomePalette.lowStimulation);
     });
 
     testWidgets('reduce motion: still waves', (tester) async {
@@ -889,8 +891,7 @@ void main() {
           size,
           card.left,
           card.right,
-          set: WelcomeWaveSet.picker,
-        );
+          );
         final dots = tester
             .widgetList<Container>(
               find.descendant(

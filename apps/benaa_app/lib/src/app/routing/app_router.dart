@@ -150,9 +150,9 @@ GoRouter createAppRouter({
       GoRoute(
         name: AppRoute.welcome.id,
         path: AppRoute.welcome.path,
-        pageBuilder: (context, state) => NoTransitionPage<void>(
-          key: state.pageKey,
-          child: WelcomeScreen(
+        pageBuilder: (context, state) => _entryPage(
+          state,
+          WelcomeScreen(
             onGetStarted: () => context.goNamed(AppRoute.picker.id),
           ),
         ),
@@ -160,9 +160,9 @@ GoRouter createAppRouter({
       GoRoute(
         name: AppRoute.picker.id,
         path: AppRoute.picker.path,
-        pageBuilder: (context, state) => NoTransitionPage<void>(
-          key: state.pageKey,
-          child: PickerScreen(
+        pageBuilder: (context, state) => _entryPage(
+          state,
+          PickerScreen(
             onBack: () => context.goNamed(AppRoute.welcome.id),
             onSelected: (area) => switch (area) {
               // Child mode turns phones to landscape (D53).
@@ -304,3 +304,22 @@ class RouteErrorScreen extends StatelessWidget {
     );
   }
 }
+
+/// How long the welcome and the picker take to cross-fade.
+const Duration entryFadeDuration = Duration(milliseconds: 300);
+
+/// Welcome ⇄ picker: a short cross-fade. Logo and background are the same
+/// on both, so only the content seems to change (user 2026-12-08); the
+/// cards of the picker then come in one after the other.
+Page<void> _entryPage(GoRouterState state, Widget child) =>
+    CustomTransitionPage<void>(
+      key: state.pageKey,
+      child: child,
+      transitionDuration: entryFadeDuration,
+      reverseTransitionDuration: entryFadeDuration,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) =>
+          FadeTransition(
+            opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
+            child: child,
+          ),
+    );

@@ -115,7 +115,6 @@ class _SplashScreenState extends State<SplashScreen>
     ]).whenComplete(_start);
     for (final spec in const [
       BenaaIllustrations.welcomePortraitScene,
-      BenaaIllustrations.pickerBackground,
       BenaaIllustrations.pickerCardSkills,
       BenaaIllustrations.pickerCardParent,
       BenaaIllustrations.pickerCardSpecialist,

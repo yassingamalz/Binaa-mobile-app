@@ -5,6 +5,7 @@ import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../common/benaa_logo.dart';
+import '../common/entry_header.dart';
 import '../common/illustrations.dart';
 import '../common/portrait_backdrop.dart';
 import '../welcome/welcome_waves.dart';
@@ -151,16 +152,45 @@ class PickerScreen extends StatefulWidget {
 
   final List<PickerEntry> entries;
 
+  /// How long the cards take to come in.
+  static const Duration entranceDuration = Duration(milliseconds: 900);
+
   @override
   State<PickerScreen> createState() => _PickerScreenState();
 }
 
-class _PickerScreenState extends State<PickerScreen> {
+class _PickerScreenState extends State<PickerScreen>
+    with SingleTickerProviderStateMixin {
   final PageController _pages = PageController();
   int _current = 0;
 
+  /// The cards come in one after the other when the picker opens: logo and
+  /// background stay as on the welcome screen, only the content changes
+  /// (user 2026-12-08). Still with low stimulation or "reduce motion".
+  late final AnimationController _entrance = AnimationController(
+    vsync: this,
+    duration: PickerScreen.entranceDuration,
+  );
+  bool _entranceStarted = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_entranceStarted) return;
+    _entranceStarted = true;
+    final still =
+        MediaQuery.disableAnimationsOf(context) ||
+        !BenaaTokens.of(context).idleAnimations;
+    if (still) {
+      _entrance.value = 1;
+    } else {
+      _entrance.forward();
+    }
+  }
+
   @override
   void dispose() {
+    _entrance.dispose();
     _pages.dispose();
     super.dispose();
   }
@@ -194,7 +224,7 @@ class _PickerScreenState extends State<PickerScreen> {
         backgroundColor: palette.backgroundCenter,
         body: PortraitBackdrop(
           wavesKey: const Key('pickerWaves'),
-          image: BenaaIllustrations.pickerBackground,
+          welcomeLook: true,
           child: LayoutBuilder(
             builder: (context, constraints) {
               final size = constraints.biggest;
@@ -208,6 +238,7 @@ class _PickerScreenState extends State<PickerScreen> {
                 onPageChanged: (i) => setState(() => _current = i),
                 onEnter: (i) => widget.onSelected(widget.entries[i].area),
                 onShow: _show,
+                entrance: _entrance,
               );
               return size.width > size.height
                   ? _LandscapeLayout(args)
@@ -230,6 +261,7 @@ class _LayoutArgs {
     required this.onPageChanged,
     required this.onEnter,
     required this.onShow,
+    required this.entrance,
   });
 
   final Size size;
@@ -246,6 +278,9 @@ class _LayoutArgs {
 
   /// Shows a page.
   final ValueChanged<int> onShow;
+
+  /// Entrance of the cards (0 = not yet in, 1 = in place).
+  final Animation<double> entrance;
 }
 
 /// Sizes of the reference (BK-103_02, 941 × 1672 px) × one scale [s]
@@ -260,19 +295,21 @@ class _LayoutArgs {
 /// titles about 70 px); dots 402–537 × 1396–1428 (current 33, others 27,
 /// 54.5 apart).
 class _Metrics {
-  const _Metrics(this.s, {this.logoGrow = 1});
+  const _Metrics(this.s, {this.logo, this.gapBelowLogo});
 
   final double s;
 
-  /// Extra growth of the logo alone (tall phones where the title cannot
-  /// grow without a new line break; R6).
-  final double logoGrow;
+  /// Portrait: logo height and the gap under it, the same as on the
+  /// welcome screen ([EntryHeader], user choice A 2026-12-08); null = from
+  /// [s] (landscape).
+  final double? logo;
+  final double? gapBelowLogo;
 
   static const double referenceWidth = 941;
   static const double referenceHeight = 1672;
 
-  double get logoHeight => 240 * s * 1.35 * logoGrow;
-  double get afterLogo => 6 * s;
+  double get logoHeight => logo ?? 240 * s * 1.35;
+  double get afterLogo => gapBelowLogo ?? 6 * s;
   double get titleSize => 68.3 * s * 1.12;
   double get afterTitle => 2 * s;
   double get subtitleSize => 35.9 * s * 1.05;
@@ -341,13 +378,7 @@ double _logoTop(BuildContext context, Size size, _Metrics m) {
   final left = (size.width - logoWidth) / 2;
   return math.max(
     padding.top + BenaaSpacing.xxs,
-    WelcomeWaves.cornerDepth(
-          size,
-          left,
-          left + logoWidth,
-          set: WelcomeWaveSet.picker,
-        ) +
-        BenaaSpacing.xs,
+    WelcomeWaves.cornerDepth(size, left, left + logoWidth) + BenaaSpacing.xs,
   );
 }
 
@@ -452,7 +483,6 @@ class _PortraitLayout extends StatelessWidget {
             size,
             (size.width - maxCard) / 2,
             (size.width + maxCard) / 2,
-            set: WelcomeWaveSet.picker,
           ) +
           BenaaSpacing.xxs,
     );
@@ -460,8 +490,13 @@ class _PortraitLayout extends StatelessWidget {
     const perWidth =
         pickerCardsPerPage / pickerCardAspect +
         (pickerCardsPerPage - 1) * _cardGapShare;
+    // The logo at the size and place it has on the welcome screen.
+    final logo = EntryHeader.logoHeight(size, padding);
+    final gapBelowLogo = EntryHeader.gapBelowLogo(size, padding);
+    _Metrics metrics(double s) =>
+        _Metrics(s, logo: logo, gapBelowLogo: gapBelowLogo);
     _PortraitPlan plan(_Metrics m) {
-      final top = _logoTop(context, size, m);
+      final top = EntryHeader.logoTop(size, padding);
       final available = size.height - top - bottom;
       final header = _Top.heightOf(context, m, width);
       // Base gaps: subtitle | cards | dots | bottom.
@@ -519,7 +554,7 @@ class _PortraitLayout extends StatelessWidget {
       );
     }
 
-    var p = plan(_Metrics(s));
+    var p = plan(metrics(s));
     // Still height left (cards and gaps at their largest): the header
     // (logo, title, subtitle) grows with it, up to 25 %, so no band opens
     // at the top or bottom (R6).
@@ -541,31 +576,25 @@ class _PortraitLayout extends StatelessWidget {
     for (var i = 0; i < 4 && p.fits && p.free > 1; i++) {
       var grow = math.min(1 + p.free / p.header, 1.25 * s / p.m.s);
       if (grow <= 1.001) break;
-      var bigger = plan(_Metrics(p.m.s * grow));
+      var bigger = plan(metrics(p.m.s * grow));
       while (grow > 1.002 && (!bigger.fits || titleLines(bigger.m) > lines)) {
         grow = 1 + (grow - 1) / 2;
-        bigger = plan(_Metrics(p.m.s * grow));
+        bigger = plan(metrics(p.m.s * grow));
       }
       if (grow <= 1.002) break;
       p = bigger;
     }
-    // Then the logo alone (up to 20 % more).
-    for (var i = 0; i < 4 && p.fits && p.free > 1; i++) {
-      final logo = p.m.logoHeight;
-      var grow = math.min(1 + p.free / logo, 1.2 / p.m.logoGrow);
-      if (grow <= 1.001) break;
-      var bigger = plan(_Metrics(p.m.s, logoGrow: p.m.logoGrow * grow));
-      while (grow > 1.002 && !bigger.fits) {
-        grow = 1 + (grow - 1) / 2;
-        bigger = plan(_Metrics(p.m.s, logoGrow: p.m.logoGrow * grow));
+    // Still left (tall screens): spread under the header – above the
+    // cards, above the dots and under them – so the logo stays where it is
+    // on the welcome screen.
+    if (p.fits && p.free > 0.5) {
+      for (var i = 0; i < p.gaps.length; i++) {
+        p.gaps[i] += p.free / p.gaps.length;
       }
-      if (grow <= 1.002) break;
-      p = bigger;
     }
     final m = p.m;
     final top = p.top;
     final gaps = p.gaps;
-    final fits = p.fits;
     final cardWidth = p.cardWidth;
     final cardHeight = cardWidth / pickerCardAspect;
     final cardGap = cardWidth * _cardGapShare;
@@ -588,6 +617,7 @@ class _PortraitLayout extends StatelessWidget {
             // Screen readers can move to the next page.
             allowImplicitScrolling: true,
             itemBuilder: (context, p) => _CardPage(
+              entrance: a.entrance,
               key: Key('pickerPage_$p'),
               page: p,
               entries: pages[p],
@@ -625,7 +655,8 @@ class _PortraitLayout extends StatelessWidget {
               minWidth: constraints.maxWidth,
             ),
             child: Align(
-              alignment: fits ? Alignment.center : Alignment.topCenter,
+              // The logo at the top, as on the welcome screen.
+              alignment: Alignment.topCenter,
               child: column,
             ),
           ),
@@ -648,8 +679,10 @@ class _CardPage extends StatelessWidget {
     required this.cardHeight,
     required this.gap,
     required this.onEnter,
+    required this.entrance,
   });
 
+  final Animation<double> entrance;
   final int page;
   final List<PickerEntry> entries;
 
@@ -671,12 +704,17 @@ class _CardPage extends StatelessWidget {
           for (var i = 0; i < pickerCardsPerPage; i++) ...[
             if (i > 0) SizedBox(height: gap),
             if (i < entries.length)
-              PickerCard(
-                entry: entries[i],
-                width: cardWidth,
-                height: cardHeight,
-                mirror: mirror,
-                onTap: () => onEnter(firstIndex + i),
+              _CardEntrance(
+                animation: entrance,
+                order: i,
+                count: pickerCardsPerPage,
+                child: PickerCard(
+                  entry: entries[i],
+                  width: cardWidth,
+                  height: cardHeight,
+                  mirror: mirror,
+                  onTap: () => onEnter(firstIndex + i),
+                ),
               )
             else
               SizedBox(
@@ -710,12 +748,7 @@ class _LandscapeLayout extends StatelessWidget {
     final left = (size.width - contentWidth) / 2;
     final bottom = math.max(
       padding.bottom,
-      WelcomeWaves.bandHeight(
-            size,
-            left,
-            left + contentWidth,
-            set: WelcomeWaveSet.picker,
-          ) +
+      WelcomeWaves.bandHeight(size, left, left + contentWidth) +
           BenaaSpacing.sm,
     );
     // The header takes about a third of the height.
@@ -746,12 +779,17 @@ class _LandscapeLayout extends StatelessWidget {
           children: [
             for (var i = 0; i < count; i++) ...[
               if (i > 0) const SizedBox(width: gap),
-              PickerCard(
-                entry: a.entries[i],
-                width: cardWidth,
-                height: cardHeight,
-                mirror: mirror,
-                onTap: () => a.onEnter(i),
+              _CardEntrance(
+                animation: a.entrance,
+                order: i,
+                count: count,
+                child: PickerCard(
+                  entry: a.entries[i],
+                  width: cardWidth,
+                  height: cardHeight,
+                  mirror: mirror,
+                  onTap: () => a.onEnter(i),
+                ),
               ),
             ],
           ],
@@ -1320,4 +1358,49 @@ class _UnderlinePainter extends CustomPainter {
   @override
   bool shouldRepaint(_UnderlinePainter oldDelegate) =>
       oldDelegate.color != color || oldDelegate.strokeWidth != strokeWidth;
+}
+
+/// A card coming in: it rises a little and fades in, after the cards
+/// before it ([order] of [count]).
+class _CardEntrance extends StatelessWidget {
+  const _CardEntrance({
+    required this.animation,
+    required this.order,
+    required this.count,
+    required this.child,
+  });
+
+  final Animation<double> animation;
+  final int order;
+  final int count;
+  final Widget child;
+
+  /// How far a card rises while it comes in.
+  static const double rise = 48;
+
+  @override
+  Widget build(BuildContext context) {
+    // Each card takes 60 % of the time; the starts are spread over the rest.
+    const share = 0.6;
+    final start = count < 2 ? 0.0 : (1 - share) * order / (count - 1);
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Interval(start, start + share, curve: Curves.easeOutCubic),
+    );
+    return AnimatedBuilder(
+      animation: curved,
+      child: child,
+      builder: (context, child) {
+        final t = curved.value;
+        if (t >= 1) return child!;
+        return Opacity(
+          opacity: t,
+          child: Transform.translate(
+            offset: Offset(0, (1 - t) * rise),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
 }

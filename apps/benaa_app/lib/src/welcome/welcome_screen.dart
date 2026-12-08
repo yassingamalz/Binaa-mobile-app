@@ -6,12 +6,14 @@ import 'package:flutter/rendering.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../common/benaa_logo.dart';
+import '../common/entry_header.dart';
 import '../common/feedback.dart';
 import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
 import '../common/language_switch.dart';
 import '../common/orientation_lock.dart';
 import '../common/secondary_button.dart';
+import 'welcome_background.dart';
 import 'welcome_waves.dart';
 
 /// Welcome screen A02 (BK-103, reference BK-103_01 in portrait).
@@ -63,7 +65,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
         BenaaTokens.of(context).idleAnimations &&
         !MediaQuery.disableAnimationsOf(context);
     if (moving && !_waves.isAnimating) {
-      _waves.repeat();
+      WelcomeWaves.repeatShared(_waves);
     } else if (!moving && _waves.isAnimating) {
       _waves
         ..stop()
@@ -97,7 +99,6 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   Widget build(BuildContext context) {
     final tokens = BenaaTokens.of(context);
     final palette = BenaaWelcomePalette.of(tokens);
-    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Scaffold(
       key: const Key('welcomeScreen'),
       backgroundColor: palette.backgroundCenter,
@@ -112,37 +113,9 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           return Stack(
             fit: StackFit.expand,
             children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  // Lilac on the corner-wave side, blush in the middle.
-                  gradient: LinearGradient(
-                    begin: rtl ? Alignment.centerLeft : Alignment.centerRight,
-                    end: rtl ? Alignment.centerRight : Alignment.centerLeft,
-                    colors: [
-                      palette.backgroundEdge,
-                      palette.backgroundCenter,
-                      palette.backgroundCenter,
-                      palette.backgroundEdgeOpposite,
-                    ],
-                    stops: const [0, 0.35, 0.7, 1],
-                  ),
-                ),
-              ),
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: AnimatedBuilder(
-                    animation: _waves,
-                    builder: (context, _) => CustomPaint(
-                      key: const Key('welcomeWaves'),
-                      painter: WelcomeWavesPainter(
-                        palette: palette,
-                        phase: _waves.value * 2 * math.pi,
-                        mirror: !rtl,
-                        outlineWidth: tokens.outlineWidth,
-                      ),
-                    ),
-                  ),
-                ),
+              WelcomeBackground(
+                waves: _waves,
+                wavesKey: const Key('welcomeWaves'),
               ),
               if (size.width > size.height)
                 _LandscapeLayout(size: size, actions: actions)
@@ -175,12 +148,18 @@ class _Actions {
 /// bigger labels – and the free height is shared out between the groups
 /// ([_PortraitPlan]).
 class _Metrics {
-  const _Metrics(this.s) : _portrait = false;
+  const _Metrics(this.s) : _portrait = false, logo = null, gapBelowLogo = null;
 
-  const _Metrics.portrait(this.s) : _portrait = true;
+  const _Metrics.portrait(this.s, {this.logo, this.gapBelowLogo})
+    : _portrait = true;
 
   final double s;
   final bool _portrait;
+
+  /// Portrait: logo height and the gap under it, shared with the picker
+  /// ([EntryHeader]); null = from [s].
+  final double? logo;
+  final double? gapBelowLogo;
 
   /// Width of the reference.
   static const double referenceWidth = 864;
@@ -201,12 +180,13 @@ class _Metrics {
 
   double get topGap => 24 * s;
   double get logoTop => 35 * s;
-  double get logoHeight => math.max(267 * s * _grow(1.28), 96);
+  double get logoHeight => logo ?? math.max(267 * s * _grow(1.28), 96);
 
   /// Between the logo and the centre line. Portrait: a clear gap so the
   /// wordmark never touches the text (phone test 2026-12-08).
-  double get afterLogo =>
-      _portrait ? math.max(22 * s, BenaaSpacing.sm + BenaaSpacing.xs) : 13 * s;
+  double get afterLogo => _portrait
+      ? gapBelowLogo ?? math.max(22 * s, BenaaSpacing.sm + BenaaSpacing.xs)
+      : 13 * s;
   double get centerLineSize => 34 * s * _grow(1.18);
   double get afterCenterLine => 14 * s;
   // Tagline: 30 px in the reference scale (its glyphs measure 34 px);
@@ -368,6 +348,14 @@ class _PortraitPlan {
       }
       free -= given;
     }
+    // 3. Still left (tall screens): to the gaps under the logo by the same
+    //    weights, so the logo stays where it is on the picker.
+    if (free > 0.5) {
+      final total = weights.skip(1).fold(0.0, (a, w) => a + w);
+      for (var i = 1; i < gaps.length; i++) {
+        gaps[i] += free * weights[i] / total;
+      }
+    }
     return _PortraitPlan(
       m: m,
       sceneTop: _SceneBlock.sceneTopFor(m, textBlock, sceneHeight),
@@ -434,16 +422,15 @@ class _PortraitLayout extends StatelessWidget {
       // in small steps until they do (phones keep the width scale and scroll
       // only with very large text).
       for (var step = 0; step < 8; step++) {
-        m = _Metrics.portrait(s);
-        contentWidth = math.min(width, _Metrics.referenceWidth * s * 1.1);
-        final logoWidth = m.logoHeight * benaaLogoAspectRatio;
-        final logoLeft = (size.width - logoWidth) / 2;
-        // The logo just under the status bar, clear of the corner wave.
-        top = math.max(
-          padding.top + BenaaSpacing.xxs,
-          WelcomeWaves.cornerDepth(size, logoLeft, logoLeft + logoWidth) +
-              BenaaSpacing.xs,
+        // The logo keeps the size and place it has on the picker
+        // ([EntryHeader]), whatever the text scale.
+        m = _Metrics.portrait(
+          s,
+          logo: EntryHeader.logoHeight(size, padding),
+          gapBelowLogo: EntryHeader.gapBelowLogo(size, padding),
         );
+        contentWidth = math.min(width, _Metrics.referenceWidth * s * 1.1);
+        top = EntryHeader.logoTop(size, padding);
         buttonWidth = math.min(m.buttonWidth, contentWidth - 2 * 16);
         final buttonLeft = (size.width - buttonWidth) / 2;
         bottom = math.max(
@@ -517,9 +504,9 @@ class _PortraitLayout extends StatelessWidget {
               minHeight: constraints.maxHeight,
               minWidth: constraints.maxWidth,
             ),
-            // Groups that fit: what the plan left over is split above the
-            // logo and under the buttons.
-            child: Align(alignment: Alignment.center, child: column),
+            // The logo at the top, where it is on the picker; the plan
+            // spreads what is left over under it.
+            child: Align(alignment: Alignment.topCenter, child: column),
           ),
         ),
       ),

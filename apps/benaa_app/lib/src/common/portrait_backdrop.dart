@@ -4,6 +4,7 @@ import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../welcome/welcome_background.dart';
 import '../welcome/welcome_waves.dart';
 import 'illustrations.dart';
 import 'orientation_lock.dart';
@@ -25,7 +26,13 @@ class PortraitBackdrop extends StatefulWidget {
     required this.wavesKey,
     required this.child,
     this.image,
+    this.welcomeLook = false,
   });
+
+  /// True: the welcome background ([WelcomeBackground]) instead of [image]
+  /// and the picker waves – the picker looks like the welcome screen, so
+  /// only the content changes between them (user choice A, 2026-12-08).
+  final bool welcomeLook;
 
   /// Painted background under the waves (standard and low-stimulation
   /// mode); null = the gradient of the palette.
@@ -60,7 +67,7 @@ class _PortraitBackdropState extends State<PortraitBackdrop>
         BenaaTokens.of(context).idleAnimations &&
         !MediaQuery.disableAnimationsOf(context);
     if (moving && !_waves.isAnimating) {
-      _waves.repeat();
+      WelcomeWaves.repeatShared(_waves);
     } else if (!moving && _waves.isAnimating) {
       _waves
         ..stop()
@@ -81,6 +88,15 @@ class _PortraitBackdropState extends State<PortraitBackdrop>
     final tokens = BenaaTokens.of(context);
     final palette = BenaaPickerPalette.of(tokens);
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    if (widget.welcomeLook) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          WelcomeBackground(waves: _waves, wavesKey: widget.wavesKey),
+          widget.child,
+        ],
+      );
+    }
     final image = widget.image;
     final showImage =
         image != null && tokens.mode != BenaaThemeMode.highContrast;

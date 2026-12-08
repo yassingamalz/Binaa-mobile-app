@@ -127,6 +127,30 @@ abstract final class WelcomeWaves {
   /// One slow ripple cycle (well below [BenaaMotion.maxLoopsPerSecond]).
   static const Duration period = Duration(seconds: 6);
 
+  static double _phase = 0;
+  static final Expando<bool> _tracked = Expando<bool>();
+
+  /// Where the wave cycle is now (0..1), shared by the screens that show
+  /// the waves (welcome, picker): the next screen goes on from here, so the
+  /// waves do not jump when it opens (user choice A, 2026-12-08).
+  static double get phase => _phase;
+
+  /// Starts [controller] (duration [period]) from the shared [phase] and
+  /// keeps the shared phase up to date while it runs.
+  static void repeatShared(AnimationController controller) {
+    if (_tracked[controller] != true) {
+      _tracked[controller] = true;
+      controller.addListener(() => _phase = controller.value);
+    }
+    controller
+      ..value = _phase
+      ..repeat();
+  }
+
+  /// Back to the start of the cycle (tests start from the same picture).
+  @visibleForTesting
+  static void resetPhase() => _phase = 0;
+
   /// The edges, back to front (traced on BK-103_01b).
   static const List<WelcomeWaveEdge> edges = [
     WelcomeWaveEdge(
