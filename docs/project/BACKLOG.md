@@ -1282,7 +1282,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D8, D53, BK-108, D63, D64
 
 ### BK-110 – Boy / girl choice before Skill Building
-- Phase: P2 · Batch: TBD · Status: Blocked – waiting for assets (AR-018 girl, AR-019 screen reference); D66 decided 2026-12-08 (C)
+- Phase: P2 · Batch: TBD · Status: In progress (scope D70, 2026-12-09); D66 decided 2026-12-08 (C)
 - Visual: yes
 - Labels: type:feature, area:entry, area:child, lang:ar, lang:en
 - Story: As a child, I want the app to speak to me as a boy or as a girl, so that the voice feels like it is talking to me.
