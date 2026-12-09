@@ -177,7 +177,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 > AR-018 – AR-027 (proposed 2026-12-08, review page «Binaa – screens and pictures to generate»): order of need 1–12 together with AR-010/011. AR-018 – AR-020 are needed now (BK-110, BK-101); AR-021 – AR-027 are for later screens (C03–C09). Status stays Proposed until the user ticks «will generate / later / skip».
 
 ### AR-018 – Girl character matching the boy – 3 poses + avatar
-- For: BK-110 (boy/girl choice), later every child screen · Status: Received (2026-12-08) – needs cleanup: avatar 1254² RGBA OK; the 3 poses are 1024 × 1536 with a glow halo and no fully opaque alpha (design/references/BK-110/AR-018_*_as_delivered.png). Either cleaned in code or generated again
+- For: BK-110 (boy/girl choice), later every child screen · Status: Integrated (2026-12-09) – cleaned by tool/assets/clean_ar018.py (halo removed, opaque, 1024² framed like boy_*.png) into apps/benaa_app/assets/illustrations/characters/girl_*.png; delivered files kept in design/references/BK-110/; before/after in design/explorations/2026-12-09_bk110_girl_cleanup/. (Received 2026-12-08: avatar 1254² RGBA; the 3 poses 1024 × 1536 with a glow halo and no fully opaque alpha.)
 - Files needed: girl_wave.png (waving hello); girl_cheer.png (fist raised, happy); girl_point.png (pointing to the side, excited); girl_avatar.png (head and shoulders, smiling)
 - Format: PNG, transparent background, 1024 × 1024, centred, 10 % padding
 - Destination: apps/benaa_app/assets/illustrations/characters/
@@ -195,7 +195,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: Same family and proportions as boy_*.png; same face/hair/clothes in every pose; readable at 128 px. Hair and clothes are my proposal – change them in your note.
 
 ### AR-019 – Boy / girl choice screen (A-GENDER) reference, portrait
-- For: BK-110 – only if D66 is A or C · Status: Received (2026-12-08) – BK-110_01 and 01b without text. Note: the boy there has eyelashes and does not look like boy_wave (AR-004); the app uses the AR-004 boy
+- For: BK-110 – only if D66 is A or C · Status: Integrated (2026-12-09) – layout and scene colours from BK-110_01/01b; the scene is drawn in Flutter (D70), not cropped. Note: the boy there has eyelashes and does not look like boy_wave (AR-004); the app uses the AR-004 boy
 - Files needed: BK-110_01_gender_choice_reference.png; BK-110_01b_gender_choice_no_text.png (I crop the two card pictures from it)
 - Format: PNG or JPG, portrait 9:19.5
 - Destination: design/references/BK-110/

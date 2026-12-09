@@ -1282,16 +1282,19 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D8, D53, BK-108, D63, D64
 
 ### BK-110 – Boy / girl choice before Skill Building
-- Phase: P2 · Batch: TBD · Status: In progress (scope D70, 2026-12-09); D66 decided 2026-12-08 (C)
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (screenshots, voice «يا بطلة» by ear, check on the phone with the APK) – scope D70 (2026-12-09); D66 decided 2026-12-08 (C)
 - Visual: yes
 - Labels: type:feature, area:entry, area:child, lang:ar, lang:en
 - Story: As a child, I want the app to speak to me as a boy or as a girl, so that the voice feels like it is talking to me.
 - Origin: user 2026-12-08 (original message): "Magari anche possiamo mettere un selettore di ragazzo o ragazza anche quando hai fatto andiamo a giocare, si fa 2 moduli tipo ragazza o ragazzo, così si hanno poi quando gli chiede di girare il telefono 2 noti diversi. Metterlo come placeholder per il momento e mettere anche nel backlog"
 - Acceptance criteria (D66 C, user 2026-12-08: "C: cards now, profile later (Recommended)"):
-  - [ ] After «تنمية المهارات» two cards «ولد / Boy» and «بنت / Girl» (text from ARB, pictures from AR-019), remembered on the device; later the value comes from the child profile
-  - [ ] The choice picks the spoken sentence: Arabic «يا بطل» / «يا بطلة» (second Arabic clip, same voice Laomedeia); English unchanged
-  - [ ] Stored only on the device until the child profile exists (no child data in logs, CLAUDE.md section 10)
-  - [ ] Goldens ar/en on the device matrix; screenshots approved; check on the phone
+  - [x] After «تنمية المهارات» two cards «ولد / Boy» and «بنت / Girl» (text from ARB; layout from AR-019, characters AR-004 boy and AR-018 girl, scene drawn in Flutter per D70), remembered on the device; later the value comes from the child profile
+  - [x] Shown each time, the last choice marked (purple frame, tick badge, "selected" for screen readers) – D70 "Every time, last marked"
+  - [x] The choice picks the spoken sentence: Arabic «يا بطل» / «يا بطلة» (second Arabic clip, same voice Laomedeia, checked by transcription); on-screen Arabic «أدِر / أديري الهاتف لنبدأ اللعب» (D70 "Text and voice"); English unchanged
+  - [x] Stored only on the device (shared_preferences, key benaa.child_gender) until the child profile exists; never logged (CLAUDE.md section 10)
+  - [x] Goldens ar/en on the device matrix (24) and widget/layout tests (32)
+  - [ ] Screenshots approved by the user; voice approved by ear; check on the phone (APK)
+- Implementation notes (2026-12-09): the picker layout is shared (`EntryCardsScreen`), so logo, back button and title sit where they are on the picker (D62); picker goldens unchanged. Back from A-ROTATE now returns to the choice. New dependency `shared_preferences` (BSD-3, flutter.dev, local only). Sheets: design/explorations/2026-12-09_bk110_choice/.
 - Depends on: D66, BK-109, D7
 
 ### BK-111 – Same sizes on every phone, larger set on tablets (D61 C)
