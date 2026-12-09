@@ -1320,3 +1320,17 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] flutter analyze and all tests pass; CI guards updated
 - Depends on: D60, BK-107
 
+
+### BK-113 – Same style as the references in the whole app (D69)
+- Phase: P0 · Batch: TBD · Status: In progress (2026-12-09)
+- Visual: yes
+- Labels: phase:0, type:feature, area:design, area:child, area:shared, lang:ar, lang:en
+- Story: As a child and a parent, I want every screen to look like the approved references, so that the app feels like one product.
+- Origin: user 2026-12-09 (verbatim): "Fonts and icons and spaces should also be, and sizes should be also like the reference. This is for the whole application, at least for giving the same style." Answers: D69.
+- Acceptance criteria:
+  - [ ] Tokens: Cairo 800 (ExtraBold) bundled; titles, greetings, rail labels, tile names and buttons use it; body text stays lighter
+  - [ ] Rail D68 B with icons and labels sized like the reference; simple purple icons with the reference shapes (grid for skills, gift for rewards)
+  - [ ] Every screen with a reference (splash, welcome, picker, C01, C02, coming soon) checked against it for font, icon size, spacing and sizes; differences fixed or listed
+  - [ ] Layout checks pass on the 5 devices, ar/en, low-stimulation, high-contrast, text scale; goldens updated; reference vs app sheets
+  - [ ] APK; user approval
+- Depends on: D69, D68, D61

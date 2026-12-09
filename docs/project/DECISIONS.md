@@ -692,3 +692,13 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Date decided: 2026-12-08
 - Impact: BK-099, BK-101, C03–C09
 
+
+### D69 – Same style as the references in the whole app (fonts, icons, spacing, sizes)
+- Status: Decided
+- Origin: user 2026-12-09 (verbatim): "Fonts and icons and spaces should also be, and sizes should be also like the reference. This is for the whole application, at least for giving the same style."
+- Question: How to match the references app-wide: font weight, rail, icons, scope and order. Sheets: design/explorations/2026-12-09_style_match/ (the reference font is Cairo, about weight 800).
+- Options: font Cairo 800 / 900 / keep 700; rail B bigger like the reference / switch to the C02 pills; icons purple bigger / coloured 3D; scope tokens first then all screens / after BK-110.
+- Claude recommendation [Suggestion]: Cairo 800; B bigger; purple bigger; tokens first, then all screens.
+- User decision (2026-12-09, interactive questions, word for word): font "Cairo 800 (Recommended)"; rail "B, bigger like ref (Recommended)"; icons "Purple, bigger (Recommended)"; scope "Tokens first, then all (Recommended)".
+- Date decided: 2026-12-09
+- Impact: BK-113 (before BK-110); design system tokens; splash, welcome, picker, C01, C02, coming soon; D68 stays B

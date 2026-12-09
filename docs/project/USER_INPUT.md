@@ -80,3 +80,9 @@ Written into: BK-099, LESSONS_LEARNED L26, CHANGELOG.
 ## 2026-12-09 – BK-099 / BK-101 approval, AR-020
 > Answers: BK-099 "Not tested yet" · AR-020 "Close AR-020 (Recommended)" · BK-101 "Not tested yet"
 Written into: BACKLOG BK-099, BK-101; ASSET_REQUESTS AR-020.
+
+## 2026-12-09 – Same style as the references everywhere
+> Fonts and icons and spaces should also be, and sizes should be also like the reference.
+> This is for the whole application, at least for giving the same style.
+> Answers: font "Cairo 800 (Recommended)" · rail "B, bigger like ref (Recommended)" · icons "Purple, bigger (Recommended)" · scope "Tokens first, then all (Recommended)"
+Written into: D69, BK-113.
