@@ -1,5 +1,11 @@
 # Changelog
 
+## BK-113 – Same style as the references (D69) – 2026-12-09
+- Cairo 800 (ExtraBold) added and used for titles, greetings, rail labels, tile names and buttons (user: "Cairo 800").
+- Rail B bigger like the reference: icons 34·f, labels 15·f (14·f on phones), shapes of the references (grid, rising bars, filled gift).
+- Coming-soon page on phones sized like the reference; C02 world icons a little larger.
+- All goldens updated; flutter analyze clean, 707 app tests and 63 design-system tests pass. Reference vs app sheets in design/explorations/2026-12-09_style_match/.
+
 ## BK-101 – Coming-soon page in the C01 family (2026-12-09)
 - Header = C01 greeting (avatar with lilac ring, «أهلًا يا بطل»); the journey bar is gone.
 - The word on the sign of the coming-soon picture was painted out (new file coming_soon_scene_blank.png, the delivered file is kept); «قريبًا» / "Soon" is written on it from the new ARB key comingSoonSign, so English no longer shows the Arabic word.
