@@ -55,7 +55,7 @@ class ChildHomeScreen extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _Greeting(profile: shown, m: m),
+                  ChildGreeting(profile: shown, m: m),
                   SizedBox(height: m.gapHeader),
                   SizedBox(
                     height: m.cardHeight,
@@ -133,11 +133,21 @@ class HomeSizes {
   double get counterGap => 16 * f;
 }
 
-class _Greeting extends StatelessWidget {
-  const _Greeting({required this.profile, required this.m});
+/// Avatar with the lilac ring and «أهلًا يا بطل» (C01, reference
+/// BK-099_01); also the header of the coming-soon page (BK-101).
+class ChildGreeting extends StatelessWidget {
+  const ChildGreeting({
+    super.key,
+    required this.profile,
+    required this.m,
+    this.startPadding,
+  });
 
   final DemoChildProfile profile;
   final HomeSizes m;
+
+  /// Space before the avatar; the card padding of C01 when null.
+  final double? startPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -145,7 +155,7 @@ class _Greeting extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final highContrast = tokens.mode == BenaaThemeMode.highContrast;
     return Padding(
-      padding: EdgeInsetsDirectional.only(start: m.cardPadding),
+      padding: EdgeInsetsDirectional.only(start: startPadding ?? m.cardPadding),
       child: Row(
         children: [
           Container(

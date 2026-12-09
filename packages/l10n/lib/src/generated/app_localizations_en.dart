@@ -390,4 +390,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String skillsWorldDiscover(String gender) {
     return 'Discover the skills and practise them';
   }
+
+  @override
+  String get comingSoonSign => 'Soon';
 }

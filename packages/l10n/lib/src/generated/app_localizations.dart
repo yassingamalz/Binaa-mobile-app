@@ -702,6 +702,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{gender, select, female{اكتشفي المهارات وتدرّبي عليها} other{اكتشف المهارات وتدرّب عليها}}'**
   String skillsWorldDiscover(String gender);
+
+  /// Word written on the wooden sign of the coming-soon picture (BK-101). Short: one word.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريبًا'**
+  String get comingSoonSign;
 }
 
 class _AppLocalizationsDelegate

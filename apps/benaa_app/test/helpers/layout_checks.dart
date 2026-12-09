@@ -86,6 +86,7 @@ class _Front {
     this.object, {
     this.text = false,
     this.strict = false,
+    this.onPicture = false,
   });
 
   final String name;
@@ -93,6 +94,9 @@ class _Front {
   final RenderObject object;
   final bool text;
   final bool strict;
+
+  /// Text written on a picture (inside a widget keyed `onPicture_*`).
+  final bool onPicture;
 }
 
 /// Whether [object] sits on an opaque surface (card, tile, rail, button)
@@ -395,8 +399,23 @@ List<String> layoutProblems(WidgetTester tester) {
   // Elements that decorations must not cover: texts, icon glyphs and the
   // foreground boxes. The language switch is checked against background
   // decorations too, whatever is under it.
+  final pictures = <RenderObject>{
+    for (final element
+        in find
+            .byWidgetPredicate((w) => _keyName(w.key).startsWith('onPicture_'))
+            .evaluate())
+      if (element.renderObject case final RenderObject o) o,
+  };
+  bool onPicture(RenderObject object) {
+    for (RenderObject? o = object; o != null; o = o.parent) {
+      if (pictures.contains(o)) return true;
+    }
+    return false;
+  }
+
   final front = <_Front>[
-    for (final (t, p) in texts) _Front(t.name, t.rect, p, text: true),
+    for (final (t, p) in texts)
+      _Front(t.name, t.rect, p, text: true, onPicture: onPicture(p)),
   ];
   for (final key in foregroundKeys) {
     for (final element in find.byKey(Key(key)).evaluate()) {
@@ -414,6 +433,7 @@ List<String> layoutProblems(WidgetTester tester) {
     if (shown.width <= _tolerance || shown.height <= _tolerance) continue;
     for (final o in obstacles) {
       if (o.textsOnly && !f.text) continue;
+      if (f.onPicture && o.path == null) continue;
       if (o.background &&
           !f.strict &&
           (!f.text || _onSurface(f.object, o.object))) {

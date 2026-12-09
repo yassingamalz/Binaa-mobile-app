@@ -96,14 +96,19 @@ void main() {
     expect(find.text('Look forward to fun updates soon'), findsOneWidget);
     expect(find.text('Back to home'), findsOneWidget);
     expect(find.text('Explore current activities'), findsOneWidget);
-    expect(find.text('Stage 2 of my journey'), findsOneWidget);
+    // Header: the greeting of the child home (C01), no journey bar.
     expect(find.byKey(const Key('comingSoonHeader')), findsOneWidget);
+    expect(find.text('Hello, hero'), findsOneWidget);
+    expect(find.byKey(const Key('childAvatar')), findsOneWidget);
+    expect(find.text('Stage 2 of my journey'), findsNothing);
+    // The sign of the picture carries the word of the language shown.
+    expect(find.text('Soon'), findsOneWidget);
     for (final text in tester.widgetList<Text>(find.byType(Text))) {
       final data = text.data ?? text.textSpan?.toPlainText() ?? '';
       expect(data.contains('%'), isFalse, reason: data);
     }
-    // The delivered scene and laurels; the scene is never mirrored (its
-    // sign carries Arabic text).
+    // The delivered scene (sign painted out) and laurels; the scene is
+    // never mirrored (the flag carries the Benaa logo).
     expect(find.byType(IllustrationPlaceholder), findsNothing);
     final assets = tester
         .widgetList<Image>(find.byType(Image))
@@ -113,7 +118,7 @@ void main() {
         .toSet();
     expect(
       assets,
-      contains('assets/illustrations/scenes/coming_soon_scene.png'),
+      contains('assets/illustrations/scenes/coming_soon_scene_blank.png'),
     );
     expect(assets, contains('assets/illustrations/decor/laurel_left.png'));
     expect(assets, contains('assets/illustrations/decor/laurel_right.png'));

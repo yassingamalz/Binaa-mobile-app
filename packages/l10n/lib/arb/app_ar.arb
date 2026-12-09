@@ -484,5 +484,9 @@
         "type": "String"
       }
     }
+  },
+  "comingSoonSign": "قريبًا",
+  "@comingSoonSign": {
+    "description": "Word written on the wooden sign of the coming-soon picture (BK-101). Short: one word."
   }
 }

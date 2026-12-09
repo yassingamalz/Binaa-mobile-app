@@ -10,6 +10,7 @@ import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
 import '../common/secondary_button.dart';
 import '../demo/demo_child_profile.dart';
+import 'child_home_screen.dart';
 import 'child_widgets.dart';
 
 /// C-COMING – the one generic "coming soon" page of child mode (BK-101,
@@ -53,10 +54,12 @@ class ComingSoonScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final DemoChildProfile shown = profile ?? ref.watch(currentChildProvider);
+    final f = HomeSizes.factor(MediaQuery.sizeOf(context));
     return LayoutBuilder(
       key: const Key('comingSoonScreen'),
       builder: (context, constraints) {
         final m = _Metrics(constraints.biggest, compact: compact);
+        final home = HomeSizes(f, constraints.biggest, compact: compact);
         return Padding(
           padding: EdgeInsets.fromLTRB(
             m.padSide,
@@ -67,9 +70,15 @@ class ComingSoonScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // The greeting of the child home (C01), same sizes (D61).
               Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: _HeaderPill(profile: shown, m: m),
+                child: ChildGreeting(
+                  key: const Key('comingSoonHeader'),
+                  profile: shown,
+                  m: home,
+                  startPadding: 0,
+                ),
               ),
               SizedBox(height: m.gapHeaderCard),
               Expanded(
@@ -161,9 +170,6 @@ class _Metrics {
   /// Tablets: room for the front wave of the shell (as on the child home).
   double get padBottom => compact ? BenaaSpacing.sm : 28 * scale + extra * 0.16;
 
-  double get avatar => compact ? 56 : 92 * scale;
-  double get headerWidth =>
-      compact ? math.min(360, size.width * 0.62) : 430 * scale;
   double get gapHeaderCard =>
       compact ? BenaaSpacing.sm : 22 * scale + extra * 0.08;
 
@@ -178,106 +184,6 @@ class _Metrics {
   /// Font size: reference size x scale, never below [min].
   double font(double reference, [double min = BenaaTypeScale.childMinimum]) =>
       math.max(reference * scale, min);
-}
-
-/// Avatar with a white pill: greeting, journey stage and progress bar (no
-/// percentage, D23), star at the end side.
-class _HeaderPill extends StatelessWidget {
-  const _HeaderPill({required this.profile, required this.m});
-
-  final DemoChildProfile profile;
-  final _Metrics m;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    final s = m.scale;
-    final avatar = m.avatar;
-    return SizedBox(
-      key: const Key('comingSoonHeader'),
-      width: m.headerWidth,
-      height: avatar,
-      child: Stack(
-        children: [
-          PositionedDirectional(
-            start: avatar * 0.4,
-            end: 0,
-            top: avatar * 0.08,
-            bottom: avatar * 0.08,
-            child: SoftCard(
-              radius: avatar,
-              padding: EdgeInsetsDirectional.fromSTEB(
-                avatar * 0.72,
-                4 * s,
-                20 * s,
-                4 * s,
-              ),
-              child: LayoutBuilder(
-                builder: (context, constraints) => FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: SizedBox(
-                    width: constraints.maxWidth,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: AlignmentDirectional.centerStart,
-                                child: Text(
-                                  l10n.childGreeting(profile.gender),
-                                  maxLines: 1,
-                                  style: textTheme.titleMedium?.copyWith(
-                                    fontSize: m.font(24, 14),
-                                    fontWeight: BenaaFonts.bold,
-                                    color: tokens.ink,
-                                    height: 1.2,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(height: 4 * s),
-                              JourneyStageProgress(
-                                profile: profile,
-                                barHeight: (12 * s).clamp(6, 12),
-                                gap: 4 * s,
-                                style: textTheme.bodySmall?.copyWith(
-                                  fontSize: m.font(16, 12),
-                                  color: tokens.ink,
-                                  height: 1.15,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(width: 10 * s),
-                        Icon(
-                          Icons.star_rounded,
-                          color: tokens.star,
-                          size: m.compact ? 30 : (48 * s).clamp(30, 60),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ),
-          PositionedDirectional(
-            start: 0,
-            top: 0,
-            bottom: 0,
-            child: ChildAvatar(size: avatar),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 /// The large rounded card: title and explanation on the start side, the
@@ -392,13 +298,7 @@ class _ComingSoonCard extends StatelessWidget {
             SizedBox(height: m.gapTextPicture),
             Flexible(
               flex: 30,
-              child: KeyedSubtree(
-                key: const Key('comingSoonPicture'),
-                child: BenaaIllustration(
-                  key: const Key('deco_comingSoonScene'),
-                  _comingSoonScene,
-                ),
-              ),
+              child: const _SceneWithSign(key: Key('comingSoonPicture')),
             ),
           ] else
             Expanded(
@@ -424,11 +324,13 @@ class _ComingSoonCard extends StatelessWidget {
 }
 
 /// The coming-soon scene (boy with boxes, sign and flag, delivered for
-/// BK-101), 1448 x 1062, transparent.
+/// BK-101), 1448 x 1062, transparent. The word on the sign was painted
+/// out in the repository (coming_soon_scene_blank.png, until AR-020
+/// arrives); the app writes it in the language shown ([_SignText]).
 const IllustrationSpec _comingSoonScene = IllustrationSpec(
   requestId: 'BK-101',
   directory: 'assets/illustrations/scenes',
-  fileName: 'coming_soon_scene.png',
+  fileName: 'coming_soon_scene_blank.png',
   aspectRatio: 1448 / 1062,
   contentBounds: Rect.fromLTRB(0.008, 0.055, 0.99, 0.946),
 );
@@ -633,7 +535,7 @@ class _TextColumn extends StatelessWidget {
 }
 
 /// The coming-soon scene on the end side of the card (left in Arabic). The
-/// image itself is never mirrored: its sign carries Arabic text.
+/// image itself is never mirrored (the flag carries the Benaa logo).
 class _Scene extends StatelessWidget {
   const _Scene({required this.m});
 
@@ -641,11 +543,81 @@ class _Scene extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      key: const Key('comingSoonPicture'),
-      child: BenaaIllustration(
-        key: const Key('deco_comingSoonScene'),
-        _comingSoonScene,
+    return const Center(child: _SceneWithSign(key: Key('comingSoonPicture')));
+  }
+}
+
+/// The scene with «قريبًا» / "Soon" written on its blank sign.
+class _SceneWithSign extends StatelessWidget {
+  const _SceneWithSign({super.key});
+
+  /// The writing area of the sign, as fractions of the picture (measured
+  /// on the 1448 x 1062 file), and its tilt.
+  static const double _centerX = 857 / 1448;
+  static const double _centerY = 458 / 1062;
+  static const double _width = 300 / 1448;
+  static const double _height = 128 / 1062;
+  static const double _tilt = -9.6 * math.pi / 180;
+
+  @override
+  Widget build(BuildContext context) {
+    return AspectRatio(
+      aspectRatio: _comingSoonScene.aspectRatio,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final w = constraints.maxWidth;
+          final h = constraints.maxHeight;
+          return Stack(
+            children: [
+              const Positioned.fill(
+                child: BenaaIllustration(
+                  key: Key('deco_comingSoonScene'),
+                  _comingSoonScene,
+                ),
+              ),
+              Positioned(
+                left: (_centerX - _width / 2) * w,
+                top: (_centerY - _height / 2) * h,
+                width: _width * w,
+                height: _height * h,
+                child: Transform.rotate(
+                  angle: _tilt,
+                  child: const KeyedSubtree(
+                    key: Key('onPicture_comingSoonSign'),
+                    child: _SignText(),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// The word on the sign, as large as the sign allows.
+class _SignText extends StatelessWidget {
+  const _SignText();
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BenaaTokens.of(context);
+    final highContrast = tokens.mode == BenaaThemeMode.highContrast;
+    return ExcludeSemantics(
+      // The page title says the same; the sign is part of the picture.
+      child: FittedBox(
+        fit: BoxFit.contain,
+        child: Text(
+          AppLocalizations.of(context).comingSoonSign,
+          key: const Key('comingSoonSign'),
+          maxLines: 1,
+          style: Theme.of(context).textTheme.displaySmall?.copyWith(
+            fontWeight: BenaaFonts.bold,
+            color: highContrast ? tokens.ink : tokens.primaryDark,
+            height: 1.25,
+          ),
+        ),
       ),
     );
   }
