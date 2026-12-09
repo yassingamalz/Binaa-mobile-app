@@ -2,9 +2,10 @@
 ///
 /// Route names are the screen IDs of docs/07-sitemap.md §2. Only screens
 /// that exist are registered: A01 splash (initial location, BK-102), A02
-/// welcome, A04 picker (BK-103), A-COMING (portrait coming-soon page of
+/// welcome, A04 picker (BK-103), A-GENDER boy / girl (BK-110), A-COMING (portrait coming-soon page of
 /// the picker cards without screens yet), C01 child home, C02 skills
-/// world, and C-COMING, the one generic coming-soon page (BK-101) shown for
+/// world, C05 the activity player (D71, first game), and C-COMING, the
+/// one generic coming-soon page (BK-101) shown for
 /// every child destination or tile not developed yet. Child routes exist
 /// only while the Skill Building module flag is on. Unknown locations show
 /// the calm error screen.
@@ -21,6 +22,9 @@ import '../../child/child_nav_rail.dart';
 import '../../child/child_shell.dart';
 import '../../child/coming_soon_screen.dart';
 import '../../child/skills_world_screen.dart';
+import '../../choice/child_choice_screen.dart';
+import '../../play/activity_catalog.dart';
+import '../../play/activity_player_screen.dart';
 import '../../common/feedback.dart';
 import '../../common/states/benaa_state_view.dart';
 import '../../picker/picker_screen.dart';
@@ -51,8 +55,12 @@ enum AppRoute {
   /// [pickerAreaParameter]: the card that opened it.
   pickerComingSoon('A-COMING', '/coming-soon'),
 
-  /// A-ROTATE – "turn your phone" (BK-109): between the picker and
-  /// Skill Building when the screen is in portrait (D8, D53).
+  /// A-GENDER – "Who's playing today?" (BK-110, D66 C, D70): boy or
+  /// girl, each time Skill Building is opened from the picker.
+  childChoice('A-GENDER', '/choose'),
+
+  /// A-ROTATE – "turn your phone" (BK-109): between the choice A-GENDER
+  /// and Skill Building when the screen is in portrait (D8, D53).
   rotatePhone('A-ROTATE', '/rotate'),
 
   /// C01 – Child home (landscape, D8).
@@ -60,6 +68,11 @@ enum AppRoute {
 
   /// C02 – Skills world (landscape, D8).
   skillsWorld('C02', '/child/:childRef/skills'),
+
+  /// C05 – Activity player (D71: the first game), with C06 completed at
+  /// its end. Full screen, outside the child shell (references C05_01,
+  /// C06_01); landscape (D8).
+  activityPlayer('C05', '/child/:childRef/play/:activityId'),
 
   /// C-COMING – generic coming-soon page inside the child shell (BK-101).
   /// Query parameter [comingSoonFromParameter]: the rail item to highlight.
@@ -169,18 +182,11 @@ GoRouter createAppRouter({
           PickerScreen(
             onBack: () => context.goNamed(AppRoute.welcome.id),
             onSelected: (area) => switch (area) {
-              // Child mode is landscape (D8, D53): a screen in portrait
-              // first asks to turn the phone (BK-109); tablets already in
-              // landscape go straight in.
+              // First boy or girl (BK-110), then Skill Building.
               PickerArea.skillBuilding =>
                 !childMode
                     ? showComingSoon(context)
-                    : MediaQuery.orientationOf(context) == Orientation.landscape
-                    ? context.goNamed(
-                        AppRoute.childHome.id,
-                        pathParameters: {'childRef': childRef},
-                      )
-                    : context.goNamed(AppRoute.rotatePhone.id),
+                    : context.goNamed(AppRoute.childChoice.id),
               PickerArea.parent || PickerArea.specialist => context.goNamed(
                 AppRoute.pickerComingSoon.id,
                 queryParameters: {pickerAreaParameter: area.name},
@@ -201,18 +207,65 @@ GoRouter createAppRouter({
       ),
       if (childMode)
         GoRoute(
+          name: AppRoute.childChoice.id,
+          path: AppRoute.childChoice.path,
+          pageBuilder: (context, state) => _entryPage(
+            state,
+            ChildChoiceScreen(
+              onBack: () => context.goNamed(AppRoute.picker.id),
+              // Child mode is landscape (D8, D53): a screen in portrait
+              // first asks to turn the phone (BK-109); tablets already in
+              // landscape go straight in.
+              onChosen: (_) =>
+                  MediaQuery.orientationOf(context) == Orientation.landscape
+                  ? context.goNamed(
+                      AppRoute.childHome.id,
+                      pathParameters: {'childRef': childRef},
+                    )
+                  : context.goNamed(AppRoute.rotatePhone.id),
+            ),
+          ),
+        ),
+      if (childMode)
+        GoRoute(
           name: AppRoute.rotatePhone.id,
           path: AppRoute.rotatePhone.path,
           pageBuilder: (context, state) => _entryPage(
             state,
             RotatePhoneScreen(
-              onBack: () => context.goNamed(AppRoute.picker.id),
+              onBack: () => context.goNamed(AppRoute.childChoice.id),
               onDone: () => context.goNamed(
                 AppRoute.childHome.id,
                 pathParameters: {'childRef': childRef},
               ),
             ),
           ),
+        ),
+      if (childMode)
+        GoRoute(
+          name: AppRoute.activityPlayer.id,
+          path: AppRoute.activityPlayer.path,
+          pageBuilder: (context, state) {
+            final ref = state.pathParameters['childRef'] ?? childRef;
+            final activityId = state.pathParameters['activityId']!;
+            return NoTransitionPage<void>(
+              key: state.pageKey,
+              child: ActivityPlayerScreen(
+                activityId: activityId,
+                onExit: () => context.goNamed(
+                  AppRoute.childHome.id,
+                  pathParameters: {'childRef': ref},
+                ),
+                onNewActivity: () => context.goNamed(
+                  AppRoute.activityPlayer.id,
+                  pathParameters: {
+                    'childRef': ref,
+                    'activityId': nextDemoActivity(activityId),
+                  },
+                ),
+              ),
+            );
+          },
         ),
       if (childMode)
         ShellRoute(
@@ -246,7 +299,16 @@ GoRouter createAppRouter({
               path: AppRoute.childHome.path,
               pageBuilder: (context, state) => NoTransitionPage<void>(
                 key: state.pageKey,
-                child: ChildHomeScreen(compact: _compact(context)),
+                child: ChildHomeScreen(
+                  compact: _compact(context),
+                  onStartTraining: () => context.goNamed(
+                    AppRoute.activityPlayer.id,
+                    pathParameters: {
+                      'childRef': state.pathParameters['childRef'] ?? childRef,
+                      'activityId': demoActivityIds.first,
+                    },
+                  ),
+                ),
               ),
             ),
             GoRoute(

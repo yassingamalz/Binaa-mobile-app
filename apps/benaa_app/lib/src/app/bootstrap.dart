@@ -5,6 +5,7 @@ import '../app.dart';
 import 'config/app_config.dart';
 import 'errors/crash_reporter.dart';
 import 'errors/error_handling.dart';
+import '../choice/child_gender.dart';
 import '../common/voice_prompts.dart';
 import 'logging/benaa_logger.dart';
 
@@ -31,6 +32,7 @@ void bootstrap({AppConfig? config}) {
       logger: logger,
       crashReporter: reporter,
       voicePrompts: JustAudioVoicePrompts(),
+      childGenderStore: DeviceChildGenderStore(),
     ),
   );
 }

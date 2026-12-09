@@ -384,7 +384,8 @@ void main() {
       expect(_routeId(tester, 'pickerScreen'), 'A04');
     });
 
-    testWidgets('Skill Building opens the child home (C01)', (tester) async {
+    testWidgets('Skill Building opens the child home (C01) after the choice '
+        'A-GENDER', (tester) async {
       setDevice(tester, _iphone, Orientation.portrait);
       await pumpBenaaApp(
         tester,
@@ -392,6 +393,8 @@ void main() {
         startScreen: BenaaStartScreen.picker,
       );
       await _tapCard(tester, 'skillBuilding', wait: false);
+      // Boy or girl first (BK-110), still in portrait.
+      await chooseChild(tester);
       setDevice(tester, _iphone, Orientation.landscape);
       await settle(tester);
       expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
@@ -776,6 +779,8 @@ void main() {
       expect(find.byKey(const Key('pickerScreen')), findsOneWidget);
       expect(orientations().last, ['DeviceOrientation.portraitUp']);
       await _tapCard(tester, 'skillBuilding', wait: false);
+      // Boy or girl first (BK-110), still in portrait.
+      await chooseChild(tester);
       setDevice(tester, _iphone, Orientation.landscape);
       await settle(tester);
       expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);

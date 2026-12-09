@@ -702,3 +702,21 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision (2026-12-09, interactive questions, word for word): font "Cairo 800 (Recommended)"; rail "B, bigger like ref (Recommended)"; icons "Purple, bigger (Recommended)"; scope "Tokens first, then all (Recommended)".
 - Date decided: 2026-12-09
 - Impact: BK-113 (before BK-110); design system tokens; splash, welcome, picker, C01, C02, coming soon; D68 stays B
+
+### D70 – BK-110 scope and details of the boy / girl choice
+- Status: Decided
+- Question: Scope of BK-110 (clean AR-018 poses; choice screen in the picker style with the AR-004 boy and the cleaned girl; flow picker → Skill Building → choice → turn-phone → C01, value only on the device; second Arabic clip «يا بطلة» with Laomedeia; goldens, reference sheet, APK binaa-…); how often the choice appears; whether the Arabic on-screen turn-phone text changes for a girl; how the card scene is made.
+- Options: scope "OK, go" / "OK, voice later" / change; frequency "Every time, last marked" / "Only the first time"; Arabic text "Text and voice" / "Only the voice"; card scene "Drawn in Flutter" / "Cropped from reference".
+- Claude recommendation [Suggestion]: OK, go; every time, last marked; text and voice; drawn in Flutter.
+- User decision (2026-12-09, interactive questions, word for word): scope "OK, go (Recommended)"; frequency "Every time, last marked (Recommended)"; Arabic text "Text and voice (Recommended)"; card scene "Drawn in Flutter (Recommended)".
+- Date decided: 2026-12-09
+- Impact: BK-110, BK-109 (girl text «أديري الهاتف لنبدأ اللعب» and clip «يا بطلة»), AR-018, AR-019
+
+### D71 – First game: scope, engine, item images, character
+- Status: Decided
+- Question: What to build so the user can see a game running on a game engine; which engine first; pictures for the items; the character next to the game (C05 reference).
+- Options: Scope: A) Playable slice (BK-052 minimal + BK-054 + BK-055 + player C05 and simple end screen)  B) Engine framework only  C) Screens first, no engine. Engine: odd one out / memory cards / match identical / sort into categories. Images: ChatGPT assets + placeholder / shapes drawn in Flutter / both. Character: follows boy/girl choice / always the girl / no character.
+- Claude recommendation [Suggestion]: Playable slice; Find the odd one out; ChatGPT assets + placeholder; follows boy/girl choice.
+- User decision: "Playable slice (Recommended)"; "Find the odd one out (Recommended)"; "Both"; "Follows boy/girl choice (Recommended)"
+- Date decided: 2026-12-09
+- Impact: BK-052, BK-054, BK-055, part of BK-065 anticipated (D52 phase order relaxed for this slice by the user's choice); engine choice still [Assumption – pending D6]

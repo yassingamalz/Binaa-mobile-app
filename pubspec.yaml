@@ -12,6 +12,8 @@ workspace:
   - apps/benaa_app
   - packages/core_models
   - packages/design_system
+  - packages/game_engine
+  - packages/engines/choice
   - packages/l10n
 
 dev_dependencies:

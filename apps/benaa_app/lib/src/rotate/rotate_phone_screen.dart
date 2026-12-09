@@ -6,6 +6,7 @@ import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../choice/child_gender.dart';
 import '../common/benaa_logo.dart';
 import '../common/entry_header.dart';
 import '../common/orientation_lock.dart';
@@ -34,6 +35,9 @@ import 'rotating_phone.dart';
 ///
 /// Voice (D64): the sentence [voicePrompt] is spoken once when the screen
 /// opens (not in low-stimulation mode); a tap on the phone plays it again.
+/// When «بنت / Girl» was chosen (BK-110, D70 "Text and voice") the
+/// sentence and the voice speak to a girl: Arabic «أديري…» and «يا بطلة»
+/// ([voicePromptGirl]); English is the same words.
 class RotatePhoneScreen extends ConsumerStatefulWidget {
   const RotatePhoneScreen({
     super.key,
@@ -44,6 +48,13 @@ class RotatePhoneScreen extends ConsumerStatefulWidget {
 
   /// Name of the spoken sentence (`assets/audio/<language>/`).
   static const String voicePrompt = 'rotate_phone';
+
+  /// The same sentence for a girl (BK-110).
+  static const String voicePromptGirl = 'rotate_phone_girl';
+
+  /// The sentence for [gender] (boy or not chosen yet: [voicePrompt]).
+  static String voicePromptFor(ChildGender? gender) =>
+      gender == ChildGender.girl ? voicePromptGirl : voicePrompt;
 
   /// Wait before the sentence is spoken: the page has faded in.
   static const Duration voiceDelay = Duration(milliseconds: 300);
@@ -125,14 +136,17 @@ class _RotatePhoneScreenState extends ConsumerState<RotatePhoneScreen>
       final locale = Localizations.localeOf(context);
       _voiceTimer = Timer(RotatePhoneScreen.voiceDelay, () {
         if (mounted && !_done) {
-          _voice.play(RotatePhoneScreen.voicePrompt, locale);
+          _voice.play(_prompt, locale);
         }
       });
     }
   }
 
+  String get _prompt =>
+      RotatePhoneScreen.voicePromptFor(ref.read(childGenderProvider));
+
   void _speak() {
-    _voice.play(RotatePhoneScreen.voicePrompt, Localizations.localeOf(context));
+    _voice.play(_prompt, Localizations.localeOf(context));
   }
 
   void _finish() {
@@ -183,6 +197,7 @@ class _RotatePhoneScreenState extends ConsumerState<RotatePhoneScreen>
                 }
                 return _Layout(
                   size: size,
+                  girl: ref.watch(childGenderProvider) == ChildGender.girl,
                   phone: _phone,
                   showContinue: _showContinue,
                   onContinue: _finish,
@@ -201,6 +216,7 @@ class _RotatePhoneScreenState extends ConsumerState<RotatePhoneScreen>
 class _Layout extends StatelessWidget {
   const _Layout({
     required this.size,
+    required this.girl,
     required this.phone,
     required this.showContinue,
     required this.onContinue,
@@ -209,6 +225,9 @@ class _Layout extends StatelessWidget {
   });
 
   final Size size;
+
+  /// Speak to a girl (BK-110): feminine Arabic sentence.
+  final bool girl;
   final Animation<double> phone;
   final bool showContinue;
   final VoidCallback onContinue;
@@ -250,7 +269,7 @@ class _Layout extends StatelessWidget {
     // their places in Arabic and English (as BK-108).
     final messageHeight = tallestInAppLanguages(
       (l10n, direction) => measureTextHeight(
-        l10n.rotatePhoneMessage,
+        girl ? l10n.rotatePhoneMessageGirl : l10n.rotatePhoneMessage,
         style: style,
         width: textWidth,
         direction: direction,
@@ -315,7 +334,7 @@ class _Layout extends StatelessWidget {
               SharedTextBox(
                 height: messageHeight,
                 child: Text(
-                  l10n.rotatePhoneMessage,
+                  girl ? l10n.rotatePhoneMessageGirl : l10n.rotatePhoneMessage,
                   key: const Key('rotatePhoneMessage'),
                   textAlign: TextAlign.center,
                   style: style,

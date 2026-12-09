@@ -1,0 +1,106 @@
+import 'dart:convert';
+
+import 'package:benaa_engine_choice/benaa_engine_choice.dart';
+import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// Folder of the bundled content (copy of `content/`, D17; made by
+/// `tool/content/bundle.py`).
+const String contentAssetRoot = 'assets/content/';
+
+/// The activities "start training" offers until plans and assignments
+/// exist (D71): the first game, then the next one on «نشاط جديد».
+/// Demo drafts, not clinical settings (D6).
+const List<String> demoActivityIds = [
+  'ACT-ODD_SHAPE-0001',
+  'ACT-ODD_COLOR-0001',
+];
+
+/// The demo activity after [activityId] (round robin).
+String nextDemoActivity(String activityId) {
+  final i = demoActivityIds.indexOf(activityId);
+  return demoActivityIds[(i + 1) % demoActivityIds.length];
+}
+
+/// Version of the app in result events (pubspec.yaml `version`).
+const String benaaAppVersion = '0.1.0';
+
+/// Pseudonymous child ID of the demo profile in result events: events
+/// need a UUID (docs/04 §2.5) and the demo child has none yet.
+/// Fictional; no real child data.
+const String demoChildRefUuid = '00000000-0000-4000-8000-00000000d3e0';
+
+/// One activity ready to play: config, content and texts of each locale.
+class LoadedActivity {
+  const LoadedActivity({
+    required this.config,
+    required this.content,
+    required this.strings,
+    required this.preset,
+  });
+
+  final ActivityConfig config;
+  final ContentSet content;
+  final Map<ContentLocale, ContentStrings> strings;
+  final EnginePreset<Trial> preset;
+
+  /// Texts of [locale], or of the first locale the activity has.
+  ContentStrings stringsFor(ContentLocale locale) =>
+      strings[locale] ?? strings[config.locales.first]!;
+}
+
+/// Engines of this app version (docs/12 §8.2).
+final engineRegistryProvider = Provider<EngineRegistry>((ref) {
+  final registry = EngineRegistry();
+  registerChoiceFamily(registry);
+  return registry;
+});
+
+/// Where result events go. In memory until the encrypted outbox exists
+/// (BK-050); nothing is logged or sent (CLAUDE.md §10).
+final resultSinkProvider = Provider<ResultSink>((ref) => MemoryResultSink());
+
+/// Reads files of the bundled content.
+typedef ContentReader = Future<String> Function(String path);
+
+final contentReaderProvider = Provider<ContentReader>(
+  (ref) =>
+      (path) => rootBundle.loadString('$contentAssetRoot$path'),
+);
+
+/// Loads and checks an activity (docs/12 §8.4 "device" step). Throws
+/// [ActivityDataException] or [UnsupportedActivityException].
+final activityProvider = FutureProvider.family<LoadedActivity, String>((
+  ref,
+  activityId,
+) async {
+  final read = ref.watch(contentReaderProvider);
+  final config = ActivityConfig.fromJson(
+    jsonDecode(await read('shared/activities/$activityId.json')),
+  );
+  final setId = config.contentRef.contentSetId.value;
+  final content = ContentSet.fromJson(
+    jsonDecode(await read('shared/content-sets/$setId.json')),
+  );
+  final strings = <ContentLocale, ContentStrings>{};
+  for (final locale in config.locales) {
+    final activityTexts = jsonDecode(
+      await read('${locale.wire}/activities/$activityId.json'),
+    ) as Map<String, Object?>;
+    final itemTexts = jsonDecode(
+      await read('${locale.wire}/content-sets/$setId.json'),
+    ) as Map<String, Object?>;
+    strings[locale] = ContentStrings.fromJson(locale, {
+      ...itemTexts,
+      ...activityTexts,
+    });
+  }
+  final preset = ref.watch(engineRegistryProvider).resolve(config, content);
+  return LoadedActivity(
+    config: config,
+    content: content,
+    strings: strings,
+    preset: preset,
+  );
+});

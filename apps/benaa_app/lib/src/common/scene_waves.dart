@@ -10,6 +10,11 @@ enum SceneWaveLayout {
   /// BK-032_05: purple corner top-left, big purple wave bottom-left (over
   /// the mascot's legs), orange waves bottom-right and top-right.
   skillsWorld,
+
+  /// C05_01 / C06_01 (game screens, D71): purple corner top-left, orange
+  /// corner top-right and an orange wave bottom-right; the hills along
+  /// the bottom are an illustration.
+  play,
 }
 
 /// Decorative waves painted in the corners exactly where the references
@@ -107,6 +112,8 @@ List<SceneWaveShape> sceneWaveShapes(
       builder._childHome(w, h);
     case SceneWaveLayout.skillsWorld:
       builder._skillsWorld(w, h);
+    case SceneWaveLayout.play:
+      builder._play(w, h);
   }
   if (!mirror) return builder.shapes;
   final flip = Matrix4.identity()
@@ -313,6 +320,40 @@ class _WaveBuilder {
         ..lineTo(w, h)
         ..close(),
       _orangeSoft,
+    );
+  }
+
+  void _play(double w, double h) {
+    if (front) return;
+    // Top left: purple corner.
+    _fill(
+      Path()
+        ..moveTo(0, 0)
+        ..lineTo(w * 0.23, 0)
+        ..quadraticBezierTo(w * 0.16, h * 0.06, w * 0.09, h * 0.13)
+        ..quadraticBezierTo(w * 0.04, h * 0.18, 0, h * 0.21)
+        ..close(),
+      _magentaPurple,
+    );
+    // Top right: orange corner.
+    _fill(
+      Path()
+        ..moveTo(w * 0.76, 0)
+        ..quadraticBezierTo(w * 0.86, h * 0.04, w * 0.92, h * 0.11)
+        ..quadraticBezierTo(w * 0.96, h * 0.16, w, h * 0.18)
+        ..lineTo(w, 0)
+        ..close(),
+      _orangeSoft,
+    );
+    // Bottom right: orange wave behind the hills.
+    _fill(
+      Path()
+        ..moveTo(w * 0.70, h)
+        ..quadraticBezierTo(w * 0.86, h * 0.9, w, h * 0.8)
+        ..lineTo(w, h)
+        ..close(),
+      _orangeSoft,
+      0.85,
     );
   }
 }

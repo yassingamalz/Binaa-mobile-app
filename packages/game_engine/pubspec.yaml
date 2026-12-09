@@ -1,0 +1,24 @@
+name: benaa_game_engine
+description: Benaa game engine framework (BK-052, BK-054) - activity config and content parsing, engine contract and registry, activity runner (lifecycle, hint ladder, result events) and the shared play components.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  benaa_core_models: any
+  benaa_design_system: any
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

@@ -393,4 +393,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoonSign => 'Soon';
+
+  @override
+  String get choiceTitle => 'Who\'s playing today?';
+
+  @override
+  String get choiceBoy => 'Boy';
+
+  @override
+  String get choiceGirl => 'Girl';
+
+  @override
+  String get choiceLastHint => 'Last choice';
+
+  @override
+  String get rotatePhoneMessageGirl => 'Turn your phone to start playing';
+
+  @override
+  String get playReplayInstruction => 'Listen to the instruction again';
+
+  @override
+  String playProgressLabel(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String playPraise(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Well done!',
+      'other': 'Well done!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playTryAgain(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Try again',
+      'other': 'Try again',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get playHint => 'Help';
+
+  @override
+  String get playPause => 'Pause';
+
+  @override
+  String get playPausedTitle => 'Break time';
+
+  @override
+  String get playContinue => 'Continue';
+
+  @override
+  String get playExit => 'Leave the activity';
+
+  @override
+  String get playNewActivity => 'New activity';
+
+  @override
+  String get playBack => 'Back';
+
+  @override
+  String get playStarsLabel => 'Three stars for finishing the activity';
+
+  @override
+  String get playLoadError => 'This activity can\'t open right now';
 }

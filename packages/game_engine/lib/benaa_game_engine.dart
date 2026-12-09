@@ -1,0 +1,18 @@
+/// Benaa game engine framework (BK-052, BK-054): activity config and
+/// content, engine contract and registry, activity runner, result events
+/// and the shared play components.
+library;
+
+// Engines use the shared IDs and result types through this package only
+// (tool/checks/dependency_rules.sh).
+export 'package:benaa_core_models/benaa_core_models.dart';
+
+export 'src/activity_config.dart';
+export 'src/content_set.dart';
+export 'src/engine.dart';
+export 'src/json_reader.dart' show ActivityDataException, JsonFields;
+export 'src/results.dart';
+export 'src/runner.dart';
+export 'src/widgets/answer_card.dart';
+export 'src/widgets/item_picture.dart';
+export 'src/widgets/play_chrome.dart';

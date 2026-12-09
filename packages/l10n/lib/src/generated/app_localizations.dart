@@ -708,6 +708,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'قريبًا'**
   String get comingSoonSign;
+
+  /// BK-110 (D66, D70): title of the boy / girl choice screen A-GENDER, shown after «تنمية المهارات» on the picker. From reference BK-110_01. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'من سيلعب اليوم؟'**
+  String get choiceTitle;
+
+  /// BK-110: label of the boy card on the choice screen A-GENDER.
+  ///
+  /// In ar, this message translates to:
+  /// **'ولد'**
+  String get choiceBoy;
+
+  /// BK-110: label of the girl card on the choice screen A-GENDER.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنت'**
+  String get choiceGirl;
+
+  /// BK-110 (D70 "Every time, last marked"): screen-reader hint of the card chosen last time on this device (the card also shows a mark).
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر اختيار'**
+  String get choiceLastHint;
+
+  /// BK-110 (D70 "Text and voice"): the rotate-phone sentence when «بنت» was chosen (feminine imperative). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'أديري الهاتف لنبدأ اللعب'**
+  String get rotatePhoneMessageGirl;
+
+  /// C05 (D71): screen-reader name of the speaker button of the instruction pill.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمع التعليمات مرة أخرى'**
+  String get playReplayInstruction;
+
+  /// C05: screen-reader label of the progress dots (no score).
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال {current} من {total}'**
+  String playProgressLabel(int current, int total);
+
+  /// C05/C06 (references C05_01b, C06_01): praise after a right answer and on the end screen. gender: female or other (boy/girl choice, D70). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أحسنتِ!} other{أحسنت!}}'**
+  String playPraise(String gender);
+
+  /// C05: calm cue after a wrong answer; no penalty (catalog 2.4). gender: female or other. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{حاولي مرة أخرى} other{حاول مرة أخرى}}'**
+  String playTryAgain(String gender);
+
+  /// C05: screen-reader name of the hint button (hint ladder, catalog 2.7).
+  ///
+  /// In ar, this message translates to:
+  /// **'مساعدة'**
+  String get playHint;
+
+  /// C05: screen-reader name of the pause button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف مؤقت'**
+  String get playPause;
+
+  /// C05: title of the pause panel.
+  ///
+  /// In ar, this message translates to:
+  /// **'استراحة'**
+  String get playPausedTitle;
+
+  /// C05: pause panel, back to the game.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get playContinue;
+
+  /// C05: pause panel, leave early (results so far are kept, no guilt message).
+  ///
+  /// In ar, this message translates to:
+  /// **'الخروج من النشاط'**
+  String get playExit;
+
+  /// C06 (reference C06_01): main button of the end screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشاط جديد'**
+  String get playNewActivity;
+
+  /// C06: second button of the end screen, back to the child home.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة'**
+  String get playBack;
+
+  /// C06: screen-reader label of the stars (stars for finishing, no score, D23).
+  ///
+  /// In ar, this message translates to:
+  /// **'ثلاث نجوم لإكمال النشاط'**
+  String get playStarsLabel;
+
+  /// C05: calm message when an activity cannot be loaded or played on this app version.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن فتح هذا النشاط الآن'**
+  String get playLoadError;
 }
 
 class _AppLocalizationsDelegate

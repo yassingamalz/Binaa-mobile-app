@@ -1,0 +1,139 @@
+import 'dart:io';
+import 'dart:math';
+
+import 'package:benaa_app/src/choice/child_gender.dart';
+import 'package:benaa_app/src/common/voice_prompts.dart';
+import 'package:benaa_app/src/play/activity_catalog.dart';
+import 'package:benaa_app/src/play/activity_player_screen.dart';
+import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Records what the player would say.
+class RecordingVoice implements VoicePrompts {
+  final List<String> played = [];
+  int stops = 0;
+
+  @override
+  Future<void> play(String name, Locale locale) async =>
+      played.add('$name/${locale.languageCode}');
+
+  @override
+  Future<void> playAsset(String assetPath) async => played.add(assetPath);
+
+  @override
+  Future<void> stop() async => stops++;
+
+  @override
+  void dispose() {}
+}
+
+/// What the player of the last [pumpPlayer] produced.
+class PlayerHarness {
+  PlayerHarness(this.sink, this.voice, this.exits, this.newActivities);
+
+  final MemoryResultSink sink;
+  final RecordingVoice voice;
+  final List<String> exits;
+  final List<String> newActivities;
+}
+
+/// Shows the activity player (C05) for [activityId] with the questions
+/// and cards in a fixed order ([seed]), the theme of [mode] and the boy /
+/// girl choice [gender]; waits for the content and the pictures.
+Future<PlayerHarness> pumpPlayer(
+  WidgetTester tester,
+  Locale locale, {
+  String activityId = 'ACT-ODD_SHAPE-0001',
+  ChildGender gender = ChildGender.boy,
+  BenaaThemeMode mode = BenaaThemeMode.standard,
+  int seed = 3,
+}) async {
+  final sink = MemoryResultSink();
+  final voice = RecordingVoice();
+  final exits = <String>[];
+  final newActivities = <String>[];
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        childGenderStoreProvider.overrideWithValue(
+          MemoryChildGenderStore(gender),
+        ),
+        voicePromptsProvider.overrideWithValue(voice),
+        resultSinkProvider.overrideWithValue(sink),
+        // The bundled files, read without real I/O waits.
+        contentReaderProvider.overrideWithValue(
+          (path) async => File('$contentAssetRoot$path').readAsStringSync(),
+        ),
+      ],
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: BenaaTheme.forMode(mode),
+        locale: locale,
+        supportedLocales: benaaSupportedLocales,
+        localizationsDelegates: benaaLocalizationsDelegates,
+        home: ActivityPlayerScreen(
+          activityId: activityId,
+          random: Random(seed),
+          onExit: () => exits.add(activityId),
+          onNewActivity: () => newActivities.add(activityId),
+        ),
+      ),
+    ),
+  );
+  await tester.pump();
+  await tester.pump();
+  await precacheAll(tester);
+  return PlayerHarness(sink, voice, exits, newActivities);
+}
+
+/// Decodes every picture on screen, then lets them fade in.
+Future<void> precacheAll(WidgetTester tester) async {
+  await tester.runAsync(() async {
+    for (final element in find.byType(Image).evaluate()) {
+      final image = element.widget as Image;
+      await precacheImage(image.image, element, onError: (_, _) {});
+    }
+  });
+  for (var i = 0; i < 4; i++) {
+    await tester.pump(const Duration(milliseconds: 150));
+  }
+}
+
+Finder answerCard(String optionId) => find.byKey(Key('answerCard_$optionId'));
+
+/// Option IDs of the current question: the odd one and the others.
+({String odd, List<String> members}) currentOptions(WidgetTester tester) {
+  final keys = [
+    for (final e in find.byType(AnswerCard).evaluate())
+      ((e.widget.key! as ValueKey<String>).value).substring(
+        'answerCard_'.length,
+      ),
+  ];
+  final cards = {
+    for (final id in keys)
+      id: tester.widget<AnswerCard>(answerCard(id)).semanticLabel,
+  };
+  // The odd card has the label no other card has.
+  final odd = cards.entries
+      .firstWhere(
+        (e) => cards.values.where((label) => label == e.value).length == 1,
+      )
+      .key;
+  return (
+    odd: odd,
+    members: [
+      for (final k in keys)
+        if (k != odd) k,
+    ],
+  );
+}
+
+/// Pumps until the feedback timers have run.
+Future<void> waitFeedback(WidgetTester tester) async {
+  await tester.pump(praiseDuration);
+  await tester.pump(const Duration(milliseconds: 400));
+}

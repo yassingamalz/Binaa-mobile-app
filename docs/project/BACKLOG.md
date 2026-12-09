@@ -589,7 +589,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E05 – Game engine framework
 
 ### BK-052 – Engine contract, registry, runner and result emitter
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: D71 first game (2026-12-09) · Status: In progress
 - Visual: no
 - Labels: phase:3, type:feature, area:engine, scope:mvp
 - Story: As the developer, I want one engine contract with a registry, a lifecycle runner and a result emitter, so that about 25 engines can be added as presets of a few families without changing the app.
@@ -597,6 +597,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] `packages/game_engine` per docs/12-architecture.md 8.2–8.3 and docs/04-game-engine-catalog.md 2.1, 2.4, 2.5: registry by `engineId`, lifecycle state machine, scoring hooks, difficulty hook (fixed + lock only in MVP, FR-AS-05)
   - [ ] Results leave only through a `ResultSink` interface (no dependency on `data`); events of FR-RA-01
   - [ ] Shared contract test suite that every preset must pass (docs/12-architecture.md 8.7); golden harness for engine states × ar/en × devices
+- Progress (2026-12-09, D71): `packages/game_engine` built: ActivityConfig/ContentSet readers, EnginePreset contract, EngineRegistry (engine, schema, eligible skill, content set checks), ActivityRunner state machine (hints, modelling, pause, early exit), ResultSink with FR-RA-01 events (`MemoryResultSink` only; the outbox comes with BK-050). 14 runner tests. Open: shared contract test suite for every preset, difficulty hook.
 - Depends on: BK-035, D3, D15
 
 ### BK-053 – Activity schema, content validator and CI content job
@@ -611,7 +612,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-052, D17, D18, D28
 
 ### BK-054 – Shared play components
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: D71 first game (2026-12-09) · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, scope:mvp
 - Story: As a child, I want every game to give instructions by voice, hints, kind feedback and big targets in the same way, so that new games feel familiar and never punish me.
@@ -620,12 +621,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] No punishment: neutral "try again", no lost stars, no buzzer (FR-CM-08, NFR-SAFE-02)
   - [ ] Tap-to-place alternative for every drag (FR-CM-12, NFR-A11Y-09); direction helper for RTL/LTR (NFR-L10N-04); responsive play grid with child targets ≥ 64 dp [Suggestion] (NFR-A11Y-01, NFR-DEV-05)
   - [ ] Goldens of hint, correct and try-again states in the three modes
+- Progress (2026-12-09, D71): AnswerCard (correct, try again, faded, hidden, shown answer), PromptBar with replay, ProgressDots, FeedbackBanner, BenaaPlayPalette for the three modes. Goldens BK-055_* cover hint, correct, try again in standard mode; low-stimulation and high-contrast goldens on the first question. Open: tap-to-place for drag (no drag engine yet).
+- Visual review (2026-12-09): user: "Provo prima sul telefono" – stays Awaiting visual approval until the phone test.
 - Depends on: BK-052, BK-039
 
 ## Epic E06 – MVP engines (proposal, to be confirmed by specialists – D6)
 
 ### BK-055 – Choice family and "Find the odd one out" engine
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: D71 first game (2026-12-09) · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want a "find the odd one out" game driven by JSON, so that I can train classification and logic with many content sets.
@@ -633,6 +636,8 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Family F1 Choice in `packages/engines/choice` with preset `ENG.ODD_ONE_OUT` (docs/04-game-engine-catalog.md 4.2 #2)
   - [ ] Passes the contract suite; goldens for start, play, hint, correct, try again, end in ar/en, phone and tablet landscape (D8)
   - [ ] Parameters (items, distractors, attempts) come from config; no clinical defaults in code (NFR-CONT-06)
+- Progress (2026-12-09, D71): preset `ENG.ODD_ONE_OUT` in `packages/engines/choice`, activities ACT-ODD_SHAPE-0001 and ACT-ODD_COLOR-0001 on CS-SHAPES-01 (shapes drawn in Flutter); 50 goldens BK-055_*; 9 engine tests, 18 player tests. [Assumption – pending D6: the activities are demo placeholders until specialists confirm the engine and the content.] Real objects: AR-028.
+- Visual review (2026-12-09): user: "Provo prima sul telefono" – stays Awaiting visual approval until the phone test.
 - Depends on: BK-054, D6 [Assumption – pending D6: engine confirmed by specialists]
 
 ### BK-056 – "Match sounds with pictures" engine (Choice preset)
@@ -737,7 +742,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-063, BK-070, D27
 
 ### BK-065 – Activity details, player and completion
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: D71 first game (2026-12-09) · Status: In progress
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a child, I want to hear what the game is about, play it, pause it and see a kind ending, so that playing feels safe and rewarding.
@@ -746,6 +751,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Pause and exit through A07; early exit keeps partial results with no guilt message (FR-RA-10)
   - [ ] Completion shows stars for completing, no time, no score (D23, NFR-SAFE-03); audio per locale (FR-LC-02)
   - [ ] Result events reach the outbox (integration test with BK-050)
+- Progress (2026-12-09, D71): C05 player and C06 completed built and reachable from «ابدأ التدريب» (no C04 yet); pause panel with continue / leave; early exit sends activity_ended with completed=false; gendered voice and text. Open: C04, A07 lock, outbox integration (BK-050).
 - Depends on: BK-063, BK-055, BK-050, BK-042
 
 ### BK-066 – Comfort settings: guardian edits, child mode applies
@@ -1282,16 +1288,19 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D8, D53, BK-108, D63, D64
 
 ### BK-110 – Boy / girl choice before Skill Building
-- Phase: P2 · Batch: TBD · Status: Blocked – waiting for assets (AR-018 girl, AR-019 screen reference); D66 decided 2026-12-08 (C)
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (screenshots, voice «يا بطلة» by ear, check on the phone with the APK) – scope D70 (2026-12-09); D66 decided 2026-12-08 (C)
 - Visual: yes
 - Labels: type:feature, area:entry, area:child, lang:ar, lang:en
 - Story: As a child, I want the app to speak to me as a boy or as a girl, so that the voice feels like it is talking to me.
 - Origin: user 2026-12-08 (original message): "Magari anche possiamo mettere un selettore di ragazzo o ragazza anche quando hai fatto andiamo a giocare, si fa 2 moduli tipo ragazza o ragazzo, così si hanno poi quando gli chiede di girare il telefono 2 noti diversi. Metterlo come placeholder per il momento e mettere anche nel backlog"
 - Acceptance criteria (D66 C, user 2026-12-08: "C: cards now, profile later (Recommended)"):
-  - [ ] After «تنمية المهارات» two cards «ولد / Boy» and «بنت / Girl» (text from ARB, pictures from AR-019), remembered on the device; later the value comes from the child profile
-  - [ ] The choice picks the spoken sentence: Arabic «يا بطل» / «يا بطلة» (second Arabic clip, same voice Laomedeia); English unchanged
-  - [ ] Stored only on the device until the child profile exists (no child data in logs, CLAUDE.md section 10)
-  - [ ] Goldens ar/en on the device matrix; screenshots approved; check on the phone
+  - [x] After «تنمية المهارات» two cards «ولد / Boy» and «بنت / Girl» (text from ARB; layout from AR-019, characters AR-004 boy and AR-018 girl, scene drawn in Flutter per D70), remembered on the device; later the value comes from the child profile
+  - [x] Shown each time, the last choice marked (purple frame, tick badge, "selected" for screen readers) – D70 "Every time, last marked"
+  - [x] The choice picks the spoken sentence: Arabic «يا بطل» / «يا بطلة» (second Arabic clip, same voice Laomedeia, checked by transcription); on-screen Arabic «أدِر / أديري الهاتف لنبدأ اللعب» (D70 "Text and voice"); English unchanged
+  - [x] Stored only on the device (shared_preferences, key benaa.child_gender) until the child profile exists; never logged (CLAUDE.md section 10)
+  - [x] Goldens ar/en on the device matrix (24) and widget/layout tests (32)
+  - [ ] Screenshots approved by the user; voice approved by ear; check on the phone (APK)
+- Implementation notes (2026-12-09): the picker layout is shared (`EntryCardsScreen`), so logo, back button and title sit where they are on the picker (D62); picker goldens unchanged. Back from A-ROTATE now returns to the choice. New dependency `shared_preferences` (BSD-3, flutter.dev, local only). Sheets: design/explorations/2026-12-09_bk110_choice/.
 - Depends on: D66, BK-109, D7
 
 ### BK-111 – Same sizes on every phone, larger set on tablets (D61 C)
@@ -1339,3 +1348,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Welcome buttons (2026-12-09, interactive answer, verbatim): "Icons like the ref (Recommended)" – arrow on «ابدأ الآن», person on «سجّل دخولك», label still in the middle of the pill; replaces the text-only choice V3.
 - Welcome buttons, correction (2026-12-09, user, verbatim): "Why did you regenerate it with icons on the welcome screen?" then interactive answer "Text only, like before (V3)" – icons removed again; V3 stays.
 - User approval: "Not tested yet" (2026-12-09).
+
+### BK-114 – Supabase CI job: database version the CLI accepts
+- Phase: P2 · Batch: TBD · Status: To do (needs the user's choice of the PostgreSQL version, D1/D7)
+- Visual: no
+- Labels: type:chore, area:backend, area:ci
+- Story: As the team, we want the backend-supabase CI job to start the local database again, so that schema and RLS tests run on every change.
+- Origin: CI of PR #1 (2026-12-09): `supabase db start` fails with "Failed reading config: Invalid db.major_version: 16" (backend/supabase/config.toml, line 19), also on main at b1b8af0. User answer (2026-12-09, interactive question, word for word): "New backlog item (Recommended)".
+- Acceptance criteria:
+  - [ ] The user chooses: pin the Supabase CLI version in the workflow, or move the local database to a version the CLI supports
+  - [ ] backend-supabase job green on main; schema and RLS tests still pass
+- Depends on: D1, D7

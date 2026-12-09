@@ -23,6 +23,9 @@ class _FakeVoice implements VoicePrompts {
       played.add('$name/${locale.languageCode}');
 
   @override
+  Future<void> playAsset(String assetPath) async => played.add(assetPath);
+
+  @override
   Future<void> stop() async => stops++;
 
   @override
@@ -56,6 +59,8 @@ Future<void> _openFromPicker(WidgetTester tester, {VoicePrompts? voice}) async {
   await _pump(tester, start: BenaaStartScreen.picker, voice: voice);
   await settle(tester);
   await tester.tap(_key('pickerCard_skillBuilding'));
+  // Boy or girl first (BK-110).
+  await chooseChild(tester);
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 400));
 }
@@ -100,6 +105,7 @@ void main() {
       await _pump(tester, start: BenaaStartScreen.picker);
       await settle(tester);
       await tester.tap(_key('pickerCard_skillBuilding'));
+      await chooseChild(tester);
       await tester.pump();
       expect(_key('rotatePhoneScreen'), findsNothing);
       await settle(tester);
@@ -112,12 +118,14 @@ void main() {
       expect(_key('rotatePhoneScreen'), findsOneWidget);
     });
 
-    testWidgets('back button returns to the picker', (tester) async {
+    testWidgets('back button returns to the choice A-GENDER (BK-110)', (
+      tester,
+    ) async {
       setDevice(tester, _iphone, Orientation.portrait);
       await _openFromPicker(tester);
       await tester.tap(_key('rotatePhoneBackButton'));
       await settle(tester);
-      expect(_key('pickerScreen'), findsOneWidget);
+      expect(_key('choiceScreen'), findsOneWidget);
       expect(_key('rotatePhoneScreen'), findsNothing);
     });
   });

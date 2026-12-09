@@ -13,4 +13,6 @@ just_audio
 lints
 material_ui
 melos
+# shared_preferences: one value kept on the device (BK-110 boy/girl choice, D66/D70) until the child profile exists; BSD-3, flutter.dev, local storage only, no network or analytics.
+shared_preferences
 test

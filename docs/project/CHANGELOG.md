@@ -1,5 +1,22 @@
 # Changelog
 
+## D71 – First game: «اختر المختلف / Pick the different one» (2026-12-09)
+- Scope decided by the user (D71): "Playable slice (Recommended)", "Find the odd one out (Recommended)", "Both", "Follows boy/girl choice (Recommended)".
+- New packages: `packages/game_engine` (BK-052 part: config and content readers, engine contract and registry, activity runner, result events; BK-054: answer card, prompt bar, progress dots, feedback banner, play palette in the three modes) and `packages/engines/choice` (BK-055: `ENG.ODD_ONE_OUT`). game_engine re-exports core_models so engines keep the dependency rule.
+- Content (D17 layout): CS-SHAPES-01 (24 drawn shapes), ACT-ODD_SHAPE-0001 and ACT-ODD_COLOR-0001 (6 questions, help after 2 wrong tries, answer shown after 3), Arabic boy/girl and English instruction texts and voices; bundled into the app by tool/content/bundle.py (a test checks the bundle matches content/).
+- App: «ابدأ التدريب» on C01 opens the player C05 (landscape, boy or girl character, voice instruction with replay, help button, pause with continue / leave, calm "try again", praise) and C06 at the end (big star, ribbon, three stars, «نشاط جديد» / «العودة»). New voices: praise, try again, activity done (Arabic boy/girl, English).
+- Fix found by the tests: the first instruction waits for the stored boy/girl choice, so a girl hears «اختاري المختلف» from the first word.
+- Tests: 50 goldens BK-055_*, 18 player tests, 14 runner tests, 9 engine tests. flutter analyze clean, 830 app tests pass, guard checks pass.
+- AR-028 requested: 12 real-object icons (fruit, animals) for the next content set.
+
+## BK-110 – Boy / girl choice before Skill Building (2026-12-09)
+- Scope and details decided by the user (D70): "OK, go", "Every time, last marked", "Text and voice", "Drawn in Flutter".
+- Girl poses AR-018 cleaned (halo removed, fully opaque, 1024² framed like the boy) with tool/assets/clean_ar018.py.
+- New screen A-GENDER «من سيلعب اليوم؟ / Who's playing today?» after «تنمية المهارات»: picker header and title (layout now shared as `EntryCardsScreen`, picker goldens unchanged), two cards with the AR-004 boy and the AR-018 girl in a scene drawn in Flutter (new `BenaaChoicePalette`), white word pill; last choice kept on the device (`shared_preferences`, new allowed dependency) and marked.
+- Flow: picker → choice → turn phone (phones in portrait) → C01; back from the rotate screen returns to the choice. For a girl the rotate screen says «أديري الهاتف لنبدأ اللعب» and plays the new clip «يلّا يا بطلة! لِفّي التليفون…» (Laomedeia, checked by transcription and a phonetic check).
+- CI (PR #1): format:check fixed (entry_header.dart, whitespace; red on main too). backend-supabase red on main too ("Invalid db.major_version: 16") → BK-114 (user: "New backlog item (Recommended)").
+- 24 goldens, 32 widget/layout tests; older flow tests now tap the choice. flutter analyze clean; 764 app tests, 63 design-system and 57 core-model tests pass. APK binaa-BK-110-2026-12-09.apk built with the Maven mirror.
+
 ## BK-113 – Same style as the references (D69) – 2026-12-09
 - Cairo 800 (ExtraBold) added and used for titles, greetings, rail labels, tile names and buttons (user: "Cairo 800").
 - Rail B bigger like the reference: icons 34·f, labels 15·f (14·f on phones), shapes of the references (grid, rising bars, filled gift).

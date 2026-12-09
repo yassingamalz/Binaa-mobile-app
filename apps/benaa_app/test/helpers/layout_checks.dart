@@ -42,6 +42,17 @@ const List<String> foregroundKeys = [
   // BK-103 picker A04 and portrait coming-soon page.
   'pickerBackButton',
   'portraitBackButton',
+  // D71 first game: player C05 and completed C06.
+  'promptText',
+  'promptReplay',
+  'playerPause',
+  'playerHint',
+  'feedbackPraise',
+  'feedbackTryAgain',
+  'completedPraise',
+  'completedStars',
+  'completedNewActivity',
+  'completedBack',
 ];
 
 /// Pixels of tolerance (anti-aliasing, line boxes that touch).

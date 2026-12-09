@@ -27,13 +27,22 @@ import 'child_shell.dart';
 /// D46: the layout follows the text direction. The card picture is drawn
 /// for Arabic (boy on the end side, LEFT); English flips it.
 class ChildHomeScreen extends ConsumerWidget {
-  const ChildHomeScreen({super.key, required this.compact, this.profile});
+  const ChildHomeScreen({
+    super.key,
+    required this.compact,
+    this.profile,
+    this.onStartTraining,
+  });
 
   /// Phone layout (short side < 600).
   final bool compact;
 
   /// Child shown; the current child (`currentChildProvider`) when null.
   final DemoChildProfile? profile;
+
+  /// "Start training": opens the first game (D71). When null, the
+  /// coming-soon page (BK-101).
+  final VoidCallback? onStartTraining;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,7 +68,7 @@ class ChildHomeScreen extends ConsumerWidget {
                   SizedBox(height: m.gapHeader),
                   SizedBox(
                     height: m.cardHeight,
-                    child: _TrainingCard(m: m),
+                    child: _TrainingCard(m: m, onStart: onStartTraining),
                   ),
                   SizedBox(height: m.gapCounters),
                   _Counters(profile: shown, m: m),
@@ -216,9 +225,10 @@ class ChildGreeting extends StatelessWidget {
 }
 
 class _TrainingCard extends StatelessWidget {
-  const _TrainingCard({required this.m});
+  const _TrainingCard({required this.m, this.onStart});
 
   final HomeSizes m;
+  final VoidCallback? onStart;
 
   @override
   Widget build(BuildContext context) {
@@ -282,10 +292,12 @@ class _TrainingCard extends StatelessWidget {
                 textStyle: textTheme.titleLarge?.copyWith(
                   fontSize: m.buttonFont,
                 ),
-                onPressed: () => ChildShell.openComingSoon(
-                  context,
-                  highlight: ChildDestination.home,
-                ),
+                onPressed:
+                    onStart ??
+                    () => ChildShell.openComingSoon(
+                      context,
+                      highlight: ChildDestination.home,
+                    ),
               ),
             ),
           ),

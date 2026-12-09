@@ -17,9 +17,12 @@ dependencies:
   benaa_design_system: any
   benaa_l10n: any
   benaa_core_models: any
+  benaa_game_engine: any
+  benaa_engine_choice: any
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.5
   just_audio: ^0.10.6
+  shared_preferences: ^2.5.6
 
 dev_dependencies:
   flutter_test:
@@ -33,6 +36,16 @@ flutter:
     # Spoken guidance per language (BK-109, D49, D64).
     - assets/audio/ar/
     - assets/audio/en/
+    # Bundled copy of content/ (D17, D71): activities, content sets, texts
+    # and audio per locale. Made by tool/content/bundle.py; never edit here.
+    - assets/content/ar/activities/
+    - assets/content/ar/audio/instr/
+    - assets/content/ar/content-sets/
+    - assets/content/en/activities/
+    - assets/content/en/audio/instr/
+    - assets/content/en/content-sets/
+    - assets/content/shared/activities/
+    - assets/content/shared/content-sets/
     # Illustrations AR-003 – AR-006 (integrated 2026-12-06, used by BK-033;
     # catalogue in lib/src/common/illustrations.dart).
     - assets/illustrations/scenes/

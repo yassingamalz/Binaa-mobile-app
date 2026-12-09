@@ -60,6 +60,6 @@ abstract final class FixedSizes {
   /// [phoneWidth] gets a little less, so that nothing is cut or wraps.
   static double scale(double referenceWidth, Size size) =>
       size.shortestSide < BenaaBreakpoints.medium
-          ? math.min(size.shortestSide, phoneWidth) / referenceWidth
-          : phoneWidth / referenceWidth * tabletFactor;
+      ? math.min(size.shortestSide, phoneWidth) / referenceWidth
+      : phoneWidth / referenceWidth * tabletFactor;
 }

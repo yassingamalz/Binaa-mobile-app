@@ -1,0 +1,284 @@
+// Behaviour of the first game (D71): the activity player C05 with the
+// "Find the odd one out" engine and the completed screen C06.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:benaa_app/src/choice/child_gender.dart';
+import 'package:benaa_app/src/play/activity_catalog.dart';
+import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'helpers/devices.dart';
+import 'helpers/layout_checks.dart';
+import 'helpers/pump_app.dart';
+import 'helpers/pump_player.dart';
+import 'helpers/test_fonts.dart';
+
+TestDevice _device(String id) => testDevices.firstWhere((d) => d.id == id);
+
+Finder _key(String key) => find.byKey(Key(key));
+
+AnswerCardState _state(WidgetTester tester, String optionId) =>
+    tester.widget<AnswerCard>(answerCard(optionId)).state;
+
+Future<void> _answerAll(WidgetTester tester, int count) async {
+  for (var i = 0; i < count; i++) {
+    await tester.tap(answerCard(currentOptions(tester).odd));
+    await waitFeedback(tester);
+  }
+}
+
+void main() {
+  setUpAll(loadTestFonts);
+
+  testWidgets('shows the instruction and plays it', (tester) async {
+    setDevice(tester, _device('iphone'), Orientation.landscape);
+    final boy = await pumpPlayer(tester, const Locale('ar'));
+    expect(find.text('اختر المختلف'), findsOneWidget);
+    expect(
+      boy.voice.played.first,
+      'assets/content/ar/audio/instr/instr_odd_one_out.mp3',
+    );
+    expect(find.byType(AnswerCard), findsNWidgets(4));
+    expect(_key('playerCharacter_boy'), findsOneWidget);
+  });
+
+  testWidgets('asks a girl in the feminine', (tester) async {
+    setDevice(tester, _device('iphone'), Orientation.landscape);
+    final girl = await pumpPlayer(
+      tester,
+      const Locale('ar'),
+      gender: ChildGender.girl,
+    );
+    expect(find.text('اختاري المختلف'), findsOneWidget);
+    expect(
+      girl.voice.played.first,
+      'assets/content/ar/audio/instr/instr_odd_one_out_girl.mp3',
+    );
+    expect(_key('playerCharacter_girl'), findsOneWidget);
+  });
+
+  testWidgets('a right answer praises, fills a dot and moves on', (
+    tester,
+  ) async {
+    setDevice(tester, _device('iphone'), Orientation.landscape);
+    final h = await pumpPlayer(
+      tester,
+      const Locale('ar'),
+      gender: ChildGender.girl,
+    );
+    final first = currentOptions(tester);
+    await tester.tap(answerCard(first.odd));
+    await tester.pump();
+    expect(_state(tester, first.odd), AnswerCardState.correct);
+    expect(_key('feedbackPraise'), findsOneWidget);
+    expect(find.text('أحسنتِ!'), findsOneWidget);
+    expect(h.voice.played.last, 'praise_girl/ar');
+    expect(
+      [for (final e in h.sink.events) e.eventType],
+      [ResultEventType.activityStarted, ResultEventType.trialResult],
+    );
+    await waitFeedback(tester);
+    expect(_key('feedbackPraise'), findsNothing);
+    final dot = tester.widget<AnimatedContainer>(_key('progressDot_0'));
+    expect((dot.decoration! as BoxDecoration).color, isNot(Colors.white));
+    expect(currentOptions(tester).odd, isNot(first.odd));
+  });
+
+  testWidgets('a wrong answer: calm "try again", same question, no penalty', (
+    tester,
+  ) async {
+    setDevice(tester, _device('iphone'), Orientation.landscape);
+    final h = await pumpPlayer(tester, const Locale('en'));
+    final o = currentOptions(tester);
+    await tester.tap(answerCard(o.members.first));
+    await tester.pump();
+    expect(_state(tester, o.members.first), AnswerCardState.tryAgain);
+    expect(_key('feedbackTryAgain'), findsOneWidget);
+    expect(find.text('Try again'), findsOneWidget);
+    expect(h.voice.played.last, 'try_again/en');
+    await tester.pump(const Duration(milliseconds: 1600));
+    expect(_key('feedbackTryAgain'), findsNothing);
+    expect(currentOptions(tester).odd, o.odd);
+    await tester.tap(answerCard(o.odd));
+    await tester.pump();
+    final payload = TrialResultPayload.fromJson(h.sink.events.last.payload);
+    expect(payload.attempts, 2);
+    expect(payload.errorType, 'chose_member');
+    await waitFeedback(tester);
+  });
+
+  testWidgets('after the configured wrong attempts the answer is shown', (
+    tester,
+  ) async {
+    setDevice(tester, _device('iphone'), Orientation.landscape);
+    final h = await pumpPlayer(tester, const Locale('ar'));
+    final o = currentOptions(tester);
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(answerCard(o.members[i % o.members.length]));
+      await tester.pump(const Duration(milliseconds: 1600));
+    }
+    expect(_state(tester, o.odd), AnswerCardState.modelled);
+    await tester.tap(answerCard(o.odd));
+    await tester.pump();
+    final payload = TrialResultPayload.fromJson(h.sink.events.last.payload);
+    expect(payload.outcome, TrialOutcome.modelled);
+    expect(payload.assisted, isTrue);
+    await waitFeedback(tester);
+  });
+
+  testWidgets('the help button: replay, then fade a card', (tester) async {
+    setDevice(tester, _device('iphone'), Orientation.landscape);
+    final h = await pumpPlayer(tester, const Locale('ar'));
+    final o = currentOptions(tester);
+    h.voice.played.clear();
+    await tester.tap(_key('playerHint'));
+    await tester.pump();
+    expect(h.voice.played, [
+      'assets/content/ar/audio/instr/instr_odd_one_out.mp3',
+    ]);
+    await tester.tap(_key('playerHint'));
+    await tester.pump();
+    expect([
+      for (final m in o.members) _state(tester, m),
+    ], contains(AnswerCardState.dimmed));
+    expect(
+      h.sink.events.where((e) => e.eventType == ResultEventType.hintShown),
+      hasLength(2),
+    );
+  });
+
+  testWidgets('pause: answers wait; leaving keeps the results so far', (
+    tester,
+  ) async {
+    setDevice(tester, _device('iphone'), Orientation.landscape);
+    final h = await pumpPlayer(tester, const Locale('ar'));
+    await tester.tap(_key('playerPause'));
+    await tester.pump();
+    expect(_key('playerPausePanel'), findsOneWidget);
+    expect(h.voice.stops, greaterThan(0));
+    await tester.tap(_key('playerContinue'));
+    await tester.pump();
+    expect(_key('playerPausePanel'), findsNothing);
+    await tester.tap(answerCard(currentOptions(tester).odd));
+    await waitFeedback(tester);
+    await tester.tap(_key('playerPause'));
+    await tester.pump();
+    await tester.tap(_key('playerLeave'));
+    await tester.pump();
+    expect(h.exits, hasLength(1));
+    final end = h.sink.events.last;
+    expect(end.eventType, ResultEventType.activityEnded);
+    expect(end.payload['completed'], isFalse);
+    expect(end.payload['trialsDone'], 1);
+  });
+
+  testWidgets('finishing shows C06 with three stars and both buttons', (
+    tester,
+  ) async {
+    setDevice(tester, _device('iphone'), Orientation.landscape);
+    final h = await pumpPlayer(tester, const Locale('ar'));
+    await _answerAll(tester, 6);
+    expect(_key('completedView'), findsOneWidget);
+    expect(_key('completedPraise'), findsOneWidget);
+    expect(_key('completedCharacter_boy'), findsOneWidget);
+    expect(h.voice.played.last, 'activity_done/ar');
+    final types = [for (final e in h.sink.events) e.eventType];
+    expect(types.first, ResultEventType.activityStarted);
+    expect(types.where((t) => t == ResultEventType.trialResult), hasLength(6));
+    expect(types.last, ResultEventType.activityEnded);
+    expect(h.sink.events.last.payload['completed'], isTrue);
+    // Every event is a valid result event of the free-practice demo.
+    for (final e in h.sink.events) {
+      expect(
+        ResultEvent.fromJson(
+          jsonDecode(jsonEncode(_json(e))) as Map<String, Object?>,
+        ),
+        isNotNull,
+      );
+      expect(e.childRef, demoChildRefUuid);
+    }
+    await tester.tap(_key('completedNewActivity'));
+    await tester.tap(_key('completedBack'));
+    expect(h.newActivities, hasLength(1));
+    expect(h.exits, hasLength(1));
+  });
+
+  for (final device in testDevices) {
+    testWidgets('layout fits and cards stay ≥ 64 dp on ${device.id}', (
+      tester,
+    ) async {
+      setDevice(tester, device, Orientation.landscape);
+      await pumpPlayer(tester, const Locale('ar'));
+      expect(layoutProblems(tester), isEmpty);
+      final card = tester.getSize(find.byType(AnswerCard).first);
+      expect(card.width, greaterThanOrEqualTo(64));
+      final pause = tester.getSize(_key('playerPause'));
+      expect(pause.width, greaterThanOrEqualTo(48));
+      await _answerAll(tester, 6);
+      await precacheAll(tester);
+      expect(layoutProblems(tester), isEmpty);
+    });
+  }
+
+  test(
+    'the bundled content is the same as content/ (tool/content/bundle.py)',
+    () {
+      final source = Directory('../../content');
+      final bundle = Directory('assets/content');
+      String rel(File f, Directory root) =>
+          f.path.substring(root.path.length + 1);
+      Map<String, List<int>> files(Directory root) => {
+        for (final f in root.listSync(recursive: true).whereType<File>())
+          if (!f.path.endsWith('README.md')) rel(f, root): f.readAsBytesSync(),
+      };
+      final a = files(source);
+      final b = files(bundle);
+      expect(b.keys.toSet(), a.keys.toSet());
+      for (final k in a.keys) {
+        expect(b[k], a[k], reason: k);
+      }
+    },
+  );
+
+  test('every demo activity loads and passes the engine checks', () async {
+    final registry = EngineRegistry();
+    for (final id in demoActivityIds) {
+      final config = ActivityConfig.fromJson(
+        jsonDecode(
+          File('assets/content/shared/activities/$id.json').readAsStringSync(),
+        ),
+      );
+      expect(config.activityId.value, id);
+      expect(registry.engineIds, isEmpty);
+    }
+    expect(nextDemoActivity(demoActivityIds.last), demoActivityIds.first);
+  });
+
+  test('the app version of the events matches pubspec.yaml', () {
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    expect(pubspec, contains('version: $benaaAppVersion+'));
+  });
+}
+
+Map<String, Object?> _json(ResultEvent e) => {
+  'eventId': e.eventId,
+  'eventType': e.eventType.wire,
+  'childRef': e.childRef,
+  'sessionId': e.sessionId,
+  'activityId': e.activityId.value,
+  'activityVersion': e.activityVersion,
+  'engineId': e.engineId.value,
+  'skillIds': {
+    'primary': e.skillIds.primary.value,
+    'secondary': [for (final s in e.skillIds.secondary) s.value],
+  },
+  'source': e.source.wire,
+  'context': e.context.wire,
+  'isFreePractice': e.isFreePractice,
+  'deviceTimestamp': e.deviceTime.toIso8601String(),
+  'deviceTzOffsetMin': 0,
+  'appVersion': e.appVersion,
+  'payload': e.payload,
+};

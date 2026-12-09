@@ -738,6 +738,8 @@ void main() {
       // The picker (A04) keeps the portrait lock (D53).
       expect(orientations().last, ['DeviceOrientation.portraitUp']);
       await tester.tap(find.byKey(const Key('pickerCard_skillBuilding')));
+      // The choice A-GENDER (BK-110) is portrait too.
+      await chooseChild(tester);
       setDevice(tester, _iphone, Orientation.landscape);
       await settle(tester);
       expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
