@@ -5,6 +5,7 @@ import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../common/benaa_logo.dart';
+import '../common/entry_header.dart';
 
 /// Destinations of the child navigation rail.
 enum ChildDestination {
@@ -53,12 +54,16 @@ class ChildNavRail extends StatelessWidget {
   /// Safe-area insets at the top and bottom, kept free of items.
   final EdgeInsets verticalInsets;
 
-  static IconData _icon(ChildDestination d) => switch (d) {
+  /// Icon of [d]; null = drawn here (gift and rising bars of the
+  /// references: Material has no filled gift and only thin bars).
+  static IconData? _icon(ChildDestination d) => switch (d) {
     ChildDestination.home => Icons.home_rounded,
-    ChildDestination.skills => Icons.sports_esports_rounded,
-    ChildDestination.progress => Icons.bar_chart_rounded,
+    // Shapes of the references (D69): grid for skills, rising bars for
+    // progress, gift for rewards.
+    ChildDestination.skills => Icons.grid_view_rounded,
+    ChildDestination.progress => null,
     ChildDestination.achievements => Icons.emoji_events_rounded,
-    ChildDestination.rewards => Icons.business_center_rounded,
+    ChildDestination.rewards => null,
     ChildDestination.settings => Icons.settings_rounded,
   };
 
@@ -122,7 +127,7 @@ class ChildNavRail extends StatelessWidget {
               available - (showLogo ? logoHeight + BenaaSpacing.md : 0);
           final itemHeight = (forItems / count - itemGap).clamp(
             BenaaSizes.minTouchTarget,
-            compact ? 64.0 : 88.0,
+            compact ? 64.0 : 100.0,
           );
           return SingleChildScrollView(
             padding: EdgeInsets.symmetric(vertical: verticalPadding),
@@ -136,6 +141,7 @@ class ChildNavRail extends StatelessWidget {
                     _RailItem(
                       key: Key('nav_${d.name}'),
                       icon: _icon(d),
+                      progress: d == ChildDestination.progress,
                       label: _label(l10n, d),
                       selected: d == selected,
                       height: itemHeight,
@@ -159,6 +165,7 @@ class _RailItem extends StatelessWidget {
   const _RailItem({
     super.key,
     required this.icon,
+    this.progress = false,
     required this.label,
     required this.selected,
     required this.height,
@@ -167,7 +174,10 @@ class _RailItem extends StatelessWidget {
     required this.onTap,
   });
 
-  final IconData icon;
+  final IconData? icon;
+
+  /// Draw the rising bars (progress) when [icon] is null.
+  final bool progress;
   final String label;
   final bool selected;
   final double height;
@@ -183,20 +193,26 @@ class _RailItem extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final standard = tokens.mode == BenaaThemeMode.standard;
     final foreground = selected ? tokens.onPrimary : tokens.primary;
+    // D69: icons and labels as large as in the references; D61 sizes (393-dp
+    // phone, x1.5 on tablets). The label shrinks if the item is too short.
+    final f = FixedSizes.scale(
+      FixedSizes.phoneWidth,
+      MediaQuery.sizeOf(context),
+    );
+    final labelFont = (compact ? 14 : 15) * f;
+    final iconSize = math.min(34 * f, height * 0.55);
     final labelStyle = textTheme.labelLarge?.copyWith(
-      fontSize: compact
-          ? BenaaTypeScale.childMinimum
-          : BenaaTypeScale.titleMedium + BenaaSpacing.xxs,
+      fontSize: labelFont,
       color: selected
           ? tokens.onPrimary
           : (standard ? tokens.primaryDark : tokens.ink),
-      fontWeight: BenaaFonts.bold,
+      fontWeight: BenaaFonts.extraBold,
     );
-    Widget iconWidget = Icon(
-      icon,
-      color: foreground,
-      size: compact ? 24 : (height * 0.48).clamp(28.0, 44.0),
-    );
+    Widget iconWidget = switch (icon) {
+      final IconData data => Icon(data, color: foreground, size: iconSize),
+      null when progress => BarsIcon(color: foreground, size: iconSize),
+      null => GiftIcon(color: foreground, size: iconSize),
+    };
     if (standard && !selected) {
       // Filled glyph with a soft top-light shading, as in the references.
       iconWidget = ShaderMask(
@@ -237,8 +253,8 @@ class _RailItem extends StatelessWidget {
                 height: height,
                 width: double.infinity,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: BenaaSpacing.xs,
+                  padding: EdgeInsets.symmetric(
+                    vertical: compact ? BenaaSpacing.xxs : BenaaSpacing.xs,
                     horizontal: BenaaSpacing.xxs,
                   ),
                   child: Column(
@@ -261,4 +277,129 @@ class _RailItem extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Filled gift box (lid, box, ribbon and bow), the rewards icon of the
+/// references (D69). Ribbon and lid edge are gaps, as in Material glyphs.
+class GiftIcon extends StatelessWidget {
+  const GiftIcon({super.key, required this.color, required this.size});
+
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: size,
+      child: CustomPaint(painter: _GiftPainter(color)),
+    );
+  }
+}
+
+class _GiftPainter extends CustomPainter {
+  _GiftPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width;
+    final paint = Paint()..color = color;
+    final gap = s * 0.05;
+    final ribbon = s * 0.12;
+    final cx = s / 2;
+    Radius r(double v) => Radius.circular(s * v);
+    // Bow: two loops above the lid.
+    final loop = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = s * 0.075;
+    canvas.drawOval(
+      Rect.fromLTRB(cx - s * 0.27, s * 0.08, cx - s * 0.02, s * 0.27),
+      loop,
+    );
+    canvas.drawOval(
+      Rect.fromLTRB(cx + s * 0.02, s * 0.08, cx + s * 0.27, s * 0.27),
+      loop,
+    );
+    // Lid and box, each in two halves around the ribbon.
+    for (final (top, bottom, inset, radius) in [
+      (s * 0.27, s * 0.44, s * 0.08, 0.06),
+      (s * 0.44 + gap, s * 0.92, s * 0.14, 0.08),
+    ]) {
+      canvas.drawRRect(
+        RRect.fromLTRBAndCorners(
+          inset,
+          top,
+          cx - ribbon / 2 - gap,
+          bottom,
+          topLeft: r(radius),
+          bottomLeft: r(radius),
+        ),
+        paint,
+      );
+      canvas.drawRRect(
+        RRect.fromLTRBAndCorners(
+          cx + ribbon / 2 + gap,
+          top,
+          s - inset,
+          bottom,
+          topRight: r(radius),
+          bottomRight: r(radius),
+        ),
+        paint,
+      );
+    }
+    // Ribbon down the middle.
+    canvas.drawRect(
+      Rect.fromLTRB(cx - ribbon / 2, s * 0.25, cx + ribbon / 2, s * 0.92),
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_GiftPainter old) => old.color != color;
+}
+
+/// Three thick rising bars, the progress icon of the references (D69).
+class BarsIcon extends StatelessWidget {
+  const BarsIcon({super.key, required this.color, required this.size});
+
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.square(
+      dimension: size,
+      child: CustomPaint(painter: _BarsPainter(color)),
+    );
+  }
+}
+
+class _BarsPainter extends CustomPainter {
+  _BarsPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width;
+    final paint = Paint()..color = color;
+    final width = s * 0.22;
+    final gap = s * 0.08;
+    final left = (s - 3 * width - 2 * gap) / 2;
+    final bottom = s * 0.9;
+    // Rising to the right in both languages, as in the Arabic references.
+    for (final (i, top) in [s * 0.5, s * 0.3, s * 0.1].indexed) {
+      final x = left + i * (width + gap);
+      canvas.drawRRect(
+        RRect.fromLTRBR(x, top, x + width, bottom, Radius.circular(s * 0.05)),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BarsPainter old) => old.color != color;
 }

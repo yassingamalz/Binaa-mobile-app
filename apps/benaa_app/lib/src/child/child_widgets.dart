@@ -173,7 +173,7 @@ class JourneyStageChip extends StatelessWidget {
               gap: 8 * scale,
               style: textTheme.titleMedium?.copyWith(
                 fontSize: (19 * scale).clamp(BenaaTypeScale.childMinimum, 24),
-                fontWeight: BenaaFonts.bold,
+                fontWeight: BenaaFonts.extraBold,
                 color: tokens.ink,
               ),
             ),

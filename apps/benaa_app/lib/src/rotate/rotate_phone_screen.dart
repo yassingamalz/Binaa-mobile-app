@@ -258,7 +258,7 @@ class _Layout extends StatelessWidget {
       ),
     );
     final continueStyle = Theme.of(context).textTheme.titleMedium
-        ?.copyWith(fontWeight: BenaaFonts.bold);
+        ?.copyWith(fontWeight: BenaaFonts.extraBold);
 
     return Stack(
       children: [

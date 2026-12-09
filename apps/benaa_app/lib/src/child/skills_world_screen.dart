@@ -105,7 +105,7 @@ class SkillsWorldScreen extends ConsumerWidget {
                         maxLines: 1,
                         style: textTheme.headlineMedium?.copyWith(
                           fontSize: titleFont,
-                          fontWeight: BenaaFonts.bold,
+                          fontWeight: BenaaFonts.extraBold,
                           color: titleColor,
                           height: 1.3,
                         ),
@@ -213,7 +213,7 @@ class _WorldTile extends StatelessWidget {
                             style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(
                                   fontSize: labelFont,
-                                  fontWeight: BenaaFonts.bold,
+                                  fontWeight: BenaaFonts.extraBold,
                                   color: standard
                                       ? tokens.primaryDark
                                       : tokens.ink,

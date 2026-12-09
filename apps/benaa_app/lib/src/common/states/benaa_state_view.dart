@@ -86,7 +86,7 @@ class BenaaStateView extends StatelessWidget {
             key: const Key('stateTitle'),
             textAlign: TextAlign.center,
             style: (_child ? textTheme.headlineSmall : textTheme.titleLarge)
-                ?.copyWith(color: tokens.ink, fontWeight: BenaaFonts.bold),
+                ?.copyWith(color: tokens.ink, fontWeight: BenaaFonts.extraBold),
           ),
         ),
       ],

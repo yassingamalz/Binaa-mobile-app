@@ -140,7 +140,7 @@ class _Segment extends StatelessWidget {
                           ? BenaaTypeScale.titleMedium + BenaaSpacing.xxs
                           : BenaaTypeScale.titleMedium,
                       color: foreground,
-                      fontWeight: BenaaFonts.bold,
+                      fontWeight: BenaaFonts.extraBold,
                       height: 1.2,
                     ),
                   ),
@@ -183,7 +183,7 @@ class LanguageToggleButton extends ConsumerWidget {
   static TextStyle? _style(BuildContext context, double fontSize) =>
       Theme.of(context).textTheme.titleMedium?.copyWith(
         fontSize: fontSize,
-        fontWeight: BenaaFonts.bold,
+        fontWeight: BenaaFonts.extraBold,
         height: 1.2,
       );
 

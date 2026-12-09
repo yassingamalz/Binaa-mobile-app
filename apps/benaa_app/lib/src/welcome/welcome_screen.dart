@@ -675,7 +675,7 @@ TextStyle? _centerLineStyle(BuildContext context, _Metrics m) {
   final palette = BenaaWelcomePalette.of(BenaaTokens.of(context));
   return Theme.of(context).textTheme.titleLarge?.copyWith(
     fontSize: m.centerLineSize,
-    fontWeight: BenaaFonts.bold,
+    fontWeight: BenaaFonts.extraBold,
     color: palette.heading,
     height: 1.3,
   );
@@ -886,7 +886,7 @@ TextStyle? _titleStyle(BuildContext context, _Metrics m) {
   final palette = BenaaWelcomePalette.of(BenaaTokens.of(context));
   return Theme.of(context).textTheme.headlineMedium?.copyWith(
     fontSize: m.titleSize,
-    fontWeight: BenaaFonts.bold,
+    fontWeight: BenaaFonts.extraBold,
     color: palette.heading,
     height: 1.25,
   );

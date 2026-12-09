@@ -84,19 +84,19 @@ abstract final class BenaaTheme {
       displaySmall: style(
         b.displaySmall,
         BenaaTypeScale.displaySmall,
-        BenaaFonts.bold,
+        BenaaFonts.extraBold,
         t.primaryDark,
       ),
       headlineMedium: style(
         b.headlineMedium,
         BenaaTypeScale.headlineMedium,
-        BenaaFonts.bold,
+        BenaaFonts.extraBold,
         t.primaryDark,
       ),
       headlineSmall: style(
         b.headlineSmall,
         BenaaTypeScale.headlineSmall,
-        BenaaFonts.bold,
+        BenaaFonts.extraBold,
         t.primaryDark,
       ),
       titleLarge: style(
@@ -137,7 +137,7 @@ abstract final class BenaaTheme {
       ),
       labelLarge: b.labelLarge?.copyWith(
         fontSize: BenaaTypeScale.labelLarge,
-        fontWeight: BenaaFonts.bold,
+        fontWeight: BenaaFonts.extraBold,
       ),
       // Material's default w500 is not bundled; use the bundled 600.
       labelMedium: b.labelMedium?.copyWith(
@@ -277,7 +277,7 @@ abstract final class BenaaTheme {
         ),
         selectedLabelTextStyle: textTheme.labelMedium?.copyWith(
           color: t.primaryDark,
-          fontWeight: BenaaFonts.bold,
+          fontWeight: BenaaFonts.extraBold,
         ),
         unselectedLabelTextStyle: textTheme.labelMedium?.copyWith(
           color: t.ink,

@@ -119,7 +119,7 @@ class PillButtonLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = (textStyle ?? Theme.of(context).textTheme.titleMedium)
-        ?.copyWith(color: color, fontWeight: BenaaFonts.bold);
+        ?.copyWith(color: color, fontWeight: BenaaFonts.extraBold);
     final glyph = iconSize ?? (style?.fontSize ?? 16) * 1.3;
     Widget? iconWidget;
     if (icon case final data?) {

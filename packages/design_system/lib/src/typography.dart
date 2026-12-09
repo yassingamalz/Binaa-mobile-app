@@ -19,6 +19,7 @@ abstract final class BenaaFonts {
     'packages/$package/fonts/cairo/Cairo-Regular.ttf',
     'packages/$package/fonts/cairo/Cairo-SemiBold.ttf',
     'packages/$package/fonts/cairo/Cairo-Bold.ttf',
+    'packages/$package/fonts/cairo/Cairo-ExtraBold.ttf',
     'packages/$package/fonts/cairo/Cairo-Black.ttf',
   ];
 
@@ -27,6 +28,11 @@ abstract final class BenaaFonts {
   static const FontWeight regular = FontWeight.w400;
   static const FontWeight semiBold = FontWeight.w600;
   static const FontWeight bold = FontWeight.w700;
+
+  /// Weight of the references (D69, user 2026-12-09: "Cairo 800"): titles,
+  /// greetings, rail labels, tile names and buttons. Body text stays
+  /// [regular] / [semiBold].
+  static const FontWeight extraBold = FontWeight.w800;
 
   /// Heaviest bundled weight (Cairo Black, instanced at wght 900 from the
   /// same variable font). Only for big display titles (BK-103 picker

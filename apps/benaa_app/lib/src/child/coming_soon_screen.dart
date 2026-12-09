@@ -401,7 +401,7 @@ class _TextColumn extends StatelessWidget {
               textAlign: TextAlign.center,
               style: textTheme.titleMedium?.copyWith(
                 fontSize: pillFont,
-                fontWeight: BenaaFonts.bold,
+                fontWeight: BenaaFonts.extraBold,
                 color: titleColor,
                 height: 1.3,
               ),
@@ -445,7 +445,7 @@ class _TextColumn extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: textTheme.displaySmall?.copyWith(
                   fontSize: titleSize,
-                  fontWeight: BenaaFonts.bold,
+                  fontWeight: BenaaFonts.extraBold,
                   color: titleColor,
                   height: 1.3,
                 ),
@@ -472,7 +472,7 @@ class _TextColumn extends StatelessWidget {
         textAlign: TextAlign.center,
         style: textTheme.titleLarge?.copyWith(
           fontSize: m.compact ? 17 : m.font(32, 17),
-          fontWeight: BenaaFonts.bold,
+          fontWeight: BenaaFonts.extraBold,
           color: titleColor,
           height: 1.4,
         ),
@@ -505,7 +505,7 @@ class _TextColumn extends StatelessWidget {
               textAlign: TextAlign.center,
               style: textTheme.titleMedium?.copyWith(
                 fontSize: pillFont,
-                fontWeight: BenaaFonts.bold,
+                fontWeight: BenaaFonts.extraBold,
                 color: titleColor,
                 height: 1.3,
               ),
@@ -613,7 +613,7 @@ class _SignText extends StatelessWidget {
           key: const Key('comingSoonSign'),
           maxLines: 1,
           style: Theme.of(context).textTheme.displaySmall?.copyWith(
-            fontWeight: BenaaFonts.bold,
+            fontWeight: BenaaFonts.extraBold,
             color: highContrast ? tokens.ink : tokens.primaryDark,
             height: 1.25,
           ),

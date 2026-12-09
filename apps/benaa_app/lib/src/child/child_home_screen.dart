@@ -202,7 +202,7 @@ class ChildGreeting extends StatelessWidget {
                 maxLines: 1,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontSize: m.greetingFont,
-                  fontWeight: BenaaFonts.bold,
+                  fontWeight: BenaaFonts.extraBold,
                   color: highContrast ? tokens.ink : tokens.primaryDark,
                   height: 1.2,
                 ),
@@ -239,7 +239,7 @@ class _TrainingCard extends StatelessWidget {
             maxLines: 1,
             style: textTheme.headlineMedium?.copyWith(
               fontSize: m.titleFont,
-              fontWeight: BenaaFonts.bold,
+              fontWeight: BenaaFonts.extraBold,
               color: highContrast ? tokens.ink : tokens.primaryDark,
               height: 1.25,
             ),
@@ -503,7 +503,7 @@ class _Counter extends StatelessWidget {
               '$value',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 fontSize: m.counterFont,
-                fontWeight: BenaaFonts.bold,
+                fontWeight: BenaaFonts.extraBold,
                 color: highContrast ? tokens.ink : tokens.primaryDark,
                 height: 1.2,
               ),
