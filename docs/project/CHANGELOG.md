@@ -1,5 +1,10 @@
 # Changelog
 
+## BK-101 – Coming-soon page in the C01 family (2026-12-09)
+- Header = C01 greeting (avatar with lilac ring, «أهلًا يا بطل»); the journey bar is gone.
+- The word on the sign of the coming-soon picture was painted out (new file coming_soon_scene_blank.png, the delivered file is kept); «قريبًا» / "Soon" is written on it from the new ARB key comingSoonSign, so English no longer shows the Arabic word.
+- Layout checks: text inside a widget keyed `onPicture_*` may lie on its picture. 16 goldens updated; flutter analyze clean, 707 tests pass.
+
 ## BK-099 follow-up – C01 card like the reference (2026-12-08)
 - Card picture and the hair/sparks cut-out taken from BK-099_01 (text and button removed); the boy's hair and the sparks go slightly over the card edge. C02 tiles unchanged (user: only where the reference has the effect).
 - Bigger greeting, title, subtitle and button; avatar with lilac ring; gold medal counter. 18 C01 goldens updated; flutter analyze clean, 707 tests pass. New APK built with the Maven mirror.

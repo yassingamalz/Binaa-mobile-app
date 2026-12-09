@@ -1106,7 +1106,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-095
 
 ### BK-099 – Redesign welcome, child home and skills world from new ChatGPT references (less content)
-- Phase: P0 · Batch: TBD · Status: Awaiting visual approval (2026-12-08) – C01 and C02 rebuilt; APK for the phone test
+- Phase: P0 · Batch: TBD · Status: Awaiting visual approval (2026-12-08) – C01 and C02 rebuilt; APK sent; user (interactive answer, 2026-12-08): "Not tested yet"
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As a child, I want simpler screens with fewer things at once, so that I know what to do.
@@ -1139,7 +1139,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D36, AR-001
 
 ### BK-101 – Child rail in the new style + one reusable "coming soon" page
-- Phase: P0 · Batch: phone test 2026-12-06 · Status: In progress – rail done in BK-099 (D68 B, 2026-12-08); coming-soon page still to redo on the new family (AR-020 empty sign not delivered)
+- Phase: P0 · Batch: phone test 2026-12-06 · Status: Awaiting visual approval (2026-12-09) – rail done in BK-099 (D68 B); coming-soon page in the C01 family: greeting header of C01, sign of the picture painted out in code (coming_soon_scene_blank.png; the delivered file is kept) and «قريبًا» / "Soon" written on it in Flutter
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As a child, I want a clear side menu and a friendly page when a part is not ready, so that I always know where I am and how to go back.
@@ -1150,7 +1150,9 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] One generic coming-soon page (C-COMING) shown for every destination or tile not yet developed (progress, achievements, rewards, tiles, "see all"), instead of the snackbar
   - [ ] Built only with existing assets (boy illustrations, icons, decorations); no new art
   - [ ] No percentage (D23); text from ARB ar/en; tokens only; low-stimulation and high-contrast modes
-  - [ ] BK-095 layout checks pass; goldens on the 5 devices, ar/en, plus compare image with the reference
+  - [x] BK-095 layout checks pass; goldens on the 5 devices, ar/en (16 goldens updated 2026-12-09)
+  - [ ] Check on the phone (APK) and user approval
+- Intentional differences from the reference: header = C01 greeting (no progress bar, D23); rail D68 B (no "coming soon" rail item); the sign word follows the app language.
 - Depends on: BK-095, BK-098
 
 ### BK-102 – Lively splash screen (A01)

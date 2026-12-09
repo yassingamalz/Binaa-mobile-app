@@ -211,7 +211,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: Two cards only, same size as the picker cards; logo place as welcome/picker (D62); neutral card colours.
 
 ### AR-020 – Coming-soon scene with an EMPTY sign
-- For: BK-101 (English shows the Arabic word «قريباً» today) – follow-up of AR-013 · Status: Requested – not delivered yet (2026-12-08)
+- For: BK-101 (English shows the Arabic word «قريباً» today) – follow-up of AR-013 · Status: Requested – not delivered yet (2026-12-08). Workaround 2026-12-09: the sign was painted out in code (coming_soon_scene_blank.png) and the word is written in Flutter; the flag keeps the Benaa logo. The user decides whether AR-020 is still needed
 - Files needed: coming_soon_scene.png (replaces the current file)
 - Format: PNG, transparent background, same size as today (1448 × 1062)
 - Destination: apps/benaa_app/assets/illustrations/scenes/
