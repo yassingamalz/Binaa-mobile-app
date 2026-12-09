@@ -1,0 +1,25 @@
+name: benaa_engine_choice
+description: Engine family F1 Choice (catalog §5.1) - first preset ENG.ODD_ONE_OUT "Find the odd one out" (BK-055).
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  benaa_core_models: any
+  benaa_design_system: any
+  benaa_game_engine: any
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
