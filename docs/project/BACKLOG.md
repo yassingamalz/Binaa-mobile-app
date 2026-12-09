@@ -589,7 +589,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E05 – Game engine framework
 
 ### BK-052 – Engine contract, registry, runner and result emitter
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: D71 first game (2026-12-09) · Status: In progress
 - Visual: no
 - Labels: phase:3, type:feature, area:engine, scope:mvp
 - Story: As the developer, I want one engine contract with a registry, a lifecycle runner and a result emitter, so that about 25 engines can be added as presets of a few families without changing the app.
@@ -597,6 +597,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] `packages/game_engine` per docs/12-architecture.md 8.2–8.3 and docs/04-game-engine-catalog.md 2.1, 2.4, 2.5: registry by `engineId`, lifecycle state machine, scoring hooks, difficulty hook (fixed + lock only in MVP, FR-AS-05)
   - [ ] Results leave only through a `ResultSink` interface (no dependency on `data`); events of FR-RA-01
   - [ ] Shared contract test suite that every preset must pass (docs/12-architecture.md 8.7); golden harness for engine states × ar/en × devices
+- Progress (2026-12-09, D71): `packages/game_engine` built: ActivityConfig/ContentSet readers, EnginePreset contract, EngineRegistry (engine, schema, eligible skill, content set checks), ActivityRunner state machine (hints, modelling, pause, early exit), ResultSink with FR-RA-01 events (`MemoryResultSink` only; the outbox comes with BK-050). 14 runner tests. Open: shared contract test suite for every preset, difficulty hook.
 - Depends on: BK-035, D3, D15
 
 ### BK-053 – Activity schema, content validator and CI content job
@@ -611,7 +612,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-052, D17, D18, D28
 
 ### BK-054 – Shared play components
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: D71 first game (2026-12-09) · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, scope:mvp
 - Story: As a child, I want every game to give instructions by voice, hints, kind feedback and big targets in the same way, so that new games feel familiar and never punish me.
@@ -620,12 +621,13 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] No punishment: neutral "try again", no lost stars, no buzzer (FR-CM-08, NFR-SAFE-02)
   - [ ] Tap-to-place alternative for every drag (FR-CM-12, NFR-A11Y-09); direction helper for RTL/LTR (NFR-L10N-04); responsive play grid with child targets ≥ 64 dp [Suggestion] (NFR-A11Y-01, NFR-DEV-05)
   - [ ] Goldens of hint, correct and try-again states in the three modes
+- Progress (2026-12-09, D71): AnswerCard (correct, try again, faded, hidden, shown answer), PromptBar with replay, ProgressDots, FeedbackBanner, BenaaPlayPalette for the three modes. Goldens BK-055_* cover hint, correct, try again in standard mode; low-stimulation and high-contrast goldens on the first question. Open: tap-to-place for drag (no drag engine yet).
 - Depends on: BK-052, BK-039
 
 ## Epic E06 – MVP engines (proposal, to be confirmed by specialists – D6)
 
 ### BK-055 – Choice family and "Find the odd one out" engine
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: D71 first game (2026-12-09) · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want a "find the odd one out" game driven by JSON, so that I can train classification and logic with many content sets.
@@ -633,6 +635,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Family F1 Choice in `packages/engines/choice` with preset `ENG.ODD_ONE_OUT` (docs/04-game-engine-catalog.md 4.2 #2)
   - [ ] Passes the contract suite; goldens for start, play, hint, correct, try again, end in ar/en, phone and tablet landscape (D8)
   - [ ] Parameters (items, distractors, attempts) come from config; no clinical defaults in code (NFR-CONT-06)
+- Progress (2026-12-09, D71): preset `ENG.ODD_ONE_OUT` in `packages/engines/choice`, activities ACT-ODD_SHAPE-0001 and ACT-ODD_COLOR-0001 on CS-SHAPES-01 (shapes drawn in Flutter); 50 goldens BK-055_*; 9 engine tests, 18 player tests. [Assumption – pending D6: the activities are demo placeholders until specialists confirm the engine and the content.] Real objects: AR-028.
 - Depends on: BK-054, D6 [Assumption – pending D6: engine confirmed by specialists]
 
 ### BK-056 – "Match sounds with pictures" engine (Choice preset)
@@ -737,7 +740,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-063, BK-070, D27
 
 ### BK-065 – Activity details, player and completion
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: D71 first game (2026-12-09) · Status: In progress
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a child, I want to hear what the game is about, play it, pause it and see a kind ending, so that playing feels safe and rewarding.
@@ -746,6 +749,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Pause and exit through A07; early exit keeps partial results with no guilt message (FR-RA-10)
   - [ ] Completion shows stars for completing, no time, no score (D23, NFR-SAFE-03); audio per locale (FR-LC-02)
   - [ ] Result events reach the outbox (integration test with BK-050)
+- Progress (2026-12-09, D71): C05 player and C06 completed built and reachable from «ابدأ التدريب» (no C04 yet); pause panel with continue / leave; early exit sends activity_ended with completed=false; gendered voice and text. Open: C04, A07 lock, outbox integration (BK-050).
 - Depends on: BK-063, BK-055, BK-050, BK-042
 
 ### BK-066 – Comfort settings: guardian edits, child mode applies
