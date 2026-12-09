@@ -76,3 +76,7 @@ Written into: docs/21 R5–R7, BK-103.
 > Ma non dovrebbe essere per tutte le carte, solo le carte in cui il riferimento ha questo effetto qua.
 > Answers: APK mirror "Remember always to use thr mirror" · Next order "BK-101 → BK-110 → voices (Recommended)" · C01 card "Screen should be look like the reference"
 Written into: BK-099, LESSONS_LEARNED L26, CHANGELOG.
+
+## 2026-12-09 – BK-099 / BK-101 approval, AR-020
+> Answers: BK-099 "Not tested yet" · AR-020 "Close AR-020 (Recommended)" · BK-101 "Not tested yet"
+Written into: BACKLOG BK-099, BK-101; ASSET_REQUESTS AR-020.

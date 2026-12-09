@@ -1151,7 +1151,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Built only with existing assets (boy illustrations, icons, decorations); no new art
   - [ ] No percentage (D23); text from ARB ar/en; tokens only; low-stimulation and high-contrast modes
   - [x] BK-095 layout checks pass; goldens on the 5 devices, ar/en (16 goldens updated 2026-12-09)
-  - [ ] Check on the phone (APK) and user approval
+  - [ ] Check on the phone (APK) and user approval (2026-12-09, interactive answer: "Not tested yet")
 - Intentional differences from the reference: header = C01 greeting (no progress bar, D23); rail D68 B (no "coming soon" rail item); the sign word follows the app language.
 - Depends on: BK-095, BK-098
 
