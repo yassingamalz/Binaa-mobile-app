@@ -1,4 +1,5 @@
 import 'package:benaa_app/src/app.dart';
+import 'package:benaa_app/src/choice/child_gender.dart';
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -55,12 +56,14 @@ Future<void> pumpBenaaApp(
   Locale locale, {
   BenaaStartScreen startScreen = BenaaStartScreen.welcome,
   BenaaThemeMode themeMode = BenaaThemeMode.standard,
+  ChildGenderStore? childGenderStore,
 }) async {
   await tester.pumpWidget(
     BenaaApp(
       initialLocale: locale,
       startScreen: startScreen,
       themeMode: themeMode,
+      childGenderStore: childGenderStore,
     ),
   );
   await tester.runAsync(() async {
@@ -150,7 +153,8 @@ Future<void> pumpPortraitComingSoon(
 }
 
 /// From the welcome screen: "start now" → picker A04 (BK-103) → the
-/// Skill Building card (child mode, C01 when the module is on).
+/// Skill Building card → «ولد / Boy» on the choice A-GENDER (BK-110)
+/// (child mode, C01 when the module is on).
 Future<void> startSkillBuilding(WidgetTester tester) async {
   await tester.ensureVisible(find.byKey(const Key('getStartedButton')));
   await settle(tester);
@@ -158,6 +162,18 @@ Future<void> startSkillBuilding(WidgetTester tester) async {
   await settle(tester);
   await showPickerCard(tester, 'skillBuilding');
   await tester.tap(find.byKey(const Key('pickerCard_skillBuilding')));
+  await chooseChild(tester);
+}
+
+/// On the choice A-GENDER (BK-110): waits for the cards, then taps
+/// [gender] ('boy' or 'girl'). Does nothing when the choice did not open
+/// (Skill Building module off: the picker shows «Coming soon»).
+Future<void> chooseChild(WidgetTester tester, {String gender = 'boy'}) async {
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 350));
+  if (find.byKey(const Key('choiceScreen')).evaluate().isEmpty) return;
+  await settle(tester);
+  await tester.tap(find.byKey(Key('choiceCard_$gender')));
 }
 
 /// Swipes the pages of cards of the picker A04 (BK-103, two cards per

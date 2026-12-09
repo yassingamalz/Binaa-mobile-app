@@ -421,4 +421,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get comingSoonSign => 'قريبًا';
+
+  @override
+  String get choiceTitle => 'من سيلعب اليوم؟';
+
+  @override
+  String get choiceBoy => 'ولد';
+
+  @override
+  String get choiceGirl => 'بنت';
+
+  @override
+  String get choiceLastHint => 'آخر اختيار';
+
+  @override
+  String get rotatePhoneMessageGirl => 'أديري الهاتف لنبدأ اللعب';
 }

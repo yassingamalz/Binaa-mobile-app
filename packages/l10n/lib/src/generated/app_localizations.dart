@@ -708,6 +708,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'قريبًا'**
   String get comingSoonSign;
+
+  /// BK-110 (D66, D70): title of the boy / girl choice screen A-GENDER, shown after «تنمية المهارات» on the picker. From reference BK-110_01. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'من سيلعب اليوم؟'**
+  String get choiceTitle;
+
+  /// BK-110: label of the boy card on the choice screen A-GENDER.
+  ///
+  /// In ar, this message translates to:
+  /// **'ولد'**
+  String get choiceBoy;
+
+  /// BK-110: label of the girl card on the choice screen A-GENDER.
+  ///
+  /// In ar, this message translates to:
+  /// **'بنت'**
+  String get choiceGirl;
+
+  /// BK-110 (D70 "Every time, last marked"): screen-reader hint of the card chosen last time on this device (the card also shows a mark).
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر اختيار'**
+  String get choiceLastHint;
+
+  /// BK-110 (D70 "Text and voice"): the rotate-phone sentence when «بنت» was chosen (feminine imperative). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'أديري الهاتف لنبدأ اللعب'**
+  String get rotatePhoneMessageGirl;
 }
 
 class _AppLocalizationsDelegate

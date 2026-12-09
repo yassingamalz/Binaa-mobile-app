@@ -393,4 +393,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoonSign => 'Soon';
+
+  @override
+  String get choiceTitle => 'Who\'s playing today?';
+
+  @override
+  String get choiceBoy => 'Boy';
+
+  @override
+  String get choiceGirl => 'Girl';
+
+  @override
+  String get choiceLastHint => 'Last choice';
+
+  @override
+  String get rotatePhoneMessageGirl => 'Turn your phone to start playing';
 }

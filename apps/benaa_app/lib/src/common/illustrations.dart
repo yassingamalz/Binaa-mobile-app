@@ -158,6 +158,38 @@ abstract final class BenaaIllustrations {
     aspectRatio: 1,
   );
 
+  // AR-018 – the girl matching the boy (BK-110), cleaned from the files
+  // as delivered by tool/assets/clean_ar018.py (halo removed, opaque,
+  // 1024 × 1024 framed like boy_*.png).
+  static const girlWave = IllustrationSpec(
+    requestId: 'AR-018',
+    directory: _characters,
+    fileName: 'girl_wave.png',
+    aspectRatio: 1,
+    contentBounds: Rect.fromLTRB(0.210, 0.014, 0.789, 0.983),
+  );
+  static const girlCheer = IllustrationSpec(
+    requestId: 'AR-018',
+    directory: _characters,
+    fileName: 'girl_cheer.png',
+    aspectRatio: 1,
+    contentBounds: Rect.fromLTRB(0.212, 0.024, 0.788, 0.978),
+  );
+  static const girlPoint = IllustrationSpec(
+    requestId: 'AR-018',
+    directory: _characters,
+    fileName: 'girl_point.png',
+    aspectRatio: 1,
+    contentBounds: Rect.fromLTRB(0.195, 0.013, 0.804, 0.985),
+  );
+  static const girlAvatar = IllustrationSpec(
+    requestId: 'AR-018',
+    directory: _characters,
+    fileName: 'girl_avatar.png',
+    aspectRatio: 1,
+    contentBounds: Rect.fromLTRB(0.031, 0.028, 0.968, 0.994),
+  );
+
   // AR-005 – 512 x 512, transparent.
   static IllustrationSpec world(String fileName) => IllustrationSpec(
     requestId: 'AR-005',

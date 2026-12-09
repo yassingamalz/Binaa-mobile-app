@@ -5,6 +5,7 @@
 library;
 
 export 'src/breakpoints.dart';
+export 'src/choice.dart';
 export 'src/colors.dart';
 export 'src/effects.dart';
 export 'src/motion.dart';

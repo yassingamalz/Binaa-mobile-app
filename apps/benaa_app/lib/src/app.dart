@@ -8,6 +8,7 @@ import 'app/errors/crash_reporter.dart';
 import 'app/logging/benaa_logger.dart';
 import 'app/providers.dart';
 import 'app/routing/app_router.dart';
+import 'choice/child_gender.dart';
 import 'common/full_screen.dart';
 import 'common/voice_prompts.dart';
 import 'demo/demo_child_profile.dart';
@@ -18,6 +19,7 @@ enum BenaaStartScreen {
   splash,
   welcome,
   picker,
+  childChoice,
   rotatePhone,
   childHome,
   skillsWorld,
@@ -31,8 +33,9 @@ enum BenaaStartScreen {
 /// placeholder. Locale and comfort settings are kept in memory only.
 ///
 /// Flow (BK-032, BK-033, BK-102, BK-103): Splash (A01) → Welcome (A02) →
-/// Get started → picker (A04) → Skill Building → child home (C01, demo
-/// data) ↔ skills world (C02) via the navigation rail.
+/// Get started → picker (A04) → Skill Building → boy or girl (A-GENDER,
+/// BK-110) → turn the phone (A-ROTATE, phones in portrait) → child home
+/// (C01, demo data) ↔ skills world (C02) via the navigation rail.
 class BenaaApp extends StatelessWidget {
   const BenaaApp({
     super.key,
@@ -40,6 +43,7 @@ class BenaaApp extends StatelessWidget {
     this.logger,
     this.crashReporter,
     this.voicePrompts,
+    this.childGenderStore,
     this.initialLocale = benaaDefaultLocale,
     this.startScreen = BenaaStartScreen.splash,
     this.themeMode = BenaaThemeMode.standard,
@@ -51,6 +55,10 @@ class BenaaApp extends StatelessWidget {
 
   /// Spoken guidance (BK-109); silent when null (tests).
   final VoicePrompts? voicePrompts;
+
+  /// Where the boy / girl choice is kept (BK-110); in memory when null
+  /// (tests).
+  final ChildGenderStore? childGenderStore;
 
   /// PII-free logger; silent when null (tests).
   final BenaaLogger? logger;
@@ -78,6 +86,7 @@ class BenaaApp extends StatelessWidget {
       BenaaStartScreen.splash => AppRoute.splash.location(),
       BenaaStartScreen.welcome => AppRoute.welcome.location(),
       BenaaStartScreen.picker => AppRoute.picker.location(),
+      BenaaStartScreen.childChoice => AppRoute.childChoice.location(),
       BenaaStartScreen.rotatePhone => AppRoute.rotatePhone.location(),
       BenaaStartScreen.childHome => AppRoute.childHome.location(
         childRef: profile.childRef,
@@ -94,6 +103,7 @@ class BenaaApp extends StatelessWidget {
         logger,
         crashReporter,
         voicePrompts,
+        childGenderStore,
         initialLocale,
         startScreen,
         themeMode,
@@ -106,6 +116,8 @@ class BenaaApp extends StatelessWidget {
           crashReporterProvider.overrideWithValue(crashReporter!),
         if (voicePrompts != null)
           voicePromptsProvider.overrideWithValue(voicePrompts!),
+        if (childGenderStore != null)
+          childGenderStoreProvider.overrideWithValue(childGenderStore!),
         initialLocaleProvider.overrideWithValue(initialLocale),
         initialComfortSettingsProvider.overrideWithValue(
           ComfortSettings.forMode(themeMode),

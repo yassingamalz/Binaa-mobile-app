@@ -488,5 +488,25 @@
   "comingSoonSign": "قريبًا",
   "@comingSoonSign": {
     "description": "Word written on the wooden sign of the coming-soon picture (BK-101). Short: one word."
+  },
+  "choiceTitle": "من سيلعب اليوم؟",
+  "@choiceTitle": {
+    "description": "BK-110 (D66, D70): title of the boy / girl choice screen A-GENDER, shown after «تنمية المهارات» on the picker. From reference BK-110_01. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "choiceBoy": "ولد",
+  "@choiceBoy": {
+    "description": "BK-110: label of the boy card on the choice screen A-GENDER."
+  },
+  "choiceGirl": "بنت",
+  "@choiceGirl": {
+    "description": "BK-110: label of the girl card on the choice screen A-GENDER."
+  },
+  "choiceLastHint": "آخر اختيار",
+  "@choiceLastHint": {
+    "description": "BK-110 (D70 \"Every time, last marked\"): screen-reader hint of the card chosen last time on this device (the card also shows a mark)."
+  },
+  "rotatePhoneMessageGirl": "أديري الهاتف لنبدأ اللعب",
+  "@rotatePhoneMessageGirl": {
+    "description": "BK-110 (D70 \"Text and voice\"): the rotate-phone sentence when «بنت» was chosen (feminine imperative). [Suggestion] Arabic copy to be reviewed by Benaa Center."
   }
 }

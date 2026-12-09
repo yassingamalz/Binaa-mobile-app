@@ -101,5 +101,10 @@
   "homeStarsLabel": "{count, plural, =0{No stars yet} =1{1 star} other{{count} stars}}",
   "homeBadgesLabel": "{count, plural, =0{No badges yet} =1{1 badge} other{{count} badges}}",
   "skillsWorldDiscover": "Discover the skills and practise them",
-  "comingSoonSign": "Soon"
+  "comingSoonSign": "Soon",
+  "choiceTitle": "Who's playing today?",
+  "choiceBoy": "Boy",
+  "choiceGirl": "Girl",
+  "choiceLastHint": "Last choice",
+  "rotatePhoneMessageGirl": "Turn your phone to start playing"
 }
