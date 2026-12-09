@@ -3,6 +3,10 @@
 /// and the shared play components.
 library;
 
+// Engines use the shared IDs and result types through this package only
+// (tool/checks/dependency_rules.sh).
+export 'package:benaa_core_models/benaa_core_models.dart';
+
 export 'src/activity_config.dart';
 export 'src/content_set.dart';
 export 'src/engine.dart';

@@ -200,14 +200,22 @@ class _RaysPainter extends CustomPainter {
       ..color = color
       ..strokeWidth = unit * 0.09
       ..strokeCap = StrokeCap.round;
+    // A small sunburst beyond each end of the bar, centred inside the
+    // end so the strokes fan outwards.
     for (final side in [-1.0, 1.0]) {
-      final x = side < 0 ? -unit * 0.25 : size.width + unit * 0.25;
-      final y = size.height / 2;
-      for (final angle in [-0.55, 0.0, 0.55]) {
-        final dir = Offset(math.cos(angle) * side, math.sin(angle));
-        final from = Offset(x, y) + dir * unit * 0.12;
-        final to = Offset(x, y) + dir * unit * 0.42;
-        canvas.drawLine(from, to, paint);
+      final center = Offset(
+        side < 0 ? unit * 0.45 : size.width - unit * 0.45,
+        size.height / 2,
+      );
+      for (final angle in [-0.75, -0.35, 0.05]) {
+        final a = side < 0 ? math.pi - angle : angle;
+        final dir = Offset(math.cos(a), math.sin(a) - 0.55);
+        final unitDir = dir / dir.distance;
+        canvas.drawLine(
+          center + unitDir * unit * 0.78,
+          center + unitDir * unit * 1.02,
+          paint,
+        );
       }
     }
   }
