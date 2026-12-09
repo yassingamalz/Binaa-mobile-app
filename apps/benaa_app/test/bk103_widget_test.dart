@@ -445,9 +445,8 @@ void main() {
             ? expect(first.center.dx, greaterThan(other.center.dx))
             : expect(first.center.dx, lessThan(other.center.dx));
       }
-      // The app's pill buttons (R7) with the icons of the reference (D69,
-      // user 2026-12-09, replaces the text-only choice V3): one icon each,
-      // the label in the middle of the pill.
+      // The app's pill buttons (R7), text only (user choice V3,
+      // 2026-12-08): no icon, the label exactly in the middle of the pill.
       Rect inButton(String button, Finder of) => tester.getRect(
         find.descendant(of: find.byKey(Key(button)), matching: of),
       );
@@ -457,7 +456,7 @@ void main() {
             of: find.byKey(Key(button)),
             matching: find.byType(Icon),
           ),
-          findsOneWidget,
+          findsNothing,
           reason: button,
         );
       }

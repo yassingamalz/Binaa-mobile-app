@@ -90,3 +90,8 @@ Written into: D69, BK-113.
 ## 2026-12-09 – BK-113 follow-up
 > Answers: welcome buttons "Icons like the ref (Recommended)" · picker "For what already approved keep it" · BK-113 "Not tested yet"
 Written into: BK-113, CHANGELOG.
+
+## 2026-12-09 – Welcome icons and the name
+> Why did you regenerate it with icons on the welcome screen? Buttons and why did you call it benna again?
+> Answer: welcome buttons "Text only, like before (V3)"
+Written into: BK-113, CHANGELOG, LESSONS_LEARNED L27; APK files renamed «binaa-…».
