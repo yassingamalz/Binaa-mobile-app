@@ -1119,6 +1119,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Full RTL (D46), western digits (D43), no percentages (D23), all text from ARB; D61 fixed sizes
   - [x] Layout checks pass on the 5 devices, ar and en, standard / low-stimulation / high-contrast, text scale; 36 BK-099 goldens + before/after sheets (design/explorations/2026-12-08_bk099_before_after/)
   - [ ] New APK; final approval on the phone
+- 2026-12-08 follow-up, user (verbatim): "Vorrei avere anche le card, le schede con gli asset che sono dentro, che escono leggermente dalla card come riferimenti. Dobbiamo farli." Then: "Ma non dovrebbe essere per tutte le carte, solo le carte in cui il riferimento ha questo effetto qua." C01 card (interactive answer): "Screen should be look like the reference". Done: C01 card picture and hair/sparks above the card edge now come from BK-099_01; C02 tiles unchanged (no pop-out in the reference). Next order (interactive answer): "BK-101 → BK-110 → voices (Recommended)".
 - Intentional differences from the reference: world names are the taxonomy names (ARB), not the reference labels; the counters show the demo child's numbers (320 stars, 5 badges); the play sign sits after the word «ابدأ» as on every app button; the tile names wrap on two lines.
 - Depends on: AR-010, AR-011, BK-095, BK-098, D68
 

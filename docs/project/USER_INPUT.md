@@ -70,3 +70,9 @@ Written into: docs/21-screen-guidelines.md, docs/22-screen-inventory.md, D53–D
 > No, le card devono essere le due che erano nel riferimento, poi si scorre verso destra o sinistra, swap, e si trova l'altra, e poi uno spazio sotto per un'altra card.
 > Conferma layout: "Sì, così" (pagina 1 = due card del riferimento; pagina 2 = الأخصائي + spazio per una card futura; pallini)
 Written into: docs/21 R5–R7, BK-103.
+
+## 2026-12-08 – Cards with the picture going out of the card, APK mirror, next order
+> Vorrei avere anche le card, le schede con gli asset che sono dentro, che escono leggermente dalla card come riferimenti. Dobbiamo farli.
+> Ma non dovrebbe essere per tutte le carte, solo le carte in cui il riferimento ha questo effetto qua.
+> Answers: APK mirror "Remember always to use thr mirror" · Next order "BK-101 → BK-110 → voices (Recommended)" · C01 card "Screen should be look like the reference"
+Written into: BK-099, LESSONS_LEARNED L26, CHANGELOG.

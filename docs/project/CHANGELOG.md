@@ -1,5 +1,9 @@
 # Changelog
 
+## BK-099 follow-up – C01 card like the reference (2026-12-08)
+- Card picture and the hair/sparks cut-out taken from BK-099_01 (text and button removed); the boy's hair and the sparks go slightly over the card edge. C02 tiles unchanged (user: only where the reference has the effect).
+- Bigger greeting, title, subtitle and button; avatar with lilac ring; gold medal counter. 18 C01 goldens updated; flutter analyze clean, 707 tests pass. New APK built with the Maven mirror.
+
 ## BK-099 – Child home C01 and skills world C02 rebuilt (2026-12-08)
 - Rail D68 B (user choice "B – narrow at the edge"): white panel against the start edge, full height, rounded inner corners, logo on tablets only, simple purple icons.
 - Child screens use the welcome background with moving waves (still in low-stimulation mode).
