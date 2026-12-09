@@ -110,21 +110,21 @@ class HomeSizes {
   double get padSide => compact ? BenaaSpacing.md : BenaaSpacing.xl;
   double get padVertical => compact ? BenaaSpacing.sm : BenaaSpacing.lg;
 
-  double get avatar => 64 * f;
-  double get greetingFont => 28 * f;
+  double get avatar => 72 * f;
+  double get greetingFont => 30 * f;
   double get gapHeader => 6 * f;
   double get gapCounters => 12 * f;
 
   double get cardRadius => 28 * f;
-  double get cardBorder => 4 * f;
+  double get cardBorder => 6 * f;
   double get cardPadding => 16 * f;
 
-  double get titleFont => 30 * f;
-  double get underlineWidth => 96 * f;
-  double get subtitleFont => 16 * f;
+  double get titleFont => 38 * f;
+  double get underlineWidth => 120 * f;
+  double get subtitleFont => 19 * f;
   double get buttonHeight => math.max(50 * f, BenaaSizes.minTouchTarget);
   double get buttonWidth => 200 * f;
-  double get buttonFont => 22 * f;
+  double get buttonFont => 24 * f;
 
   double get counterHeight => math.max(44 * f, BenaaSizes.minTouchTarget);
   double get counterWidth => 132 * f;
@@ -164,9 +164,21 @@ class _Greeting extends StatelessWidget {
                   : null,
               boxShadow: tokens.cardShadow,
             ),
-            child: const BenaaIllustration(
-              BenaaIllustrations.boyAvatar,
-              circle: true,
+            // White ring outside, lilac ring and background inside, as in
+            // the reference.
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color.lerp(tokens.primary, tokens.surfaceCard, 0.86),
+                border: Border.all(
+                  color: Color.lerp(tokens.primary, tokens.surfaceCard, 0.6)!,
+                  width: 2 * m.f,
+                ),
+              ),
+              child: const BenaaIllustration(
+                BenaaIllustrations.boyAvatar,
+                circle: true,
+              ),
             ),
           ),
           SizedBox(width: BenaaSpacing.md * m.f),
@@ -244,18 +256,26 @@ class _TrainingCard extends StatelessWidget {
           SizedBox(height: 14 * m.f),
           SizedBox(
             width: m.buttonWidth,
-            child: GradientButton(
-              key: const Key('startTrainingButton'),
-              label: l10n.startTraining,
-              icon: Icons.play_arrow_rounded,
-              // A play sign always points right, as in the reference.
-              mirrorIconInRtl: false,
-              centerLabel: true,
-              height: m.buttonHeight,
-              textStyle: textTheme.titleLarge?.copyWith(fontSize: m.buttonFont),
-              onPressed: () => ChildShell.openComingSoon(
-                context,
-                highlight: ChildDestination.home,
+            // The play sign sits on the right of the word in both languages
+            // (reference BK-099_01): the button row is laid out left to
+            // right; the label is one word, so it reads the same.
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: GradientButton(
+                key: const Key('startTrainingButton'),
+                label: l10n.startTraining,
+                icon: Icons.play_arrow_rounded,
+                // A play sign always points right, as in the reference.
+                mirrorIconInRtl: false,
+                centerLabel: true,
+                height: m.buttonHeight,
+                textStyle: textTheme.titleLarge?.copyWith(
+                  fontSize: m.buttonFont,
+                ),
+                onPressed: () => ChildShell.openComingSoon(
+                  context,
+                  highlight: ChildDestination.home,
+                ),
               ),
             ),
           ),
@@ -310,14 +330,14 @@ class _TrainingCard extends StatelessWidget {
       ),
     );
 
-    // As in the reference, the boy comes out of the card: his hair rises
-    // over the top edge, with golden sparks by the raised fist.
+    // As in the reference, the boy comes out of the card: his hair and the
+    // golden sparks by his raised fist rise over the top edge.
     return LayoutBuilder(
       builder: (context, box) {
         final innerWidth = box.maxWidth - 2 * m.cardBorder;
         final innerHeight = box.maxHeight - 2 * m.cardBorder;
         // Scale of the picture (BoxFit.cover, top left) in dp per source
-        // pixel of BK-099_01c.
+        // pixel of BK-099_01.
         final s = math.max(
           innerWidth / _PictureGeometry.width,
           innerHeight / _PictureGeometry.height,
@@ -350,22 +370,6 @@ class _TrainingCard extends StatelessWidget {
                 ),
               ),
             ),
-            if (!highContrast)
-              Positioned(
-                left: left(
-                  _PictureGeometry.sparksLeft,
-                  _PictureGeometry.sparks,
-                ),
-                top: m.cardBorder + (_PictureGeometry.sparksTop - top) * s,
-                width: _PictureGeometry.sparks * s,
-                height: _PictureGeometry.sparks * s,
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    key: const Key('deco_trainingSparks'),
-                    painter: _SparksPainter(color: tokens.star, pointLeft: ltr),
-                  ),
-                ),
-              ),
           ],
         );
       },
@@ -374,57 +378,17 @@ class _TrainingCard extends StatelessWidget {
 }
 
 /// Where the card picture and its cut-out come from in the reference
-/// BK-099_01c (source pixels): the picture is the inside of the card, the
-/// cut-out the boy's hair above it.
+/// BK-099_01 (source pixels): the picture is the inside of the card (text
+/// and button painted out), the cut-out the boy's hair and the sparks
+/// above it.
 abstract final class _PictureGeometry {
-  static const double left = 166;
-  static const double top = 252;
-  static const double width = 1348;
-  static const double height = 438;
-  static const double hairLeft = 300;
-  static const double hairTop = 176;
-  static const double hairWidth = 500;
-
-  /// Box of the sparks, up and to the side of the raised fist.
-  static const double sparksLeft = 755;
-  static const double sparksTop = 200;
-  static const double sparks = 110;
-}
-
-/// Three short golden strokes fanning out from the raised fist (bottom
-/// corner of the box on the boy's side) – reference BK-099_01.
-class _SparksPainter extends CustomPainter {
-  _SparksPainter({required this.color, required this.pointLeft});
-
-  final Color color;
-
-  /// English: the picture is flipped, the sparks fan out to the left.
-  final bool pointLeft;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = size.width * 0.09
-      ..strokeCap = StrokeCap.round;
-    final w = size.width;
-    final h = size.height;
-    double x(double v) => pointLeft ? w - v : v;
-    for (final degrees in [72.0, 47.0, 22.0]) {
-      final a = degrees * math.pi / 180;
-      final from = 0.38 * w;
-      final to = 0.88 * w;
-      canvas.drawLine(
-        Offset(x(math.cos(a) * from), h - math.sin(a) * from),
-        Offset(x(math.cos(a) * to), h - math.sin(a) * to),
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_SparksPainter old) =>
-      old.color != color || old.pointLeft != pointLeft;
+  static const double left = 102;
+  static const double top = 206;
+  static const double width = 1324;
+  static const double height = 460;
+  static const double hairLeft = 360;
+  static const double hairTop = 150;
+  static const double hairWidth = 380;
 }
 
 class _Counters extends StatelessWidget {
@@ -452,8 +416,9 @@ class _Counters extends StatelessWidget {
         _Counter(
           key: const Key('badgesCounter'),
           value: profile.badges,
-          icon: Icons.military_tech_rounded,
-          iconColor: tokens.secondary,
+          medal: true,
+          icon: Icons.star_rounded,
+          iconColor: tokens.star,
           label: l10n.homeBadgesLabel(profile.badges),
           m: m,
         ),
@@ -465,6 +430,7 @@ class _Counters extends StatelessWidget {
 class _Counter extends StatelessWidget {
   const _Counter({
     super.key,
+    this.medal = false,
     required this.value,
     required this.icon,
     required this.iconColor,
@@ -472,6 +438,8 @@ class _Counter extends StatelessWidget {
     required this.m,
   });
 
+  /// Gold medal on a purple ribbon (reference) instead of [icon].
+  final bool medal;
   final int value;
   final IconData icon;
   final Color iconColor;
@@ -499,11 +467,26 @@ class _Counter extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              size: m.counterIcon,
-              color: highContrast ? tokens.ink : iconColor,
-            ),
+            if (medal)
+              SizedBox(
+                width: m.counterIcon,
+                height: m.counterIcon,
+                child: CustomPaint(
+                  painter: _MedalPainter(
+                    ribbon: highContrast ? tokens.ink : tokens.primary,
+                    disc: highContrast ? tokens.surfaceCard : iconColor,
+                    rim: highContrast
+                        ? tokens.ink
+                        : Color.lerp(iconColor, tokens.tertiary, 0.5)!,
+                  ),
+                ),
+              )
+            else
+              Icon(
+                icon,
+                size: m.counterIcon,
+                color: highContrast ? tokens.ink : iconColor,
+              ),
             SizedBox(width: BenaaSpacing.sm * m.f),
             Text(
               // Western digits (D43).
@@ -520,4 +503,59 @@ class _Counter extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Gold medal on a purple V ribbon with a star in the middle (reference
+/// BK-099_01), drawn in token colours.
+class _MedalPainter extends CustomPainter {
+  _MedalPainter({required this.ribbon, required this.disc, required this.rim});
+
+  final Color ribbon;
+  final Color disc;
+  final Color rim;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final ribbonPaint = Paint()..color = ribbon;
+    // Two straps meeting behind the disc.
+    canvas
+      ..drawPath(
+        Path()
+          ..moveTo(w * 0.12, 0)
+          ..lineTo(w * 0.38, 0)
+          ..lineTo(w * 0.58, h * 0.5)
+          ..lineTo(w * 0.36, h * 0.5)
+          ..close(),
+        ribbonPaint,
+      )
+      ..drawPath(
+        Path()
+          ..moveTo(w * 0.88, 0)
+          ..lineTo(w * 0.62, 0)
+          ..lineTo(w * 0.42, h * 0.5)
+          ..lineTo(w * 0.64, h * 0.5)
+          ..close(),
+        ribbonPaint,
+      );
+    final centre = Offset(w * 0.5, h * 0.64);
+    final r = w * 0.34;
+    canvas
+      ..drawCircle(centre, r, Paint()..color = rim)
+      ..drawCircle(centre, r * 0.8, Paint()..color = disc);
+    // Five-pointed star.
+    final star = Path();
+    for (var i = 0; i < 10; i++) {
+      final a = -math.pi / 2 + i * math.pi / 5;
+      final rr = i.isEven ? r * 0.5 : r * 0.22;
+      final p = centre + Offset(math.cos(a) * rr, math.sin(a) * rr);
+      i == 0 ? star.moveTo(p.dx, p.dy) : star.lineTo(p.dx, p.dy);
+    }
+    canvas.drawPath(star..close(), Paint()..color = rim);
+  }
+
+  @override
+  bool shouldRepaint(_MedalPainter old) =>
+      old.ribbon != ribbon || old.disc != disc || old.rim != rim;
 }

@@ -109,25 +109,24 @@ abstract final class BenaaIllustrations {
   );
 
   // AR-010 – picture of today's training card on the child home (C01,
-  // BK-099): the card of the reference BK-099_01c (no text) cropped to its
-  // inside, the blank button shape painted over with the background,
-  // 1200 x 390. The cheering boy is on the LEFT (end side in Arabic); it is
-  // flipped in English.
+  // BK-099): the inside of the card of the reference BK-099_01, its text
+  // and button painted over with the background, 1200 x 417. The cheering
+  // boy is on the LEFT (end side in Arabic); it is flipped in English.
   static const childHomeTraining = IllustrationSpec(
     requestId: 'AR-010',
     directory: _scenes,
     fileName: 'child_home_training.jpg',
-    aspectRatio: 1200 / 390,
+    aspectRatio: 1200 / 417,
   );
 
-  // AR-010 – the boy's hair above the card in BK-099_01c (x 300–800,
-  // y 176–252), transparent: drawn over the card's top edge so the boy
-  // comes out of the card as in the reference. 500 x 76.
+  // AR-010 – the boy's hair and the golden sparks above the card in
+  // BK-099_01 (x 360–740, y 150–206), transparent: drawn over the card's
+  // top edge so the boy comes out of the card as in the reference. 380 x 56.
   static const childHomeTrainingTop = IllustrationSpec(
     requestId: 'AR-010',
     directory: _scenes,
     fileName: 'child_home_training_top.png',
-    aspectRatio: 500 / 76,
+    aspectRatio: 380 / 56,
   );
 
   // AR-004 – 1024 x 1024, transparent.

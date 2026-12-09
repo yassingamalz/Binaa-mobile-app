@@ -22,11 +22,11 @@ double _fontSize(WidgetTester tester, Finder finder) =>
 void main() {
   group('D61 fixed sizes on C01', () {
     final expected = {
-      'phone_small': 28 * 360 / 393,
-      'iphone': 28.0,
-      'tablet_android': 42.0,
-      'ipad11': 42.0,
-      'ipad13': 42.0,
+      'phone_small': 30 * 360 / 393,
+      'iphone': 30.0,
+      'tablet_android': 45.0,
+      'ipad11': 45.0,
+      'ipad13': 45.0,
     };
     for (final device in testDevices) {
       testWidgets('greeting and button size on ${device.id}', (tester) async {
@@ -46,7 +46,7 @@ void main() {
         );
         expect(button.height, greaterThanOrEqualTo(48));
         final avatar = tester.getSize(find.byKey(const Key('childAvatar')));
-        expect(avatar.width, moreOrLessEquals(64 * greeting / 28));
+        expect(avatar.width, moreOrLessEquals(72 * greeting / 30));
       });
     }
   });
