@@ -11,6 +11,10 @@ abstract class VoicePrompts {
   /// still playing stops first.
   Future<void> play(String name, Locale locale);
 
+  /// Plays the audio file at [assetPath] (content audio, D17: e.g. an
+  /// activity's instruction); a prompt that is still playing stops first.
+  Future<void> playAsset(String assetPath);
+
   /// Stops the prompt that is playing, if any.
   Future<void> stop();
 
@@ -30,6 +34,9 @@ class SilentVoicePrompts implements VoicePrompts {
   Future<void> play(String name, Locale locale) async {}
 
   @override
+  Future<void> playAsset(String assetPath) async {}
+
+  @override
   Future<void> stop() async {}
 
   @override
@@ -43,11 +50,15 @@ class JustAudioVoicePrompts implements VoicePrompts {
   AudioPlayer? _player;
 
   @override
-  Future<void> play(String name, Locale locale) async {
+  Future<void> play(String name, Locale locale) =>
+      playAsset(VoicePrompts.assetOf(name, locale));
+
+  @override
+  Future<void> playAsset(String assetPath) async {
     try {
       final player = _player ??= AudioPlayer();
       await player.stop();
-      await player.setAsset(VoicePrompts.assetOf(name, locale));
+      await player.setAsset(assetPath);
       await player.play();
     } on Object {
       // Sound is a help, never a requirement.

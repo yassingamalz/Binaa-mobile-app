@@ -436,4 +436,57 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rotatePhoneMessageGirl => 'أديري الهاتف لنبدأ اللعب';
+
+  @override
+  String get playReplayInstruction => 'اسمع التعليمات مرة أخرى';
+
+  @override
+  String playProgressLabel(int current, int total) {
+    return 'السؤال $current من $total';
+  }
+
+  @override
+  String playPraise(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أحسنتِ!',
+      'other': 'أحسنت!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playTryAgain(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'حاولي مرة أخرى',
+      'other': 'حاول مرة أخرى',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get playHint => 'مساعدة';
+
+  @override
+  String get playPause => 'إيقاف مؤقت';
+
+  @override
+  String get playPausedTitle => 'استراحة';
+
+  @override
+  String get playContinue => 'متابعة';
+
+  @override
+  String get playExit => 'الخروج من النشاط';
+
+  @override
+  String get playNewActivity => 'نشاط جديد';
+
+  @override
+  String get playBack => 'العودة';
+
+  @override
+  String get playStarsLabel => 'ثلاث نجوم لإكمال النشاط';
+
+  @override
+  String get playLoadError => 'لا يمكن فتح هذا النشاط الآن';
 }

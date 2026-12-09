@@ -23,6 +23,9 @@ class _FakeVoice implements VoicePrompts {
       played.add('$name/${locale.languageCode}');
 
   @override
+  Future<void> playAsset(String assetPath) async => played.add(assetPath);
+
+  @override
   Future<void> stop() async => stops++;
 
   @override

@@ -508,5 +508,75 @@
   "rotatePhoneMessageGirl": "أديري الهاتف لنبدأ اللعب",
   "@rotatePhoneMessageGirl": {
     "description": "BK-110 (D70 \"Text and voice\"): the rotate-phone sentence when «بنت» was chosen (feminine imperative). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "playReplayInstruction": "اسمع التعليمات مرة أخرى",
+  "@playReplayInstruction": {
+    "description": "C05 (D71): screen-reader name of the speaker button of the instruction pill."
+  },
+  "playProgressLabel": "السؤال {current} من {total}",
+  "@playProgressLabel": {
+    "description": "C05: screen-reader label of the progress dots (no score).",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "playPraise": "{gender, select, female{أحسنتِ!} other{أحسنت!}}",
+  "@playPraise": {
+    "description": "C05/C06 (references C05_01b, C06_01): praise after a right answer and on the end screen. gender: female or other (boy/girl choice, D70). [Suggestion] Arabic copy to be reviewed by Benaa Center.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "playTryAgain": "{gender, select, female{حاولي مرة أخرى} other{حاول مرة أخرى}}",
+  "@playTryAgain": {
+    "description": "C05: calm cue after a wrong answer; no penalty (catalog 2.4). gender: female or other. [Suggestion] Arabic copy to be reviewed by Benaa Center.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "playHint": "مساعدة",
+  "@playHint": {
+    "description": "C05: screen-reader name of the hint button (hint ladder, catalog 2.7)."
+  },
+  "playPause": "إيقاف مؤقت",
+  "@playPause": {
+    "description": "C05: screen-reader name of the pause button."
+  },
+  "playPausedTitle": "استراحة",
+  "@playPausedTitle": {
+    "description": "C05: title of the pause panel."
+  },
+  "playContinue": "متابعة",
+  "@playContinue": {
+    "description": "C05: pause panel, back to the game."
+  },
+  "playExit": "الخروج من النشاط",
+  "@playExit": {
+    "description": "C05: pause panel, leave early (results so far are kept, no guilt message)."
+  },
+  "playNewActivity": "نشاط جديد",
+  "@playNewActivity": {
+    "description": "C06 (reference C06_01): main button of the end screen."
+  },
+  "playBack": "العودة",
+  "@playBack": {
+    "description": "C06: second button of the end screen, back to the child home."
+  },
+  "playStarsLabel": "ثلاث نجوم لإكمال النشاط",
+  "@playStarsLabel": {
+    "description": "C06: screen-reader label of the stars (stars for finishing, no score, D23)."
+  },
+  "playLoadError": "لا يمكن فتح هذا النشاط الآن",
+  "@playLoadError": {
+    "description": "C05: calm message when an activity cannot be loaded or played on this app version."
   }
 }

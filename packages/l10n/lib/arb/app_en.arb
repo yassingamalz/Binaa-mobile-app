@@ -106,5 +106,18 @@
   "choiceBoy": "Boy",
   "choiceGirl": "Girl",
   "choiceLastHint": "Last choice",
-  "rotatePhoneMessageGirl": "Turn your phone to start playing"
+  "rotatePhoneMessageGirl": "Turn your phone to start playing",
+  "playReplayInstruction": "Listen to the instruction again",
+  "playProgressLabel": "Question {current} of {total}",
+  "playPraise": "{gender, select, female{Well done!} other{Well done!}}",
+  "playTryAgain": "{gender, select, female{Try again} other{Try again}}",
+  "playHint": "Help",
+  "playPause": "Pause",
+  "playPausedTitle": "Break time",
+  "playContinue": "Continue",
+  "playExit": "Leave the activity",
+  "playNewActivity": "New activity",
+  "playBack": "Back",
+  "playStarsLabel": "Three stars for finishing the activity",
+  "playLoadError": "This activity can't open right now"
 }

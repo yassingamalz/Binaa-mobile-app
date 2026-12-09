@@ -198,27 +198,20 @@ void main() {
     expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
   });
 
-  testWidgets('home placeholders open the coming-soon page with home '
-      'highlighted', (tester) async {
+  testWidgets('start training opens the first game (D71), not the '
+      'coming-soon page', (tester) async {
     setDevice(tester, _tablet, Orientation.landscape);
-    final handle = tester.ensureSemantics();
     await pumpBenaaApp(
       tester,
       const Locale('en'),
       startScreen: BenaaStartScreen.childHome,
     );
-    for (final key in ['startTrainingButton']) {
-      await tester.tap(find.byKey(Key(key)));
-      await settle(tester);
-      expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
-      expect(_selected(tester, 'home'), isTrue, reason: key);
-      expect(find.byType(SnackBar), findsNothing);
-      // Home in the rail goes back to the child home.
-      await tester.tap(find.byKey(const Key('nav_home')));
-      await settle(tester);
-      expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
-    }
-    handle.dispose();
+    await tester.tap(find.byKey(const Key('startTrainingButton')));
+    await tester.pump();
+    await tester.pump();
+    expect(find.byKey(const Key('playerScreen')), findsOneWidget);
+    expect(find.byKey(const Key('comingSoonScreen')), findsNothing);
+    expect(find.byType(SnackBar), findsNothing);
   });
 
   testWidgets('skills world tiles open the coming-soon page with skills '

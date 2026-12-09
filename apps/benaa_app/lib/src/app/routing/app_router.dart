@@ -4,7 +4,8 @@
 /// that exist are registered: A01 splash (initial location, BK-102), A02
 /// welcome, A04 picker (BK-103), A-GENDER boy / girl (BK-110), A-COMING (portrait coming-soon page of
 /// the picker cards without screens yet), C01 child home, C02 skills
-/// world, and C-COMING, the one generic coming-soon page (BK-101) shown for
+/// world, C05 the activity player (D71, first game), and C-COMING, the
+/// one generic coming-soon page (BK-101) shown for
 /// every child destination or tile not developed yet. Child routes exist
 /// only while the Skill Building module flag is on. Unknown locations show
 /// the calm error screen.
@@ -22,6 +23,8 @@ import '../../child/child_shell.dart';
 import '../../child/coming_soon_screen.dart';
 import '../../child/skills_world_screen.dart';
 import '../../choice/child_choice_screen.dart';
+import '../../play/activity_catalog.dart';
+import '../../play/activity_player_screen.dart';
 import '../../common/feedback.dart';
 import '../../common/states/benaa_state_view.dart';
 import '../../picker/picker_screen.dart';
@@ -65,6 +68,11 @@ enum AppRoute {
 
   /// C02 – Skills world (landscape, D8).
   skillsWorld('C02', '/child/:childRef/skills'),
+
+  /// C05 – Activity player (D71: the first game), with C06 completed at
+  /// its end. Full screen, outside the child shell (references C05_01,
+  /// C06_01); landscape (D8).
+  activityPlayer('C05', '/child/:childRef/play/:activityId'),
 
   /// C-COMING – generic coming-soon page inside the child shell (BK-101).
   /// Query parameter [comingSoonFromParameter]: the rail item to highlight.
@@ -234,6 +242,32 @@ GoRouter createAppRouter({
           ),
         ),
       if (childMode)
+        GoRoute(
+          name: AppRoute.activityPlayer.id,
+          path: AppRoute.activityPlayer.path,
+          pageBuilder: (context, state) {
+            final ref = state.pathParameters['childRef'] ?? childRef;
+            final activityId = state.pathParameters['activityId']!;
+            return NoTransitionPage<void>(
+              key: state.pageKey,
+              child: ActivityPlayerScreen(
+                activityId: activityId,
+                onExit: () => context.goNamed(
+                  AppRoute.childHome.id,
+                  pathParameters: {'childRef': ref},
+                ),
+                onNewActivity: () => context.goNamed(
+                  AppRoute.activityPlayer.id,
+                  pathParameters: {
+                    'childRef': ref,
+                    'activityId': nextDemoActivity(activityId),
+                  },
+                ),
+              ),
+            );
+          },
+        ),
+      if (childMode)
         ShellRoute(
           builder: (context, state, child) {
             final ref = state.pathParameters['childRef'] ?? childRef;
@@ -265,7 +299,16 @@ GoRouter createAppRouter({
               path: AppRoute.childHome.path,
               pageBuilder: (context, state) => NoTransitionPage<void>(
                 key: state.pageKey,
-                child: ChildHomeScreen(compact: _compact(context)),
+                child: ChildHomeScreen(
+                  compact: _compact(context),
+                  onStartTraining: () => context.goNamed(
+                    AppRoute.activityPlayer.id,
+                    pathParameters: {
+                      'childRef': state.pathParameters['childRef'] ?? childRef,
+                      'activityId': demoActivityIds.first,
+                    },
+                  ),
+                ),
               ),
             ),
             GoRoute(
