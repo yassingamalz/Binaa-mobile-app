@@ -185,7 +185,7 @@ class _WorldTile extends StatelessWidget {
               highlight: ChildDestination.skills,
             ),
             child: Padding(
-              padding: EdgeInsets.fromLTRB(6 * f, 8 * f, 6 * f, 6 * f),
+              padding: EdgeInsets.fromLTRB(6 * f, 4 * f, 6 * f, 6 * f),
               child: Column(
                 children: [
                   Expanded(
@@ -194,13 +194,12 @@ class _WorldTile extends StatelessWidget {
                       key: Key('worldIcon_${world.name}'),
                     ),
                   ),
-                  SizedBox(height: 2 * f),
                   // Two lines of room: long names wrap; with large system
                   // text a name that needs more shrinks to fit (never cut).
                   SizedBox(
                     height:
                         MediaQuery.textScalerOf(context).scale(labelFont) *
-                        1.25 *
+                        1.15 *
                         2,
                     child: LayoutBuilder(
                       builder: (context, box) => FittedBox(
@@ -217,7 +216,7 @@ class _WorldTile extends StatelessWidget {
                                   color: standard
                                       ? tokens.primaryDark
                                       : tokens.ink,
-                                  height: 1.25,
+                                  height: 1.15,
                                 ),
                           ),
                         ),

@@ -58,7 +58,7 @@ class ComingSoonScreen extends ConsumerWidget {
     return LayoutBuilder(
       key: const Key('comingSoonScreen'),
       builder: (context, constraints) {
-        final m = _Metrics(constraints.biggest, compact: compact);
+        final m = _Metrics(constraints.biggest, compact: compact, f: f);
         final home = HomeSizes(f, constraints.biggest, compact: compact);
         return Padding(
           padding: EdgeInsets.fromLTRB(
@@ -128,6 +128,7 @@ class ComingSoonPortraitCard extends StatelessWidget {
         final m = _Metrics(
           compact || !vertical ? size : Size(size.width, size.width * 0.65),
           compact: compact,
+          f: HomeSizes.factor(MediaQuery.sizeOf(context)),
         );
         return _ComingSoonCard(
           m: m,
@@ -139,19 +140,19 @@ class ComingSoonPortraitCard extends StatelessWidget {
   }
 }
 
-/// Sizes of the page: reference sizes x [scale] on tablets, fixed compact
-/// sizes on phones.
+/// Sizes of the page: reference sizes x [scale] on tablets; on phones the
+/// sizes of the reference on a 393-dp phone x [f] (D61, D69).
 class _Metrics {
-  factory _Metrics(Size size, {required bool compact}) {
-    if (compact) return _Metrics._(size, true, 0.62, 0);
+  factory _Metrics(Size size, {required bool compact, double f = 1}) {
+    if (compact) return _Metrics._(size, true, 0.62, 0, f);
     final s = math
         .min(size.width / _refWidth, size.height / _refHeight)
         .clamp(0.6, 1.3);
     final extra = math.max(0.0, size.height - _refHeight * s);
-    return _Metrics._(size, false, s, extra);
+    return _Metrics._(size, false, s, extra, f);
   }
 
-  _Metrics._(this.size, this.compact, this.scale, this.extra);
+  _Metrics._(this.size, this.compact, this.scale, this.extra, this.f);
 
   static const double _refWidth = 1076;
   static const double _refHeight = 700;
@@ -160,10 +161,13 @@ class _Metrics {
   final bool compact;
   final double scale;
 
+  /// D61 factor (1 on the 393-dp phone).
+  final double f;
+
   /// Height beyond the reference proportions (tall tablets).
   final double extra;
 
-  double get padSide => compact ? BenaaSpacing.sm + 4 : BenaaSpacing.lg * scale;
+  double get padSide => compact ? BenaaSpacing.sm * f : BenaaSpacing.lg * scale;
   double get padTop =>
       compact ? BenaaSpacing.sm : BenaaSpacing.sm * scale + extra * 0.08;
 
@@ -174,11 +178,10 @@ class _Metrics {
       compact ? BenaaSpacing.sm : 22 * scale + extra * 0.08;
 
   double get cardRadius => compact ? BenaaRadius.lg : 36 * scale;
-  double get cardPadding => compact ? BenaaSpacing.sm + 4 : 28 * scale;
+  double get cardPadding => compact ? 10 * f : 28 * scale;
   double get gapTextPicture => compact ? BenaaSpacing.sm + 4 : 28 * scale;
   double get gapRowButtons => compact ? BenaaSpacing.sm + 2 : 24 * scale;
-  double get buttonHeight =>
-      math.max(compact ? BenaaSizes.minTouchTarget : 62 * scale, 48);
+  double get buttonHeight => math.max(compact ? 56 * f : 62 * scale, 48);
   double get buttonGap => compact ? BenaaSpacing.sm + 4 : 24 * scale;
 
   /// Font size: reference size x scale, never below [min].
@@ -210,8 +213,10 @@ class _ComingSoonCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final buttonStyle = textTheme.titleMedium?.copyWith(
-      fontSize: m.compact ? BenaaTypeScale.childMinimum : m.font(24, 16),
+      fontSize: m.compact ? 18 * m.f : m.font(24, 16),
     );
+    // Icons as large as in the reference (D69).
+    final buttonIcon = (buttonStyle?.fontSize ?? 16) * 1.6;
     final buttons = LayoutBuilder(
       builder: (context, constraints) => ConstrainedBox(
         constraints: BoxConstraints(maxHeight: m.buttonHeight + 4),
@@ -230,6 +235,7 @@ class _ComingSoonCard extends StatelessWidget {
                     mirrorIconInRtl: false,
                     height: m.buttonHeight,
                     textStyle: buttonStyle,
+                    iconSize: buttonIcon,
                     horizontalPadding: m.compact
                         ? BenaaSpacing.sm
                         : BenaaSpacing.lg,
@@ -246,6 +252,7 @@ class _ComingSoonCard extends StatelessWidget {
                       mirrorIconInRtl: false,
                       height: m.buttonHeight,
                       textStyle: buttonStyle,
+                      iconSize: buttonIcon,
                       horizontalPadding: m.compact
                           ? BenaaSpacing.sm
                           : BenaaSpacing.lg,
@@ -306,12 +313,9 @@ class _ComingSoonCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   // Tablets give the scene a little more room (reference).
-                  Expanded(flex: m.compact ? 21 : 19, child: text),
+                  Expanded(flex: 19, child: text),
                   SizedBox(width: m.gapTextPicture),
-                  Expanded(
-                    flex: m.compact ? 20 : 23,
-                    child: _Scene(m: m),
-                  ),
+                  Expanded(flex: 23, child: _Scene(m: m)),
                 ],
               ),
             ),
@@ -368,9 +372,9 @@ class _TextColumn extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final standard = tokens.mode == BenaaThemeMode.standard;
     final highContrast = tokens.mode == BenaaThemeMode.highContrast;
-    final s = m.compact ? 0.6 : m.scale;
-    final titleSize = m.compact ? 38.0 : m.font(84, 38);
-    final pillFont = m.compact ? BenaaTypeScale.childMinimum : m.font(22, 16);
+    final s = m.compact ? 0.75 * m.f : m.scale;
+    final titleSize = m.compact ? 48 * m.f : m.font(84, 38);
+    final pillFont = m.compact ? 15 * m.f : m.font(22, 16);
     final laurelHeight = titleSize * 1.45;
     final titleColor = standard ? tokens.primaryDark : tokens.ink;
     final pillBorder = highContrast
@@ -471,7 +475,7 @@ class _TextColumn extends StatelessWidget {
         key: const Key('comingSoonBody'),
         textAlign: TextAlign.center,
         style: textTheme.titleLarge?.copyWith(
-          fontSize: m.compact ? 17 : m.font(32, 17),
+          fontSize: m.compact ? 18 * m.f : m.font(32, 17),
           fontWeight: BenaaFonts.extraBold,
           color: titleColor,
           height: 1.4,
