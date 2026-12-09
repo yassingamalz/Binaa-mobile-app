@@ -1,0 +1,318 @@
+{
+  "contentSetId": "CS-SHAPES-01",
+  "version": 1,
+  "items": [
+    {
+      "itemId": "shape_circle_purple",
+      "visual": {
+        "kind": "shape",
+        "shape": "circle",
+        "color": "purple"
+      },
+      "label": "shape_circle_purple",
+      "tags": {
+        "shape": "circle",
+        "color": "purple"
+      }
+    },
+    {
+      "itemId": "shape_circle_orange",
+      "visual": {
+        "kind": "shape",
+        "shape": "circle",
+        "color": "orange"
+      },
+      "label": "shape_circle_orange",
+      "tags": {
+        "shape": "circle",
+        "color": "orange"
+      }
+    },
+    {
+      "itemId": "shape_circle_green",
+      "visual": {
+        "kind": "shape",
+        "shape": "circle",
+        "color": "green"
+      },
+      "label": "shape_circle_green",
+      "tags": {
+        "shape": "circle",
+        "color": "green"
+      }
+    },
+    {
+      "itemId": "shape_circle_blue",
+      "visual": {
+        "kind": "shape",
+        "shape": "circle",
+        "color": "blue"
+      },
+      "label": "shape_circle_blue",
+      "tags": {
+        "shape": "circle",
+        "color": "blue"
+      }
+    },
+    {
+      "itemId": "shape_square_purple",
+      "visual": {
+        "kind": "shape",
+        "shape": "square",
+        "color": "purple"
+      },
+      "label": "shape_square_purple",
+      "tags": {
+        "shape": "square",
+        "color": "purple"
+      }
+    },
+    {
+      "itemId": "shape_square_orange",
+      "visual": {
+        "kind": "shape",
+        "shape": "square",
+        "color": "orange"
+      },
+      "label": "shape_square_orange",
+      "tags": {
+        "shape": "square",
+        "color": "orange"
+      }
+    },
+    {
+      "itemId": "shape_square_green",
+      "visual": {
+        "kind": "shape",
+        "shape": "square",
+        "color": "green"
+      },
+      "label": "shape_square_green",
+      "tags": {
+        "shape": "square",
+        "color": "green"
+      }
+    },
+    {
+      "itemId": "shape_square_blue",
+      "visual": {
+        "kind": "shape",
+        "shape": "square",
+        "color": "blue"
+      },
+      "label": "shape_square_blue",
+      "tags": {
+        "shape": "square",
+        "color": "blue"
+      }
+    },
+    {
+      "itemId": "shape_triangle_purple",
+      "visual": {
+        "kind": "shape",
+        "shape": "triangle",
+        "color": "purple"
+      },
+      "label": "shape_triangle_purple",
+      "tags": {
+        "shape": "triangle",
+        "color": "purple"
+      }
+    },
+    {
+      "itemId": "shape_triangle_orange",
+      "visual": {
+        "kind": "shape",
+        "shape": "triangle",
+        "color": "orange"
+      },
+      "label": "shape_triangle_orange",
+      "tags": {
+        "shape": "triangle",
+        "color": "orange"
+      }
+    },
+    {
+      "itemId": "shape_triangle_green",
+      "visual": {
+        "kind": "shape",
+        "shape": "triangle",
+        "color": "green"
+      },
+      "label": "shape_triangle_green",
+      "tags": {
+        "shape": "triangle",
+        "color": "green"
+      }
+    },
+    {
+      "itemId": "shape_triangle_blue",
+      "visual": {
+        "kind": "shape",
+        "shape": "triangle",
+        "color": "blue"
+      },
+      "label": "shape_triangle_blue",
+      "tags": {
+        "shape": "triangle",
+        "color": "blue"
+      }
+    },
+    {
+      "itemId": "shape_star_purple",
+      "visual": {
+        "kind": "shape",
+        "shape": "star",
+        "color": "purple"
+      },
+      "label": "shape_star_purple",
+      "tags": {
+        "shape": "star",
+        "color": "purple"
+      }
+    },
+    {
+      "itemId": "shape_star_orange",
+      "visual": {
+        "kind": "shape",
+        "shape": "star",
+        "color": "orange"
+      },
+      "label": "shape_star_orange",
+      "tags": {
+        "shape": "star",
+        "color": "orange"
+      }
+    },
+    {
+      "itemId": "shape_star_green",
+      "visual": {
+        "kind": "shape",
+        "shape": "star",
+        "color": "green"
+      },
+      "label": "shape_star_green",
+      "tags": {
+        "shape": "star",
+        "color": "green"
+      }
+    },
+    {
+      "itemId": "shape_star_blue",
+      "visual": {
+        "kind": "shape",
+        "shape": "star",
+        "color": "blue"
+      },
+      "label": "shape_star_blue",
+      "tags": {
+        "shape": "star",
+        "color": "blue"
+      }
+    },
+    {
+      "itemId": "shape_heart_purple",
+      "visual": {
+        "kind": "shape",
+        "shape": "heart",
+        "color": "purple"
+      },
+      "label": "shape_heart_purple",
+      "tags": {
+        "shape": "heart",
+        "color": "purple"
+      }
+    },
+    {
+      "itemId": "shape_heart_orange",
+      "visual": {
+        "kind": "shape",
+        "shape": "heart",
+        "color": "orange"
+      },
+      "label": "shape_heart_orange",
+      "tags": {
+        "shape": "heart",
+        "color": "orange"
+      }
+    },
+    {
+      "itemId": "shape_heart_green",
+      "visual": {
+        "kind": "shape",
+        "shape": "heart",
+        "color": "green"
+      },
+      "label": "shape_heart_green",
+      "tags": {
+        "shape": "heart",
+        "color": "green"
+      }
+    },
+    {
+      "itemId": "shape_heart_blue",
+      "visual": {
+        "kind": "shape",
+        "shape": "heart",
+        "color": "blue"
+      },
+      "label": "shape_heart_blue",
+      "tags": {
+        "shape": "heart",
+        "color": "blue"
+      }
+    },
+    {
+      "itemId": "shape_diamond_purple",
+      "visual": {
+        "kind": "shape",
+        "shape": "diamond",
+        "color": "purple"
+      },
+      "label": "shape_diamond_purple",
+      "tags": {
+        "shape": "diamond",
+        "color": "purple"
+      }
+    },
+    {
+      "itemId": "shape_diamond_orange",
+      "visual": {
+        "kind": "shape",
+        "shape": "diamond",
+        "color": "orange"
+      },
+      "label": "shape_diamond_orange",
+      "tags": {
+        "shape": "diamond",
+        "color": "orange"
+      }
+    },
+    {
+      "itemId": "shape_diamond_green",
+      "visual": {
+        "kind": "shape",
+        "shape": "diamond",
+        "color": "green"
+      },
+      "label": "shape_diamond_green",
+      "tags": {
+        "shape": "diamond",
+        "color": "green"
+      }
+    },
+    {
+      "itemId": "shape_diamond_blue",
+      "visual": {
+        "kind": "shape",
+        "shape": "diamond",
+        "color": "blue"
+      },
+      "label": "shape_diamond_blue",
+      "tags": {
+        "shape": "diamond",
+        "color": "blue"
+      }
+    }
+  ]
+}
