@@ -118,6 +118,52 @@ List<List<PickerEntry>> pickerPages(List<PickerEntry> entries) => [
     entries.sublist(i, math.min(i + pickerCardsPerPage, entries.length)),
 ];
 
+/// Builds card [index] of an [EntryCardsScreen] at its outer size; [mirror]
+/// is true in English (pictures flipped, D46).
+typedef EntryCardBuilder = Widget Function(
+  BuildContext context,
+  int index,
+  double width,
+  double height,
+  bool mirror,
+  VoidCallback onTap,
+);
+
+/// What an entry screen with big cards shows: the title (between the
+/// yellow rays), an optional subtitle and the cards. The picker A04 and
+/// the boy / girl choice A-GENDER (BK-110) share the layout, so logo, back
+/// button and title are at the same place on both (D62).
+@immutable
+class EntryCardsSpec {
+  const EntryCardsSpec({
+    required this.keyPrefix,
+    required this.title,
+    required this.count,
+    required this.cardBuilder,
+    this.subtitle,
+    this.cardAspect = pickerCardAspect,
+  });
+
+  /// Prefix of the widget keys (`picker`, `choice`): `<prefix>Title`,
+  /// `<prefix>BackButton`, `<prefix>Carousel`…
+  final String keyPrefix;
+
+  /// The title in the language of [AppLocalizations].
+  final String Function(AppLocalizations l10n) title;
+
+  /// The subtitle, or null for none.
+  final String Function(AppLocalizations l10n)? subtitle;
+
+  /// Number of cards.
+  final int count;
+  final EntryCardBuilder cardBuilder;
+
+  /// Outer width / height of every card.
+  final double cardAspect;
+
+  Key key(String name) => Key('$keyPrefix$name');
+}
+
 /// Picker A04 in portrait (BK-103, references BK-103_02 and BK-103_03;
 /// D53, D54, D56, D57; user reviews 2026-12-07).
 ///
@@ -137,7 +183,7 @@ List<List<PickerEntry>> pickerPages(List<PickerEntry> entries) => [
 ///
 /// Phones: portrait only (D53). Tablets are free: the pages in portrait,
 /// all cards side by side in landscape.
-class PickerScreen extends StatefulWidget {
+class PickerScreen extends StatelessWidget {
   const PickerScreen({
     super.key,
     required this.onBack,
@@ -157,10 +203,52 @@ class PickerScreen extends StatefulWidget {
   static const Duration entranceDuration = Duration(milliseconds: 900);
 
   @override
-  State<PickerScreen> createState() => _PickerScreenState();
+  Widget build(BuildContext context) {
+    return EntryCardsScreen(
+      spec: EntryCardsSpec(
+        keyPrefix: 'picker',
+        title: (l10n) => l10n.pickerTitle,
+        subtitle: (l10n) => l10n.pickerSubtitle,
+        count: entries.length,
+        cardBuilder: (context, i, width, height, mirror, onTap) => PickerCard(
+          entry: entries[i],
+          width: width,
+          height: height,
+          mirror: mirror,
+          onTap: onTap,
+        ),
+      ),
+      onBack: onBack,
+      onEnter: (i) => onSelected(entries[i].area),
+    );
+  }
 }
 
-class _PickerScreenState extends State<PickerScreen>
+/// The layout of the picker A04 for any [EntryCardsSpec]: background and
+/// waves, back button and logo, title, subtitle, the cards (two per page
+/// in portrait, side by side in landscape) and the page dots when there is
+/// more than one page. See [PickerScreen].
+class EntryCardsScreen extends StatefulWidget {
+  const EntryCardsScreen({
+    super.key,
+    required this.spec,
+    required this.onBack,
+    required this.onEnter,
+  });
+
+  final EntryCardsSpec spec;
+
+  /// Back (back button and system back).
+  final VoidCallback onBack;
+
+  /// Opens card [index].
+  final ValueChanged<int> onEnter;
+
+  @override
+  State<EntryCardsScreen> createState() => _EntryCardsScreenState();
+}
+
+class _EntryCardsScreenState extends State<EntryCardsScreen>
     with SingleTickerProviderStateMixin {
   final PageController _pages = PageController();
   int _current = 0;
@@ -221,10 +309,10 @@ class _PickerScreenState extends State<PickerScreen>
         if (!didPop) widget.onBack();
       },
       child: Scaffold(
-        key: const Key('pickerScreen'),
+        key: widget.spec.key('Screen'),
         backgroundColor: palette.backgroundCenter,
         body: PortraitBackdrop(
-          wavesKey: const Key('pickerWaves'),
+          wavesKey: widget.spec.key('Waves'),
           welcomeLook: true,
           child: LayoutBuilder(
             builder: (context, constraints) {
@@ -232,12 +320,12 @@ class _PickerScreenState extends State<PickerScreen>
               if (size.isEmpty) return const SizedBox.shrink();
               final args = _LayoutArgs(
                 size: size,
-                entries: widget.entries,
+                spec: widget.spec,
                 onBack: widget.onBack,
                 current: _current,
                 pages: _pages,
                 onPageChanged: (i) => setState(() => _current = i),
-                onEnter: (i) => widget.onSelected(widget.entries[i].area),
+                onEnter: widget.onEnter,
                 onShow: _show,
                 entrance: _entrance,
               );
@@ -255,7 +343,7 @@ class _PickerScreenState extends State<PickerScreen>
 class _LayoutArgs {
   const _LayoutArgs({
     required this.size,
-    required this.entries,
+    required this.spec,
     required this.onBack,
     required this.current,
     required this.pages,
@@ -266,7 +354,7 @@ class _LayoutArgs {
   });
 
   final Size size;
-  final List<PickerEntry> entries;
+  final EntryCardsSpec spec;
   final VoidCallback onBack;
 
   /// Current page.
@@ -274,7 +362,7 @@ class _LayoutArgs {
   final PageController pages;
   final ValueChanged<int> onPageChanged;
 
-  /// Opens the area of the card at this index of [entries].
+  /// Opens the card at this index.
   final ValueChanged<int> onEnter;
 
   /// Shows a page.
@@ -362,7 +450,8 @@ TextStyle? _subtitleStyle(BuildContext context, _Metrics m) {
 ({TextStyle? style, StrutStyle strut}) _fittedTitle(
   BuildContext context,
   _Metrics m,
-  double width, {
+  double width,
+  EntryCardsSpec spec, {
   String? text,
   TextDirection? direction,
 }) {
@@ -373,7 +462,7 @@ TextStyle? _subtitleStyle(BuildContext context, _Metrics m) {
     forceStrutHeight: true,
   );
   final available = _Title.textWidth(m, width);
-  final title = text ?? AppLocalizations.of(context).pickerTitle;
+  final title = text ?? spec.title(AppLocalizations.of(context));
   double lineWidth(TextStyle? style) {
     final painter = TextPainter(
       text: TextSpan(text: title, style: style),
@@ -401,36 +490,47 @@ const double _titleMinShare = 0.7;
 /// Height of the title (see [_fittedTitle]) in the tallest app language,
 /// so the cards stay at the same place in Arabic and English also when
 /// one language needs two lines (large system text).
-double _titleHeight(BuildContext context, _Metrics m, double width) =>
-    tallestInAppLanguages((l10n, direction) {
-      final title = _fittedTitle(
-        context,
-        m,
-        width,
-        text: l10n.pickerTitle,
-        direction: direction,
-      );
-      return measureTextHeight(
-        l10n.pickerTitle,
-        style: title.style,
-        strut: title.strut,
-        width: _Title.textWidth(m, width),
-        direction: direction,
-        textScaler: MediaQuery.textScalerOf(context),
-      );
-    });
+double _titleHeight(
+  BuildContext context,
+  _Metrics m,
+  double width,
+  EntryCardsSpec spec,
+) => tallestInAppLanguages((l10n, direction) {
+  final title = _fittedTitle(
+    context,
+    m,
+    width,
+    spec,
+    text: spec.title(l10n),
+    direction: direction,
+  );
+  return measureTextHeight(
+    spec.title(l10n),
+    style: title.style,
+    strut: title.strut,
+    width: _Title.textWidth(m, width),
+    direction: direction,
+    textScaler: MediaQuery.textScalerOf(context),
+  );
+});
 
 /// Height of the subtitle in the tallest app language.
-double _subtitleHeight(BuildContext context, _Metrics m, double width) =>
-    tallestInAppLanguages(
-      (l10n, direction) => measureTextHeight(
-        l10n.pickerSubtitle,
-        style: _subtitleStyle(context, m),
-        width: _Subtitle.widthOf(width),
-        direction: direction,
-        textScaler: MediaQuery.textScalerOf(context),
-      ),
-    );
+double _subtitleHeight(
+  BuildContext context,
+  _Metrics m,
+  double width,
+  EntryCardsSpec spec,
+) => spec.subtitle == null
+    ? 0
+    : tallestInAppLanguages(
+        (l10n, direction) => measureTextHeight(
+          spec.subtitle!(l10n),
+          style: _subtitleStyle(context, m),
+          width: _Subtitle.widthOf(width),
+          direction: direction,
+          textScaler: MediaQuery.textScalerOf(context),
+        ),
+      );
 
 /// Logo top: just under the status bar, clear of the corner wave.
 double _logoTop(BuildContext context, Size size, _Metrics m) {
@@ -445,19 +545,31 @@ double _logoTop(BuildContext context, Size size, _Metrics m) {
 
 /// Header, title and subtitle (both layouts).
 class _Top extends StatelessWidget {
-  const _Top({required this.m, required this.width, required this.onBack});
+  const _Top({
+    required this.m,
+    required this.width,
+    required this.onBack,
+    required this.spec,
+  });
 
   final _Metrics m;
   final double width;
   final VoidCallback onBack;
+  final EntryCardsSpec spec;
 
   /// Height of the block at the current text scale.
-  static double heightOf(BuildContext context, _Metrics m, double width) {
+  static double heightOf(
+    BuildContext context,
+    _Metrics m,
+    double width,
+    EntryCardsSpec spec,
+  ) {
     return _Header.heightOf(m, width) +
         m.afterLogo +
-        _titleHeight(context, m, width) +
-        m.afterTitle +
-        _subtitleHeight(context, m, width);
+        _titleHeight(context, m, width, spec) +
+        (spec.subtitle == null
+            ? 0
+            : m.afterTitle + _subtitleHeight(context, m, width, spec));
   }
 
   @override
@@ -465,11 +577,13 @@ class _Top extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _Header(m: m, width: width, onBack: onBack),
+        _Header(m: m, width: width, onBack: onBack, spec: spec),
         SizedBox(height: m.afterLogo),
-        _Title(m: m, width: width),
-        SizedBox(height: m.afterTitle),
-        _Subtitle(m: m, width: width),
+        _Title(m: m, width: width, spec: spec),
+        if (spec.subtitle != null) ...[
+          SizedBox(height: m.afterTitle),
+          _Subtitle(m: m, width: width, spec: spec),
+        ],
       ],
     );
   }
@@ -531,10 +645,14 @@ class _PortraitLayout extends StatelessWidget {
           ) +
           BenaaSpacing.xxs,
     );
+    final aspect = a.spec.cardAspect;
+    final pageCount = (a.spec.count / pickerCardsPerPage).ceil();
+    // One page: no dots (the choice A-GENDER).
+    final dots = pageCount > 1;
+    final dotsHeight = dots ? BenaaSizes.minTouchTarget : 0.0;
     // Height of one page of cards per dp of card width.
-    const perWidth =
-        pickerCardsPerPage / pickerCardAspect +
-        (pickerCardsPerPage - 1) * _cardGapShare;
+    final perWidth =
+        pickerCardsPerPage / aspect + (pickerCardsPerPage - 1) * _cardGapShare;
     // The logo at the size and place it has on the welcome screen.
     final logo = EntryHeader.logoHeight(size, padding);
     final gapBelowLogo = EntryHeader.gapBelowLogo(size, padding);
@@ -543,12 +661,12 @@ class _PortraitLayout extends StatelessWidget {
     _PortraitPlan plan(_Metrics m) {
       final top = EntryHeader.logoTop(size, padding);
       final available = size.height - top - bottom;
-      final header = _Top.heightOf(context, m, width);
+      final header = _Top.heightOf(context, m, width, a.spec);
       // Base gaps: subtitle | cards | dots | bottom.
       final gaps = [m.beforeCards, m.beforeDots, 0.0];
       final fixed =
           header +
-          m.dotsHeight +
+          dotsHeight +
           2 * _shadowRoom +
           gaps.fold(0.0, (x, y) => x + y);
       final fitting = (available - fixed - 2) / perWidth;
@@ -558,7 +676,7 @@ class _PortraitLayout extends StatelessWidget {
       final cardWidth = fitting.clamp(referenceCard * 0.8, maxCard);
       final fits = fitting >= cardWidth - 0.01;
       final pageHeight =
-          pickerCardsPerPage * cardWidth / pickerCardAspect +
+          pickerCardsPerPage * cardWidth / aspect +
           (pickerCardsPerPage - 1) * cardWidth * _cardGapShare;
       var free = available - fixed - pageHeight - 2;
       if (fits) {
@@ -567,7 +685,9 @@ class _PortraitLayout extends StatelessWidget {
         // at most _maxBand. The shadow room, the line height of the
         // subtitle and the 48 dp row of the dots add to the visible gaps:
         // they are kept clear of _maxBand.
-        final dotSlack = (m.dotsHeight - math.max(m.dotSize, 11)) / 2;
+        final dotSlack = dots
+            ? (m.dotsHeight - math.max(m.dotSize, 11)) / 2
+            : 0.0;
         final caps = [
           size.height * _maxBand - _shadowRoom - BenaaSpacing.sm,
           math.max(0.0, size.height * _maxBand / 2 - _shadowRoom - dotSlack),
@@ -614,18 +734,28 @@ class _PortraitLayout extends StatelessWidget {
     final top = p.top;
     final gaps = p.gaps;
     final cardWidth = p.cardWidth;
-    final cardHeight = cardWidth / pickerCardAspect;
+    final cardHeight = cardWidth / aspect;
     final cardGap = cardWidth * _cardGapShare;
     final pageHeight =
         pickerCardsPerPage * cardHeight + (pickerCardsPerPage - 1) * cardGap;
-    final pages = pickerPages(a.entries);
+    final pages = [
+      for (var i = 0; i < a.spec.count; i += pickerCardsPerPage)
+        [
+          for (
+            var j = i;
+            j < math.min(i + pickerCardsPerPage, a.spec.count);
+            j++
+          )
+            j,
+        ],
+    ];
     final column = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _Top(m: m, width: width, onBack: a.onBack),
+        _Top(m: m, width: width, onBack: a.onBack, spec: a.spec),
         SizedBox(height: gaps[0]),
         SizedBox(
-          key: const Key('pickerCarousel'),
+          key: a.spec.key('Carousel'),
           width: width,
           height: pageHeight + 2 * _shadowRoom,
           child: PageView.builder(
@@ -636,10 +766,10 @@ class _PortraitLayout extends StatelessWidget {
             allowImplicitScrolling: true,
             itemBuilder: (context, p) => _CardPage(
               entrance: a.entrance,
-              key: Key('pickerPage_$p'),
+              key: a.spec.key('Page_$p'),
               page: p,
-              entries: pages[p],
-              firstIndex: p * pickerCardsPerPage,
+              spec: a.spec,
+              indices: pages[p],
               cardWidth: cardWidth,
               cardHeight: cardHeight,
               gap: cardGap,
@@ -648,12 +778,13 @@ class _PortraitLayout extends StatelessWidget {
           ),
         ),
         SizedBox(height: gaps[1]),
-        _CardDots(
-          m: m,
-          count: pages.length,
-          current: a.current,
-          onShow: a.onShow,
-        ),
+        if (dots)
+          _CardDots(
+            m: m,
+            count: pages.length,
+            current: a.current,
+            onShow: a.onShow,
+          ),
         SizedBox(height: gaps[2]),
       ],
     );
@@ -666,7 +797,7 @@ class _PortraitLayout extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) => SingleChildScrollView(
-          key: const Key('pickerScroll'),
+          key: a.spec.key('Scroll'),
           child: ConstrainedBox(
             constraints: BoxConstraints(
               minHeight: constraints.maxHeight,
@@ -691,8 +822,8 @@ class _CardPage extends StatelessWidget {
   const _CardPage({
     super.key,
     required this.page,
-    required this.entries,
-    required this.firstIndex,
+    required this.spec,
+    required this.indices,
     required this.cardWidth,
     required this.cardHeight,
     required this.gap,
@@ -702,10 +833,10 @@ class _CardPage extends StatelessWidget {
 
   final Animation<double> entrance;
   final int page;
-  final List<PickerEntry> entries;
+  final EntryCardsSpec spec;
 
-  /// Index in the full list of the first card of this page.
-  final int firstIndex;
+  /// Indices of the cards of this page.
+  final List<int> indices;
   final double cardWidth;
   final double cardHeight;
   final double gap;
@@ -721,22 +852,23 @@ class _CardPage extends StatelessWidget {
         children: [
           for (var i = 0; i < pickerCardsPerPage; i++) ...[
             if (i > 0) SizedBox(height: gap),
-            if (i < entries.length)
+            if (i < indices.length)
               _CardEntrance(
                 animation: entrance,
                 order: i,
                 count: pickerCardsPerPage,
-                child: PickerCard(
-                  entry: entries[i],
-                  width: cardWidth,
-                  height: cardHeight,
-                  mirror: mirror,
-                  onTap: () => onEnter(firstIndex + i),
+                child: spec.cardBuilder(
+                  context,
+                  indices[i],
+                  cardWidth,
+                  cardHeight,
+                  mirror,
+                  () => onEnter(indices[i]),
                 ),
               )
             else
               SizedBox(
-                key: Key('pickerFreeSlot_${page}_$i'),
+                key: spec.key('FreeSlot_${page}_$i'),
                 width: cardWidth,
                 height: cardHeight,
               ),
@@ -762,7 +894,8 @@ class _LandscapeLayout extends StatelessWidget {
     final side = math.max(BenaaSpacing.xl, width * 0.05);
     final contentWidth = math.min(width - 2 * side, 1400.0);
     const gap = BenaaSpacing.lg;
-    final count = a.entries.length;
+    final count = a.spec.count;
+    final aspect = a.spec.cardAspect;
     final left = (size.width - contentWidth) / 2;
     final bottom = math.max(
       padding.bottom,
@@ -775,22 +908,19 @@ class _LandscapeLayout extends StatelessWidget {
     );
     final top = _logoTop(context, size, m);
     final available = size.height - top - bottom;
-    final header = _Top.heightOf(context, m, width);
+    final header = _Top.heightOf(context, m, width, a.spec);
     final room = available - header - m.beforeCards - 2 * _shadowRoom - 2;
     // The common card shape; narrower when the height is short.
     final cardWidth = math.max(
-      math.min(
-        (contentWidth - (count - 1) * gap) / count,
-        room * pickerCardAspect,
-      ),
-      BenaaSizes.minTouchTarget * pickerCardAspect,
+      math.min((contentWidth - (count - 1) * gap) / count, room * aspect),
+      BenaaSizes.minTouchTarget * aspect,
     );
-    final cardHeight = cardWidth / pickerCardAspect;
+    final cardHeight = cardWidth / aspect;
     final mirror = Directionality.of(context) == TextDirection.ltr;
     final column = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _Top(m: m, width: width, onBack: a.onBack),
+        _Top(m: m, width: width, onBack: a.onBack, spec: a.spec),
         SizedBox(height: m.beforeCards + _shadowRoom),
         Row(
           mainAxisSize: MainAxisSize.min,
@@ -801,12 +931,13 @@ class _LandscapeLayout extends StatelessWidget {
                 animation: a.entrance,
                 order: i,
                 count: count,
-                child: PickerCard(
-                  entry: a.entries[i],
-                  width: cardWidth,
-                  height: cardHeight,
-                  mirror: mirror,
-                  onTap: () => a.onEnter(i),
+                child: a.spec.cardBuilder(
+                  context,
+                  i,
+                  cardWidth,
+                  cardHeight,
+                  mirror,
+                  () => a.onEnter(i),
                 ),
               ),
             ],
@@ -824,7 +955,7 @@ class _LandscapeLayout extends StatelessWidget {
       ),
       child: LayoutBuilder(
         builder: (context, constraints) => SingleChildScrollView(
-          key: const Key('pickerScroll'),
+          key: a.spec.key('Scroll'),
           child: ConstrainedBox(
             constraints: BoxConstraints(
               minHeight: constraints.maxHeight,
@@ -843,11 +974,17 @@ class _LandscapeLayout extends StatelessWidget {
 /// of the logo. When the button does not fit beside the logo it goes
 /// above it.
 class _Header extends StatelessWidget {
-  const _Header({required this.m, required this.width, required this.onBack});
+  const _Header({
+    required this.m,
+    required this.width,
+    required this.onBack,
+    required this.spec,
+  });
 
   final _Metrics m;
   final double width;
   final VoidCallback onBack;
+  final EntryCardsSpec spec;
 
   static const double _margin = BenaaSpacing.md;
 
@@ -862,7 +999,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final button = PortraitBackButton(
-      key: const Key('pickerBackButton'),
+      key: spec.key('BackButton'),
       width: m.backSize,
       height: m.backSize,
       onPressed: onBack,
@@ -902,10 +1039,11 @@ class _Header extends StatelessWidget {
 
 /// "Where would you like to go?" between two small groups of yellow rays.
 class _Title extends StatelessWidget {
-  const _Title({required this.m, required this.width});
+  const _Title({required this.m, required this.width, required this.spec});
 
   final _Metrics m;
   final double width;
+  final EntryCardsSpec spec;
 
   /// Margin between the rays and the screen edges (BK-105: the rays
   /// touched the edges on phones once the title had grown).
@@ -918,7 +1056,7 @@ class _Title extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = BenaaPickerPalette.of(BenaaTokens.of(context));
-    final title = _fittedTitle(context, m, width);
+    final title = _fittedTitle(context, m, width, spec);
     final rayWidth = m.rayWidth;
     final rayHeight = m.rayHeight;
     final gap = m.rayGap;
@@ -927,7 +1065,7 @@ class _Title extends StatelessWidget {
     Widget rays(String side, {required bool left}) => Transform.translate(
       offset: Offset(0, -15 * m.s),
       child: SizedBox(
-        key: Key('deco_pickerTitleRays_$side'),
+        key: Key('deco_${spec.keyPrefix}TitleRays_$side'),
         width: rayWidth,
         height: rayHeight,
         child: CustomPaint(
@@ -951,12 +1089,12 @@ class _Title extends StatelessWidget {
           SizedBox(width: gap),
           Flexible(
             child: SharedTextBox(
-              height: _titleHeight(context, m, width),
+              height: _titleHeight(context, m, width, spec),
               child: Semantics(
                 header: true,
                 child: Text(
-                  AppLocalizations.of(context).pickerTitle,
-                  key: const Key('pickerTitle'),
+                  spec.title(AppLocalizations.of(context)),
+                  key: spec.key('Title'),
                   textAlign: TextAlign.center,
                   textDirection: Directionality.of(context),
                   style: title.style,
@@ -974,10 +1112,11 @@ class _Title extends StatelessWidget {
 }
 
 class _Subtitle extends StatelessWidget {
-  const _Subtitle({required this.m, required this.width});
+  const _Subtitle({required this.m, required this.width, required this.spec});
 
   final _Metrics m;
   final double width;
+  final EntryCardsSpec spec;
 
   static double widthOf(double width) => width - 2 * BenaaSpacing.lg;
 
@@ -986,10 +1125,10 @@ class _Subtitle extends StatelessWidget {
     return SizedBox(
       width: widthOf(width),
       child: SharedTextBox(
-        height: _subtitleHeight(context, m, width),
+        height: _subtitleHeight(context, m, width, spec),
         child: Text(
-          AppLocalizations.of(context).pickerSubtitle,
-          key: const Key('pickerSubtitle'),
+          spec.subtitle!(AppLocalizations.of(context)),
+          key: spec.key('Subtitle'),
           textAlign: TextAlign.center,
           style: _subtitleStyle(context, m),
         ),
