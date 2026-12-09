@@ -4,6 +4,7 @@
 - Cairo 800 (ExtraBold) added and used for titles, greetings, rail labels, tile names and buttons (user: "Cairo 800").
 - Rail B bigger like the reference: icons 34·f, labels 15·f (14·f on phones), shapes of the references (grid, rising bars, filled gift).
 - Coming-soon page on phones sized like the reference; C02 world icons a little larger.
+- Welcome buttons with the reference icons (user: "Icons like the ref"); picker unchanged (user: "For what already approved keep it").
 - All goldens updated; flutter analyze clean, 707 app tests and 63 design-system tests pass. Reference vs app sheets in design/explorations/2026-12-09_style_match/.
 
 ## BK-101 – Coming-soon page in the C01 family (2026-12-09)

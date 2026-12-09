@@ -1091,6 +1091,10 @@ class _Buttons extends StatelessWidget {
           GradientButton(
             key: const Key('getStartedButton'),
             label: l10n.welcomeGetStarted,
+            // D69 (user 2026-12-09: "Icons like the ref"): the icons of the
+            // reference BK-103_01, at the end side (D46).
+            icon: Icons.chevron_right_rounded,
+            centerLabel: true,
             height: m.buttonHeight,
             textStyle: style,
             horizontalPadding: BenaaSpacing.md,
@@ -1100,6 +1104,9 @@ class _Buttons extends StatelessWidget {
           SecondaryButton(
             key: const Key('signInButton'),
             label: l10n.welcomeSignIn,
+            icon: Icons.person_outline_rounded,
+            mirrorIconInRtl: false,
+            centerLabel: true,
             height: m.buttonHeight,
             textStyle: style,
             horizontalPadding: BenaaSpacing.md,

@@ -86,3 +86,7 @@ Written into: BACKLOG BK-099, BK-101; ASSET_REQUESTS AR-020.
 > This is for the whole application, at least for giving the same style.
 > Answers: font "Cairo 800 (Recommended)" · rail "B, bigger like ref (Recommended)" · icons "Purple, bigger (Recommended)" · scope "Tokens first, then all (Recommended)"
 Written into: D69, BK-113.
+
+## 2026-12-09 – BK-113 follow-up
+> Answers: welcome buttons "Icons like the ref (Recommended)" · picker "For what already approved keep it" · BK-113 "Not tested yet"
+Written into: BK-113, CHANGELOG.
