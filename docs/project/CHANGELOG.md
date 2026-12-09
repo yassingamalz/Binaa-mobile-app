@@ -5,6 +5,7 @@
 - Girl poses AR-018 cleaned (halo removed, fully opaque, 1024² framed like the boy) with tool/assets/clean_ar018.py.
 - New screen A-GENDER «من سيلعب اليوم؟ / Who's playing today?» after «تنمية المهارات»: picker header and title (layout now shared as `EntryCardsScreen`, picker goldens unchanged), two cards with the AR-004 boy and the AR-018 girl in a scene drawn in Flutter (new `BenaaChoicePalette`), white word pill; last choice kept on the device (`shared_preferences`, new allowed dependency) and marked.
 - Flow: picker → choice → turn phone (phones in portrait) → C01; back from the rotate screen returns to the choice. For a girl the rotate screen says «أديري الهاتف لنبدأ اللعب» and plays the new clip «يلّا يا بطلة! لِفّي التليفون…» (Laomedeia, checked by transcription and a phonetic check).
+- CI (PR #1): format:check fixed (entry_header.dart, whitespace; red on main too). backend-supabase red on main too ("Invalid db.major_version: 16") → BK-114 (user: "New backlog item (Recommended)").
 - 24 goldens, 32 widget/layout tests; older flow tests now tap the choice. flutter analyze clean; 764 app tests, 63 design-system and 57 core-model tests pass. APK binaa-BK-110-2026-12-09.apk built with the Maven mirror.
 
 ## BK-113 – Same style as the references (D69) – 2026-12-09

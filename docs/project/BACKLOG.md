@@ -1342,3 +1342,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Welcome buttons (2026-12-09, interactive answer, verbatim): "Icons like the ref (Recommended)" – arrow on «ابدأ الآن», person on «سجّل دخولك», label still in the middle of the pill; replaces the text-only choice V3.
 - Welcome buttons, correction (2026-12-09, user, verbatim): "Why did you regenerate it with icons on the welcome screen?" then interactive answer "Text only, like before (V3)" – icons removed again; V3 stays.
 - User approval: "Not tested yet" (2026-12-09).
+
+### BK-114 – Supabase CI job: database version the CLI accepts
+- Phase: P2 · Batch: TBD · Status: To do (needs the user's choice of the PostgreSQL version, D1/D7)
+- Visual: no
+- Labels: type:chore, area:backend, area:ci
+- Story: As the team, we want the backend-supabase CI job to start the local database again, so that schema and RLS tests run on every change.
+- Origin: CI of PR #1 (2026-12-09): `supabase db start` fails with "Failed reading config: Invalid db.major_version: 16" (backend/supabase/config.toml, line 19), also on main at b1b8af0. User answer (2026-12-09, interactive question, word for word): "New backlog item (Recommended)".
+- Acceptance criteria:
+  - [ ] The user chooses: pin the Supabase CLI version in the workflow, or move the local database to a version the CLI supports
+  - [ ] backend-supabase job green on main; schema and RLS tests still pass
+- Depends on: D1, D7
