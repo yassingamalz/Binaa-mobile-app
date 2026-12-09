@@ -9,6 +9,7 @@ export 'src/choice.dart';
 export 'src/colors.dart';
 export 'src/effects.dart';
 export 'src/motion.dart';
+export 'src/play.dart';
 export 'src/sizes.dart';
 export 'src/spacing.dart';
 export 'src/splash.dart';
