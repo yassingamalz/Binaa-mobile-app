@@ -321,7 +321,7 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 - Acceptance: No numbers or percentages (D23, no diagnosis); same family.
 
 ### AR-028 – Real objects for the first game: fruit and animals (12 icons)
-- For: BK-055 (Find the odd one out with real objects, D71 "Both": drawn shapes now, real objects later) · Status: Requested (2026-12-09)
+- For: BK-055 (Find the odd one out with real objects, D71 "Both": drawn shapes now, real objects later) · Status: Requested (2026-12-09) – user (2026-12-09): "Sì, le genero (Recommended)"
 - Files needed: fruit: apple_red.png, banana.png, orange.png, grapes.png, strawberry.png, pear.png; animals: cat.png, dog.png, fish.png, bird.png, rabbit.png, cow.png
 - Format: PNG, transparent background, 1024 × 1024, centred, 10% padding, family B (soft 3D glossy icon)
 - Destination: content/shared/images/fruit/ and content/shared/images/animals/ (the content set CS-OBJECTS-01 will use them; until then the cards show the drawn shapes)

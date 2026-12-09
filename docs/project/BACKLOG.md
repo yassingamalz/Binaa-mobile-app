@@ -622,6 +622,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Tap-to-place alternative for every drag (FR-CM-12, NFR-A11Y-09); direction helper for RTL/LTR (NFR-L10N-04); responsive play grid with child targets ≥ 64 dp [Suggestion] (NFR-A11Y-01, NFR-DEV-05)
   - [ ] Goldens of hint, correct and try-again states in the three modes
 - Progress (2026-12-09, D71): AnswerCard (correct, try again, faded, hidden, shown answer), PromptBar with replay, ProgressDots, FeedbackBanner, BenaaPlayPalette for the three modes. Goldens BK-055_* cover hint, correct, try again in standard mode; low-stimulation and high-contrast goldens on the first question. Open: tap-to-place for drag (no drag engine yet).
+- Visual review (2026-12-09): user: "Provo prima sul telefono" – stays Awaiting visual approval until the phone test.
 - Depends on: BK-052, BK-039
 
 ## Epic E06 – MVP engines (proposal, to be confirmed by specialists – D6)
@@ -636,6 +637,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Passes the contract suite; goldens for start, play, hint, correct, try again, end in ar/en, phone and tablet landscape (D8)
   - [ ] Parameters (items, distractors, attempts) come from config; no clinical defaults in code (NFR-CONT-06)
 - Progress (2026-12-09, D71): preset `ENG.ODD_ONE_OUT` in `packages/engines/choice`, activities ACT-ODD_SHAPE-0001 and ACT-ODD_COLOR-0001 on CS-SHAPES-01 (shapes drawn in Flutter); 50 goldens BK-055_*; 9 engine tests, 18 player tests. [Assumption – pending D6: the activities are demo placeholders until specialists confirm the engine and the content.] Real objects: AR-028.
+- Visual review (2026-12-09): user: "Provo prima sul telefono" – stays Awaiting visual approval until the phone test.
 - Depends on: BK-054, D6 [Assumption – pending D6: engine confirmed by specialists]
 
 ### BK-056 – "Match sounds with pictures" engine (Choice preset)
