@@ -6,7 +6,8 @@
 - BK-059: `packages/engines/slots`, preset `ENG.CATEGORY_SORT` «ضع كل شكل في سلة لونه / Put each shape in the basket of its colour» (drag with snap, tap a bin, tap item then bin; bins follow reading order), demo ACT-SORT_COLOR-0001. Orchestrator fixes after the screenshots: bin labels use the theme font (they showed as boxes), the item to sort is framed like the pairing target.
 - App: the player runs all three engines; «نشاط جديد» cycles odd shape → match shape → sort by colour → odd colour. New instruction voices (Arabic boy/girl, English), checked by phonetic transcription; two wrong takes regenerated.
 - BK-050 first slice: `packages/data` with an encrypted drift outbox, backoff and a sync worker behind a remote interface (fake until D7). Not wired in the app yet; D72 (SQLCipher or sqlite3mc) added as Open. New allowed dependencies: drift, sqlite3, drift_dev, build_runner.
-- Tests: pairing 28, slots 24, data 27 (+2 cipher-only skipped), app 912 including 68 new goldens BK-057_* / BK-059_*. flutter analyze clean, guard checks pass.
+- D72 decided by the user: "SQLCipher (Recommended)". The app now stores every result event in the encrypted outbox on the device (root `hooks: user_defines: sqlite3: source: sqlcipher`; new allowed dependencies flutter_secure_storage and path_provider). Nothing is sent to a server until D7.
+- Tests: pairing 28, slots 24, data 28 (+1 skipped: the plain-SQLite refusal test), app 914 including 68 new goldens BK-057_* / BK-059_*. flutter analyze clean, guard checks pass.
 
 ## D71 – First game: «اختر المختلف / Pick the different one» (2026-12-09)
 - Scope decided by the user (D71): "Playable slice (Recommended)", "Find the odd one out (Recommended)", "Both", "Follows boy/girl choice (Recommended)".

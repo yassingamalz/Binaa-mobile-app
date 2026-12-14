@@ -722,10 +722,10 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-052, BK-054, BK-055, part of BK-065 anticipated (D52 phase order relaxed for this slice by the user's choice); engine choice still [Assumption – pending D6]
 
 ### D72 – Encryption library for the local database (BK-050)
-- Status: Open
+- Status: Decided
 - Question: D39 chose drift + SQLCipher. The local outbox (packages/data, BK-050) works with SQLCipher or with SQLite3MultipleCiphers (sqlite3mc); the code is the same, only one line in the root pubspec.yaml (`hooks: user_defines: sqlite3: source: …`) changes. Which one should the app ship?
 - Options: A) SQLCipher, as in D39 (well known; on Android it links OpenSSL and may ship an older SQLite)  B) SQLite3MultipleCiphers (no OpenSSL, current SQLite, also supports the SQLCipher format)
 - Claude recommendation [Suggestion]: A) for now, as already decided in D39; revisit only if the Android build size or the SQLite version becomes a problem.
-- User decision:
-- Date decided:
+- User decision (2026-12-14, interactive question, word for word): "SQLCipher (Recommended)"
+- Date decided: 2026-12-14
 - Impact: BK-050 (app wiring of the outbox), BK-080
