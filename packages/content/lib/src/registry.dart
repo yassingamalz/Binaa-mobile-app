@@ -115,10 +115,15 @@ final class ContentRegistry {
 /// Finds the `packages/content` folder of this package, via the package
 /// config of the running program.
 Directory locatePackageRoot() {
-  final lib = Isolate.resolvePackageUriSync(
-    Uri.parse('package:benaa_content/benaa_content.dart'),
-  );
-  if (lib != null) {
+  Uri? lib;
+  try {
+    lib = Isolate.resolvePackageUriSync(
+      Uri.parse('package:benaa_content/benaa_content.dart'),
+    );
+  } on UnsupportedError {
+    // `flutter test` runs without a package config; use the fallback below.
+  }
+  if (lib != null && lib.isScheme('file')) {
     return File.fromUri(lib).parent.parent;
   }
   // Fallback: the current folder or packages/content below it.
