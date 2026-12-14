@@ -12,3 +12,8 @@ lints
 material_ui
 melos
 test
+# BK-050 (packages/data), offline cache and sync: no network calls, no data collection.
+clock          # dart-lang (Google), BSD-3: injectable clock for sync timing tests
+crypto         # dart-lang (Google), BSD-3: SHA-256 checks of cached media
+cryptography   # BSD/Apache-2.0, pure Dart: AES-256-GCM for the encrypted local store
+fake_async     # dart-lang (Google), BSD-3: dev only, time control in tests
