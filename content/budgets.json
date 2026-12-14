@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "status": "[Suggestion] Starting values, not measured: maxActivityBytes follows NFR-PERF-05 ('a few MB per activity'); the other budgets are null until the first real content set is measured (docs/17 6.2). Only the user sets final values.",
+  "maxActivityBytes": 5000000,
+  "maxContentSetBytes": null,
+  "maxImageBytes": null,
+  "maxAudioBytes": null,
+  "maxImagePx": null
+}

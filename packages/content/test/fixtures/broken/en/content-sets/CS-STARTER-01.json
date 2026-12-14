@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "contentSetId": "CS-STARTER-01",
+  "version": 1,
+  "locale": "en",
+  "items": {
+    "apple": {
+      "label": "apple",
+      "audio": "en/audio/words/aud_en_word_apple.m4a"
+    },
+    "banana": {
+      "label": "banana",
+      "audio": "en/audio/words/aud_en_word_banana.m4a"
+    },
+    "orange": {
+      "label": "orange",
+      "audio": "en/audio/words/aud_en_word_orange.m4a"
+    },
+    "cat": {
+      "label": "cat",
+      "audio": "en/audio/words/aud_en_word_cat.m4a"
+    },
+    "cow": {
+      "label": "cow",
+      "audio": "en/audio/words/aud_en_word_cow.m4a"
+    }
+  },
+  "categories": {
+    "fruit": {
+      "label": "fruit",
+      "audio": "en/audio/categories/aud_en_cat_fruit.m4a"
+    },
+    "animals": {
+      "label": "animals",
+      "audio": "en/audio/categories/aud_en_cat_animals.m4a"
+    }
+  }
+}

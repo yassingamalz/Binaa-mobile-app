@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benaa://content/v1/engine-params/ENG.CATEGORY_SORT.schema.json",
+  "title": "engineParams of ENG.CATEGORY_SORT (engine 7, family F3 Slots)",
+  "description": "Parameters of docs/04-game-engine-catalog.md 4.2 engine 7. Every parameter is required and has no default (NFR-CONT-06). binCount >= 2 is structural. ruleChange (attention shifting, catalog 6.2) is not in schemaVersion 1: gap options come after the pilot (D29).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["binCount", "itemsCount", "sortBasis", "binLabel", "tapToPlace"],
+  "properties": {
+    "binCount": { "type": "integer", "minimum": 2 },
+    "itemsCount": { "type": "integer", "minimum": 1 },
+    "sortBasis": { "enum": ["perceptual", "conceptual"] },
+    "binLabel": { "enum": ["picture", "picture_audio"] },
+    "tapToPlace": { "type": "boolean" }
+  }
+}

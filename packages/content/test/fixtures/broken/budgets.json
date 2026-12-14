@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "status": "Test fixture",
+  "maxActivityBytes": 5000000,
+  "maxContentSetBytes": null,
+  "maxImageBytes": null,
+  "maxAudioBytes": 2000,
+  "maxImagePx": null
+}

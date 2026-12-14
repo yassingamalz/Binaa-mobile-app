@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-SRT-0901",
+  "version": 1,
+  "engineId": "ENG.CATEGORY_SORT",
+  "locales": [
+    "ar"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.CLS",
+    "secondary": [
+      "MOT.DND"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": null,
+  "questionCount": 6,
+  "distractorCount": 0,
+  "timeLimit": null,
+  "prompts": {
+    "visual": {
+      "showLabels": false
+    },
+    "auditory": {
+      "autoplayInstruction": true,
+      "itemNameOnFlip": false
+    }
+  },
+  "hints": {
+    "levels": [
+      1,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": null,
+      "afterIdleSeconds": null
+    }
+  },
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "accessibility": {
+    "tapToPlace": false,
+    "lowStimulation": "inherit",
+    "highContrast": "inherit"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "binCount": 2,
+    "itemsCount": 6,
+    "sortBasis": "conceptual",
+    "binLabel": "picture_audio",
+    "tapToPlace": true
+  },
+  "contentRef": {
+    "contentSetId": "CS-STARTER-01",
+    "contentSetVersion": 1,
+    "selection": "random",
+    "itemTags": {}
+  },
+  "suitableForHome": true,
+  "aiGenerated": true,
+  "review": {
+    "status": "approved",
+    "approvedBy": null,
+    "date": "2027-01-15"
+  }
+}

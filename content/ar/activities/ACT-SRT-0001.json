@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-SRT-0001",
+  "version": 1,
+  "locale": "ar",
+  "objective": "يصنّف الصور حسب المجموعة (فاكهة أو حيوانات).",
+  "instructions": {
+    "text": "حط كل صورة في الصندوق بتاعها.",
+    "audio": "ar/audio/instructions/aud_ar_instr_sort_put_in_box.m4a"
+  },
+  "specialistNotes": "",
+  "parentGuidance": null
+}

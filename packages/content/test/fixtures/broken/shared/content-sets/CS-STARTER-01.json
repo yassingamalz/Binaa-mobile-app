@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "contentSetId": "CS-STARTER-01",
+  "version": 1,
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "items": [
+    {
+      "itemId": "apple",
+      "image": "shared/images/starter/img_starter_apple.png",
+      "sound": null,
+      "tags": {
+        "category": "fruit",
+        "colour": "red"
+      }
+    },
+    {
+      "itemId": "banana",
+      "image": "shared/images/starter/img_starter_banana.png",
+      "sound": null,
+      "tags": {
+        "category": "fruit",
+        "colour": "yellow"
+      }
+    },
+    {
+      "itemId": "orange",
+      "image": "shared/images/starter/img_starter_orange.png",
+      "sound": null,
+      "tags": {
+        "category": "fruit",
+        "colour": "orange"
+      }
+    },
+    {
+      "itemId": "cat",
+      "image": "shared/images/starter/img_starter_cat.png",
+      "sound": "shared/sounds/snd_cat_meow.m4a",
+      "tags": {
+        "category": "animals"
+      }
+    },
+    {
+      "itemId": "cow",
+      "image": "shared/images/starter/img_starter_cow.png",
+      "sound": "shared/sounds/snd_cow_moo.m4a",
+      "tags": {
+        "category": "animals"
+      }
+    },
+    {
+      "itemId": "duck",
+      "image": "shared/images/starter/img_starter_duck.png",
+      "sound": "shared/sounds/snd_duck_quack.m4a",
+      "tags": {
+        "category": "animals"
+      }
+    }
+  ],
+  "categories": [
+    {
+      "categoryId": "fruit",
+      "image": "shared/images/starter/img_bin_fruit.png"
+    },
+    {
+      "categoryId": "animals",
+      "image": "shared/images/starter/img_bin_animals.png"
+    }
+  ],
+  "aiGenerated": false,
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null
+  }
+}

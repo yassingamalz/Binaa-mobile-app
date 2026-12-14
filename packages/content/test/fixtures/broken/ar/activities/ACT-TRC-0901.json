@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-TRC-0901",
+  "version": 1,
+  "locale": "ar",
+  "objective": "يتعرّف على الصور المتطابقة ويتذكّر أماكنها.",
+  "instructions": {
+    "text": "دوّر على الصورتين اللي شبه بعض.",
+    "audio": "ar/audio/instructions/aud_ar_instr_memory_find_pairs.m4a"
+  },
+  "specialistNotes": "",
+  "parentGuidance": null
+}

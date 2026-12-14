@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benaa://content/v1/engine-params/ENG.SOUND_PICTURE.schema.json",
+  "title": "engineParams of ENG.SOUND_PICTURE (engine 6, family F1 Choice + audio)",
+  "description": "Parameters of docs/04-game-engine-catalog.md 4.2 engine 6. Every parameter is required and has no default (NFR-CONT-06). replayLimit null = unlimited replays. Letter-sound, first-sound and rhyme content is locale-specific (not translated).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["soundType", "optionsCount", "replayLimit", "autoplay", "showTextLabel"],
+  "properties": {
+    "soundType": { "enum": ["environmental", "spoken_word", "letter_sound", "first_sound", "rhyme", "same_different"] },
+    "optionsCount": { "type": "integer", "minimum": 2 },
+    "replayLimit": { "type": ["integer", "null"], "minimum": 0 },
+    "autoplay": { "type": "boolean" },
+    "showTextLabel": { "type": "boolean" }
+  }
+}

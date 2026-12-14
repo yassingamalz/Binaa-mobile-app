@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benaa://content/v1/activity.schema.json",
+  "title": "Benaa activity configuration (shared, locale-neutral), schemaVersion 1",
+  "description": "content/shared/activities/<activityId>.json. Fields of docs/04-game-engine-catalog.md 2.2 (brief section 6 metadata, FR-LIB-02). Per D17 the locale texts (objective, instructions, specialist notes) live in content/<locale>/activities/<activityId>.json (activity-locale.schema.json). engineParams is checked against the preset's own schema (engine-params/). No default values: every value is written by the author and set by the specialist (NFR-CONT-06).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "activityId", "version", "engineId", "locales", "domain",
+    "targetSkills", "developmentalLevel", "difficulty", "questionCount",
+    "distractorCount", "timeLimit", "prompts", "hints", "reinforcement",
+    "successCriteria", "accessibility", "adaptation", "engineParams",
+    "contentRef", "suitableForHome", "aiGenerated", "review"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "activityId": { "type": "string", "pattern": "^ACT-[A-Z0-9_]+-[0-9]{4}$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "engineId": { "type": "string", "pattern": "^ENG\\.[A-Z_]+$" },
+    "locales": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["ar", "en"] }
+    },
+    "domain": { "enum": ["COG", "ATT", "VIS", "AUD", "LNG", "MOT", "SOC", "ACA", "DLS"] },
+    "targetSkills": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "secondary"],
+      "properties": {
+        "primary": { "$ref": "#/$defs/skillId" },
+        "secondary": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/skillId" }
+        }
+      }
+    },
+    "developmentalLevel": {
+      "description": "Placeholder label (L1...). Levels are defined by the clinical owner (D6); null until set.",
+      "type": ["string", "null"],
+      "pattern": "^L[0-9]+$"
+    },
+    "difficulty": {
+      "description": "Ordinal difficulty label (D1...); the concrete values are in engineParams. Null until set by the specialist.",
+      "type": ["string", "null"],
+      "pattern": "^D[0-9]+$"
+    },
+    "questionCount": { "type": "integer", "minimum": 1 },
+    "distractorCount": { "type": "integer", "minimum": 0 },
+    "timeLimit": {
+      "description": "null = no time limit. Expiry never shows failure (docs/04 2.4).",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["scope", "seconds"],
+      "properties": {
+        "scope": { "enum": ["trial", "activity"] },
+        "seconds": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "prompts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visual", "auditory"],
+      "properties": {
+        "visual": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["showLabels"],
+          "properties": { "showLabels": { "type": "boolean" } }
+        },
+        "auditory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["autoplayInstruction", "itemNameOnFlip"],
+          "properties": {
+            "autoplayInstruction": { "type": "boolean" },
+            "itemNameOnFlip": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "hints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["levels", "trigger"],
+      "properties": {
+        "levels": {
+          "description": "Hint ladder levels used (docs/04 2.7): 1 replay, 2 focus, 3 reduce, 4 model. Chosen by the clinical owner.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1, "maximum": 4 }
+        },
+        "trigger": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["button", "afterWrongAttempts", "afterIdleSeconds"],
+          "properties": {
+            "button": { "type": "boolean" },
+            "afterWrongAttempts": { "type": ["integer", "null"], "minimum": 1 },
+            "afterIdleSeconds": { "type": ["integer", "null"], "minimum": 1 }
+          }
+        }
+      }
+    },
+    "reinforcement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "animation", "sound"],
+      "properties": {
+        "type": { "enum": ["stars", "animation", "sound", "none"] },
+        "animation": { "enum": ["gentle", "none"] },
+        "sound": { "enum": ["soft", "none"] }
+      }
+    },
+    "successCriteria": {
+      "description": "Metric and value are set by the specialist; null value = not set yet (NFR-CONT-06).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric", "value", "setBy"],
+      "properties": {
+        "metric": { "type": "string", "pattern": "^[a-z][a-z_]*$" },
+        "value": { "type": ["number", "null"] },
+        "setBy": { "const": "specialist" }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tapToPlace", "lowStimulation", "highContrast"],
+      "properties": {
+        "tapToPlace": { "type": "boolean" },
+        "lowStimulation": { "enum": ["inherit", "on", "off"] },
+        "highContrast": { "enum": ["inherit", "on", "off"] }
+      }
+    },
+    "adaptation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "bounds", "lockedBy"],
+      "properties": {
+        "mode": { "enum": ["fixed", "recommend", "auto_within_bounds"] },
+        "bounds": {
+          "description": "Min/max per numeric engine parameter, set by the specialist.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "lockedBy": { "type": ["string", "null"], "pattern": "^[A-Z0-9-]+$" }
+      }
+    },
+    "engineParams": {
+      "description": "Checked against engine-params/<engineId>.schema.json.",
+      "type": "object"
+    },
+    "contentRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contentSetId", "contentSetVersion", "selection", "itemTags"],
+      "properties": {
+        "contentSetId": { "type": "string", "pattern": "^CS-[A-Z0-9_]+-[0-9]{2}$" },
+        "contentSetVersion": { "type": "integer", "minimum": 1 },
+        "selection": { "enum": ["random", "ordered"] },
+        "itemTags": {
+          "description": "Only items whose tags match every key/value are used; {} = all items.",
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "suitableForHome": { "type": "boolean" },
+    "aiGenerated": { "type": "boolean" },
+    "review": { "$ref": "#/$defs/review" }
+  },
+  "$defs": {
+    "skillId": { "type": "string", "pattern": "^[A-Z]{3}\\.[A-Z]{3}(\\.[0-9]{2})?$" },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "approvedBy", "date"],
+      "properties": {
+        "status": { "enum": ["draft", "in_review", "changes_requested", "approved"] },
+        "approvedBy": {
+          "description": "Pseudonymous reviewer reference (e.g. SPEC-REF-001), never a name or e-mail.",
+          "type": ["string", "null"],
+          "pattern": "^[A-Z0-9-]+$"
+        },
+        "date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      }
+    }
+  }
+}

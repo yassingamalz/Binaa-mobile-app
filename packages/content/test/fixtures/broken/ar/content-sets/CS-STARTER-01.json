@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "contentSetId": "CS-STARTER-01",
+  "version": 1,
+  "locale": "ar",
+  "items": {
+    "apple": {
+      "label": "تفاحة",
+      "audio": "ar/audio/words/aud_ar_word_apple.m4a"
+    },
+    "banana": {
+      "label": "موزة",
+      "audio": "ar/audio/words/aud_ar_word_banana.m4a"
+    },
+    "orange": {
+      "label": "برتقانة",
+      "audio": "ar/audio/words/aud_ar_word_orange.m4a"
+    },
+    "cat": {
+      "label": "قطة",
+      "audio": "ar/audio/words/aud_ar_word_cat.m4a"
+    },
+    "cow": {
+      "label": "بقرة",
+      "audio": "ar/audio/words/aud_ar_word_cow.m4a"
+    },
+    "duck": {
+      "label": "بطة",
+      "audio": "ar/audio/words/aud_ar_word_duck.m4a"
+    }
+  },
+  "categories": {
+    "fruit": {
+      "label": "فاكهة",
+      "audio": "ar/audio/categories/aud_ar_cat_fruit.m4a"
+    },
+    "animals": {
+      "label": "حيوانات",
+      "audio": "ar/audio/categories/aud_ar_cat_animals.m4a"
+    }
+  }
+}

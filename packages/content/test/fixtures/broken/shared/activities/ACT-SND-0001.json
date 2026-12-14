@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-SND-0001",
+  "version": 1,
+  "engineId": "ENG.SOUND_PICTURE",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "AUD",
+  "targetSkills": {
+    "primary": "AUD.ENV",
+    "secondary": [
+      "ATT.AUD"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": null,
+  "questionCount": 3,
+  "distractorCount": 2,
+  "timeLimit": null,
+  "prompts": {
+    "visual": {
+      "showLabels": false
+    },
+    "auditory": {
+      "autoplayInstruction": true,
+      "itemNameOnFlip": false
+    }
+  },
+  "hints": {
+    "levels": [
+      1,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": null,
+      "afterIdleSeconds": null
+    }
+  },
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "accessibility": {
+    "tapToPlace": false,
+    "lowStimulation": "inherit",
+    "highContrast": "inherit"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "soundType": "environmental",
+    "optionsCount": 3,
+    "replayLimit": null,
+    "autoplay": true,
+    "showTextLabel": false
+  },
+  "contentRef": {
+    "contentSetId": "CS-STARTER-01",
+    "contentSetVersion": 1,
+    "selection": "random",
+    "itemTags": {
+      "category": "animals"
+    }
+  },
+  "suitableForHome": true,
+  "aiGenerated": true,
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null
+  }
+}

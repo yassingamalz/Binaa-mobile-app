@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "ownerId": "ACT-SRT-0001",
+  "assets": [
+    {
+      "file": "ar/audio/instructions/aud_ar_instr_sort_put_in_box.m4a",
+      "kind": "audio",
+      "locale": "ar",
+      "variant": "base",
+      "variantOf": null,
+      "audioOrigin": "tts",
+      "durationMs": null,
+      "bytes": 810,
+      "sha256": "c9ed60462e9a3beb67f111bff89f904d8e404bf192e664a376059fce40ab742b",
+      "origin": "Generated placeholder (silence), BK-053; replace with TTS draft, then recorded voice (D18)",
+      "licence": "No third-party content; generated in the repository",
+      "aiGenerated": false,
+      "placeholder": true
+    }
+  ]
+}

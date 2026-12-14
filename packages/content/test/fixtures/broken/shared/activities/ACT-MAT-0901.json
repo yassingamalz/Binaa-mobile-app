@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-MAT-0901",
+  "version": 1,
+  "engineId": "ENG.MATCH_IDENTICAL",
+  "locales": [
+    "ar"
+  ],
+  "domain": "VIS",
+  "targetSkills": {
+    "primary": "VIS.MAS",
+    "secondary": []
+  },
+  "developmentalLevel": null,
+  "difficulty": null,
+  "distractorCount": 0,
+  "timeLimit": {
+    "scope": "week",
+    "seconds": 0
+  },
+  "prompts": {
+    "visual": {
+      "showLabels": false
+    },
+    "auditory": {
+      "autoplayInstruction": true,
+      "itemNameOnFlip": true
+    }
+  },
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "accessibility": {
+    "tapToPlace": false,
+    "lowStimulation": "inherit",
+    "highContrast": "inherit"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "targetsPerScreen": 1,
+    "optionsPerTarget": 2,
+    "matchMode": "tap_tap",
+    "distractorVariation": [
+      "rotation"
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-STARTER-01",
+    "contentSetVersion": 1,
+    "selection": "random",
+    "itemTags": {}
+  },
+  "suitableForHome": true,
+  "aiGenerated": true,
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null
+  },
+  "title": "Find the same"
+}

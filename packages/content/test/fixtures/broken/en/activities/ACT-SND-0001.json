@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-SND-0001",
+  "version": 1,
+  "locale": "en",
+  "objective": "Matches an animal sound with its picture.",
+  "instructions": {
+    "text": "Listen, then tap the picture.",
+    "audio": "en/audio/instructions/aud_en_instr_sound_tap_picture.m4a"
+  },
+  "specialistNotes": "",
+  "parentGuidance": null
+}

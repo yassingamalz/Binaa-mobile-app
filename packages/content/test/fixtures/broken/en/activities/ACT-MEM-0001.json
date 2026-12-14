@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-MEM-0001",
+  "version": 1,
+  "locale": "en",
+  "objective": "Finds pictures that are the same.",
+  "instructions": {
+    "text": "Find two pictures that are the same.",
+    "audio": "en/audio/instructions/aud_en_instr_memory_find_pairs.m4a"
+  },
+  "specialistNotes": "",
+  "parentGuidance": null
+}

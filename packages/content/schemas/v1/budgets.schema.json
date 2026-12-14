@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benaa://content/v1/budgets.schema.json",
+  "title": "Benaa asset budgets, schemaVersion 1",
+  "description": "content/budgets.json (NFR-PERF-05). A null budget is not checked. Values are set by the user after measuring the first real content set (docs/17 6.2); the validator has no built-in budget.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "status", "maxActivityBytes", "maxContentSetBytes", "maxImageBytes", "maxAudioBytes", "maxImagePx"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "status": { "type": "string", "minLength": 1 },
+    "maxActivityBytes": { "type": ["integer", "null"], "minimum": 1 },
+    "maxContentSetBytes": { "type": ["integer", "null"], "minimum": 1 },
+    "maxImageBytes": { "type": ["integer", "null"], "minimum": 1 },
+    "maxAudioBytes": { "type": ["integer", "null"], "minimum": 1 },
+    "maxImagePx": { "type": ["integer", "null"], "minimum": 1 }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benaa://content/v1/engine-params/ENG.ODD_ONE_OUT.schema.json",
+  "title": "engineParams of ENG.ODD_ONE_OUT (engine 2, family F1 Choice)",
+  "description": "Parameters of docs/04-game-engine-catalog.md 4.2 engine 2. Every parameter is required and has no default (NFR-CONT-06). itemsPerTrial >= 3 is structural (an odd one needs at least two items that belong together).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["itemsPerTrial", "basis", "askWhy"],
+  "properties": {
+    "itemsPerTrial": { "type": "integer", "minimum": 3 },
+    "basis": { "enum": ["colour", "shape", "size", "orientation", "category", "function"] },
+    "askWhy": { "type": "boolean" }
+  }
+}

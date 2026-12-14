@@ -1,0 +1,34 @@
+# BK-053 – CI `content` job (docs/12-architecture.md 8.4 and 12, NFR-MAINT-04).
+# Snippet to merge by the orchestrator under `jobs:` in .github/workflows/ci.yml
+# (indentation below already matches a job inside `jobs:`).
+# Runs the Dart validator of packages/content over the whole content/ folder.
+# It prints one line per problem – "error [check] <file> <json-path>: <message>" –
+# and exits non-zero on any error, which fails the job. Warnings also fail
+# (--fatal-warnings) so orphan files and naming issues do not pile up
+# [Suggestion – drop the flag if this is too strict].
+  content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Same pinned version as the `flutter` job.
+          flutter-version: 3.50.2
+          cache: true
+
+      - name: Resolve workspace packages
+        run: flutter pub get
+
+      - name: Validate content/
+        run: dart run benaa_content:validate --fatal-warnings content
+
+      # Self-check: the deliberately broken fixture must be rejected, so a
+      # validator that silently passes everything fails CI.
+      - name: Validator rejects the broken fixture
+        run: |
+          if dart run benaa_content:validate --quiet packages/content/test/fixtures/broken; then
+            echo "The validator accepted packages/content/test/fixtures/broken" >&2
+            exit 1
+          fi

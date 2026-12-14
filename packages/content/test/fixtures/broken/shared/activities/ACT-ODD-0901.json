@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-ODD-0901",
+  "version": 1,
+  "engineId": "ENG.ODD_ONE_OUT",
+  "locales": [
+    "ar"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.CLS",
+    "secondary": []
+  },
+  "developmentalLevel": null,
+  "difficulty": null,
+  "questionCount": 1,
+  "distractorCount": 0,
+  "timeLimit": null,
+  "prompts": {
+    "visual": {
+      "showLabels": false
+    },
+    "auditory": {
+      "autoplayInstruction": true,
+      "itemNameOnFlip": false
+    }
+  },
+  "hints": {
+    "levels": [
+      1,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": null,
+      "afterIdleSeconds": null
+    }
+  },
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "accessibility": {
+    "tapToPlace": false,
+    "lowStimulation": "inherit",
+    "highContrast": "inherit"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "itemsPerTrial": "4",
+    "basis": "smell",
+    "askWhy": false,
+    "speed": 2
+  },
+  "contentRef": {
+    "contentSetId": "CS-STARTER-01",
+    "contentSetVersion": 1,
+    "selection": "random",
+    "itemTags": {}
+  },
+  "suitableForHome": true,
+  "aiGenerated": true,
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null
+  }
+}

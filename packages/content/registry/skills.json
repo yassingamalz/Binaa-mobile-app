@@ -1,0 +1,272 @@
+{
+  "source": "docs/03-skill-taxonomy.md sections 3.1-3.9 (draft, pending specialist review, D6). Kept in sync by test/taxonomy_sync_test.dart.",
+  "domains": [
+    "COG",
+    "ATT",
+    "VIS",
+    "AUD",
+    "LNG",
+    "MOT",
+    "SOC",
+    "ACA",
+    "DLS"
+  ],
+  "skills": [
+    {
+      "id": "COG.MEM",
+      "status": "active"
+    },
+    {
+      "id": "COG.LOG",
+      "status": "active"
+    },
+    {
+      "id": "COG.PRB",
+      "status": "active"
+    },
+    {
+      "id": "COG.CLS",
+      "status": "active"
+    },
+    {
+      "id": "COG.SEQ",
+      "status": "active"
+    },
+    {
+      "id": "COG.CAE",
+      "status": "active"
+    },
+    {
+      "id": "COG.PLN",
+      "status": "active"
+    },
+    {
+      "id": "COG.REL",
+      "status": "active"
+    },
+    {
+      "id": "ATT.VIS",
+      "status": "active"
+    },
+    {
+      "id": "ATT.AUD",
+      "status": "active"
+    },
+    {
+      "id": "ATT.SEL",
+      "status": "active"
+    },
+    {
+      "id": "ATT.SUS",
+      "status": "active"
+    },
+    {
+      "id": "ATT.SHF",
+      "status": "active"
+    },
+    {
+      "id": "ATT.INH",
+      "status": "active"
+    },
+    {
+      "id": "ATT.VSR",
+      "status": "active"
+    },
+    {
+      "id": "VIS.DSC",
+      "status": "active"
+    },
+    {
+      "id": "VIS.SHP",
+      "status": "active"
+    },
+    {
+      "id": "VIS.COL",
+      "status": "active"
+    },
+    {
+      "id": "VIS.MEM",
+      "status": "active"
+    },
+    {
+      "id": "VIS.FGR",
+      "status": "active"
+    },
+    {
+      "id": "VIS.SPA",
+      "status": "active"
+    },
+    {
+      "id": "VIS.CLO",
+      "status": "active"
+    },
+    {
+      "id": "VIS.MAS",
+      "status": "active"
+    },
+    {
+      "id": "AUD.REC",
+      "status": "active"
+    },
+    {
+      "id": "AUD.DSC",
+      "status": "active"
+    },
+    {
+      "id": "AUD.MEM",
+      "status": "active"
+    },
+    {
+      "id": "AUD.SEQ",
+      "status": "active"
+    },
+    {
+      "id": "AUD.INS",
+      "status": "active"
+    },
+    {
+      "id": "AUD.ENV",
+      "status": "active"
+    },
+    {
+      "id": "LNG.REC",
+      "status": "active"
+    },
+    {
+      "id": "LNG.EXP",
+      "status": "active"
+    },
+    {
+      "id": "LNG.VOC",
+      "status": "active"
+    },
+    {
+      "id": "LNG.NAM",
+      "status": "active"
+    },
+    {
+      "id": "LNG.SEN",
+      "status": "active"
+    },
+    {
+      "id": "LNG.QST",
+      "status": "active"
+    },
+    {
+      "id": "LNG.INS",
+      "status": "active"
+    },
+    {
+      "id": "LNG.STO",
+      "status": "active"
+    },
+    {
+      "id": "LNG.DES",
+      "status": "active"
+    },
+    {
+      "id": "MOT.FIN",
+      "status": "active"
+    },
+    {
+      "id": "MOT.HEC",
+      "status": "active"
+    },
+    {
+      "id": "MOT.FNG",
+      "status": "active"
+    },
+    {
+      "id": "MOT.TRC",
+      "status": "active"
+    },
+    {
+      "id": "MOT.DND",
+      "status": "active"
+    },
+    {
+      "id": "MOT.PLN",
+      "status": "active"
+    },
+    {
+      "id": "SOC.EMR",
+      "status": "active"
+    },
+    {
+      "id": "SOC.SIT",
+      "status": "active"
+    },
+    {
+      "id": "SOC.RSP",
+      "status": "active"
+    },
+    {
+      "id": "SOC.TRN",
+      "status": "active"
+    },
+    {
+      "id": "SOC.COM",
+      "status": "active"
+    },
+    {
+      "id": "SOC.REG",
+      "status": "active"
+    },
+    {
+      "id": "SOC.DLY",
+      "status": "active"
+    },
+    {
+      "id": "ACA.NUM",
+      "status": "active"
+    },
+    {
+      "id": "ACA.CNT",
+      "status": "active"
+    },
+    {
+      "id": "ACA.MTH",
+      "status": "active"
+    },
+    {
+      "id": "ACA.LET",
+      "status": "active"
+    },
+    {
+      "id": "ACA.PHO",
+      "status": "active"
+    },
+    {
+      "id": "ACA.RDR",
+      "status": "active"
+    },
+    {
+      "id": "ACA.WRR",
+      "status": "active"
+    },
+    {
+      "id": "DLS.HYG",
+      "status": "active"
+    },
+    {
+      "id": "DLS.DRS",
+      "status": "active"
+    },
+    {
+      "id": "DLS.ORG",
+      "status": "active"
+    },
+    {
+      "id": "DLS.RTN",
+      "status": "active"
+    },
+    {
+      "id": "DLS.SAF",
+      "status": "active"
+    },
+    {
+      "id": "DLS.IND",
+      "status": "active"
+    }
+  ]
+}

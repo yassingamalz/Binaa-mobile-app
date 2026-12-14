@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benaa://content/v1/content-set.schema.json",
+  "title": "Benaa content set (shared, locale-neutral), schemaVersion 1",
+  "description": "content/shared/content-sets/<contentSetId>.json (docs/04 2.3, docs/17 7.1). Items with picture, optional locale-neutral sound and tags; optional categories (bins) for sorting. Labels and spoken words per locale are in content/<locale>/content-sets/<contentSetId>.json. Paths are relative to content/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "contentSetId", "version", "locales", "items", "categories", "aiGenerated", "review"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "contentSetId": { "type": "string", "pattern": "^CS-[A-Z0-9_]+-[0-9]{2}$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "locales": {
+      "description": "Locales that have a label file for this set.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["ar", "en"] }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["itemId", "image", "sound", "tags"],
+        "properties": {
+          "itemId": { "$ref": "#/$defs/localId" },
+          "image": { "$ref": "#/$defs/imagePath" },
+          "sound": {
+            "description": "Locale-neutral sound (e.g. an animal sound), or null.",
+            "type": ["string", "null"],
+            "pattern": "^shared/sounds/[a-z0-9_/]+\\.(m4a|mp3)$"
+          },
+          "tags": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "category": { "$ref": "#/$defs/localId" },
+              "colour": { "$ref": "#/$defs/localId" },
+              "shape": { "$ref": "#/$defs/localId" },
+              "size": { "$ref": "#/$defs/localId" },
+              "orientation": { "$ref": "#/$defs/localId" },
+              "function": { "$ref": "#/$defs/localId" },
+              "soundGroup": {
+                "description": "Acoustic-similarity group for sound-picture distractors (docs/17 5.1).",
+                "$ref": "#/$defs/localId"
+              },
+              "variantOf": {
+                "description": "itemId of the base picture this item is a near-identical variant of (match identical).",
+                "$ref": "#/$defs/localId"
+              },
+              "variation": { "enum": ["colour", "rotation", "size", "detail"] }
+            }
+          }
+        }
+      }
+    },
+    "categories": {
+      "description": "Bins for sorting: one picture per category. Empty if the set has no bins.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["categoryId", "image"],
+        "properties": {
+          "categoryId": { "$ref": "#/$defs/localId" },
+          "image": { "$ref": "#/$defs/imagePath" }
+        }
+      }
+    },
+    "aiGenerated": { "type": "boolean" },
+    "review": { "$ref": "activity.schema.json#/$defs/review" }
+  },
+  "$defs": {
+    "localId": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+    "imagePath": { "type": "string", "pattern": "^shared/images/[a-z0-9_/]+\\.(png|webp)$" }
+  }
+}

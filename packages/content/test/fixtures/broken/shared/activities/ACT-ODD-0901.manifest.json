@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "ownerId": "ACT-ODD-0901",
+  "assets": [
+    {
+      "file": "ar/audio/instructions/aud_ar_instr_odd_find_long.m4a",
+      "kind": "audio",
+      "locale": "ar",
+      "variant": "base",
+      "variantOf": null,
+      "audioOrigin": "tts",
+      "durationMs": null,
+      "bytes": null,
+      "sha256": null,
+      "origin": "Generated placeholder (silence), BK-053; replace with TTS draft, then recorded voice (D18)",
+      "licence": "No third-party content; generated in the repository",
+      "aiGenerated": false,
+      "placeholder": true
+    }
+  ]
+}

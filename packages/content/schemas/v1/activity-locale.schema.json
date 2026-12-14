@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benaa://content/v1/activity-locale.schema.json",
+  "title": "Benaa activity texts and audio for one locale, schemaVersion 1",
+  "description": "content/<locale>/activities/<activityId>.json (D17). One file per locale listed in the shared config's locales. Holds the brief section 6 learning objective, instructions (text + audio, NFR-L10N-05) and specialist recommendations, plus parent guidance. Paths are relative to content/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion", "activityId", "version", "locale", "objective",
+    "instructions", "specialistNotes", "parentGuidance"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "activityId": { "type": "string", "pattern": "^ACT-[A-Z0-9_]+-[0-9]{4}$" },
+    "version": { "type": "integer", "minimum": 1 },
+    "locale": { "enum": ["ar", "en"] },
+    "objective": {
+      "description": "Learning objective, shown to the specialist and parent, not to the child.",
+      "type": "string",
+      "minLength": 1
+    },
+    "instructions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "audio"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "audio": { "$ref": "#/$defs/audioPath" }
+      }
+    },
+    "specialistNotes": { "type": "string" },
+    "parentGuidance": { "type": ["string", "null"] }
+  },
+  "$defs": {
+    "audioPath": {
+      "type": "string",
+      "pattern": "^(ar|en)/audio/[a-z0-9_/]+\\.(m4a|mp3)$"
+    }
+  }
+}

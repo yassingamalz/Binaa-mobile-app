@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benaa://content/v1/engine-params/ENG.MEMORY_CARDS.schema.json",
+  "title": "engineParams of ENG.MEMORY_CARDS (engine 1, family F2 Pairing)",
+  "description": "Parameters of docs/04-game-engine-catalog.md 4.2 engine 1. Every parameter is required and has no default (NFR-CONT-06). Minimums are structural (a pairing game needs at least 2 pairs), not clinical.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pairCount", "pairType", "previewSeconds", "flipBackDelayMs", "layout"],
+  "properties": {
+    "pairCount": { "type": "integer", "minimum": 2 },
+    "pairType": { "enum": ["identical", "related", "picture_word", "picture_sound"] },
+    "previewSeconds": { "description": "0 = no preview.", "type": "integer", "minimum": 0 },
+    "flipBackDelayMs": { "type": "integer", "minimum": 0 },
+    "layout": { "enum": ["auto"] }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benaa://content/v1/engine-params/ENG.MATCH_IDENTICAL.schema.json",
+  "title": "engineParams of ENG.MATCH_IDENTICAL (engine 4, family F2 Pairing)",
+  "description": "Parameters of docs/04-game-engine-catalog.md 4.2 engine 4. Every parameter is required and has no default (NFR-CONT-06). optionsPerTarget >= 2 is structural (a choice needs two options).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["targetsPerScreen", "optionsPerTarget", "matchMode", "distractorVariation"],
+  "properties": {
+    "targetsPerScreen": { "type": "integer", "minimum": 1 },
+    "optionsPerTarget": { "type": "integer", "minimum": 2 },
+    "matchMode": { "enum": ["drag", "tap_tap"] },
+    "distractorVariation": {
+      "description": "Kinds of near-identical distractors used; [] = unrelated distractors only.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["colour", "rotation", "size", "detail"] }
+    }
+  }
+}

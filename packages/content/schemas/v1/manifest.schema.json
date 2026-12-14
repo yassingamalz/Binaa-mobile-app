@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benaa://content/v1/manifest.schema.json",
+  "title": "Benaa asset manifest, schemaVersion 1",
+  "description": "<id>.manifest.json next to a content set (content/shared/content-sets/) or an activity (content/shared/activities/, for instruction audio). Format of docs/17-content-production.md 5.2; fields map to media_assets (docs/11 11.4). bytes, sha256 and image size are written by the tool (--fill-manifests), never by hand.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "ownerId", "assets"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "ownerId": {
+      "description": "contentSetId or activityId this manifest belongs to (must match the file name).",
+      "type": "string",
+      "pattern": "^(CS-[A-Z0-9_]+-[0-9]{2}|ACT-[A-Z0-9_]+-[0-9]{4})$"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file", "kind", "locale", "variant", "variantOf", "bytes", "sha256",
+          "origin", "licence", "aiGenerated", "placeholder"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^(shared|ar|en)/[a-z0-9_/]+\\.(png|webp|m4a|mp3)$"
+          },
+          "kind": { "enum": ["image", "audio"] },
+          "locale": { "enum": ["ar", "en", null] },
+          "variant": { "enum": ["base", "low_stimulation", "high_contrast"] },
+          "variantOf": {
+            "description": "File of the base asset for a low-stimulation or high-contrast variant.",
+            "type": ["string", "null"]
+          },
+          "widthPx": { "type": ["integer", "null"], "minimum": 1 },
+          "heightPx": { "type": ["integer", "null"], "minimum": 1 },
+          "mirrorInRtl": { "type": "boolean" },
+          "audioOrigin": { "enum": ["recorded", "tts"] },
+          "durationMs": { "type": ["integer", "null"], "minimum": 1 },
+          "bytes": { "type": ["integer", "null"], "minimum": 1 },
+          "sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "origin": { "type": "string", "minLength": 1 },
+          "licence": { "type": "string", "minLength": 1 },
+          "aiGenerated": { "type": "boolean" },
+          "placeholder": {
+            "description": "true for a labelled placeholder (CLAUDE.md section 7). Placeholders never ship: allowed only in draft.",
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

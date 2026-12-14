@@ -1,0 +1,123 @@
+{
+  "source": "docs/04-game-engine-catalog.md 4.1 (engine IDs, typical primary and secondary skills) and docs/14-mvp-scope.md section 4 (the 5 MVP engines, pending specialist confirmation, D6). Eligible primary skill = typical primary or secondary skill of the engine (catalog 4: 'each activity chooses its own primary skill from the engine's eligible list'). activityPrefix follows ACT-<ENG>-<nnnn> (docs/17 6.1) [Suggestion].",
+  "catalogEngineIds": [
+    "ENG.MEMORY_CARDS",
+    "ENG.ODD_ONE_OUT",
+    "ENG.SEQUENCE_COMPLETE",
+    "ENG.MATCH_IDENTICAL",
+    "ENG.MATCH_RELATED",
+    "ENG.SOUND_PICTURE",
+    "ENG.CATEGORY_SORT",
+    "ENG.HIDDEN_OBJECTS",
+    "ENG.MISSING_PART",
+    "ENG.DRAG_PUZZLE",
+    "ENG.TRACE",
+    "ENG.EMOTION_FACES",
+    "ENG.ROUTINE_ORDER",
+    "ENG.AUDIO_INSTRUCTIONS",
+    "ENG.REPEAT_SEQUENCE",
+    "ENG.WHAT_IS_MISSING",
+    "ENG.COMPARE",
+    "ENG.SENTENCE_BUILDER",
+    "ENG.SOCIAL_CHOICE",
+    "ENG.STORY",
+    "ENG.OBJECT_FUNCTION",
+    "ENG.MAZE",
+    "ENG.SPOT_DIFFERENCE",
+    "ENG.COLORS_SHAPES",
+    "ENG.COUNTING"
+  ],
+  "presets": [
+    {
+      "engineId": "ENG.ODD_ONE_OUT",
+      "catalogNumber": 2,
+      "family": "F1_CHOICE",
+      "activityPrefix": "ODD",
+      "maxSchemaVersion": 1,
+      "paramsSchema": "engine-params/ENG.ODD_ONE_OUT.schema.json",
+      "primarySkills": [
+        "COG.CLS",
+        "COG.LOG",
+        "VIS.DSC"
+      ],
+      "secondarySkills": [
+        "ATT.SEL",
+        "LNG.VOC"
+      ]
+    },
+    {
+      "engineId": "ENG.SOUND_PICTURE",
+      "catalogNumber": 6,
+      "family": "F1_CHOICE",
+      "activityPrefix": "SND",
+      "maxSchemaVersion": 1,
+      "paramsSchema": "engine-params/ENG.SOUND_PICTURE.schema.json",
+      "primarySkills": [
+        "AUD.REC",
+        "AUD.ENV",
+        "AUD.DSC",
+        "LNG.REC",
+        "LNG.VOC"
+      ],
+      "secondarySkills": [
+        "ATT.AUD",
+        "ACA.PHO",
+        "ACA.LET",
+        "LNG.NAM"
+      ]
+    },
+    {
+      "engineId": "ENG.MATCH_IDENTICAL",
+      "catalogNumber": 4,
+      "family": "F2_PAIRING",
+      "activityPrefix": "MAT",
+      "maxSchemaVersion": 1,
+      "paramsSchema": "engine-params/ENG.MATCH_IDENTICAL.schema.json",
+      "primarySkills": [
+        "VIS.MAS",
+        "VIS.DSC"
+      ],
+      "secondarySkills": [
+        "ATT.SEL",
+        "ACA.NUM",
+        "ACA.LET",
+        "ACA.RDR"
+      ]
+    },
+    {
+      "engineId": "ENG.MEMORY_CARDS",
+      "catalogNumber": 1,
+      "family": "F2_PAIRING",
+      "activityPrefix": "MEM",
+      "maxSchemaVersion": 1,
+      "paramsSchema": "engine-params/ENG.MEMORY_CARDS.schema.json",
+      "primarySkills": [
+        "VIS.MEM",
+        "COG.MEM"
+      ],
+      "secondarySkills": [
+        "ATT.VIS",
+        "ATT.SUS",
+        "VIS.DSC"
+      ]
+    },
+    {
+      "engineId": "ENG.CATEGORY_SORT",
+      "catalogNumber": 7,
+      "family": "F3_SLOTS",
+      "activityPrefix": "SRT",
+      "maxSchemaVersion": 1,
+      "paramsSchema": "engine-params/ENG.CATEGORY_SORT.schema.json",
+      "primarySkills": [
+        "COG.CLS",
+        "VIS.MAS"
+      ],
+      "secondarySkills": [
+        "MOT.DND",
+        "DLS.ORG",
+        "DLS.DRS",
+        "LNG.VOC"
+      ]
+    }
+  ]
+}

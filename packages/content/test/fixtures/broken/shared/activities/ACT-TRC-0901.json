@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-TRC-0901",
+  "version": 1,
+  "engineId": "ENG.TRACE",
+  "locales": [
+    "ar"
+  ],
+  "domain": "MOT",
+  "targetSkills": {
+    "primary": "MOT.TRC",
+    "secondary": []
+  },
+  "developmentalLevel": null,
+  "difficulty": null,
+  "questionCount": 1,
+  "distractorCount": 0,
+  "timeLimit": null,
+  "prompts": {
+    "visual": {
+      "showLabels": false
+    },
+    "auditory": {
+      "autoplayInstruction": true,
+      "itemNameOnFlip": true
+    }
+  },
+  "hints": {
+    "levels": [
+      1,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": null,
+      "afterIdleSeconds": null
+    }
+  },
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "accessibility": {
+    "tapToPlace": false,
+    "lowStimulation": "inherit",
+    "highContrast": "inherit"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "pairCount": 3,
+    "pairType": "identical",
+    "previewSeconds": 0,
+    "flipBackDelayMs": 1200,
+    "layout": "auto"
+  },
+  "contentRef": {
+    "contentSetId": "CS-STARTER-01",
+    "contentSetVersion": 1,
+    "selection": "random",
+    "itemTags": {}
+  },
+  "suitableForHome": true,
+  "aiGenerated": true,
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null
+  }
+}
