@@ -1,5 +1,13 @@
 # Changelog
 
+## Two more engines and the result outbox (2026-12-14)
+- Work split over three subagents (user: "continua fai le altre parti dell'app con diversi agent"), integrated and checked by the orchestrator.
+- BK-057: `packages/engines/pairing`, preset `ENG.MATCH_IDENTICAL` «اختر الشكل المطابق / Find the same one» (tap, tap target then option, drag; tap-to-place always works), demo ACT-MATCH_SHAPE-0001.
+- BK-059: `packages/engines/slots`, preset `ENG.CATEGORY_SORT` «ضع كل شكل في سلة لونه / Put each shape in the basket of its colour» (drag with snap, tap a bin, tap item then bin; bins follow reading order), demo ACT-SORT_COLOR-0001. Orchestrator fixes after the screenshots: bin labels use the theme font (they showed as boxes), the item to sort is framed like the pairing target.
+- App: the player runs all three engines; «نشاط جديد» cycles odd shape → match shape → sort by colour → odd colour. New instruction voices (Arabic boy/girl, English), checked by phonetic transcription; two wrong takes regenerated.
+- BK-050 first slice: `packages/data` with an encrypted drift outbox, backoff and a sync worker behind a remote interface (fake until D7). Not wired in the app yet; D72 (SQLCipher or sqlite3mc) added as Open. New allowed dependencies: drift, sqlite3, drift_dev, build_runner.
+- Tests: pairing 28, slots 24, data 27 (+2 cipher-only skipped), app 912 including 68 new goldens BK-057_* / BK-059_*. flutter analyze clean, guard checks pass.
+
 ## D71 – First game: «اختر المختلف / Pick the different one» (2026-12-09)
 - Scope decided by the user (D71): "Playable slice (Recommended)", "Find the odd one out (Recommended)", "Both", "Follows boy/girl choice (Recommended)".
 - New packages: `packages/game_engine` (BK-052 part: config and content readers, engine contract and registry, activity runner, result events; BK-054: answer card, prompt bar, progress dots, feedback banner, play palette in the three modes) and `packages/engines/choice` (BK-055: `ENG.ODD_ONE_OUT`). game_engine re-exports core_models so engines keep the dependency rule.

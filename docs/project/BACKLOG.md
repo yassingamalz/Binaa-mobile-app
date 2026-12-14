@@ -565,7 +565,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E04 – Offline cache and sync
 
 ### BK-050 – Encrypted local cache, outbox and sync worker
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: 2026-12-14 engines · Status: In progress
 - Visual: no
 - Labels: phase:2, type:feature, area:backend, scope:mvp
 - Story: As a child playing at home without internet, I want my assigned activities to work offline and my results to reach the center later, so that home practice is never lost.
@@ -574,6 +574,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Append-only outbox; sent on reconnect and app foreground with retry; idempotent by `eventId` (FR-SY-02, NFR-OFF-02 – 05, NFR-OFF-07)
   - [ ] Server-authoritative pull of plan, assignment and setting changes; conflict rules of NFR-OFF-06; results keep their activity and plan version (FR-SY-05, FR-SY-06)
   - [ ] Integration tests: airplane-mode play, kill-and-restart with pending queue, resend after lost reply
+- Progress (2026-12-14): first slice in `packages/data`: drift database (schema v1, migration test), append-only outbox idempotent by eventId, backoff with jitter, `SyncWorker` through a `RemoteResultApi` interface with a fake; encrypted opener refuses to open without a cipher. 27 tests (2 cipher-only tests skipped on plain SQLite). Not yet wired in the app (the app still keeps results in memory): needs D72, the root `hooks` line, `flutter_secure_storage` + `path_provider`, and the real remote after D7. Not verified on a device.
 - Depends on: BK-035, BK-036, D4, D39, D40
 
 ### BK-051 – Sync status for families and staff
@@ -652,13 +653,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-055, D6, D18
 
 ### BK-057 – Pairing family and "Match identical objects" engine
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-14 engines · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want a "match identical objects" game, so that I can train visual matching and discrimination.
 - Acceptance criteria:
   - [ ] Family F2 Pairing in `packages/engines/pairing` with preset `ENG.MATCH_IDENTICAL` (catalog #4); tap–tap and drag with tap-to-place
   - [ ] Contract suite and goldens as in BK-055
+- Progress (2026-12-14): preset `ENG.MATCH_IDENTICAL` in `packages/engines/pairing` (tap, tap target then option, drag the target; tap-to-place always works), demo ACT-MATCH_SHAPE-0001 «اختر الشكل المطابق» with voice; 28 engine tests, app tests and 34 goldens BK-057_*. Open: catalog names the parameters `optionsPerTarget`, `matchMode`, `distractorVariation` and the error codes `near_identical`/`unrelated`; the engine uses `itemsPerTrial`, `basis`, `chose_distractor` – to align with specialists [Assumption – pending D6]. Several targets at once not built.
 - Depends on: BK-054, D6
 
 ### BK-058 – "Memory matching cards" engine (Pairing preset)
@@ -672,7 +674,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-057, D6
 
 ### BK-059 – Slots family and "Sort objects into categories" engine
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-14 engines · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want a sorting game with bins defined in JSON, so that I can train classification with everyday content (food, clothes, animals).
@@ -680,6 +682,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Family F3 Slots in `packages/engines/slots` with preset `ENG.CATEGORY_SORT` (catalog #7); drag with snap and tap-to-place
   - [ ] Bin order follows reading direction (NFR-L10N-04); goldens in ar and en show the mirrored order
   - [ ] Contract suite and goldens as in BK-055
+- Progress (2026-12-14): preset `ENG.CATEGORY_SORT` in `packages/engines/slots` (drag the item into a bin, tap a bin, or tap the item then a bin; bins in reading order), demo ACT-SORT_COLOR-0001 «ضع كل شكل في سلة لونه» (blue / orange) with voice; 24 engine tests, app tests and 34 goldens BK-059_*. Bins are labelled cards for now (basket pictures can come later). Not built: spoken bin labels, rule change, several items at once [Assumption – pending D6].
 - Depends on: BK-054, D6
 
 ## Epic E07 – Content pipeline and MVP content
