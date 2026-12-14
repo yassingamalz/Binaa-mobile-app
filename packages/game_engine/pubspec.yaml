@@ -1,0 +1,27 @@
+name: benaa_game_engine
+description: Engine contract, registry, activity runner (lifecycle state machine), hint ladder, scoring, difficulty hook and result emitter for the Benaa game engines (BK-052). Results leave only through ResultSink.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  benaa_core_models: any
+  benaa_design_system: any
+  benaa_l10n: any
+  flutter:
+    sdk: flutter
+  # Used only by lib/testing.dart (shared contract suite and golden harness,
+  # docs/12-architecture.md 8.7). Apps never import that library.
+  flutter_test:
+    sdk: flutter
+  material_ui: ^1.12.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
