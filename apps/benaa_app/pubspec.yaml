@@ -19,6 +19,8 @@ dependencies:
   benaa_core_models: any
   benaa_game_engine: any
   benaa_engine_choice: any
+  benaa_engine_pairing: any
+  benaa_engine_slots: any
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.5
   just_audio: ^0.10.6

@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:benaa_engine_choice/benaa_engine_choice.dart';
+import 'package:benaa_engine_pairing/benaa_engine_pairing.dart';
+import 'package:benaa_engine_slots/benaa_engine_slots.dart';
 import 'package:benaa_game_engine/benaa_game_engine.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +16,8 @@ const String contentAssetRoot = 'assets/content/';
 /// Demo drafts, not clinical settings (D6).
 const List<String> demoActivityIds = [
   'ACT-ODD_SHAPE-0001',
+  'ACT-MATCH_SHAPE-0001',
+  'ACT-SORT_COLOR-0001',
   'ACT-ODD_COLOR-0001',
 ];
 
@@ -54,6 +58,8 @@ class LoadedActivity {
 final engineRegistryProvider = Provider<EngineRegistry>((ref) {
   final registry = EngineRegistry();
   registerChoiceFamily(registry);
+  registerPairingFamily(registry);
+  registerSlotsFamily(registry);
   return registry;
 });
 

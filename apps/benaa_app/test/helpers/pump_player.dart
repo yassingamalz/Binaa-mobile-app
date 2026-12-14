@@ -6,6 +6,9 @@ import 'package:benaa_app/src/common/voice_prompts.dart';
 import 'package:benaa_app/src/play/activity_catalog.dart';
 import 'package:benaa_app/src/play/activity_player_screen.dart';
 import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:benaa_engine_choice/benaa_engine_choice.dart';
+import 'package:benaa_engine_pairing/benaa_engine_pairing.dart';
+import 'package:benaa_engine_slots/benaa_engine_slots.dart';
 import 'package:benaa_game_engine/benaa_game_engine.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -136,4 +139,42 @@ Finder answerCard(String optionId) => find.byKey(Key('answerCard_$optionId'));
 Future<void> waitFeedback(WidgetTester tester) async {
   await tester.pump(praiseDuration);
   await tester.pump(const Duration(milliseconds: 400));
+}
+
+/// The right option and the wrong ones of the current question, for any
+/// engine of the app (read from the trial the play area shows).
+({String right, List<String> wrong}) currentAnswer(WidgetTester tester) {
+  final keys = [
+    for (final e in find.byType(AnswerCard).evaluate())
+      ((e.widget.key! as ValueKey<String>).value).substring(
+        'answerCard_'.length,
+      ),
+  ];
+  Trial? trial;
+  for (final w in [
+    ...tester
+        .widgetList<OddOneOutPlayArea>(find.byType(OddOneOutPlayArea))
+        .map((w) => w.props.trial),
+    ...tester
+        .widgetList<MatchIdenticalPlayArea>(find.byType(MatchIdenticalPlayArea))
+        .map((w) => w.props.trial),
+    ...tester
+        .widgetList<CategorySortPlayArea>(find.byType(CategorySortPlayArea))
+        .map((w) => w.props.trial),
+  ]) {
+    trial = w;
+  }
+  final right = switch (trial) {
+    final OddOneOutTrial t => t.oddOptionId,
+    final MatchIdenticalTrial t => t.matchOptionId,
+    final CategorySortTrial t => t.rightOptionId,
+    _ => throw StateError('no play area on screen'),
+  };
+  return (
+    right: right,
+    wrong: [
+      for (final k in keys)
+        if (k != right) k,
+    ],
+  );
 }
