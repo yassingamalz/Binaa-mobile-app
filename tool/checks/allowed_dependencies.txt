@@ -4,6 +4,12 @@
 # One package name per line; '#' starts a comment. Repository packages (benaa_*) and SDK
 # packages (flutter, flutter_localizations, flutter_test, flutter_driver, integration_test)
 # are always allowed.
+# build_runner: dev only, runs drift code generation in packages/data (BK-050); BSD-3, dart.dev tools, no runtime code, no analytics.
+build_runner
+# drift: typed SQLite layer for the local outbox and cache (BK-050, D39); MIT, local database only, no network or analytics.
+drift
+# drift_dev: dev only, drift code generator and schema/migration test helpers (BK-050); MIT, no runtime code, no analytics.
+drift_dev
 flutter_lints
 flutter_riverpod
 go_router
@@ -15,4 +21,6 @@ material_ui
 melos
 # shared_preferences: one value kept on the device (BK-110 boy/girl choice, D66/D70) until the child profile exists; BSD-3, flutter.dev, local storage only, no network or analytics.
 shared_preferences
+# sqlite3: SQLite bindings used by drift; its build hook bundles SQLite or the SQLCipher / SQLite3MultipleCiphers build for encryption (BK-050, D39, NFR-SEC-08); MIT (bundled SQLCipher: BSD-style, SQLite3MC: MIT), downloads its native library from the package's GitHub releases at build time (sha256-checked), no network or analytics at runtime.
+sqlite3
 test

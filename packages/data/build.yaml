@@ -1,0 +1,15 @@
+# drift code generation (BK-050). Generated *.g.dart files are committed, so CI
+# and the app do not need build_runner. Regenerate after changing a table:
+#   dart run build_runner build --delete-conflicting-outputs && dart format .
+# After a schema change also bump schemaVersion and run
+#   dart run drift_dev make-migrations
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          databases:
+            local: lib/src/db/local_database.dart
+          schema_dir: drift_schemas/
+          test_dir: test/drift/
+          store_date_time_values_as_text: false
