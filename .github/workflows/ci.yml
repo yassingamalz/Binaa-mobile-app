@@ -63,6 +63,34 @@ jobs:
 
   # BK-038 – guard checks (docs/12 §12, docs/16 §4): ARB parity, no hex colours outside
   # design_system, package dependency rules + allow-list, secret scan, fictional-data scan.
+
+  content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Same pinned version as the `flutter` job.
+          flutter-version: 3.50.2
+          cache: true
+
+      - name: Resolve workspace packages
+        run: flutter pub get
+
+      - name: Validate content/
+        run: dart run benaa_content:validate --fatal-warnings content
+
+      # Self-check: the deliberately broken fixture must be rejected, so a
+      # validator that silently passes everything fails CI.
+      - name: Validator rejects the broken fixture
+        run: |
+          if dart run benaa_content:validate --quiet packages/content/test/fixtures/broken; then
+            echo "The validator accepted packages/content/test/fixtures/broken" >&2
+            exit 1
+          fi
+
   checks:
     runs-on: ubuntu-latest
     steps:
