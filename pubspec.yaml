@@ -11,9 +11,12 @@ environment:
 workspace:
   - apps/benaa_app
   - packages/core_models
+  - packages/data
   - packages/design_system
   - packages/game_engine
   - packages/engines/choice
+  - packages/engines/pairing
+  - packages/engines/slots
   - packages/l10n
 
 dev_dependencies:
