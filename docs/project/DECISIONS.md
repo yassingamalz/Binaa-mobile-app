@@ -57,6 +57,10 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D50 | Nature of the project (commercial or not) | Decided |
 | D51 | MVP candidates at G1 | Decided |
 | D52 | Order of the batches after G1 | Decided |
+| D63 | Encrypted local store: drift + SQLCipher or pure-Dart store | Open |
+| D64 | Lost encryption key on the device | Open |
+| D65 | Sync pull: server function or table reads | Open |
+| D66 | Single source of the engine parameter schemas | Open |
 
 ### D1 – Backend
 - Status: Decided
@@ -624,4 +628,40 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision (2026-12-08, original message): "No, it's okay. Proceed with A."
 - Date decided: 2026-12-08
 - Impact: BK-108; the picker background picture (BK-103_02c) is no longer shown; D61 (sizes on different phones) still open
+
+### D63 – Encrypted local store: drift + SQLCipher or pure-Dart store
+- Status: Open
+- Question: D39 chose drift + SQLCipher for the encrypted local queue. In Batch 08 (BK-050) the store was built in pure Dart (AES-256-GCM encrypted files, crash-safe writes) behind a `LocalStore` interface, because SQLCipher needs native libraries that the Linux test runner does not have. Keep it, or add drift + SQLCipher?
+- Options: A) Keep the pure-Dart store for the MVP  B) Add a drift + SQLCipher store behind the same interface before the pilot, tested on a device CI  C) Replace it now with drift + SQLCipher
+- Claude recommendation [Suggestion]: A for the MVP; reconsider B if the data on a device grows beyond a few thousand events.
+- User decision:
+- Date decided:
+- Impact: BK-050, D39
+
+### D64 – Lost encryption key on the device
+- Status: Open
+- Question: The store key is created on the device and kept in Keychain / Android Keystore [Suggestion: flutter_secure_storage]. If the key is lost (reinstall, phone restored from backup), what happens to the cache and to results not yet sent?
+- Options: A) Wipe cache and outbox, download again; unsent results are lost and the adult sees a notice  B) Same as A, but the app warns before sign-out or reinstall when results are still waiting
+- Claude recommendation [Suggestion]: B.
+- User decision:
+- Date decided:
+- Impact: BK-050, BK-044, BK-051
+
+### D65 – Sync pull: server function or table reads
+- Status: Open
+- Question: docs/11 describes a `sync_pull` server function; the migrations (BK-036) have none, so the app reads tables through RLS. Parents cannot read `plans` / `plan_versions`, so home results have no plan version. How should the app get the plan version?
+- Options: A) Add a `sync_pull` function on the server (one call, returns what the device may see)  B) Add the plan version reference to `assignments`  C) Keep home results without a plan version
+- Claude recommendation [Suggestion]: B now (small migration), A later if sync becomes slow.
+- User decision:
+- Date decided:
+- Impact: BK-050, BK-036, BK-071, FR-SY-06
+
+### D66 – Single source of the engine parameter schemas
+- Status: Open
+- Question: Batch 08 put the engine parameter schemas and the engine list in `packages/content` (validator, BK-053); docs/12 section 8.4 places them in `packages/game_engine`. Which package holds the one copy?
+- Options: A) `packages/content` holds them; game_engine presets point to them  B) `packages/game_engine` holds them; the validator reads them from there
+- Claude recommendation [Suggestion]: A – content authors and CI use them first; a test checks that every registered preset has a schema.
+- User decision:
+- Date decided:
+- Impact: BK-052, BK-053, BK-055 – BK-059
 

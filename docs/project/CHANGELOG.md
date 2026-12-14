@@ -1,5 +1,13 @@
 # Changelog
 
+## Batch 08 – Offline data, engine framework, content validator (BK-050, BK-052, BK-053)
+- Engine framework (BK-052): `packages/game_engine` – engine contract, registry by engineId, lifecycle state machine, hint ladder, counting-only scoring, difficulty hook (fixed + lock), result emitter that writes only through `ResultSink`; shared contract test suite and golden harness for future engines, proven on a test-only demo engine; 70 tests.
+- Content (BK-053): `packages/content` – versioned v1 JSON schemas (activity, per-locale texts, content sets, manifests, budgets, one parameter schema per MVP engine), validator CLI with exact field errors; three fictional draft sample activities in `content/`; new CI job `content`; 80 tests.
+- Offline data (BK-050): `packages/data` – encrypted local store (pure Dart, AES-256-GCM, crash-safe), append-only outbox idempotent by eventId, cache of assignments, content and settings, sync worker with backoff, Supabase adapter checked against the migrations; 72 tests incl. airplane mode, kill-and-restart, lost reply.
+- Dependency allow-list: clock, crypto, cryptography, fake_async (with reasons).
+- New open decisions D63–D66; new backlog items BK-109, BK-110.
+- Checks: flutter analyze clean in every package; tests pass (app 644, core_models 57, design_system 63, game_engine 70, content 80, data 72); guard checks pass; content validator 0 errors.
+
 ## Review fixes 2026-12-08 – splash, welcome, picker (BK-105, BK-106)
 - Phone test 2026-12-08: splash shows at once (no pale frame, no status bar at launch); welcome buttons text only (user choice V3), subtitle on balanced lines.
 - Welcome: clear gap between logo and centre line (portrait); language button L1 (user choice): pill with globe and the other language's full name, short name on narrow phones (replaced: the full name, smaller text on narrow phones).

@@ -565,15 +565,15 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E04 – Offline cache and sync
 
 ### BK-050 – Encrypted local cache, outbox and sync worker
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: 08 · Status: Done – pure-Dart encrypted store instead of drift + SQLCipher [Assumption – pending D63]; key storage D64; plan version on home results D65
 - Visual: no
 - Labels: phase:2, type:feature, area:backend, scope:mvp
 - Story: As a child playing at home without internet, I want my assigned activities to work offline and my results to reach the center later, so that home practice is never lost.
 - Acceptance criteria:
-  - [ ] `packages/data`: encrypted local DB, cache of assignments, content bundles, assets and child settings (FR-SY-01, NFR-OFF-01) [Assumption – pending D39]
-  - [ ] Append-only outbox; sent on reconnect and app foreground with retry; idempotent by `eventId` (FR-SY-02, NFR-OFF-02 – 05, NFR-OFF-07)
-  - [ ] Server-authoritative pull of plan, assignment and setting changes; conflict rules of NFR-OFF-06; results keep their activity and plan version (FR-SY-05, FR-SY-06)
-  - [ ] Integration tests: airplane-mode play, kill-and-restart with pending queue, resend after lost reply
+  - [x] `packages/data`: encrypted local DB, cache of assignments, content bundles, assets and child settings (FR-SY-01, NFR-OFF-01) [Assumption – pending D39]
+  - [x] Append-only outbox; sent on reconnect and app foreground with retry; idempotent by `eventId` (FR-SY-02, NFR-OFF-02 – 05, NFR-OFF-07)
+  - [x] Server-authoritative pull of plan, assignment and setting changes; conflict rules of NFR-OFF-06; results keep their activity and plan version (FR-SY-05, FR-SY-06)
+  - [x] Integration tests: airplane-mode play, kill-and-restart with pending queue, resend after lost reply
 - Depends on: BK-035, BK-036, D4, D39, D40
 
 ### BK-051 – Sync status for families and staff
@@ -589,25 +589,25 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E05 – Game engine framework
 
 ### BK-052 – Engine contract, registry, runner and result emitter
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 08 · Status: Done – golden harness proven on a test-only demo engine; schema location pending D66
 - Visual: no
 - Labels: phase:3, type:feature, area:engine, scope:mvp
 - Story: As the developer, I want one engine contract with a registry, a lifecycle runner and a result emitter, so that about 25 engines can be added as presets of a few families without changing the app.
 - Acceptance criteria:
-  - [ ] `packages/game_engine` per docs/12-architecture.md 8.2–8.3 and docs/04-game-engine-catalog.md 2.1, 2.4, 2.5: registry by `engineId`, lifecycle state machine, scoring hooks, difficulty hook (fixed + lock only in MVP, FR-AS-05)
-  - [ ] Results leave only through a `ResultSink` interface (no dependency on `data`); events of FR-RA-01
-  - [ ] Shared contract test suite that every preset must pass (docs/12-architecture.md 8.7); golden harness for engine states × ar/en × devices
+  - [x] `packages/game_engine` per docs/12-architecture.md 8.2–8.3 and docs/04-game-engine-catalog.md 2.1, 2.4, 2.5: registry by `engineId`, lifecycle state machine, scoring hooks, difficulty hook (fixed + lock only in MVP, FR-AS-05)
+  - [x] Results leave only through a `ResultSink` interface (no dependency on `data`); events of FR-RA-01
+  - [x] Shared contract test suite that every preset must pass (docs/12-architecture.md 8.7); golden harness for engine states × ar/en × devices
 - Depends on: BK-035, D3, D15
 
 ### BK-053 – Activity schema, content validator and CI content job
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 08 · Status: Done – schemas in packages/content [Assumption – pending D66]; budgets except max activity size still empty (docs/17 6.2)
 - Visual: no
 - Labels: phase:3, type:feature, area:engine, scope:mvp
 - Story: As a content author, I want activity JSON checked automatically against a versioned schema, so that a broken exercise never reaches a child.
 - Acceptance criteria:
-  - [ ] Versioned JSON schema for activity config and content set (FR-LIB-01, FR-LIB-02 – all brief section 6 metadata; D17 shared config + per-locale text/audio, FR-LIB-08)
-  - [ ] Dart validator CLI in `packages/content`: schema, engine params, skill IDs, asset presence per listed locale, TTS flag vs review status, asset budgets (NFR-MAINT-04, NFR-L10N-05, NFR-CONT-04)
-  - [ ] CI `content` job fails with exact field errors
+  - [x] Versioned JSON schema for activity config and content set (FR-LIB-01, FR-LIB-02 – all brief section 6 metadata; D17 shared config + per-locale text/audio, FR-LIB-08)
+  - [x] Dart validator CLI in `packages/content`: schema, engine params, skill IDs, asset presence per listed locale, TTS flag vs review status, asset budgets (NFR-MAINT-04, NFR-L10N-05, NFR-CONT-04)
+  - [x] CI `content` job fails with exact field errors
 - Depends on: BK-052, D17, D18, D28
 
 ### BK-054 – Shared play components
@@ -1251,4 +1251,25 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Arabic and English: the logo, the scene, the buttons, the cards and the dots keep the same place and size (every device, normal and double system text); each text box is as tall as the longest language; the English picker title stays on one line (user 2026-12-08). Only the corner buttons change sides (D46)
   - [x] Screenshots and animation frames approved by the user (2026-12-08)
 - Depends on: D62
+
+### BK-109 – Content validator: activity version raised against main
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:3, type:feature, area:engine, scope:mvp
+- Story: As a content author, I want CI to fail when I change a published activity without raising its version, so that results always point to the exact version that was played.
+- Acceptance criteria:
+  - [ ] docs/12-architecture.md 8.4 step 8: CI compares changed activity files with `main` and requires a higher `version`
+  - [ ] Clear error with the file and the old and new version
+- Depends on: BK-053
+
+### BK-110 – Wire the app to the sync worker and engine runner
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:3, type:feature, area:child, scope:mvp
+- Story: As a child, I want my game results saved on the phone and sent to the center, so that nothing is lost when there is no internet.
+- Acceptance criteria:
+  - [ ] The app's `ResultSink` writes to `SyncWorker.record`; connectivity and app lifecycle call `SyncWorker.attach`
+  - [ ] Store key in Keychain / Android Keystore [Assumption – pending D64]
+  - [ ] Child mode never shows sync errors (FR-CM-18)
+- Depends on: BK-050, BK-052, D63, D64
 

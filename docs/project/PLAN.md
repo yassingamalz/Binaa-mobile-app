@@ -1,7 +1,7 @@
 # Plan
 
-**Current phase:** Phase 2 – Foundations (Batch 07, M2.1). G1 scope part approved (D47); G0 closes when CI is green on GitHub and BK-095 is approved.
-**Next:** Batch 03, after the user's OK.
+**Current phase:** Phase 2 – Foundations, with the Phase 3 engine framework started (Batch 08). G1 scope part approved (D47); G0 closes when CI is green on GitHub. Screen work paused until the new references arrive (BK-099).
+**Next:** Batch 09 after the user's OK – [Suggestion] BK-054 shared play components, BK-055 first engine (Choice family), BK-110 app wiring; depends on D63–D66.
 
 ## Phases and gates
 Source: roadmap in `docs/brief.md`. Durations depend on D1 and D5.
@@ -28,6 +28,8 @@ Source: roadmap in `docs/brief.md`. Durations depend on D1 and D5.
 | 05 | BK-022 – BK-028 → G1, plus BK-034 | Delivered – G1 scope part approved (D47) |
 | 06 | BK-095 | Delivered – awaiting visual approval |
 | 07 | BK-035 – BK-039, BK-096 (Phase 2, M2.1) | Delivered – M2.1 reached; visuals awaiting approval |
+| Reviews | BK-097 – BK-108 (phone tests, splash, welcome, picker) | Delivered 2026-12-06 – 2026-12-08 |
+| 08 | BK-050, BK-052, BK-053 (offline data, engine framework, content validator) | Delivered |
 
 Batches after G1 are planned here once D1–D5 are decided.
 
