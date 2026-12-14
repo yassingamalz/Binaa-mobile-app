@@ -24,3 +24,7 @@ shared_preferences
 # sqlite3: SQLite bindings used by drift; its build hook bundles SQLite or the SQLCipher / SQLite3MultipleCiphers build for encryption (BK-050, D39, NFR-SEC-08); MIT (bundled SQLCipher: BSD-style, SQLite3MC: MIT), downloads its native library from the package's GitHub releases at build time (sha256-checked), no network or analytics at runtime.
 sqlite3
 test
+# flutter_secure_storage: keeps the key of the encrypted local database in the Android Keystore / iOS Keychain (BK-050, D72); BSD-3, no network or analytics.
+flutter_secure_storage
+# path_provider: folder of the local database file (BK-050); BSD-3, flutter.dev, no network or analytics.
+path_provider

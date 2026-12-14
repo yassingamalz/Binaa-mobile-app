@@ -19,6 +19,13 @@ workspace:
   - packages/engines/slots
   - packages/l10n
 
+# Native SQLite library of package:sqlite3 (BK-050): SQLCipher, so the local
+# result outbox is encrypted (D39, D72). Read from the workspace root.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher
+
 dev_dependencies:
   melos: ^8.10.0
 

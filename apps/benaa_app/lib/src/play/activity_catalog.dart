@@ -7,6 +7,8 @@ import 'package:benaa_game_engine/benaa_game_engine.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/local_results.dart';
+
 /// Folder of the bundled content (copy of `content/`, D17; made by
 /// `tool/content/bundle.py`).
 const String contentAssetRoot = 'assets/content/';
@@ -63,9 +65,12 @@ final engineRegistryProvider = Provider<EngineRegistry>((ref) {
   return registry;
 });
 
-/// Where result events go. In memory until the encrypted outbox exists
-/// (BK-050); nothing is logged or sent (CLAUDE.md §10).
-final resultSinkProvider = Provider<ResultSink>((ref) => MemoryResultSink());
+/// Where result events go: the encrypted outbox on the device (BK-050,
+/// D72). Nothing is sent to a server yet (D7); nothing is logged
+/// (CLAUDE.md §10).
+final resultSinkProvider = Provider<ResultSink>(
+  (ref) => OutboxResultSink(ref.watch(outboxProvider)),
+);
 
 /// Reads files of the bundled content.
 typedef ContentReader = Future<String> Function(String path);

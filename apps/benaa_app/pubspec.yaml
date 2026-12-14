@@ -18,6 +18,7 @@ dependencies:
   benaa_l10n: any
   benaa_core_models: any
   benaa_game_engine: any
+  benaa_data: any
   benaa_engine_choice: any
   benaa_engine_pairing: any
   benaa_engine_slots: any
@@ -25,6 +26,8 @@ dependencies:
   go_router: ^18.1.5
   just_audio: ^0.10.6
   shared_preferences: ^2.5.6
+  flutter_secure_storage: ^11.2.0
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:
