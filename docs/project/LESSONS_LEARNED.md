@@ -63,3 +63,12 @@ Aggiornato: 2026-12-06. Solo fatti accaduti nel progetto; le proposte sono marca
 |---|---|---|
 | L21 | Primo test dell'APK: barra delle notifiche visibile in orizzontale nelle schermate bambino; home giudicata "troppi contenuti messi insieme". Nessuno dei due problemi era visibile negli screenshot/golden. | Gli screenshot non mostrano barre di sistema né la percezione d'insieme su un vero telefono: testare l'APK presto, non solo a fine lavoro. Fix: BK-098 (schermo intero); rifacimento: BK-099 con nuovi riferimenti ChatGPT (AR-010 – AR-012). |
 | L22 | Tre giri di rifinitura (BK-033 → BK-034 → BK-095) su una home con troppi elementi. | Decidere prima **cosa** sta in una schermata (contenuti minimi), poi rifinire spazi e stile. |
+
+## 9. Batch 08–09 (2026-12-14 – 2026-12-15)
+
+| # | Cosa è successo | Lezione / azione |
+|---|---|---|
+| L23 | Batch 09: `git commit -- <percorsi>` non ha incluso i file nuovi (non tracciati) di BK-109; aggiunti con un secondo commit (`1286409`). | Prima `git add <percorsi>`, poi `git commit -- <percorsi>`; controllare `git show --stat HEAD`. |
+| L24 | I test di `packages/content` passavano con `dart test` ma non con `flutter test` (usato dalla CI). | Eseguire sempre il comando esatto della CI in ogni pacchetto. |
+| L25 | Gli screenshot dei giochi su iPad mostrano molto spazio vuoto (bersagli max 200 dp). | Guardare sempre alcune PNG del tablet prima della consegna → BK-111. |
+

@@ -1,5 +1,15 @@
 # Changelog
 
+## Batch 09 – Play components, first engine, version check, app wiring (BK-054, BK-055, BK-109, BK-110)
+- Play components (BK-054): prompt player with replay, hint button and cues, kind feedback (no red, no cross, no buzzer), tap-to-place for every drag, play grid in reading order with targets ≥ 64 dp, shared play chrome; 14 new ARB keys; 90 screenshots in the three modes.
+- First engine (BK-055): `packages/engines/choice`, Choice family with «find the odd one out» (ENG.ODD_ONE_OUT): parameters only from config, optional «why» step, hint levels, answer shown after the set attempts; passes the shared contract suite; 70 screenshots.
+- Content version check (BK-109): CI fails when published or in-review content changes without a higher version; skips with a warning when the base is missing.
+- App wiring (BK-110): game results → encrypted outbox → sync worker; key in Keychain / Keystore; connectivity and foreground triggers; offline remote until the backend is connected; child mode never shows sync errors.
+- game_engine re-exports the core types of the engine contract (engines depend only on game_engine).
+- Allow-list: connectivity_plus, flutter_secure_storage, path_provider (with reasons).
+- New: BK-111 – BK-113; open decisions D67, D68.
+- Checks: analyze clean in every package; tests pass (app 663, game_engine 205, choice 141, content 96, data 72, core_models 57, design_system 63); guard checks pass.
+
 ## Batch 08 – Offline data, engine framework, content validator (BK-050, BK-052, BK-053)
 - Engine framework (BK-052): `packages/game_engine` – engine contract, registry by engineId, lifecycle state machine, hint ladder, counting-only scoring, difficulty hook (fixed + lock), result emitter that writes only through `ResultSink`; shared contract test suite and golden harness for future engines, proven on a test-only demo engine; 70 tests.
 - Content (BK-053): `packages/content` – versioned v1 JSON schemas (activity, per-locale texts, content sets, manifests, budgets, one parameter schema per MVP engine), validator CLI with exact field errors; three fictional draft sample activities in `content/`; new CI job `content`; 80 tests.

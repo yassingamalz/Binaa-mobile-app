@@ -12,3 +12,4 @@ Planned dates come only from the user; until then `TBD`. Actual date = date the 
 | 06 | P0 | BK-095 layout fixes on the three child screens (user request "sistemi un attimo") | TBD | 2026-12-06 | Delivered – awaiting visual approval |
 | 07 | P2 | Core models, Supabase schema + RLS tests, app foundations, CI guards, tokens in every screen, phone mascot (BK-035 – BK-039, BK-096) | TBD | 2026-12-06 | Delivered – BK-039, BK-096 awaiting visual approval |
 | 08 | P2/P3 | Encrypted offline cache and sync, engine contract and runner, activity schema and content validator (BK-050, BK-052, BK-053) | TBD | 2026-12-14 | Delivered – D63–D66 open |
+| 09 | P3 | Shared play components, «find the odd one out» engine, content version check, app wiring to sync and runner (BK-054, BK-055, BK-109, BK-110) | TBD | 2026-12-15 | Delivered – BK-054, BK-055 awaiting visual approval |

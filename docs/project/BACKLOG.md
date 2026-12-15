@@ -611,7 +611,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-052, D17, D18, D28
 
 ### BK-054 – Shared play components
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 09 · Status: Awaiting visual approval – 90 screenshots (3 states × 3 modes × ar/en × 5 devices); no reference image, built to docs/10 §7
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, scope:mvp
 - Story: As a child, I want every game to give instructions by voice, hints, kind feedback and big targets in the same way, so that new games feel familiar and never punish me.
@@ -625,7 +625,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E06 – MVP engines (proposal, to be confirmed by specialists – D6)
 
 ### BK-055 – Choice family and "Find the odd one out" engine
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 09 · Status: Awaiting visual approval – 70 screenshots; pictures are placeholder shapes; hint and «why» rules pending specialist review (D6, D67)
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want a "find the odd one out" game driven by JSON, so that I can train classification and logic with many content sets.
@@ -1253,23 +1253,55 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D62
 
 ### BK-109 – Content validator: activity version raised against main
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 09 · Status: Done
 - Visual: no
 - Labels: phase:3, type:feature, area:engine, scope:mvp
 - Story: As a content author, I want CI to fail when I change a published activity without raising its version, so that results always point to the exact version that was played.
 - Acceptance criteria:
-  - [ ] docs/12-architecture.md 8.4 step 8: CI compares changed activity files with `main` and requires a higher `version`
-  - [ ] Clear error with the file and the old and new version
+  - [x] docs/12-architecture.md 8.4 step 8: CI compares changed activity files with `main` and requires a higher `version`
+  - [x] Clear error with the file and the old and new version
 - Depends on: BK-053
 
 ### BK-110 – Wire the app to the sync worker and engine runner
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 09 · Status: Done – no backend connection yet (BK-112); key storage [Assumption – pending D64]
 - Visual: no
 - Labels: phase:3, type:feature, area:child, scope:mvp
 - Story: As a child, I want my game results saved on the phone and sent to the center, so that nothing is lost when there is no internet.
 - Acceptance criteria:
-  - [ ] The app's `ResultSink` writes to `SyncWorker.record`; connectivity and app lifecycle call `SyncWorker.attach`
-  - [ ] Store key in Keychain / Android Keystore [Assumption – pending D64]
-  - [ ] Child mode never shows sync errors (FR-CM-18)
+  - [x] The app's `ResultSink` writes to `SyncWorker.record`; connectivity and app lifecycle call `SyncWorker.attach`
+  - [x] Store key in Keychain / Android Keystore [Assumption – pending D64]
+  - [x] Child mode never shows sync errors (FR-CM-18)
 - Depends on: BK-050, BK-052, D63, D64
+
+### BK-111 – Play targets fill tablet screens (BK-054, BK-055 follow-up)
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, scope:mvp
+- Story: As a child on a tablet, I want the game pictures to be big, so that the screen does not look empty.
+- Acceptance criteria:
+  - [ ] PlayGrid target size grows with the screen on tablets (today capped at 200 dp, large empty space on iPad 11 and 13 – rule R6 in docs/21); depends on D61
+  - [ ] Engine metrics measured inside the play chrome, not on the whole screen (BK-054 finding)
+  - [ ] Goldens BK-054 and BK-055 updated on the tablet sizes
+- Depends on: BK-054, BK-055, D61
+
+### BK-112 – Supabase connection for sync (gateway adapter)
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:3, type:feature, area:backend, scope:mvp
+- Story: As a specialist, I want results from home to reach the center, so that I can follow the child's plan.
+- Acceptance criteria:
+  - [ ] `PostgrestGateway` adapter with `supabase_flutter` (allow-list line with reason); plugged into `syncRemoteApiProvider`; configuration per flavor, no keys in the repository
+  - [ ] Android auto-backup off so a restored store key never mismatches (flutter_secure_storage advice) [Assumption – pending D64]
+  - [ ] Signed-in adult, center and play context come from sign-in (BK-040)
+- Depends on: BK-110, BK-040, D7, D65
+
+### BK-113 – Prompt audio playback in the app
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:3, type:feature, area:child, lang:ar, lang:en, scope:mvp
+- Story: As a child, I want to hear the instruction of each game, so that I can play without reading.
+- Acceptance criteria:
+  - [ ] App implementation of `PromptAudio` (BK-054) with an audio package [Suggestion: just_audio, MIT; allow-list line with reason]
+  - [ ] Speech and sound-effect settings honoured; works offline from cached files (BK-050)
+- Depends on: BK-054, BK-050, D67
 

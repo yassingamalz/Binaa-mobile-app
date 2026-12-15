@@ -61,6 +61,8 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D64 | Lost encryption key on the device | Open |
 | D65 | Sync pull: server function or table reads | Open |
 | D66 | Single source of the engine parameter schemas | Open |
+| D67 | Child sound settings: one switch or two | Open |
+| D68 | "Find the odd one out": hint and «why» rules (clinical) | Open |
 
 ### D1 – Backend
 - Status: Decided
@@ -664,4 +666,22 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision:
 - Date decided:
 - Impact: BK-052, BK-053, BK-055 – BK-059
+
+### D67 – Child sound settings: one switch or two
+- Status: Open
+- Question: The play components (BK-054) keep spoken instructions and sound effects apart, each with its own switch, plus volume. Should the child settings page show one switch (all sound) or two (speech, effects)?
+- Options: A) One switch "Sound"  B) Two switches "Spoken instructions" and "Sound effects"
+- Claude recommendation [Suggestion]: B – some children are disturbed by effects but need the spoken instruction (low-stimulation).
+- User decision:
+- Date decided:
+- Impact: BK-054, BK-066, BK-113
+
+### D68 – "Find the odd one out": hint and «why» rules (clinical)
+- Status: Open
+- Question: BK-055 uses these rules, all [Suggestion], to be confirmed by the clinical owner (D6): (a) in the «why» step the right answer is the shared group of the other items (e.g. "fruit" when the cat is odd); (b) hint level 3 removes about half of the matching items but keeps 2 (with 3 items it dims one); (c) hint level 2 highlights the odd item; (d) after the set attempts the answer is shown and the child taps it (recorded as "modelled", counted as assisted); (e) hint level 1 replays the instruction only.
+- Options: A) Accept as built  B) Change one or more rules (say which)
+- Claude recommendation [Suggestion]: A for the pilot, reviewed with the specialists after the first sessions.
+- User decision:
+- Date decided:
+- Impact: BK-055, BK-084 (other Choice presets)
 
