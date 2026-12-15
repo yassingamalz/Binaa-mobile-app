@@ -17,3 +17,7 @@ clock          # dart-lang (Google), BSD-3: injectable clock for sync timing tes
 crypto         # dart-lang (Google), BSD-3: SHA-256 checks of cached media
 cryptography   # BSD/Apache-2.0, pure Dart: AES-256-GCM for the encrypted local store
 fake_async     # dart-lang (Google), BSD-3: dev only, time control in tests
+# BK-110 (apps/benaa_app sync wiring): platform plugins behind app interfaces; no data collection.
+connectivity_plus       # fluttercommunity.dev (Flutter Community Plus), BSD-3: online/offline signal for SyncWorker.attach
+flutter_secure_storage  # BSD-3: store key in Keychain / Android Keystore (docs/12 §7.3) [Assumption – pending D64]
+path_provider           # flutter.dev (Flutter team), BSD-3: app-private folder of the encrypted store; already transitive via flutter_secure_storage

@@ -17,8 +17,15 @@ dependencies:
   benaa_design_system: any
   benaa_l10n: any
   benaa_core_models: any
+  benaa_data: any
+  benaa_game_engine: any
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.5
+  # BK-110: sync wiring (lib/src/sync). Store key in Keychain / Android
+  # Keystore, connectivity for the sync worker, app-private store folder.
+  flutter_secure_storage: ^11.2.0
+  connectivity_plus: ^7.3.2
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:

@@ -24,5 +24,12 @@ void bootstrap({AppConfig? config}) {
   ).install();
   logger.info('app', 'started', {'flavor': appConfig.flavor});
   // Keep the native launch screen until the splash pictures are ready.
-  runApp(BenaaApp(config: appConfig, logger: logger, crashReporter: reporter));
+  runApp(
+    BenaaApp(
+      config: appConfig,
+      logger: logger,
+      crashReporter: reporter,
+      startSync: true, // BK-110: encrypted outbox + sync worker
+    ),
+  );
 }

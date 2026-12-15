@@ -10,6 +10,7 @@ import 'app/providers.dart';
 import 'app/routing/app_router.dart';
 import 'common/full_screen.dart';
 import 'demo/demo_child_profile.dart';
+import 'sync/sync_host.dart';
 
 /// First screen of the app: the splash (A01, BK-102) in the real app;
 /// tests may start directly on the welcome or a child screen.
@@ -35,6 +36,7 @@ class BenaaApp extends StatelessWidget {
     this.startScreen = BenaaStartScreen.splash,
     this.themeMode = BenaaThemeMode.standard,
     this.child,
+    this.startSync = false,
   });
 
   /// Build configuration; dev configuration when null (tests).
@@ -58,6 +60,11 @@ class BenaaApp extends StatelessWidget {
 
   /// Demo child (tests use a marker profile).
   final DemoChildProfile? child;
+
+  /// Opens the encrypted store and starts the sync worker at start-up
+  /// (BK-110). The real app (bootstrap) sets it; widget tests leave it off
+  /// so they need no platform plugins.
+  final bool startSync;
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +91,7 @@ class BenaaApp extends StatelessWidget {
         startScreen,
         themeMode,
         profile,
+        startSync,
       )),
       overrides: [
         if (config != null) appConfigProvider.overrideWithValue(config!),
@@ -97,7 +105,9 @@ class BenaaApp extends StatelessWidget {
         currentChildProvider.overrideWithValue(profile),
         initialLocationProvider.overrideWithValue(location),
       ],
-      child: const BenaaRouterApp(),
+      child: startSync
+          ? const SyncHost(child: BenaaRouterApp())
+          : const BenaaRouterApp(),
     );
   }
 }
