@@ -14,6 +14,7 @@ workspace:
   - packages/core_models
   - packages/data
   - packages/design_system
+  - packages/engines/choice
   - packages/game_engine
   - packages/l10n
 

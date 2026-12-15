@@ -1,0 +1,25 @@
+name: benaa_engine_choice
+description: Family F1 Choice of the Benaa game engines (BK-055; docs/04-game-engine-catalog.md 5.1) with the preset ENG.ODD_ONE_OUT. Built from the shared play components of benaa_game_engine.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  benaa_design_system: any
+  benaa_game_engine: any
+  benaa_l10n: any
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
