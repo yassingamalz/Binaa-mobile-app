@@ -352,4 +352,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String pickerShowCard(int number) {
     return 'اعرض البطاقة $number';
   }
+
+  @override
+  String get playReplayLabel => 'لنستمع مرة أخرى';
+
+  @override
+  String get playHintLabel => 'مساعدة';
+
+  @override
+  String get playHintListen => 'لنستمع مرة أخرى';
+
+  @override
+  String get playHintLook => 'لننظر هنا';
+
+  @override
+  String get playHintFewer => 'خيارات أقل';
+
+  @override
+  String get playHintWatch => 'لنشاهد معًا';
+
+  @override
+  String get playFeedbackCorrect => 'رائع!';
+
+  @override
+  String get playFeedbackTryAgain => 'لنحاول مرة أخرى';
+
+  @override
+  String get playContinueLabel => 'التالي';
+
+  @override
+  String get playTryAgainButton => 'لنحاول';
+
+  @override
+  String get playPickedUp => 'تم الاختيار، والآن نختار المكان';
+
+  @override
+  String get playPlaceHere => 'ضعه هنا';
+
+  @override
+  String get playNextPage => 'المزيد';
+
+  @override
+  String get playPreviousPage => 'السابق';
 }

@@ -7,12 +7,28 @@
 /// FR-AS-05) and the result emitter. Results leave only through
 /// [ResultSink]; this package never depends on `data`.
 ///
+/// Shared play components (BK-054): prompt player with replay
+/// ([PromptPlayer], audio behind [PromptAudio]), hint ladder UI
+/// ([HintButton], [HintCue], [HintTracker]), feedback without punishment
+/// ([PlayFeedback]), drag with a tap alternative ([PlaceSource],
+/// [PlaceTarget]), the responsive [PlayGrid] with [ChildTarget]s, and the
+/// [PlayChrome] that puts them around a play area.
+///
 /// Contract tests and the golden harness for engine packages are in
 /// `package:benaa_game_engine/testing.dart`.
 library;
 
 export 'src/activity.dart';
 export 'src/clock.dart';
+export 'src/components/direction_layout.dart';
+export 'src/components/feedback.dart';
+export 'src/components/hint_ui.dart';
+export 'src/components/placement.dart';
+export 'src/components/play_chrome.dart';
+export 'src/components/play_grid.dart';
+export 'src/components/play_scope.dart';
+export 'src/components/prompt_audio.dart';
+export 'src/components/prompt_player.dart';
 export 'src/contract.dart';
 export 'src/difficulty.dart';
 export 'src/direction.dart';

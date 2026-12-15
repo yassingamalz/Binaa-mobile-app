@@ -90,5 +90,19 @@
   "languageToggleShort": "ع",
   "languageToggleLabel": "Switch to Arabic",
   "pickerCardIndicatorLabel": "Card {current} of {total}",
-  "pickerShowCard": "Show card {number}"
+  "pickerShowCard": "Show card {number}",
+  "playReplayLabel": "Listen again",
+  "playHintLabel": "Help",
+  "playHintListen": "Let's listen again",
+  "playHintLook": "Let's look here",
+  "playHintFewer": "Fewer choices",
+  "playHintWatch": "Let's watch together",
+  "playFeedbackCorrect": "Great job!",
+  "playFeedbackTryAgain": "Let's try again",
+  "playContinueLabel": "Next",
+  "playTryAgainButton": "Try again",
+  "playPickedUp": "Picked up. Now choose where it goes.",
+  "playPlaceHere": "Put it here",
+  "playNextPage": "More",
+  "playPreviousPage": "Back"
 }

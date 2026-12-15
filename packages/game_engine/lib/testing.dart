@@ -8,5 +8,6 @@ library;
 
 export 'src/testing/checks.dart';
 export 'src/testing/contract_suite.dart';
+export 'src/testing/fake_audio.dart';
 export 'src/testing/fakes.dart';
 export 'src/testing/harness.dart';

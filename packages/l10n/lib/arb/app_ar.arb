@@ -424,5 +424,61 @@
         "type": "int"
       }
     }
+  },
+  "playReplayLabel": "لنستمع مرة أخرى",
+  "@playReplayLabel": {
+    "description": "BK-054 play: screen-reader label and tooltip of the always-visible audio replay button (FR-CM-06, NFR-A11Y-08)."
+  },
+  "playHintLabel": "مساعدة",
+  "@playHintLabel": {
+    "description": "BK-054 play: label of the hint button that asks the shared hint ladder for the next step (FR-CM-07)."
+  },
+  "playHintListen": "لنستمع مرة أخرى",
+  "@playHintListen": {
+    "description": "BK-054 play: hint cue for ladder level 1 (replay the audio). Shown with an icon; the child does not need to read it."
+  },
+  "playHintLook": "لننظر هنا",
+  "@playHintLook": {
+    "description": "BK-054 play: hint cue for ladder level 2 (focus: the right area is highlighted)."
+  },
+  "playHintFewer": "خيارات أقل",
+  "@playHintFewer": {
+    "description": "BK-054 play: hint cue for ladder level 3 (some distractors are removed)."
+  },
+  "playHintWatch": "لنشاهد معًا",
+  "@playHintWatch": {
+    "description": "BK-054 play: hint cue for ladder level 4 (the answer is shown, then the child does it)."
+  },
+  "playFeedbackCorrect": "رائع!",
+  "@playFeedbackCorrect": {
+    "description": "BK-054 play: positive feedback after a correct answer. Gender-neutral in Arabic. Never a score."
+  },
+  "playFeedbackTryAgain": "لنحاول مرة أخرى",
+  "@playFeedbackTryAgain": {
+    "description": "BK-054 play: neutral cue after a wrong answer; the same trial stays open (no punishment, FR-CM-08, NFR-SAFE-02)."
+  },
+  "playContinueLabel": "التالي",
+  "@playContinueLabel": {
+    "description": "BK-054 play: label of the button that moves on after positive feedback."
+  },
+  "playTryAgainButton": "لنحاول",
+  "@playTryAgainButton": {
+    "description": "BK-054 play: label of the button that returns to the same trial after the neutral try-again cue."
+  },
+  "playPickedUp": "تم الاختيار، والآن نختار المكان",
+  "@playPickedUp": {
+    "description": "BK-054 play: screen-reader hint on an item chosen in tap-to-place mode (tap item, then tap target, NFR-A11Y-09)."
+  },
+  "playPlaceHere": "ضعه هنا",
+  "@playPlaceHere": {
+    "description": "BK-054 play: screen-reader label of a drop target in tap-to-place mode."
+  },
+  "playNextPage": "المزيد",
+  "@playNextPage": {
+    "description": "BK-054 play: button that shows the next page of items when they do not fit at the minimum target size (NFR-A11Y-01)."
+  },
+  "playPreviousPage": "السابق",
+  "@playPreviousPage": {
+    "description": "BK-054 play: button that shows the previous page of items."
   }
 }

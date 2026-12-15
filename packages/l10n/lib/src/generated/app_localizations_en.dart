@@ -338,4 +338,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String pickerShowCard(int number) {
     return 'Show card $number';
   }
+
+  @override
+  String get playReplayLabel => 'Listen again';
+
+  @override
+  String get playHintLabel => 'Help';
+
+  @override
+  String get playHintListen => 'Let\'s listen again';
+
+  @override
+  String get playHintLook => 'Let\'s look here';
+
+  @override
+  String get playHintFewer => 'Fewer choices';
+
+  @override
+  String get playHintWatch => 'Let\'s watch together';
+
+  @override
+  String get playFeedbackCorrect => 'Great job!';
+
+  @override
+  String get playFeedbackTryAgain => 'Let\'s try again';
+
+  @override
+  String get playContinueLabel => 'Next';
+
+  @override
+  String get playTryAgainButton => 'Try again';
+
+  @override
+  String get playPickedUp => 'Picked up. Now choose where it goes.';
+
+  @override
+  String get playPlaceHere => 'Put it here';
+
+  @override
+  String get playNextPage => 'More';
+
+  @override
+  String get playPreviousPage => 'Back';
 }

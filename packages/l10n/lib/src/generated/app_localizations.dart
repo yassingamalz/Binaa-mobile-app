@@ -642,6 +642,90 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اعرض البطاقة {number}'**
   String pickerShowCard(int number);
+
+  /// BK-054 play: screen-reader label and tooltip of the always-visible audio replay button (FR-CM-06, NFR-A11Y-08).
+  ///
+  /// In ar, this message translates to:
+  /// **'لنستمع مرة أخرى'**
+  String get playReplayLabel;
+
+  /// BK-054 play: label of the hint button that asks the shared hint ladder for the next step (FR-CM-07).
+  ///
+  /// In ar, this message translates to:
+  /// **'مساعدة'**
+  String get playHintLabel;
+
+  /// BK-054 play: hint cue for ladder level 1 (replay the audio). Shown with an icon; the child does not need to read it.
+  ///
+  /// In ar, this message translates to:
+  /// **'لنستمع مرة أخرى'**
+  String get playHintListen;
+
+  /// BK-054 play: hint cue for ladder level 2 (focus: the right area is highlighted).
+  ///
+  /// In ar, this message translates to:
+  /// **'لننظر هنا'**
+  String get playHintLook;
+
+  /// BK-054 play: hint cue for ladder level 3 (some distractors are removed).
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات أقل'**
+  String get playHintFewer;
+
+  /// BK-054 play: hint cue for ladder level 4 (the answer is shown, then the child does it).
+  ///
+  /// In ar, this message translates to:
+  /// **'لنشاهد معًا'**
+  String get playHintWatch;
+
+  /// BK-054 play: positive feedback after a correct answer. Gender-neutral in Arabic. Never a score.
+  ///
+  /// In ar, this message translates to:
+  /// **'رائع!'**
+  String get playFeedbackCorrect;
+
+  /// BK-054 play: neutral cue after a wrong answer; the same trial stays open (no punishment, FR-CM-08, NFR-SAFE-02).
+  ///
+  /// In ar, this message translates to:
+  /// **'لنحاول مرة أخرى'**
+  String get playFeedbackTryAgain;
+
+  /// BK-054 play: label of the button that moves on after positive feedback.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get playContinueLabel;
+
+  /// BK-054 play: label of the button that returns to the same trial after the neutral try-again cue.
+  ///
+  /// In ar, this message translates to:
+  /// **'لنحاول'**
+  String get playTryAgainButton;
+
+  /// BK-054 play: screen-reader hint on an item chosen in tap-to-place mode (tap item, then tap target, NFR-A11Y-09).
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الاختيار، والآن نختار المكان'**
+  String get playPickedUp;
+
+  /// BK-054 play: screen-reader label of a drop target in tap-to-place mode.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضعه هنا'**
+  String get playPlaceHere;
+
+  /// BK-054 play: button that shows the next page of items when they do not fit at the minimum target size (NFR-A11Y-01).
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد'**
+  String get playNextPage;
+
+  /// BK-054 play: button that shows the previous page of items.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابق'**
+  String get playPreviousPage;
 }
 
 class _AppLocalizationsDelegate
