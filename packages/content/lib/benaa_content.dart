@@ -13,3 +13,4 @@ export 'src/mini_schema.dart';
 export 'src/registry.dart';
 export 'src/sha256.dart';
 export 'src/validator.dart';
+export 'src/version_check.dart';

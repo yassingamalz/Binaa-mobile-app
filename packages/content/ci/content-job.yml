@@ -10,6 +10,10 @@
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history, so the version check (docs/12 8.4 step 8) can
+          # read the base commit.
+          fetch-depth: 0
 
       - uses: subosito/flutter-action@v2
         with:
@@ -21,14 +25,35 @@
       - name: Resolve workspace packages
         run: flutter pub get
 
-      - name: Validate content/
-        run: dart run benaa_content:validate --fatal-warnings content
+      # Base for "version raised when content changed" (BK-109): the target
+      # branch of a pull request, the previous tip for a push to main
+      # (batches may be pushed straight to main), else origin/main. If the
+      # ref is missing (first push, new branch) the validator prints a
+      # warning and skips that check.
+      - name: Pick base ref for the version check
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            base="origin/$PR_BASE"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            base="$BEFORE"
+          else
+            base="origin/main"
+          fi
+          echo "BASE_REF=$base" >> "$GITHUB_ENV"
+          echo "Version check base: $base"
+
+      - name: Validate content/ (incl. version raised vs base)
+        run: dart run benaa_content:validate --fatal-warnings --base-ref "$BASE_REF" content
 
       # Self-check: the deliberately broken fixture must be rejected, so a
       # validator that silently passes everything fails CI.
       - name: Validator rejects the broken fixture
         run: |
-          if dart run benaa_content:validate --quiet packages/content/test/fixtures/broken; then
+          if dart run benaa_content:validate --quiet --no-version-check packages/content/test/fixtures/broken; then
             echo "The validator accepted packages/content/test/fixtures/broken" >&2
             exit 1
           fi

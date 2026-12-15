@@ -34,6 +34,7 @@ dart run benaa_content:validate                 # from anywhere in the repositor
 dart run benaa_content:validate path/to/content
 dart run benaa_content:validate --fill-manifests  # write bytes, sha256, PNG size, then validate
 dart run benaa_content:validate --fatal-warnings --quiet
+dart run benaa_content:validate --base-ref HEAD~1     # version check vs another ref
 ```
 
 Output: one line per problem, then a summary. Exit code 0 = valid, 1 = errors
@@ -59,13 +60,36 @@ error   [skill-eligible] shared/activities/ACT-MEM-0901.json $.targetSkills.prim
 | `adaptation` | Bounds name integer parameters, min <= max, value inside the bounds | docs/04 2.6 |
 | `budget` | `content/budgets.json` exists; per-activity, per-set, per-file and image-size budgets (null = not checked) | NFR-PERF-05 |
 
-Not yet checked: "version incremented when content changed vs `main`"
-(docs/12 8.4 step 8) needs git history in CI; WebP image size; audio
-duration and loudness.
+Not yet checked: WebP image size; audio duration and loudness; asset files
+changed in place without a manifest change.
+
+### Version raised against the base ref (BK-109, docs/12 8.4 step 8)
+
+The CLI compares every activity and content set with a git base ref
+(`--base-ref <ref>`, default `origin/main`; `--no-version-check` turns it off).
+A unit is the shared file plus its `*.manifest.json` and locale files.
+
+- Changed (JSON compared after parsing; `version` ignored; `review` ignored
+  unless the base was `approved`; a locale file added or removed counts) and
+  the base `review.status` is not `draft` → `version` must be higher:
+  `error [version] shared/activities/ACT-MEM-0001.json $.version: activity changed since origin/main (changed: ar/activities/ACT-MEM-0001.json) but version is still 1 (old version 1, review.status "in_review" there); set version to 2 ...`
+- [Suggestion] Draft-only changes need no new version: a draft was never
+  reviewed or published. Once `in_review`, `changes_requested` or
+  `approved`, review records and results refer to the version (docs/17 7.4).
+- A lower `version` than on the base is always an error. New activities and
+  content sets are fine; deleted ones are not reported.
+- Base ref missing (shallow clone, first commit, not a git repository):
+  `warning: version check against <ref> skipped: ...` – not counted for
+  `--fatal-warnings`. CI checks out with `fetch-depth: 0` and uses the PR
+  target branch, or the previous tip for a push to `main`.
+
+Git access is behind `ContentHistory` (`GitContentHistory` runs `git`), so
+tests use temporary git repositories or a fake.
 
 ## Tests
 
 `dart test` (in this folder): SHA-256 vectors, the schema subset, registry
 sync with docs/03 and docs/04, the sample library (valid, no warnings), the
 broken fixture (each expected error at its exact JSON path, nothing else),
-single-change mutations of a temporary copy, and the CLI.
+single-change mutations of a temporary copy, the CLI, and the version check
+against temporary git repositories (`test/version_check_test.dart`).

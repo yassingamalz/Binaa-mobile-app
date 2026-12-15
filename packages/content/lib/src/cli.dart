@@ -4,6 +4,7 @@ import 'manifest_filler.dart';
 import 'mini_schema.dart';
 import 'registry.dart';
 import 'validator.dart';
+import 'version_check.dart';
 
 /// Exit codes of the validator CLI.
 abstract final class ExitCode {
@@ -28,6 +29,13 @@ Usage: dart run benaa_content:validate [options] [content-dir]
   --quiet             Print errors and the summary only.
   --fill-manifests    Write bytes, sha256 and PNG size into every
                       *.manifest.json, then validate.
+  --base-ref <ref>    Git ref to compare versions with (default:
+                      origin/main). Every activity or content set that
+                      changed since <ref> and was not a draft there needs
+                      a higher "version". If <ref> is missing (shallow
+                      clone, first commit) the check is skipped with a
+                      warning.
+  --no-version-check  Skip the version check against the base ref.
   -h, --help          Show this help.
 
 Output: one line per issue, "error|warning [check] <file> <json-path>: <message>".
@@ -40,8 +48,11 @@ int runCli(List<String> args, {StringSink? out, StringSink? err}) {
   var fatalWarnings = false;
   var quiet = false;
   var fill = false;
+  var versionCheck = true;
+  var baseRef = defaultBaseRef;
   String? dir;
-  for (final a in args) {
+  for (var i = 0; i < args.length; i++) {
+    final a = args[i];
     switch (a) {
       case '-h' || '--help':
         o.writeln(_usage);
@@ -52,6 +63,20 @@ int runCli(List<String> args, {StringSink? out, StringSink? err}) {
         quiet = true;
       case '--fill-manifests':
         fill = true;
+      case '--no-version-check':
+        versionCheck = false;
+      case '--base-ref':
+        if (i + 1 >= args.length || args[i + 1].isEmpty) {
+          e.writeln('--base-ref needs a git ref\n\n$_usage');
+          return ExitCode.usage;
+        }
+        baseRef = args[++i];
+      case _ when a.startsWith('--base-ref='):
+        baseRef = a.substring('--base-ref='.length);
+        if (baseRef.isEmpty) {
+          e.writeln('--base-ref needs a git ref\n\n$_usage');
+          return ExitCode.usage;
+        }
       default:
         if (a.startsWith('-') || dir != null) {
           e.writeln('Unknown argument: $a\n\n$_usage');
@@ -86,11 +111,27 @@ int runCli(List<String> args, {StringSink? out, StringSink? err}) {
     );
   }
 
-  final report = ContentValidator(registry).validate(contentDir);
+  var report = ContentValidator(registry).validate(contentDir);
+  String? versionLine;
+  if (versionCheck) {
+    final v = checkVersionsAgainstBase(contentDir, baseRef: baseRef);
+    if (v.skipped != null) {
+      // Printed even with --quiet and not counted for --fatal-warnings: a
+      // shallow clone must not fail the build.
+      versionLine =
+          'warning: version check against $baseRef skipped: ${v.skipped}';
+    } else {
+      versionLine =
+          'Version check against ${v.base}: ${v.compared} activity(ies) and '
+          'content set(s) also on the base, ${v.changed} changed.';
+      report = ValidationReport([...report.issues, ...v.issues], report.counts);
+    }
+  }
   for (final i in report.issues) {
     if (quiet && !i.isError) continue;
     o.writeln(i.format());
   }
+  if (versionLine != null) o.writeln(versionLine);
   final errors = report.errors.length;
   final warnings = report.warnings.length;
   final c = report.counts;
