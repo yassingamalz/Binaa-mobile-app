@@ -18,6 +18,18 @@
 /// `package:benaa_game_engine/testing.dart`.
 library;
 
+// Core types used in the engine contract, so engine packages need only
+// benaa_game_engine (tool/checks/dependency_rules.sh).
+export 'package:benaa_core_models/benaa_core_models.dart'
+    show
+        ActivityId,
+        EngineId,
+        ResultEventType,
+        SkillId,
+        TargetSkills,
+        TrialOutcome,
+        TrialResultPayload;
+
 export 'src/activity.dart';
 export 'src/clock.dart';
 export 'src/components/direction_layout.dart';

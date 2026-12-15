@@ -2,7 +2,6 @@
 // (PlayGrid, ChildTarget, HintTracker, PlayChrome). Used to prove the
 // components with the contract suite and to render the BK-054 goldens.
 // Not a real engine: fictional content, no assets, no text.
-import 'package:benaa_core_models/benaa_core_models.dart';
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_game_engine/benaa_game_engine.dart';
 import 'package:benaa_game_engine/testing.dart';

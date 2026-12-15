@@ -1,7 +1,6 @@
 // Tiny demo engine used only in this package's tests, to prove that the
 // shared contract suite and the golden harness work (BK-052). Not a real
 // engine: no text, no assets, fictional content only.
-import 'package:benaa_core_models/benaa_core_models.dart';
 import 'package:benaa_game_engine/benaa_game_engine.dart';
 import 'package:benaa_game_engine/testing.dart';
 import 'package:flutter_test/flutter_test.dart';
