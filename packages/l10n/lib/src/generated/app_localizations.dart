@@ -229,16 +229,16 @@ abstract class AppLocalizations {
   /// **'للكبار فقط'**
   String get adultOnlyLabel;
 
-  /// Title of the placeholder adult-gate dialog (D11).
+  /// BK-042 A07: title of the adult gate (D11).
   ///
   /// In ar, this message translates to:
   /// **'للكبار فقط'**
   String get adultGateTitle;
 
-  /// Body of the placeholder adult-gate dialog (D11).
+  /// BK-042 A07: instruction of the parental gate (a sum, numbers only, NFR-A11Y-15).
   ///
   /// In ar, this message translates to:
-  /// **'الإعدادات محمية ببوابة الكبار. ستتوفر البوابة في إصدار لاحق.'**
+  /// **'للمتابعة، اكتب ناتج الجمع.'**
   String get adultGateBody;
 
   /// Generic close button.
@@ -2135,6 +2135,612 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أرسل الآن'**
   String get syncNowAction;
+
+  /// BK-040 A03: title of the sign-in screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get signInTitle;
+
+  /// BK-040 A03: line under the title (no open sign-up, FR-ID-01).
+  ///
+  /// In ar, this message translates to:
+  /// **'يصلك حسابك بدعوة من مركز بناء.'**
+  String get signInSubtitle;
+
+  /// BK-040 A03: e-mail field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get emailLabel;
+
+  /// BK-040 A03: password field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get passwordLabel;
+
+  /// BK-040 A03: main button of the sign-in form.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول'**
+  String get signInAction;
+
+  /// BK-040 A03: link to password recovery.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت كلمة المرور؟'**
+  String get forgotPasswordAction;
+
+  /// BK-040 A03: link to the invitation form.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديّ دعوة من المركز'**
+  String get haveInvitationAction;
+
+  /// BK-040 A03: link back from recovery or invitation to sign-in.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى تسجيل الدخول'**
+  String get backToSignInAction;
+
+  /// BK-040 A03: non-revealing error for wrong credentials (FR-ID-02).
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني أو كلمة المرور غير صحيحة.'**
+  String get signInErrorCredentials;
+
+  /// BK-040: identity call failed for lack of network.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت. حاول مرة أخرى.'**
+  String get authErrorNetwork;
+
+  /// BK-040: any other identity error (no technical text).
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ. حاول مرة أخرى.'**
+  String get authErrorGeneric;
+
+  /// BK-040 A03: empty required field.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب.'**
+  String get fieldRequired;
+
+  /// BK-040 A03: e-mail without the @ form.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب بريدًا إلكترونيًا صحيحًا.'**
+  String get emailInvalid;
+
+  /// BK-040 A03: title of the password recovery form.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة كلمة المرور'**
+  String get recoveryTitle;
+
+  /// BK-040 A03: explanation of password recovery.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب بريدك الإلكتروني وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.'**
+  String get recoveryBody;
+
+  /// BK-040 A03: button that sends the recovery e-mail.
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل الرابط'**
+  String get recoverySendAction;
+
+  /// BK-040 A03: confirmation after the recovery request; never says whether the account exists (FR-ID-02).
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا كان هذا البريد مسجّلًا لدى المركز فستصلك رسالة خلال دقائق.'**
+  String get recoverySent;
+
+  /// BK-040 A03: title of the invitation form.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول الدعوة'**
+  String get invitationTitle;
+
+  /// BK-040 A03: explanation of the invitation form.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح الرابط الذي وصلك من المركز أو اكتب رمز الدعوة، ثم اختر كلمة مرور.'**
+  String get invitationBody;
+
+  /// BK-040 A03: invitation code field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز الدعوة'**
+  String get invitationCodeLabel;
+
+  /// BK-040 A03: new password field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة مرور جديدة'**
+  String get newPasswordLabel;
+
+  /// BK-040 A03: password confirmation field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعد كتابة كلمة المرور'**
+  String get confirmPasswordLabel;
+
+  /// BK-040 A03: button of the invitation form.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول الدعوة'**
+  String get invitationAcceptAction;
+
+  /// BK-040 A03: new password too short.
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب ألا تقل كلمة المرور عن {count} أحرف.'**
+  String passwordTooShort(int count);
+
+  /// BK-040 A03: password and confirmation differ.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمتا المرور غير متطابقتين.'**
+  String get passwordsDoNotMatch;
+
+  /// BK-040 A03: unknown invitation (FR-ID-01).
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز الدعوة غير صحيح. تواصل مع المركز.'**
+  String get invitationErrorInvalid;
+
+  /// BK-040 A03: invitation already used (single use, FR-ID-01).
+  ///
+  /// In ar, this message translates to:
+  /// **'استُخدمت هذه الدعوة من قبل. سجّل الدخول أو اطلب دعوة جديدة من المركز.'**
+  String get invitationErrorUsed;
+
+  /// BK-040 A03: invitation expired (FR-ID-01).
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت صلاحية هذه الدعوة. اطلب دعوة جديدة من المركز.'**
+  String get invitationErrorExpired;
+
+  /// BK-040 A03: invitation sent to another e-mail.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الدعوة لبريد إلكتروني آخر.'**
+  String get invitationErrorEmail;
+
+  /// BK-040 A03: note that there is no open sign-up (FR-ID-01).
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن إنشاء حساب إلا بدعوة من المركز.'**
+  String get noSignUpNote;
+
+  /// BK-040 A04: title for an admin-only account in the app (FR-ID-05).
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدم لوحة التحكم على الويب'**
+  String get adminOnlyTitle;
+
+  /// BK-040 A04: body for an admin-only account (FR-ID-05).
+  ///
+  /// In ar, this message translates to:
+  /// **'حساب المدير يعمل من لوحة التحكم على الويب. هذا التطبيق للأهل والأخصائيين.'**
+  String get adminOnlyBody;
+
+  /// BK-040/BK-044: sign-out button.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get signOutAction;
+
+  /// BK-040 A04: title of the list of the guardian's linked children (D22).
+  ///
+  /// In ar, this message translates to:
+  /// **'مَن سيلعب الآن؟'**
+  String get childrenTitle;
+
+  /// BK-040 A04: subtitle of the guardian's children list.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأطفال المرتبطون بحسابك'**
+  String get childrenSubtitle;
+
+  /// BK-040 A04: empty list of linked children.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد أطفال مرتبطون بحسابك بعد. سيضيفهم المركز.'**
+  String get childrenEmpty;
+
+  /// BK-041 A04: badge of a child without consent (cannot open child mode).
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتاج إلى موافقتك'**
+  String get childNeedsConsent;
+
+  /// BK-041 A05: title of the consent screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقة على استخدام البيانات'**
+  String get consentTitle;
+
+  /// BK-041 A05: notice that the consent text is a placeholder [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'نص مؤقت – بانتظار المراجعة القانونية'**
+  String get consentPlaceholderNotice;
+
+  /// BK-041 A05: PLACEHOLDER consent text until the legal check [Assumption – pending D7]. Must be replaced by the approved text.
+  ///
+  /// In ar, this message translates to:
+  /// **'يستخدم مركز بناء نتائج لعب طفلك لمتابعة تقدّمه والتخطيط لجلساته. لا تُشارك هذه البيانات مع أي جهة خارج المركز. يمكنك سحب موافقتك في أي وقت من الإعدادات.'**
+  String get consentBody;
+
+  /// BK-041 A05/A06: heading of one child's consent. name = the child's nickname.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقة الخاصة بـ {name}'**
+  String consentForChild(String name);
+
+  /// BK-041 A05: give consent for this child.
+  ///
+  /// In ar, this message translates to:
+  /// **'أوافق'**
+  String get consentAgreeAction;
+
+  /// BK-041 A05: skip this child (child mode stays closed for it).
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس الآن'**
+  String get consentLaterAction;
+
+  /// BK-041 A05/A06: version of the consent text recorded with the consent.
+  ///
+  /// In ar, this message translates to:
+  /// **'إصدار النص: {version}'**
+  String consentVersion(String version);
+
+  /// BK-041 A06: status of a child with consent.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت الموافقة'**
+  String get consentGivenStatus;
+
+  /// BK-041 A06: status of a child without consent.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد موافقة'**
+  String get consentMissingStatus;
+
+  /// BK-041 A06: withdraw consent for a child.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب الموافقة'**
+  String get consentWithdrawAction;
+
+  /// BK-041 A06: confirmation title before withdrawing.
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب الموافقة؟'**
+  String get consentWithdrawTitle;
+
+  /// BK-041 A06: effect of withdrawing [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يُفتح وضع الطفل لـ {name} ولن تُرسل نتائجه حتى توافق من جديد.'**
+  String consentWithdrawBody(String name);
+
+  /// BK-041 A04/A06: open the consent for a child without consent.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعطاء الموافقة'**
+  String get giveConsentAction;
+
+  /// Generic cancel button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get cancelAction;
+
+  /// Generic continue button.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get continueAction;
+
+  /// BK-042 A07: the sum the adult answers (numbers only, no reading needed, NFR-A11Y-15). Western digits (D43).
+  ///
+  /// In ar, this message translates to:
+  /// **'{a} + {b} = ؟'**
+  String adultGateQuestion(int a, int b);
+
+  /// BK-042 A07: screen-reader label of the answer boxes.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجابة'**
+  String get adultGateAnswerLabel;
+
+  /// BK-042 A07: wrong answer; a new sum is shown.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليست الإجابة الصحيحة. هذا سؤال جديد.'**
+  String get adultGateWrong;
+
+  /// BK-042/BK-043: keypad key that removes the last digit (screen-reader label).
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح'**
+  String get keypadDelete;
+
+  /// BK-042/BK-043: keypad confirm key.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد'**
+  String get keypadConfirm;
+
+  /// BK-042/BK-043 A07/S01: PIN prompt.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل رمز الأخصائي.'**
+  String get pinGateBody;
+
+  /// BK-043: wrong PIN (D42: 5 tries).
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمز غير صحيح. المحاولات المتبقية: {count}'**
+  String pinWrong(int count);
+
+  /// BK-043: PIN locked (D42).
+  ///
+  /// In ar, this message translates to:
+  /// **'قُفل الرمز بعد محاولات خاطئة كثيرة. عيّن رمزًا جديدًا.'**
+  String get pinLocked;
+
+  /// BK-043 S01/A06: title of the PIN setup.
+  ///
+  /// In ar, this message translates to:
+  /// **'عيّن رمزك'**
+  String get pinSetTitle;
+
+  /// BK-043: PIN rule (D42).
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر رمزًا من 4 إلى 8 أرقام لأجهزة المركز اللوحية.'**
+  String get pinSetBody;
+
+  /// BK-043: PIN confirmation step.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل الرمز مرة أخرى.'**
+  String get pinRepeatBody;
+
+  /// BK-043: PIN and confirmation differ.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرمزان غير متطابقين. ابدأ من جديد.'**
+  String get pinMismatch;
+
+  /// BK-043: PIN not accepted (D42).
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدم من 4 إلى 8 أرقام، وليس الرقم نفسه مكررًا.'**
+  String get pinInvalid;
+
+  /// BK-043: PIN stored.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ الرمز.'**
+  String get pinSaved;
+
+  /// BK-043: a locked PIN is reset only after the account password (D42).
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل كلمة مرور حسابك لتعيين رمز جديد.'**
+  String get pinResetPasswordBody;
+
+  /// BK-043 S01: title of the specialist unlock screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول الأخصائي'**
+  String get specialistTitle;
+
+  /// BK-043 S01: title of the list of assigned children.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر الطفل'**
+  String get specialistChildrenTitle;
+
+  /// BK-043 S01: subtitle (FR-CS-01).
+  ///
+  /// In ar, this message translates to:
+  /// **'الأطفال المسندون إليك فقط'**
+  String get specialistChildrenSubtitle;
+
+  /// BK-043 S01: empty list.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد أطفال مسندون إليك.'**
+  String get specialistChildrenEmpty;
+
+  /// BK-043 S01: locks the tablet (PIN needed again).
+  ///
+  /// In ar, this message translates to:
+  /// **'قفل'**
+  String get lockAction;
+
+  /// BK-044 A06: title of the settings screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get settingsTitle;
+
+  /// BK-044 A06: section of language, sound and visual modes.
+  ///
+  /// In ar, this message translates to:
+  /// **'العرض والصوت'**
+  String get settingsDisplaySection;
+
+  /// BK-044 A06: language row.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة'**
+  String get settingsLanguage;
+
+  /// BK-044 A06: switch of the spoken guidance.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصوت'**
+  String get settingsSound;
+
+  /// BK-044 A06: hint under the sound switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'التعليمات المسموعة'**
+  String get settingsSoundHint;
+
+  /// BK-044 A06: switch of animations.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحركة'**
+  String get settingsAnimation;
+
+  /// BK-044 A06: hint under the animation switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخلفيات والمؤثرات المتحركة'**
+  String get settingsAnimationHint;
+
+  /// BK-044 A06: low-stimulation switch (D33).
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع الهدوء'**
+  String get settingsLowStimulation;
+
+  /// BK-044 A06: hint under the low-stimulation switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألوان أهدأ وحركة أقل'**
+  String get settingsLowStimulationHint;
+
+  /// BK-044 A06: high-contrast switch (D33).
+  ///
+  /// In ar, this message translates to:
+  /// **'تباين عالٍ'**
+  String get settingsHighContrast;
+
+  /// BK-044 A06: hint under the high-contrast switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألوان أوضح للقراءة'**
+  String get settingsHighContrastHint;
+
+  /// BK-044 A06: profile section.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحساب'**
+  String get settingsAccount;
+
+  /// BK-044 A06: profile section in the demo build without accounts.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة تجريبية – بدون حساب'**
+  String get settingsDemoAccount;
+
+  /// BK-044 A06: role name of a guardian account.
+  ///
+  /// In ar, this message translates to:
+  /// **'ولي أمر'**
+  String get roleGuardian;
+
+  /// BK-044 A06: role name of a specialist account.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخصائي'**
+  String get roleSpecialist;
+
+  /// BK-044 A06: role name of an admin account.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدير'**
+  String get roleAdmin;
+
+  /// BK-041 A06: section with consent per child.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقات الأطفال'**
+  String get settingsConsent;
+
+  /// BK-043 A06: section of the specialist PIN.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمز الأخصائي'**
+  String get settingsPin;
+
+  /// BK-043 A06: opens the PIN setup.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعيين الرمز أو تغييره'**
+  String get settingsChangePin;
+
+  /// BK-044 A06: help row.
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعدة'**
+  String get settingsHelp;
+
+  /// BK-044 A06: help text.
+  ///
+  /// In ar, this message translates to:
+  /// **'للمساعدة في حسابك أو في الأطفال المرتبطين به، تواصل مع مركز بناء.'**
+  String get settingsHelpBody;
+
+  /// BK-044 A06: about row.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن التطبيق'**
+  String get settingsAbout;
+
+  /// BK-044 A06: about text with the app version.
+  ///
+  /// In ar, this message translates to:
+  /// **'بناء – تطبيق مركز بناء. الإصدار {version}'**
+  String settingsAboutBody(String version);
+
+  /// BK-044 A06: back to child mode when the settings were opened from it.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى وضع الطفل'**
+  String get settingsBackToChild;
+
+  /// BK-042 A06: leaves child mode (already behind the adult gate).
+  ///
+  /// In ar, this message translates to:
+  /// **'الخروج من وضع الطفل'**
+  String get leaveChildModeAction;
+
+  /// BK-044 A06: sign-out confirmation title.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج؟'**
+  String get signOutTitle;
+
+  /// BK-044 A06: sign-out purges cached child data (FR-ID-10).
+  ///
+  /// In ar, this message translates to:
+  /// **'ستُحذف بيانات الأطفال المحفوظة على هذا الجهاز.'**
+  String get signOutBody;
+
+  /// BK-044 A06: warning about unsent results before sign-out (FR-ID-10).
+  ///
+  /// In ar, this message translates to:
+  /// **'هناك نتائج لم تُرسل بعد ({count}). إذا خرجت الآن فستُحذف من هذا الجهاز.'**
+  String signOutUnsentWarning(int count);
+
+  /// BK-043 S01: replace a locked PIN (after the account password, D42).
+  ///
+  /// In ar, this message translates to:
+  /// **'تعيين رمز جديد'**
+  String get pinResetAction;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): error: concurrent save refused (FR-PL-07)
   ///

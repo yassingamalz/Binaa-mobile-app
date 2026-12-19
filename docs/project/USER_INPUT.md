@@ -144,6 +144,13 @@ Written into: AR-030, design/asset-style.md (<GIRL>).
 Interpretation: the faces in the BK-083 answer cards were about 59% of the card (card margin + the 10% padding of the AR-030 pictures); now the picture fills 92% of the card (face about 74%). Card size unchanged (D61). Only ENG.EMOTION_FACES changes.
 Written into: BK-083, CHANGELOG.
 
+## 2026-12-19 – Status review and the complete application
+> Vorrei capire rispetto al piano originale a che punto si trova il progetto, cosa che è stato completato, cosa che manca, cosa dovrebbe essere corretto.
+> Sì, puoi preparare il piano e poi andare in parallelo su uno delle prossime git utilizzando le stesse indicazioni che sta facendo l'altra sessione, cioè per qualsiasi immagine o testo di natura molto fluida nel linguaggio parlato arabo, utilizzi codex che ce l'hai a disposizione. Per il resto lo fai tu. Vorrei chiudere l'applicativo, non solo le MVP, a breve, quindi vai un po' spedito. Puoi anche utilizzare diversi agent per lavorare su n cosa per chiudere una parte del progetto completamente e testarlo in autonomia, giustamente.
+
+Interpretation: the goal is now the complete application (waves A, B, C in PLAN.md), not only the MVP; parallel tracks with agents in separate worktrees and PRs; images and spoken Egyptian Arabic text through Codex CLI, the rest by Claude; each track tests its own work.
+Written into: PLAN.md, TIMELINE.md, CLAUDE.md (sections 1 and 5), BACKLOG (BK-032, BK-034, BK-095 superseded), CHANGELOG.
+
 ## 2026-12-19 – Codex timer, merges and dashboard approval
 > Metti un timer per recuperare con ChatGPT le images appena inizia, falli e inizi a fare il pull request una volta che hai avuto le image, se per caso ti servono.
 > Provi ora che chatgpt risponde
@@ -151,4 +158,10 @@ Written into: BK-083, CHANGELOG.
 
 Interpretation: Codex retried at 13:06 and used for the BK-051 Arabic review; PR #8 and PR #10 merged into main; BK-045–048 approved, later touch-ups go to a new backlog item.
 Written into: BK-045–048, CHANGELOG.
+
+## 2026-12-19 – Merge open PRs, approval only at the final test
+> Unisci tutto se abbiamo qualcosa di aperto, ma l'approvazione lo faccio solo quando faccio il test finale.
+
+Interpretation: Claude merges every open PR once its CI is green, without asking per PR; the user gives visual approvals only at the final test of the application, so items stay `Awaiting visual approval (final test)` and Claude does not ask for approval of each screen in between.
+Written into: PLAN.md (how we work), CLAUDE.md section 6.
 
