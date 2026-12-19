@@ -83,6 +83,10 @@ enum ChildScene {
   /// Skills world (C02).
   skills,
 
+  /// One skill world with its activities (BK-064); Skills is highlighted
+  /// and goes back to C02.
+  skillWorld,
+
   /// Generic coming-soon page (BK-101).
   comingSoon,
 }
@@ -145,10 +149,12 @@ class _ChildShellState extends State<ChildShell>
       case ChildDestination.home:
       case ChildDestination.skills:
         // From the coming-soon page the highlighted item (home or skills,
-        // when a tile opened it) navigates back to its own page.
+        // when a tile opened it) navigates back to its own page; so does
+        // Skills from an opened world (BK-064).
         final onPage =
             destination == widget.destination &&
-            widget.scene != ChildScene.comingSoon;
+            (widget.scene == ChildScene.home ||
+                widget.scene == ChildScene.skills);
         if (!onPage) widget.onNavigate(destination);
       case ChildDestination.settings:
         showAdultGatePlaceholder(context);

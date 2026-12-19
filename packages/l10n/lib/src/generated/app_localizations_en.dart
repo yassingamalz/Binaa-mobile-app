@@ -461,4 +461,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playLoadError => 'This activity can\'t open right now';
+
+  @override
+  String get skillWorldPlay => 'Play';
+
+  @override
+  String get skillWorldEmptyTitle => 'No games here for now';
+
+  @override
+  String skillWorldEmptyHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Pick another world to play in',
+      'other': 'Pick another world to play in',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get skillWorldOtherWorlds => 'Other worlds';
+
+  @override
+  String get activityNameOddOneOut => 'Odd one out';
+
+  @override
+  String get activityNameMatchIdentical => 'Find the same';
+
+  @override
+  String get activityNameCategorySort => 'Sort it out';
+
+  @override
+  String get activityNameMemoryCards => 'Memory game';
+
+  @override
+  String get activityNameDefault => 'Game';
 }
