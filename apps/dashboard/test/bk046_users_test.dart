@@ -90,7 +90,7 @@ void main() {
       reason: 'email mismatch',
     );
     await acceptViaPage(tester, email: 'hana.test@example.test');
-    expect(currentPath(tester), '/children');
+    expect(currentPath(tester), '/home');
     expect(find.byKey(const Key('menu_users')), findsNothing);
 
     // Second use of the same link is refused.

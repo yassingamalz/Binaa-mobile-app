@@ -552,7 +552,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-045, BK-047, D19, D32, D41
 
 ### BK-049 – Assessment records, observations and staff-only suggestions
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #13 (2026-12-19); banned-terms list draft [Assumption – pending D6]
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want to record assessments and observations and see suggestions derived from play, so that I keep clinical notes next to practice data without the app making a diagnosis.
@@ -713,7 +713,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-053, BK-026, BK-027, D6, D18, D25
 
 ### BK-062 – Content review and publish screen (W10)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #13 (2026-12-19)
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As the admin or a specialist reviewer, I want to see each activity version's review status and publish approved ones, so that only reviewed content can be assigned.
@@ -787,7 +787,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E09 – Plans and assignment
 
 ### BK-068 – Individual plan and goals with versions (W04)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #13 (2026-12-19)
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want to write a plan with goals per skill and my own mastery criteria, so that practice and review are tied to the child's individual plan.
@@ -798,7 +798,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-048, D6
 
 ### BK-069 – Activity library and preview (W05)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #13 (2026-12-19); preview silent (D77)
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want to search approved activities and try them myself, so that I pick the right exercise before assigning it.
@@ -808,7 +808,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-060, BK-045, BK-055
 
 ### BK-070 – Assign and configure activities (W06)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #13 (2026-12-19); delivery to the device waits for the BK-050 server pull
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want to assign an activity to a child for the center or home with frequency, difficulty and parent guidance, so that the child practises the right thing at the right place.
@@ -844,7 +844,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-071, BK-068
 
 ### BK-073 – Specialist home and ready-for-review list (W01)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #13 (2026-12-19)
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want a start page listing new home results and goals ready for review, so that I see quickly which children need my attention.
@@ -854,7 +854,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-071, BK-048
 
 ### BK-074 – Control actions and release to parents
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #13 (2026-12-19); device and parent sides as demo stand-ins until BK-050 pull and BK-077
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want to change the plan, reassign activities, override difficulty and accommodations, and release summaries to parents from the results view, so that the center controls home practice.

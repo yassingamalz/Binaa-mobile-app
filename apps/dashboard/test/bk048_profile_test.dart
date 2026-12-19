@@ -15,7 +15,11 @@ const mariam = DemoDashboardBackend.childMariam;
 
 void main() {
   testWidgets('W02 lists only assigned children', (tester) async {
-    await pumpDashboard(tester, signInAs: DemoAccounts.specialist);
+    await pumpDashboard(
+      tester,
+      signInAs: DemoAccounts.specialist,
+      location: '/children',
+    );
     expect(find.byKey(const Key('child_$nour')), findsOneWidget);
     expect(find.byKey(const Key('child_$youssef')), findsOneWidget);
     expect(find.byKey(const Key('child_$salma')), findsOneWidget);
@@ -29,6 +33,7 @@ void main() {
     final backend = await pumpDashboard(
       tester,
       signInAs: DemoAccounts.specialist,
+      location: '/children',
     );
     await tester.tap(find.byKey(const Key('child_$nour')));
     await tester.pumpAndSettle();

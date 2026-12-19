@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-SORT_COLOR-0001",
+  "version": 1,
+  "engineId": "ENG.CATEGORY_SORT",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.CLS",
+    "secondary": [
+      "VIS.MAS"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_sort_color.mp3",
+      "audioGirl": "ar/audio/instr/instr_sort_color_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_sort_color.mp3"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 1,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "sortBy": "color",
+    "bins": [
+      "blue",
+      "orange"
+    ],
+    "binLabels": {
+      "blue": "bin_blue",
+      "orange": "bin_orange"
+    }
+  },
+  "contentRef": {
+    "contentSetId": "CS-SHAPES-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "demo placeholder pending D6: first Slots activity (BK-059). Bins, hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting."
+  }
+}

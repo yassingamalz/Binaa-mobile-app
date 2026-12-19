@@ -1,5 +1,5 @@
 name: benaa_dashboard
-description: "Benaa – بناء: web dashboard for specialists and admins (D2, BK-045 – BK-048)."
+description: "Benaa – بناء: web dashboard for specialists and admins (D2, BK-045 – BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074)."
 publish_to: none
 version: 0.1.0+1
 resolution: workspace
@@ -17,6 +17,10 @@ dependencies:
   benaa_design_system: any
   benaa_l10n: any
   benaa_core_models: any
+  benaa_game_engine: any
+  benaa_engine_choice: any
+  benaa_engine_pairing: any
+  benaa_engine_slots: any
   go_router: ^18.1.5
   intl: any
   supabase_flutter: ^2.10.0
@@ -30,3 +34,14 @@ flutter:
   uses-material-design: true
   assets:
     - assets/brand/
+    # Copy of content/ for the activity preview (W05, W10; FR-LIB-05). Made
+    # by tool/bundle_content.py; never edit here. No audio (silent preview).
+    - assets/content/ar/activities/
+    - assets/content/ar/content-sets/
+    - assets/content/en/activities/
+    - assets/content/en/content-sets/
+    - assets/content/shared/activities/
+    - assets/content/shared/content-sets/
+    - assets/content/shared/images/animals/
+    - assets/content/shared/images/emotions/
+    - assets/content/shared/images/fruit/
