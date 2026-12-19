@@ -11,3 +11,10 @@ Planned dates come only from the user; until then `TBD`. Actual date = date the 
 | 05 | P1 | Epics and stories, MVP scope, roadmap, testing, content production, specialist review, scalability → G1 + BK-034 | TBD | 2026-12-06 | Delivered – G1 scope part approved (D47); BK-034 changes → BK-095 |
 | 06 | P0 | BK-095 layout fixes on the three child screens (user request "sistemi un attimo") | TBD | 2026-12-06 | Delivered – awaiting visual approval |
 | 07 | P2 | Core models, Supabase schema + RLS tests, app foundations, CI guards, tokens in every screen, phone mascot (BK-035 – BK-039, BK-096) | TBD | 2026-12-06 | Delivered – BK-039, BK-096 awaiting visual approval |
+| 08 | P0/P2 | Redesign from new references, splash, portrait entry, rename to Binaa, rotate and boy/girl screens, same style as references (BK-099 – BK-113) | TBD | 2026-12-09 | Delivered – several items awaiting visual approval |
+| 09 | P3 | D71 first game «اختر المختلف»: engine contract, runner, play components, Choice family (BK-052, BK-054, BK-055, BK-065 part) | TBD | 2026-12-09 | Delivered – awaiting visual approval |
+| 10 | P2/P3 | Pairing and Slots engines, encrypted result outbox (BK-057, BK-059, BK-050 part) | TBD | 2026-12-14 | Delivered – awaiting visual approval |
+| PR #3–#6 | P2/P3/P4 | Supabase CI (BK-114), content validator (BK-053), memory game and skill worlds (BK-058, BK-064), emotions (BK-083) | TBD | 2026-12-19 | Merged into main |
+| Wave A | P2/P3 | Identity in the app (BK-040–044), dashboard (BK-045–048), sync (BK-050, BK-051), content and engines (BK-056, BK-060, BK-061, BK-115) → G2, G3 | TBD | – | In progress (see PLAN.md) |
+| Wave B | P4 | Specialist, child, parent, results and hardening → G4 | TBD | – | Planned |
+| Wave C | P5 | Remaining engines, reports, AI support, builder, multi-center, communication module, release | TBD | – | Planned |

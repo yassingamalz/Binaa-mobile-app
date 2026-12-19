@@ -1,5 +1,12 @@
 # Changelog
 
+## Plan to the complete application (2026-12-19, PR from binaa/plan-full-app)
+- Status review against the original plan: P0 and P1 done, P2 about 40% (identity and dashboard not started), P3 about 55%, P4 child side only.
+- PLAN.md rewritten: goal is the complete application (user: "Vorrei chiudere l'applicativo, non solo le MVP"), waves A (foundations, G2, G3), B (MVP, G4), C (P5 features), pilot last; blocking decisions D6, D7, D21, D30, D31.
+- TIMELINE.md: rows for the blocks of 2026-12-09, 2026-12-14, 2026-12-19 and the three waves.
+- CLAUDE.md: GitHub and pull-request workflow replaces the local-only rule; packaging in `out/` only for batches 01–07.
+- BK-032, BK-034, BK-095 closed as superseded by BK-099.
+
 ## Emotions game and "played today" (2026-12-19, PR from binaa/bk-083-emotions)
 - Block chosen by the user with interactive questions (D65): "BK-083 emozioni (Recommended)", six emotions, boy and girl, word → face; BK-064 answers in the same PR.
 - BK-083: `ENG.EMOTION_FACES` on the Choice family (task mode `word_to_face`, `optionsCount` 2–4, `emotionSet`; error code `confused_with`; hint ladder as the odd one out). Each trial shows the emotion word (Arabic in the character's gender, «سعيد / سعيدة») above three faces of the same character. Demo ACT-EMOTION_FACE-0001 (SOC.EMR, 6 questions) in the Social world, new content set CS-EMOTIONS-01. Validator: engine in `ENGINES`, checks of the parameters and of the `emotion_<x>` word keys; 52 validator tests. No instruction voice yet.

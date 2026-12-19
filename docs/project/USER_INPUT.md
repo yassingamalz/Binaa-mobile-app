@@ -143,3 +143,11 @@ Written into: AR-030, design/asset-style.md (<GIRL>).
 
 Interpretation: the faces in the BK-083 answer cards were about 59% of the card (card margin + the 10% padding of the AR-030 pictures); now the picture fills 92% of the card (face about 74%). Card size unchanged (D61). Only ENG.EMOTION_FACES changes.
 Written into: BK-083, CHANGELOG.
+
+## 2026-12-19 – Status review and the complete application
+> Vorrei capire rispetto al piano originale a che punto si trova il progetto, cosa che è stato completato, cosa che manca, cosa dovrebbe essere corretto.
+> Sì, puoi preparare il piano e poi andare in parallelo su uno delle prossime git utilizzando le stesse indicazioni che sta facendo l'altra sessione, cioè per qualsiasi immagine o testo di natura molto fluida nel linguaggio parlato arabo, utilizzi codex che ce l'hai a disposizione. Per il resto lo fai tu. Vorrei chiudere l'applicativo, non solo le MVP, a breve, quindi vai un po' spedito. Puoi anche utilizzare diversi agent per lavorare su n cosa per chiudere una parte del progetto completamente e testarlo in autonomia, giustamente.
+
+Interpretation: the goal is now the complete application (waves A, B, C in PLAN.md), not only the MVP; parallel tracks with agents in separate worktrees and PRs; images and spoken Egyptian Arabic text through Codex CLI, the rest by Claude; each track tests its own work.
+Written into: PLAN.md, TIMELINE.md, CLAUDE.md (sections 1 and 5), BACKLOG (BK-032, BK-034, BK-095 superseded), CHANGELOG.
+
