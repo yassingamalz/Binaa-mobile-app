@@ -1,0 +1,375 @@
+"""Tests of tool/content/validate.py (BK-053).
+
+Run from the repository root:
+    python3 -m unittest discover -s tool/content/tests -v
+
+Each test copies the repository's content, the app copy, the app
+pubspec and the two docs the validator reads into a temporary folder,
+breaks one rule and checks the exact finding. The drift tests read the
+Dart sources so the Python copy of the rules cannot silently fall behind.
+"""
+from __future__ import annotations
+
+import ast
+import contextlib
+import io
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOL = os.path.dirname(HERE)
+REPO = os.path.dirname(os.path.dirname(TOOL))
+sys.path.insert(0, TOOL)
+
+import validate as v  # noqa: E402
+
+ODD = "ACT-ODD_SHAPE-0001"
+SORT = "ACT-SORT_COLOR-0001"
+SET = "CS-SHAPES-01"
+
+
+def run(root: str) -> v.Report:
+    return v.Validator(root).run()
+
+
+def cli(*args: str) -> int:
+    with contextlib.redirect_stdout(io.StringIO()):
+        return v.main(list(args))
+
+
+def has(report: v.Report, level: str, file_end: str, fld: str, text: str) -> bool:
+    return any(
+        f.level == level and f.file.endswith(file_end) and f.field == fld and text in f.message
+        for f in report.findings
+    )
+
+
+class RepositoryContent(unittest.TestCase):
+    def test_current_content_has_no_errors(self):
+        report = run(REPO)
+        self.assertEqual([str(f) for f in report.errors], [])
+
+    def test_cli_exit_code_zero(self):
+        self.assertEqual(cli("--root", REPO, "--quiet-warnings"), 0)
+
+
+class Fixture(unittest.TestCase):
+    """A temporary copy of the parts of the repository the validator reads."""
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="bk053-")
+        self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
+        # Pictures are most of the 11 MB: keep one (cat.png) for the image tests.
+        def skip_images(d, names):
+            if os.path.basename(os.path.dirname(d)) == "images" or os.path.basename(d) == "images":
+                return [n for n in names if n.endswith(v.IMAGE_KINDS) and n != "cat.png"]
+            return []
+        shutil.copytree(os.path.join(REPO, "content"), os.path.join(self.root, "content"), ignore=skip_images)
+        shutil.copytree(os.path.join(REPO, v.APP_COPY), os.path.join(self.root, v.APP_COPY), ignore=skip_images)
+        shutil.copy(os.path.join(REPO, v.APP_PUBSPEC), os.path.join(self.root, v.APP_PUBSPEC))
+        os.makedirs(os.path.join(self.root, "docs"))
+        for doc in (v.TAXONOMY_DOC, v.CATALOG_DOC):
+            shutil.copy(os.path.join(REPO, doc), os.path.join(self.root, doc))
+
+    # Edit both content/ and the app copy, so only the intended rule fails.
+    def path(self, rel: str, copy: bool = False) -> str:
+        base = os.path.join(self.root, v.APP_COPY) if copy else os.path.join(self.root, "content")
+        return os.path.join(base, *rel.split("/"))
+
+    def read(self, rel: str):
+        with open(self.path(rel), encoding="utf-8") as f:
+            return json.load(f)
+
+    def write(self, rel: str, data, raw: str | None = None):
+        text = raw if raw is not None else json.dumps(data, ensure_ascii=False, indent=2)
+        for copy in (False, True):
+            p = self.path(rel, copy)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(text)
+
+    def remove(self, rel: str):
+        for copy in (False, True):
+            os.remove(self.path(rel, copy))
+
+    def edit(self, rel: str, change):
+        data = self.read(rel)
+        change(data)
+        self.write(rel, data)
+
+    def assertOnlyErrors(self, report: v.Report, *expected: tuple[str, str, str]):
+        for file_end, fld, text in expected:
+            self.assertTrue(
+                has(report, "error", file_end, fld, text),
+                f"missing error {file_end} {fld} {text!r}; got {[str(f) for f in report.findings]}",
+            )
+        self.assertEqual(len(report.errors), len(expected), [str(f) for f in report.errors])
+
+
+class JsonAndSchema(Fixture):
+    def test_invalid_json(self):
+        self.write(f"shared/activities/{ODD}.json", None, raw='{"schemaVersion": 1,')
+        report = run(self.root)
+        self.assertTrue(any(f.file.endswith(f"{ODD}.json") and "invalid JSON" in f.message for f in report.errors))
+
+    def test_unknown_field_is_reported_with_its_path(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["hints"]["trigger"].update(afterWrongAttemps=2))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "hints.trigger.afterWrongAttemps", "unknown field"))
+
+    def test_required_field(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a.pop("engineParams"))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineParams", "required"))
+
+    def test_question_count_range(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(questionCount=51))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "questionCount", "must be <= 50"))
+
+    def test_newer_schema_version(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(schemaVersion=2))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "schemaVersion", "schema version 1 at most"))
+
+    def test_review_status_enum(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["review"].update(status="ok"))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "review.status", "expected one of"))
+
+    def test_item_visual_kind(self):
+        self.edit(f"shared/content-sets/{SET}.json", lambda s: s["items"][0]["visual"].update(kind="sticker"))
+        self.assertOnlyErrors(run(self.root), (f"{SET}.json", "items[0].visual.kind", 'expected "shape" or "image"'))
+
+    def test_item_colour_enum(self):
+        self.edit(f"shared/content-sets/{SET}.json", lambda s: s["items"][0]["visual"].update(color="red"))
+        self.assertOnlyErrors(run(self.root), (f"{SET}.json", "items[0].visual.color", "expected one of"))
+
+    def test_locale_text_shape(self):
+        self.edit(f"ar/activities/{ODD}.json", lambda t: t.update(instruction={"boy": "اختر"}))
+        self.assertOnlyErrors(run(self.root), (f"ar/activities/{ODD}.json", "instruction.girl", "required"))
+
+
+class IdsAndReferences(Fixture):
+    def test_file_name_must_match_id(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(activityId="ACT-ODD_SHAPE-0009"))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "activityId", "differs from the file name"))
+
+    def test_duplicate_item_id(self):
+        self.edit(f"shared/content-sets/{SET}.json", lambda s: s["items"][1].update(itemId=s["items"][0]["itemId"]))
+        self.assertOnlyErrors(run(self.root), (f"{SET}.json", "items[1].itemId", "duplicate item"))
+
+    def test_unknown_engine(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(engineId="ENG.NOT_THERE"))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineId", "unknown engine"))
+
+    def test_catalog_engine_not_in_this_app(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(engineId="ENG.MEMORY_CARDS"))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineId", "no engine for it"))
+
+    def test_primary_skill_not_eligible(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["targetSkills"].update(primary="VIS.MAS", secondary=[]))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "targetSkills.primary", "not eligible"))
+
+    def test_skill_not_in_taxonomy(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["targetSkills"].update(secondary=["ZZZ.ZZZ"]))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "targetSkills.secondary[0]", "is not in docs/03"))
+
+    def test_secondary_repeats_primary(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["targetSkills"].update(secondary=["VIS.DSC"]))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "targetSkills.secondary", "must not repeat"))
+
+    def test_content_ref_to_missing_set(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["contentRef"].update(contentSetId="CS-NOPE-01"))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "contentRef.contentSetId", "no content set CS-NOPE-01"))
+
+    def test_hint_levels_ascending(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["hints"].update(levels=[1, 3, 2]))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "hints.levels[2]", "ascending"))
+
+    def test_instruction_for_every_locale(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["instructions"].pop("en"))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "instructions.en", "every declared locale"))
+
+
+class EngineParams(Fixture):
+    def test_items_per_trial_range(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["engineParams"].update(itemsPerTrial=7))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineParams.itemsPerTrial", "must be <= 6"))
+
+    def test_basis_needs_two_values(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["contentRef"].update(itemTags={"shape": "circle"}))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "contentRef", 'two values of tag "shape"'))
+
+    def test_bin_without_items(self):
+        self.edit(f"shared/activities/{SORT}.json", lambda a: a["engineParams"].update(bins=["blue", "red"], binLabels={}))
+        self.assertOnlyErrors(run(self.root), (f"{SORT}.json", "engineParams.bins[1]", 'no item has color "red"'))
+
+    def test_unread_param_is_a_warning(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["engineParams"].update(itemPerTrial=4))
+        report = run(self.root)
+        self.assertEqual(report.errors, [])
+        self.assertTrue(has(report, "warning", f"{ODD}.json", "engineParams.itemPerTrial", "not read"))
+
+
+class Texts(Fixture):
+    def test_ar_and_en_keys_match(self):
+        self.edit(f"en/activities/{ODD}.json", lambda t: t.update(extra="Extra"))
+        self.assertOnlyErrors(run(self.root), (f"ar/activities/{ODD}.json", "extra", "key missing"))
+
+    def test_instruction_key_missing(self):
+        for loc in ("ar", "en"):
+            self.edit(f"{loc}/activities/{ODD}.json", lambda t: t.pop("instruction"))
+        self.assertOnlyErrors(
+            run(self.root),
+            (f"shared/activities/{ODD}.json", "instructions.ar.text", '"instruction" missing'),
+            (f"shared/activities/{ODD}.json", "instructions.en.text", '"instruction" missing'),
+        )
+
+    def test_bin_label_key_missing(self):
+        for loc in ("ar", "en"):
+            self.edit(f"{loc}/activities/{SORT}.json", lambda t: t.pop("bin_blue"))
+        report = run(self.root)
+        self.assertTrue(has(report, "error", f"{SORT}.json", "engineParams.binLabels.blue", '"bin_blue" missing'))
+
+    def test_item_label_missing(self):
+        for loc in ("ar", "en"):
+            self.edit(f"{loc}/content-sets/{SET}.json", lambda t: t.pop("shape_star_blue"))
+        report = run(self.root)
+        self.assertTrue(report.errors)
+        self.assertTrue(all(f.field.endswith(".label") and "shape_star_blue" in f.message for f in report.errors))
+
+    def test_missing_locale_file(self):
+        self.remove(f"en/activities/{ODD}.json")
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "locales", f"missing en/activities/{ODD}.json"))
+
+    def test_orphan_locale_file(self):
+        self.write("en/activities/ACT-GHOST-0001.json", {"title": "x"})
+        self.assertOnlyErrors(run(self.root), ("en/activities/ACT-GHOST-0001.json", "", "no shared/activities"))
+
+
+class Files(Fixture):
+    def test_missing_audio_is_a_warning(self):
+        self.remove("en/audio/instr/instr_odd_one_out.mp3")
+        report = run(self.root)
+        self.assertEqual([str(f) for f in report.errors], [])
+        self.assertTrue(has(report, "warning", f"{ODD}.json", "instructions.en.audio", "audio not found"))
+        self.assertEqual(cli("--root", self.root), 0)
+        self.assertEqual(cli("--root", self.root, "--warnings-as-errors"), 1)
+
+    def test_audio_of_the_wrong_locale(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["instructions"]["en"].update(audio="ar/audio/instr/instr_odd_one_out.mp3"))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "instructions.en.audio", "must be under en/"))
+
+    def test_missing_image_is_an_error(self):
+        def to_image(s):
+            s["items"][0]["visual"] = {"kind": "image", "image": "shared/images/animals/unicorn.png"}
+        self.edit(f"shared/content-sets/{SET}.json", to_image)
+        self.assertOnlyErrors(run(self.root), (f"{SET}.json", "items[0].visual.image", "file not found"))
+
+    def test_existing_image_passes(self):
+        def to_image(s):
+            s["items"][0]["visual"] = {"kind": "image", "image": "shared/images/animals/cat.png"}
+        self.edit(f"shared/content-sets/{SET}.json", to_image)
+        self.assertEqual([str(f) for f in run(self.root).errors], [])
+
+    def test_path_escape(self):
+        def to_image(s):
+            s["items"][0]["visual"] = {"kind": "image", "image": "shared/../../secret.png"}
+        self.edit(f"shared/content-sets/{SET}.json", to_image)
+        report = run(self.root)
+        self.assertTrue(has(report, "error", f"{SET}.json", "items[0].visual.image", "plain path"))
+
+
+class AppCopy(Fixture):
+    def test_copy_differs(self):
+        p = self.path(f"en/activities/{ODD}.json", copy=True)
+        with open(p, "a", encoding="utf-8") as f:
+            f.write("\n")
+        self.assertOnlyErrors(run(self.root), (f"assets/content/en/activities/{ODD}.json", "", "differs"))
+
+    def test_copy_missing_and_extra_file(self):
+        os.remove(self.path(f"ar/activities/{ODD}.json", copy=True))
+        with open(self.path("shared/activities/stale.json", copy=True), "w") as f:
+            f.write("{}")
+        self.assertOnlyErrors(
+            run(self.root),
+            (f"assets/content/ar/activities/{ODD}.json", "", "missing in the app copy"),
+            ("assets/content/shared/activities/stale.json", "", "not in content/"),
+        )
+
+    def test_pubspec_folder_missing(self):
+        p = os.path.join(self.root, v.APP_PUBSPEC)
+        with open(p, encoding="utf-8") as f:
+            text = f.read()
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(text.replace("    - assets/content/en/audio/instr/\n", ""))
+        self.assertOnlyErrors(run(self.root), ("pubspec.yaml", "flutter.assets", "assets/content/en/audio/instr/"))
+
+
+class DriftWithDart(unittest.TestCase):
+    """The Python rules are a copy of the Dart ones: fail when they differ."""
+
+    def read(self, rel: str) -> str:
+        with open(os.path.join(REPO, rel), encoding="utf-8") as f:
+            return f.read()
+
+    def test_engines_match_the_registered_presets(self):
+        dart_ids = set()
+        engines = os.path.join(REPO, "packages", "engines")
+        for dirpath, _, files in os.walk(engines):
+            for f in files:
+                if f.endswith(".dart") and "/test" not in dirpath.replace(os.sep, "/"):
+                    with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
+                        dart_ids |= set(re.findall(r"static final EngineId id = EngineId\('(ENG\.[A-Z_]+)'\)", fh.read()))
+        self.assertEqual(dart_ids, set(v.ENGINES))
+
+    def test_eligible_skills_and_param_ranges(self):
+        for engine_id, e in v.ENGINES.items():
+            src = self.read(e.dart_file)
+            block = re.search(r"eligibleSkills => \{(.*?)\};", src, re.S).group(1)
+            self.assertEqual(set(re.findall(r"SkillId\('([A-Z.]+)'\)", block)), set(e.eligible_skills), engine_id)
+            for key, lo, hi in re.findall(r"r\.integer\('(\w+)', min: (\d+), max: (\d+)\)", src):
+                with self.subTest(engine=engine_id, param=key):
+                    for bad in (int(lo) - 1, int(hi) + 1):
+                        with self.assertRaises(v.ParamError):
+                            v._int_param({key: bad}, key, int(lo), int(hi))
+                    py_src = self.read("tool/content/validate.py")
+                    self.assertIn(f'_int_param(params, "{key}", {lo}, {hi})', py_src)
+
+    def test_schema_enums_match_dart_enums(self):
+        cs = self.read("packages/game_engine/lib/src/content_set.dart")
+        schema = v.load_schema("content-set.v1.schema.json")["$defs"]["shapeVisual"]["properties"]
+        for enum_name, prop in (("DrawnShape", "shape"), ("ItemColor", "color")):
+            body = re.search(rf"enum {enum_name} \{{(.*?)\}}", cs, re.S).group(1)
+            self.assertEqual([x.strip() for x in body.split(",") if x.strip()], schema[prop]["enum"], enum_name)
+        enums = self.read("packages/core_models/lib/src/enums.dart")
+        body = re.search(r"enum ReviewStatus implements WireEnum \{(.*?)\n\}", enums, re.S).group(1)
+        wires = re.findall(r"^\s+\w+\('(\w+)'\)", body, re.M)
+        act = v.load_schema("activity.v1.schema.json")
+        self.assertEqual(wires, act["properties"]["review"]["properties"]["status"]["enum"])
+        self.assertIn(f"const int activitySchemaVersion = {max(v.ACTIVITY_SCHEMA_VERSIONS)};",
+                      self.read("packages/game_engine/lib/src/activity_config.dart"))
+
+    def test_bundled_kinds_match_bundle_py(self):
+        kinds = re.search(r"^KINDS = (\(.*\))$", self.read("tool/content/bundle.py"), re.M).group(1)
+        self.assertEqual(ast.literal_eval(kinds), v.BUNDLED_KINDS)
+
+    def test_schemas_use_only_supported_keywords(self):
+        def walk(node, path):
+            if isinstance(node, dict):
+                for k, val in node.items():
+                    if path.endswith(("properties", "$defs")):
+                        walk(val, f"{path}.{k}")
+                    else:
+                        self.assertIn(k, v.SUPPORTED_KEYWORDS, f"{path}.{k}")
+                        walk(val, f"{path}.{k}")
+            elif isinstance(node, list):
+                for i, x in enumerate(node):
+                    walk(x, f"{path}[{i}]")
+        for name in os.listdir(v.SCHEMA_DIR):
+            walk(v.load_schema(name), name)
+
+
+if __name__ == "__main__":
+    unittest.main()

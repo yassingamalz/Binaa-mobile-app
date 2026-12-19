@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://benaa.invalid/schemas/locale-strings.v1.schema.json",
+  "title": "Benaa content texts of one locale",
+  "description": "content/<locale>/activities/<activityId>.json and content/<locale>/content-sets/<contentSetId>.json (D17). A value is a text, or {boy, girl} when it changes with the child (D70). Mirrors ContentStrings.fromJson in packages/game_engine.",
+  "type": "object",
+  "additionalProperties": {
+    "oneOf": [
+      {"type": "string", "pattern": "\\S"},
+      {
+        "type": "object",
+        "required": ["boy", "girl"],
+        "additionalProperties": false,
+        "properties": {
+          "boy": {"type": "string", "pattern": "\\S"},
+          "girl": {"type": "string", "pattern": "\\S"}
+        }
+      }
+    ]
+  }
+}

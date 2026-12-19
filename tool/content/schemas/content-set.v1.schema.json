@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://benaa.invalid/schemas/content-set.v1.schema.json",
+  "title": "Benaa content set, version 1",
+  "description": "Items, tags and picture refs of one content set: content/shared/content-sets/<contentSetId>.json (docs/04 §2.3, D17). Mirrors ContentSet.fromJson in packages/game_engine. Item names are keys of content/<locale>/content-sets/<contentSetId>.json.",
+  "type": "object",
+  "required": ["contentSetId", "version", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "contentSetId": {"type": "string", "pattern": "^CS-[A-Z0-9_]+-[0-9]{2}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/item"}},
+    "scenes": {"type": ["array", "null"]},
+    "paths": {"type": ["array", "null"]},
+    "assetManifest": {"type": ["array", "object", "null"]}
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": ["itemId", "visual", "label"],
+      "additionalProperties": false,
+      "properties": {
+        "itemId": {"type": "string", "pattern": "\\S"},
+        "visual": {"oneOf": [{"$ref": "#/$defs/shapeVisual"}, {"$ref": "#/$defs/imageVisual"}]},
+        "label": {"type": "string", "pattern": "\\S"},
+        "tags": {"type": ["object", "null"], "additionalProperties": {"type": "string"}},
+        "audio": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "ar": {"$ref": "#/$defs/contentPath"},
+            "en": {"$ref": "#/$defs/contentPath"}
+          }
+        }
+      }
+    },
+    "shapeVisual": {
+      "type": "object",
+      "required": ["kind", "shape", "color"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"const": "shape"},
+        "shape": {"enum": ["circle", "square", "triangle", "star", "heart", "diamond"]},
+        "color": {"enum": ["purple", "orange", "green", "blue", "magenta", "yellow"]}
+      }
+    },
+    "imageVisual": {
+      "type": "object",
+      "required": ["kind", "image"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"const": "image"},
+        "image": {"type": "string", "pattern": "^shared/[a-z0-9_/.-]+$"}
+      }
+    },
+    "contentPath": {"type": ["string", "null"], "pattern": "^(shared|ar|en)/[a-z0-9_/.-]+$"}
+  }
+}

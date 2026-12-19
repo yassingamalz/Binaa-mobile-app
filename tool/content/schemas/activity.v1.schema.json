@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://benaa.invalid/schemas/activity.v1.schema.json",
+  "title": "Benaa activity configuration, schemaVersion 1",
+  "description": "Locale-neutral config of one exercise: content/shared/activities/<activityId>.json (docs/04 §2.2, D17, D28). Mirrors ActivityConfig.fromJson in packages/game_engine. Texts are keys of content/<locale>/activities/<activityId>.json, never text.",
+  "type": "object",
+  "required": ["schemaVersion", "activityId", "version", "engineId", "locales", "domain", "targetSkills", "instructions", "questionCount", "engineParams", "contentRef"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "activityId": {"type": "string", "pattern": "^ACT-[A-Z0-9_]+-[0-9]{4}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "engineId": {"type": "string", "pattern": "^ENG\\.[A-Z_]+$"},
+    "locales": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/locale"}
+    },
+    "domain": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "targetSkills": {
+      "type": "object",
+      "required": ["primary"],
+      "additionalProperties": false,
+      "properties": {
+        "primary": {"$ref": "#/$defs/skillId"},
+        "secondary": {
+          "type": ["array", "null"],
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/skillId"}
+        }
+      }
+    },
+    "developmentalLevel": {"type": ["string", "null"], "pattern": "\\S"},
+    "difficulty": {"type": ["string", "null"], "pattern": "\\S"},
+    "objective": {"$ref": "#/$defs/optionalTextKey"},
+    "instructions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ar": {"$ref": "#/$defs/instruction"},
+        "en": {"$ref": "#/$defs/instruction"}
+      }
+    },
+    "questionCount": {"type": "integer", "minimum": 1, "maximum": 50},
+    "distractorCount": {"type": ["integer", "null"], "minimum": 0},
+    "timeLimit": {"type": ["integer", "object", "null"], "minimum": 1},
+    "prompts": {"type": ["object", "null"]},
+    "hints": {
+      "type": ["object", "null"],
+      "required": ["levels"],
+      "additionalProperties": false,
+      "properties": {
+        "levels": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1, "maximum": 4}
+        },
+        "trigger": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "button": {"type": ["boolean", "null"]},
+            "afterWrongAttempts": {"type": ["integer", "null"], "minimum": 1},
+            "afterIdleSeconds": {"type": ["integer", "null"], "minimum": 1}
+          }
+        }
+      }
+    },
+    "attemptsBeforeModel": {"type": ["integer", "null"], "minimum": 1},
+    "reinforcement": {"type": ["object", "null"]},
+    "successCriteria": {"type": ["object", "null"]},
+    "accessibility": {"type": ["object", "null"]},
+    "specialistNotes": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "ar": {"$ref": "#/$defs/optionalTextKey"},
+        "en": {"$ref": "#/$defs/optionalTextKey"}
+      }
+    },
+    "adaptation": {
+      "type": ["object", "null"],
+      "properties": {
+        "mode": {"enum": ["fixed", "recommend", "auto_within_bounds"]},
+        "bounds": {"type": ["object", "null"]},
+        "lockedBy": {"type": ["string", "null"]}
+      }
+    },
+    "engineParams": {"type": "object"},
+    "contentRef": {
+      "type": "object",
+      "required": ["contentSetId"],
+      "additionalProperties": false,
+      "properties": {
+        "contentSetId": {"type": "string", "pattern": "^CS-[A-Z0-9_]+-[0-9]{2}$"},
+        "selection": {"type": ["string", "null"]},
+        "itemTags": {
+          "type": ["object", "null"],
+          "additionalProperties": {"type": "string"}
+        }
+      }
+    },
+    "review": {
+      "type": ["object", "null"],
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["draft", "in_review", "changes_requested", "approved", "published", "retired"]},
+        "approvedBy": {"type": ["string", "null"]},
+        "date": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "note": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "$defs": {
+    "locale": {"enum": ["ar", "en"]},
+    "skillId": {"type": "string", "pattern": "^[A-Z]{3}\\.[A-Z]{3}(\\.[0-9]{2})?$"},
+    "textKey": {"type": "string", "pattern": "\\S"},
+    "optionalTextKey": {"type": ["string", "null"], "pattern": "\\S"},
+    "contentPath": {
+      "description": "File of the content bundle, relative to content/, e.g. ar/audio/instr/x.mp3",
+      "type": ["string", "null"],
+      "pattern": "^(shared|ar|en)/[a-z0-9_/.-]+$"
+    },
+    "instruction": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {"$ref": "#/$defs/textKey"},
+        "audio": {"$ref": "#/$defs/contentPath"},
+        "audioGirl": {"$ref": "#/$defs/contentPath"},
+        "demoAnimation": {"$ref": "#/$defs/contentPath"}
+      }
+    }
+  }
+}
