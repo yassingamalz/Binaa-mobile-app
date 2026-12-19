@@ -1,6 +1,6 @@
 -- LOCAL TEST STAND-INS ONLY – never applied to a Supabase project.
 -- Minimal imitation of the Supabase objects the migrations reference, so the
--- migrations, seed and tests run on plain PostgreSQL 16 (tests/run_local.sh).
+-- migrations, seed and tests run on plain PostgreSQL 17 (tests/run_local.sh).
 -- Real Supabase provides these itself; behaviour differences are listed as
 -- [Unverified] in the BK-036 report.
 
