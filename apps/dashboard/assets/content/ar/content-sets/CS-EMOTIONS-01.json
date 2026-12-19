@@ -1,0 +1,38 @@
+{
+  "face_boy_happy": "ولد سعيد",
+  "face_boy_sad": "ولد حزين",
+  "face_boy_angry": "ولد غاضب",
+  "face_boy_scared": "ولد خائف",
+  "face_boy_surprised": "ولد متفاجئ",
+  "face_boy_calm": "ولد هادئ",
+  "face_girl_happy": "بنت سعيدة",
+  "face_girl_sad": "بنت حزينة",
+  "face_girl_angry": "بنت غاضبة",
+  "face_girl_scared": "بنت خائفة",
+  "face_girl_surprised": "بنت متفاجئة",
+  "face_girl_calm": "بنت هادئة",
+  "emotion_happy": {
+    "boy": "سعيد",
+    "girl": "سعيدة"
+  },
+  "emotion_sad": {
+    "boy": "حزين",
+    "girl": "حزينة"
+  },
+  "emotion_angry": {
+    "boy": "غاضب",
+    "girl": "غاضبة"
+  },
+  "emotion_scared": {
+    "boy": "خائف",
+    "girl": "خائفة"
+  },
+  "emotion_surprised": {
+    "boy": "متفاجئ",
+    "girl": "متفاجئة"
+  },
+  "emotion_calm": {
+    "boy": "هادئ",
+    "girl": "هادئة"
+  }
+}

@@ -8,6 +8,7 @@ import '../backend/backend.dart';
 import '../backend/models.dart';
 import '../router.dart';
 import '../scope.dart';
+import '../widgets/clinical_tabs.dart';
 import '../widgets/common.dart';
 
 /// W03 – child profile, overview tab (BK-048; FR-CP-04, FR-CP-06,
@@ -215,7 +216,11 @@ class _PurposeFormState extends State<_PurposeForm> {
   }
 }
 
-class _ProfileView extends StatelessWidget {
+/// Tabs of W03 (BK-048 overview; BK-049 assessments, observations,
+/// suggestions; BK-074 releases).
+enum ProfileTab { overview, assessments, observations, suggestions, releases }
+
+class _ProfileView extends StatefulWidget {
   const _ProfileView({
     required this.profile,
     required this.back,
@@ -227,18 +232,35 @@ class _ProfileView extends StatelessWidget {
   final ValueChanged<ChildProfile> onChanged;
 
   @override
+  State<_ProfileView> createState() => _ProfileViewState();
+}
+
+class _ProfileViewState extends State<_ProfileView> {
+  ProfileTab _tab = ProfileTab.overview;
+
+  static String _label(AppLocalizations l, ProfileTab t) => switch (t) {
+    ProfileTab.overview => l.dashProfileOverviewTab,
+    ProfileTab.assessments => l.dashTabAssessments,
+    ProfileTab.observations => l.dashTabObservations,
+    ProfileTab.suggestions => l.dashTabSuggestions,
+    ProfileTab.releases => l.dashTabReleases,
+  };
+
+  @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final profile = widget.profile;
+    final back = widget.back;
+    final onChanged = widget.onChanged;
     final c = profile.child;
+    // An admin reads every tab only after a purpose-logged open (D32),
+    // and changes nothing.
+    const tabs = ProfileTab.values;
     final born = c.birthYear == null
         ? l.dashNotSet
         : c.birthMonth == null
         ? '${c.birthYear}'
         : '${c.birthMonth}/${c.birthYear}';
-    final glance = _AtAGlance(profile: profile);
-    final dev = _DevelopmentalProfile(profile: profile, onChanged: onChanged);
-    final comfort = _ComfortCard(profile: profile, onChanged: onChanged);
-    final acc = _AccommodationsCard(profile: profile, onChanged: onChanged);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -255,67 +277,124 @@ class _ProfileView extends StatelessWidget {
                 tone: ChipTone.attention,
                 icon: Icons.visibility_outlined,
               ),
-            StatusChip(l.dashProfileOverviewTab, tone: ChipTone.brand),
+            if (!profile.readOnly)
+              FilledButton.tonalIcon(
+                key: const Key('openPlan'),
+                icon: const Icon(Icons.flag_outlined),
+                label: Text(l.dashOpenPlan),
+                onPressed: () => context.go(DashRoutes.plan(c.id)),
+              ),
           ],
         ),
-        Expanded(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              const gap = SizedBox(height: BenaaSpacing.md);
-              final padding = const EdgeInsets.fromLTRB(
-                BenaaSpacing.lg,
-                0,
-                BenaaSpacing.lg,
-                BenaaSpacing.lg,
-              );
-              final notice = profile.readOnly
-                  ? Padding(
-                      padding: const EdgeInsets.only(bottom: BenaaSpacing.md),
-                      child: Text(
-                        l.dashReadOnlyAdmin,
-                        key: const Key('readOnlyNotice'),
-                        style: Theme.of(context).textTheme.bodyMedium
-                            ?.copyWith(color: BenaaTokens.of(context).inkMuted),
-                      ),
-                    )
-                  : const SizedBox.shrink();
-              if (constraints.maxWidth < 900) {
-                return ListView(
-                  key: const Key('profileView'),
-                  padding: padding,
-                  children: [notice, glance, gap, dev, gap, comfort, gap, acc],
-                );
-              }
-              return SingleChildScrollView(
-                key: const Key('profileView'),
-                padding: padding,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    notice,
-                    glance,
-                    gap,
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(flex: 3, child: dev),
-                        const SizedBox(width: BenaaSpacing.md),
-                        Expanded(
-                          flex: 2,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [comfort, gap, acc],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            BenaaSpacing.lg,
+            0,
+            BenaaSpacing.lg,
+            BenaaSpacing.md,
+          ),
+          child: Wrap(
+            spacing: BenaaSpacing.xs,
+            runSpacing: BenaaSpacing.xs,
+            children: [
+              for (final t in tabs)
+                ChoiceChip(
+                  key: Key('tab_${t.name}'),
+                  label: Text(_label(l, t)),
+                  selected: _tab == t,
+                  onSelected: (_) => setState(() => _tab = t),
                 ),
-              );
-            },
+            ],
           ),
         ),
+        Expanded(
+          child: switch (_tab) {
+            ProfileTab.assessments => AssessmentsTab(
+              childId: c.id,
+              readOnly: profile.readOnly,
+            ),
+            ProfileTab.observations => ObservationsTab(
+              childId: c.id,
+              readOnly: profile.readOnly,
+            ),
+            ProfileTab.suggestions => SuggestionsTab(
+              childId: c.id,
+              readOnly: profile.readOnly,
+            ),
+            ProfileTab.releases => ReleasesTab(
+              childId: c.id,
+              readOnly: profile.readOnly,
+            ),
+            ProfileTab.overview => _overview(l, profile, onChanged),
+          },
+        ),
       ],
+    );
+  }
+
+  Widget _overview(
+    AppLocalizations l,
+    ChildProfile profile,
+    ValueChanged<ChildProfile> onChanged,
+  ) {
+    final glance = _AtAGlance(profile: profile);
+    final dev = _DevelopmentalProfile(profile: profile, onChanged: onChanged);
+    final comfort = _ComfortCard(profile: profile, onChanged: onChanged);
+    final acc = _AccommodationsCard(profile: profile, onChanged: onChanged);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = SizedBox(height: BenaaSpacing.md);
+        final padding = const EdgeInsets.fromLTRB(
+          BenaaSpacing.lg,
+          0,
+          BenaaSpacing.lg,
+          BenaaSpacing.lg,
+        );
+        final notice = profile.readOnly
+            ? Padding(
+                padding: const EdgeInsets.only(bottom: BenaaSpacing.md),
+                child: Text(
+                  l.dashReadOnlyAdmin,
+                  key: const Key('readOnlyNotice'),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: BenaaTokens.of(context).inkMuted),
+                ),
+              )
+            : const SizedBox.shrink();
+        if (constraints.maxWidth < 900) {
+          return ListView(
+            key: const Key('profileView'),
+            padding: padding,
+            children: [notice, glance, gap, dev, gap, comfort, gap, acc],
+          );
+        }
+        return SingleChildScrollView(
+          key: const Key('profileView'),
+          padding: padding,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              notice,
+              glance,
+              gap,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(flex: 3, child: dev),
+                  const SizedBox(width: BenaaSpacing.md),
+                  Expanded(
+                    flex: 2,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [comfort, gap, acc],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

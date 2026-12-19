@@ -1,0 +1,126 @@
+{
+  "contentSetId": "CS-ANIMALS-01",
+  "version": 1,
+  "items": [
+    {
+      "itemId": "animal_lion",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/lion.png"
+      },
+      "label": "animal_lion",
+      "tags": {
+        "group": "animal",
+        "kind": "wild"
+      }
+    },
+    {
+      "itemId": "animal_elephant",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/elephant.png"
+      },
+      "label": "animal_elephant",
+      "tags": {
+        "group": "animal",
+        "kind": "wild"
+      }
+    },
+    {
+      "itemId": "animal_turtle",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/turtle.png"
+      },
+      "label": "animal_turtle",
+      "tags": {
+        "group": "animal",
+        "kind": "wild"
+      }
+    },
+    {
+      "itemId": "animal_butterfly",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/butterfly.png"
+      },
+      "label": "animal_butterfly",
+      "tags": {
+        "group": "animal",
+        "kind": "wild"
+      }
+    },
+    {
+      "itemId": "animal_cat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cat.png"
+      },
+      "label": "animal_cat",
+      "tags": {
+        "group": "animal",
+        "kind": "home"
+      }
+    },
+    {
+      "itemId": "animal_dog",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/dog.png"
+      },
+      "label": "animal_dog",
+      "tags": {
+        "group": "animal",
+        "kind": "home"
+      }
+    },
+    {
+      "itemId": "animal_fish",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/fish.png"
+      },
+      "label": "animal_fish",
+      "tags": {
+        "group": "animal",
+        "kind": "home"
+      }
+    },
+    {
+      "itemId": "animal_bird",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/bird.png"
+      },
+      "label": "animal_bird",
+      "tags": {
+        "group": "animal",
+        "kind": "home"
+      }
+    },
+    {
+      "itemId": "animal_rabbit",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/rabbit.png"
+      },
+      "label": "animal_rabbit",
+      "tags": {
+        "group": "animal",
+        "kind": "home"
+      }
+    },
+    {
+      "itemId": "animal_cow",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cow.png"
+      },
+      "label": "animal_cow",
+      "tags": {
+        "group": "animal",
+        "kind": "home"
+      }
+    }
+  ]
+}

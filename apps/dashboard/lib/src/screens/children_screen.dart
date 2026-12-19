@@ -3,13 +3,17 @@ import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../backend/backend.dart';
 import '../backend/models.dart';
 import '../router.dart';
 import '../scope.dart';
 import '../widgets/common.dart';
+import '../widgets/labels.dart';
 
 /// W02 – children (BK-048, FR-CP-03): only the children assigned to the
-/// signed-in specialist; an unassigned child cannot be found here.
+/// signed-in specialist; an unassigned child cannot be found here. Each
+/// card shows the home figures of W01 (BK-073, FR-MON-01): this week's
+/// home activities and the last sync.
 class ChildrenScreen extends StatefulWidget {
   const ChildrenScreen({super.key});
 
@@ -19,12 +23,29 @@ class ChildrenScreen extends StatefulWidget {
 
 class _ChildrenScreenState extends State<ChildrenScreen> {
   Future<List<ChildSummary>>? _children;
+  Map<String, ChildMonitor> _monitor = const {};
   final _search = TextEditingController();
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _children ??= DashboardScope.of(context).backend.listAssignedChildren();
+    if (_children == null) {
+      _children = DashboardScope.of(context).backend.listAssignedChildren();
+      _loadMonitor();
+    }
+  }
+
+  Future<void> _loadMonitor() async {
+    try {
+      final home = await DashboardScope.of(context).backend.specialistHome();
+      if (mounted) {
+        setState(
+          () => _monitor = {for (final c in home.children) c.childId: c},
+        );
+      }
+    } on Object {
+      // The figures are optional on W02; W01 shows the error.
+    }
   }
 
   @override
@@ -110,7 +131,10 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                     mainAxisSpacing: BenaaSpacing.md,
                     crossAxisSpacing: BenaaSpacing.md,
                     childAspectRatio: 2.6,
-                    children: [for (final c in children) _ChildCard(child: c)],
+                    children: [
+                      for (final c in children)
+                        _ChildCard(child: c, monitor: _monitor[c.id]),
+                    ],
                   );
                 },
               );
@@ -123,9 +147,10 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
 }
 
 class _ChildCard extends StatelessWidget {
-  const _ChildCard({required this.child});
+  const _ChildCard({required this.child, this.monitor});
 
   final ChildSummary child;
+  final ChildMonitor? monitor;
 
   @override
   Widget build(BuildContext context) {
@@ -173,6 +198,15 @@ class _ChildCard extends StatelessWidget {
                         color: tokens.inkMuted,
                       ),
                     ),
+                    if (monitor case final m?)
+                      Text(
+                        '${l.dashColThisWeek}: ${weekProgress(l, m.homeDoneThisWeek, m.homePlannedThisWeek)} · ${l.dashLastSyncLabel}: ${m.lastSyncAt == null ? l.dashNever : formatDay(context, m.lastSyncAt!)}',
+                        key: Key('childFigures_${child.id}'),
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: tokens.inkMuted,
+                        ),
+                      ),
                   ],
                 ),
               ),

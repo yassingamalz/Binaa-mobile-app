@@ -30,6 +30,9 @@ String errorMessage(AppLocalizations l, Object error) {
     BackendErrorKind.cannotChangeSelf => l.dashErrorCannotChangeSelf,
     BackendErrorKind.purposeRequired => l.dashPurposeBody,
     BackendErrorKind.invalidInput => l.dashErrorInvalidInput,
+    BackendErrorKind.conflict => l.dashErrorConflict,
+    BackendErrorKind.publishBlocked => l.dashErrorPublishBlocked,
+    BackendErrorKind.notAssignable => l.dashErrorNotAssignable,
     BackendErrorKind.network => l.dashErrorNetwork,
     BackendErrorKind.unknown => l.dashErrorUnknown,
   };

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-ODD_SHAPE-0001",
+  "version": 1,
+  "engineId": "ENG.ODD_ONE_OUT",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "VIS",
+  "targetSkills": {
+    "primary": "VIS.DSC",
+    "secondary": [
+      "COG.CLS",
+      "ATT.SEL"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_odd_one_out.mp3",
+      "audioGirl": "ar/audio/instr/instr_odd_one_out_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_odd_one_out.mp3"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 3,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "itemsPerTrial": 4,
+    "basis": "shape"
+  },
+  "contentRef": {
+    "contentSetId": "CS-SHAPES-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Demo activity of D71 (first game). Values are placeholders for the specialists (D6); not a clinical setting."
+  }
+}
