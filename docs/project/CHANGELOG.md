@@ -1,5 +1,10 @@
 # Changelog
 
+## Result sync to the backend (2026-12-19, PR #8 from binaa/bk-050-051-sync, Wave A track A3)
+- BK-050: `SupabaseRemoteResultApi` sends the encrypted outbox to `ingest_events` (idempotent by event id, per-event results, backoff, auth errors stop the sync until sign-in, nothing logged); `HttpRpcTransport` on `dart:io` (no new dependency); random device id; `SyncService` (start, resume, new event, offline probe every minute, `syncNow()`, `purgeAll({keepPending})` for BK-044). New RPC `register_device` (D40 shared tablets, revoked devices) with 20 SQL assertions.
+- BK-051: `SyncStatus` stream and a calm `SyncStatusCard` in ar/en (11 ARB keys; Arabic reviewed with Codex CLI on 2026-12-19: 9 confirmed as they are, its two plural proposals not taken because they dropped the Arabic `few` form, 3–10).
+- Without a backend URL and key the app stays local-only [Assumption – pending D7]. Tests: data 62 passed, app 9 new; CI green.
+
 ## Emotions game and "played today" (2026-12-19, PR from binaa/bk-083-emotions)
 - Block chosen by the user with interactive questions (D65): "BK-083 emozioni (Recommended)", six emotions, boy and girl, word → face; BK-064 answers in the same PR.
 - BK-083: `ENG.EMOTION_FACES` on the Choice family (task mode `word_to_face`, `optionsCount` 2–4, `emotionSet`; error code `confused_with`; hint ladder as the odd one out). Each trial shows the emotion word (Arabic in the character's gender, «سعيد / سعيدة») above three faces of the same character. Demo ACT-EMOTION_FACE-0001 (SOC.EMR, 6 questions) in the Social world, new content set CS-EMOTIONS-01. Validator: engine in `ENGINES`, checks of the parameters and of the `emotion_<x>` word keys; 52 validator tests. No instruction voice yet.

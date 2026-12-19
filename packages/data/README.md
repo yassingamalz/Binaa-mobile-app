@@ -39,6 +39,39 @@ Table `outbox` (schema v1): `seq` (autoincrement, order), `event_id` (unique, id
 
 Triggers are hooks the app calls (docs/12 §9.2): `onAppForeground()`, `onConnectivityRestored()`, `onActivityEnded()`, plus a foreground timer at `outbox.nextDueAt()`. Background execution while the app is closed is not relied on.
 
+## Remote: `SupabaseRemoteResultApi` (BK-050)
+
+The production `RemoteResultApi`. It calls two backend RPCs through an `RpcTransport`:
+
+1. `register_device(p_device_id, p_platform, p_app_version, p_kind, p_center)` (migration `20261219300001_register_device.sql`), once per session before the first upload. The device ID is a random UUID v4 kept in the platform key store (`DeviceIdentity`, name `benaa_device_id_v1`); it identifies the installation, not a person. The center comes from the caller's membership; `kind` defaults to `center_tablet` for staff and `home` for guardians. A colleague on a shared tablet gets `shared` (D40); a revoked device gets `revoked` and nothing is uploaded.
+2. `ingest_events(p_device_id, p_events, p_pending_after)` with `p_events = [ResultEvent.toJson(), …]` (at most `SyncWorker.batchSize`).
+
+| Reply | Result |
+| --- | --- |
+| `accepted`, `duplicate` | stored → `sent` (resends are safe, NFR-OFF-04) |
+| `rejected` + reason | `rejected` (kept, not retried); `app_update_required` stays queued |
+| `rejected` + `unknown_device` | registers again and resends those events once; still unknown → retryable |
+| other status / missing | retryable (backoff) |
+| 401 | refreshes the session once (`SessionTokens.refresh`) and retries; then `auth` |
+| 403, no session, revoked device | `auth`: the sync stops until sign-in |
+| 408, 429, 5xx, malformed reply | `server` |
+| other 4xx | `unknown` |
+| no reply | `offline` / `timeout` |
+
+`HttpRpcTransport` posts to `<url>/rest/v1/rpc/<function>` with `apikey` and `Authorization: Bearer <access token>`, over `dart:io` (no extra package). URL and anon key come from the app's build configuration (`BENAA_BACKEND_URL`, `BENAA_BACKEND_ANON_KEY`); none is in the repository. Nothing is logged; exceptions carry a category only.
+
+## Sync service and status: `SyncService` (BK-050 triggers, BK-051)
+
+Wraps the worker for the app:
+
+- **Triggers:** `start()` (app start), `onAppForeground()` (resume), a new event in the outbox (after 3 s), the backoff due time, a probe every minute while offline (no connectivity plugin), a check every 5 minutes while results wait, `onConnectivityRestored()`, `syncNow()` (manual, ignores backoff). `onAppBackground()` stops the timers.
+- **Auth:** an `auth` failure stops every automatic try (`SyncPhase.waitingForSignIn`) until `onSignedIn()` or a successful `syncNow()`.
+- **Status:** `status` is a stream of `SyncStatus` (phase, pending, rejected, last sent time, last error category): counts and times only.
+- **No backend:** without a remote the phase is `localOnly`; nothing is sent.
+- **Sign-out purge (FR-ID-10, NFR-OFF-10):** `purgeAll({keepPending})` waits for a running upload, deletes the outbox rows (with `keepPending: true` only sent and rejected rows, for a shared center tablet, D40) and resets the device check. Warn first when `current.pending > 0` and offer `syncNow()`.
+
+Test doubles in `package:benaa_data/testing.dart`: `FakeIngestRpc` (both RPCs in memory: registered devices, idempotent store, expired tokens, lost replies, HTTP failures), `FakeSessionTokens`, `inMemoryDatabase()`.
+
 ## Encryption
 
 - `EncryptedDatabaseOpener` opens the file in a background isolate and applies a raw 256-bit key with `PRAGMA key = "x'…'"` (SQLCipher syntax, also accepted by SQLite3MultipleCiphers) before any other statement. It then checks that the loaded library is a cipher build (`PRAGMA cipher_version` / `PRAGMA cipher`) and that the key opens the file. **It fails closed**: on a plain SQLite build it throws `EncryptionUnavailableException` and nothing is written.

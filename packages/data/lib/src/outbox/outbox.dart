@@ -244,6 +244,57 @@ class Outbox implements OutboxResultStore {
         .go();
   }
 
+  /// When the server last confirmed an event (latest `sent_at`), or null
+  /// if no sent row is kept (none yet, or purged after the retention
+  /// window). Sync status for BK-051.
+  Future<DateTime?> lastSentAt() async {
+    final m = _t.sentAtMs.max();
+    final q = _db.selectOnly(_t)
+      ..addColumns([m])
+      ..where(_t.status.equals(OutboxStatus.sent.wire));
+    final ms = (await q.getSingle()).read(m);
+    return ms == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true);
+  }
+
+  /// Makes pending rows whose last failure was [category] due now (e.g.
+  /// `offline` when the network may be back), so a retry does not wait for
+  /// a long backoff. Attempts are kept. Returns the number of rows.
+  Future<int> makeDueNow(String category) =>
+      (_db.update(_t)..where(
+            (r) =>
+                r.status.equals(OutboxStatus.pending.wire) &
+                r.lastError.equals(sanitizeCode(category)) &
+                r.nextAttemptAtMs.isNotNull(),
+          ))
+          .write(const OutboxEventsCompanion(nextAttemptAtMs: Value(null)));
+
+  /// Emits after every write to the outbox ([inserts] only: after new
+  /// events only). For the sync status and the "new event" trigger.
+  Stream<void> changes({bool inserts = false}) => _db
+      .tableUpdates(
+        TableUpdateQuery.onTable(
+          _t,
+          limitUpdateKind: inserts ? UpdateKind.insert : null,
+        ),
+      )
+      .map((_) {});
+
+  /// Deletes every row of the outbox, pending ones included (sign-out
+  /// purge, FR-ID-10, NFR-OFF-10). With [keepPending] only sent and
+  /// rejected rows go (e.g. a shared center tablet, D40, where a colleague
+  /// may still upload the queue). Returns the number of deleted rows.
+  ///
+  /// The caller warns the user first when pending rows exist (FR-ID-10).
+  Future<int> purgeAll({bool keepPending = false}) {
+    final q = _db.delete(_t);
+    if (keepPending) {
+      q.where((r) => r.status.equals(OutboxStatus.pending.wire).not());
+    }
+    return q.go();
+  }
+
   /// Keeps only `[a-z0-9_]`, max 40 characters, so no message text, ID or
   /// payload can end up in the error column.
   static String sanitizeCode(String code) {

@@ -3,9 +3,14 @@
 library;
 
 import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:drift/native.dart';
+
+import 'src/db/local_database.dart';
 
 import 'src/db/opener.dart';
 import 'src/sync/remote_result_api.dart';
+import 'src/sync/rpc_transport.dart';
+import 'src/sync/supabase_remote_result_api.dart';
 
 /// In-memory [RemoteResultApi] that behaves like `ingest_events`: stores
 /// each `eventId` once and reports known IDs as stored (duplicate).
@@ -79,6 +84,9 @@ class FakeRemoteResultApi implements RemoteResultApi {
   }
 }
 
+/// An unencrypted in-memory database (tests only).
+LocalDatabase inMemoryDatabase() => LocalDatabase(NativeDatabase.memory());
+
 /// [KeyStore] kept in memory (tests).
 class MemoryKeyStore implements KeyStore {
   final Map<String, String> values = {};
@@ -88,4 +96,144 @@ class MemoryKeyStore implements KeyStore {
 
   @override
   Future<void> write(String name, String value) async => values[name] = value;
+}
+
+/// [SessionTokens] with a settable token (tests).
+class FakeSessionTokens implements SessionTokens {
+  FakeSessionTokens({this.token = 'token-1', this.refreshTo});
+
+  /// Current token; null = signed out.
+  String? token;
+
+  /// Token returned by [refresh] (null = refresh fails, sign-in needed).
+  String? refreshTo;
+
+  /// Number of [refresh] calls.
+  int refreshes = 0;
+
+  @override
+  Future<String?> accessToken() async => token;
+
+  @override
+  Future<String?> refresh() async {
+    refreshes++;
+    token = refreshTo;
+    return token;
+  }
+}
+
+/// A recorded RPC call (tests).
+final class RecordedRpcCall {
+  const RecordedRpcCall(this.function, this.params, this.accessToken);
+
+  final String function;
+  final Map<String, Object?> params;
+  final String accessToken;
+}
+
+/// In-memory stand-in of the Supabase RPCs `register_device` and
+/// `ingest_events` (tests): registered devices, events stored once by
+/// `eventId`, expired tokens, lost replies and HTTP failures.
+class FakeIngestRpc implements RpcTransport {
+  /// Every call in order.
+  final List<RecordedRpcCall> calls = [];
+
+  /// Registered device IDs.
+  final Set<String> devices = {};
+
+  /// Devices answered `revoked` by `register_device`.
+  final Set<String> revokedDevices = {};
+
+  /// Stored events by `eventId` (each once).
+  final Map<String, Map<String, Object?>> stored = {};
+
+  /// Tokens the server accepts (others get 401).
+  final Set<String> validTokens = {'token-1'};
+
+  /// When set, every call fails without a reply.
+  RpcFailure? failWith;
+
+  /// When set, every call gets this HTTP status and an error body.
+  int? statusOverride;
+
+  /// When true, the next `ingest_events` stores the batch and then the
+  /// reply is lost (timeout).
+  bool loseNextReply = false;
+
+  /// Reason code for events the server refuses (null = accept).
+  String? Function(Map<String, Object?> event)? rejectWhen;
+
+  int get ingestCalls =>
+      calls.where((c) => c.function == 'ingest_events').length;
+
+  int get registerCalls =>
+      calls.where((c) => c.function == 'register_device').length;
+
+  @override
+  Future<RpcResponse> call(
+    String function,
+    Map<String, Object?> params, {
+    required String accessToken,
+  }) async {
+    calls.add(RecordedRpcCall(function, params, accessToken));
+    final fail = failWith;
+    if (fail != null) throw RpcTransportException(fail);
+    final status = statusOverride;
+    if (status != null) {
+      return RpcResponse(status, const {'message': 'fake error'});
+    }
+    if (!validTokens.contains(accessToken)) {
+      return const RpcResponse(401, {'code': 'PGRST301'});
+    }
+    switch (function) {
+      case 'register_device':
+        final id = params['p_device_id']! as String;
+        if (revokedDevices.contains(id)) {
+          return RpcResponse(200, {'deviceId': id, 'status': 'revoked'});
+        }
+        final known = devices.add(id) ? 'registered' : 'updated';
+        return RpcResponse(200, {'deviceId': id, 'status': known});
+      case 'ingest_events':
+        final device = params['p_device_id']! as String;
+        final events = (params['p_events']! as List)
+            .cast<Map<String, Object?>>();
+        final results = <Map<String, Object?>>[];
+        var acc = 0, dup = 0, rej = 0;
+        for (final e in events) {
+          final id = e['eventId']! as String;
+          if (stored.containsKey(id)) {
+            dup++;
+            results.add({'eventId': id, 'status': 'duplicate'});
+            continue;
+          }
+          final reason = !devices.contains(device)
+              ? 'unknown_device'
+              : rejectWhen?.call(e);
+          if (reason != null) {
+            rej++;
+            results.add({
+              'eventId': id,
+              'status': 'rejected',
+              'reason': reason,
+            });
+            continue;
+          }
+          stored[id] = e;
+          acc++;
+          results.add({'eventId': id, 'status': 'accepted'});
+        }
+        if (loseNextReply) {
+          loseNextReply = false;
+          throw const RpcTransportException(RpcFailure.timeout);
+        }
+        return RpcResponse(200, {
+          'accepted': acc,
+          'duplicate': dup,
+          'rejected': rej,
+          'results': results,
+        });
+      default:
+        return const RpcResponse(404, {'code': 'PGRST202'});
+    }
+  }
 }
