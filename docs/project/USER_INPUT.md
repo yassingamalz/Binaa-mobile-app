@@ -165,3 +165,9 @@ Written into: BK-045–048, CHANGELOG.
 Interpretation: Claude merges every open PR once its CI is green, without asking per PR; the user gives visual approvals only at the final test of the application, so items stay `Awaiting visual approval (final test)` and Claude does not ask for approval of each screen in between.
 Written into: PLAN.md (how we work), CLAUDE.md section 6.
 
+## 2026-12-19 – D77 and D78 (interactive questions, D65)
+> Answers: D77 "Muta ora, streaming dopo (Recommended)" · D78 "Configurabile per centro"
+
+Interpretation: the dashboard preview stays silent until the backend exists (D7), then streams audio from storage; the "new home results" window becomes a center setting (BK-116).
+Written into: D77, D78, BK-116.
+

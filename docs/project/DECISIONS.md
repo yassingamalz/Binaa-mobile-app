@@ -767,20 +767,20 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-114, D1, D7 (the hosted Supabase project must also be on PostgreSQL 17, the default for new projects – check when it is created), docs/16 §2
 
 ### D77 – Audio in the dashboard activity preview (BK-069, BK-062)
-- Status: Open
+- Status: Decided
 - Question: The W05/W10 preview runs the real engine without sound. Bundle the activity audio into the dashboard as well?
 - Options: A) Silent preview (today; smaller web app)  B) Bundle the audio (preview like the child hears it; larger download)  C) Stream audio from storage once the backend exists (D7)
 - Claude recommendation [Suggestion]: C, with A until D7.
-- User decision:
-- Date decided:
+- User decision: "Muta ora, streaming dopo (Recommended)" – option C (silent until D7, then audio streamed from storage)
+- Date decided: 2026-12-19
 - Impact: BK-069, BK-062
 
 ### D78 – What counts as "new home results" in the specialist home (BK-073)
-- Status: Open
+- Status: Decided
 - Question: The W01 ready-for-review list flags children with new home results. Count new sessions since the specialist's last "mark reviewed", or since a fixed period?
 - Options: A) Since the last review mark (built this way)  B) Last 7 days  C) Both, configurable per center
 - Claude recommendation [Suggestion]: A.
-- User decision:
-- Date decided:
+- User decision: "Configurabile per centro" – option C; new item BK-116
+- Date decided: 2026-12-19
 - Impact: BK-073
 

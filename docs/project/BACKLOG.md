@@ -821,7 +821,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E10 – Results, monitoring and control
 
 ### BK-071 – Results aggregation per skill
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Done – PR #11 (2026-12-19); goal criteria format [Assumption – pending D6]
 - Visual: no
 - Labels: phase:4, type:feature, area:backend, scope:mvp
 - Story: As a specialist, I want results summarised per skill, goal and context, so that I can read home and center practice without raw logs.
@@ -867,7 +867,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E11 – Parent area
 
 ### BK-075 – Parent home and child switcher (P01)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #11 (2026-12-19)
 - Visual: yes
 - Labels: phase:4, type:feature, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a parent, I want a home screen per child with a short weekly summary, so that I see at a glance what my child did.
@@ -877,7 +877,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-040, BK-050, BK-051
 
 ### BK-076 – Home activities and weekly plan (P02)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #11 (2026-12-19)
 - Visual: yes
 - Labels: phase:4, type:feature, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a parent, I want to see this week's home activities with "how to help" guidance and start child mode from there, so that I can support practice at home.
@@ -887,7 +887,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-075, BK-070
 
 ### BK-077 – Progress and recommendations for parents (P03, P04)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #11 (2026-12-19)
 - Visual: yes
 - Labels: phase:4, type:feature, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a parent, I want to see which activities are done and the summaries and notes my child's specialist released, so that I follow progress without raw scores.
@@ -1383,3 +1383,15 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Manifest complete (origin, licence, aiGenerated, audioOrigin, sha256 matches)
   - [ ] version incremented when an activity or content set changed compared with main
 - Depends on: BK-053, BK-061, D18
+
+### BK-116 – "New home results" window configurable per center (D78)
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As a center admin, I want to choose whether the specialist home counts new home results since the last review or over the last 7 days, so that the ready-for-review list fits how our center works.
+- Acceptance criteria:
+  - [ ] Center setting (W11) with the two options; default "since the last review mark"
+  - [ ] `specialist_home` reads the setting; SQL test for both modes
+  - [ ] Change audited
+- Depends on: BK-073, D78
+
