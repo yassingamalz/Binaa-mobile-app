@@ -9,6 +9,12 @@
 - BK-064: the shapes & colours world now has four cards (ACT-MATCH_OBJECT-0001); its 22 goldens deleted in their own commit and regenerated on Linux; the fit test scrolls each card into view.
 - Validator: the girl-faces test expects the error on both emotion activities. Goldens BK-061_* and BK-064_world_list_* are generated on Linux CI ([update-goldens]).
 
+## Parent area and results aggregation (2026-12-19, PR #11 from binaa/wave-b3-parent, Wave B track B3)
+- BK-071: `skill_summaries` kept by triggers per child, skill, day, context, source and free practice (no total across skills, duplicates ignored, backfill); `v_child_evidence`, `child_skill_results` (assigned specialist only), `goal_criteria_status` / `refresh_goal_criteria` (criteria met → pending review, never closes a goal), `guardian_overview` (D26 C, released items only), `guardian_report_task`. Migration `20261219500001_results_aggregation.sql`, SQL tests 50–51.
+- BK-075 P01 parent home (child switcher, week in plain words, offline cache, sync status card, consent card); the picker's Parent card now opens P01. BK-076 P02 home activities, 7-day marks, "how to help" guidance, off-screen tasks, start child mode. BK-077 P03 progress and P04 notes, only after release, never a diagnosis, no percentages.
+- `ParentRepository` with fake, Supabase [Assumption – pending D7] and device-cache implementations. 58 parent UI strings and 21 guidance texts in Arabic made with Codex CLI (all plural forms checked).
+- D77 and D78 decided by the user; new BK-118. Tests: 22 parent tests, 24 goldens on Linux; CI green.
+
 ## Specialist work in the dashboard (2026-12-19, PR #13 from binaa/wave-b1-specialist, Wave B track B1)
 - BK-073 W01 specialist home with the ready-for-review list (`specialist_home`, `mark_child_reviewed`); BK-068 W04 plan and goals with versions and conflict refusal (`save_plan_with_goals`); BK-069 W05 library of published versions with a live engine preview (silent, D77); BK-070 W06 assign and configure, pause, replace, end, free practice; BK-049 assessments, observations, staff-only suggestions; BK-074 releases to parents and audited control actions; BK-062 W10 content review with checklist A–G (+H for AI content), admin-only publish.
 - The dashboard bundles a copy of `content/` without audio (`tool/bundle_content.py`, a test checks it matches).
@@ -116,7 +122,6 @@
 - Session branch brought to 3adb8ac (fast-forward). Screen sheets app vs reference in design/explorations/2026-12-08_screen_sheets/ (goldens, no new render).
 - Review page «Binaa – screens and pictures to generate» with tick boxes: AR-010/011 prompts updated to the portrait family; AR-018 – AR-027 proposed (girl character, boy/girl screen, empty coming-soon sign, C03–C09 references); AR-012, AR-007, AR-008, AR-009 proposed to close.
 - User answers (interactive questions): BK-100, BK-102, BK-105, BK-106, BK-107 approved on the phone (Done); BK-111 checked with the BK-099 APK; D60 scope decided (later, before store → BK-112); D66 decided (C: cards now, profile later).
-
 
 ## BK-111 – Same sizes on every phone (D61 C) – 2026-12-08
 - New `FixedSizes` (common/entry_header.dart): text, buttons, logo and back button on the welcome, picker, coming-soon and rotate screens keep the sizes of a 393-dp phone on every phone; narrower phones get a little less; tablets one ×1.5 set (user choice; first version ×1.25).
