@@ -1,0 +1,83 @@
+# Regenerates golden files on Linux with the pinned Flutter version, so they
+# match the CI "Test" step (user choice 2026-12-19: Linux CI is the reference
+# for goldens; Windows renders differ by a few pixels).
+#
+# Runs on a push to a branch other than main whose last commit message
+# contains [update-goldens], or by hand (Actions → Update goldens → Run).
+# Only the test files given in `tests` are regenerated (default: every test
+# file whose golden PNGs are missing), and the PNGs are committed back to the
+# same branch. A commit made with GITHUB_TOKEN does not start CI again: push
+# any later commit (or re-run CI) to check the branch.
+name: Update goldens
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+    inputs:
+      tests:
+        description: "Test files in apps/benaa_app, space separated (empty = tests with missing goldens)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: goldens-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  goldens:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[update-goldens]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Same version as ci.yml.
+          flutter-version: 3.50.2
+          cache: true
+
+      - name: Bootstrap
+        run: |
+          dart pub global activate melos '^8.10.0'
+          melos bootstrap
+
+      - name: Pick the test files
+        id: pick
+        working-directory: apps/benaa_app
+        env:
+          TESTS: ${{ github.event.inputs.tests }}
+        run: |
+          if [ -n "$TESTS" ]; then
+            echo "files=$TESTS" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Test files that reference a golden PNG that does not exist yet.
+          files=""
+          for f in test/*_test.dart; do
+            grep -q matchesGoldenFile "$f" || continue
+            if ! flutter test "$f" >/dev/null 2>&1; then
+              if flutter test "$f" 2>&1 | grep -q "non-existent file"; then
+                files="$files $f"
+              fi
+            fi
+          done
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+
+      - name: Regenerate
+        if: steps.pick.outputs.files != ''
+        working-directory: apps/benaa_app
+        run: flutter test --update-goldens ${{ steps.pick.outputs.files }}
+
+      - name: Commit the goldens
+        if: steps.pick.outputs.files != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- 'apps/benaa_app/test/goldens/*.png'
+          if git diff --cached --quiet; then
+            echo "No golden changes."
+          else
+            git commit -m "goldens: regenerate on Linux (Flutter 3.50.2)"
+            git push
+          fi
