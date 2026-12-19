@@ -1,5 +1,12 @@
 # Changelog
 
+## Specialist and admin dashboard (2026-12-19, PR #10 from binaa/bk-045-048-dashboard, Wave A track A2)
+- New app `apps/dashboard` (Flutter Web, D2): Arabic RTL default and English, web and tablet landscape; 198 `dash*` ARB keys; design-system tokens only. Demo backend with fictional `example.test` accounts in dev/staging; `SupabaseDashboardBackend` from dart-define only, [Unverified] until D7.
+- BK-045 sign-in, password reset, role-based menu (D22), route guards, session expiry 30 min idle / 12 h [Assumption], W11 account settings. BK-046 W08 accounts and invitations (single use, 72 h, token hash only, audited; e-mail sending pending D7). BK-047 W09 children, guardians, specialist assignment, consent overview, deactivation, deletion request, center settings. BK-048 W02 assigned children and W03 profile (overview, developmental profile, comfort settings, accommodations), audited access, admin purpose prompt (D32, D41).
+- Migration `20261219200000_dashboard_accounts.sql` with SQL tests 20–22; `update-goldens.yml` covers the dashboard; `supabase_flutter` allowed.
+- Tests: 34 dashboard tests, 24 goldens generated on Linux, `flutter build web` OK; CI green. No Codex needed (no new images, MSA labels only).
+- Later: Arabic free-text notes need their own text direction in the English view.
+
 ## Emotions game and "played today" (2026-12-19, PR from binaa/bk-083-emotions)
 - Block chosen by the user with interactive questions (D65): "BK-083 emozioni (Recommended)", six emotions, boy and girl, word → face; BK-064 answers in the same PR.
 - BK-083: `ENG.EMOTION_FACES` on the Choice family (task mode `word_to_face`, `optionsCount` 2–4, `emotionSet`; error code `confused_with`; hint ladder as the odd one out). Each trial shows the emotion word (Arabic in the character's gender, «سعيد / سعيدة») above three faces of the same character. Demo ACT-EMOTION_FACE-0001 (SOC.EMR, 6 questions) in the Social world, new content set CS-EMOTIONS-01. Validator: engine in `ENGINES`, checks of the parameters and of the `emotion_<x>` word keys; 52 validator tests. No instruction voice yet.
