@@ -108,7 +108,20 @@ void main() {
       expect(trial.assisted, isTrue);
       expect(trial.independent, isFalse);
       expect(TrialResultPayload.fromJson(trial.toJson()), trial);
+      expect(trial.errorDetail, isNull);
+      expect(trial.toJson().containsKey('errorDetail'), isFalse);
       expect(startedEvent().trialResult, isNull);
+    });
+
+    test('errorDetail (e.g. the emotion chosen) round-trips', () {
+      final json = trialJson();
+      (json['payload']! as Map<String, Object?>)
+        ..['errorType'] = 'confused_with'
+        ..['errorDetail'] = 'sad';
+      final trial = ResultEvent.fromJson(json).trialResult!;
+      expect(trial.errorDetail, 'sad');
+      expect(trial.toJson()['errorDetail'], 'sad');
+      expect(TrialResultPayload.fromJson(trial.toJson()), trial);
     });
 
     test('derives the offset from deviceTimestamp when not given', () {

@@ -161,6 +161,9 @@ Future<void> waitFeedback(WidgetTester tester) async {
     ...tester
         .widgetList<CategorySortPlayArea>(find.byType(CategorySortPlayArea))
         .map((w) => w.props.trial),
+    ...tester
+        .widgetList<EmotionFacesPlayArea>(find.byType(EmotionFacesPlayArea))
+        .map((w) => w.props.trial),
   ]) {
     trial = w;
   }
@@ -168,6 +171,7 @@ Future<void> waitFeedback(WidgetTester tester) async {
     final OddOneOutTrial t => t.oddOptionId,
     final MatchIdenticalTrial t => t.matchOptionId,
     final CategorySortTrial t => t.rightOptionId,
+    final EmotionFacesTrial t => t.answerOptionId,
     _ => throw StateError('no play area on screen'),
   };
   return (

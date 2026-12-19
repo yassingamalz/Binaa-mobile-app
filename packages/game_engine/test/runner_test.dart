@@ -60,7 +60,7 @@ class _Pick extends EnginePreset<_Trial> {
   @override
   TrialResponse evaluate(_Trial trial, String optionId) => optionId == 'right'
       ? const TrialResponse.correct()
-      : const TrialResponse.incorrect('wrong_pick');
+      : TrialResponse.incorrect('wrong_pick', errorDetail: optionId);
   @override
   String answerOf(_Trial trial) => 'right';
   @override
@@ -146,6 +146,24 @@ void main() {
     expect(p.outcome, TrialOutcome.correct);
     expect(p.attempts, 2);
     expect(p.errorType, 'wrong_pick');
+    expect(p.errorDetail, 'left');
+  });
+
+  test('errorDetail follows the last wrong answer and resets per trial', () {
+    final r = runner(activityJson(model: null))..start();
+    r.choose('left');
+    r.continueAfterFeedback();
+    r.choose('up');
+    r.continueAfterFeedback();
+    r.choose('right');
+    final first = TrialResultPayload.fromJson(sink.events.last.payload);
+    expect(first.errorDetail, 'up');
+    r.continueAfterFeedback();
+    r.choose('right');
+    final second = TrialResultPayload.fromJson(sink.events.last.payload);
+    expect(second.errorType, isNull);
+    expect(second.errorDetail, isNull);
+    expect(sink.events.last.payload.containsKey('errorDetail'), isTrue);
   });
 
   test('after the configured attempts the answer is shown (modelled)', () {

@@ -2,10 +2,12 @@
 // "Find the odd one out" engine and the completed screen C06.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:benaa_app/src/choice/child_gender.dart';
 import 'package:benaa_app/src/play/activity_catalog.dart';
 import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -242,16 +244,45 @@ void main() {
     },
   );
 
-  test('every demo activity loads and passes the engine checks', () async {
-    final registry = EngineRegistry();
-    for (final id in demoActivityIds) {
-      final config = ActivityConfig.fromJson(
-        jsonDecode(
-          File('assets/content/shared/activities/$id.json').readAsStringSync(),
+  test('every bundled activity loads and passes the engine checks', () async {
+    // The real path of the app: activityProvider reads the bundle and
+    // resolves the preset through the engine registry (docs/12 §8.4), so
+    // engine, schema, skill, parameter and content checks all run.
+    final container = ProviderContainer(
+      overrides: [
+        contentReaderProvider.overrideWithValue(
+          (path) async => File('$contentAssetRoot$path').readAsStringSync(),
         ),
+      ],
+    );
+    addTearDown(container.dispose);
+    final ids = [
+      for (final f in Directory(
+        '${contentAssetRoot}shared/activities',
+      ).listSync())
+        if (f.path.endsWith('.json'))
+          f.uri.pathSegments.last.replaceAll('.json', ''),
+    ]..sort();
+    expect(ids, containsAll(demoActivityIds));
+    for (final id in ids) {
+      final loaded = await container.read(activityProvider(id).future);
+      expect(loaded.config.activityId.value, id);
+      expect(loaded.preset.engineId, loaded.config.engineId, reason: id);
+      for (final locale in loaded.config.locales) {
+        expect(loaded.strings[locale], isNotNull, reason: '$id $locale');
+      }
+      final trials = loaded.preset.planTrials(
+        loaded.config,
+        loaded.content,
+        Random(1),
       );
-      expect(config.activityId.value, id);
-      expect(registry.engineIds, isEmpty);
+      expect(trials, hasLength(loaded.config.questionCount), reason: id);
+      final first = trials.first;
+      expect(
+        loaded.preset.evaluate(first, loaded.preset.answerOf(first)).correct,
+        isTrue,
+        reason: '$id: the modelled answer of the first trial is right',
+      );
     }
     expect(nextDemoActivity(demoActivityIds.last), demoActivityIds.first);
   });

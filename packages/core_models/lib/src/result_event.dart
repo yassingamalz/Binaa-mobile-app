@@ -464,6 +464,7 @@ final class TrialResultPayload {
     required this.independent,
     this.chosenOptionId,
     this.errorType,
+    this.errorDetail,
   }) {
     check(trialIndex >= 0, _m, 'trialIndex', 'must be >= 0');
     requireNonBlank(itemId, _m, 'itemId');
@@ -496,6 +497,7 @@ final class TrialResultPayload {
       independent: r.boolean('independent'),
       chosenOptionId: r.optString('chosenOptionId'),
       errorType: r.optString('errorType'),
+      errorDetail: r.optString('errorDetail'),
     );
   }
 
@@ -534,6 +536,10 @@ final class TrialResultPayload {
   /// Engine-specific error code (docs/04 section 4).
   final String? errorType;
 
+  /// Optional content detail of [errorType], e.g. the emotion of the face
+  /// chosen for `confused_with`. A content value, never child data.
+  final String? errorDetail;
+
   /// JSON form (payload object).
   Map<String, Object?> toJson() => {
     'trialIndex': trialIndex,
@@ -547,6 +553,7 @@ final class TrialResultPayload {
     'independent': independent,
     'chosenOptionId': chosenOptionId,
     'errorType': errorType,
+    if (errorDetail != null) 'errorDetail': errorDetail,
   };
 
   @override
@@ -562,7 +569,8 @@ final class TrialResultPayload {
       other.assisted == assisted &&
       other.independent == independent &&
       other.chosenOptionId == chosenOptionId &&
-      other.errorType == errorType;
+      other.errorType == errorType &&
+      other.errorDetail == errorDetail;
 
   @override
   int get hashCode => Object.hash(
@@ -577,6 +585,7 @@ final class TrialResultPayload {
     independent,
     chosenOptionId,
     errorType,
+    errorDetail,
   );
 
   @override

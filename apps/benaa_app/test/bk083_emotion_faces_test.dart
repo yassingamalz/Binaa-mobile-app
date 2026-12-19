@@ -271,7 +271,21 @@ void main() {
       expect(r.attempts, 2);
       expect(r.errorType, EmotionFacesPreset.confusedWith);
       expect(r.errorType, 'confused_with');
+      // Which emotion the child chose instead (BK-083 follow-up).
+      expect(r.errorDetail, EmotionFacesPreset.chosenEmotion(t, wrong));
+      expect(r.chosenOptionId, t.answerOptionId);
       await waitFeedback(tester);
+    });
+
+    testWidgets('currentAnswer knows the emotion faces play area', (
+      tester,
+    ) async {
+      setDevice(tester, _device('iphone'), Orientation.landscape);
+      await pumpPlayer(tester, const Locale('ar'), activityId: _activity);
+      final t = _trial(tester);
+      final a = currentAnswer(tester);
+      expect(a.right, t.answerOptionId);
+      expect(a.wrong.toSet(), {for (final d in t.distractors) d.optionId});
     });
 
     testWidgets('the hint button steps the ladder to the answer shown', (

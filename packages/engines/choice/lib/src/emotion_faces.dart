@@ -55,7 +55,8 @@ class EmotionFacesPreset extends EnginePreset<EmotionFacesTrial> {
   static final EngineId id = EngineId('ENG.EMOTION_FACES');
 
   /// Error code when a face with another emotion is chosen (catalog §4.2
-  /// #12); the emotion chosen comes from [chosenEmotion].
+  /// #12); the emotion chosen ([chosenEmotion]) goes into the result as
+  /// `errorDetail`, e.g. `confused_with` + `sad`.
   static const String confusedWith = 'confused_with';
 
   /// Task modes this version plays (catalog: word → face · face → word
@@ -249,7 +250,10 @@ class EmotionFacesPreset extends EnginePreset<EmotionFacesTrial> {
   TrialResponse evaluate(EmotionFacesTrial trial, String optionId) =>
       optionId == trial.answerOptionId
       ? const TrialResponse.correct()
-      : const TrialResponse.incorrect(confusedWith);
+      : TrialResponse.incorrect(
+          confusedWith,
+          errorDetail: chosenEmotion(trial, optionId),
+        );
 
   /// Emotion of the card [optionId] (for "confused with which emotion");
   /// null for an unknown option.
