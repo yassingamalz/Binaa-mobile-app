@@ -19,6 +19,10 @@ abstract class ChildGenderStore {
 
   /// Keeps [gender] as the last choice.
   Future<void> save(ChildGender gender);
+
+  /// Forgets the last choice (child switched or signed out, NFR-SEC-06,
+  /// FR-ID-10).
+  Future<void> clear();
 }
 
 /// Kept in memory only (tests; the default when the app gets no store).
@@ -32,6 +36,9 @@ class MemoryChildGenderStore implements ChildGenderStore {
 
   @override
   Future<void> save(ChildGender gender) async => _value = gender;
+
+  @override
+  Future<void> clear() async => _value = null;
 }
 
 /// Kept in the app's preferences on the device (`shared_preferences`):
@@ -64,6 +71,15 @@ class DeviceChildGenderStore implements ChildGenderStore {
       await _preferences.setString(key, gender.name);
     } on Object {
       // The choice still holds for this session.
+    }
+  }
+
+  @override
+  Future<void> clear() async {
+    try {
+      await _preferences.remove(key);
+    } on Object {
+      // Nothing stored or nothing readable: nothing to forget.
     }
   }
 }

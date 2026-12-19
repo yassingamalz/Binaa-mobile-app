@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../demo/demo_child_profile.dart';
+import '../features/auth/session.dart';
 import 'config/app_config.dart';
 import 'errors/crash_reporter.dart';
 import 'logging/benaa_logger.dart';
@@ -117,8 +118,44 @@ final themeProvider = Provider<ThemeData>(
   (ref) => BenaaTheme.fromTokens(ref.watch(comfortSettingsProvider).tokens),
 );
 
-/// The child shown in child mode. FICTIONAL demo child until sign-in and
-/// roles exist (D22, Phase 2).
-final currentChildProvider = Provider<DemoChildProfile>(
-  (ref) => demoChildProfile,
-);
+/// The FICTIONAL demo child of the demo build (no accounts). Tests
+/// override it with a marker profile.
+final demoChildProvider = Provider<DemoChildProfile>((ref) => demoChildProfile);
+
+/// The child shown in child mode: the child chosen by the signed-in adult
+/// (A04 or S01, D22), otherwise the demo child.
+final currentChildProvider = Provider<DemoChildProfile>((ref) {
+  final active = ref.watch(sessionProvider.select((s) => s.activeChild));
+  return active == null
+      ? ref.watch(demoChildProvider)
+      : childProfileFor(active);
+});
+
+/// Adult preferences of A06 that are not comfort modes (BK-044): sound of
+/// the spoken guidance and animations. Kept in memory for now
+/// **[Assumption – pending BK-066]** (per-child settings that sync).
+@immutable
+class AppPreferences {
+  const AppPreferences({this.soundOn = true, this.animationsOn = true});
+
+  final bool soundOn;
+  final bool animationsOn;
+
+  AppPreferences copyWith({bool? soundOn, bool? animationsOn}) =>
+      AppPreferences(
+        soundOn: soundOn ?? this.soundOn,
+        animationsOn: animationsOn ?? this.animationsOn,
+      );
+}
+
+final appPreferencesProvider =
+    NotifierProvider<AppPreferencesController, AppPreferences>(
+      AppPreferencesController.new,
+    );
+
+class AppPreferencesController extends Notifier<AppPreferences> {
+  @override
+  AppPreferences build() => const AppPreferences();
+
+  void update(AppPreferences preferences) => state = preferences;
+}

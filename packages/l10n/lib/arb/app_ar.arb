@@ -98,11 +98,11 @@
   },
   "adultGateTitle": "للكبار فقط",
   "@adultGateTitle": {
-    "description": "Title of the placeholder adult-gate dialog (D11)."
+    "description": "BK-042 A07: title of the adult gate (D11)."
   },
-  "adultGateBody": "الإعدادات محمية ببوابة الكبار. ستتوفر البوابة في إصدار لاحق.",
+  "adultGateBody": "للمتابعة، اكتب ناتج الجمع.",
   "@adultGateBody": {
-    "description": "Body of the placeholder adult-gate dialog (D11)."
+    "description": "BK-042 A07: instruction of the parental gate (a sum, numbers only, NFR-A11Y-15)."
   },
   "closeAction": "إغلاق",
   "@closeAction": {
@@ -623,5 +623,452 @@
   "activityNameDefault": "لعبة",
   "@activityNameDefault": {
     "description": "BK-064: card title of an activity of any other engine without its own title."
+  },
+  "signInTitle": "تسجيل الدخول",
+  "@signInTitle": {
+    "description": "BK-040 A03: title of the sign-in screen."
+  },
+  "signInSubtitle": "يصلك حسابك بدعوة من مركز بناء.",
+  "@signInSubtitle": {
+    "description": "BK-040 A03: line under the title (no open sign-up, FR-ID-01)."
+  },
+  "emailLabel": "البريد الإلكتروني",
+  "@emailLabel": {
+    "description": "BK-040 A03: e-mail field label."
+  },
+  "passwordLabel": "كلمة المرور",
+  "@passwordLabel": {
+    "description": "BK-040 A03: password field label."
+  },
+  "signInAction": "دخول",
+  "@signInAction": {
+    "description": "BK-040 A03: main button of the sign-in form."
+  },
+  "forgotPasswordAction": "نسيت كلمة المرور؟",
+  "@forgotPasswordAction": {
+    "description": "BK-040 A03: link to password recovery."
+  },
+  "haveInvitationAction": "لديّ دعوة من المركز",
+  "@haveInvitationAction": {
+    "description": "BK-040 A03: link to the invitation form."
+  },
+  "backToSignInAction": "العودة إلى تسجيل الدخول",
+  "@backToSignInAction": {
+    "description": "BK-040 A03: link back from recovery or invitation to sign-in."
+  },
+  "signInErrorCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "@signInErrorCredentials": {
+    "description": "BK-040 A03: non-revealing error for wrong credentials (FR-ID-02)."
+  },
+  "authErrorNetwork": "لا يوجد اتصال بالإنترنت. حاول مرة أخرى.",
+  "@authErrorNetwork": {
+    "description": "BK-040: identity call failed for lack of network."
+  },
+  "authErrorGeneric": "حدث خطأ. حاول مرة أخرى.",
+  "@authErrorGeneric": {
+    "description": "BK-040: any other identity error (no technical text)."
+  },
+  "fieldRequired": "هذا الحقل مطلوب.",
+  "@fieldRequired": {
+    "description": "BK-040 A03: empty required field."
+  },
+  "emailInvalid": "اكتب بريدًا إلكترونيًا صحيحًا.",
+  "@emailInvalid": {
+    "description": "BK-040 A03: e-mail without the @ form."
+  },
+  "recoveryTitle": "استعادة كلمة المرور",
+  "@recoveryTitle": {
+    "description": "BK-040 A03: title of the password recovery form."
+  },
+  "recoveryBody": "اكتب بريدك الإلكتروني وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.",
+  "@recoveryBody": {
+    "description": "BK-040 A03: explanation of password recovery."
+  },
+  "recoverySendAction": "أرسل الرابط",
+  "@recoverySendAction": {
+    "description": "BK-040 A03: button that sends the recovery e-mail."
+  },
+  "recoverySent": "إذا كان هذا البريد مسجّلًا لدى المركز فستصلك رسالة خلال دقائق.",
+  "@recoverySent": {
+    "description": "BK-040 A03: confirmation after the recovery request; never says whether the account exists (FR-ID-02)."
+  },
+  "invitationTitle": "قبول الدعوة",
+  "@invitationTitle": {
+    "description": "BK-040 A03: title of the invitation form."
+  },
+  "invitationBody": "افتح الرابط الذي وصلك من المركز أو اكتب رمز الدعوة، ثم اختر كلمة مرور.",
+  "@invitationBody": {
+    "description": "BK-040 A03: explanation of the invitation form."
+  },
+  "invitationCodeLabel": "رمز الدعوة",
+  "@invitationCodeLabel": {
+    "description": "BK-040 A03: invitation code field label."
+  },
+  "newPasswordLabel": "كلمة مرور جديدة",
+  "@newPasswordLabel": {
+    "description": "BK-040 A03: new password field label."
+  },
+  "confirmPasswordLabel": "أعد كتابة كلمة المرور",
+  "@confirmPasswordLabel": {
+    "description": "BK-040 A03: password confirmation field label."
+  },
+  "invitationAcceptAction": "قبول الدعوة",
+  "@invitationAcceptAction": {
+    "description": "BK-040 A03: button of the invitation form."
+  },
+  "passwordTooShort": "يجب ألا تقل كلمة المرور عن {count} أحرف.",
+  "@passwordTooShort": {
+    "description": "BK-040 A03: new password too short.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين.",
+  "@passwordsDoNotMatch": {
+    "description": "BK-040 A03: password and confirmation differ."
+  },
+  "invitationErrorInvalid": "رمز الدعوة غير صحيح. تواصل مع المركز.",
+  "@invitationErrorInvalid": {
+    "description": "BK-040 A03: unknown invitation (FR-ID-01)."
+  },
+  "invitationErrorUsed": "استُخدمت هذه الدعوة من قبل. سجّل الدخول أو اطلب دعوة جديدة من المركز.",
+  "@invitationErrorUsed": {
+    "description": "BK-040 A03: invitation already used (single use, FR-ID-01)."
+  },
+  "invitationErrorExpired": "انتهت صلاحية هذه الدعوة. اطلب دعوة جديدة من المركز.",
+  "@invitationErrorExpired": {
+    "description": "BK-040 A03: invitation expired (FR-ID-01)."
+  },
+  "invitationErrorEmail": "هذه الدعوة لبريد إلكتروني آخر.",
+  "@invitationErrorEmail": {
+    "description": "BK-040 A03: invitation sent to another e-mail."
+  },
+  "noSignUpNote": "لا يمكن إنشاء حساب إلا بدعوة من المركز.",
+  "@noSignUpNote": {
+    "description": "BK-040 A03: note that there is no open sign-up (FR-ID-01)."
+  },
+  "adminOnlyTitle": "استخدم لوحة التحكم على الويب",
+  "@adminOnlyTitle": {
+    "description": "BK-040 A04: title for an admin-only account in the app (FR-ID-05)."
+  },
+  "adminOnlyBody": "حساب المدير يعمل من لوحة التحكم على الويب. هذا التطبيق للأهل والأخصائيين.",
+  "@adminOnlyBody": {
+    "description": "BK-040 A04: body for an admin-only account (FR-ID-05)."
+  },
+  "signOutAction": "تسجيل الخروج",
+  "@signOutAction": {
+    "description": "BK-040/BK-044: sign-out button."
+  },
+  "childrenTitle": "مَن سيلعب الآن؟",
+  "@childrenTitle": {
+    "description": "BK-040 A04: title of the list of the guardian's linked children (D22)."
+  },
+  "childrenSubtitle": "الأطفال المرتبطون بحسابك",
+  "@childrenSubtitle": {
+    "description": "BK-040 A04: subtitle of the guardian's children list."
+  },
+  "childrenEmpty": "لا يوجد أطفال مرتبطون بحسابك بعد. سيضيفهم المركز.",
+  "@childrenEmpty": {
+    "description": "BK-040 A04: empty list of linked children."
+  },
+  "childNeedsConsent": "يحتاج إلى موافقتك",
+  "@childNeedsConsent": {
+    "description": "BK-041 A04: badge of a child without consent (cannot open child mode)."
+  },
+  "consentTitle": "الموافقة على استخدام البيانات",
+  "@consentTitle": {
+    "description": "BK-041 A05: title of the consent screen."
+  },
+  "consentPlaceholderNotice": "نص مؤقت – بانتظار المراجعة القانونية",
+  "@consentPlaceholderNotice": {
+    "description": "BK-041 A05: notice that the consent text is a placeholder [Assumption – pending D7]."
+  },
+  "consentBody": "يستخدم مركز بناء نتائج لعب طفلك لمتابعة تقدّمه والتخطيط لجلساته. لا تُشارك هذه البيانات مع أي جهة خارج المركز. يمكنك سحب موافقتك في أي وقت من الإعدادات.",
+  "@consentBody": {
+    "description": "BK-041 A05: PLACEHOLDER consent text until the legal check [Assumption – pending D7]. Must be replaced by the approved text."
+  },
+  "consentForChild": "الموافقة الخاصة بـ {name}",
+  "@consentForChild": {
+    "description": "BK-041 A05/A06: heading of one child's consent. name = the child's nickname.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consentAgreeAction": "أوافق",
+  "@consentAgreeAction": {
+    "description": "BK-041 A05: give consent for this child."
+  },
+  "consentLaterAction": "ليس الآن",
+  "@consentLaterAction": {
+    "description": "BK-041 A05: skip this child (child mode stays closed for it)."
+  },
+  "consentVersion": "إصدار النص: {version}",
+  "@consentVersion": {
+    "description": "BK-041 A05/A06: version of the consent text recorded with the consent.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "consentGivenStatus": "تمت الموافقة",
+  "@consentGivenStatus": {
+    "description": "BK-041 A06: status of a child with consent."
+  },
+  "consentMissingStatus": "لا توجد موافقة",
+  "@consentMissingStatus": {
+    "description": "BK-041 A06: status of a child without consent."
+  },
+  "consentWithdrawAction": "سحب الموافقة",
+  "@consentWithdrawAction": {
+    "description": "BK-041 A06: withdraw consent for a child."
+  },
+  "consentWithdrawTitle": "سحب الموافقة؟",
+  "@consentWithdrawTitle": {
+    "description": "BK-041 A06: confirmation title before withdrawing."
+  },
+  "consentWithdrawBody": "لن يُفتح وضع الطفل لـ {name} ولن تُرسل نتائجه حتى توافق من جديد.",
+  "@consentWithdrawBody": {
+    "description": "BK-041 A06: effect of withdrawing [Assumption – pending D7].",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "giveConsentAction": "إعطاء الموافقة",
+  "@giveConsentAction": {
+    "description": "BK-041 A04/A06: open the consent for a child without consent."
+  },
+  "cancelAction": "إلغاء",
+  "@cancelAction": {
+    "description": "Generic cancel button."
+  },
+  "continueAction": "متابعة",
+  "@continueAction": {
+    "description": "Generic continue button."
+  },
+  "adultGateQuestion": "{a} + {b} = ؟",
+  "@adultGateQuestion": {
+    "description": "BK-042 A07: the sum the adult answers (numbers only, no reading needed, NFR-A11Y-15). Western digits (D43).",
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "adultGateAnswerLabel": "الإجابة",
+  "@adultGateAnswerLabel": {
+    "description": "BK-042 A07: screen-reader label of the answer boxes."
+  },
+  "adultGateWrong": "ليست الإجابة الصحيحة. هذا سؤال جديد.",
+  "@adultGateWrong": {
+    "description": "BK-042 A07: wrong answer; a new sum is shown."
+  },
+  "keypadDelete": "مسح",
+  "@keypadDelete": {
+    "description": "BK-042/BK-043: keypad key that removes the last digit (screen-reader label)."
+  },
+  "keypadConfirm": "تأكيد",
+  "@keypadConfirm": {
+    "description": "BK-042/BK-043: keypad confirm key."
+  },
+  "pinGateBody": "أدخل رمز الأخصائي.",
+  "@pinGateBody": {
+    "description": "BK-042/BK-043 A07/S01: PIN prompt."
+  },
+  "pinWrong": "الرمز غير صحيح. المحاولات المتبقية: {count}",
+  "@pinWrong": {
+    "description": "BK-043: wrong PIN (D42: 5 tries).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinLocked": "قُفل الرمز بعد محاولات خاطئة كثيرة. عيّن رمزًا جديدًا.",
+  "@pinLocked": {
+    "description": "BK-043: PIN locked (D42)."
+  },
+  "pinSetTitle": "عيّن رمزك",
+  "@pinSetTitle": {
+    "description": "BK-043 S01/A06: title of the PIN setup."
+  },
+  "pinSetBody": "اختر رمزًا من 4 إلى 8 أرقام لأجهزة المركز اللوحية.",
+  "@pinSetBody": {
+    "description": "BK-043: PIN rule (D42)."
+  },
+  "pinRepeatBody": "أدخل الرمز مرة أخرى.",
+  "@pinRepeatBody": {
+    "description": "BK-043: PIN confirmation step."
+  },
+  "pinMismatch": "الرمزان غير متطابقين. ابدأ من جديد.",
+  "@pinMismatch": {
+    "description": "BK-043: PIN and confirmation differ."
+  },
+  "pinInvalid": "استخدم من 4 إلى 8 أرقام، وليس الرقم نفسه مكررًا.",
+  "@pinInvalid": {
+    "description": "BK-043: PIN not accepted (D42)."
+  },
+  "pinSaved": "حُفظ الرمز.",
+  "@pinSaved": {
+    "description": "BK-043: PIN stored."
+  },
+  "pinResetPasswordBody": "أدخل كلمة مرور حسابك لتعيين رمز جديد.",
+  "@pinResetPasswordBody": {
+    "description": "BK-043: a locked PIN is reset only after the account password (D42)."
+  },
+  "specialistTitle": "دخول الأخصائي",
+  "@specialistTitle": {
+    "description": "BK-043 S01: title of the specialist unlock screen."
+  },
+  "specialistChildrenTitle": "اختر الطفل",
+  "@specialistChildrenTitle": {
+    "description": "BK-043 S01: title of the list of assigned children."
+  },
+  "specialistChildrenSubtitle": "الأطفال المسندون إليك فقط",
+  "@specialistChildrenSubtitle": {
+    "description": "BK-043 S01: subtitle (FR-CS-01)."
+  },
+  "specialistChildrenEmpty": "لا يوجد أطفال مسندون إليك.",
+  "@specialistChildrenEmpty": {
+    "description": "BK-043 S01: empty list."
+  },
+  "lockAction": "قفل",
+  "@lockAction": {
+    "description": "BK-043 S01: locks the tablet (PIN needed again)."
+  },
+  "settingsTitle": "الإعدادات",
+  "@settingsTitle": {
+    "description": "BK-044 A06: title of the settings screen."
+  },
+  "settingsDisplaySection": "العرض والصوت",
+  "@settingsDisplaySection": {
+    "description": "BK-044 A06: section of language, sound and visual modes."
+  },
+  "settingsLanguage": "اللغة",
+  "@settingsLanguage": {
+    "description": "BK-044 A06: language row."
+  },
+  "settingsSound": "الصوت",
+  "@settingsSound": {
+    "description": "BK-044 A06: switch of the spoken guidance."
+  },
+  "settingsSoundHint": "التعليمات المسموعة",
+  "@settingsSoundHint": {
+    "description": "BK-044 A06: hint under the sound switch."
+  },
+  "settingsAnimation": "الحركة",
+  "@settingsAnimation": {
+    "description": "BK-044 A06: switch of animations."
+  },
+  "settingsAnimationHint": "الخلفيات والمؤثرات المتحركة",
+  "@settingsAnimationHint": {
+    "description": "BK-044 A06: hint under the animation switch."
+  },
+  "settingsLowStimulation": "وضع الهدوء",
+  "@settingsLowStimulation": {
+    "description": "BK-044 A06: low-stimulation switch (D33)."
+  },
+  "settingsLowStimulationHint": "ألوان أهدأ وحركة أقل",
+  "@settingsLowStimulationHint": {
+    "description": "BK-044 A06: hint under the low-stimulation switch."
+  },
+  "settingsHighContrast": "تباين عالٍ",
+  "@settingsHighContrast": {
+    "description": "BK-044 A06: high-contrast switch (D33)."
+  },
+  "settingsHighContrastHint": "ألوان أوضح للقراءة",
+  "@settingsHighContrastHint": {
+    "description": "BK-044 A06: hint under the high-contrast switch."
+  },
+  "settingsAccount": "الحساب",
+  "@settingsAccount": {
+    "description": "BK-044 A06: profile section."
+  },
+  "settingsDemoAccount": "نسخة تجريبية – بدون حساب",
+  "@settingsDemoAccount": {
+    "description": "BK-044 A06: profile section in the demo build without accounts."
+  },
+  "roleGuardian": "ولي أمر",
+  "@roleGuardian": {
+    "description": "BK-044 A06: role name of a guardian account."
+  },
+  "roleSpecialist": "أخصائي",
+  "@roleSpecialist": {
+    "description": "BK-044 A06: role name of a specialist account."
+  },
+  "roleAdmin": "مدير",
+  "@roleAdmin": {
+    "description": "BK-044 A06: role name of an admin account."
+  },
+  "settingsConsent": "موافقات الأطفال",
+  "@settingsConsent": {
+    "description": "BK-041 A06: section with consent per child."
+  },
+  "settingsPin": "رمز الأخصائي",
+  "@settingsPin": {
+    "description": "BK-043 A06: section of the specialist PIN."
+  },
+  "settingsChangePin": "تعيين الرمز أو تغييره",
+  "@settingsChangePin": {
+    "description": "BK-043 A06: opens the PIN setup."
+  },
+  "settingsHelp": "المساعدة",
+  "@settingsHelp": {
+    "description": "BK-044 A06: help row."
+  },
+  "settingsHelpBody": "للمساعدة في حسابك أو في الأطفال المرتبطين به، تواصل مع مركز بناء.",
+  "@settingsHelpBody": {
+    "description": "BK-044 A06: help text."
+  },
+  "settingsAbout": "عن التطبيق",
+  "@settingsAbout": {
+    "description": "BK-044 A06: about row."
+  },
+  "settingsAboutBody": "بناء – تطبيق مركز بناء. الإصدار {version}",
+  "@settingsAboutBody": {
+    "description": "BK-044 A06: about text with the app version.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBackToChild": "العودة إلى وضع الطفل",
+  "@settingsBackToChild": {
+    "description": "BK-044 A06: back to child mode when the settings were opened from it."
+  },
+  "leaveChildModeAction": "الخروج من وضع الطفل",
+  "@leaveChildModeAction": {
+    "description": "BK-042 A06: leaves child mode (already behind the adult gate)."
+  },
+  "signOutTitle": "تسجيل الخروج؟",
+  "@signOutTitle": {
+    "description": "BK-044 A06: sign-out confirmation title."
+  },
+  "signOutBody": "ستُحذف بيانات الأطفال المحفوظة على هذا الجهاز.",
+  "@signOutBody": {
+    "description": "BK-044 A06: sign-out purges cached child data (FR-ID-10)."
+  },
+  "signOutUnsentWarning": "هناك نتائج لم تُرسل بعد ({count}). إذا خرجت الآن فستُحذف من هذا الجهاز.",
+  "@signOutUnsentWarning": {
+    "description": "BK-044 A06: warning about unsent results before sign-out (FR-ID-10).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinResetAction": "تعيين رمز جديد",
+  "@pinResetAction": {
+    "description": "BK-043 S01: replace a locked PIN (after the account password, D42)."
   }
 }

@@ -35,10 +35,14 @@ import 'welcome_waves.dart';
 /// are free and use two columns in landscape (texts on the start side,
 /// scene on the other, like BK-032_01).
 class WelcomeScreen extends StatefulWidget {
-  const WelcomeScreen({super.key, this.onGetStarted});
+  const WelcomeScreen({super.key, this.onGetStarted, this.onSignIn});
 
   /// Opens the picker A04 (BK-103). Null: the button says "coming soon".
   final VoidCallback? onGetStarted;
+
+  /// Opens sign-in A03 (BK-040) in builds with accounts. Null (demo
+  /// build): the button says sign-in comes later.
+  final VoidCallback? onSignIn;
 
   static const int pageCount = 3;
 
@@ -90,6 +94,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   }
 
   void _signIn() {
+    final open = widget.onSignIn;
+    if (open != null) return open();
     final l10n = AppLocalizations.of(context);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()

@@ -81,6 +81,29 @@ class JustAudioVoicePrompts implements VoicePrompts {
   }
 }
 
+/// [inner] while [isOn] says so; silent otherwise (sound switch of A06,
+/// BK-044).
+class SwitchableVoicePrompts implements VoicePrompts {
+  SwitchableVoicePrompts(this.inner, {required this.isOn});
+
+  final VoicePrompts inner;
+  final bool Function() isOn;
+
+  @override
+  Future<void> play(String name, Locale locale) =>
+      isOn() ? inner.play(name, locale) : Future<void>.value();
+
+  @override
+  Future<void> playAsset(String assetPath) =>
+      isOn() ? inner.playAsset(assetPath) : Future<void>.value();
+
+  @override
+  Future<void> stop() => inner.stop();
+
+  @override
+  void dispose() => inner.dispose();
+}
+
 /// The voice prompts of the app; silent unless [BenaaApp] gets a player
 /// (the real app does, tests do not).
 final voicePromptsProvider = Provider<VoicePrompts>(

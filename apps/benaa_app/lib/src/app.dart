@@ -115,14 +115,20 @@ class BenaaApp extends StatelessWidget {
         if (crashReporter != null)
           crashReporterProvider.overrideWithValue(crashReporter!),
         if (voicePrompts != null)
-          voicePromptsProvider.overrideWithValue(voicePrompts!),
+          // Sound switch of A06 (BK-044) silences the spoken guidance.
+          voicePromptsProvider.overrideWith(
+            (ref) => SwitchableVoicePrompts(
+              voicePrompts!,
+              isOn: () => ref.read(appPreferencesProvider).soundOn,
+            ),
+          ),
         if (childGenderStore != null)
           childGenderStoreProvider.overrideWithValue(childGenderStore!),
         initialLocaleProvider.overrideWithValue(initialLocale),
         initialComfortSettingsProvider.overrideWithValue(
           ComfortSettings.forMode(themeMode),
         ),
-        currentChildProvider.overrideWithValue(profile),
+        demoChildProvider.overrideWithValue(profile),
         initialLocationProvider.overrideWithValue(location),
       ],
       child: const BenaaRouterApp(),
@@ -154,10 +160,22 @@ class BenaaRouterApp extends ConsumerWidget {
       routerConfig: ref.watch(routerProvider),
       // System bars hidden on every screen (BK-106, D59); the system font
       // size changes the text only a little and never the layout (D58).
-      builder: (context, child) => MediaQuery.withClampedTextScaling(
-        maxScaleFactor: benaaMaxTextScale,
-        child: BenaaFullScreen(child: child ?? const SizedBox.shrink()),
-      ),
+      // Animations off in A06 (BK-044) stop the moving decoration the same
+      // way the system's "remove animations" does.
+      builder: (context, child) {
+        final animationsOn = ref.watch(
+          appPreferencesProvider.select((p) => p.animationsOn),
+        );
+        final framed = MediaQuery.withClampedTextScaling(
+          maxScaleFactor: benaaMaxTextScale,
+          child: BenaaFullScreen(child: child ?? const SizedBox.shrink()),
+        );
+        if (animationsOn) return framed;
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: true),
+          child: framed,
+        );
+      },
     );
   }
 }
