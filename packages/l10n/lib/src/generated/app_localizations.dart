@@ -841,6 +841,12 @@ abstract class AppLocalizations {
   /// **'عوالم أخرى'**
   String get skillWorldOtherWorlds;
 
+  /// BK-064: screen-reader label of the small green check on an activity card of a skill world when the child already finished that activity today (no score, no penalty).
+  ///
+  /// In ar, this message translates to:
+  /// **'لعبتها اليوم'**
+  String get skillWorldPlayedToday;
+
   /// BK-064: card title of an ENG.ODD_ONE_OUT activity that has no title of its own in its content strings.
   ///
   /// In ar, this message translates to:

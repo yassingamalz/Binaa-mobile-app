@@ -509,6 +509,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get skillWorldOtherWorlds => 'عوالم أخرى';
 
   @override
+  String get skillWorldPlayedToday => 'لعبتها اليوم';
+
+  @override
   String get activityNameOddOneOut => 'المختلف';
 
   @override

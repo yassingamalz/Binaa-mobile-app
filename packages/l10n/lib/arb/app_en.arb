@@ -124,6 +124,7 @@
   "skillWorldEmptyTitle": "No games here for now",
   "skillWorldEmptyHint": "{gender, select, female{Pick another world to play in} other{Pick another world to play in}}",
   "skillWorldOtherWorlds": "Other worlds",
+  "skillWorldPlayedToday": "Played today",
   "activityNameOddOneOut": "Odd one out",
   "activityNameMatchIdentical": "Find the same",
   "activityNameCategorySort": "Sort it out",

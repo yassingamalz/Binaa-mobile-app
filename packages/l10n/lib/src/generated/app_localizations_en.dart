@@ -481,6 +481,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skillWorldOtherWorlds => 'Other worlds';
 
   @override
+  String get skillWorldPlayedToday => 'Played today';
+
+  @override
   String get activityNameOddOneOut => 'Odd one out';
 
   @override
