@@ -876,6 +876,1265 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لعبة'**
   String get activityNameDefault;
+
+  /// BK-045 – BK-048 dashboard: browser tab title of the web dashboard.
+  ///
+  /// In ar, this message translates to:
+  /// **'بناء – لوحة المتابعة'**
+  String get dashAppTitle;
+
+  /// BK-045 – BK-048 dashboard: brand name next to the logo in the rail and on the sign-in card.
+  ///
+  /// In ar, this message translates to:
+  /// **'بناء'**
+  String get dashBrandName;
+
+  /// BK-045 – BK-048 dashboard: small line under the brand name.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة المتابعة'**
+  String get dashBrandSubtitle;
+
+  /// BK-045 – BK-048 dashboard: shown by a production build without a backend configuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة المتابعة غير مهيأة بعد. تواصل مع فريق التقنية.'**
+  String get dashNotConfigured;
+
+  /// BK-045 – BK-048 dashboard: rail entry W02 (specialist).
+  ///
+  /// In ar, this message translates to:
+  /// **'أطفالي'**
+  String get dashMenuChildren;
+
+  /// BK-045 – BK-048 dashboard: rail entry W08 (admin).
+  ///
+  /// In ar, this message translates to:
+  /// **'المستخدمون'**
+  String get dashMenuUsers;
+
+  /// BK-045 – BK-048 dashboard: rail entry W09 (admin).
+  ///
+  /// In ar, this message translates to:
+  /// **'الأطفال والأسر'**
+  String get dashMenuChildrenAdmin;
+
+  /// BK-045 – BK-048 dashboard: rail entry W11 (all staff).
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get dashMenuSettings;
+
+  /// BK-045 – BK-048 dashboard: top bar button.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get dashSignOut;
+
+  /// BK-045 – BK-048 dashboard: language switch button: shows the OTHER language.
+  ///
+  /// In ar, this message translates to:
+  /// **'English'**
+  String get dashSwitchLanguage;
+
+  /// BK-045 – BK-048 dashboard: tooltip of the language switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير اللغة'**
+  String get dashSwitchLanguageTooltip;
+
+  /// BK-045 – BK-048 dashboard: top bar badge in demo mode (fictional data).
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة تجريبية'**
+  String get dashDemoBadge;
+
+  /// BK-045 – BK-048 dashboard: hint on the sign-in page in demo mode.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع العرض التجريبي ببيانات خيالية. الحسابات: {admin} (إدارة)، {specialist} (أخصائي)، {lead} (إدارة وأخصائي). كلمة المرور: {password}'**
+  String dashDemoAccounts(
+    String admin,
+    String specialist,
+    String lead,
+    String password,
+  );
+
+  /// BK-045 – BK-048 dashboard: retry button of an error state.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get dashRetry;
+
+  /// BK-045 – BK-048 dashboard: dialog button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء'**
+  String get dashCancel;
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get dashSave;
+
+  /// BK-045 – BK-048 dashboard: short confirmation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ.'**
+  String get dashSaved;
+
+  /// BK-045 – BK-048 dashboard: dialog button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get dashClose;
+
+  /// BK-045 – BK-048 dashboard: button that opens the child profile after choosing a purpose.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح'**
+  String get dashOpen;
+
+  /// BK-045 – BK-048 dashboard: value of an empty field.
+  ///
+  /// In ar, this message translates to:
+  /// **'غير محدد'**
+  String get dashNotSet;
+
+  /// BK-045 – BK-048 dashboard: value of a date that never happened (no activity, no sync).
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد بعد'**
+  String get dashNever;
+
+  /// BK-045 – BK-048 dashboard: marks the signed-in user in the accounts list.
+  ///
+  /// In ar, this message translates to:
+  /// **'(أنت)'**
+  String get dashYou;
+
+  /// BK-045 – BK-048 dashboard: date a guardian was linked or a specialist assigned.
+  ///
+  /// In ar, this message translates to:
+  /// **'منذ {date}'**
+  String dashSince(String date);
+
+  /// BK-045 – BK-048 dashboard: tooltip of the back button.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get dashBackToList;
+
+  /// BK-045 – BK-048 dashboard: search field hint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث بالاسم'**
+  String get dashSearchHint;
+
+  /// BK-045 – BK-048 dashboard: search without results.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نتائج.'**
+  String get dashNoMatch;
+
+  /// BK-045 – BK-048 dashboard: non-revealing sign-in error (FR-ID-02).
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني أو كلمة المرور غير صحيحة.'**
+  String get dashErrorInvalidCredentials;
+
+  /// BK-045 – BK-048 dashboard: sign-in of a guardian-only account.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحساب لا يملك صلاحية لوحة المتابعة. يستخدم أولياء الأمور تطبيق بناء.'**
+  String get dashErrorNotStaff;
+
+  /// BK-045 – BK-048 dashboard: sign-in of a deactivated account (FR-AD-01).
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إيقاف هذا الحساب. تواصل مع إدارة المركز.'**
+  String get dashErrorDeactivated;
+
+  /// BK-045 – BK-048 dashboard: permission error.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تملك صلاحية لهذا الإجراء.'**
+  String get dashErrorNotAllowed;
+
+  /// BK-045 – BK-048 dashboard: error.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم العثور على العنصر.'**
+  String get dashErrorNotFound;
+
+  /// BK-045 – BK-048 dashboard: unknown invitation token.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط الدعوة غير صالح.'**
+  String get dashErrorInvitationNotFound;
+
+  /// BK-045 – BK-048 dashboard: single-use invitation (FR-ID-01).
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استخدام رابط الدعوة من قبل.'**
+  String get dashErrorInvitationUsed;
+
+  /// BK-045 – BK-048 dashboard: expired or cancelled invitation (FR-ID-01).
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت صلاحية رابط الدعوة. اطلب دعوة جديدة من إدارة المركز.'**
+  String get dashErrorInvitationExpired;
+
+  /// BK-045 – BK-048 dashboard: invitation e-mail mismatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'استخدم البريد الإلكتروني الذي أُرسلت إليه الدعوة.'**
+  String get dashErrorInvitationEmail;
+
+  /// BK-045 – BK-048 dashboard: self-protection of the admin.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكنك إيقاف حسابك أو إزالة دور الإدارة عن نفسك.'**
+  String get dashErrorCannotChangeSelf;
+
+  /// BK-045 – BK-048 dashboard: validation error.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى مراجعة البيانات المدخلة.'**
+  String get dashErrorInvalidInput;
+
+  /// BK-045 – BK-048 dashboard: network error.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.'**
+  String get dashErrorNetwork;
+
+  /// BK-045 – BK-048 dashboard: unexpected error.
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ غير متوقع. حاول مرة أخرى.'**
+  String get dashErrorUnknown;
+
+  /// BK-045 – BK-048 dashboard: form validation.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب.'**
+  String get dashFieldRequired;
+
+  /// BK-045 – BK-048 dashboard: form validation.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل بريداً إلكترونياً صحيحاً.'**
+  String get dashEmailInvalid;
+
+  /// BK-045 – BK-048 dashboard: sign-in title.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل دخول فريق المركز'**
+  String get dashSignInTitle;
+
+  /// BK-045 – BK-048 dashboard: sign-in subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'للأخصائيين وإدارة المركز'**
+  String get dashSignInSubtitle;
+
+  /// BK-045 – BK-048 dashboard: field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني'**
+  String get dashEmailLabel;
+
+  /// BK-045 – BK-048 dashboard: field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get dashPasswordLabel;
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get dashSignInButton;
+
+  /// BK-045 – BK-048 dashboard: password recovery link (FR-ID-02).
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيت كلمة المرور؟'**
+  String get dashForgotPassword;
+
+  /// BK-045 – BK-048 dashboard: non-revealing recovery message.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا كان هذا البريد مسجلاً، فستصلك رسالة لإعادة تعيين كلمة المرور.'**
+  String get dashResetSent;
+
+  /// BK-045 – BK-048 dashboard: staff session expiry (NFR-SEC-11).
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت جلستك بعد فترة من عدم النشاط. سجّل الدخول من جديد.'**
+  String get dashSessionExpired;
+
+  /// BK-045 – BK-048 dashboard: title of the invitation page.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول الدعوة'**
+  String get dashInviteTitle;
+
+  /// BK-045 – BK-048 dashboard: intro of the invitation page.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشئ حسابك في بناء باستخدام البريد الإلكتروني الذي وصلته الدعوة.'**
+  String get dashInviteIntro;
+
+  /// BK-045 – BK-048 dashboard: field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم المعروض'**
+  String get dashNameLabel;
+
+  /// BK-045 – BK-048 dashboard: field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة مرور جديدة (8 أحرف على الأقل)'**
+  String get dashNewPasswordLabel;
+
+  /// BK-045 – BK-048 dashboard: validation.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور قصيرة جداً.'**
+  String get dashPasswordTooShort;
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء الحساب'**
+  String get dashInviteAccept;
+
+  /// BK-045 – BK-048 dashboard: after a guardian accepts an invitation in the browser.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إنشاء حسابك. يستخدم أولياء الأمور تطبيق بناء على الهاتف أو الجهاز اللوحي.'**
+  String get dashInviteGuardianDone;
+
+  /// BK-045 – BK-048 dashboard: role label (fixed role).
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة'**
+  String get dashRoleAdmin;
+
+  /// BK-045 – BK-048 dashboard: role label (fixed role).
+  ///
+  /// In ar, this message translates to:
+  /// **'أخصائي'**
+  String get dashRoleSpecialist;
+
+  /// BK-045 – BK-048 dashboard: role label (fixed role).
+  ///
+  /// In ar, this message translates to:
+  /// **'ولي أمر'**
+  String get dashRoleGuardian;
+
+  /// BK-045 – BK-048 dashboard: note on W08 (FR-ID-03, D22: no role editor).
+  ///
+  /// In ar, this message translates to:
+  /// **'الأدوار ثابتة: إدارة، أخصائي، ولي أمر. ملف الطفل لا يحتاج إلى تسجيل دخول.'**
+  String get dashRolesFixedNote;
+
+  /// BK-045 – BK-048 dashboard: W08 title.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستخدمون والدعوات'**
+  String get dashUsersTitle;
+
+  /// BK-045 – BK-048 dashboard: W08 button.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعوة شخص'**
+  String get dashInviteButton;
+
+  /// BK-045 – BK-048 dashboard: W08 section.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحسابات'**
+  String get dashAccountsSection;
+
+  /// BK-045 – BK-048 dashboard: W08 section.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدعوات'**
+  String get dashInvitationsSection;
+
+  /// BK-045 – BK-048 dashboard: account status.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get dashStatusActive;
+
+  /// BK-045 – BK-048 dashboard: account status.
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوف'**
+  String get dashStatusDeactivated;
+
+  /// BK-045 – BK-048 dashboard: tooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير الأدوار'**
+  String get dashEditRoles;
+
+  /// BK-045 – BK-048 dashboard: tooltip and button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف الحساب'**
+  String get dashDeactivate;
+
+  /// BK-045 – BK-048 dashboard: confirmation title.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف حساب {name}؟'**
+  String dashDeactivateConfirmTitle(String name);
+
+  /// BK-045 – BK-048 dashboard: confirmation body.
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يتمكن هذا الحساب من الدخول، ويبقى سجله محفوظاً. يمكن إعادة تفعيله بمنحه دوراً من جديد.'**
+  String get dashDeactivateConfirmBody;
+
+  /// BK-045 – BK-048 dashboard: roles dialog title.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدوار {name}'**
+  String dashRolesDialogTitle(String name);
+
+  /// BK-045 – BK-048 dashboard: roles dialog validation.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر دوراً واحداً على الأقل. لإزالة كل الأدوار استخدم إيقاف الحساب.'**
+  String get dashRolesAtLeastOne;
+
+  /// BK-045 – BK-048 dashboard: invite dialog title.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعوة إلى بناء'**
+  String get dashInviteDialogTitle;
+
+  /// BK-045 – BK-048 dashboard: label.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور'**
+  String get dashInviteRoleLabel;
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء الدعوة'**
+  String get dashInviteSend;
+
+  /// BK-045 – BK-048 dashboard: dialog title.
+  ///
+  /// In ar, this message translates to:
+  /// **'رابط الدعوة جاهز'**
+  String get dashInviteLinkTitle;
+
+  /// BK-045 – BK-048 dashboard: invitation link dialog (single use, expiry).
+  ///
+  /// In ar, this message translates to:
+  /// **'يعمل الرابط مرة واحدة فقط حتى {date}. أرسله إلى {email}.'**
+  String dashInviteLinkBody(String date, String email);
+
+  /// BK-045 – BK-048 dashboard: note in the invitation link dialog [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'الإرسال التلقائي بالبريد سيتوفر بعد قرار الاستضافة (D7). حتى ذلك الحين انسخ الرابط وأرسله بنفسك.'**
+  String get dashInviteEmailPending;
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الرابط'**
+  String get dashCopyLink;
+
+  /// BK-045 – BK-048 dashboard: confirmation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ الرابط.'**
+  String get dashLinkCopied;
+
+  /// BK-045 – BK-048 dashboard: invitation status.
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار القبول'**
+  String get dashInvitationPending;
+
+  /// BK-045 – BK-048 dashboard: invitation status.
+  ///
+  /// In ar, this message translates to:
+  /// **'منتهية'**
+  String get dashInvitationExpired;
+
+  /// BK-045 – BK-048 dashboard: invitation status.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقبولة'**
+  String get dashInvitationUsed;
+
+  /// BK-045 – BK-048 dashboard: invitation whose e-mail was cleared after use.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعوة مستخدمة'**
+  String get dashInvitationNoEmail;
+
+  /// BK-045 – BK-048 dashboard: invitation expiry.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتهي في {date}'**
+  String dashInvitationExpires(String date);
+
+  /// BK-045 – BK-048 dashboard: confirmation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الدعوة.'**
+  String get dashInvitationCancelled;
+
+  /// BK-045 – BK-048 dashboard: tooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الإرسال برابط جديد'**
+  String get dashResend;
+
+  /// BK-045 – BK-048 dashboard: tooltip.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الدعوة'**
+  String get dashCancelInvitation;
+
+  /// BK-045 – BK-048 dashboard: empty list.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد دعوات.'**
+  String get dashNoInvitations;
+
+  /// BK-045 – BK-048 dashboard: W09 title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأطفال وأولياء الأمور'**
+  String get dashChildrenAdminTitle;
+
+  /// BK-045 – BK-048 dashboard: button and dialog title.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة طفل'**
+  String get dashAddChild;
+
+  /// BK-045 – BK-048 dashboard: child name field (FR-CP-01, data minimisation).
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم التعريف (ليس الاسم الرسمي)'**
+  String get dashChildNameLabel;
+
+  /// BK-045 – BK-048 dashboard: field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة الميلاد'**
+  String get dashBirthYearLabel;
+
+  /// BK-045 – BK-048 dashboard: field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'شهر الميلاد'**
+  String get dashBirthMonthLabel;
+
+  /// BK-045 – BK-048 dashboard: label of month/year of birth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميلاد'**
+  String get dashBirthLabel;
+
+  /// BK-045 – BK-048 dashboard: field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'لغة المحتوى'**
+  String get dashContentLocaleLabel;
+
+  /// BK-045 – BK-048 dashboard: field label (D16).
+  ///
+  /// In ar, this message translates to:
+  /// **'شكل الأرقام'**
+  String get dashNumeralStyleLabel;
+
+  /// BK-045 – BK-048 dashboard: numeral style option (D16).
+  ///
+  /// In ar, this message translates to:
+  /// **'أرقام غربية 1 2 3'**
+  String get dashNumeralsWestern;
+
+  /// BK-045 – BK-048 dashboard: numeral style option (D16).
+  ///
+  /// In ar, this message translates to:
+  /// **'أرقام عربية مشرقية ١ ٢ ٣'**
+  String get dashNumeralsEastern;
+
+  /// BK-045 – BK-048 dashboard: language option.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربية'**
+  String get dashLocaleArabic;
+
+  /// BK-045 – BK-048 dashboard: language option.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإنجليزية'**
+  String get dashLocaleEnglish;
+
+  /// BK-045 – BK-048 dashboard: data minimisation note (NFR-PRIV-02).
+  ///
+  /// In ar, this message translates to:
+  /// **'نحفظ أقل قدر ممكن من البيانات: لا تشخيص ولا اسم رسمي.'**
+  String get dashMinimalFieldsNote;
+
+  /// BK-045 – BK-048 dashboard: W09 empty detail pane.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر طفلاً لعرض التفاصيل.'**
+  String get dashSelectChild;
+
+  /// BK-045 – BK-048 dashboard: W09 empty list.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد أطفال بعد. أضف أول طفل.'**
+  String get dashChildrenEmptyAdmin;
+
+  /// BK-045 – BK-048 dashboard: W09 section.
+  ///
+  /// In ar, this message translates to:
+  /// **'أولياء الأمور'**
+  String get dashGuardiansSection;
+
+  /// BK-045 – BK-048 dashboard: W09 section.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأخصائيون المسؤولون'**
+  String get dashSpecialistsSection;
+
+  /// BK-045 – BK-048 dashboard: W09 section (FR-AD-03).
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقة'**
+  String get dashConsentSection;
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط ولي أمر'**
+  String get dashLinkGuardian;
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إسناد أخصائي'**
+  String get dashAssignSpecialist;
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الربط'**
+  String get dashUnlink;
+
+  /// BK-045 – BK-048 dashboard: unlink confirmation (FR-CP-02).
+  ///
+  /// In ar, this message translates to:
+  /// **'سيفقد {name} الوصول إلى بيانات الطفل عند المزامنة التالية.'**
+  String dashUnlinkBody(String name);
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء الإسناد'**
+  String get dashEndAssignment;
+
+  /// BK-045 – BK-048 dashboard: end assignment confirmation (FR-CP-03).
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يرى {name} هذا الطفل بعد الآن.'**
+  String dashEndAssignmentBody(String name);
+
+  /// BK-045 – BK-048 dashboard: empty section.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد ولي أمر مرتبط.'**
+  String get dashNoGuardians;
+
+  /// BK-045 – BK-048 dashboard: empty section.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُسند أي أخصائي بعد.'**
+  String get dashNoSpecialists;
+
+  /// BK-045 – BK-048 dashboard: dialog title.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر ولي أمر'**
+  String get dashChooseGuardian;
+
+  /// BK-045 – BK-048 dashboard: dialog title.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر أخصائياً'**
+  String get dashChooseSpecialist;
+
+  /// BK-045 – BK-048 dashboard: empty picker.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد حساب متاح. ادعُ الشخص أولاً من صفحة المستخدمين.'**
+  String get dashNoCandidates;
+
+  /// BK-045 – BK-048 dashboard: consent status.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقة مسجلة'**
+  String get dashConsentGiven;
+
+  /// BK-045 – BK-048 dashboard: consent status.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم سحب الموافقة'**
+  String get dashConsentWithdrawn;
+
+  /// BK-045 – BK-048 dashboard: consent status.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد موافقة'**
+  String get dashConsentNone;
+
+  /// BK-045 – BK-048 dashboard: flag on a child without consent (FR-AD-03).
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا موافقة'**
+  String get dashConsentMissingFlag;
+
+  /// BK-045 – BK-048 dashboard: consent text version and date (FR-ID-09).
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخة {version} · {date}'**
+  String dashConsentDetail(String version, String date);
+
+  /// BK-045 – BK-048 dashboard: consent recorded from a paper form.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورقية'**
+  String get dashConsentOnPaper;
+
+  /// BK-045 – BK-048 dashboard: child status.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get dashChildStatusActive;
+
+  /// BK-045 – BK-048 dashboard: child status (FR-CP-11).
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوف'**
+  String get dashChildStatusDeactivated;
+
+  /// BK-045 – BK-048 dashboard: child status.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب حذف'**
+  String get dashChildStatusDeletionPending;
+
+  /// BK-045 – BK-048 dashboard: button to W03.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الملف'**
+  String get dashOpenProfile;
+
+  /// BK-045 – BK-048 dashboard: button (FR-CP-11).
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف ملف الطفل'**
+  String get dashDeactivateChild;
+
+  /// BK-045 – BK-048 dashboard: confirmation (FR-CP-11).
+  ///
+  /// In ar, this message translates to:
+  /// **'سيختفي الطفل من الأجهزة عند المزامنة التالية، ويبقى سجله محفوظاً.'**
+  String get dashDeactivateChildBody;
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة التفعيل'**
+  String get dashReactivateChild;
+
+  /// BK-045 – BK-048 dashboard: button (NFR-PRIV-07).
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب حذف البيانات'**
+  String get dashRequestDeletion;
+
+  /// BK-045 – BK-048 dashboard: confirmation [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'يُسجَّل الطلب ويختفي الطفل من الأجهزة فوراً. يتم الحذف حسب سياسة الاحتفاظ بالبيانات التي ما زالت قيد القرار (D7). لا يمكن التراجع عن الطلب من هنا.'**
+  String get dashRequestDeletionBody;
+
+  /// BK-045 – BK-048 dashboard: label.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة إدارية'**
+  String get dashAdminNote;
+
+  /// BK-045 – BK-048 dashboard: W11 admin section (FR-AD-05).
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات المركز'**
+  String get dashCenterSection;
+
+  /// BK-045 – BK-048 dashboard: field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المركز'**
+  String get dashCenterName;
+
+  /// BK-045 – BK-048 dashboard: field label.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة الافتراضية'**
+  String get dashDefaultLocale;
+
+  /// BK-045 – BK-048 dashboard: field label (D16).
+  ///
+  /// In ar, this message translates to:
+  /// **'شكل الأرقام للأطفال الجدد'**
+  String get dashDefaultNumerals;
+
+  /// BK-045 – BK-048 dashboard: field label (FR-SY-07).
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيه عدم المزامنة بعد (ساعات)'**
+  String get dashUnsyncedThreshold;
+
+  /// BK-045 – BK-048 dashboard: W02 title.
+  ///
+  /// In ar, this message translates to:
+  /// **'أطفالي'**
+  String get dashChildrenTitle;
+
+  /// BK-045 – BK-048 dashboard: W02 subtitle (FR-CP-03).
+  ///
+  /// In ar, this message translates to:
+  /// **'الأطفال المسندون إليك فقط'**
+  String get dashChildrenSubtitle;
+
+  /// BK-045 – BK-048 dashboard: W02 empty state.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد أطفال مسندون إليك بعد.'**
+  String get dashChildrenEmpty;
+
+  /// BK-045 – BK-048 dashboard: W03 tab.
+  ///
+  /// In ar, this message translates to:
+  /// **'نظرة عامة'**
+  String get dashProfileOverviewTab;
+
+  /// BK-045 – BK-048 dashboard: W03 section (FR-CP-10).
+  ///
+  /// In ar, this message translates to:
+  /// **'لمحة سريعة'**
+  String get dashAtAGlance;
+
+  /// BK-045 – BK-048 dashboard: W03 tile.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطة'**
+  String get dashPlanStatus;
+
+  /// BK-045 – BK-048 dashboard: W03 value.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خطة بعد'**
+  String get dashPlanNone;
+
+  /// BK-045 – BK-048 dashboard: plan status.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get dashPlanDraft;
+
+  /// BK-045 – BK-048 dashboard: plan status.
+  ///
+  /// In ar, this message translates to:
+  /// **'نشطة'**
+  String get dashPlanActive;
+
+  /// BK-045 – BK-048 dashboard: plan status.
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلقة'**
+  String get dashPlanClosed;
+
+  /// BK-045 – BK-048 dashboard: W03 tile.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر نشاط'**
+  String get dashLastActivityLabel;
+
+  /// BK-045 – BK-048 dashboard: W03 tile.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مزامنة'**
+  String get dashLastSyncLabel;
+
+  /// BK-045 – BK-048 dashboard: W03 tile.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنزل والمركز'**
+  String get dashContextMix;
+
+  /// BK-045 – BK-048 dashboard: number of play sessions at home and at the center.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنزل {home} · المركز {center}'**
+  String dashContextMixValue(String home, String center);
+
+  /// BK-045 – BK-048 dashboard: W03 section (FR-CP-04).
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف التطوري'**
+  String get dashDevProfile;
+
+  /// BK-045 – BK-048 dashboard: W03 group.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط القوة'**
+  String get dashStrengths;
+
+  /// BK-045 – BK-048 dashboard: W03 group (calm, non-diagnostic wording).
+  ///
+  /// In ar, this message translates to:
+  /// **'نقاط تحتاج إلى دعم'**
+  String get dashDifficulties;
+
+  /// BK-045 – BK-048 dashboard: empty developmental profile (D19).
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مدخلات بعد. يمكن للطفل أن يلعب وأن تكون له خطة من دون تقييم.'**
+  String get dashProfileEmpty;
+
+  /// BK-045 – BK-048 dashboard: button and dialog title.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة مدخل'**
+  String get dashAddEntry;
+
+  /// BK-045 – BK-048 dashboard: label.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get dashEntryKind;
+
+  /// BK-045 – BK-048 dashboard: label.
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارة'**
+  String get dashEntrySkill;
+
+  /// BK-045 – BK-048 dashboard: label.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة (اختيارية)'**
+  String get dashEntryNote;
+
+  /// BK-045 – BK-048 dashboard: author and date of a profile entry (FR-CP-04).
+  ///
+  /// In ar, this message translates to:
+  /// **'{author} · {date}'**
+  String dashEntryBy(String author, String date);
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get dashRemove;
+
+  /// BK-045 – BK-048 dashboard: confirmation.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف المدخل الخاص بالمهارة {skill} من الملف التطوري؟'**
+  String dashRemoveEntryBody(String skill);
+
+  /// BK-045 – BK-048 dashboard: W03 section (FR-CP-09, D33).
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الراحة'**
+  String get dashComfortSection;
+
+  /// BK-045 – BK-048 dashboard: setting.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصوت'**
+  String get dashSound;
+
+  /// BK-045 – BK-048 dashboard: setting.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستوى الصوت'**
+  String get dashVolume;
+
+  /// BK-045 – BK-048 dashboard: setting.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحركة'**
+  String get dashAnimation;
+
+  /// BK-045 – BK-048 dashboard: setting.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع التحفيز المنخفض'**
+  String get dashLowStimulation;
+
+  /// BK-045 – BK-048 dashboard: setting.
+  ///
+  /// In ar, this message translates to:
+  /// **'تباين عالٍ'**
+  String get dashHighContrast;
+
+  /// BK-045 – BK-048 dashboard: W03 section (FR-CP-09, D33).
+  ///
+  /// In ar, this message translates to:
+  /// **'التسهيلات'**
+  String get dashAccommodationsSection;
+
+  /// BK-045 – BK-048 dashboard: setting.
+  ///
+  /// In ar, this message translates to:
+  /// **'النقر بدلاً من السحب'**
+  String get dashTapToPlace;
+
+  /// BK-045 – BK-048 dashboard: setting.
+  ///
+  /// In ar, this message translates to:
+  /// **'كثافة التعزيز'**
+  String get dashReinforcement;
+
+  /// BK-045 – BK-048 dashboard: value placeholder [Assumption – pending D6].
+  ///
+  /// In ar, this message translates to:
+  /// **'تُحدَّد القيم مع المسؤول السريري (D6)'**
+  String get dashPendingClinicalOwner;
+
+  /// BK-045 – BK-048 dashboard: note (FR-MON-09).
+  ///
+  /// In ar, this message translates to:
+  /// **'تصل التغييرات إلى أجهزة الطفل عند المزامنة التالية.'**
+  String get dashSettingsSyncNote;
+
+  /// BK-045 – BK-048 dashboard: badge for admin view.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة فقط'**
+  String get dashReadOnlyBadge;
+
+  /// BK-045 – BK-048 dashboard: admin W03 note (D32, D41).
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض للقراءة فقط. تم تسجيل هذا الاطلاع مع سببه في سجل التدقيق.'**
+  String get dashReadOnlyAdmin;
+
+  /// BK-045 – BK-048 dashboard: W03 purpose page title (D41).
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب الاطلاع على الملف'**
+  String get dashPurposeTitle;
+
+  /// BK-045 – BK-048 dashboard: purpose prompt (D32, D41).
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر سبب الاطلاع. يُسجَّل اطلاع الإدارة على البيانات السريرية مع السبب.'**
+  String get dashPurposeBody;
+
+  /// BK-045 – BK-048 dashboard: purpose (clinical_read_purposes).
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الحالة'**
+  String get dashPurposeCaseReview;
+
+  /// BK-045 – BK-048 dashboard: purpose.
+  ///
+  /// In ar, this message translates to:
+  /// **'غياب الأخصائي'**
+  String get dashPurposeSpecialistAbsence;
+
+  /// BK-045 – BK-048 dashboard: purpose.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب من ولي الأمر'**
+  String get dashPurposeGuardianRequest;
+
+  /// BK-045 – BK-048 dashboard: purpose.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة الجودة'**
+  String get dashPurposeQualityReview;
+
+  /// BK-045 – BK-048 dashboard: purpose.
+  ///
+  /// In ar, this message translates to:
+  /// **'حماية الطفل'**
+  String get dashPurposeSafeguarding;
+
+  /// BK-045 – BK-048 dashboard: purpose.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب يخص حقوق البيانات'**
+  String get dashPurposeDataRights;
+
+  /// BK-045 – BK-048 dashboard: purpose that needs a note.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب آخر'**
+  String get dashPurposeOther;
+
+  /// BK-045 – BK-048 dashboard: label of the note for "other".
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب السبب'**
+  String get dashPurposeNote;
+
+  /// BK-045 – BK-048 dashboard: W11 title.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الحساب'**
+  String get dashSettingsTitle;
+
+  /// BK-045 – BK-048 dashboard: W11 section.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف الشخصي'**
+  String get dashProfileSection;
+
+  /// BK-045 – BK-048 dashboard: W11 label (FR-LC-05).
+  ///
+  /// In ar, this message translates to:
+  /// **'لغة الواجهة'**
+  String get dashLanguageLabel;
+
+  /// BK-045 – BK-048 dashboard: W11 label.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدوارك'**
+  String get dashYourRoles;
+
+  /// BK-045 – BK-048 dashboard: W11 section.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة المرور'**
+  String get dashPasswordSection;
+
+  /// BK-045 – BK-048 dashboard: button.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير كلمة المرور'**
+  String get dashChangePassword;
+
+  /// BK-045 – BK-048 dashboard: confirmation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تغيير كلمة المرور.'**
+  String get dashPasswordChanged;
+
+  /// BK-045 – BK-048 dashboard: W11 section.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأمان'**
+  String get dashSecuritySection;
+
+  /// BK-045 – BK-048 dashboard: session expiry rule (NFR-SEC-11).
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتهي الجلسة تلقائياً بعد {minutes} دقيقة من عدم النشاط.'**
+  String dashSessionNote(String minutes);
+
+  /// BK-045 – BK-048 dashboard: W11 label.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحقق بخطوتين'**
+  String get dashMfaSection;
+
+  /// BK-045 – BK-048 dashboard: MFA not available yet [Unverified].
+  ///
+  /// In ar, this message translates to:
+  /// **'لاحقاً'**
+  String get dashMfaLater;
+
+  /// BK-051: small heading of the sync status card (P01, S01, A06; never in child mode, FR-CM-18). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتائج'**
+  String get syncStatusTitle;
+
+  /// BK-051: every result saved on the device reached the center.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت كل النتائج إلى المركز'**
+  String get syncStatusAllSent;
+
+  /// BK-051: results kept on the device and not yet sent (calm, not an error). count: number of results.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{نتيجة واحدة محفوظة على هذا الجهاز} =2{نتيجتان محفوظتان على هذا الجهاز} few{{count} نتائج محفوظة على هذا الجهاز} other{{count} نتيجة محفوظة على هذا الجهاز}}'**
+  String syncStatusPending(int count);
+
+  /// BK-051: hint under the pending line: sent automatically when online (NFR-OFF-08).
+  ///
+  /// In ar, this message translates to:
+  /// **'سنرسلها إلى المركز تلقائيًا عند توفر الإنترنت.'**
+  String get syncStatusWillSend;
+
+  /// BK-051: hint while an upload runs.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ الإرسال إلى المركز…'**
+  String get syncStatusSending;
+
+  /// BK-051: hint when the session expired: results wait for sign-in.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنرسلها بعد تسجيل الدخول مرة أخرى.'**
+  String get syncStatusSignIn;
+
+  /// BK-051: no backend in this build yet: results stay on the device.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتائج محفوظة بأمان على هذا الجهاز.'**
+  String get syncStatusLocalOnly;
+
+  /// BK-051: when results last reached the center (FR-SY-04). time: date and time already formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر إرسال: {time}'**
+  String syncStatusLastSent(String time);
+
+  /// BK-051: nothing has reached the center yet from this device.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُرسَل شيء بعد'**
+  String get syncStatusNeverSent;
+
+  /// BK-051, staff only: results the server refused (kept on the device, NFR-OFF-11). count: number of results.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{نتيجة واحدة لم يقبلها المركز} =2{نتيجتان لم يقبلهما المركز} few{{count} نتائج لم يقبلها المركز} other{{count} نتيجة لم يقبلها المركز}}'**
+  String syncStatusRejected(int count);
+
+  /// BK-051: manual send button (FR-SY-04; before sign-out, FR-ID-10).
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل الآن'**
+  String get syncNowAction;
 }
 
 class _AppLocalizationsDelegate

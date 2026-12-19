@@ -497,4 +497,708 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activityNameDefault => 'Game';
+
+  @override
+  String get dashAppTitle => 'Benaa – Dashboard';
+
+  @override
+  String get dashBrandName => 'Benaa';
+
+  @override
+  String get dashBrandSubtitle => 'Dashboard';
+
+  @override
+  String get dashNotConfigured =>
+      'The dashboard is not configured yet. Please contact the technical team.';
+
+  @override
+  String get dashMenuChildren => 'My children';
+
+  @override
+  String get dashMenuUsers => 'Users';
+
+  @override
+  String get dashMenuChildrenAdmin => 'Children and families';
+
+  @override
+  String get dashMenuSettings => 'Settings';
+
+  @override
+  String get dashSignOut => 'Sign out';
+
+  @override
+  String get dashSwitchLanguage => 'العربية';
+
+  @override
+  String get dashSwitchLanguageTooltip => 'Change language';
+
+  @override
+  String get dashDemoBadge => 'Demo';
+
+  @override
+  String dashDemoAccounts(
+    String admin,
+    String specialist,
+    String lead,
+    String password,
+  ) {
+    return 'Demo mode with fictional data. Accounts: $admin (admin), $specialist (specialist), $lead (admin and specialist). Password: $password';
+  }
+
+  @override
+  String get dashRetry => 'Try again';
+
+  @override
+  String get dashCancel => 'Cancel';
+
+  @override
+  String get dashSave => 'Save';
+
+  @override
+  String get dashSaved => 'Saved.';
+
+  @override
+  String get dashClose => 'Close';
+
+  @override
+  String get dashOpen => 'Open';
+
+  @override
+  String get dashNotSet => 'Not set';
+
+  @override
+  String get dashNever => 'Not yet';
+
+  @override
+  String get dashYou => '(you)';
+
+  @override
+  String dashSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String get dashBackToList => 'Back';
+
+  @override
+  String get dashSearchHint => 'Search by name';
+
+  @override
+  String get dashNoMatch => 'No results.';
+
+  @override
+  String get dashErrorInvalidCredentials =>
+      'The e-mail or password is not correct.';
+
+  @override
+  String get dashErrorNotStaff =>
+      'This account has no dashboard access. Parents use the Benaa app.';
+
+  @override
+  String get dashErrorDeactivated =>
+      'This account is deactivated. Please contact the center admin.';
+
+  @override
+  String get dashErrorNotAllowed => 'You are not allowed to do this.';
+
+  @override
+  String get dashErrorNotFound => 'Not found.';
+
+  @override
+  String get dashErrorInvitationNotFound =>
+      'This invitation link is not valid.';
+
+  @override
+  String get dashErrorInvitationUsed =>
+      'This invitation link has already been used.';
+
+  @override
+  String get dashErrorInvitationExpired =>
+      'This invitation link has expired. Ask the center admin for a new one.';
+
+  @override
+  String get dashErrorInvitationEmail =>
+      'Use the e-mail address the invitation was sent to.';
+
+  @override
+  String get dashErrorCannotChangeSelf =>
+      'You cannot deactivate your own account or remove your own admin role.';
+
+  @override
+  String get dashErrorInvalidInput => 'Please check what you entered.';
+
+  @override
+  String get dashErrorNetwork =>
+      'Could not connect. Check the internet connection and try again.';
+
+  @override
+  String get dashErrorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get dashFieldRequired => 'This field is required.';
+
+  @override
+  String get dashEmailInvalid => 'Enter a valid e-mail address.';
+
+  @override
+  String get dashSignInTitle => 'Center staff sign-in';
+
+  @override
+  String get dashSignInSubtitle => 'For specialists and center admins';
+
+  @override
+  String get dashEmailLabel => 'E-mail';
+
+  @override
+  String get dashPasswordLabel => 'Password';
+
+  @override
+  String get dashSignInButton => 'Sign in';
+
+  @override
+  String get dashForgotPassword => 'Forgot your password?';
+
+  @override
+  String get dashResetSent =>
+      'If this address is registered, you will receive an e-mail to reset your password.';
+
+  @override
+  String get dashSessionExpired =>
+      'Your session ended after a period of inactivity. Please sign in again.';
+
+  @override
+  String get dashInviteTitle => 'Accept the invitation';
+
+  @override
+  String get dashInviteIntro =>
+      'Create your Benaa account with the e-mail address that received the invitation.';
+
+  @override
+  String get dashNameLabel => 'Display name';
+
+  @override
+  String get dashNewPasswordLabel => 'New password (at least 8 characters)';
+
+  @override
+  String get dashPasswordTooShort => 'The password is too short.';
+
+  @override
+  String get dashInviteAccept => 'Create account';
+
+  @override
+  String get dashInviteGuardianDone =>
+      'Your account is ready. Parents use the Benaa app on a phone or tablet.';
+
+  @override
+  String get dashRoleAdmin => 'Admin';
+
+  @override
+  String get dashRoleSpecialist => 'Specialist';
+
+  @override
+  String get dashRoleGuardian => 'Guardian';
+
+  @override
+  String get dashRolesFixedNote =>
+      'Roles are fixed: admin, specialist, guardian. The child profile has no sign-in.';
+
+  @override
+  String get dashUsersTitle => 'Users and invitations';
+
+  @override
+  String get dashInviteButton => 'Invite someone';
+
+  @override
+  String get dashAccountsSection => 'Accounts';
+
+  @override
+  String get dashInvitationsSection => 'Invitations';
+
+  @override
+  String get dashStatusActive => 'Active';
+
+  @override
+  String get dashStatusDeactivated => 'Deactivated';
+
+  @override
+  String get dashEditRoles => 'Change roles';
+
+  @override
+  String get dashDeactivate => 'Deactivate account';
+
+  @override
+  String dashDeactivateConfirmTitle(String name) {
+    return 'Deactivate the account of $name?';
+  }
+
+  @override
+  String get dashDeactivateConfirmBody =>
+      'This account will no longer be able to sign in; its history is kept. You can reactivate it by giving it a role again.';
+
+  @override
+  String dashRolesDialogTitle(String name) {
+    return 'Roles of $name';
+  }
+
+  @override
+  String get dashRolesAtLeastOne =>
+      'Choose at least one role. To remove all roles, deactivate the account.';
+
+  @override
+  String get dashInviteDialogTitle => 'Invite to Benaa';
+
+  @override
+  String get dashInviteRoleLabel => 'Role';
+
+  @override
+  String get dashInviteSend => 'Create invitation';
+
+  @override
+  String get dashInviteLinkTitle => 'Invitation link ready';
+
+  @override
+  String dashInviteLinkBody(String date, String email) {
+    return 'The link works only once, until $date. Send it to $email.';
+  }
+
+  @override
+  String get dashInviteEmailPending =>
+      'Automatic e-mail sending comes after the hosting decision (D7). Until then, copy the link and send it yourself.';
+
+  @override
+  String get dashCopyLink => 'Copy link';
+
+  @override
+  String get dashLinkCopied => 'Link copied.';
+
+  @override
+  String get dashInvitationPending => 'Waiting';
+
+  @override
+  String get dashInvitationExpired => 'Expired';
+
+  @override
+  String get dashInvitationUsed => 'Accepted';
+
+  @override
+  String get dashInvitationNoEmail => 'Used invitation';
+
+  @override
+  String dashInvitationExpires(String date) {
+    return 'Expires on $date';
+  }
+
+  @override
+  String get dashInvitationCancelled => 'Invitation cancelled.';
+
+  @override
+  String get dashResend => 'Resend with a new link';
+
+  @override
+  String get dashCancelInvitation => 'Cancel invitation';
+
+  @override
+  String get dashNoInvitations => 'No invitations.';
+
+  @override
+  String get dashChildrenAdminTitle => 'Children and guardians';
+
+  @override
+  String get dashAddChild => 'Add child';
+
+  @override
+  String get dashChildNameLabel => 'Nickname (not the legal name)';
+
+  @override
+  String get dashBirthYearLabel => 'Birth year';
+
+  @override
+  String get dashBirthMonthLabel => 'Birth month';
+
+  @override
+  String get dashBirthLabel => 'Born';
+
+  @override
+  String get dashContentLocaleLabel => 'Content language';
+
+  @override
+  String get dashNumeralStyleLabel => 'Numeral style';
+
+  @override
+  String get dashNumeralsWestern => 'Western 1 2 3';
+
+  @override
+  String get dashNumeralsEastern => 'Eastern Arabic ١ ٢ ٣';
+
+  @override
+  String get dashLocaleArabic => 'Arabic';
+
+  @override
+  String get dashLocaleEnglish => 'English';
+
+  @override
+  String get dashMinimalFieldsNote =>
+      'We keep as little data as possible: no diagnosis, no legal name.';
+
+  @override
+  String get dashSelectChild => 'Select a child to see the details.';
+
+  @override
+  String get dashChildrenEmptyAdmin => 'No children yet. Add the first child.';
+
+  @override
+  String get dashGuardiansSection => 'Guardians';
+
+  @override
+  String get dashSpecialistsSection => 'Assigned specialists';
+
+  @override
+  String get dashConsentSection => 'Consent';
+
+  @override
+  String get dashLinkGuardian => 'Link guardian';
+
+  @override
+  String get dashAssignSpecialist => 'Assign specialist';
+
+  @override
+  String get dashUnlink => 'Unlink';
+
+  @override
+  String dashUnlinkBody(String name) {
+    return '$name loses access to this child at the next sync.';
+  }
+
+  @override
+  String get dashEndAssignment => 'End assignment';
+
+  @override
+  String dashEndAssignmentBody(String name) {
+    return '$name will no longer see this child.';
+  }
+
+  @override
+  String get dashNoGuardians => 'No guardian linked.';
+
+  @override
+  String get dashNoSpecialists => 'No specialist assigned yet.';
+
+  @override
+  String get dashChooseGuardian => 'Choose a guardian';
+
+  @override
+  String get dashChooseSpecialist => 'Choose a specialist';
+
+  @override
+  String get dashNoCandidates =>
+      'No account available. Invite the person first on the Users page.';
+
+  @override
+  String get dashConsentGiven => 'Consent given';
+
+  @override
+  String get dashConsentWithdrawn => 'Consent withdrawn';
+
+  @override
+  String get dashConsentNone => 'No consent';
+
+  @override
+  String get dashConsentMissingFlag => 'No consent';
+
+  @override
+  String dashConsentDetail(String version, String date) {
+    return 'Version $version · $date';
+  }
+
+  @override
+  String get dashConsentOnPaper => 'On paper';
+
+  @override
+  String get dashChildStatusActive => 'Active';
+
+  @override
+  String get dashChildStatusDeactivated => 'Deactivated';
+
+  @override
+  String get dashChildStatusDeletionPending => 'Deletion requested';
+
+  @override
+  String get dashOpenProfile => 'Open profile';
+
+  @override
+  String get dashDeactivateChild => 'Deactivate child';
+
+  @override
+  String get dashDeactivateChildBody =>
+      'The child disappears from devices at the next sync; the history is kept.';
+
+  @override
+  String get dashReactivateChild => 'Reactivate';
+
+  @override
+  String get dashRequestDeletion => 'Request data deletion';
+
+  @override
+  String get dashRequestDeletionBody =>
+      'The request is recorded and the child is removed from devices at once. Deletion follows the retention policy, still pending decision D7. The request cannot be undone here.';
+
+  @override
+  String get dashAdminNote => 'Admin note';
+
+  @override
+  String get dashCenterSection => 'Center settings';
+
+  @override
+  String get dashCenterName => 'Center name';
+
+  @override
+  String get dashDefaultLocale => 'Default language';
+
+  @override
+  String get dashDefaultNumerals => 'Numeral style for new children';
+
+  @override
+  String get dashUnsyncedThreshold => 'Unsynced warning after (hours)';
+
+  @override
+  String get dashChildrenTitle => 'My children';
+
+  @override
+  String get dashChildrenSubtitle => 'Only the children assigned to you';
+
+  @override
+  String get dashChildrenEmpty => 'No children are assigned to you yet.';
+
+  @override
+  String get dashProfileOverviewTab => 'Overview';
+
+  @override
+  String get dashAtAGlance => 'At a glance';
+
+  @override
+  String get dashPlanStatus => 'Plan';
+
+  @override
+  String get dashPlanNone => 'No plan yet';
+
+  @override
+  String get dashPlanDraft => 'Draft';
+
+  @override
+  String get dashPlanActive => 'Active';
+
+  @override
+  String get dashPlanClosed => 'Closed';
+
+  @override
+  String get dashLastActivityLabel => 'Last activity';
+
+  @override
+  String get dashLastSyncLabel => 'Last sync';
+
+  @override
+  String get dashContextMix => 'Home and center';
+
+  @override
+  String dashContextMixValue(String home, String center) {
+    return 'Home $home · center $center';
+  }
+
+  @override
+  String get dashDevProfile => 'Developmental profile';
+
+  @override
+  String get dashStrengths => 'Strengths';
+
+  @override
+  String get dashDifficulties => 'Needs support';
+
+  @override
+  String get dashProfileEmpty =>
+      'No entries yet. The child can play and have a plan without an assessment.';
+
+  @override
+  String get dashAddEntry => 'Add entry';
+
+  @override
+  String get dashEntryKind => 'Type';
+
+  @override
+  String get dashEntrySkill => 'Skill';
+
+  @override
+  String get dashEntryNote => 'Note (optional)';
+
+  @override
+  String dashEntryBy(String author, String date) {
+    return '$author · $date';
+  }
+
+  @override
+  String get dashRemove => 'Remove';
+
+  @override
+  String dashRemoveEntryBody(String skill) {
+    return 'Remove the entry for skill $skill from the developmental profile?';
+  }
+
+  @override
+  String get dashComfortSection => 'Comfort settings';
+
+  @override
+  String get dashSound => 'Sound';
+
+  @override
+  String get dashVolume => 'Volume';
+
+  @override
+  String get dashAnimation => 'Animation';
+
+  @override
+  String get dashLowStimulation => 'Low stimulation';
+
+  @override
+  String get dashHighContrast => 'High contrast';
+
+  @override
+  String get dashAccommodationsSection => 'Accommodations';
+
+  @override
+  String get dashTapToPlace => 'Tap instead of drag';
+
+  @override
+  String get dashReinforcement => 'Reinforcement density';
+
+  @override
+  String get dashPendingClinicalOwner =>
+      'Values to be set with the clinical owner (D6)';
+
+  @override
+  String get dashSettingsSyncNote =>
+      'Changes reach the child\'s devices at the next sync.';
+
+  @override
+  String get dashReadOnlyBadge => 'Read only';
+
+  @override
+  String get dashReadOnlyAdmin =>
+      'Read-only view. This access was recorded with its reason in the audit log.';
+
+  @override
+  String get dashPurposeTitle => 'Reason for opening the profile';
+
+  @override
+  String get dashPurposeBody =>
+      'Choose the reason. Admin access to clinical data is recorded with its reason.';
+
+  @override
+  String get dashPurposeCaseReview => 'Case review';
+
+  @override
+  String get dashPurposeSpecialistAbsence => 'Specialist absence';
+
+  @override
+  String get dashPurposeGuardianRequest => 'Guardian request';
+
+  @override
+  String get dashPurposeQualityReview => 'Quality review';
+
+  @override
+  String get dashPurposeSafeguarding => 'Safeguarding';
+
+  @override
+  String get dashPurposeDataRights => 'Data rights request';
+
+  @override
+  String get dashPurposeOther => 'Other';
+
+  @override
+  String get dashPurposeNote => 'Describe the reason';
+
+  @override
+  String get dashSettingsTitle => 'Account settings';
+
+  @override
+  String get dashProfileSection => 'Profile';
+
+  @override
+  String get dashLanguageLabel => 'Interface language';
+
+  @override
+  String get dashYourRoles => 'Your roles';
+
+  @override
+  String get dashPasswordSection => 'Password';
+
+  @override
+  String get dashChangePassword => 'Change password';
+
+  @override
+  String get dashPasswordChanged => 'Password changed.';
+
+  @override
+  String get dashSecuritySection => 'Security';
+
+  @override
+  String dashSessionNote(String minutes) {
+    return 'Your session ends automatically after $minutes minutes without activity.';
+  }
+
+  @override
+  String get dashMfaSection => 'Two-step verification';
+
+  @override
+  String get dashMfaLater => 'Later';
+
+  @override
+  String get syncStatusTitle => 'Results';
+
+  @override
+  String get syncStatusAllSent => 'All results have reached the center';
+
+  @override
+  String syncStatusPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results are saved on this device',
+      one: '1 result is saved on this device',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncStatusWillSend =>
+      'They will be sent to the center automatically when the internet is available.';
+
+  @override
+  String get syncStatusSending => 'Sending to the center…';
+
+  @override
+  String get syncStatusSignIn => 'They will be sent after you sign in again.';
+
+  @override
+  String get syncStatusLocalOnly => 'Results are kept safely on this device.';
+
+  @override
+  String syncStatusLastSent(String time) {
+    return 'Last sent: $time';
+  }
+
+  @override
+  String get syncStatusNeverSent => 'Nothing has been sent yet';
+
+  @override
+  String syncStatusRejected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results were not accepted by the center',
+      one: '1 result was not accepted by the center',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncNowAction => 'Send now';
 }

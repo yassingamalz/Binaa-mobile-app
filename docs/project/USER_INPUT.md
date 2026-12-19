@@ -151,3 +151,11 @@ Written into: BK-083, CHANGELOG.
 Interpretation: the goal is now the complete application (waves A, B, C in PLAN.md), not only the MVP; parallel tracks with agents in separate worktrees and PRs; images and spoken Egyptian Arabic text through Codex CLI, the rest by Claude; each track tests its own work.
 Written into: PLAN.md, TIMELINE.md, CLAUDE.md (sections 1 and 5), BACKLOG (BK-032, BK-034, BK-095 superseded), CHANGELOG.
 
+## 2026-12-19 – Codex timer, merges and dashboard approval
+> Metti un timer per recuperare con ChatGPT le images appena inizia, falli e inizi a fare il pull request una volta che hai avuto le image, se per caso ti servono.
+> Provi ora che chatgpt risponde
+> Answers (interactive questions, D65): merge "Unisci #8 e #10 (Recommended)" · dashboard screens "Approvate, ritocchi dopo"
+
+Interpretation: Codex retried at 13:06 and used for the BK-051 Arabic review; PR #8 and PR #10 merged into main; BK-045–048 approved, later touch-ups go to a new backlog item.
+Written into: BK-045–048, CHANGELOG.
+

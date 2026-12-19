@@ -1,0 +1,191 @@
+import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../backend/models.dart';
+import '../router.dart';
+import '../scope.dart';
+import '../widgets/common.dart';
+
+/// W02 – children (BK-048, FR-CP-03): only the children assigned to the
+/// signed-in specialist; an unassigned child cannot be found here.
+class ChildrenScreen extends StatefulWidget {
+  const ChildrenScreen({super.key});
+
+  @override
+  State<ChildrenScreen> createState() => _ChildrenScreenState();
+}
+
+class _ChildrenScreenState extends State<ChildrenScreen> {
+  Future<List<ChildSummary>>? _children;
+  final _search = TextEditingController();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _children ??= DashboardScope.of(context).backend.listAssignedChildren();
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _reload() => setState(() {
+    _children = DashboardScope.of(context).backend.listAssignedChildren();
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PageHeader(
+          title: l.dashChildrenTitle,
+          subtitle: l.dashChildrenSubtitle,
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(
+            BenaaSpacing.lg,
+            0,
+            BenaaSpacing.lg,
+            BenaaSpacing.md,
+          ),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: TextField(
+                key: const Key('childrenSearch'),
+                controller: _search,
+                onChanged: (_) => setState(() {}),
+                decoration: InputDecoration(
+                  hintText: l.dashSearchHint,
+                  prefixIcon: const Icon(Icons.search),
+                  isDense: true,
+                ),
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: Loader<List<ChildSummary>>(
+            future: _children,
+            onRetry: _reload,
+            builder: (context, all) {
+              if (all.isEmpty) {
+                return EmptyState(
+                  icon: Icons.child_care_outlined,
+                  message: l.dashChildrenEmpty,
+                );
+              }
+              final q = _search.text.trim();
+              final children = [
+                for (final c in all)
+                  if (q.isEmpty || c.displayName.contains(q)) c,
+              ];
+              if (children.isEmpty) {
+                return EmptyState(
+                  icon: Icons.search_off,
+                  message: l.dashNoMatch,
+                );
+              }
+              return LayoutBuilder(
+                builder: (context, constraints) {
+                  final columns = (constraints.maxWidth / 320).floor().clamp(
+                    1,
+                    4,
+                  );
+                  return GridView.count(
+                    padding: const EdgeInsets.fromLTRB(
+                      BenaaSpacing.lg,
+                      0,
+                      BenaaSpacing.lg,
+                      BenaaSpacing.lg,
+                    ),
+                    crossAxisCount: columns,
+                    mainAxisSpacing: BenaaSpacing.md,
+                    crossAxisSpacing: BenaaSpacing.md,
+                    childAspectRatio: 2.6,
+                    children: [for (final c in children) _ChildCard(child: c)],
+                  );
+                },
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ChildCard extends StatelessWidget {
+  const _ChildCard({required this.child});
+
+  final ChildSummary child;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final tokens = BenaaTokens.of(context);
+    final theme = Theme.of(context);
+    final born = child.birthYear == null
+        ? l.dashNotSet
+        : child.birthMonth == null
+        ? '${child.birthYear}'
+        : '${child.birthMonth}/${child.birthYear}';
+    return Material(
+      color: tokens.surfaceCard,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.md)),
+        side: BorderSide(color: tokens.outline),
+      ),
+      child: InkWell(
+        key: Key('child_${child.id}'),
+        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.md)),
+        onTap: () => context.go(DashRoutes.child(child.id)),
+        child: Padding(
+          padding: const EdgeInsets.all(BenaaSpacing.md),
+          child: Row(
+            children: [
+              InitialsAvatar(child.displayName, radius: 24),
+              const SizedBox(width: BenaaSpacing.md),
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      child.displayName,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: tokens.ink,
+                        fontWeight: BenaaFonts.bold,
+                      ),
+                    ),
+                    Text(
+                      '${l.dashBirthLabel}: $born · ${localeLabel(l, child.contentLocale)}',
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: tokens.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Directionality.of(context) == TextDirection.rtl
+                    ? Icons.chevron_left
+                    : Icons.chevron_right,
+                color: tokens.outlineStrong,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
