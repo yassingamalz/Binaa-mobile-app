@@ -155,6 +155,24 @@ select tests.throws($$select public.guardian_overview('00000000-0000-4000-b000-0
   '42501', 'the parent read is for linked guardians only');
 select tests.logout();
 
+-- Off-screen task feedback (FR-PA-07): through the insert policy; idempotent on the client UUID.
+select tests.login(tests.u('guardian_one'));
+select tests.is(public.guardian_report_task('00000000-0000-4000-8000-000000000062', tests.u('nour'), tests.u('asg_home'),
+                                            'done', '2027-02-03'), 'accepted', 'guardian reports a home task');
+select tests.is(public.guardian_report_task('00000000-0000-4000-8000-000000000062', tests.u('nour'), tests.u('asg_home'),
+                                            'done', '2027-02-03'), 'duplicate', 'resend is a duplicate');
+select tests.throws($$select public.guardian_report_task('00000000-0000-4000-8000-000000000063',
+                       '00000000-0000-4000-b000-000000000001', '00000000-0000-4000-f000-000000000022', 'done', '2027-02-03')$$,
+  '42501', 'a center-only assignment cannot be reported');
+select tests.throws($$select public.guardian_report_task('00000000-0000-4000-8000-000000000064',
+                       '00000000-0000-4000-b000-000000000001', '00000000-0000-4000-f000-000000000021', 'maybe', '2027-02-03')$$,
+  '22023', 'unknown outcome refused');
+select tests.login(tests.u('guardian_two'));
+select tests.throws($$select public.guardian_report_task('00000000-0000-4000-8000-000000000065',
+                       '00000000-0000-4000-b000-000000000001', '00000000-0000-4000-f000-000000000021', 'done', '2027-02-03')$$,
+  '42501', 'another family cannot report for the child');
+select tests.logout();
+
 -- Guardians still cannot write plans, goals, assignments or difficulty (FR-PA-09).
 select tests.login(tests.u('guardian_one'));
 select tests.is(tests.affected($$update public.assignments set frequency_per_week = 7

@@ -337,6 +337,33 @@ begin
   );
 end $$;
 
+-- Off-screen task feedback from P02 (FR-PA-07, FR-AS-09): one call the app can retry. Security
+-- invoker: the insert policy guardian_inserts_parent_reports decides (linked, consent, home task).
+create function public.guardian_report_task(p_id uuid, p_child uuid, p_assignment uuid, p_outcome text,
+                                            p_day date, p_device_time timestamptz default now())
+returns text
+language plpgsql volatile security invoker set search_path = '' as $$
+declare v_center uuid; v_rows integer;
+begin
+  if (select auth.uid()) is null then
+    raise exception 'authentication required' using errcode = '42501';
+  end if;
+  if p_id is null or p_day is null or p_outcome not in ('done', 'not_done') then
+    raise exception 'invalid report' using errcode = '22023';
+  end if;
+  select c.center_id into v_center from public.children c where c.id = p_child;
+  if v_center is null then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  insert into public.parent_reports (id, center_id, child_id, assignment_id, outcome, reported_for_date,
+                                     reported_by, device_time)
+  values (p_id, v_center, p_child, p_assignment, p_outcome, p_day, (select auth.uid()),
+          coalesce(p_device_time, now()))
+  on conflict (id) do nothing;
+  get diagnostics v_rows = row_count;
+  return case when v_rows = 0 then 'duplicate' else 'accepted' end;
+end $$;
+
 ------------------------------------------------------------------------------
 -- Grants: nothing for anon; RPCs for authenticated; helpers stay internal.
 ------------------------------------------------------------------------------
@@ -350,12 +377,14 @@ revoke all on function public.child_skill_results(uuid, date, date, text) from p
 revoke all on function public.goal_criteria_status(uuid, date) from public, anon;
 revoke all on function public.refresh_goal_criteria(uuid, date) from public, anon;
 revoke all on function public.guardian_overview(uuid, date, date) from public, anon;
+revoke all on function public.guardian_report_task(uuid, uuid, uuid, text, date, timestamptz) from public, anon;
 grant execute on function private.local_day(timestamptz, smallint) to authenticated;
 grant execute on function private.trial_is_independent(boolean, boolean, boolean, smallint) to authenticated;
 grant execute on function
   public.child_skill_results(uuid, date, date, text),
   public.goal_criteria_status(uuid, date),
   public.refresh_goal_criteria(uuid, date),
-  public.guardian_overview(uuid, date, date)
+  public.guardian_overview(uuid, date, date),
+  public.guardian_report_task(uuid, uuid, uuid, text, date, timestamptz)
   to authenticated;
 grant execute on all functions in schema public to service_role;
