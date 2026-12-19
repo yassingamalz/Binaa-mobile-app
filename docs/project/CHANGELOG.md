@@ -2,7 +2,7 @@
 
 ## Result sync to the backend (2026-12-19, PR #8 from binaa/bk-050-051-sync, Wave A track A3)
 - BK-050: `SupabaseRemoteResultApi` sends the encrypted outbox to `ingest_events` (idempotent by event id, per-event results, backoff, auth errors stop the sync until sign-in, nothing logged); `HttpRpcTransport` on `dart:io` (no new dependency); random device id; `SyncService` (start, resume, new event, offline probe every minute, `syncNow()`, `purgeAll({keepPending})` for BK-044). New RPC `register_device` (D40 shared tablets, revoked devices) with 20 SQL assertions.
-- BK-051: `SyncStatus` stream and a calm `SyncStatusCard` in ar/en (11 ARB keys, Arabic marked [Suggestion]: Codex was over its usage limit).
+- BK-051: `SyncStatus` stream and a calm `SyncStatusCard` in ar/en (11 ARB keys; Arabic reviewed with Codex CLI on 2026-12-19: 9 confirmed as they are, its two plural proposals not taken because they dropped the Arabic `few` form, 3–10).
 - Without a backend URL and key the app stays local-only [Assumption – pending D7]. Tests: data 62 passed, app 9 new; CI green.
 
 ## Emotions game and "played today" (2026-12-19, PR from binaa/bk-083-emotions)
