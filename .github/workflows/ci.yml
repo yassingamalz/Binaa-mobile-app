@@ -70,13 +70,14 @@ jobs:
       - name: Guard checks
         run: bash tool/checks/run_all.sh
 
-  # BK-036/BK-038 – migrations, seed and RLS/trigger/RPC tests on PostgreSQL 16 with
+  # BK-036/BK-038 – migrations, seed and RLS/trigger/RPC tests on PostgreSQL 17 with
   # Supabase stand-ins (backend/supabase/tests/stubs). Blocking.
   backend:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16
+        # Same major version as db.major_version in backend/supabase/config.toml (BK-114).
+        image: postgres:17
         env:
           POSTGRES_PASSWORD: postgres   # throw-away CI container, not a secret
         ports:
@@ -111,7 +112,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Pinned (BK-114) so a new CLI release cannot break CI unannounced.
+          # Update by hand; check db.major_version is still accepted.
+          version: 3.7.0
       - name: Start local Supabase database
         working-directory: backend
         run: supabase db start
