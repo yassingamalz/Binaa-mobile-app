@@ -2007,5 +2007,304 @@
   "pinResetAction": "تعيين رمز جديد",
   "@pinResetAction": {
     "description": "BK-043 S01: replace a locked PIN (after the account password, D42)."
+  },
+  "parentHomeTitle": "مساحة الأهل",
+  "@parentHomeTitle": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Parent area"
+  },
+  "parentChildSwitcherLabel": "اختر طفلا",
+  "@parentChildSwitcherLabel": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Choose a child"
+  },
+  "parentWeekSummary": "{count, plural, =0{لم يتم عمل أي نشاط منزلي هذا الأسبوع بعد} =1{تم عمل نشاط منزلي واحد هذا الأسبوع} =2{تم عمل نشاطين منزليين هذا الأسبوع} few{تم عمل {count} أنشطة منزلية هذا الأسبوع} many{تم عمل {count} نشاطا منزليا هذا الأسبوع} other{تم عمل {count} نشاط منزلي هذا الأسبوع}}",
+  "@parentWeekSummary": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): (count, plural, =0(No home activities done yet this week) =1(One home activity d",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "parentWeekPlanned": "{count, plural, =0{لا توجد أنشطة منزلية مخططة لهذا الأسبوع} =1{مخطط هذا الأسبوع: مرة واحدة} =2{مخطط هذا الأسبوع: مرتان} few{مخطط هذا الأسبوع: {count} مرات} many{مخطط هذا الأسبوع: {count} مرة} other{مخطط هذا الأسبوع: {count} مرة}}",
+  "@parentWeekPlanned": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): (count, plural, =0(No home activities planned this week) =1(Planned this week: o",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "parentWeekEncourage": "كل محاولة صغيرة مهمة. تدربوا معا في وقت هادئ.",
+  "@parentWeekEncourage": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Every small try counts. Practise together at a calm moment."
+  },
+  "parentNeedsConsent": "يفتح وضع الطفل بعد أن تعطي موافقتك لـ {name}.",
+  "@parentNeedsConsent": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Child mode opens after you give consent for (name).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parentGiveConsent": "أعط الموافقة",
+  "@parentGiveConsent": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Give consent"
+  },
+  "parentUpdatedAt": "آخر تحديث: {time}",
+  "@parentUpdatedAt": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Last updated: (time)",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentOfflineCached": "لا يوجد اتصال الآن. نعرض ما تم حفظه على هذا الهاتف.",
+  "@parentOfflineCached": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): No connection right now. Showing what was saved on this phone."
+  },
+  "parentLoadError": "لم نتمكن من تحميل هذا الآن. حاول مرة أخرى بعد قليل.",
+  "@parentLoadError": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): We could not load this right now. Please try again in a little while."
+  },
+  "parentRetry": "حاول مرة أخرى",
+  "@parentRetry": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Try again"
+  },
+  "parentActivitiesTile": "أنشطة منزلية",
+  "@parentActivitiesTile": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Home activities"
+  },
+  "parentActivitiesTileHint": "خطة هذا الأسبوع وكيف تساعد طفلك",
+  "@parentActivitiesTileHint": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): This week's plan and how to help"
+  },
+  "parentProgressTile": "المتابعة",
+  "@parentProgressTile": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Progress"
+  },
+  "parentProgressTileHint": "ما تم عمله وما شاركه الأخصائي",
+  "@parentProgressTileHint": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): What was done and what the specialist shared"
+  },
+  "parentNotesTile": "نصائح وملاحظات",
+  "@parentNotesTile": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Advice and notes"
+  },
+  "parentNotesTileHint": "نصائح من أخصائي طفلك",
+  "@parentNotesTileHint": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Advice from your child's specialist"
+  },
+  "parentSettingsTile": "الإعدادات",
+  "@parentSettingsTile": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Settings"
+  },
+  "parentSettingsTileHint": "اللغة والصوت والحساب",
+  "@parentSettingsTileHint": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Language, sound and account"
+  },
+  "parentNoChildren": "لا يوجد طفل مرتبط بحسابك بعد. يرجى التواصل مع مركز بناء.",
+  "@parentNoChildren": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): No child is linked to your account yet. Please contact Benaa Center."
+  },
+  "parentActivitiesTitle": "أنشطة منزلية",
+  "@parentActivitiesTitle": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Home activities"
+  },
+  "parentActivitiesSubtitle": "خطة هذا الأسبوع من أخصائي طفلك",
+  "@parentActivitiesSubtitle": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): The plan from your child's specialist for this week"
+  },
+  "parentFrequency": "{count, plural, =1{مرة في الأسبوع} =2{مرتان في الأسبوع} few{{count} مرات في الأسبوع} many{{count} مرة في الأسبوع} other{{count} مرة في الأسبوع}}",
+  "@parentFrequency": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): (count, plural, =1(Once a week) =2(Twice a week) other((count) times a week))",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "parentDoneThisWeek": "{count, plural, =0{لم يتم العمل هذا الأسبوع بعد} =1{تم العمل مرة واحدة هذا الأسبوع} =2{تم العمل مرتين هذا الأسبوع} few{تم العمل {count} مرات هذا الأسبوع} many{تم العمل {count} مرة هذا الأسبوع} other{تم العمل {count} مرة هذا الأسبوع}}",
+  "@parentDoneThisWeek": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): (count, plural, =0(Not done yet this week) =1(Done once this week) =2(Done twice",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "parentHowToHelp": "كيف تساعد طفلك",
+  "@parentHowToHelp": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): How to help"
+  },
+  "parentGuidanceTrains": "ما الذي يتدرب عليه",
+  "@parentGuidanceTrains": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): What it practises"
+  },
+  "parentGuidanceHelp": "كيف يمكنك المساعدة",
+  "@parentGuidanceHelp": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): How you can help"
+  },
+  "parentGuidanceDuration": "المدة",
+  "@parentGuidanceDuration": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): How long"
+  },
+  "parentGuidanceFrustrated": "إذا انزعج طفلك",
+  "@parentGuidanceFrustrated": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): If your child gets upset"
+  },
+  "parentOffscreenTask": "نشاط بعيدا عن الشاشة",
+  "@parentOffscreenTask": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Activity away from the screen"
+  },
+  "parentTaskDoneToday": "عملناه اليوم",
+  "@parentTaskDoneToday": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): We did it today"
+  },
+  "parentTaskNotToday": "ليس اليوم",
+  "@parentTaskNotToday": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Not today"
+  },
+  "parentTaskDoneMarked": "تم تسجيل النشاط كمكتمل اليوم. شكرا لك!",
+  "@parentTaskDoneMarked": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Marked as done today. Thank you!"
+  },
+  "parentTaskNotDoneMarked": "تم تسجيل النشاط كغير مكتمل اليوم. يمكنك المحاولة غدا.",
+  "@parentTaskNotDoneMarked": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Marked as not done today. You can try tomorrow."
+  },
+  "parentNoActivities": "لا توجد أنشطة منزلية لهذا الأسبوع بعد. سيضيفها الأخصائي.",
+  "@parentNoActivities": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): No home activities for this week yet. The specialist will add them."
+  },
+  "parentStartChildMode": "ابدأ وضع الطفل",
+  "@parentStartChildMode": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Start child mode"
+  },
+  "parentStartChildModeHint": "أعط الهاتف لطفلك ليلعب بأنشطة الخطة.",
+  "@parentStartChildModeHint": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Give the phone to your child to play the activities of the plan."
+  },
+  "parentPlanReadOnly": "الأخصائي وحده يمكنه تغيير الخطة.",
+  "@parentPlanReadOnly": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Only the specialist can change the plan."
+  },
+  "parentProgressTitle": "المتابعة",
+  "@parentProgressTitle": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Progress"
+  },
+  "parentProgressWeek": "هذا الأسبوع",
+  "@parentProgressWeek": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): This week"
+  },
+  "parentDayDone": "{day}: تم",
+  "@parentDayDone": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): (day): done",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "parentDayNotDone": "{day}: لم يتم",
+  "@parentDayNotDone": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): (day): not done",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "parentSharedTitle": "شاركها الأخصائي",
+  "@parentSharedTitle": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Shared by the specialist"
+  },
+  "parentSharedEmpty": "عندما يشارك الأخصائي ملخصا، ستجده هنا.",
+  "@parentSharedEmpty": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): When the specialist shares a summary, you will find it here."
+  },
+  "parentNotDiagnosis": "هذه ملاحظات عن التدريب في المنزل والمركز. ليست اختبارا ولا تشخيصا.",
+  "@parentNotDiagnosis": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): These are notes about practice at home and at the center. They are not a test an"
+  },
+  "parentSharedOn": "تمت المشاركة في {date}",
+  "@parentSharedOn": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Shared on (date)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "parentPeriod": "من {from} إلى {to}",
+  "@parentPeriod": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): From (from) to (to)",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "parentNotesTitle": "نصائح وملاحظات",
+  "@parentNotesTitle": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Advice and notes"
+  },
+  "parentNotesEmpty": "لا توجد نصائح أو ملاحظات بعد. سيشاركها الأخصائي هنا.",
+  "@parentNotesEmpty": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): No advice or notes yet. The specialist will share them here."
+  },
+  "parentKindRecommendation": "نصيحة",
+  "@parentKindRecommendation": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Advice"
+  },
+  "parentKindObservation": "ملاحظة من الجلسة",
+  "@parentKindObservation": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Note from the session"
+  },
+  "parentKindGoal": "هدف",
+  "@parentKindGoal": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Goal"
+  },
+  "parentKindSkill": "ملخص المهارة",
+  "@parentKindSkill": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Skill summary"
+  },
+  "parentConsentNeededShort": "الموافقة مطلوبة",
+  "@parentConsentNeededShort": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): Consent needed"
+  },
+  "parentWeekRange": "{from} – {to}",
+  "@parentWeekRange": {
+    "description": "BK-075 – BK-077 parent area (P01 – P04): (from) – (to)",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "parentWeekday": "{day, select, sat{السبت} sun{الأحد} mon{الاثنين} tue{الثلاثاء} wed{الأربعاء} thu{الخميس} fri{الجمعة} other{يوم}}",
+  "@parentWeekday": {
+    "description": "Parent area: weekday name (day: sat, sun, mon, tue, wed, thu, fri).",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "parentWeekdayShort": "{day, select, sat{سبت} sun{أحد} mon{اثنين} tue{ثلاثاء} wed{أربعاء} thu{خميس} fri{جمعة} other{يوم}}",
+  "@parentWeekdayShort": {
+    "description": "Parent area: short weekday label under a day mark (day: sat … fri).",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   }
 }

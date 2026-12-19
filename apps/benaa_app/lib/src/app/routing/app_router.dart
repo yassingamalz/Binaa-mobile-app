@@ -34,6 +34,9 @@ import '../../features/auth/account_screens.dart';
 import '../../features/auth/auth_models.dart';
 import '../../features/auth/session.dart';
 import '../../features/auth/sign_in_screen.dart';
+import '../../features/parent/parent_activities_screen.dart';
+import '../../features/parent/parent_home_screen.dart';
+import '../../features/parent/parent_progress_screens.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/specialist/specialist_screen.dart';
 import '../../common/states/benaa_state_view.dart';
@@ -84,8 +87,21 @@ enum AppRoute {
   /// S01 – Specialist unlock and child switcher (BK-043).
   specialist('S01', '/specialist'),
 
+  /// P01 – Parent home (BK-075): child switcher, week summary, sync status.
+  /// Portrait on phones, both orientations on tablets (D8, D53).
+  parentHome('P01', '/parent'),
+
+  /// P02 – Home activities and weekly plan (BK-076).
+  parentActivities('P02', '/parent/activities'),
+
+  /// P03 – Progress (BK-077, D26).
+  parentProgress('P03', '/parent/progress'),
+
+  /// P04 – Recommendations and notes (BK-077, D26).
+  parentNotes('P04', '/parent/notes'),
+
   /// A-COMING – portrait coming-soon page for the picker cards whose area
-  /// does not exist yet (parent, specialist). Query parameter
+  /// does not exist yet (specialist in the demo build). Query parameter
   /// [pickerAreaParameter]: the card that opened it.
   pickerComingSoon('A-COMING', '/coming-soon'),
 
@@ -321,7 +337,8 @@ GoRouter createAppRouter({
         return AppRoute.picker.path;
       }
       if ((path == AppRoute.consent.path ||
-              path == AppRoute.guardianChildren.path) &&
+              path == AppRoute.guardianChildren.path ||
+              path.startsWith(AppRoute.parentHome.path)) &&
           !account.has(AdultRole.guardian)) {
         return AppRoute.picker.path;
       }
@@ -435,9 +452,11 @@ GoRouter createAppRouter({
               key: state.pageKey,
               child: ConsentScreen(
                 childRef: query[consentChildParameter],
-                onDone: () => query[fromParameter] == 'children'
-                    ? context.goNamed(AppRoute.guardianChildren.id)
-                    : context.goNamed(AppRoute.picker.id),
+                onDone: () => switch (query[fromParameter]) {
+                  'children' => context.goNamed(AppRoute.guardianChildren.id),
+                  'parent' => context.goNamed(AppRoute.parentHome.id),
+                  _ => context.goNamed(AppRoute.picker.id),
+                },
               ),
             );
           },
@@ -473,11 +492,11 @@ GoRouter createAppRouter({
                       AppRoute.childHome.id,
                       pathParameters: {'childRef': childRef()},
                     )
-                  : context.goNamed(
-                      from == 'specialist'
-                          ? AppRoute.specialist.id
-                          : AppRoute.picker.id,
-                    ),
+                  : context.goNamed(switch (from) {
+                      'specialist' => AppRoute.specialist.id,
+                      'parent' => AppRoute.parentHome.id,
+                      _ => AppRoute.picker.id,
+                    }),
               onLeaveChildMode: fromChild
                   ? () => leaveChildMode(context)
                   : null,
@@ -509,11 +528,79 @@ GoRouter createAppRouter({
               PickerArea.specialist when accounts => context.goNamed(
                 AppRoute.specialist.id,
               ),
-              PickerArea.parent || PickerArea.specialist => context.goNamed(
+              PickerArea.parent => context.goNamed(AppRoute.parentHome.id),
+              PickerArea.specialist => context.goNamed(
                 AppRoute.pickerComingSoon.id,
                 queryParameters: {pickerAreaParameter: area.name},
               ),
             },
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.parentHome.id,
+        path: AppRoute.parentHome.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: ParentHomeScreen(
+            onBack: () => context.goNamed(AppRoute.picker.id),
+            onOpenActivities: () =>
+                context.goNamed(AppRoute.parentActivities.id),
+            onOpenProgress: () => context.goNamed(AppRoute.parentProgress.id),
+            onOpenNotes: () => context.goNamed(AppRoute.parentNotes.id),
+            onOpenSettings: () => context.goNamed(
+              AppRoute.settings.id,
+              queryParameters: {fromParameter: 'parent'},
+            ),
+            onConsent: (child) => context.goNamed(
+              AppRoute.consent.id,
+              queryParameters: {
+                consentChildParameter: child.childRef,
+                fromParameter: 'parent',
+              },
+            ),
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.parentActivities.id,
+        path: AppRoute.parentActivities.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: ParentActivitiesScreen(
+            onBack: () => context.goNamed(AppRoute.parentHome.id),
+            // "Start child mode" → C01 for this child (FR-PA-02), through
+            // the boy / girl choice like the picker.
+            onStartChildMode: (child) async {
+              if (!childMode) return showComingSoon(context);
+              final router = GoRouter.of(context);
+              if (accounts) {
+                final ok = await controller(context)
+                    .startChildMode(child, ChildModeOwner.guardian);
+                if (!ok) return;
+              }
+              router.goNamed(AppRoute.childChoice.id);
+            },
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.parentProgress.id,
+        path: AppRoute.parentProgress.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: ParentProgressScreen(
+            onBack: () => context.goNamed(AppRoute.parentHome.id),
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.parentNotes.id,
+        path: AppRoute.parentNotes.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: ParentNotesScreen(
+            onBack: () => context.goNamed(AppRoute.parentHome.id),
           ),
         ),
       ),

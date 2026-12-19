@@ -2741,6 +2741,348 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تعيين رمز جديد'**
   String get pinResetAction;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Parent area
+  ///
+  /// In ar, this message translates to:
+  /// **'مساحة الأهل'**
+  String get parentHomeTitle;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Choose a child
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر طفلا'**
+  String get parentChildSwitcherLabel;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): (count, plural, =0(No home activities done yet this week) =1(One home activity d
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لم يتم عمل أي نشاط منزلي هذا الأسبوع بعد} =1{تم عمل نشاط منزلي واحد هذا الأسبوع} =2{تم عمل نشاطين منزليين هذا الأسبوع} few{تم عمل {count} أنشطة منزلية هذا الأسبوع} many{تم عمل {count} نشاطا منزليا هذا الأسبوع} other{تم عمل {count} نشاط منزلي هذا الأسبوع}}'**
+  String parentWeekSummary(int count);
+
+  /// BK-075 – BK-077 parent area (P01 – P04): (count, plural, =0(No home activities planned this week) =1(Planned this week: o
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا توجد أنشطة منزلية مخططة لهذا الأسبوع} =1{مخطط هذا الأسبوع: مرة واحدة} =2{مخطط هذا الأسبوع: مرتان} few{مخطط هذا الأسبوع: {count} مرات} many{مخطط هذا الأسبوع: {count} مرة} other{مخطط هذا الأسبوع: {count} مرة}}'**
+  String parentWeekPlanned(int count);
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Every small try counts. Practise together at a calm moment.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل محاولة صغيرة مهمة. تدربوا معا في وقت هادئ.'**
+  String get parentWeekEncourage;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Child mode opens after you give consent for (name).
+  ///
+  /// In ar, this message translates to:
+  /// **'يفتح وضع الطفل بعد أن تعطي موافقتك لـ {name}.'**
+  String parentNeedsConsent(String name);
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Give consent
+  ///
+  /// In ar, this message translates to:
+  /// **'أعط الموافقة'**
+  String get parentGiveConsent;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Last updated: (time)
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر تحديث: {time}'**
+  String parentUpdatedAt(String time);
+
+  /// BK-075 – BK-077 parent area (P01 – P04): No connection right now. Showing what was saved on this phone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال الآن. نعرض ما تم حفظه على هذا الهاتف.'**
+  String get parentOfflineCached;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): We could not load this right now. Please try again in a little while.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم نتمكن من تحميل هذا الآن. حاول مرة أخرى بعد قليل.'**
+  String get parentLoadError;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Try again
+  ///
+  /// In ar, this message translates to:
+  /// **'حاول مرة أخرى'**
+  String get parentRetry;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Home activities
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشطة منزلية'**
+  String get parentActivitiesTile;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): This week's plan and how to help
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة هذا الأسبوع وكيف تساعد طفلك'**
+  String get parentActivitiesTileHint;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Progress
+  ///
+  /// In ar, this message translates to:
+  /// **'المتابعة'**
+  String get parentProgressTile;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): What was done and what the specialist shared
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تم عمله وما شاركه الأخصائي'**
+  String get parentProgressTileHint;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Advice and notes
+  ///
+  /// In ar, this message translates to:
+  /// **'نصائح وملاحظات'**
+  String get parentNotesTile;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Advice from your child's specialist
+  ///
+  /// In ar, this message translates to:
+  /// **'نصائح من أخصائي طفلك'**
+  String get parentNotesTileHint;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Settings
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get parentSettingsTile;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Language, sound and account
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة والصوت والحساب'**
+  String get parentSettingsTileHint;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): No child is linked to your account yet. Please contact Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد طفل مرتبط بحسابك بعد. يرجى التواصل مع مركز بناء.'**
+  String get parentNoChildren;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Home activities
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشطة منزلية'**
+  String get parentActivitiesTitle;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): The plan from your child's specialist for this week
+  ///
+  /// In ar, this message translates to:
+  /// **'خطة هذا الأسبوع من أخصائي طفلك'**
+  String get parentActivitiesSubtitle;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): (count, plural, =1(Once a week) =2(Twice a week) other((count) times a week))
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{مرة في الأسبوع} =2{مرتان في الأسبوع} few{{count} مرات في الأسبوع} many{{count} مرة في الأسبوع} other{{count} مرة في الأسبوع}}'**
+  String parentFrequency(int count);
+
+  /// BK-075 – BK-077 parent area (P01 – P04): (count, plural, =0(Not done yet this week) =1(Done once this week) =2(Done twice
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لم يتم العمل هذا الأسبوع بعد} =1{تم العمل مرة واحدة هذا الأسبوع} =2{تم العمل مرتين هذا الأسبوع} few{تم العمل {count} مرات هذا الأسبوع} many{تم العمل {count} مرة هذا الأسبوع} other{تم العمل {count} مرة هذا الأسبوع}}'**
+  String parentDoneThisWeek(int count);
+
+  /// BK-075 – BK-077 parent area (P01 – P04): How to help
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تساعد طفلك'**
+  String get parentHowToHelp;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): What it practises
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي يتدرب عليه'**
+  String get parentGuidanceTrains;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): How you can help
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف يمكنك المساعدة'**
+  String get parentGuidanceHelp;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): How long
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة'**
+  String get parentGuidanceDuration;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): If your child gets upset
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا انزعج طفلك'**
+  String get parentGuidanceFrustrated;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Activity away from the screen
+  ///
+  /// In ar, this message translates to:
+  /// **'نشاط بعيدا عن الشاشة'**
+  String get parentOffscreenTask;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): We did it today
+  ///
+  /// In ar, this message translates to:
+  /// **'عملناه اليوم'**
+  String get parentTaskDoneToday;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Not today
+  ///
+  /// In ar, this message translates to:
+  /// **'ليس اليوم'**
+  String get parentTaskNotToday;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Marked as done today. Thank you!
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل النشاط كمكتمل اليوم. شكرا لك!'**
+  String get parentTaskDoneMarked;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Marked as not done today. You can try tomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تسجيل النشاط كغير مكتمل اليوم. يمكنك المحاولة غدا.'**
+  String get parentTaskNotDoneMarked;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): No home activities for this week yet. The specialist will add them.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أنشطة منزلية لهذا الأسبوع بعد. سيضيفها الأخصائي.'**
+  String get parentNoActivities;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Start child mode
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ وضع الطفل'**
+  String get parentStartChildMode;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Give the phone to your child to play the activities of the plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعط الهاتف لطفلك ليلعب بأنشطة الخطة.'**
+  String get parentStartChildModeHint;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Only the specialist can change the plan.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأخصائي وحده يمكنه تغيير الخطة.'**
+  String get parentPlanReadOnly;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Progress
+  ///
+  /// In ar, this message translates to:
+  /// **'المتابعة'**
+  String get parentProgressTitle;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): This week
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الأسبوع'**
+  String get parentProgressWeek;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): (day): done
+  ///
+  /// In ar, this message translates to:
+  /// **'{day}: تم'**
+  String parentDayDone(String day);
+
+  /// BK-075 – BK-077 parent area (P01 – P04): (day): not done
+  ///
+  /// In ar, this message translates to:
+  /// **'{day}: لم يتم'**
+  String parentDayNotDone(String day);
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Shared by the specialist
+  ///
+  /// In ar, this message translates to:
+  /// **'شاركها الأخصائي'**
+  String get parentSharedTitle;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): When the specialist shares a summary, you will find it here.
+  ///
+  /// In ar, this message translates to:
+  /// **'عندما يشارك الأخصائي ملخصا، ستجده هنا.'**
+  String get parentSharedEmpty;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): These are notes about practice at home and at the center. They are not a test an
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه ملاحظات عن التدريب في المنزل والمركز. ليست اختبارا ولا تشخيصا.'**
+  String get parentNotDiagnosis;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Shared on (date)
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت المشاركة في {date}'**
+  String parentSharedOn(String date);
+
+  /// BK-075 – BK-077 parent area (P01 – P04): From (from) to (to)
+  ///
+  /// In ar, this message translates to:
+  /// **'من {from} إلى {to}'**
+  String parentPeriod(String from, String to);
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Advice and notes
+  ///
+  /// In ar, this message translates to:
+  /// **'نصائح وملاحظات'**
+  String get parentNotesTitle;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): No advice or notes yet. The specialist will share them here.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نصائح أو ملاحظات بعد. سيشاركها الأخصائي هنا.'**
+  String get parentNotesEmpty;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Advice
+  ///
+  /// In ar, this message translates to:
+  /// **'نصيحة'**
+  String get parentKindRecommendation;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Note from the session
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة من الجلسة'**
+  String get parentKindObservation;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Goal
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف'**
+  String get parentKindGoal;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Skill summary
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص المهارة'**
+  String get parentKindSkill;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): Consent needed
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقة مطلوبة'**
+  String get parentConsentNeededShort;
+
+  /// BK-075 – BK-077 parent area (P01 – P04): (from) – (to)
+  ///
+  /// In ar, this message translates to:
+  /// **'{from} – {to}'**
+  String parentWeekRange(String from, String to);
+
+  /// Parent area: weekday name (day: sat, sun, mon, tue, wed, thu, fri).
+  ///
+  /// In ar, this message translates to:
+  /// **'{day, select, sat{السبت} sun{الأحد} mon{الاثنين} tue{الثلاثاء} wed{الأربعاء} thu{الخميس} fri{الجمعة} other{يوم}}'**
+  String parentWeekday(String day);
+
+  /// Parent area: short weekday label under a day mark (day: sat … fri).
+  ///
+  /// In ar, this message translates to:
+  /// **'{day, select, sat{سبت} sun{أحد} mon{اثنين} tue{ثلاثاء} wed{أربعاء} thu{خميس} fri{جمعة} other{يوم}}'**
+  String parentWeekdayShort(String day);
 }
 
 class _AppLocalizationsDelegate

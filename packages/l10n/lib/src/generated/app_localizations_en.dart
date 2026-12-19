@@ -1537,4 +1537,262 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pinResetAction => 'Set a new PIN';
+
+  @override
+  String get parentHomeTitle => 'Parent area';
+
+  @override
+  String get parentChildSwitcherLabel => 'Choose a child';
+
+  @override
+  String parentWeekSummary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count home activities done this week',
+      one: 'One home activity done this week',
+      zero: 'No home activities done yet this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String parentWeekPlanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Planned this week: $count times',
+      one: 'Planned this week: once',
+      zero: 'No home activities planned this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get parentWeekEncourage =>
+      'Every small try counts. Practise together at a calm moment.';
+
+  @override
+  String parentNeedsConsent(String name) {
+    return 'Child mode opens after you give consent for $name.';
+  }
+
+  @override
+  String get parentGiveConsent => 'Give consent';
+
+  @override
+  String parentUpdatedAt(String time) {
+    return 'Last updated: $time';
+  }
+
+  @override
+  String get parentOfflineCached =>
+      'No connection right now. Showing what was saved on this phone.';
+
+  @override
+  String get parentLoadError =>
+      'We could not load this right now. Please try again in a little while.';
+
+  @override
+  String get parentRetry => 'Try again';
+
+  @override
+  String get parentActivitiesTile => 'Home activities';
+
+  @override
+  String get parentActivitiesTileHint => 'This week\'s plan and how to help';
+
+  @override
+  String get parentProgressTile => 'Progress';
+
+  @override
+  String get parentProgressTileHint =>
+      'What was done and what the specialist shared';
+
+  @override
+  String get parentNotesTile => 'Advice and notes';
+
+  @override
+  String get parentNotesTileHint => 'Advice from your child\'s specialist';
+
+  @override
+  String get parentSettingsTile => 'Settings';
+
+  @override
+  String get parentSettingsTileHint => 'Language, sound and account';
+
+  @override
+  String get parentNoChildren =>
+      'No child is linked to your account yet. Please contact Benaa Center.';
+
+  @override
+  String get parentActivitiesTitle => 'Home activities';
+
+  @override
+  String get parentActivitiesSubtitle =>
+      'The plan from your child\'s specialist for this week';
+
+  @override
+  String parentFrequency(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times a week',
+      two: 'Twice a week',
+      one: 'Once a week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String parentDoneThisWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Done $count times this week',
+      two: 'Done twice this week',
+      one: 'Done once this week',
+      zero: 'Not done yet this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get parentHowToHelp => 'How to help';
+
+  @override
+  String get parentGuidanceTrains => 'What it practises';
+
+  @override
+  String get parentGuidanceHelp => 'How you can help';
+
+  @override
+  String get parentGuidanceDuration => 'How long';
+
+  @override
+  String get parentGuidanceFrustrated => 'If your child gets upset';
+
+  @override
+  String get parentOffscreenTask => 'Activity away from the screen';
+
+  @override
+  String get parentTaskDoneToday => 'We did it today';
+
+  @override
+  String get parentTaskNotToday => 'Not today';
+
+  @override
+  String get parentTaskDoneMarked => 'Marked as done today. Thank you!';
+
+  @override
+  String get parentTaskNotDoneMarked =>
+      'Marked as not done today. You can try tomorrow.';
+
+  @override
+  String get parentNoActivities =>
+      'No home activities for this week yet. The specialist will add them.';
+
+  @override
+  String get parentStartChildMode => 'Start child mode';
+
+  @override
+  String get parentStartChildModeHint =>
+      'Give the phone to your child to play the activities of the plan.';
+
+  @override
+  String get parentPlanReadOnly => 'Only the specialist can change the plan.';
+
+  @override
+  String get parentProgressTitle => 'Progress';
+
+  @override
+  String get parentProgressWeek => 'This week';
+
+  @override
+  String parentDayDone(String day) {
+    return '$day: done';
+  }
+
+  @override
+  String parentDayNotDone(String day) {
+    return '$day: not done';
+  }
+
+  @override
+  String get parentSharedTitle => 'Shared by the specialist';
+
+  @override
+  String get parentSharedEmpty =>
+      'When the specialist shares a summary, you will find it here.';
+
+  @override
+  String get parentNotDiagnosis =>
+      'These are notes about practice at home and at the center. They are not a test and not a diagnosis.';
+
+  @override
+  String parentSharedOn(String date) {
+    return 'Shared on $date';
+  }
+
+  @override
+  String parentPeriod(String from, String to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String get parentNotesTitle => 'Advice and notes';
+
+  @override
+  String get parentNotesEmpty =>
+      'No advice or notes yet. The specialist will share them here.';
+
+  @override
+  String get parentKindRecommendation => 'Advice';
+
+  @override
+  String get parentKindObservation => 'Note from the session';
+
+  @override
+  String get parentKindGoal => 'Goal';
+
+  @override
+  String get parentKindSkill => 'Skill summary';
+
+  @override
+  String get parentConsentNeededShort => 'Consent needed';
+
+  @override
+  String parentWeekRange(String from, String to) {
+    return '$from – $to';
+  }
+
+  @override
+  String parentWeekday(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'sat': 'Saturday',
+      'sun': 'Sunday',
+      'mon': 'Monday',
+      'tue': 'Tuesday',
+      'wed': 'Wednesday',
+      'thu': 'Thursday',
+      'fri': 'Friday',
+      'other': 'Day',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String parentWeekdayShort(String day) {
+    String _temp0 = intl.Intl.selectLogic(day, {
+      'sat': 'Sat',
+      'sun': 'Sun',
+      'mon': 'Mon',
+      'tue': 'Tue',
+      'wed': 'Wed',
+      'thu': 'Thu',
+      'fri': 'Fri',
+      'other': 'Day',
+    });
+    return '$_temp0';
+  }
 }

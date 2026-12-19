@@ -324,7 +324,8 @@ void main() {
       expect(_routeId(tester, 'pickerScreen'), 'A04');
       await tester.tap(find.byKey(const Key('pickerCard_parent')));
       await settle(tester);
-      expect(find.byKey(const Key('portraitComingSoonScreen')), findsOneWidget);
+      // The parent card opens the parent home P01 (BK-075).
+      expect(find.byKey(const Key('parentHomeScreen')), findsOneWidget);
     });
   }
 
