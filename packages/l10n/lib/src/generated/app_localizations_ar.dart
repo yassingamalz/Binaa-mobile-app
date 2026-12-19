@@ -527,6 +527,656 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityNameDefault => 'لعبة';
 
   @override
+  String get dashAppTitle => 'بناء – لوحة المتابعة';
+
+  @override
+  String get dashBrandName => 'بناء';
+
+  @override
+  String get dashBrandSubtitle => 'لوحة المتابعة';
+
+  @override
+  String get dashNotConfigured =>
+      'لوحة المتابعة غير مهيأة بعد. تواصل مع فريق التقنية.';
+
+  @override
+  String get dashMenuChildren => 'أطفالي';
+
+  @override
+  String get dashMenuUsers => 'المستخدمون';
+
+  @override
+  String get dashMenuChildrenAdmin => 'الأطفال والأسر';
+
+  @override
+  String get dashMenuSettings => 'الإعدادات';
+
+  @override
+  String get dashSignOut => 'تسجيل الخروج';
+
+  @override
+  String get dashSwitchLanguage => 'English';
+
+  @override
+  String get dashSwitchLanguageTooltip => 'تغيير اللغة';
+
+  @override
+  String get dashDemoBadge => 'نسخة تجريبية';
+
+  @override
+  String dashDemoAccounts(
+    String admin,
+    String specialist,
+    String lead,
+    String password,
+  ) {
+    return 'وضع العرض التجريبي ببيانات خيالية. الحسابات: $admin (إدارة)، $specialist (أخصائي)، $lead (إدارة وأخصائي). كلمة المرور: $password';
+  }
+
+  @override
+  String get dashRetry => 'إعادة المحاولة';
+
+  @override
+  String get dashCancel => 'إلغاء';
+
+  @override
+  String get dashSave => 'حفظ';
+
+  @override
+  String get dashSaved => 'تم الحفظ.';
+
+  @override
+  String get dashClose => 'إغلاق';
+
+  @override
+  String get dashOpen => 'فتح';
+
+  @override
+  String get dashNotSet => 'غير محدد';
+
+  @override
+  String get dashNever => 'لا يوجد بعد';
+
+  @override
+  String get dashYou => '(أنت)';
+
+  @override
+  String dashSince(String date) {
+    return 'منذ $date';
+  }
+
+  @override
+  String get dashBackToList => 'رجوع';
+
+  @override
+  String get dashSearchHint => 'ابحث بالاسم';
+
+  @override
+  String get dashNoMatch => 'لا توجد نتائج.';
+
+  @override
+  String get dashErrorInvalidCredentials =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+
+  @override
+  String get dashErrorNotStaff =>
+      'هذا الحساب لا يملك صلاحية لوحة المتابعة. يستخدم أولياء الأمور تطبيق بناء.';
+
+  @override
+  String get dashErrorDeactivated =>
+      'تم إيقاف هذا الحساب. تواصل مع إدارة المركز.';
+
+  @override
+  String get dashErrorNotAllowed => 'لا تملك صلاحية لهذا الإجراء.';
+
+  @override
+  String get dashErrorNotFound => 'لم يتم العثور على العنصر.';
+
+  @override
+  String get dashErrorInvitationNotFound => 'رابط الدعوة غير صالح.';
+
+  @override
+  String get dashErrorInvitationUsed => 'تم استخدام رابط الدعوة من قبل.';
+
+  @override
+  String get dashErrorInvitationExpired =>
+      'انتهت صلاحية رابط الدعوة. اطلب دعوة جديدة من إدارة المركز.';
+
+  @override
+  String get dashErrorInvitationEmail =>
+      'استخدم البريد الإلكتروني الذي أُرسلت إليه الدعوة.';
+
+  @override
+  String get dashErrorCannotChangeSelf =>
+      'لا يمكنك إيقاف حسابك أو إزالة دور الإدارة عن نفسك.';
+
+  @override
+  String get dashErrorInvalidInput => 'يرجى مراجعة البيانات المدخلة.';
+
+  @override
+  String get dashErrorNetwork =>
+      'تعذّر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get dashErrorUnknown => 'حدث خطأ غير متوقع. حاول مرة أخرى.';
+
+  @override
+  String get dashFieldRequired => 'هذا الحقل مطلوب.';
+
+  @override
+  String get dashEmailInvalid => 'أدخل بريداً إلكترونياً صحيحاً.';
+
+  @override
+  String get dashSignInTitle => 'تسجيل دخول فريق المركز';
+
+  @override
+  String get dashSignInSubtitle => 'للأخصائيين وإدارة المركز';
+
+  @override
+  String get dashEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get dashPasswordLabel => 'كلمة المرور';
+
+  @override
+  String get dashSignInButton => 'تسجيل الدخول';
+
+  @override
+  String get dashForgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get dashResetSent =>
+      'إذا كان هذا البريد مسجلاً، فستصلك رسالة لإعادة تعيين كلمة المرور.';
+
+  @override
+  String get dashSessionExpired =>
+      'انتهت جلستك بعد فترة من عدم النشاط. سجّل الدخول من جديد.';
+
+  @override
+  String get dashInviteTitle => 'قبول الدعوة';
+
+  @override
+  String get dashInviteIntro =>
+      'أنشئ حسابك في بناء باستخدام البريد الإلكتروني الذي وصلته الدعوة.';
+
+  @override
+  String get dashNameLabel => 'الاسم المعروض';
+
+  @override
+  String get dashNewPasswordLabel => 'كلمة مرور جديدة (8 أحرف على الأقل)';
+
+  @override
+  String get dashPasswordTooShort => 'كلمة المرور قصيرة جداً.';
+
+  @override
+  String get dashInviteAccept => 'إنشاء الحساب';
+
+  @override
+  String get dashInviteGuardianDone =>
+      'تم إنشاء حسابك. يستخدم أولياء الأمور تطبيق بناء على الهاتف أو الجهاز اللوحي.';
+
+  @override
+  String get dashRoleAdmin => 'إدارة';
+
+  @override
+  String get dashRoleSpecialist => 'أخصائي';
+
+  @override
+  String get dashRoleGuardian => 'ولي أمر';
+
+  @override
+  String get dashRolesFixedNote =>
+      'الأدوار ثابتة: إدارة، أخصائي، ولي أمر. ملف الطفل لا يحتاج إلى تسجيل دخول.';
+
+  @override
+  String get dashUsersTitle => 'المستخدمون والدعوات';
+
+  @override
+  String get dashInviteButton => 'دعوة شخص';
+
+  @override
+  String get dashAccountsSection => 'الحسابات';
+
+  @override
+  String get dashInvitationsSection => 'الدعوات';
+
+  @override
+  String get dashStatusActive => 'نشط';
+
+  @override
+  String get dashStatusDeactivated => 'موقوف';
+
+  @override
+  String get dashEditRoles => 'تغيير الأدوار';
+
+  @override
+  String get dashDeactivate => 'إيقاف الحساب';
+
+  @override
+  String dashDeactivateConfirmTitle(String name) {
+    return 'إيقاف حساب $name؟';
+  }
+
+  @override
+  String get dashDeactivateConfirmBody =>
+      'لن يتمكن هذا الحساب من الدخول، ويبقى سجله محفوظاً. يمكن إعادة تفعيله بمنحه دوراً من جديد.';
+
+  @override
+  String dashRolesDialogTitle(String name) {
+    return 'أدوار $name';
+  }
+
+  @override
+  String get dashRolesAtLeastOne =>
+      'اختر دوراً واحداً على الأقل. لإزالة كل الأدوار استخدم إيقاف الحساب.';
+
+  @override
+  String get dashInviteDialogTitle => 'دعوة إلى بناء';
+
+  @override
+  String get dashInviteRoleLabel => 'الدور';
+
+  @override
+  String get dashInviteSend => 'إنشاء الدعوة';
+
+  @override
+  String get dashInviteLinkTitle => 'رابط الدعوة جاهز';
+
+  @override
+  String dashInviteLinkBody(String date, String email) {
+    return 'يعمل الرابط مرة واحدة فقط حتى $date. أرسله إلى $email.';
+  }
+
+  @override
+  String get dashInviteEmailPending =>
+      'الإرسال التلقائي بالبريد سيتوفر بعد قرار الاستضافة (D7). حتى ذلك الحين انسخ الرابط وأرسله بنفسك.';
+
+  @override
+  String get dashCopyLink => 'نسخ الرابط';
+
+  @override
+  String get dashLinkCopied => 'تم نسخ الرابط.';
+
+  @override
+  String get dashInvitationPending => 'بانتظار القبول';
+
+  @override
+  String get dashInvitationExpired => 'منتهية';
+
+  @override
+  String get dashInvitationUsed => 'مقبولة';
+
+  @override
+  String get dashInvitationNoEmail => 'دعوة مستخدمة';
+
+  @override
+  String dashInvitationExpires(String date) {
+    return 'تنتهي في $date';
+  }
+
+  @override
+  String get dashInvitationCancelled => 'تم إلغاء الدعوة.';
+
+  @override
+  String get dashResend => 'إعادة الإرسال برابط جديد';
+
+  @override
+  String get dashCancelInvitation => 'إلغاء الدعوة';
+
+  @override
+  String get dashNoInvitations => 'لا توجد دعوات.';
+
+  @override
+  String get dashChildrenAdminTitle => 'الأطفال وأولياء الأمور';
+
+  @override
+  String get dashAddChild => 'إضافة طفل';
+
+  @override
+  String get dashChildNameLabel => 'اسم التعريف (ليس الاسم الرسمي)';
+
+  @override
+  String get dashBirthYearLabel => 'سنة الميلاد';
+
+  @override
+  String get dashBirthMonthLabel => 'شهر الميلاد';
+
+  @override
+  String get dashBirthLabel => 'الميلاد';
+
+  @override
+  String get dashContentLocaleLabel => 'لغة المحتوى';
+
+  @override
+  String get dashNumeralStyleLabel => 'شكل الأرقام';
+
+  @override
+  String get dashNumeralsWestern => 'أرقام غربية 1 2 3';
+
+  @override
+  String get dashNumeralsEastern => 'أرقام عربية مشرقية ١ ٢ ٣';
+
+  @override
+  String get dashLocaleArabic => 'العربية';
+
+  @override
+  String get dashLocaleEnglish => 'الإنجليزية';
+
+  @override
+  String get dashMinimalFieldsNote =>
+      'نحفظ أقل قدر ممكن من البيانات: لا تشخيص ولا اسم رسمي.';
+
+  @override
+  String get dashSelectChild => 'اختر طفلاً لعرض التفاصيل.';
+
+  @override
+  String get dashChildrenEmptyAdmin => 'لا يوجد أطفال بعد. أضف أول طفل.';
+
+  @override
+  String get dashGuardiansSection => 'أولياء الأمور';
+
+  @override
+  String get dashSpecialistsSection => 'الأخصائيون المسؤولون';
+
+  @override
+  String get dashConsentSection => 'الموافقة';
+
+  @override
+  String get dashLinkGuardian => 'ربط ولي أمر';
+
+  @override
+  String get dashAssignSpecialist => 'إسناد أخصائي';
+
+  @override
+  String get dashUnlink => 'إلغاء الربط';
+
+  @override
+  String dashUnlinkBody(String name) {
+    return 'سيفقد $name الوصول إلى بيانات الطفل عند المزامنة التالية.';
+  }
+
+  @override
+  String get dashEndAssignment => 'إنهاء الإسناد';
+
+  @override
+  String dashEndAssignmentBody(String name) {
+    return 'لن يرى $name هذا الطفل بعد الآن.';
+  }
+
+  @override
+  String get dashNoGuardians => 'لا يوجد ولي أمر مرتبط.';
+
+  @override
+  String get dashNoSpecialists => 'لم يُسند أي أخصائي بعد.';
+
+  @override
+  String get dashChooseGuardian => 'اختر ولي أمر';
+
+  @override
+  String get dashChooseSpecialist => 'اختر أخصائياً';
+
+  @override
+  String get dashNoCandidates =>
+      'لا يوجد حساب متاح. ادعُ الشخص أولاً من صفحة المستخدمين.';
+
+  @override
+  String get dashConsentGiven => 'موافقة مسجلة';
+
+  @override
+  String get dashConsentWithdrawn => 'تم سحب الموافقة';
+
+  @override
+  String get dashConsentNone => 'لا توجد موافقة';
+
+  @override
+  String get dashConsentMissingFlag => 'بلا موافقة';
+
+  @override
+  String dashConsentDetail(String version, String date) {
+    return 'النسخة $version · $date';
+  }
+
+  @override
+  String get dashConsentOnPaper => 'ورقية';
+
+  @override
+  String get dashChildStatusActive => 'نشط';
+
+  @override
+  String get dashChildStatusDeactivated => 'موقوف';
+
+  @override
+  String get dashChildStatusDeletionPending => 'طلب حذف';
+
+  @override
+  String get dashOpenProfile => 'فتح الملف';
+
+  @override
+  String get dashDeactivateChild => 'إيقاف ملف الطفل';
+
+  @override
+  String get dashDeactivateChildBody =>
+      'سيختفي الطفل من الأجهزة عند المزامنة التالية، ويبقى سجله محفوظاً.';
+
+  @override
+  String get dashReactivateChild => 'إعادة التفعيل';
+
+  @override
+  String get dashRequestDeletion => 'طلب حذف البيانات';
+
+  @override
+  String get dashRequestDeletionBody =>
+      'يُسجَّل الطلب ويختفي الطفل من الأجهزة فوراً. يتم الحذف حسب سياسة الاحتفاظ بالبيانات التي ما زالت قيد القرار (D7). لا يمكن التراجع عن الطلب من هنا.';
+
+  @override
+  String get dashAdminNote => 'ملاحظة إدارية';
+
+  @override
+  String get dashCenterSection => 'إعدادات المركز';
+
+  @override
+  String get dashCenterName => 'اسم المركز';
+
+  @override
+  String get dashDefaultLocale => 'اللغة الافتراضية';
+
+  @override
+  String get dashDefaultNumerals => 'شكل الأرقام للأطفال الجدد';
+
+  @override
+  String get dashUnsyncedThreshold => 'تنبيه عدم المزامنة بعد (ساعات)';
+
+  @override
+  String get dashChildrenTitle => 'أطفالي';
+
+  @override
+  String get dashChildrenSubtitle => 'الأطفال المسندون إليك فقط';
+
+  @override
+  String get dashChildrenEmpty => 'لا يوجد أطفال مسندون إليك بعد.';
+
+  @override
+  String get dashProfileOverviewTab => 'نظرة عامة';
+
+  @override
+  String get dashAtAGlance => 'لمحة سريعة';
+
+  @override
+  String get dashPlanStatus => 'الخطة';
+
+  @override
+  String get dashPlanNone => 'لا توجد خطة بعد';
+
+  @override
+  String get dashPlanDraft => 'مسودة';
+
+  @override
+  String get dashPlanActive => 'نشطة';
+
+  @override
+  String get dashPlanClosed => 'مغلقة';
+
+  @override
+  String get dashLastActivityLabel => 'آخر نشاط';
+
+  @override
+  String get dashLastSyncLabel => 'آخر مزامنة';
+
+  @override
+  String get dashContextMix => 'المنزل والمركز';
+
+  @override
+  String dashContextMixValue(String home, String center) {
+    return 'المنزل $home · المركز $center';
+  }
+
+  @override
+  String get dashDevProfile => 'الملف التطوري';
+
+  @override
+  String get dashStrengths => 'نقاط القوة';
+
+  @override
+  String get dashDifficulties => 'نقاط تحتاج إلى دعم';
+
+  @override
+  String get dashProfileEmpty =>
+      'لا توجد مدخلات بعد. يمكن للطفل أن يلعب وأن تكون له خطة من دون تقييم.';
+
+  @override
+  String get dashAddEntry => 'إضافة مدخل';
+
+  @override
+  String get dashEntryKind => 'النوع';
+
+  @override
+  String get dashEntrySkill => 'المهارة';
+
+  @override
+  String get dashEntryNote => 'ملاحظة (اختيارية)';
+
+  @override
+  String dashEntryBy(String author, String date) {
+    return '$author · $date';
+  }
+
+  @override
+  String get dashRemove => 'حذف';
+
+  @override
+  String dashRemoveEntryBody(String skill) {
+    return 'حذف المدخل الخاص بالمهارة $skill من الملف التطوري؟';
+  }
+
+  @override
+  String get dashComfortSection => 'إعدادات الراحة';
+
+  @override
+  String get dashSound => 'الصوت';
+
+  @override
+  String get dashVolume => 'مستوى الصوت';
+
+  @override
+  String get dashAnimation => 'الحركة';
+
+  @override
+  String get dashLowStimulation => 'وضع التحفيز المنخفض';
+
+  @override
+  String get dashHighContrast => 'تباين عالٍ';
+
+  @override
+  String get dashAccommodationsSection => 'التسهيلات';
+
+  @override
+  String get dashTapToPlace => 'النقر بدلاً من السحب';
+
+  @override
+  String get dashReinforcement => 'كثافة التعزيز';
+
+  @override
+  String get dashPendingClinicalOwner =>
+      'تُحدَّد القيم مع المسؤول السريري (D6)';
+
+  @override
+  String get dashSettingsSyncNote =>
+      'تصل التغييرات إلى أجهزة الطفل عند المزامنة التالية.';
+
+  @override
+  String get dashReadOnlyBadge => 'قراءة فقط';
+
+  @override
+  String get dashReadOnlyAdmin =>
+      'عرض للقراءة فقط. تم تسجيل هذا الاطلاع مع سببه في سجل التدقيق.';
+
+  @override
+  String get dashPurposeTitle => 'سبب الاطلاع على الملف';
+
+  @override
+  String get dashPurposeBody =>
+      'اختر سبب الاطلاع. يُسجَّل اطلاع الإدارة على البيانات السريرية مع السبب.';
+
+  @override
+  String get dashPurposeCaseReview => 'مراجعة الحالة';
+
+  @override
+  String get dashPurposeSpecialistAbsence => 'غياب الأخصائي';
+
+  @override
+  String get dashPurposeGuardianRequest => 'طلب من ولي الأمر';
+
+  @override
+  String get dashPurposeQualityReview => 'مراجعة الجودة';
+
+  @override
+  String get dashPurposeSafeguarding => 'حماية الطفل';
+
+  @override
+  String get dashPurposeDataRights => 'طلب يخص حقوق البيانات';
+
+  @override
+  String get dashPurposeOther => 'سبب آخر';
+
+  @override
+  String get dashPurposeNote => 'اكتب السبب';
+
+  @override
+  String get dashSettingsTitle => 'إعدادات الحساب';
+
+  @override
+  String get dashProfileSection => 'الملف الشخصي';
+
+  @override
+  String get dashLanguageLabel => 'لغة الواجهة';
+
+  @override
+  String get dashYourRoles => 'أدوارك';
+
+  @override
+  String get dashPasswordSection => 'كلمة المرور';
+
+  @override
+  String get dashChangePassword => 'تغيير كلمة المرور';
+
+  @override
+  String get dashPasswordChanged => 'تم تغيير كلمة المرور.';
+
+  @override
+  String get dashSecuritySection => 'الأمان';
+
+  @override
+  String dashSessionNote(String minutes) {
+    return 'تنتهي الجلسة تلقائياً بعد $minutes دقيقة من عدم النشاط.';
+  }
+
+  @override
+  String get dashMfaSection => 'التحقق بخطوتين';
+
+  @override
+  String get dashMfaLater => 'لاحقاً';
+
+  @override
   String get syncStatusTitle => 'النتائج';
 
   @override

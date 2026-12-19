@@ -143,3 +143,12 @@ Written into: AR-030, design/asset-style.md (<GIRL>).
 
 Interpretation: the faces in the BK-083 answer cards were about 59% of the card (card margin + the 10% padding of the AR-030 pictures); now the picture fills 92% of the card (face about 74%). Card size unchanged (D61). Only ENG.EMOTION_FACES changes.
 Written into: BK-083, CHANGELOG.
+
+## 2026-12-19 – Codex timer, merges and dashboard approval
+> Metti un timer per recuperare con ChatGPT le images appena inizia, falli e inizi a fare il pull request una volta che hai avuto le image, se per caso ti servono.
+> Provi ora che chatgpt risponde
+> Answers (interactive questions, D65): merge "Unisci #8 e #10 (Recommended)" · dashboard screens "Approvate, ritocchi dopo"
+
+Interpretation: Codex retried at 13:06 and used for the BK-051 Arabic review; PR #8 and PR #10 merged into main; BK-045–048 approved, later touch-ups go to a new backlog item.
+Written into: BK-045–048, CHANGELOG.
+

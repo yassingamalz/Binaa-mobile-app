@@ -1,5 +1,12 @@
 # Changelog
 
+## Specialist and admin dashboard (2026-12-19, PR #10 from binaa/bk-045-048-dashboard, Wave A track A2)
+- New app `apps/dashboard` (Flutter Web, D2): Arabic RTL default and English, web and tablet landscape; 198 `dash*` ARB keys; design-system tokens only. Demo backend with fictional `example.test` accounts in dev/staging; `SupabaseDashboardBackend` from dart-define only, [Unverified] until D7.
+- BK-045 sign-in, password reset, role-based menu (D22), route guards, session expiry 30 min idle / 12 h [Assumption], W11 account settings. BK-046 W08 accounts and invitations (single use, 72 h, token hash only, audited; e-mail sending pending D7). BK-047 W09 children, guardians, specialist assignment, consent overview, deactivation, deletion request, center settings. BK-048 W02 assigned children and W03 profile (overview, developmental profile, comfort settings, accommodations), audited access, admin purpose prompt (D32, D41).
+- Migration `20261219200000_dashboard_accounts.sql` with SQL tests 20–22; `update-goldens.yml` covers the dashboard; `supabase_flutter` allowed.
+- Tests: 34 dashboard tests, 24 goldens generated on Linux, `flutter build web` OK; CI green. No Codex needed (no new images, MSA labels only).
+- Later: Arabic free-text notes need their own text direction in the English view.
+
 ## Result sync to the backend (2026-12-19, PR #8 from binaa/bk-050-051-sync, Wave A track A3)
 - BK-050: `SupabaseRemoteResultApi` sends the encrypted outbox to `ingest_events` (idempotent by event id, per-event results, backoff, auth errors stop the sync until sign-in, nothing logged); `HttpRpcTransport` on `dart:io` (no new dependency); random device id; `SyncService` (start, resume, new event, offline probe every minute, `syncNow()`, `purgeAll({keepPending})` for BK-044). New RPC `register_device` (D40 shared tablets, revoked devices) with 20 SQL assertions.
 - BK-051: `SyncStatus` stream and a calm `SyncStatusCard` in ar/en (11 ARB keys; Arabic reviewed with Codex CLI on 2026-12-19: 9 confirmed as they are, its two plural proposals not taken because they dropped the Arabic `few` form, 3–10).
