@@ -1,5 +1,12 @@
 # Changelog
 
+## Plan to the complete application (2026-12-19, PR from binaa/plan-full-app)
+- Status review against the original plan: P0 and P1 done, P2 about 40% (identity and dashboard not started), P3 about 55%, P4 child side only.
+- PLAN.md rewritten: goal is the complete application (user: "Vorrei chiudere l'applicativo, non solo le MVP"), waves A (foundations, G2, G3), B (MVP, G4), C (P5 features), pilot last; blocking decisions D6, D7, D21, D30, D31.
+- TIMELINE.md: rows for the blocks of 2026-12-09, 2026-12-14, 2026-12-19 and the three waves.
+- CLAUDE.md: GitHub and pull-request workflow replaces the local-only rule; packaging in `out/` only for batches 01–07.
+- BK-032, BK-034, BK-095 closed as superseded by BK-099.
+
 ## Specialist and admin dashboard (2026-12-19, PR #10 from binaa/bk-045-048-dashboard, Wave A track A2)
 - New app `apps/dashboard` (Flutter Web, D2): Arabic RTL default and English, web and tablet landscape; 198 `dash*` ARB keys; design-system tokens only. Demo backend with fictional `example.test` accounts in dev/staging; `SupabaseDashboardBackend` from dart-define only, [Unverified] until D7.
 - BK-045 sign-in, password reset, role-based menu (D22), route guards, session expiry 30 min idle / 12 h [Assumption], W11 account settings. BK-046 W08 accounts and invitations (single use, 72 h, token hash only, audited; e-mail sending pending D7). BK-047 W09 children, guardians, specialist assignment, consent overview, deactivation, deletion request, center settings. BK-048 W02 assigned children and W03 profile (overview, developmental profile, comfort settings, accommodations), audited access, admin purpose prompt (D32, D41).
