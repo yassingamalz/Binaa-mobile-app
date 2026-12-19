@@ -3,7 +3,7 @@
 **Updated:** 2026-12-19, after a status review against the original plan. User: "Vorrei chiudere l'applicativo, non solo le MVP, a breve, quindi vai un po' spedito".
 **Current state:** Phase 2 (Foundations) open; Phase 3 (Game engines) about half done; Phase 4 started on the child side only.
 **Goal now:** the complete application (P4 MVP plus the P5 features that are code), not only the MVP. The pilot (BK-082) comes last and needs D6 and D7.
-**How we work (since 2026-12-19):** pull requests to `main` from `binaa/<topic>` branches, one git worktree per parallel session or agent, CI on GitHub is the reference (goldens on Linux). Images and spoken Egyptian Arabic text with Codex CLI (D73, L42); everything else by Claude.
+**How we work (since 2026-12-19):** pull requests to `main` from `binaa/<topic>` branches, one git worktree per parallel session or agent, CI on GitHub is the reference (goldens on Linux). Images and spoken Egyptian Arabic text with Codex CLI (D73, L42); everything else by Claude. Claude merges each PR when CI is green; visual approval only at the user's final test (2026-12-19).
 
 ## Phases and gates
 Source: roadmap in `docs/brief.md` and `docs/15-roadmap.md`.

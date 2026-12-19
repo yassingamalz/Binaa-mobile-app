@@ -119,6 +119,7 @@ The user must see and approve anything visual before it is `Done`. Send screensh
 - If neither can run in this environment, say so in the report, keep the item `Awaiting visual approval`, and list the exact command for the user to generate the screenshots locally. Never present a mock-up drawn by hand as a screenshot of the app.
 
 **Approval**
+- Since 2026-12-19 (user: "l'approvazione lo faccio solo quando faccio il test finale"): visual approval is collected once, at the final test of the application. Until then visual items stay `Awaiting visual approval (final test)`; screenshots are still produced and listed in each PR, but the user is not asked per screen. PRs are merged by Claude when CI is green.
 - The user replies per item: approved, or changes requested. Record the result in `BACKLOG.md`.
 - Changes requested → a new backlog item linked to the original.
 

@@ -159,3 +159,9 @@ Written into: PLAN.md, TIMELINE.md, CLAUDE.md (sections 1 and 5), BACKLOG (BK-03
 Interpretation: Codex retried at 13:06 and used for the BK-051 Arabic review; PR #8 and PR #10 merged into main; BK-045–048 approved, later touch-ups go to a new backlog item.
 Written into: BK-045–048, CHANGELOG.
 
+## 2026-12-19 – Merge open PRs, approval only at the final test
+> Unisci tutto se abbiamo qualcosa di aperto, ma l'approvazione lo faccio solo quando faccio il test finale.
+
+Interpretation: Claude merges every open PR once its CI is green, without asking per PR; the user gives visual approvals only at the final test of the application, so items stay `Awaiting visual approval (final test)` and Claude does not ask for approval of each screen in between.
+Written into: PLAN.md (how we work), CLAUDE.md section 6.
+
