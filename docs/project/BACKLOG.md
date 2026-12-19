@@ -565,7 +565,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E04 – Offline cache and sync
 
 ### BK-050 – Encrypted local cache, outbox and sync worker
-- Phase: P2 · Batch: 2026-12-14 engines · Status: In progress
+- Phase: P2 · Batch: 2026-12-14 engines · Status: In progress – remote side done (PR #8, 2026-12-19): Supabase remote, register_device RPC, sync service; still to do: cache of assignments and content, server pull (FR-SY-01/05); real backend after D7
 - Visual: no
 - Labels: phase:2, type:feature, area:backend, scope:mvp
 - Story: As a child playing at home without internet, I want my assigned activities to work offline and my results to reach the center later, so that home practice is never lost.
@@ -578,7 +578,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-035, BK-036, D4, D39, D40
 
 ### BK-051 – Sync status for families and staff
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: In progress – status model and card done (PR #8, 2026-12-19); to place in P01, S01, A06 and the dashboard when those screens exist
 - Visual: yes
 - Labels: phase:4, type:feature, area:parent, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want to see when a child's device last synced and whether results are pending, so that I know whether "no home activity" means no play or no sync.
