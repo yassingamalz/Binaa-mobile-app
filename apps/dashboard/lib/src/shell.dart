@@ -35,11 +35,30 @@ class DashboardShell extends StatelessWidget {
   static List<_MenuItem> _items(AppLocalizations l, StaffUser user) => [
     if (user.isSpecialist)
       _MenuItem(
+        'menu_home',
+        DashRoutes.specialistHome,
+        Icons.dashboard_outlined,
+        l.dashMenuHome,
+      ),
+    if (user.isSpecialist)
+      _MenuItem(
         'menu_children',
         DashRoutes.children,
         Icons.child_care_outlined,
         l.dashMenuChildren,
       ),
+    _MenuItem(
+      'menu_library',
+      DashRoutes.library,
+      Icons.local_library_outlined,
+      l.dashMenuLibrary,
+    ),
+    _MenuItem(
+      'menu_content',
+      DashRoutes.content,
+      Icons.fact_check_outlined,
+      l.dashMenuContent,
+    ),
     if (user.isAdmin) ...[
       _MenuItem(
         'menu_users',

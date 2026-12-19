@@ -7,7 +7,11 @@ import 'screens/account_settings_screen.dart';
 import 'screens/child_profile_screen.dart';
 import 'screens/children_admin_screen.dart';
 import 'screens/children_screen.dart';
+import 'screens/content_review_screen.dart';
+import 'screens/library_screen.dart';
+import 'screens/plan_screen.dart';
 import 'screens/sign_in_screen.dart';
+import 'screens/specialist_home_screen.dart';
 import 'screens/users_screen.dart';
 import 'session.dart';
 import 'shell.dart';
@@ -17,11 +21,27 @@ abstract final class DashRoutes {
   static const signIn = '/sign-in';
   static const invite = '/invite';
 
+  /// W01 specialist home (BK-073).
+  static const specialistHome = '/home';
+
   /// W02 children list (specialist).
   static const children = '/children';
 
   /// W03 child profile.
   static String child(String id) => '/children/$id';
+
+  /// W04 plan and goals (BK-068).
+  static String plan(String id) => '/children/$id/plan';
+
+  /// W05 activity library (BK-069); for a child it offers W06.
+  static const library = '/library';
+  static String libraryFor(String childId, {String? replace}) => Uri(
+    path: library,
+    queryParameters: {'child': childId, 'replace': ?replace},
+  ).toString();
+
+  /// W10 content review and publish (BK-062).
+  static const content = '/content';
 
   /// W08 users and invitations (admin).
   static const users = '/admin/users';
@@ -33,9 +53,10 @@ abstract final class DashRoutes {
   /// W11 account settings (all staff).
   static const settings = '/settings';
 
-  /// Start page by role (FR-ID-04): specialists start on W02, an admin-only
+  /// Start page by role (FR-ID-04): specialists start on W01, an admin-only
   /// account on W08.
-  static String home(StaffUser user) => user.isSpecialist ? children : users;
+  static String home(StaffUser user) =>
+      user.isSpecialist ? specialistHome : users;
 }
 
 GoRouter buildRouter(SessionController session, {String? initialLocation}) {
@@ -59,7 +80,11 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
       if (path.startsWith('/admin') && !user.isAdmin) {
         return DashRoutes.home(user);
       }
-      if (path == DashRoutes.children && !user.isSpecialist) {
+      final specialistOnly =
+          path == DashRoutes.children ||
+          path == DashRoutes.specialistHome ||
+          path.endsWith('/plan');
+      if (specialistOnly && !user.isSpecialist) {
         return DashRoutes.home(user);
       }
       return null;
@@ -83,6 +108,26 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
         ),
         routes: [
           GoRoute(
+            path: DashRoutes.specialistHome,
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: SpecialistHomeScreen()),
+          ),
+          GoRoute(
+            path: DashRoutes.library,
+            pageBuilder: (context, state) => NoTransitionPage(
+              child: LibraryScreen(
+                key: ValueKey(state.uri.toString()),
+                childId: state.uri.queryParameters['child'],
+                replacing: state.uri.queryParameters['replace'],
+              ),
+            ),
+          ),
+          GoRoute(
+            path: DashRoutes.content,
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: ContentReviewScreen()),
+          ),
+          GoRoute(
             path: DashRoutes.children,
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: ChildrenScreen()),
@@ -95,6 +140,19 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
                     childId: state.pathParameters['childId']!,
                   ),
                 ),
+                routes: [
+                  GoRoute(
+                    path: 'plan',
+                    pageBuilder: (context, state) => NoTransitionPage(
+                      child: PlanScreen(
+                        key: ValueKey(
+                          'plan_${state.pathParameters['childId']}',
+                        ),
+                        childId: state.pathParameters['childId']!,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
