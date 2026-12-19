@@ -745,6 +745,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] FR-CM-03 met (C02): 9 worlds = 9 domains; assigned activities shown; unassigned hidden, not locked
   - [ ] Free practice only when switched on for this child; results tagged `free_practice` (FR-AS-08, D27)
 - Progress (2026-12-19): a C02 tile opens its world (route C02-WORLD `/child/:childRef/skills/:world`, rail on Skills): C03-style cards of the assigned activities whose `domain` matches the world, «العب» opens C05 and leaving returns to the world; calm empty state with «عوالم أخرى». [Assumption – pending D27] assigned = the demo list, free practice off, unassigned hidden. Open questions for the user: "done today" check on the cards, empty-state wording, return to world or home.
+- Progress (2026-12-19, PR binaa/bk-083-emotions): user answers (interactive questions) "fatto oggi" "Sì, spunta leggera (Recommended)", after a game "Al mondo (Recommended)", empty state "Sì, va bene (Recommended)". A small green check «لعبتها اليوم / Played today» sits in the end corner of a world card when the activity was finished today on this device (encrypted outbox, demo child only until D27); the card stays playable.
 - Depends on: BK-063, BK-070, D27
 
 ### BK-065 – Activity details, player and completion
@@ -956,13 +957,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E14 – Growth after the pilot (Later)
 
 ### BK-083 – "Recognize facial emotions" engine (Choice preset)
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: 2026-12-19 emotions (PR) · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:5, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:later
 - Story: As a specialist, I want an emotions game, so that the social and emotional domain also has practice activities.
 - Acceptance criteria:
   - [ ] Preset `ENG.EMOTION_FACES` on F1 (catalog #12); emotion set and style approved by the clinical owner
   - [ ] Candidate to swap into the MVP if the specialists choose it (catalog Q16) [Assumption – pending D6]
+- Progress (2026-12-19): `ENG.EMOTION_FACES` in packages/engines/choice, task mode `word_to_face` (user: "Parola → volto (Recommended)"): the emotion word (Arabic in the gender of the face, «سعيد / سعيدة») above `optionsCount` faces of the same character; error code `confused_with`, hint ladder as BK-055. Demo ACT-EMOTION_FACE-0001 (SOC.EMR, 6 questions, 3 faces) on the new CS-EMOTIONS-01 with the AR-030 faces (six emotions "6 emozioni" + "Calmo (Recommended)", boy and girl "Bambino e bambina", generated with Codex CLI, D73). In the validator's `ENGINES`. No instruction voice yet (voices "Later"). [Assumption – pending D6] emotion set, wording and values; other task modes (face → word, face → face, situation → face) later. Open for the specialists: should the word also be spoken as a hint (audio label)? Follow-ups found in review: the result keeps errorType `confused_with` but not which emotion was chosen (`EmotionFacesPreset.chosenEmotion` exists, not yet stored: needs a result-event field); test helper `currentAnswer` does not know this play area; d71 "every demo activity passes the engine checks" only parses the JSON (BK-083's own test runs the real check).
 - Depends on: BK-055, D6
 
 ### BK-084 – Remaining presets on the Choice, Pairing and Slots families

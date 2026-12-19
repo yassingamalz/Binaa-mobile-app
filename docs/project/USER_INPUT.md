@@ -123,3 +123,17 @@ Written into: BK-114, BK-053, BK-115, D74, D75, D76.
 
 Interpretation: open PR #5 with gh; bring main in order by merging the finished PRs (#3 BK-114, #4 BK-053, then #5 once green) and recording their tracking lines; then give the prompt for the next session, which generates its images with Codex CLI (D73).
 Written into: BACKLOG, DECISIONS, CHANGELOG.
+
+## 2026-12-19 – Next block BK-083 and BK-064 open questions (interactive questions, D65)
+> Answers: block "BK-083 emozioni (Recommended)" · emotions "6 emozioni" · faces "Bambino e bambina" · game mode "Parola → volto (Recommended)"
+> Answers: sixth emotion "Calmo (Recommended)" · girl "Coetanea, codini (Recommended)" · BK-064 "fatto oggi" check "Sì, spunta leggera (Recommended)" · after a game "Al mondo (Recommended)"
+> Answers: BK-064 empty state «لا توجد ألعاب هنا الآن» / «عوالم أخرى» "Sì, va bene (Recommended)" · go "Sì, procedi (Recommended)"
+
+Interpretation: BK-083 on branch `binaa/bk-083-emotions` with the six emotions happy, sad, angry, scared, surprised, calm, each on the boy and on a girl of the same age with two pigtails (12 faces, AR-030, Codex CLI, D73); first face (boy, happy) shown for approval before the other eleven. Demo mode word → face. BK-064 in the same PR: a light check on the world's cards for activities played today; return to the world after a game and the empty-state text stay as they are.
+Written into: BK-083, BK-064, AR-030, CHANGELOG.
+
+## 2026-12-19 – AR-030 first face and the girl (interactive questions, D65)
+> Answers: first face (boy, happy) "OK, procedi (Recommended)" · girl "Quella già nell'app (Recommended)"
+
+Interpretation: the other eleven faces follow the approved boy face; the girl is the one already in the app (`girl_avatar.png`: curly hair in two puffs with orange hair ties, pink hoodie, purple backpack), which also fits the earlier answer "Coetanea, codini".
+Written into: AR-030, design/asset-style.md (<GIRL>).
