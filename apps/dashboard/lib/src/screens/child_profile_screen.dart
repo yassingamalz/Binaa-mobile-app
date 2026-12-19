@@ -730,6 +730,7 @@ class _AddEntryDialogState extends State<_AddEntryDialog> {
                 _skills = DashboardScope.of(context).backend.skillIds();
               }),
               builder: (context, skills) => DropdownButtonFormField<String>(
+                isExpanded: true,
                 key: const Key('entrySkill'),
                 initialValue: _skill,
                 decoration: InputDecoration(labelText: l.dashEntrySkill),
@@ -911,6 +912,7 @@ class _AccommodationsCard extends StatelessWidget {
                 : null,
           ),
           DropdownButtonFormField<NumeralStyle>(
+            isExpanded: true,
             key: const Key('accNumerals'),
             initialValue: a.numeralStyle,
             decoration: InputDecoration(labelText: l.dashNumeralStyleLabel),

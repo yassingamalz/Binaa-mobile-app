@@ -372,6 +372,7 @@ class _CenterCardState extends State<_CenterCard> {
               ),
               const SizedBox(height: BenaaSpacing.md),
               DropdownButtonFormField<ContentLocale>(
+                isExpanded: true,
                 key: const Key('centerLocale'),
                 initialValue: s.defaultLocale,
                 decoration: InputDecoration(labelText: l.dashDefaultLocale),
@@ -384,6 +385,7 @@ class _CenterCardState extends State<_CenterCard> {
               ),
               const SizedBox(height: BenaaSpacing.md),
               DropdownButtonFormField<NumeralStyle>(
+                isExpanded: true,
                 key: const Key('centerNumerals'),
                 initialValue: s.defaultNumeralStyle,
                 decoration: InputDecoration(labelText: l.dashDefaultNumerals),

@@ -851,6 +851,7 @@ class _AddChildDialogState extends State<_AddChildDialog> {
                 children: [
                   Expanded(
                     child: DropdownButtonFormField<int>(
+                      isExpanded: true,
                       key: const Key('birthYearField'),
                       initialValue: _year,
                       decoration: InputDecoration(
@@ -866,6 +867,7 @@ class _AddChildDialogState extends State<_AddChildDialog> {
                   const SizedBox(width: BenaaSpacing.md),
                   Expanded(
                     child: DropdownButtonFormField<int>(
+                      isExpanded: true,
                       key: const Key('birthMonthField'),
                       initialValue: _month,
                       decoration: InputDecoration(
@@ -882,6 +884,7 @@ class _AddChildDialogState extends State<_AddChildDialog> {
               ),
               const SizedBox(height: BenaaSpacing.md),
               DropdownButtonFormField<ContentLocale>(
+                isExpanded: true,
                 key: const Key('childLocaleField'),
                 initialValue: _locale,
                 decoration: InputDecoration(
@@ -895,6 +898,7 @@ class _AddChildDialogState extends State<_AddChildDialog> {
               ),
               const SizedBox(height: BenaaSpacing.md),
               DropdownButtonFormField<NumeralStyle>(
+                isExpanded: true,
                 key: const Key('childNumeralsField'),
                 initialValue: _numerals,
                 decoration: InputDecoration(labelText: l.dashNumeralStyleLabel),
