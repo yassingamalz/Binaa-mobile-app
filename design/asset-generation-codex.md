@@ -56,9 +56,13 @@ One asset per run. Codex runs are separate, so family consistency comes from the
 - no text, letters, numbers, logos or watermark;
 - same family as the references (style, light, shadow, colour softness), palette from `design/asset-style.md`;
 - child-appropriate and calm, original design;
-- request-specific acceptance criteria in `ASSET_REQUESTS.md` (e.g. AR-028: fruit and animals told apart at a glance).
+- request-specific acceptance criteria in `ASSET_REQUESTS.md` (e.g. AR-028: fruit and animals told apart at a glance);
+- the colours that make the subject recognisable (a cow with pink spots reads as a pig: say "black-and-white spots" in the subject, L41).
+- For a set: one contact sheet with all files on light and dark backgrounds and at 64 px, shown to the user.
 
 **If a check fails**: run the generation again with a corrected subject (say what to fix, e.g. "smaller, more padding", "no shadow under the leaf"). At most 3 attempts per file; then Claude reports the file to the user instead of trying again.
+
+**Same visual size in a set**: `check_asset.ps1 -MinPaddingPercent 0 -Reframe 10` writes `<name>.framed.png` (subject cropped, centred, fitted inside 10% padding). Codex frames every image differently (AR-028: padding from 2% to 24%), so a set of icons is always reframed instead of regenerated; the framed file is checked again and is the one integrated (L40).
 
 **Clean-up**: `check_asset.ps1 -Clean` writes `<name>.clean.png` (faint halo removed, subject fully opaque; the rule of `clean_ar018.py`). Use it only when the dark preview shows a halo, and check the cleaned file again.
 

@@ -14,6 +14,9 @@
     - alpha statistics (subject opacity, faint halo pixels)
     - previews <name>.on-light.png and <name>.on-dark.png next to the file, in a 'previews' folder
 
+  -Reframe 10 writes <name>.framed.png: subject cropped (alpha >= 16), scaled to fit inside 10% padding and
+  centred, so a set of icons has the same visual size.
+
   -Clean writes <name>.clean.png: faint halo removed (alpha < 16 -> 0) and subject made fully opaque
   (alpha >= 240 -> 255, linear in between), the same rule as clean_ar018.py.
 
@@ -25,7 +28,8 @@ param(
   [int] $Size = 1024,
   [double] $MinPaddingPercent = 8,
   [switch] $Opaque,     # scenes: no transparency expected
-  [switch] $Clean
+  [switch] $Clean,
+  [double] $Reframe = 0  # e.g. 10: writes <name>.framed.png, subject cropped, centred, fitted inside this padding (%)
 )
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
@@ -56,6 +60,21 @@ public static class AssetCheck {
     var dst = new Bitmap(src.Width, src.Height, PixelFormat.Format32bppArgb);
     var d = dst.LockBits(new Rectangle(0, 0, dst.Width, dst.Height), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
     Marshal.Copy(b, 0, d.Scan0, b.Length); dst.UnlockBits(d); dst.Save(outPath, ImageFormat.Png); dst.Dispose();
+  }
+  public static void Reframe(Bitmap src, int minx, int miny, int maxx, int maxy, double padPct, string outPath) {
+    int W = src.Width, H = src.Height, bw = maxx - minx + 1, bh = maxy - miny + 1;
+    double box = W * (1 - 2 * padPct / 100.0), k = Math.Min(box / bw, box / bh);
+    int nw = (int)Math.Round(bw * k), nh = (int)Math.Round(bh * k);
+    var dst = new Bitmap(W, H, PixelFormat.Format32bppArgb);
+    using (var g = Graphics.FromImage(dst)) {
+      g.Clear(Color.Transparent);
+      g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+      g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+      g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
+      using (var ia = new ImageAttributes()) { ia.SetWrapMode(System.Drawing.Drawing2D.WrapMode.TileFlipXY);
+        g.DrawImage(src, new Rectangle((W - nw) / 2, (H - nh) / 2, nw, nh), minx, miny, bw, bh, GraphicsUnit.Pixel, ia); }
+    }
+    dst.Save(outPath, ImageFormat.Png); dst.Dispose();
   }
   public static void Preview(Bitmap src, Color bg, string outPath) {
     var p = new Bitmap(src.Width, src.Height);
@@ -94,6 +113,11 @@ try {
   [AssetCheck]::Preview($bmp, [System.Drawing.Color]::White, (Join-Path $prevDir "$stem.on-light.png"))
   [AssetCheck]::Preview($bmp, [System.Drawing.Color]::FromArgb(255, 32, 24, 40), (Join-Path $prevDir "$stem.on-dark.png"))
   Write-Host "Previews: $prevDir\$stem.on-light.png, $stem.on-dark.png"
+  if ($Reframe -gt 0 -and $st[6] -ge 0) {
+    $framedPath = Join-Path (Split-Path $full) "$stem.framed.png"
+    [AssetCheck]::Reframe($bmp, [int]$st[4], [int]$st[5], [int]$st[6], [int]$st[7], $Reframe, $framedPath)
+    Write-Host "Reframed copy ($Reframe% padding, centred): $framedPath (check it again before integrating)"
+  }
   if ($Clean) {
     $cleanPath = Join-Path (Split-Path $full) "$stem.clean.png"
     [AssetCheck]::Clean($bmp, $cleanPath)
