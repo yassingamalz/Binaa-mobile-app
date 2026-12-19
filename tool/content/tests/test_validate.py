@@ -208,7 +208,12 @@ class IdsAndReferences(Fixture):
         def keep_two_girl_faces(cs):
             cs["items"] = [i for i in cs["items"] if i["tags"]["character"] == "boy" or i["tags"]["emotion"] in ("happy", "sad")]
         self.edit("shared/content-sets/CS-EMOTIONS-01.json", keep_two_girl_faces)
-        self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "contentRef", 'character "girl" has faces of 2 emotions'))
+        # Both activities on the set report it (ACT-EMOTION_FACE-0002, BK-061, asks for four faces).
+        self.assertOnlyErrors(
+            run(self.root),
+            (f"{EMOTION}.json", "contentRef", 'character "girl" has faces of 2 emotions'),
+            ("ACT-EMOTION_FACE-0002.json", "contentRef", 'character "girl" has faces of 2 emotions'),
+        )
 
     def test_emotion_word_key_missing(self):
         self.edit("en/content-sets/CS-EMOTIONS-01.json", lambda t: t.pop("emotion_calm"))
