@@ -98,11 +98,11 @@
   },
   "adultGateTitle": "للكبار فقط",
   "@adultGateTitle": {
-    "description": "Title of the placeholder adult-gate dialog (D11)."
+    "description": "BK-042 A07: title of the adult gate (D11)."
   },
-  "adultGateBody": "الإعدادات محمية ببوابة الكبار. ستتوفر البوابة في إصدار لاحق.",
+  "adultGateBody": "للمتابعة، اكتب ناتج الجمع.",
   "@adultGateBody": {
-    "description": "Body of the placeholder adult-gate dialog (D11)."
+    "description": "BK-042 A07: instruction of the parental gate (a sum, numbers only, NFR-A11Y-15)."
   },
   "closeAction": "إغلاق",
   "@closeAction": {
@@ -623,5 +623,1389 @@
   "activityNameDefault": "لعبة",
   "@activityNameDefault": {
     "description": "BK-064: card title of an activity of any other engine without its own title."
+  },
+  "dashAppTitle": "بناء – لوحة المتابعة",
+  "@dashAppTitle": {
+    "description": "BK-045 – BK-048 dashboard: browser tab title of the web dashboard."
+  },
+  "dashBrandName": "بناء",
+  "@dashBrandName": {
+    "description": "BK-045 – BK-048 dashboard: brand name next to the logo in the rail and on the sign-in card."
+  },
+  "dashBrandSubtitle": "لوحة المتابعة",
+  "@dashBrandSubtitle": {
+    "description": "BK-045 – BK-048 dashboard: small line under the brand name."
+  },
+  "dashNotConfigured": "لوحة المتابعة غير مهيأة بعد. تواصل مع فريق التقنية.",
+  "@dashNotConfigured": {
+    "description": "BK-045 – BK-048 dashboard: shown by a production build without a backend configuration."
+  },
+  "dashMenuChildren": "أطفالي",
+  "@dashMenuChildren": {
+    "description": "BK-045 – BK-048 dashboard: rail entry W02 (specialist)."
+  },
+  "dashMenuUsers": "المستخدمون",
+  "@dashMenuUsers": {
+    "description": "BK-045 – BK-048 dashboard: rail entry W08 (admin)."
+  },
+  "dashMenuChildrenAdmin": "الأطفال والأسر",
+  "@dashMenuChildrenAdmin": {
+    "description": "BK-045 – BK-048 dashboard: rail entry W09 (admin)."
+  },
+  "dashMenuSettings": "الإعدادات",
+  "@dashMenuSettings": {
+    "description": "BK-045 – BK-048 dashboard: rail entry W11 (all staff)."
+  },
+  "dashSignOut": "تسجيل الخروج",
+  "@dashSignOut": {
+    "description": "BK-045 – BK-048 dashboard: top bar button."
+  },
+  "dashSwitchLanguage": "English",
+  "@dashSwitchLanguage": {
+    "description": "BK-045 – BK-048 dashboard: language switch button: shows the OTHER language."
+  },
+  "dashSwitchLanguageTooltip": "تغيير اللغة",
+  "@dashSwitchLanguageTooltip": {
+    "description": "BK-045 – BK-048 dashboard: tooltip of the language switch."
+  },
+  "dashDemoBadge": "نسخة تجريبية",
+  "@dashDemoBadge": {
+    "description": "BK-045 – BK-048 dashboard: top bar badge in demo mode (fictional data)."
+  },
+  "dashDemoAccounts": "وضع العرض التجريبي ببيانات خيالية. الحسابات: {admin} (إدارة)، {specialist} (أخصائي)، {lead} (إدارة وأخصائي). كلمة المرور: {password}",
+  "@dashDemoAccounts": {
+    "description": "BK-045 – BK-048 dashboard: hint on the sign-in page in demo mode.",
+    "placeholders": {
+      "admin": {
+        "type": "String"
+      },
+      "specialist": {
+        "type": "String"
+      },
+      "lead": {
+        "type": "String"
+      },
+      "password": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRetry": "إعادة المحاولة",
+  "@dashRetry": {
+    "description": "BK-045 – BK-048 dashboard: retry button of an error state."
+  },
+  "dashCancel": "إلغاء",
+  "@dashCancel": {
+    "description": "BK-045 – BK-048 dashboard: dialog button."
+  },
+  "dashSave": "حفظ",
+  "@dashSave": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashSaved": "تم الحفظ.",
+  "@dashSaved": {
+    "description": "BK-045 – BK-048 dashboard: short confirmation."
+  },
+  "dashClose": "إغلاق",
+  "@dashClose": {
+    "description": "BK-045 – BK-048 dashboard: dialog button."
+  },
+  "dashOpen": "فتح",
+  "@dashOpen": {
+    "description": "BK-045 – BK-048 dashboard: button that opens the child profile after choosing a purpose."
+  },
+  "dashNotSet": "غير محدد",
+  "@dashNotSet": {
+    "description": "BK-045 – BK-048 dashboard: value of an empty field."
+  },
+  "dashNever": "لا يوجد بعد",
+  "@dashNever": {
+    "description": "BK-045 – BK-048 dashboard: value of a date that never happened (no activity, no sync)."
+  },
+  "dashYou": "(أنت)",
+  "@dashYou": {
+    "description": "BK-045 – BK-048 dashboard: marks the signed-in user in the accounts list."
+  },
+  "dashSince": "منذ {date}",
+  "@dashSince": {
+    "description": "BK-045 – BK-048 dashboard: date a guardian was linked or a specialist assigned.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashBackToList": "رجوع",
+  "@dashBackToList": {
+    "description": "BK-045 – BK-048 dashboard: tooltip of the back button."
+  },
+  "dashSearchHint": "ابحث بالاسم",
+  "@dashSearchHint": {
+    "description": "BK-045 – BK-048 dashboard: search field hint."
+  },
+  "dashNoMatch": "لا توجد نتائج.",
+  "@dashNoMatch": {
+    "description": "BK-045 – BK-048 dashboard: search without results."
+  },
+  "dashErrorInvalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "@dashErrorInvalidCredentials": {
+    "description": "BK-045 – BK-048 dashboard: non-revealing sign-in error (FR-ID-02)."
+  },
+  "dashErrorNotStaff": "هذا الحساب لا يملك صلاحية لوحة المتابعة. يستخدم أولياء الأمور تطبيق بناء.",
+  "@dashErrorNotStaff": {
+    "description": "BK-045 – BK-048 dashboard: sign-in of a guardian-only account."
+  },
+  "dashErrorDeactivated": "تم إيقاف هذا الحساب. تواصل مع إدارة المركز.",
+  "@dashErrorDeactivated": {
+    "description": "BK-045 – BK-048 dashboard: sign-in of a deactivated account (FR-AD-01)."
+  },
+  "dashErrorNotAllowed": "لا تملك صلاحية لهذا الإجراء.",
+  "@dashErrorNotAllowed": {
+    "description": "BK-045 – BK-048 dashboard: permission error."
+  },
+  "dashErrorNotFound": "لم يتم العثور على العنصر.",
+  "@dashErrorNotFound": {
+    "description": "BK-045 – BK-048 dashboard: error."
+  },
+  "dashErrorInvitationNotFound": "رابط الدعوة غير صالح.",
+  "@dashErrorInvitationNotFound": {
+    "description": "BK-045 – BK-048 dashboard: unknown invitation token."
+  },
+  "dashErrorInvitationUsed": "تم استخدام رابط الدعوة من قبل.",
+  "@dashErrorInvitationUsed": {
+    "description": "BK-045 – BK-048 dashboard: single-use invitation (FR-ID-01)."
+  },
+  "dashErrorInvitationExpired": "انتهت صلاحية رابط الدعوة. اطلب دعوة جديدة من إدارة المركز.",
+  "@dashErrorInvitationExpired": {
+    "description": "BK-045 – BK-048 dashboard: expired or cancelled invitation (FR-ID-01)."
+  },
+  "dashErrorInvitationEmail": "استخدم البريد الإلكتروني الذي أُرسلت إليه الدعوة.",
+  "@dashErrorInvitationEmail": {
+    "description": "BK-045 – BK-048 dashboard: invitation e-mail mismatch."
+  },
+  "dashErrorCannotChangeSelf": "لا يمكنك إيقاف حسابك أو إزالة دور الإدارة عن نفسك.",
+  "@dashErrorCannotChangeSelf": {
+    "description": "BK-045 – BK-048 dashboard: self-protection of the admin."
+  },
+  "dashErrorInvalidInput": "يرجى مراجعة البيانات المدخلة.",
+  "@dashErrorInvalidInput": {
+    "description": "BK-045 – BK-048 dashboard: validation error."
+  },
+  "dashErrorNetwork": "تعذّر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",
+  "@dashErrorNetwork": {
+    "description": "BK-045 – BK-048 dashboard: network error."
+  },
+  "dashErrorUnknown": "حدث خطأ غير متوقع. حاول مرة أخرى.",
+  "@dashErrorUnknown": {
+    "description": "BK-045 – BK-048 dashboard: unexpected error."
+  },
+  "dashFieldRequired": "هذا الحقل مطلوب.",
+  "@dashFieldRequired": {
+    "description": "BK-045 – BK-048 dashboard: form validation."
+  },
+  "dashEmailInvalid": "أدخل بريداً إلكترونياً صحيحاً.",
+  "@dashEmailInvalid": {
+    "description": "BK-045 – BK-048 dashboard: form validation."
+  },
+  "dashSignInTitle": "تسجيل دخول فريق المركز",
+  "@dashSignInTitle": {
+    "description": "BK-045 – BK-048 dashboard: sign-in title."
+  },
+  "dashSignInSubtitle": "للأخصائيين وإدارة المركز",
+  "@dashSignInSubtitle": {
+    "description": "BK-045 – BK-048 dashboard: sign-in subtitle."
+  },
+  "dashEmailLabel": "البريد الإلكتروني",
+  "@dashEmailLabel": {
+    "description": "BK-045 – BK-048 dashboard: field label."
+  },
+  "dashPasswordLabel": "كلمة المرور",
+  "@dashPasswordLabel": {
+    "description": "BK-045 – BK-048 dashboard: field label."
+  },
+  "dashSignInButton": "تسجيل الدخول",
+  "@dashSignInButton": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashForgotPassword": "نسيت كلمة المرور؟",
+  "@dashForgotPassword": {
+    "description": "BK-045 – BK-048 dashboard: password recovery link (FR-ID-02)."
+  },
+  "dashResetSent": "إذا كان هذا البريد مسجلاً، فستصلك رسالة لإعادة تعيين كلمة المرور.",
+  "@dashResetSent": {
+    "description": "BK-045 – BK-048 dashboard: non-revealing recovery message."
+  },
+  "dashSessionExpired": "انتهت جلستك بعد فترة من عدم النشاط. سجّل الدخول من جديد.",
+  "@dashSessionExpired": {
+    "description": "BK-045 – BK-048 dashboard: staff session expiry (NFR-SEC-11)."
+  },
+  "dashInviteTitle": "قبول الدعوة",
+  "@dashInviteTitle": {
+    "description": "BK-045 – BK-048 dashboard: title of the invitation page."
+  },
+  "dashInviteIntro": "أنشئ حسابك في بناء باستخدام البريد الإلكتروني الذي وصلته الدعوة.",
+  "@dashInviteIntro": {
+    "description": "BK-045 – BK-048 dashboard: intro of the invitation page."
+  },
+  "dashNameLabel": "الاسم المعروض",
+  "@dashNameLabel": {
+    "description": "BK-045 – BK-048 dashboard: field label."
+  },
+  "dashNewPasswordLabel": "كلمة مرور جديدة (8 أحرف على الأقل)",
+  "@dashNewPasswordLabel": {
+    "description": "BK-045 – BK-048 dashboard: field label."
+  },
+  "dashPasswordTooShort": "كلمة المرور قصيرة جداً.",
+  "@dashPasswordTooShort": {
+    "description": "BK-045 – BK-048 dashboard: validation."
+  },
+  "dashInviteAccept": "إنشاء الحساب",
+  "@dashInviteAccept": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashInviteGuardianDone": "تم إنشاء حسابك. يستخدم أولياء الأمور تطبيق بناء على الهاتف أو الجهاز اللوحي.",
+  "@dashInviteGuardianDone": {
+    "description": "BK-045 – BK-048 dashboard: after a guardian accepts an invitation in the browser."
+  },
+  "dashRoleAdmin": "إدارة",
+  "@dashRoleAdmin": {
+    "description": "BK-045 – BK-048 dashboard: role label (fixed role)."
+  },
+  "dashRoleSpecialist": "أخصائي",
+  "@dashRoleSpecialist": {
+    "description": "BK-045 – BK-048 dashboard: role label (fixed role)."
+  },
+  "dashRoleGuardian": "ولي أمر",
+  "@dashRoleGuardian": {
+    "description": "BK-045 – BK-048 dashboard: role label (fixed role)."
+  },
+  "dashRolesFixedNote": "الأدوار ثابتة: إدارة، أخصائي، ولي أمر. ملف الطفل لا يحتاج إلى تسجيل دخول.",
+  "@dashRolesFixedNote": {
+    "description": "BK-045 – BK-048 dashboard: note on W08 (FR-ID-03, D22: no role editor)."
+  },
+  "dashUsersTitle": "المستخدمون والدعوات",
+  "@dashUsersTitle": {
+    "description": "BK-045 – BK-048 dashboard: W08 title."
+  },
+  "dashInviteButton": "دعوة شخص",
+  "@dashInviteButton": {
+    "description": "BK-045 – BK-048 dashboard: W08 button."
+  },
+  "dashAccountsSection": "الحسابات",
+  "@dashAccountsSection": {
+    "description": "BK-045 – BK-048 dashboard: W08 section."
+  },
+  "dashInvitationsSection": "الدعوات",
+  "@dashInvitationsSection": {
+    "description": "BK-045 – BK-048 dashboard: W08 section."
+  },
+  "dashStatusActive": "نشط",
+  "@dashStatusActive": {
+    "description": "BK-045 – BK-048 dashboard: account status."
+  },
+  "dashStatusDeactivated": "موقوف",
+  "@dashStatusDeactivated": {
+    "description": "BK-045 – BK-048 dashboard: account status."
+  },
+  "dashEditRoles": "تغيير الأدوار",
+  "@dashEditRoles": {
+    "description": "BK-045 – BK-048 dashboard: tooltip."
+  },
+  "dashDeactivate": "إيقاف الحساب",
+  "@dashDeactivate": {
+    "description": "BK-045 – BK-048 dashboard: tooltip and button."
+  },
+  "dashDeactivateConfirmTitle": "إيقاف حساب {name}؟",
+  "@dashDeactivateConfirmTitle": {
+    "description": "BK-045 – BK-048 dashboard: confirmation title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashDeactivateConfirmBody": "لن يتمكن هذا الحساب من الدخول، ويبقى سجله محفوظاً. يمكن إعادة تفعيله بمنحه دوراً من جديد.",
+  "@dashDeactivateConfirmBody": {
+    "description": "BK-045 – BK-048 dashboard: confirmation body."
+  },
+  "dashRolesDialogTitle": "أدوار {name}",
+  "@dashRolesDialogTitle": {
+    "description": "BK-045 – BK-048 dashboard: roles dialog title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRolesAtLeastOne": "اختر دوراً واحداً على الأقل. لإزالة كل الأدوار استخدم إيقاف الحساب.",
+  "@dashRolesAtLeastOne": {
+    "description": "BK-045 – BK-048 dashboard: roles dialog validation."
+  },
+  "dashInviteDialogTitle": "دعوة إلى بناء",
+  "@dashInviteDialogTitle": {
+    "description": "BK-045 – BK-048 dashboard: invite dialog title."
+  },
+  "dashInviteRoleLabel": "الدور",
+  "@dashInviteRoleLabel": {
+    "description": "BK-045 – BK-048 dashboard: label."
+  },
+  "dashInviteSend": "إنشاء الدعوة",
+  "@dashInviteSend": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashInviteLinkTitle": "رابط الدعوة جاهز",
+  "@dashInviteLinkTitle": {
+    "description": "BK-045 – BK-048 dashboard: dialog title."
+  },
+  "dashInviteLinkBody": "يعمل الرابط مرة واحدة فقط حتى {date}. أرسله إلى {email}.",
+  "@dashInviteLinkBody": {
+    "description": "BK-045 – BK-048 dashboard: invitation link dialog (single use, expiry).",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "dashInviteEmailPending": "الإرسال التلقائي بالبريد سيتوفر بعد قرار الاستضافة (D7). حتى ذلك الحين انسخ الرابط وأرسله بنفسك.",
+  "@dashInviteEmailPending": {
+    "description": "BK-045 – BK-048 dashboard: note in the invitation link dialog [Assumption – pending D7]."
+  },
+  "dashCopyLink": "نسخ الرابط",
+  "@dashCopyLink": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashLinkCopied": "تم نسخ الرابط.",
+  "@dashLinkCopied": {
+    "description": "BK-045 – BK-048 dashboard: confirmation."
+  },
+  "dashInvitationPending": "بانتظار القبول",
+  "@dashInvitationPending": {
+    "description": "BK-045 – BK-048 dashboard: invitation status."
+  },
+  "dashInvitationExpired": "منتهية",
+  "@dashInvitationExpired": {
+    "description": "BK-045 – BK-048 dashboard: invitation status."
+  },
+  "dashInvitationUsed": "مقبولة",
+  "@dashInvitationUsed": {
+    "description": "BK-045 – BK-048 dashboard: invitation status."
+  },
+  "dashInvitationNoEmail": "دعوة مستخدمة",
+  "@dashInvitationNoEmail": {
+    "description": "BK-045 – BK-048 dashboard: invitation whose e-mail was cleared after use."
+  },
+  "dashInvitationExpires": "تنتهي في {date}",
+  "@dashInvitationExpires": {
+    "description": "BK-045 – BK-048 dashboard: invitation expiry.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashInvitationCancelled": "تم إلغاء الدعوة.",
+  "@dashInvitationCancelled": {
+    "description": "BK-045 – BK-048 dashboard: confirmation."
+  },
+  "dashResend": "إعادة الإرسال برابط جديد",
+  "@dashResend": {
+    "description": "BK-045 – BK-048 dashboard: tooltip."
+  },
+  "dashCancelInvitation": "إلغاء الدعوة",
+  "@dashCancelInvitation": {
+    "description": "BK-045 – BK-048 dashboard: tooltip."
+  },
+  "dashNoInvitations": "لا توجد دعوات.",
+  "@dashNoInvitations": {
+    "description": "BK-045 – BK-048 dashboard: empty list."
+  },
+  "dashChildrenAdminTitle": "الأطفال وأولياء الأمور",
+  "@dashChildrenAdminTitle": {
+    "description": "BK-045 – BK-048 dashboard: W09 title."
+  },
+  "dashAddChild": "إضافة طفل",
+  "@dashAddChild": {
+    "description": "BK-045 – BK-048 dashboard: button and dialog title."
+  },
+  "dashChildNameLabel": "اسم التعريف (ليس الاسم الرسمي)",
+  "@dashChildNameLabel": {
+    "description": "BK-045 – BK-048 dashboard: child name field (FR-CP-01, data minimisation)."
+  },
+  "dashBirthYearLabel": "سنة الميلاد",
+  "@dashBirthYearLabel": {
+    "description": "BK-045 – BK-048 dashboard: field label."
+  },
+  "dashBirthMonthLabel": "شهر الميلاد",
+  "@dashBirthMonthLabel": {
+    "description": "BK-045 – BK-048 dashboard: field label."
+  },
+  "dashBirthLabel": "الميلاد",
+  "@dashBirthLabel": {
+    "description": "BK-045 – BK-048 dashboard: label of month/year of birth."
+  },
+  "dashContentLocaleLabel": "لغة المحتوى",
+  "@dashContentLocaleLabel": {
+    "description": "BK-045 – BK-048 dashboard: field label."
+  },
+  "dashNumeralStyleLabel": "شكل الأرقام",
+  "@dashNumeralStyleLabel": {
+    "description": "BK-045 – BK-048 dashboard: field label (D16)."
+  },
+  "dashNumeralsWestern": "أرقام غربية 1 2 3",
+  "@dashNumeralsWestern": {
+    "description": "BK-045 – BK-048 dashboard: numeral style option (D16)."
+  },
+  "dashNumeralsEastern": "أرقام عربية مشرقية ١ ٢ ٣",
+  "@dashNumeralsEastern": {
+    "description": "BK-045 – BK-048 dashboard: numeral style option (D16)."
+  },
+  "dashLocaleArabic": "العربية",
+  "@dashLocaleArabic": {
+    "description": "BK-045 – BK-048 dashboard: language option."
+  },
+  "dashLocaleEnglish": "الإنجليزية",
+  "@dashLocaleEnglish": {
+    "description": "BK-045 – BK-048 dashboard: language option."
+  },
+  "dashMinimalFieldsNote": "نحفظ أقل قدر ممكن من البيانات: لا تشخيص ولا اسم رسمي.",
+  "@dashMinimalFieldsNote": {
+    "description": "BK-045 – BK-048 dashboard: data minimisation note (NFR-PRIV-02)."
+  },
+  "dashSelectChild": "اختر طفلاً لعرض التفاصيل.",
+  "@dashSelectChild": {
+    "description": "BK-045 – BK-048 dashboard: W09 empty detail pane."
+  },
+  "dashChildrenEmptyAdmin": "لا يوجد أطفال بعد. أضف أول طفل.",
+  "@dashChildrenEmptyAdmin": {
+    "description": "BK-045 – BK-048 dashboard: W09 empty list."
+  },
+  "dashGuardiansSection": "أولياء الأمور",
+  "@dashGuardiansSection": {
+    "description": "BK-045 – BK-048 dashboard: W09 section."
+  },
+  "dashSpecialistsSection": "الأخصائيون المسؤولون",
+  "@dashSpecialistsSection": {
+    "description": "BK-045 – BK-048 dashboard: W09 section."
+  },
+  "dashConsentSection": "الموافقة",
+  "@dashConsentSection": {
+    "description": "BK-045 – BK-048 dashboard: W09 section (FR-AD-03)."
+  },
+  "dashLinkGuardian": "ربط ولي أمر",
+  "@dashLinkGuardian": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashAssignSpecialist": "إسناد أخصائي",
+  "@dashAssignSpecialist": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashUnlink": "إلغاء الربط",
+  "@dashUnlink": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashUnlinkBody": "سيفقد {name} الوصول إلى بيانات الطفل عند المزامنة التالية.",
+  "@dashUnlinkBody": {
+    "description": "BK-045 – BK-048 dashboard: unlink confirmation (FR-CP-02).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashEndAssignment": "إنهاء الإسناد",
+  "@dashEndAssignment": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashEndAssignmentBody": "لن يرى {name} هذا الطفل بعد الآن.",
+  "@dashEndAssignmentBody": {
+    "description": "BK-045 – BK-048 dashboard: end assignment confirmation (FR-CP-03).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashNoGuardians": "لا يوجد ولي أمر مرتبط.",
+  "@dashNoGuardians": {
+    "description": "BK-045 – BK-048 dashboard: empty section."
+  },
+  "dashNoSpecialists": "لم يُسند أي أخصائي بعد.",
+  "@dashNoSpecialists": {
+    "description": "BK-045 – BK-048 dashboard: empty section."
+  },
+  "dashChooseGuardian": "اختر ولي أمر",
+  "@dashChooseGuardian": {
+    "description": "BK-045 – BK-048 dashboard: dialog title."
+  },
+  "dashChooseSpecialist": "اختر أخصائياً",
+  "@dashChooseSpecialist": {
+    "description": "BK-045 – BK-048 dashboard: dialog title."
+  },
+  "dashNoCandidates": "لا يوجد حساب متاح. ادعُ الشخص أولاً من صفحة المستخدمين.",
+  "@dashNoCandidates": {
+    "description": "BK-045 – BK-048 dashboard: empty picker."
+  },
+  "dashConsentGiven": "موافقة مسجلة",
+  "@dashConsentGiven": {
+    "description": "BK-045 – BK-048 dashboard: consent status."
+  },
+  "dashConsentWithdrawn": "تم سحب الموافقة",
+  "@dashConsentWithdrawn": {
+    "description": "BK-045 – BK-048 dashboard: consent status."
+  },
+  "dashConsentNone": "لا توجد موافقة",
+  "@dashConsentNone": {
+    "description": "BK-045 – BK-048 dashboard: consent status."
+  },
+  "dashConsentMissingFlag": "بلا موافقة",
+  "@dashConsentMissingFlag": {
+    "description": "BK-045 – BK-048 dashboard: flag on a child without consent (FR-AD-03)."
+  },
+  "dashConsentDetail": "النسخة {version} · {date}",
+  "@dashConsentDetail": {
+    "description": "BK-045 – BK-048 dashboard: consent text version and date (FR-ID-09).",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashConsentOnPaper": "ورقية",
+  "@dashConsentOnPaper": {
+    "description": "BK-045 – BK-048 dashboard: consent recorded from a paper form."
+  },
+  "dashChildStatusActive": "نشط",
+  "@dashChildStatusActive": {
+    "description": "BK-045 – BK-048 dashboard: child status."
+  },
+  "dashChildStatusDeactivated": "موقوف",
+  "@dashChildStatusDeactivated": {
+    "description": "BK-045 – BK-048 dashboard: child status (FR-CP-11)."
+  },
+  "dashChildStatusDeletionPending": "طلب حذف",
+  "@dashChildStatusDeletionPending": {
+    "description": "BK-045 – BK-048 dashboard: child status."
+  },
+  "dashOpenProfile": "فتح الملف",
+  "@dashOpenProfile": {
+    "description": "BK-045 – BK-048 dashboard: button to W03."
+  },
+  "dashDeactivateChild": "إيقاف ملف الطفل",
+  "@dashDeactivateChild": {
+    "description": "BK-045 – BK-048 dashboard: button (FR-CP-11)."
+  },
+  "dashDeactivateChildBody": "سيختفي الطفل من الأجهزة عند المزامنة التالية، ويبقى سجله محفوظاً.",
+  "@dashDeactivateChildBody": {
+    "description": "BK-045 – BK-048 dashboard: confirmation (FR-CP-11)."
+  },
+  "dashReactivateChild": "إعادة التفعيل",
+  "@dashReactivateChild": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashRequestDeletion": "طلب حذف البيانات",
+  "@dashRequestDeletion": {
+    "description": "BK-045 – BK-048 dashboard: button (NFR-PRIV-07)."
+  },
+  "dashRequestDeletionBody": "يُسجَّل الطلب ويختفي الطفل من الأجهزة فوراً. يتم الحذف حسب سياسة الاحتفاظ بالبيانات التي ما زالت قيد القرار (D7). لا يمكن التراجع عن الطلب من هنا.",
+  "@dashRequestDeletionBody": {
+    "description": "BK-045 – BK-048 dashboard: confirmation [Assumption – pending D7]."
+  },
+  "dashAdminNote": "ملاحظة إدارية",
+  "@dashAdminNote": {
+    "description": "BK-045 – BK-048 dashboard: label."
+  },
+  "dashCenterSection": "إعدادات المركز",
+  "@dashCenterSection": {
+    "description": "BK-045 – BK-048 dashboard: W11 admin section (FR-AD-05)."
+  },
+  "dashCenterName": "اسم المركز",
+  "@dashCenterName": {
+    "description": "BK-045 – BK-048 dashboard: field label."
+  },
+  "dashDefaultLocale": "اللغة الافتراضية",
+  "@dashDefaultLocale": {
+    "description": "BK-045 – BK-048 dashboard: field label."
+  },
+  "dashDefaultNumerals": "شكل الأرقام للأطفال الجدد",
+  "@dashDefaultNumerals": {
+    "description": "BK-045 – BK-048 dashboard: field label (D16)."
+  },
+  "dashUnsyncedThreshold": "تنبيه عدم المزامنة بعد (ساعات)",
+  "@dashUnsyncedThreshold": {
+    "description": "BK-045 – BK-048 dashboard: field label (FR-SY-07)."
+  },
+  "dashChildrenTitle": "أطفالي",
+  "@dashChildrenTitle": {
+    "description": "BK-045 – BK-048 dashboard: W02 title."
+  },
+  "dashChildrenSubtitle": "الأطفال المسندون إليك فقط",
+  "@dashChildrenSubtitle": {
+    "description": "BK-045 – BK-048 dashboard: W02 subtitle (FR-CP-03)."
+  },
+  "dashChildrenEmpty": "لا يوجد أطفال مسندون إليك بعد.",
+  "@dashChildrenEmpty": {
+    "description": "BK-045 – BK-048 dashboard: W02 empty state."
+  },
+  "dashProfileOverviewTab": "نظرة عامة",
+  "@dashProfileOverviewTab": {
+    "description": "BK-045 – BK-048 dashboard: W03 tab."
+  },
+  "dashAtAGlance": "لمحة سريعة",
+  "@dashAtAGlance": {
+    "description": "BK-045 – BK-048 dashboard: W03 section (FR-CP-10)."
+  },
+  "dashPlanStatus": "الخطة",
+  "@dashPlanStatus": {
+    "description": "BK-045 – BK-048 dashboard: W03 tile."
+  },
+  "dashPlanNone": "لا توجد خطة بعد",
+  "@dashPlanNone": {
+    "description": "BK-045 – BK-048 dashboard: W03 value."
+  },
+  "dashPlanDraft": "مسودة",
+  "@dashPlanDraft": {
+    "description": "BK-045 – BK-048 dashboard: plan status."
+  },
+  "dashPlanActive": "نشطة",
+  "@dashPlanActive": {
+    "description": "BK-045 – BK-048 dashboard: plan status."
+  },
+  "dashPlanClosed": "مغلقة",
+  "@dashPlanClosed": {
+    "description": "BK-045 – BK-048 dashboard: plan status."
+  },
+  "dashLastActivityLabel": "آخر نشاط",
+  "@dashLastActivityLabel": {
+    "description": "BK-045 – BK-048 dashboard: W03 tile."
+  },
+  "dashLastSyncLabel": "آخر مزامنة",
+  "@dashLastSyncLabel": {
+    "description": "BK-045 – BK-048 dashboard: W03 tile."
+  },
+  "dashContextMix": "المنزل والمركز",
+  "@dashContextMix": {
+    "description": "BK-045 – BK-048 dashboard: W03 tile."
+  },
+  "dashContextMixValue": "المنزل {home} · المركز {center}",
+  "@dashContextMixValue": {
+    "description": "BK-045 – BK-048 dashboard: number of play sessions at home and at the center.",
+    "placeholders": {
+      "home": {
+        "type": "String"
+      },
+      "center": {
+        "type": "String"
+      }
+    }
+  },
+  "dashDevProfile": "الملف التطوري",
+  "@dashDevProfile": {
+    "description": "BK-045 – BK-048 dashboard: W03 section (FR-CP-04)."
+  },
+  "dashStrengths": "نقاط القوة",
+  "@dashStrengths": {
+    "description": "BK-045 – BK-048 dashboard: W03 group."
+  },
+  "dashDifficulties": "نقاط تحتاج إلى دعم",
+  "@dashDifficulties": {
+    "description": "BK-045 – BK-048 dashboard: W03 group (calm, non-diagnostic wording)."
+  },
+  "dashProfileEmpty": "لا توجد مدخلات بعد. يمكن للطفل أن يلعب وأن تكون له خطة من دون تقييم.",
+  "@dashProfileEmpty": {
+    "description": "BK-045 – BK-048 dashboard: empty developmental profile (D19)."
+  },
+  "dashAddEntry": "إضافة مدخل",
+  "@dashAddEntry": {
+    "description": "BK-045 – BK-048 dashboard: button and dialog title."
+  },
+  "dashEntryKind": "النوع",
+  "@dashEntryKind": {
+    "description": "BK-045 – BK-048 dashboard: label."
+  },
+  "dashEntrySkill": "المهارة",
+  "@dashEntrySkill": {
+    "description": "BK-045 – BK-048 dashboard: label."
+  },
+  "dashEntryNote": "ملاحظة (اختيارية)",
+  "@dashEntryNote": {
+    "description": "BK-045 – BK-048 dashboard: label."
+  },
+  "dashEntryBy": "{author} · {date}",
+  "@dashEntryBy": {
+    "description": "BK-045 – BK-048 dashboard: author and date of a profile entry (FR-CP-04).",
+    "placeholders": {
+      "author": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRemove": "حذف",
+  "@dashRemove": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashRemoveEntryBody": "حذف المدخل الخاص بالمهارة {skill} من الملف التطوري؟",
+  "@dashRemoveEntryBody": {
+    "description": "BK-045 – BK-048 dashboard: confirmation.",
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "dashComfortSection": "إعدادات الراحة",
+  "@dashComfortSection": {
+    "description": "BK-045 – BK-048 dashboard: W03 section (FR-CP-09, D33)."
+  },
+  "dashSound": "الصوت",
+  "@dashSound": {
+    "description": "BK-045 – BK-048 dashboard: setting."
+  },
+  "dashVolume": "مستوى الصوت",
+  "@dashVolume": {
+    "description": "BK-045 – BK-048 dashboard: setting."
+  },
+  "dashAnimation": "الحركة",
+  "@dashAnimation": {
+    "description": "BK-045 – BK-048 dashboard: setting."
+  },
+  "dashLowStimulation": "وضع التحفيز المنخفض",
+  "@dashLowStimulation": {
+    "description": "BK-045 – BK-048 dashboard: setting."
+  },
+  "dashHighContrast": "تباين عالٍ",
+  "@dashHighContrast": {
+    "description": "BK-045 – BK-048 dashboard: setting."
+  },
+  "dashAccommodationsSection": "التسهيلات",
+  "@dashAccommodationsSection": {
+    "description": "BK-045 – BK-048 dashboard: W03 section (FR-CP-09, D33)."
+  },
+  "dashTapToPlace": "النقر بدلاً من السحب",
+  "@dashTapToPlace": {
+    "description": "BK-045 – BK-048 dashboard: setting."
+  },
+  "dashReinforcement": "كثافة التعزيز",
+  "@dashReinforcement": {
+    "description": "BK-045 – BK-048 dashboard: setting."
+  },
+  "dashPendingClinicalOwner": "تُحدَّد القيم مع المسؤول السريري (D6)",
+  "@dashPendingClinicalOwner": {
+    "description": "BK-045 – BK-048 dashboard: value placeholder [Assumption – pending D6]."
+  },
+  "dashSettingsSyncNote": "تصل التغييرات إلى أجهزة الطفل عند المزامنة التالية.",
+  "@dashSettingsSyncNote": {
+    "description": "BK-045 – BK-048 dashboard: note (FR-MON-09)."
+  },
+  "dashReadOnlyBadge": "قراءة فقط",
+  "@dashReadOnlyBadge": {
+    "description": "BK-045 – BK-048 dashboard: badge for admin view."
+  },
+  "dashReadOnlyAdmin": "عرض للقراءة فقط. تم تسجيل هذا الاطلاع مع سببه في سجل التدقيق.",
+  "@dashReadOnlyAdmin": {
+    "description": "BK-045 – BK-048 dashboard: admin W03 note (D32, D41)."
+  },
+  "dashPurposeTitle": "سبب الاطلاع على الملف",
+  "@dashPurposeTitle": {
+    "description": "BK-045 – BK-048 dashboard: W03 purpose page title (D41)."
+  },
+  "dashPurposeBody": "اختر سبب الاطلاع. يُسجَّل اطلاع الإدارة على البيانات السريرية مع السبب.",
+  "@dashPurposeBody": {
+    "description": "BK-045 – BK-048 dashboard: purpose prompt (D32, D41)."
+  },
+  "dashPurposeCaseReview": "مراجعة الحالة",
+  "@dashPurposeCaseReview": {
+    "description": "BK-045 – BK-048 dashboard: purpose (clinical_read_purposes)."
+  },
+  "dashPurposeSpecialistAbsence": "غياب الأخصائي",
+  "@dashPurposeSpecialistAbsence": {
+    "description": "BK-045 – BK-048 dashboard: purpose."
+  },
+  "dashPurposeGuardianRequest": "طلب من ولي الأمر",
+  "@dashPurposeGuardianRequest": {
+    "description": "BK-045 – BK-048 dashboard: purpose."
+  },
+  "dashPurposeQualityReview": "مراجعة الجودة",
+  "@dashPurposeQualityReview": {
+    "description": "BK-045 – BK-048 dashboard: purpose."
+  },
+  "dashPurposeSafeguarding": "حماية الطفل",
+  "@dashPurposeSafeguarding": {
+    "description": "BK-045 – BK-048 dashboard: purpose."
+  },
+  "dashPurposeDataRights": "طلب يخص حقوق البيانات",
+  "@dashPurposeDataRights": {
+    "description": "BK-045 – BK-048 dashboard: purpose."
+  },
+  "dashPurposeOther": "سبب آخر",
+  "@dashPurposeOther": {
+    "description": "BK-045 – BK-048 dashboard: purpose that needs a note."
+  },
+  "dashPurposeNote": "اكتب السبب",
+  "@dashPurposeNote": {
+    "description": "BK-045 – BK-048 dashboard: label of the note for \"other\"."
+  },
+  "dashSettingsTitle": "إعدادات الحساب",
+  "@dashSettingsTitle": {
+    "description": "BK-045 – BK-048 dashboard: W11 title."
+  },
+  "dashProfileSection": "الملف الشخصي",
+  "@dashProfileSection": {
+    "description": "BK-045 – BK-048 dashboard: W11 section."
+  },
+  "dashLanguageLabel": "لغة الواجهة",
+  "@dashLanguageLabel": {
+    "description": "BK-045 – BK-048 dashboard: W11 label (FR-LC-05)."
+  },
+  "dashYourRoles": "أدوارك",
+  "@dashYourRoles": {
+    "description": "BK-045 – BK-048 dashboard: W11 label."
+  },
+  "dashPasswordSection": "كلمة المرور",
+  "@dashPasswordSection": {
+    "description": "BK-045 – BK-048 dashboard: W11 section."
+  },
+  "dashChangePassword": "تغيير كلمة المرور",
+  "@dashChangePassword": {
+    "description": "BK-045 – BK-048 dashboard: button."
+  },
+  "dashPasswordChanged": "تم تغيير كلمة المرور.",
+  "@dashPasswordChanged": {
+    "description": "BK-045 – BK-048 dashboard: confirmation."
+  },
+  "dashSecuritySection": "الأمان",
+  "@dashSecuritySection": {
+    "description": "BK-045 – BK-048 dashboard: W11 section."
+  },
+  "dashSessionNote": "تنتهي الجلسة تلقائياً بعد {minutes} دقيقة من عدم النشاط.",
+  "@dashSessionNote": {
+    "description": "BK-045 – BK-048 dashboard: session expiry rule (NFR-SEC-11).",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "dashMfaSection": "التحقق بخطوتين",
+  "@dashMfaSection": {
+    "description": "BK-045 – BK-048 dashboard: W11 label."
+  },
+  "dashMfaLater": "لاحقاً",
+  "@dashMfaLater": {
+    "description": "BK-045 – BK-048 dashboard: MFA not available yet [Unverified]."
+  },
+  "syncStatusTitle": "النتائج",
+  "@syncStatusTitle": {
+    "description": "BK-051: small heading of the sync status card (P01, S01, A06; never in child mode, FR-CM-18). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "syncStatusAllSent": "وصلت كل النتائج إلى المركز",
+  "@syncStatusAllSent": {
+    "description": "BK-051: every result saved on the device reached the center."
+  },
+  "syncStatusPending": "{count, plural, =1{نتيجة واحدة محفوظة على هذا الجهاز} =2{نتيجتان محفوظتان على هذا الجهاز} few{{count} نتائج محفوظة على هذا الجهاز} other{{count} نتيجة محفوظة على هذا الجهاز}}",
+  "@syncStatusPending": {
+    "description": "BK-051: results kept on the device and not yet sent (calm, not an error). count: number of results.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncStatusWillSend": "سنرسلها إلى المركز تلقائيًا عند توفر الإنترنت.",
+  "@syncStatusWillSend": {
+    "description": "BK-051: hint under the pending line: sent automatically when online (NFR-OFF-08)."
+  },
+  "syncStatusSending": "جارٍ الإرسال إلى المركز…",
+  "@syncStatusSending": {
+    "description": "BK-051: hint while an upload runs."
+  },
+  "syncStatusSignIn": "سنرسلها بعد تسجيل الدخول مرة أخرى.",
+  "@syncStatusSignIn": {
+    "description": "BK-051: hint when the session expired: results wait for sign-in."
+  },
+  "syncStatusLocalOnly": "النتائج محفوظة بأمان على هذا الجهاز.",
+  "@syncStatusLocalOnly": {
+    "description": "BK-051: no backend in this build yet: results stay on the device."
+  },
+  "syncStatusLastSent": "آخر إرسال: {time}",
+  "@syncStatusLastSent": {
+    "description": "BK-051: when results last reached the center (FR-SY-04). time: date and time already formatted.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncStatusNeverSent": "لم يُرسَل شيء بعد",
+  "@syncStatusNeverSent": {
+    "description": "BK-051: nothing has reached the center yet from this device."
+  },
+  "syncStatusRejected": "{count, plural, =1{نتيجة واحدة لم يقبلها المركز} =2{نتيجتان لم يقبلهما المركز} few{{count} نتائج لم يقبلها المركز} other{{count} نتيجة لم يقبلها المركز}}",
+  "@syncStatusRejected": {
+    "description": "BK-051, staff only: results the server refused (kept on the device, NFR-OFF-11). count: number of results.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncNowAction": "أرسل الآن",
+  "@syncNowAction": {
+    "description": "BK-051: manual send button (FR-SY-04; before sign-out, FR-ID-10)."
+  },
+  "signInTitle": "تسجيل الدخول",
+  "@signInTitle": {
+    "description": "BK-040 A03: title of the sign-in screen."
+  },
+  "signInSubtitle": "يصلك حسابك بدعوة من مركز بناء.",
+  "@signInSubtitle": {
+    "description": "BK-040 A03: line under the title (no open sign-up, FR-ID-01)."
+  },
+  "emailLabel": "البريد الإلكتروني",
+  "@emailLabel": {
+    "description": "BK-040 A03: e-mail field label."
+  },
+  "passwordLabel": "كلمة المرور",
+  "@passwordLabel": {
+    "description": "BK-040 A03: password field label."
+  },
+  "signInAction": "دخول",
+  "@signInAction": {
+    "description": "BK-040 A03: main button of the sign-in form."
+  },
+  "forgotPasswordAction": "نسيت كلمة المرور؟",
+  "@forgotPasswordAction": {
+    "description": "BK-040 A03: link to password recovery."
+  },
+  "haveInvitationAction": "لديّ دعوة من المركز",
+  "@haveInvitationAction": {
+    "description": "BK-040 A03: link to the invitation form."
+  },
+  "backToSignInAction": "العودة إلى تسجيل الدخول",
+  "@backToSignInAction": {
+    "description": "BK-040 A03: link back from recovery or invitation to sign-in."
+  },
+  "signInErrorCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "@signInErrorCredentials": {
+    "description": "BK-040 A03: non-revealing error for wrong credentials (FR-ID-02)."
+  },
+  "authErrorNetwork": "لا يوجد اتصال بالإنترنت. حاول مرة أخرى.",
+  "@authErrorNetwork": {
+    "description": "BK-040: identity call failed for lack of network."
+  },
+  "authErrorGeneric": "حدث خطأ. حاول مرة أخرى.",
+  "@authErrorGeneric": {
+    "description": "BK-040: any other identity error (no technical text)."
+  },
+  "fieldRequired": "هذا الحقل مطلوب.",
+  "@fieldRequired": {
+    "description": "BK-040 A03: empty required field."
+  },
+  "emailInvalid": "اكتب بريدًا إلكترونيًا صحيحًا.",
+  "@emailInvalid": {
+    "description": "BK-040 A03: e-mail without the @ form."
+  },
+  "recoveryTitle": "استعادة كلمة المرور",
+  "@recoveryTitle": {
+    "description": "BK-040 A03: title of the password recovery form."
+  },
+  "recoveryBody": "اكتب بريدك الإلكتروني وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.",
+  "@recoveryBody": {
+    "description": "BK-040 A03: explanation of password recovery."
+  },
+  "recoverySendAction": "أرسل الرابط",
+  "@recoverySendAction": {
+    "description": "BK-040 A03: button that sends the recovery e-mail."
+  },
+  "recoverySent": "إذا كان هذا البريد مسجّلًا لدى المركز فستصلك رسالة خلال دقائق.",
+  "@recoverySent": {
+    "description": "BK-040 A03: confirmation after the recovery request; never says whether the account exists (FR-ID-02)."
+  },
+  "invitationTitle": "قبول الدعوة",
+  "@invitationTitle": {
+    "description": "BK-040 A03: title of the invitation form."
+  },
+  "invitationBody": "افتح الرابط الذي وصلك من المركز أو اكتب رمز الدعوة، ثم اختر كلمة مرور.",
+  "@invitationBody": {
+    "description": "BK-040 A03: explanation of the invitation form."
+  },
+  "invitationCodeLabel": "رمز الدعوة",
+  "@invitationCodeLabel": {
+    "description": "BK-040 A03: invitation code field label."
+  },
+  "newPasswordLabel": "كلمة مرور جديدة",
+  "@newPasswordLabel": {
+    "description": "BK-040 A03: new password field label."
+  },
+  "confirmPasswordLabel": "أعد كتابة كلمة المرور",
+  "@confirmPasswordLabel": {
+    "description": "BK-040 A03: password confirmation field label."
+  },
+  "invitationAcceptAction": "قبول الدعوة",
+  "@invitationAcceptAction": {
+    "description": "BK-040 A03: button of the invitation form."
+  },
+  "passwordTooShort": "يجب ألا تقل كلمة المرور عن {count} أحرف.",
+  "@passwordTooShort": {
+    "description": "BK-040 A03: new password too short.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين.",
+  "@passwordsDoNotMatch": {
+    "description": "BK-040 A03: password and confirmation differ."
+  },
+  "invitationErrorInvalid": "رمز الدعوة غير صحيح. تواصل مع المركز.",
+  "@invitationErrorInvalid": {
+    "description": "BK-040 A03: unknown invitation (FR-ID-01)."
+  },
+  "invitationErrorUsed": "استُخدمت هذه الدعوة من قبل. سجّل الدخول أو اطلب دعوة جديدة من المركز.",
+  "@invitationErrorUsed": {
+    "description": "BK-040 A03: invitation already used (single use, FR-ID-01)."
+  },
+  "invitationErrorExpired": "انتهت صلاحية هذه الدعوة. اطلب دعوة جديدة من المركز.",
+  "@invitationErrorExpired": {
+    "description": "BK-040 A03: invitation expired (FR-ID-01)."
+  },
+  "invitationErrorEmail": "هذه الدعوة لبريد إلكتروني آخر.",
+  "@invitationErrorEmail": {
+    "description": "BK-040 A03: invitation sent to another e-mail."
+  },
+  "noSignUpNote": "لا يمكن إنشاء حساب إلا بدعوة من المركز.",
+  "@noSignUpNote": {
+    "description": "BK-040 A03: note that there is no open sign-up (FR-ID-01)."
+  },
+  "adminOnlyTitle": "استخدم لوحة التحكم على الويب",
+  "@adminOnlyTitle": {
+    "description": "BK-040 A04: title for an admin-only account in the app (FR-ID-05)."
+  },
+  "adminOnlyBody": "حساب المدير يعمل من لوحة التحكم على الويب. هذا التطبيق للأهل والأخصائيين.",
+  "@adminOnlyBody": {
+    "description": "BK-040 A04: body for an admin-only account (FR-ID-05)."
+  },
+  "signOutAction": "تسجيل الخروج",
+  "@signOutAction": {
+    "description": "BK-040/BK-044: sign-out button."
+  },
+  "childrenTitle": "مَن سيلعب الآن؟",
+  "@childrenTitle": {
+    "description": "BK-040 A04: title of the list of the guardian's linked children (D22)."
+  },
+  "childrenSubtitle": "الأطفال المرتبطون بحسابك",
+  "@childrenSubtitle": {
+    "description": "BK-040 A04: subtitle of the guardian's children list."
+  },
+  "childrenEmpty": "لا يوجد أطفال مرتبطون بحسابك بعد. سيضيفهم المركز.",
+  "@childrenEmpty": {
+    "description": "BK-040 A04: empty list of linked children."
+  },
+  "childNeedsConsent": "يحتاج إلى موافقتك",
+  "@childNeedsConsent": {
+    "description": "BK-041 A04: badge of a child without consent (cannot open child mode)."
+  },
+  "consentTitle": "الموافقة على استخدام البيانات",
+  "@consentTitle": {
+    "description": "BK-041 A05: title of the consent screen."
+  },
+  "consentPlaceholderNotice": "نص مؤقت – بانتظار المراجعة القانونية",
+  "@consentPlaceholderNotice": {
+    "description": "BK-041 A05: notice that the consent text is a placeholder [Assumption – pending D7]."
+  },
+  "consentBody": "يستخدم مركز بناء نتائج لعب طفلك لمتابعة تقدّمه والتخطيط لجلساته. لا تُشارك هذه البيانات مع أي جهة خارج المركز. يمكنك سحب موافقتك في أي وقت من الإعدادات.",
+  "@consentBody": {
+    "description": "BK-041 A05: PLACEHOLDER consent text until the legal check [Assumption – pending D7]. Must be replaced by the approved text."
+  },
+  "consentForChild": "الموافقة الخاصة بـ {name}",
+  "@consentForChild": {
+    "description": "BK-041 A05/A06: heading of one child's consent. name = the child's nickname.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "consentAgreeAction": "أوافق",
+  "@consentAgreeAction": {
+    "description": "BK-041 A05: give consent for this child."
+  },
+  "consentLaterAction": "ليس الآن",
+  "@consentLaterAction": {
+    "description": "BK-041 A05: skip this child (child mode stays closed for it)."
+  },
+  "consentVersion": "إصدار النص: {version}",
+  "@consentVersion": {
+    "description": "BK-041 A05/A06: version of the consent text recorded with the consent.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "consentGivenStatus": "تمت الموافقة",
+  "@consentGivenStatus": {
+    "description": "BK-041 A06: status of a child with consent."
+  },
+  "consentMissingStatus": "لا توجد موافقة",
+  "@consentMissingStatus": {
+    "description": "BK-041 A06: status of a child without consent."
+  },
+  "consentWithdrawAction": "سحب الموافقة",
+  "@consentWithdrawAction": {
+    "description": "BK-041 A06: withdraw consent for a child."
+  },
+  "consentWithdrawTitle": "سحب الموافقة؟",
+  "@consentWithdrawTitle": {
+    "description": "BK-041 A06: confirmation title before withdrawing."
+  },
+  "consentWithdrawBody": "لن يُفتح وضع الطفل لـ {name} ولن تُرسل نتائجه حتى توافق من جديد.",
+  "@consentWithdrawBody": {
+    "description": "BK-041 A06: effect of withdrawing [Assumption – pending D7].",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "giveConsentAction": "إعطاء الموافقة",
+  "@giveConsentAction": {
+    "description": "BK-041 A04/A06: open the consent for a child without consent."
+  },
+  "cancelAction": "إلغاء",
+  "@cancelAction": {
+    "description": "Generic cancel button."
+  },
+  "continueAction": "متابعة",
+  "@continueAction": {
+    "description": "Generic continue button."
+  },
+  "adultGateQuestion": "{a} + {b} = ؟",
+  "@adultGateQuestion": {
+    "description": "BK-042 A07: the sum the adult answers (numbers only, no reading needed, NFR-A11Y-15). Western digits (D43).",
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      }
+    }
+  },
+  "adultGateAnswerLabel": "الإجابة",
+  "@adultGateAnswerLabel": {
+    "description": "BK-042 A07: screen-reader label of the answer boxes."
+  },
+  "adultGateWrong": "ليست الإجابة الصحيحة. هذا سؤال جديد.",
+  "@adultGateWrong": {
+    "description": "BK-042 A07: wrong answer; a new sum is shown."
+  },
+  "keypadDelete": "مسح",
+  "@keypadDelete": {
+    "description": "BK-042/BK-043: keypad key that removes the last digit (screen-reader label)."
+  },
+  "keypadConfirm": "تأكيد",
+  "@keypadConfirm": {
+    "description": "BK-042/BK-043: keypad confirm key."
+  },
+  "pinGateBody": "أدخل رمز الأخصائي.",
+  "@pinGateBody": {
+    "description": "BK-042/BK-043 A07/S01: PIN prompt."
+  },
+  "pinWrong": "الرمز غير صحيح. المحاولات المتبقية: {count}",
+  "@pinWrong": {
+    "description": "BK-043: wrong PIN (D42: 5 tries).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinLocked": "قُفل الرمز بعد محاولات خاطئة كثيرة. عيّن رمزًا جديدًا.",
+  "@pinLocked": {
+    "description": "BK-043: PIN locked (D42)."
+  },
+  "pinSetTitle": "عيّن رمزك",
+  "@pinSetTitle": {
+    "description": "BK-043 S01/A06: title of the PIN setup."
+  },
+  "pinSetBody": "اختر رمزًا من 4 إلى 8 أرقام لأجهزة المركز اللوحية.",
+  "@pinSetBody": {
+    "description": "BK-043: PIN rule (D42)."
+  },
+  "pinRepeatBody": "أدخل الرمز مرة أخرى.",
+  "@pinRepeatBody": {
+    "description": "BK-043: PIN confirmation step."
+  },
+  "pinMismatch": "الرمزان غير متطابقين. ابدأ من جديد.",
+  "@pinMismatch": {
+    "description": "BK-043: PIN and confirmation differ."
+  },
+  "pinInvalid": "استخدم من 4 إلى 8 أرقام، وليس الرقم نفسه مكررًا.",
+  "@pinInvalid": {
+    "description": "BK-043: PIN not accepted (D42)."
+  },
+  "pinSaved": "حُفظ الرمز.",
+  "@pinSaved": {
+    "description": "BK-043: PIN stored."
+  },
+  "pinResetPasswordBody": "أدخل كلمة مرور حسابك لتعيين رمز جديد.",
+  "@pinResetPasswordBody": {
+    "description": "BK-043: a locked PIN is reset only after the account password (D42)."
+  },
+  "specialistTitle": "دخول الأخصائي",
+  "@specialistTitle": {
+    "description": "BK-043 S01: title of the specialist unlock screen."
+  },
+  "specialistChildrenTitle": "اختر الطفل",
+  "@specialistChildrenTitle": {
+    "description": "BK-043 S01: title of the list of assigned children."
+  },
+  "specialistChildrenSubtitle": "الأطفال المسندون إليك فقط",
+  "@specialistChildrenSubtitle": {
+    "description": "BK-043 S01: subtitle (FR-CS-01)."
+  },
+  "specialistChildrenEmpty": "لا يوجد أطفال مسندون إليك.",
+  "@specialistChildrenEmpty": {
+    "description": "BK-043 S01: empty list."
+  },
+  "lockAction": "قفل",
+  "@lockAction": {
+    "description": "BK-043 S01: locks the tablet (PIN needed again)."
+  },
+  "settingsTitle": "الإعدادات",
+  "@settingsTitle": {
+    "description": "BK-044 A06: title of the settings screen."
+  },
+  "settingsDisplaySection": "العرض والصوت",
+  "@settingsDisplaySection": {
+    "description": "BK-044 A06: section of language, sound and visual modes."
+  },
+  "settingsLanguage": "اللغة",
+  "@settingsLanguage": {
+    "description": "BK-044 A06: language row."
+  },
+  "settingsSound": "الصوت",
+  "@settingsSound": {
+    "description": "BK-044 A06: switch of the spoken guidance."
+  },
+  "settingsSoundHint": "التعليمات المسموعة",
+  "@settingsSoundHint": {
+    "description": "BK-044 A06: hint under the sound switch."
+  },
+  "settingsAnimation": "الحركة",
+  "@settingsAnimation": {
+    "description": "BK-044 A06: switch of animations."
+  },
+  "settingsAnimationHint": "الخلفيات والمؤثرات المتحركة",
+  "@settingsAnimationHint": {
+    "description": "BK-044 A06: hint under the animation switch."
+  },
+  "settingsLowStimulation": "وضع الهدوء",
+  "@settingsLowStimulation": {
+    "description": "BK-044 A06: low-stimulation switch (D33)."
+  },
+  "settingsLowStimulationHint": "ألوان أهدأ وحركة أقل",
+  "@settingsLowStimulationHint": {
+    "description": "BK-044 A06: hint under the low-stimulation switch."
+  },
+  "settingsHighContrast": "تباين عالٍ",
+  "@settingsHighContrast": {
+    "description": "BK-044 A06: high-contrast switch (D33)."
+  },
+  "settingsHighContrastHint": "ألوان أوضح للقراءة",
+  "@settingsHighContrastHint": {
+    "description": "BK-044 A06: hint under the high-contrast switch."
+  },
+  "settingsAccount": "الحساب",
+  "@settingsAccount": {
+    "description": "BK-044 A06: profile section."
+  },
+  "settingsDemoAccount": "نسخة تجريبية – بدون حساب",
+  "@settingsDemoAccount": {
+    "description": "BK-044 A06: profile section in the demo build without accounts."
+  },
+  "roleGuardian": "ولي أمر",
+  "@roleGuardian": {
+    "description": "BK-044 A06: role name of a guardian account."
+  },
+  "roleSpecialist": "أخصائي",
+  "@roleSpecialist": {
+    "description": "BK-044 A06: role name of a specialist account."
+  },
+  "roleAdmin": "مدير",
+  "@roleAdmin": {
+    "description": "BK-044 A06: role name of an admin account."
+  },
+  "settingsConsent": "موافقات الأطفال",
+  "@settingsConsent": {
+    "description": "BK-041 A06: section with consent per child."
+  },
+  "settingsPin": "رمز الأخصائي",
+  "@settingsPin": {
+    "description": "BK-043 A06: section of the specialist PIN."
+  },
+  "settingsChangePin": "تعيين الرمز أو تغييره",
+  "@settingsChangePin": {
+    "description": "BK-043 A06: opens the PIN setup."
+  },
+  "settingsHelp": "المساعدة",
+  "@settingsHelp": {
+    "description": "BK-044 A06: help row."
+  },
+  "settingsHelpBody": "للمساعدة في حسابك أو في الأطفال المرتبطين به، تواصل مع مركز بناء.",
+  "@settingsHelpBody": {
+    "description": "BK-044 A06: help text."
+  },
+  "settingsAbout": "عن التطبيق",
+  "@settingsAbout": {
+    "description": "BK-044 A06: about row."
+  },
+  "settingsAboutBody": "بناء – تطبيق مركز بناء. الإصدار {version}",
+  "@settingsAboutBody": {
+    "description": "BK-044 A06: about text with the app version.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsBackToChild": "العودة إلى وضع الطفل",
+  "@settingsBackToChild": {
+    "description": "BK-044 A06: back to child mode when the settings were opened from it."
+  },
+  "leaveChildModeAction": "الخروج من وضع الطفل",
+  "@leaveChildModeAction": {
+    "description": "BK-042 A06: leaves child mode (already behind the adult gate)."
+  },
+  "signOutTitle": "تسجيل الخروج؟",
+  "@signOutTitle": {
+    "description": "BK-044 A06: sign-out confirmation title."
+  },
+  "signOutBody": "ستُحذف بيانات الأطفال المحفوظة على هذا الجهاز.",
+  "@signOutBody": {
+    "description": "BK-044 A06: sign-out purges cached child data (FR-ID-10)."
+  },
+  "signOutUnsentWarning": "هناك نتائج لم تُرسل بعد ({count}). إذا خرجت الآن فستُحذف من هذا الجهاز.",
+  "@signOutUnsentWarning": {
+    "description": "BK-044 A06: warning about unsent results before sign-out (FR-ID-10).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pinResetAction": "تعيين رمز جديد",
+  "@pinResetAction": {
+    "description": "BK-043 S01: replace a locked PIN (after the account password, D42)."
   }
 }

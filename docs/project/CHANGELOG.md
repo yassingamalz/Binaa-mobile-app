@@ -9,6 +9,33 @@
 - BK-064: the shapes & colours world now has four cards (ACT-MATCH_OBJECT-0001); its 22 goldens deleted in their own commit and regenerated on Linux; the fit test scrolls each card into view.
 - Validator: the girl-faces test expects the error on both emotion activities. Goldens BK-061_* and BK-064_world_list_* are generated on Linux CI ([update-goldens]).
 
+## Identity in the app (2026-12-19, PR #9 from binaa/bk-040-044-app-identity, Wave A track A1)
+- BK-040: auth behind an interface (fake for tests and `BENAA_AUTH=fake`, Supabase from config only [Assumption – pending D7]); A03 sign-in, recovery and invitation acceptance with the dashboard's `accept_invitation`; no sign-up without invitation; A04 shows only the account's roles and children (D22); admin-only accounts are sent to the web dashboard. New RPC `my_app_context()` with SQL test 10. The demo flow without login still works.
+- BK-041: consent per child at the first guardian sign-in (A05), view and withdraw in A06; no child mode without consent.
+- BK-042: adult gate with a two-digit sum and big keypad (specialists use the PIN) on every exit from child mode, the rail Settings and system back.
+- BK-043: specialist PIN (`set_staff_pin` / `verify_staff_pin`, lock after 5 tries), assigned children only, child switch clears the previous child's state.
+- BK-044: A06 settings (language without restart, sound, animation, low stimulation, high contrast, profile, help, about, PIN, sign out); sign out warns about unsent results and purges the outbox through the BK-050 sync service; auth tokens feed the sync.
+- Adult screens stay portrait on phones (D53). About 100 ARB keys (MSA, no Codex needed). Tests: 251 local tests pass, 36 goldens generated on Linux; CI green.
+
+## Plan to the complete application (2026-12-19, PR from binaa/plan-full-app)
+- Status review against the original plan: P0 and P1 done, P2 about 40% (identity and dashboard not started), P3 about 55%, P4 child side only.
+- PLAN.md rewritten: goal is the complete application (user: "Vorrei chiudere l'applicativo, non solo le MVP"), waves A (foundations, G2, G3), B (MVP, G4), C (P5 features), pilot last; blocking decisions D6, D7, D21, D30, D31.
+- TIMELINE.md: rows for the blocks of 2026-12-09, 2026-12-14, 2026-12-19 and the three waves.
+- CLAUDE.md: GitHub and pull-request workflow replaces the local-only rule; packaging in `out/` only for batches 01–07.
+- BK-032, BK-034, BK-095 closed as superseded by BK-099.
+
+## Specialist and admin dashboard (2026-12-19, PR #10 from binaa/bk-045-048-dashboard, Wave A track A2)
+- New app `apps/dashboard` (Flutter Web, D2): Arabic RTL default and English, web and tablet landscape; 198 `dash*` ARB keys; design-system tokens only. Demo backend with fictional `example.test` accounts in dev/staging; `SupabaseDashboardBackend` from dart-define only, [Unverified] until D7.
+- BK-045 sign-in, password reset, role-based menu (D22), route guards, session expiry 30 min idle / 12 h [Assumption], W11 account settings. BK-046 W08 accounts and invitations (single use, 72 h, token hash only, audited; e-mail sending pending D7). BK-047 W09 children, guardians, specialist assignment, consent overview, deactivation, deletion request, center settings. BK-048 W02 assigned children and W03 profile (overview, developmental profile, comfort settings, accommodations), audited access, admin purpose prompt (D32, D41).
+- Migration `20261219200000_dashboard_accounts.sql` with SQL tests 20–22; `update-goldens.yml` covers the dashboard; `supabase_flutter` allowed.
+- Tests: 34 dashboard tests, 24 goldens generated on Linux, `flutter build web` OK; CI green. No Codex needed (no new images, MSA labels only).
+- Later: Arabic free-text notes need their own text direction in the English view.
+
+## Result sync to the backend (2026-12-19, PR #8 from binaa/bk-050-051-sync, Wave A track A3)
+- BK-050: `SupabaseRemoteResultApi` sends the encrypted outbox to `ingest_events` (idempotent by event id, per-event results, backoff, auth errors stop the sync until sign-in, nothing logged); `HttpRpcTransport` on `dart:io` (no new dependency); random device id; `SyncService` (start, resume, new event, offline probe every minute, `syncNow()`, `purgeAll({keepPending})` for BK-044). New RPC `register_device` (D40 shared tablets, revoked devices) with 20 SQL assertions.
+- BK-051: `SyncStatus` stream and a calm `SyncStatusCard` in ar/en (11 ARB keys; Arabic reviewed with Codex CLI on 2026-12-19: 9 confirmed as they are, its two plural proposals not taken because they dropped the Arabic `few` form, 3–10).
+- Without a backend URL and key the app stays local-only [Assumption – pending D7]. Tests: data 62 passed, app 9 new; CI green.
+
 ## Emotions game and "played today" (2026-12-19, PR from binaa/bk-083-emotions)
 - Block chosen by the user with interactive questions (D65): "BK-083 emozioni (Recommended)", six emotions, boy and girl, word → face; BK-064 answers in the same PR.
 - BK-083: `ENG.EMOTION_FACES` on the Choice family (task mode `word_to_face`, `optionsCount` 2–4, `emotionSet`; error code `confused_with`; hint ladder as the odd one out). Each trial shows the emotion word (Arabic in the character's gender, «سعيد / سعيدة») above three faces of the same character. Demo ACT-EMOTION_FACE-0001 (SOC.EMR, 6 questions) in the Social world, new content set CS-EMOTIONS-01. Validator: engine in `ENGINES`, checks of the parameters and of the `emotion_<x>` word keys; 52 validator tests. No instruction voice yet.

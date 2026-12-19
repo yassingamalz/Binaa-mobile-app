@@ -11,7 +11,9 @@ import 'app/routing/app_router.dart';
 import 'choice/child_gender.dart';
 import 'common/full_screen.dart';
 import 'common/voice_prompts.dart';
+import 'data/sync.dart';
 import 'demo/demo_child_profile.dart';
+import 'features/auth/session.dart';
 
 /// First screen of the app: the splash (A01, BK-102) in the real app;
 /// tests may start directly on the welcome or a child screen.
@@ -115,14 +117,22 @@ class BenaaApp extends StatelessWidget {
         if (crashReporter != null)
           crashReporterProvider.overrideWithValue(crashReporter!),
         if (voicePrompts != null)
-          voicePromptsProvider.overrideWithValue(voicePrompts!),
+          // Sound switch of A06 (BK-044) silences the spoken guidance.
+          voicePromptsProvider.overrideWith(
+            (ref) => SwitchableVoicePrompts(
+              voicePrompts!,
+              isOn: () => ref.read(appPreferencesProvider).soundOn,
+            ),
+          ),
         if (childGenderStore != null)
           childGenderStoreProvider.overrideWithValue(childGenderStore!),
+        // Result sync (BK-050) uses the session of the sign-in (BK-040).
+        authSessionTokensOverride,
         initialLocaleProvider.overrideWithValue(initialLocale),
         initialComfortSettingsProvider.overrideWithValue(
           ComfortSettings.forMode(themeMode),
         ),
-        currentChildProvider.overrideWithValue(profile),
+        demoChildProvider.overrideWithValue(profile),
         initialLocationProvider.overrideWithValue(location),
       ],
       child: const BenaaRouterApp(),
@@ -154,10 +164,25 @@ class BenaaRouterApp extends ConsumerWidget {
       routerConfig: ref.watch(routerProvider),
       // System bars hidden on every screen (BK-106, D59); the system font
       // size changes the text only a little and never the layout (D58).
-      builder: (context, child) => MediaQuery.withClampedTextScaling(
-        maxScaleFactor: benaaMaxTextScale,
-        child: BenaaFullScreen(child: child ?? const SizedBox.shrink()),
-      ),
+      // Animations off in A06 (BK-044) stop the moving decoration the same
+      // way the system's "remove animations" does.
+      builder: (context, child) {
+        final animationsOn = ref.watch(
+          appPreferencesProvider.select((p) => p.animationsOn),
+        );
+        final framed = MediaQuery.withClampedTextScaling(
+          maxScaleFactor: benaaMaxTextScale,
+          // Result sync (BK-050): starts only when a backend is configured.
+          child: SyncHost(
+            child: BenaaFullScreen(child: child ?? const SizedBox.shrink()),
+          ),
+        );
+        if (animationsOn) return framed;
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: true),
+          child: framed,
+        );
+      },
     );
   }
 }

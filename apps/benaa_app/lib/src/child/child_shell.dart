@@ -21,8 +21,8 @@ import 'child_nav_rail.dart';
 /// coming-soon page (route C-COMING) with the tapped item highlighted;
 /// the screens open it for their own placeholders through
 /// [ChildShell.openComingSoon]. Settings and the system back button open
-/// the adult-gate placeholder (D11): child mode is never left without an
-/// adult.
+/// the adult gate A07 (BK-042, D11): child mode is never left without an
+/// adult; a failed or cancelled gate returns to C01 ([onGate]).
 class ChildShell extends StatefulWidget {
   const ChildShell({
     super.key,
@@ -30,8 +30,14 @@ class ChildShell extends StatefulWidget {
     required this.onNavigate,
     required this.child,
     this.onComingSoon,
+    this.onGate,
     this.scene = ChildScene.home,
   });
+
+  /// Opens the adult gate A07 for [ChildGateTarget] (the router passes it:
+  /// passed → settings A06 or out of child mode; failed or cancelled →
+  /// C01). When null, the gate is shown and nothing else happens.
+  final ValueChanged<ChildGateTarget>? onGate;
 
   /// Selected rail item; follows the current route (on the coming-soon
   /// page: the destination that opened it).
@@ -73,6 +79,15 @@ class ChildShell extends StatefulWidget {
 
   @override
   State<ChildShell> createState() => _ChildShellState();
+}
+
+/// What an adult wants behind the gate A07.
+enum ChildGateTarget {
+  /// The rail "Settings" item: settings A06.
+  settings,
+
+  /// System back or gesture: leave child mode.
+  exit,
 }
 
 /// Kind of child page shown in the shell.
@@ -157,7 +172,7 @@ class _ChildShellState extends State<ChildShell>
                 widget.scene == ChildScene.skills);
         if (!onPage) widget.onNavigate(destination);
       case ChildDestination.settings:
-        showAdultGatePlaceholder(context);
+        _gate(ChildGateTarget.settings);
       case ChildDestination.progress:
       case ChildDestination.achievements:
       case ChildDestination.rewards:
@@ -169,6 +184,17 @@ class _ChildShellState extends State<ChildShell>
           open(destination);
         }
     }
+  }
+
+  bool _gateOpen = false;
+
+  Future<void> _gate(ChildGateTarget target) async {
+    if (_gateOpen) return;
+    final onGate = widget.onGate;
+    if (onGate != null) return onGate(target);
+    _gateOpen = true;
+    await showAdultGate(context);
+    _gateOpen = false;
   }
 
   @override
@@ -183,7 +209,7 @@ class _ChildShellState extends State<ChildShell>
       // System back in child mode opens the adult gate (D11).
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) showAdultGatePlaceholder(context);
+        if (!didPop) _gate(ChildGateTarget.exit);
       },
       child: Scaffold(
         backgroundColor: tokens.surface,
