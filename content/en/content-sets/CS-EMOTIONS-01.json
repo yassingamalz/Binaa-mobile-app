@@ -1,0 +1,20 @@
+{
+  "face_boy_happy": "happy boy",
+  "face_boy_sad": "sad boy",
+  "face_boy_angry": "angry boy",
+  "face_boy_scared": "scared boy",
+  "face_boy_surprised": "surprised boy",
+  "face_boy_calm": "calm boy",
+  "face_girl_happy": "happy girl",
+  "face_girl_sad": "sad girl",
+  "face_girl_angry": "angry girl",
+  "face_girl_scared": "scared girl",
+  "face_girl_surprised": "surprised girl",
+  "face_girl_calm": "calm girl",
+  "emotion_happy": "happy",
+  "emotion_sad": "sad",
+  "emotion_angry": "angry",
+  "emotion_scared": "scared",
+  "emotion_surprised": "surprised",
+  "emotion_calm": "calm"
+}

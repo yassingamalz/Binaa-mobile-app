@@ -293,6 +293,53 @@ def _pool(items: list[dict], item_tags: dict[str, str], key: str) -> list[dict]:
     ]
 
 
+EMOTION_TASK_MODES = ("word_to_face",)
+
+
+def _emotion_set(params: dict, options: int) -> list[str]:
+    v = params.get("emotionSet")
+    p = "engineParams.emotionSet"
+    if not isinstance(v, list):
+        raise ParamError(p, "expected a list")
+    out: list[str] = []
+    for i, e in enumerate(v):
+        if not isinstance(e, str) or not e.strip():
+            raise ParamError(f"{p}[{i}]", "expected a non-empty string")
+        if e in out:
+            raise ParamError(f"{p}[{i}]", f'duplicate emotion "{e}"')
+        out.append(e)
+    if len(out) < options:
+        raise ParamError(p, f"needs at least optionsCount ({options}) emotions")
+    return out
+
+
+def _emotion_faces(params: dict, items: list[dict], item_tags: dict) -> list[str]:
+    """emotion_faces.dart EmotionFacesPreset.params + validate."""
+    mode = _str_param(params, "taskMode")
+    if mode not in EMOTION_TASK_MODES:
+        raise ParamError("engineParams.taskMode", f'task mode "{mode}" is not supported yet; expected one of {", ".join(EMOTION_TASK_MODES)}')
+    options = _int_param(params, "optionsCount", 2, 4)
+    emotions = _emotion_set(params, options)
+    faces: dict[str, set[str]] = {}
+    for i in _pool(items, item_tags, "emotion"):
+        if i["tags"]["emotion"] in emotions and "character" in i["tags"]:
+            faces.setdefault(i["tags"]["character"], set()).add(i["tags"]["emotion"])
+    if not faces:
+        raise ParamError("contentRef", 'needs items with tags "emotion" (one of the emotionSet) and "character"')
+    for character, found in sorted(faces.items()):
+        if len(found) < options:
+            raise ParamError("contentRef", f'character "{character}" has faces of {len(found)} emotions; needs at least optionsCount ({options})')
+    return ["taskMode", "optionsCount", "emotionSet"]
+
+
+def _emotion_word_keys(params: dict) -> list[tuple[str, str]]:
+    """Text keys emotion_faces.dart reads: EmotionFacesPreset.wordKey."""
+    v = params.get("emotionSet")
+    if not isinstance(v, list):
+        return []
+    return [(f"engineParams.emotionSet[{i}]", f"emotion_{e}") for i, e in enumerate(v) if isinstance(e, str)]
+
+
 def _odd_one_out(params: dict, items: list[dict], item_tags: dict) -> list[str]:
     """odd_one_out.dart OddOneOutPreset.params + validate."""
     _int_param(params, "itemsPerTrial", 3, 6)
@@ -374,6 +421,8 @@ class Engine:
     text_key_maps: tuple[str, ...] = ()
     # engineParams key whose value must divide questionCount (one trial per unit).
     trials_per: str | None = None
+    # Text keys the engine derives from engineParams: (field, key) pairs.
+    derived_text_keys: Callable[[dict], list[tuple[str, str]]] | None = None
 
 
 ENGINES: dict[str, Engine] = {
@@ -398,6 +447,12 @@ ENGINES: dict[str, Engine] = {
         frozenset({"COG.CLS", "VIS.MAS"}),
         _category_sort,
         text_key_maps=("binLabels",),
+    ),
+    "ENG.EMOTION_FACES": Engine(
+        "packages/engines/choice/lib/src/emotion_faces.dart",
+        frozenset({"SOC.EMR"}),
+        _emotion_faces,
+        derived_text_keys=_emotion_word_keys,
     ),
 }
 
@@ -714,6 +769,8 @@ class Validator:
                     v = a["engineParams"].get(m)
                     if isinstance(v, dict):
                         used += [(f"engineParams.{m}.{k}", key) for k, key in v.items() if isinstance(key, str)]
+                if engine.derived_text_keys is not None:
+                    used += engine.derived_text_keys(a["engineParams"])
             for p, key in used:
                 if key not in merged:
                     rep.error(r, p, f'text key "{key}" missing in {at[0]}')
