@@ -1384,7 +1384,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] version incremented when an activity or content set changed compared with main
 - Depends on: BK-053, BK-061, D18
 
-### BK-116 – "New home results" window configurable per center (D78)
+### BK-118 – "New home results" window configurable per center (D78)
 - Phase: P4 · Batch: TBD · Status: To do
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp

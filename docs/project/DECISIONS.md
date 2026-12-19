@@ -780,7 +780,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Question: The W01 ready-for-review list flags children with new home results. Count new sessions since the specialist's last "mark reviewed", or since a fixed period?
 - Options: A) Since the last review mark (built this way)  B) Last 7 days  C) Both, configurable per center
 - Claude recommendation [Suggestion]: A.
-- User decision: "Configurabile per centro" – option C; new item BK-116
+- User decision: "Configurabile per centro" – option C; new item BK-118
 - Date decided: 2026-12-19
 - Impact: BK-073
 
