@@ -2,8 +2,9 @@ import 'package:benaa_core_models/benaa_core_models.dart';
 
 /// Server side of the result upload (docs/12 9.2): in production the
 /// Supabase RPC `ingest_events(p_device_id, p_events, p_pending_after)`
-/// (backend/supabase/migrations/…_rpc.sql). The implementation lives in
-/// the app once D7 (hosting) is decided; this package has no URL or key.
+/// (backend/supabase/migrations/…_rpc.sql), implemented by
+/// `SupabaseRemoteResultApi`; the app passes URL and key from its build
+/// configuration (this package has none).
 ///
 /// Contract the implementation must keep:
 /// - The server is idempotent by `eventId` (unique constraint,
