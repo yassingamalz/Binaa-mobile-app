@@ -117,6 +117,26 @@ class FeatureFlags {
       'FeatureFlags(${_enabled.map((m) => m.name).join(', ')})';
 }
 
+/// How adults identify themselves in this build (BK-040, D22).
+enum BenaaAuthMode {
+  /// No accounts: welcome → picker → Skill Building with the fictional
+  /// demo child, as before sign-in existed (dev builds without a backend,
+  /// tests and goldens).
+  demo,
+
+  /// Sign-in with the in-memory FICTIONAL accounts of
+  /// `FakeAuthRepository` (no network): tries the whole identity flow
+  /// (A03 – A07, S01) on a device without a backend. Dev only.
+  fake,
+
+  /// Sign-in against the Supabase project of the flavor
+  /// ([AppConfig.backendUrl]) **[Assumption – pending D7]** for hosting.
+  supabase;
+
+  /// Whether adults must sign in (every mode but [demo]).
+  bool get requiresSignIn => this != demo;
+}
+
 /// Configuration of one build.
 @immutable
 class AppConfig {
@@ -125,6 +145,7 @@ class AppConfig {
     required this.features,
     this.backendUrl = '',
     this.backendAnonKey = '',
+    this.authMode = BenaaAuthMode.demo,
   });
 
   /// Configuration from the compile-time defines.
@@ -132,12 +153,33 @@ class AppConfig {
     final flavor = BenaaFlavor.parse(
       const String.fromEnvironment('BENAA_FLAVOR', defaultValue: 'dev'),
     );
+    const backendUrl = String.fromEnvironment('BENAA_BACKEND_URL');
     return AppConfig(
       flavor: flavor,
       features: FeatureFlags.fromEnvironment(flavor),
-      backendUrl: const String.fromEnvironment('BENAA_BACKEND_URL'),
+      backendUrl: backendUrl,
       backendAnonKey: const String.fromEnvironment('BENAA_BACKEND_ANON_KEY'),
+      authMode: authModeFor(
+        flavor: flavor,
+        backendUrl: backendUrl,
+        requested: const String.fromEnvironment('BENAA_AUTH'),
+      ),
     );
+  }
+
+  /// Auth mode of a build: Supabase when a backend URL is configured;
+  /// otherwise the fictional accounts when `BENAA_AUTH=fake` in a dev
+  /// build; otherwise the demo flow without accounts.
+  static BenaaAuthMode authModeFor({
+    required BenaaFlavor flavor,
+    required String backendUrl,
+    String requested = '',
+  }) {
+    if (backendUrl.isNotEmpty) return BenaaAuthMode.supabase;
+    if (requested.trim() == 'fake' && flavor == BenaaFlavor.dev) {
+      return BenaaAuthMode.fake;
+    }
+    return BenaaAuthMode.demo;
   }
 
   /// Dev configuration without a backend (tests, goldens, `flutter run`
@@ -175,19 +217,25 @@ class AppConfig {
   /// Whether a backend is configured for this build.
   bool get hasBackend => backendUrl.isNotEmpty;
 
+  /// How adults sign in (BK-040).
+  final BenaaAuthMode authMode;
+
   /// Shortcut for `features.isEnabled(module)`.
   bool isEnabled(BenaaModule module) => features.isEnabled(module);
 
-  AppConfig copyWith({FeatureFlags? features}) => AppConfig(
-    flavor: flavor,
-    features: features ?? this.features,
-    backendUrl: backendUrl,
-    backendAnonKey: backendAnonKey,
-  );
+  AppConfig copyWith({FeatureFlags? features, BenaaAuthMode? authMode}) =>
+      AppConfig(
+        flavor: flavor,
+        features: features ?? this.features,
+        backendUrl: backendUrl,
+        backendAnonKey: backendAnonKey,
+        authMode: authMode ?? this.authMode,
+      );
 
   /// No keys in logs or crash reports.
   @override
   String toString() =>
       'AppConfig(flavor: ${flavor.name}, applicationId: $applicationId, '
-      'backend: ${hasBackend ? 'configured' : 'none'}, $features)';
+      'backend: ${hasBackend ? 'configured' : 'none'}, '
+      'auth: ${authMode.name}, $features)';
 }

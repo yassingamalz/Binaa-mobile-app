@@ -86,8 +86,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adultGateTitle => 'For grown-ups';
 
   @override
-  String get adultGateBody =>
-      'Settings are behind the grown-ups gate. The gate comes in a later version.';
+  String get adultGateBody => 'To continue, type the answer to the sum.';
 
   @override
   String get closeAction => 'Close';
@@ -1201,4 +1200,341 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncNowAction => 'Send now';
+
+  @override
+  String get signInTitle => 'Sign in';
+
+  @override
+  String get signInSubtitle =>
+      'Your account comes with an invitation from Benaa Center.';
+
+  @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get signInAction => 'Sign in';
+
+  @override
+  String get forgotPasswordAction => 'Forgot your password?';
+
+  @override
+  String get haveInvitationAction => 'I have an invitation';
+
+  @override
+  String get backToSignInAction => 'Back to sign in';
+
+  @override
+  String get signInErrorCredentials => 'The email or password is not correct.';
+
+  @override
+  String get authErrorNetwork => 'No internet connection. Please try again.';
+
+  @override
+  String get authErrorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get fieldRequired => 'This field is required.';
+
+  @override
+  String get emailInvalid => 'Enter a valid email address.';
+
+  @override
+  String get recoveryTitle => 'Reset your password';
+
+  @override
+  String get recoveryBody =>
+      'Enter your email and we will send you a link to set a new password.';
+
+  @override
+  String get recoverySendAction => 'Send the link';
+
+  @override
+  String get recoverySent =>
+      'If this email is registered with the center, a message will arrive in a few minutes.';
+
+  @override
+  String get invitationTitle => 'Accept your invitation';
+
+  @override
+  String get invitationBody =>
+      'Open the link the center sent you or type the invitation code, then choose a password.';
+
+  @override
+  String get invitationCodeLabel => 'Invitation code';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get confirmPasswordLabel => 'Repeat the password';
+
+  @override
+  String get invitationAcceptAction => 'Accept invitation';
+
+  @override
+  String passwordTooShort(int count) {
+    return 'The password needs at least $count characters.';
+  }
+
+  @override
+  String get passwordsDoNotMatch => 'The passwords do not match.';
+
+  @override
+  String get invitationErrorInvalid =>
+      'This invitation code is not valid. Please contact the center.';
+
+  @override
+  String get invitationErrorUsed =>
+      'This invitation was already used. Sign in, or ask the center for a new invitation.';
+
+  @override
+  String get invitationErrorExpired =>
+      'This invitation has expired. Ask the center for a new one.';
+
+  @override
+  String get invitationErrorEmail =>
+      'This invitation is for another email address.';
+
+  @override
+  String get noSignUpNote =>
+      'Accounts are created only with an invitation from the center.';
+
+  @override
+  String get adminOnlyTitle => 'Use the web dashboard';
+
+  @override
+  String get adminOnlyBody =>
+      'Admin accounts work in the web dashboard. This app is for parents and specialists.';
+
+  @override
+  String get signOutAction => 'Sign out';
+
+  @override
+  String get childrenTitle => 'Who is playing now?';
+
+  @override
+  String get childrenSubtitle => 'The children linked to your account';
+
+  @override
+  String get childrenEmpty =>
+      'No children are linked to your account yet. The center will add them.';
+
+  @override
+  String get childNeedsConsent => 'Needs your consent';
+
+  @override
+  String get consentTitle => 'Consent to data use';
+
+  @override
+  String get consentPlaceholderNotice =>
+      'Placeholder text – pending legal review';
+
+  @override
+  String get consentBody =>
+      'Benaa Center uses your child\'s play results to follow progress and plan sessions. This data is not shared with anyone outside the center. You can withdraw your consent at any time in the settings.';
+
+  @override
+  String consentForChild(String name) {
+    return 'Consent for $name';
+  }
+
+  @override
+  String get consentAgreeAction => 'I agree';
+
+  @override
+  String get consentLaterAction => 'Not now';
+
+  @override
+  String consentVersion(String version) {
+    return 'Text version: $version';
+  }
+
+  @override
+  String get consentGivenStatus => 'Consent given';
+
+  @override
+  String get consentMissingStatus => 'No consent';
+
+  @override
+  String get consentWithdrawAction => 'Withdraw consent';
+
+  @override
+  String get consentWithdrawTitle => 'Withdraw consent?';
+
+  @override
+  String consentWithdrawBody(String name) {
+    return 'Child mode for $name will not open and no results will be sent until you consent again.';
+  }
+
+  @override
+  String get giveConsentAction => 'Give consent';
+
+  @override
+  String get cancelAction => 'Cancel';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String adultGateQuestion(int a, int b) {
+    return '$a + $b = ?';
+  }
+
+  @override
+  String get adultGateAnswerLabel => 'Answer';
+
+  @override
+  String get adultGateWrong => 'Not the right answer. Here is a new question.';
+
+  @override
+  String get keypadDelete => 'Delete';
+
+  @override
+  String get keypadConfirm => 'Confirm';
+
+  @override
+  String get pinGateBody => 'Enter your specialist PIN.';
+
+  @override
+  String pinWrong(int count) {
+    return 'Wrong PIN. Tries left: $count';
+  }
+
+  @override
+  String get pinLocked =>
+      'The PIN is locked after too many wrong tries. Set a new PIN.';
+
+  @override
+  String get pinSetTitle => 'Set your PIN';
+
+  @override
+  String get pinSetBody =>
+      'Choose a PIN of 4 to 8 digits for the center tablets.';
+
+  @override
+  String get pinRepeatBody => 'Enter the PIN again.';
+
+  @override
+  String get pinMismatch => 'The PINs do not match. Start again.';
+
+  @override
+  String get pinInvalid => 'Use 4 to 8 digits, not the same digit repeated.';
+
+  @override
+  String get pinSaved => 'PIN saved.';
+
+  @override
+  String get pinResetPasswordBody =>
+      'Enter your account password to set a new PIN.';
+
+  @override
+  String get specialistTitle => 'Specialist';
+
+  @override
+  String get specialistChildrenTitle => 'Choose the child';
+
+  @override
+  String get specialistChildrenSubtitle => 'Only the children assigned to you';
+
+  @override
+  String get specialistChildrenEmpty => 'No children are assigned to you.';
+
+  @override
+  String get lockAction => 'Lock';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsDisplaySection => 'Display and sound';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsSound => 'Sound';
+
+  @override
+  String get settingsSoundHint => 'Spoken guidance';
+
+  @override
+  String get settingsAnimation => 'Animation';
+
+  @override
+  String get settingsAnimationHint => 'Moving backgrounds and effects';
+
+  @override
+  String get settingsLowStimulation => 'Low stimulation';
+
+  @override
+  String get settingsLowStimulationHint => 'Calmer colours and less motion';
+
+  @override
+  String get settingsHighContrast => 'High contrast';
+
+  @override
+  String get settingsHighContrastHint => 'Clearer colours for reading';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsDemoAccount => 'Demo version – no account';
+
+  @override
+  String get roleGuardian => 'Parent';
+
+  @override
+  String get roleSpecialist => 'Specialist';
+
+  @override
+  String get roleAdmin => 'Admin';
+
+  @override
+  String get settingsConsent => 'Children\'s consent';
+
+  @override
+  String get settingsPin => 'Specialist PIN';
+
+  @override
+  String get settingsChangePin => 'Set or change the PIN';
+
+  @override
+  String get settingsHelp => 'Help';
+
+  @override
+  String get settingsHelpBody =>
+      'For help with your account or the children linked to it, please contact Benaa Center.';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String settingsAboutBody(String version) {
+    return 'Benaa – the Benaa Center app. Version $version';
+  }
+
+  @override
+  String get settingsBackToChild => 'Back to child mode';
+
+  @override
+  String get leaveChildModeAction => 'Leave child mode';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutBody =>
+      'The children\'s data saved on this device will be removed.';
+
+  @override
+  String signOutUnsentWarning(int count) {
+    return 'Some results have not been sent yet ($count). If you sign out now, they will be removed from this device.';
+  }
+
+  @override
+  String get pinResetAction => 'Set a new PIN';
 }

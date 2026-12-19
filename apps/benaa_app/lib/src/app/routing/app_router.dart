@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../child/adult_gate_dialog.dart';
 import '../../child/child_home_screen.dart';
 import '../../child/child_nav_rail.dart';
 import '../../child/child_shell.dart';
@@ -29,6 +30,12 @@ import '../../choice/child_choice_screen.dart';
 import '../../play/activity_catalog.dart';
 import '../../play/activity_player_screen.dart';
 import '../../common/feedback.dart';
+import '../../features/auth/account_screens.dart';
+import '../../features/auth/auth_models.dart';
+import '../../features/auth/session.dart';
+import '../../features/auth/sign_in_screen.dart';
+import '../../features/settings/settings_screen.dart';
+import '../../features/specialist/specialist_screen.dart';
 import '../../common/states/benaa_state_view.dart';
 import '../../picker/picker_screen.dart';
 import '../../picker/portrait_coming_soon_screen.dart';
@@ -49,9 +56,33 @@ enum AppRoute {
   /// A02 – Welcome (portrait on phones, D53); "start now" opens A04.
   welcome('A02', '/welcome'),
 
+  /// A03 – Sign in (BK-040): e-mail and password, password recovery,
+  /// invitation (query parameters of [InvitationLink.fromQuery]). Only in
+  /// builds with accounts.
+  signIn('A03', '/sign-in'),
+
   /// A04 – Picker (BK-103): Skill Building, Parent, Specialist cards;
-  /// portrait on phones (D53).
+  /// portrait on phones (D53). With accounts: only the cards of the
+  /// account's roles (D22, BK-040).
   picker('A04', '/picker'),
+
+  /// A04 children of a guardian (BK-040, D22): the linked children; one
+  /// without consent opens A05.
+  guardianChildren('A04-CHILD', '/children'),
+
+  /// A04 for an admin-only account: "use the web dashboard" (FR-ID-05).
+  adminOnly('A04-ADMIN', '/dashboard-only'),
+
+  /// A05 – Consent (BK-041). Query parameter [consentChildParameter]: one
+  /// child; [fromParameter] `children` returns to the children list.
+  consent('A05', '/consent'),
+
+  /// A06 – Settings (BK-044). Query parameter [fromParameter]: `child`
+  /// (behind the adult gate, back to C01), `specialist` or none.
+  settings('A06', '/settings'),
+
+  /// S01 – Specialist unlock and child switcher (BK-043).
+  specialist('S01', '/specialist'),
 
   /// A-COMING – portrait coming-soon page for the picker cards whose area
   /// does not exist yet (parent, specialist). Query parameter
@@ -105,6 +136,13 @@ enum AppRoute {
   }
 }
 
+/// Query parameter of [AppRoute.settings] and [AppRoute.consent]: where
+/// the screen was opened from.
+const String fromParameter = 'from';
+
+/// Query parameter of [AppRoute.consent]: the child to ask for.
+const String consentChildParameter = 'child';
+
 /// Query parameter of [AppRoute.pickerComingSoon]: name of the
 /// [PickerArea] whose card opened the page.
 const String pickerAreaParameter = 'area';
@@ -146,15 +184,51 @@ final initialLocationProvider = Provider<String>((ref) => AppRoute.splash.path);
 
 /// The app router (one per [ProviderScope]).
 final routerProvider = Provider<GoRouter>((ref) {
+  // Session changes re-run the guards (BK-040) without a new router.
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(sessionProvider, (_, _) => refresh.value++);
   final router = createAppRouter(
     config: ref.watch(appConfigProvider),
     logger: ref.watch(loggerProvider),
     initialLocation: ref.watch(initialLocationProvider),
-    childRef: ref.watch(currentChildProvider).childRef,
+    childRef: () => ref.read(currentChildProvider).childRef,
+    session: () => ref.read(sessionProvider),
+    refresh: refresh,
   );
   ref.onDispose(router.dispose);
+  ref.onDispose(refresh.dispose);
   return router;
 });
+
+/// Where a signed-in [account] starts (BK-040; FR-ID-04, FR-ID-05,
+/// docs/07 §3): admin only → the dashboard message; a guardian with
+/// children without consent → A05 (first sign-in); a specialist without
+/// another app role → S01; otherwise the picker A04.
+String homeLocationFor(AuthAccount account) {
+  if (account.isAdminOnly) return AppRoute.adminOnly.path;
+  if (account.has(AdultRole.guardian) &&
+      account.childrenWithoutConsent.isNotEmpty) {
+    return AppRoute.consent.path;
+  }
+  if (account.has(AdultRole.specialist) && !account.has(AdultRole.guardian)) {
+    return AppRoute.specialist.path;
+  }
+  return AppRoute.picker.path;
+}
+
+/// The picker cards of [account] (D22): Skill Building and Parent for a
+/// guardian, Specialist for a specialist.
+List<PickerEntry> pickerEntriesFor(AuthAccount account) => [
+  for (final entry in PickerEntry.all)
+    if (switch (entry.area) {
+      PickerArea.skillBuilding ||
+      PickerArea.parent => account.has(AdultRole.guardian),
+      PickerArea.specialist => account.has(AdultRole.specialist),
+    })
+      entry,
+];
+
+final RegExp _childPath = RegExp(r'^/child/([^/]+)');
 
 /// Child-mode width class (phones in landscape: short side < 600).
 bool _compact(BuildContext context) =>
@@ -165,14 +239,92 @@ GoRouter createAppRouter({
   required AppConfig config,
   required BenaaLogger logger,
   required String initialLocation,
-  required String childRef,
+  required String Function() childRef,
+  SessionState Function()? session,
+  Listenable? refresh,
 }) {
   final childMode = config.isEnabled(BenaaModule.skillBuilding);
+  final accounts = config.authMode.requiresSignIn;
+  SessionState current() => session?.call() ?? const SessionState();
+  const public = {'/splash', '/welcome', '/sign-in'};
+
+  SessionController controller(BuildContext context) =>
+      ProviderScope.containerOf(
+        context,
+        listen: false,
+      ).read(sessionProvider.notifier);
+
+  // Leaves child mode after the adult gate (BK-042): a specialist goes
+  // back to the child switcher S01, a guardian (or the demo) to A04.
+  void leaveChildMode(BuildContext context) {
+    final router = GoRouter.of(context);
+    final owner = current().owner;
+    if (accounts) controller(context).endChildMode();
+    router.goNamed(
+      owner == ChildModeOwner.specialist
+          ? AppRoute.specialist.id
+          : AppRoute.picker.id,
+    );
+  }
+
+  var gateOpen = false;
+  Future<void> gate(BuildContext context, ChildGateTarget target) async {
+    if (gateOpen) return;
+    gateOpen = true;
+    final router = GoRouter.of(context);
+    final passed = await showAdultGate(context);
+    gateOpen = false;
+    if (!context.mounted) return;
+    if (!passed) {
+      // Failed or cancelled: back to C01 (FR-ID-07).
+      router.goNamed(
+        AppRoute.childHome.id,
+        pathParameters: {'childRef': childRef()},
+      );
+    } else if (target == ChildGateTarget.settings) {
+      router.goNamed(
+        AppRoute.settings.id,
+        queryParameters: {fromParameter: 'child'},
+      );
+    } else {
+      leaveChildMode(context);
+    }
+  }
+
   final router = GoRouter(
     initialLocation: initialLocation,
+    refreshListenable: refresh,
     redirect: (context, state) {
       final path = state.uri.path;
       if (path == '/' || path.isEmpty) return AppRoute.welcome.path;
+      if (!accounts || public.contains(path)) return null;
+      // Role guard (D22, FR-ID-05, FR-ID-06). UX only: RLS enforces.
+      final s = current();
+      final account = s.account;
+      if (account == null) return AppRoute.signIn.path;
+      if (account.isAdminOnly) {
+        return path == AppRoute.adminOnly.path ? null : AppRoute.adminOnly.path;
+      }
+      if (path == AppRoute.adminOnly.path) return homeLocationFor(account);
+      final child = _childPath.firstMatch(path)?.group(1);
+      final active = s.activeChild;
+      if (child != null ||
+          path == AppRoute.childChoice.path ||
+          path == AppRoute.rotatePhone.path) {
+        if (active == null) return homeLocationFor(account);
+        if (child != null && child != active.childRef) {
+          return AppRoute.childHome.location(childRef: active.childRef);
+        }
+      }
+      if (path == AppRoute.specialist.path &&
+          !account.has(AdultRole.specialist)) {
+        return AppRoute.picker.path;
+      }
+      if ((path == AppRoute.consent.path ||
+              path == AppRoute.guardianChildren.path) &&
+          !account.has(AdultRole.guardian)) {
+        return AppRoute.picker.path;
+      }
       return null;
     },
     errorBuilder: (context, state) => const RouteErrorScreen(),
@@ -183,8 +335,18 @@ GoRouter createAppRouter({
         pageBuilder: (context, state) => NoTransitionPage<void>(
           key: state.pageKey,
           child: SplashScreen(
-            // No session logic yet: always the welcome screen (docs/07).
-            onFinished: () => context.goNamed(AppRoute.welcome.id),
+            // Demo build: always the welcome screen. With accounts a
+            // stored session goes on to the account's start (FR-ID-11).
+            onFinished: () async {
+              if (!accounts) return context.goNamed(AppRoute.welcome.id);
+              final router = GoRouter.of(context);
+              final account = await controller(context).restore();
+              router.go(
+                account == null
+                    ? AppRoute.welcome.path
+                    : homeLocationFor(account),
+              );
+            },
           ),
         ),
       ),
@@ -194,9 +356,135 @@ GoRouter createAppRouter({
         pageBuilder: (context, state) => _entryPage(
           state,
           WelcomeScreen(
-            onGetStarted: () => context.goNamed(AppRoute.picker.id),
+            onGetStarted: () {
+              final account = current().account;
+              if (!accounts) return context.goNamed(AppRoute.picker.id);
+              context.go(
+                account == null
+                    ? AppRoute.signIn.path
+                    : homeLocationFor(account),
+              );
+            },
+            onSignIn: accounts
+                ? () => context.goNamed(AppRoute.signIn.id)
+                : null,
           ),
         ),
+      ),
+      if (accounts)
+        GoRoute(
+          name: AppRoute.signIn.id,
+          path: AppRoute.signIn.path,
+          pageBuilder: (context, state) => NoTransitionPage<void>(
+            key: state.pageKey,
+            child: SignInScreen(
+              invitation: InvitationLink.fromQuery(state.uri.queryParameters),
+              onBack: () => context.goNamed(AppRoute.welcome.id),
+              onSignedIn: (account) => context.go(homeLocationFor(account)),
+            ),
+          ),
+        ),
+      if (accounts)
+        GoRoute(
+          name: AppRoute.adminOnly.id,
+          path: AppRoute.adminOnly.path,
+          pageBuilder: (context, state) => NoTransitionPage<void>(
+            key: state.pageKey,
+            child: Consumer(
+              builder: (context, ref, _) => AdminOnlyScreen(
+                onSignOut: () => signOutWithPurge(
+                  context,
+                  ref,
+                  () => context.goNamed(AppRoute.welcome.id),
+                ),
+              ),
+            ),
+          ),
+        ),
+      if (accounts)
+        GoRoute(
+          name: AppRoute.guardianChildren.id,
+          path: AppRoute.guardianChildren.path,
+          pageBuilder: (context, state) => NoTransitionPage<void>(
+            key: state.pageKey,
+            child: GuardianChildrenScreen(
+              onBack: () => context.goNamed(AppRoute.picker.id),
+              onPlay: (child) async {
+                final router = GoRouter.of(context);
+                final ok = await controller(context)
+                    .startChildMode(child, ChildModeOwner.guardian);
+                if (ok) router.goNamed(AppRoute.childChoice.id);
+              },
+              onConsent: (child) => context.goNamed(
+                AppRoute.consent.id,
+                queryParameters: {
+                  consentChildParameter: child.childRef,
+                  fromParameter: 'children',
+                },
+              ),
+            ),
+          ),
+        ),
+      if (accounts)
+        GoRoute(
+          name: AppRoute.consent.id,
+          path: AppRoute.consent.path,
+          pageBuilder: (context, state) {
+            final query = state.uri.queryParameters;
+            return NoTransitionPage<void>(
+              key: state.pageKey,
+              child: ConsentScreen(
+                childRef: query[consentChildParameter],
+                onDone: () => query[fromParameter] == 'children'
+                    ? context.goNamed(AppRoute.guardianChildren.id)
+                    : context.goNamed(AppRoute.picker.id),
+              ),
+            );
+          },
+        ),
+      if (accounts)
+        GoRoute(
+          name: AppRoute.specialist.id,
+          path: AppRoute.specialist.path,
+          pageBuilder: (context, state) => NoTransitionPage<void>(
+            key: state.pageKey,
+            child: SpecialistScreen(
+              onBack: () => context.goNamed(AppRoute.picker.id),
+              onChildChosen: (_) => context.goNamed(AppRoute.childChoice.id),
+              onSettings: () => context.goNamed(
+                AppRoute.settings.id,
+                queryParameters: {fromParameter: 'specialist'},
+              ),
+            ),
+          ),
+        ),
+      GoRoute(
+        name: AppRoute.settings.id,
+        path: AppRoute.settings.path,
+        pageBuilder: (context, state) {
+          final from = state.uri.queryParameters[fromParameter];
+          final fromChild = from == 'child';
+          return NoTransitionPage<void>(
+            key: state.pageKey,
+            child: SettingsScreen(
+              fromChildMode: fromChild,
+              onBack: () => fromChild
+                  ? context.goNamed(
+                      AppRoute.childHome.id,
+                      pathParameters: {'childRef': childRef()},
+                    )
+                  : context.goNamed(
+                      from == 'specialist'
+                          ? AppRoute.specialist.id
+                          : AppRoute.picker.id,
+                    ),
+              onLeaveChildMode: fromChild
+                  ? () => leaveChildMode(context)
+                  : null,
+              onSignedOut: () => context.goNamed(AppRoute.welcome.id),
+            ),
+          );
+        },
       ),
       GoRoute(
         name: AppRoute.picker.id,
@@ -204,13 +492,23 @@ GoRouter createAppRouter({
         pageBuilder: (context, state) => _entryPage(
           state,
           PickerScreen(
+            entries: switch (current().account) {
+              final account? when accounts => pickerEntriesFor(account),
+              _ => PickerEntry.all,
+            },
             onBack: () => context.goNamed(AppRoute.welcome.id),
             onSelected: (area) => switch (area) {
-              // First boy or girl (BK-110), then Skill Building.
+              // First boy or girl (BK-110), then Skill Building. With
+              // accounts: first which linked child (D22, BK-040).
               PickerArea.skillBuilding =>
                 !childMode
                     ? showComingSoon(context)
+                    : accounts
+                    ? context.goNamed(AppRoute.guardianChildren.id)
                     : context.goNamed(AppRoute.childChoice.id),
+              PickerArea.specialist when accounts => context.goNamed(
+                AppRoute.specialist.id,
+              ),
               PickerArea.parent || PickerArea.specialist => context.goNamed(
                 AppRoute.pickerComingSoon.id,
                 queryParameters: {pickerAreaParameter: area.name},
@@ -236,7 +534,13 @@ GoRouter createAppRouter({
           pageBuilder: (context, state) => _entryPage(
             state,
             ChildChoiceScreen(
-              onBack: () => context.goNamed(AppRoute.picker.id),
+              onBack: () => context.goNamed(
+                current().owner == ChildModeOwner.specialist
+                    ? AppRoute.specialist.id
+                    : accounts
+                    ? AppRoute.guardianChildren.id
+                    : AppRoute.picker.id,
+              ),
               // Child mode is landscape (D8, D53): a screen in portrait
               // first asks to turn the phone (BK-109); tablets already in
               // landscape go straight in.
@@ -244,7 +548,7 @@ GoRouter createAppRouter({
                   MediaQuery.orientationOf(context) == Orientation.landscape
                   ? context.goNamed(
                       AppRoute.childHome.id,
-                      pathParameters: {'childRef': childRef},
+                      pathParameters: {'childRef': childRef()},
                     )
                   : context.goNamed(AppRoute.rotatePhone.id),
             ),
@@ -260,7 +564,7 @@ GoRouter createAppRouter({
               onBack: () => context.goNamed(AppRoute.childChoice.id),
               onDone: () => context.goNamed(
                 AppRoute.childHome.id,
-                pathParameters: {'childRef': childRef},
+                pathParameters: {'childRef': childRef()},
               ),
             ),
           ),
@@ -270,7 +574,7 @@ GoRouter createAppRouter({
           name: AppRoute.activityPlayer.id,
           path: AppRoute.activityPlayer.path,
           pageBuilder: (context, state) {
-            final ref = state.pathParameters['childRef'] ?? childRef;
+            final ref = state.pathParameters['childRef'] ?? childRef();
             final activityId = state.pathParameters['activityId']!;
             // Opened from a skill world (BK-064): leaving goes back there.
             final world = _worldNamed(
@@ -306,7 +610,7 @@ GoRouter createAppRouter({
       if (childMode)
         ShellRoute(
           builder: (context, state, child) {
-            final ref = state.pathParameters['childRef'] ?? childRef;
+            final ref = state.pathParameters['childRef'] ?? childRef();
             final top = state.topRoute?.name;
             return ChildShell(
               destination: _railDestination(state),
@@ -323,6 +627,7 @@ GoRouter createAppRouter({
                     : AppRoute.childHome.id,
                 pathParameters: {'childRef': ref},
               ),
+              onGate: (target) => gate(context, target),
               onComingSoon: (highlight) => context.goNamed(
                 AppRoute.comingSoon.id,
                 pathParameters: {'childRef': ref},
@@ -342,7 +647,8 @@ GoRouter createAppRouter({
                   onStartTraining: () => context.goNamed(
                     AppRoute.activityPlayer.id,
                     pathParameters: {
-                      'childRef': state.pathParameters['childRef'] ?? childRef,
+                      'childRef':
+                          state.pathParameters['childRef'] ?? childRef(),
                       'activityId': demoActivityIds.first,
                     },
                   ),
@@ -359,7 +665,8 @@ GoRouter createAppRouter({
                   onOpenWorld: (world) => context.goNamed(
                     AppRoute.skillWorld.id,
                     pathParameters: {
-                      'childRef': state.pathParameters['childRef'] ?? childRef,
+                      'childRef':
+                          state.pathParameters['childRef'] ?? childRef(),
                       'world': world.name,
                     },
                   ),
@@ -373,11 +680,11 @@ GoRouter createAppRouter({
               redirect: (context, state) =>
                   _worldNamed(state.pathParameters['world']) == null
                   ? AppRoute.skillsWorld.location(
-                      childRef: state.pathParameters['childRef'] ?? childRef,
+                      childRef: state.pathParameters['childRef'] ?? childRef(),
                     )
                   : null,
               pageBuilder: (context, state) {
-                final ref = state.pathParameters['childRef'] ?? childRef;
+                final ref = state.pathParameters['childRef'] ?? childRef();
                 final world = _worldNamed(state.pathParameters['world'])!;
                 return NoTransitionPage<void>(
                   key: state.pageKey,
@@ -404,7 +711,7 @@ GoRouter createAppRouter({
               name: AppRoute.comingSoon.id,
               path: AppRoute.comingSoon.path,
               pageBuilder: (context, state) {
-                final ref = state.pathParameters['childRef'] ?? childRef;
+                final ref = state.pathParameters['childRef'] ?? childRef();
                 return NoTransitionPage<void>(
                   key: state.pageKey,
                   child: ComingSoonScreen(
