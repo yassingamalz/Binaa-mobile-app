@@ -12,9 +12,12 @@ library;
 import 'dart:math';
 
 import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:flutter/foundation.dart';
 
 import 'backend.dart';
 import 'models.dart';
+
+part 'demo_specialist.dart';
 
 /// Password of every demo account (fictional, demo mode only).
 const String demoPassword = 'benaa-demo';
@@ -129,7 +132,7 @@ class _Consent {
 }
 
 /// In-memory [DashboardBackend].
-class DemoDashboardBackend implements DashboardBackend {
+class DemoDashboardBackend with _DemoSpecialist implements DashboardBackend {
   /// Creates the backend with the fictional seed. [now] is the clock (tests
   /// move it to check invitation expiry); [latency] delays every call.
   DemoDashboardBackend({
@@ -296,6 +299,8 @@ class DemoDashboardBackend implements DashboardBackend {
         ),
       );
 
+    _seedSpecialist(start);
+
     _invitations.add(
       _Invitation(
         id: 'inv-seed-1',
@@ -320,17 +325,39 @@ class DemoDashboardBackend implements DashboardBackend {
 
   // --- helpers -------------------------------------------------------------
 
+  @override
+  DateTime _clock() => _now();
+
+  @override
+  Map<String, _User> get _userMap => _users;
+
+  @override
+  Map<String, _Child> get _childMap => _children;
+
+  @override
+  int get _unsyncedThreshold => _unsyncedHours;
+
+  /// Makes [userId] the signed-in account without a password: tests of the
+  /// authorization rules (e.g. a guardian account calling staff-only
+  /// reads, FR-CP-07) and of parallel edits (FR-PL-07).
+  @visibleForTesting
+  void debugActAs(String userId) => _currentUserId = userId;
+
+  @override
   Future<void> _delay() => latency == Duration.zero
       ? Future<void>.value()
       : Future<void>.delayed(latency);
 
+  @override
   String _newId(String prefix) => '$prefix-${_ids++}';
 
+  @override
   Set<AppRole> _rolesOf(String userId) => {
     for (final m in _memberships)
       if (m.userId == userId && m.revokedAt == null) m.role,
   };
 
+  @override
   _User _me() {
     final id = _currentUserId;
     final user = id == null ? null : _users[id];
@@ -358,16 +385,19 @@ class DemoDashboardBackend implements DashboardBackend {
     }
   }
 
+  @override
   bool _isAssigned(String childId, String userId) => _assignments.any(
     (a) => a.childId == childId && a.userId == userId && a.endedAt == null,
   );
 
+  @override
   _Child _child(String id) {
     final c = _children[id];
     if (c == null) throw const BackendException(BackendErrorKind.notFound);
     return c;
   }
 
+  @override
   void _log(String action, {String? target, String? child, String? purpose}) {
     _audit.add(
       AuditEntry(
@@ -925,6 +955,7 @@ class DemoDashboardBackend implements DashboardBackend {
         child: childId,
         purpose: purpose.purpose.code,
       );
+      _clinicalReads.add(childId);
     } else {
       throw const BackendException(BackendErrorKind.notAllowed);
     }
@@ -950,6 +981,7 @@ class DemoDashboardBackend implements DashboardBackend {
     return _skills;
   }
 
+  @override
   _Child _assignedChild(String childId) {
     final me = _me().id;
     if (!_isAssigned(childId, me) ||

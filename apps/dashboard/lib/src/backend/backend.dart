@@ -10,6 +10,10 @@ library;
 import 'package:benaa_core_models/benaa_core_models.dart';
 
 import 'models.dart';
+import 'specialist_backend.dart';
+
+export 'specialist_backend.dart';
+export 'specialist_models.dart';
 
 /// Failure kinds the screens turn into localized messages.
 enum BackendErrorKind {
@@ -27,6 +31,15 @@ enum BackendErrorKind {
   /// An admin must give a purpose before a clinical read (D41).
   purposeRequired,
   invalidInput,
+
+  /// Someone else saved first (FR-PL-07); reload, nothing was overwritten.
+  conflict,
+
+  /// TTS audio or assets without origin/licence notes (FR-LIB-10).
+  publishBlocked,
+
+  /// Only published activity versions can be assigned (D48).
+  notAssignable,
   network,
   unknown,
 }
@@ -45,7 +58,7 @@ class BackendException implements Exception {
       'BackendException(${kind.name}${detail == null ? '' : ': $detail'})';
 }
 
-abstract interface class DashboardBackend {
+abstract interface class DashboardBackend implements SpecialistBackend {
   // --- Session (BK-045) ---------------------------------------------------
 
   /// Signs in with e-mail and password (FR-ID-02). Throws

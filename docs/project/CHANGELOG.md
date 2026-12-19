@@ -9,6 +9,12 @@
 - BK-064: the shapes & colours world now has four cards (ACT-MATCH_OBJECT-0001); its 22 goldens deleted in their own commit and regenerated on Linux; the fit test scrolls each card into view.
 - Validator: the girl-faces test expects the error on both emotion activities. Goldens BK-061_* and BK-064_world_list_* are generated on Linux CI ([update-goldens]).
 
+## Specialist work in the dashboard (2026-12-19, PR #13 from binaa/wave-b1-specialist, Wave B track B1)
+- BK-073 W01 specialist home with the ready-for-review list (`specialist_home`, `mark_child_reviewed`); BK-068 W04 plan and goals with versions and conflict refusal (`save_plan_with_goals`); BK-069 W05 library of published versions with a live engine preview (silent, D77); BK-070 W06 assign and configure, pause, replace, end, free practice; BK-049 assessments, observations, staff-only suggestions; BK-074 releases to parents and audited control actions; BK-062 W10 content review with checklist A–G (+H for AI content), admin-only publish.
+- The dashboard bundles a copy of `content/` without audio (`tool/bundle_content.py`, a test checks it matches).
+- New open decisions D77 (preview audio) and D78 (what counts as new home results). D6 labels and terms marked as assumptions.
+- Tests: 74 non-golden dashboard tests, 40 goldens on Linux, 464 SQL checks on CI; CI green.
+
 ## Identity in the app (2026-12-19, PR #9 from binaa/bk-040-044-app-identity, Wave A track A1)
 - BK-040: auth behind an interface (fake for tests and `BENAA_AUTH=fake`, Supabase from config only [Assumption – pending D7]); A03 sign-in, recovery and invitation acceptance with the dashboard's `accept_invitation`; no sign-up without invitation; A04 shows only the account's roles and children (D22); admin-only accounts are sent to the web dashboard. New RPC `my_app_context()` with SQL test 10. The demo flow without login still works.
 - BK-041: consent per child at the first guardian sign-in (A05), view and withdraw in A06; no child mode without consent.

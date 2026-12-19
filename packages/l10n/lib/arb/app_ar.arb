@@ -2007,5 +2007,1159 @@
   "pinResetAction": "تعيين رمز جديد",
   "@pinResetAction": {
     "description": "BK-043 S01: replace a locked PIN (after the account password, D42)."
+  },
+  "dashErrorConflict": "حفظ شخص آخر هذه الخطة بعد أن فتحتها. أعد تحميلها لترى آخر نسخة، ثم عدّل من جديد.",
+  "@dashErrorConflict": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): error: concurrent save refused (FR-PL-07)"
+  },
+  "dashErrorPublishBlocked": "لا يمكن الاعتماد أو النشر: النسخة فيها صوت مولّد آلياً أو ملاحظات صور ناقصة.",
+  "@dashErrorPublishBlocked": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): error: publish blocked (docs/18 §2.1)"
+  },
+  "dashErrorNotAssignable": "لا يمكن إسناد هذا النشاط: هو غير منشور أو غير مناسب لهذا المكان.",
+  "@dashErrorNotAssignable": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): error: activity not assignable (FR-AS-01)"
+  },
+  "dashActions": "إجراءات",
+  "@dashActions": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): menu tooltip"
+  },
+  "dashAddActivity": "إضافة نشاط",
+  "@dashAddActivity": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 button to the library"
+  },
+  "dashAddAssessment": "إضافة تقييم",
+  "@dashAddAssessment": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 assessments"
+  },
+  "dashAddGoal": "إضافة هدف",
+  "@dashAddGoal": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 goals"
+  },
+  "dashAddObservation": "إضافة ملاحظة",
+  "@dashAddObservation": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observations"
+  },
+  "dashAiGenerated": "مولّد بالذكاء الاصطناعي",
+  "@dashAiGenerated": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 badge"
+  },
+  "dashAll": "الكل",
+  "@dashAll": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): filter: no filter"
+  },
+  "dashApply": "تطبيق",
+  "@dashApply": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): dialog apply button"
+  },
+  "dashApprove": "اعتماد",
+  "@dashApprove": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 reviewer approve"
+  },
+  "dashApprovedBy": "اعتمده {name} في {date}",
+  "@dashApprovedBy": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 approval line",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashAssessmentSummary": "الملخص",
+  "@dashAssessmentSummary": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 assessment summary field"
+  },
+  "dashAssessmentType": "نوع التقييم",
+  "@dashAssessmentType": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 assessment type field"
+  },
+  "dashAssessmentsEmpty": "لا توجد تقييمات مسجّلة. يمكن العمل بدون تقييم.",
+  "@dashAssessmentsEmpty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 empty state (D19)"
+  },
+  "dashAssessmentsNote": "سجلات التقييم للفريق فقط ولا تظهر للأهل.",
+  "@dashAssessmentsNote": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 assessments note"
+  },
+  "dashAssign": "إسناد",
+  "@dashAssign": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 assign button"
+  },
+  "dashAssignGoal": "الهدف",
+  "@dashAssignGoal": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 goal field"
+  },
+  "dashAssignTitle": "إسناد نشاط",
+  "@dashAssignTitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 title"
+  },
+  "dashAssignmentActive": "نشط",
+  "@dashAssignmentActive": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment status"
+  },
+  "dashAssignmentEnded": "منتهٍ",
+  "@dashAssignmentEnded": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment status"
+  },
+  "dashAssignmentPaused": "موقوف مؤقتاً",
+  "@dashAssignmentPaused": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment status"
+  },
+  "dashAssignmentReplaced": "مستبدَل",
+  "@dashAssignmentReplaced": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment status"
+  },
+  "dashAssignmentsEmpty": "لا توجد أنشطة مسندة بعد.",
+  "@dashAssignmentsEmpty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 assignments empty"
+  },
+  "dashAssignmentsSection": "الأنشطة المسندة",
+  "@dashAssignmentsSection": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 section"
+  },
+  "dashBackToPlan": "العودة إلى الخطة",
+  "@dashBackToPlan": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 back"
+  },
+  "dashBackToProfile": "العودة إلى الملف",
+  "@dashBackToProfile": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 back"
+  },
+  "dashBlockerAssetNotes": "ملاحظات الصور ناقصة",
+  "@dashBlockerAssetNotes": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 blocker"
+  },
+  "dashBlockerTts": "فيها صوت مولّد آلياً",
+  "@dashBlockerTts": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 blocker"
+  },
+  "dashBoy": "ولد",
+  "@dashBoy": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview addressee"
+  },
+  "dashChangeReason": "سبب التغيير",
+  "@dashChangeReason": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 version reason"
+  },
+  "dashCheckFail": "لا",
+  "@dashCheckFail": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist result"
+  },
+  "dashCheckNa": "لا ينطبق",
+  "@dashCheckNa": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist result"
+  },
+  "dashCheckPass": "نعم",
+  "@dashCheckPass": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist result"
+  },
+  "dashChecklist": "قائمة المراجعة",
+  "@dashChecklist": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 checklist title"
+  },
+  "dashChecklistA": "أ – المحتوى العلاجي",
+  "@dashChecklistA": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section A (docs/18 §4)"
+  },
+  "dashChecklistB": "ب – اللغة",
+  "@dashChecklistB": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section B"
+  },
+  "dashChecklistC": "ج – الملاءمة الثقافية",
+  "@dashChecklistC": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section C"
+  },
+  "dashChecklistD": "د – سهولة الاستخدام",
+  "@dashChecklistD": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section D"
+  },
+  "dashChecklistE": "هـ – الهدوء الحسي",
+  "@dashChecklistE": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section E"
+  },
+  "dashChecklistF": "و – لغة غير تشخيصية وسلامة",
+  "@dashChecklistF": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section F"
+  },
+  "dashChecklistG": "ز – الحقوق والخصوصية والجانب التقني",
+  "@dashChecklistG": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section G"
+  },
+  "dashChecklistH": "ح – محتوى مولّد بالذكاء الاصطناعي",
+  "@dashChecklistH": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section H"
+  },
+  "dashCloseGoal": "إغلاق الهدف",
+  "@dashCloseGoal": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 goal action"
+  },
+  "dashColChild": "الطفل",
+  "@dashColChild": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 column"
+  },
+  "dashColLastHome": "آخر نشاط في البيت",
+  "@dashColLastHome": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 column"
+  },
+  "dashColReady": "للمراجعة",
+  "@dashColReady": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 column"
+  },
+  "dashColThisWeek": "هذا الأسبوع",
+  "@dashColThisWeek": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 column"
+  },
+  "dashContentSubtitle": "مراجعة نسخ الأنشطة واعتمادها ونشرها",
+  "@dashContentSubtitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 subtitle"
+  },
+  "dashContentTitle": "مراجعة المحتوى",
+  "@dashContentTitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 title"
+  },
+  "dashContextOther": "مكان آخر",
+  "@dashContextOther": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation context"
+  },
+  "dashCreatePlan": "إنشاء خطة",
+  "@dashCreatePlan": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 create plan"
+  },
+  "dashCriteriaHelp": "الحقول فارغة في البداية. حدّد المعيار أو اختر «لم يُحدَّد بعد».",
+  "@dashCriteriaHelp": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria help (NFR-CONT-06)"
+  },
+  "dashCriteriaMetric": "المقياس",
+  "@dashCriteriaMetric": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria metric"
+  },
+  "dashCriteriaNotSet": "المعيار لم يُحدَّد بعد",
+  "@dashCriteriaNotSet": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria not set"
+  },
+  "dashCriteriaSection": "معيار تحقيق الهدف",
+  "@dashCriteriaSection": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria section"
+  },
+  "dashCriteriaSessions": "عدد الجلسات",
+  "@dashCriteriaSessions": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria sessions"
+  },
+  "dashCriteriaSummary": "{metric} {threshold}٪ في {sessions} جلسات · {contexts}",
+  "@dashCriteriaSummary": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria summary",
+    "placeholders": {
+      "metric": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      },
+      "sessions": {
+        "type": "String"
+      },
+      "contexts": {
+        "type": "String"
+      }
+    }
+  },
+  "dashCriteriaThreshold": "النسبة المطلوبة ٪",
+  "@dashCriteriaThreshold": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria threshold"
+  },
+  "dashDate": "التاريخ",
+  "@dashDate": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): date field"
+  },
+  "dashDayFri": "الجمعة",
+  "@dashDayFri": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday"
+  },
+  "dashDayMon": "الاثنين",
+  "@dashDayMon": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday"
+  },
+  "dashDaySat": "السبت",
+  "@dashDaySat": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday"
+  },
+  "dashDaySun": "الأحد",
+  "@dashDaySun": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday"
+  },
+  "dashDayThu": "الخميس",
+  "@dashDayThu": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday"
+  },
+  "dashDayTue": "الثلاثاء",
+  "@dashDayTue": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday"
+  },
+  "dashDayWed": "الأربعاء",
+  "@dashDayWed": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday"
+  },
+  "dashDifficulty": "مستوى الصعوبة",
+  "@dashDifficulty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 difficulty"
+  },
+  "dashDifficultyValue": "الصعوبة: {value}",
+  "@dashDifficultyValue": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): difficulty label",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "dashDismiss": "إخفاء",
+  "@dashDismiss": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 suggestion dismiss"
+  },
+  "dashDistractorsValue": "{count} خيارات مشتتة",
+  "@dashDistractorsValue": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 distractors",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashEdit": "تعديل",
+  "@dashEdit": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): edit action"
+  },
+  "dashEditAssignment": "تعديل الإسناد",
+  "@dashEditAssignment": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 edit"
+  },
+  "dashEditGoal": "تعديل الهدف",
+  "@dashEditGoal": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 edit goal"
+  },
+  "dashFilterDomain": "المجال",
+  "@dashFilterDomain": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter"
+  },
+  "dashFilterEngine": "نوع اللعبة",
+  "@dashFilterEngine": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter"
+  },
+  "dashFilterHome": "مناسب للبيت",
+  "@dashFilterHome": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter"
+  },
+  "dashFilterLevel": "المستوى",
+  "@dashFilterLevel": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter"
+  },
+  "dashFilterLocale": "اللغة",
+  "@dashFilterLocale": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter"
+  },
+  "dashFilterSkill": "المهارة",
+  "@dashFilterSkill": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter"
+  },
+  "dashFreePractice": "اللعب الحر",
+  "@dashFreePractice": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 free practice"
+  },
+  "dashFreePracticeHelp": "يختار الطفل من الأنشطة المنشورة في المجالات المحددة.",
+  "@dashFreePracticeHelp": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 free practice help"
+  },
+  "dashFreePracticeSwitch": "السماح باللعب الحر",
+  "@dashFreePracticeSwitch": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 free practice switch"
+  },
+  "dashFrequency": "عدد المرات في الأسبوع والأيام",
+  "@dashFrequency": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 frequency"
+  },
+  "dashGirl": "بنت",
+  "@dashGirl": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview addressee"
+  },
+  "dashGoalActive": "نشط",
+  "@dashGoalActive": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): goal status"
+  },
+  "dashGoalClinicalText": "نص الهدف للفريق",
+  "@dashGoalClinicalText": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 clinical text"
+  },
+  "dashGoalClosed": "مغلق",
+  "@dashGoalClosed": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): goal status"
+  },
+  "dashGoalIncomplete": "اختر المهارة، ثم أكمل المعيار أو اختر «لم يُحدَّد بعد».",
+  "@dashGoalIncomplete": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 goal incomplete"
+  },
+  "dashGoalReadyForReview": "تحقق المعيار – بانتظار المراجعة",
+  "@dashGoalReadyForReview": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): goal status"
+  },
+  "dashGoalsEmpty": "لا توجد أهداف بعد.",
+  "@dashGoalsEmpty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 goals empty"
+  },
+  "dashGoalsSection": "الأهداف",
+  "@dashGoalsSection": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 section"
+  },
+  "dashGuidanceFrustrated": "إذا انزعج الطفل",
+  "@dashGuidanceFrustrated": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 guidance"
+  },
+  "dashGuidanceHow": "كيف تساعد",
+  "@dashGuidanceHow": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 guidance"
+  },
+  "dashGuidanceHowLong": "كم من الوقت",
+  "@dashGuidanceHowLong": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 guidance"
+  },
+  "dashGuidanceWhat": "ماذا يدرّب هذا النشاط",
+  "@dashGuidanceWhat": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 guidance"
+  },
+  "dashHintLevelsValue": "مستويات المساعدة: {levels}",
+  "@dashHintLevelsValue": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 hint levels",
+    "placeholders": {
+      "levels": {
+        "type": "String"
+      }
+    }
+  },
+  "dashHintsOn": "المساعدة مفعّلة",
+  "@dashHintsOn": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 override"
+  },
+  "dashHistory": "السجل",
+  "@dashHistory": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): history title"
+  },
+  "dashHistoryCreated": "أُنشئ",
+  "@dashHistoryCreated": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history"
+  },
+  "dashHistoryEdited": "عُدّل",
+  "@dashHistoryEdited": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history"
+  },
+  "dashHistoryEmpty": "لا يوجد سجل بعد.",
+  "@dashHistoryEmpty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): history empty"
+  },
+  "dashHistoryEnded": "أُنهي",
+  "@dashHistoryEnded": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history"
+  },
+  "dashHistoryLocked": "ثُبّتت الصعوبة",
+  "@dashHistoryLocked": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history"
+  },
+  "dashHistoryPaused": "أُوقف مؤقتاً",
+  "@dashHistoryPaused": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history"
+  },
+  "dashHistoryReplaced": "استُبدل",
+  "@dashHistoryReplaced": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history"
+  },
+  "dashHistoryResumed": "استُؤنف",
+  "@dashHistoryResumed": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history"
+  },
+  "dashHistoryUnlocked": "أُلغي تثبيت الصعوبة",
+  "@dashHistoryUnlocked": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history"
+  },
+  "dashHomeChildren": "أطفالي",
+  "@dashHomeChildren": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 section"
+  },
+  "dashHomeSubtitle": "ما يحتاج إلى مراجعتك ونشاط البيت لكل طفل",
+  "@dashHomeSubtitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 subtitle"
+  },
+  "dashHomeTitle": "مرحباً {name}",
+  "@dashHomeTitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 title",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashItemCriteriaMet": "تحقق المعيار",
+  "@dashItemCriteriaMet": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item kind"
+  },
+  "dashItemCriteriaMetDetail": "هدف المهارة {skill} بلغ المعيار المحدد",
+  "@dashItemCriteriaMetDetail": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item detail",
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "dashItemNewResults": "نتائج جديدة من البيت",
+  "@dashItemNewResults": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item kind"
+  },
+  "dashItemNewResultsDetail": "{count} جلسات منذ آخر مراجعة",
+  "@dashItemNewResultsDetail": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item detail",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashItemUnsynced": "لم يتزامن الجهاز منذ مدة",
+  "@dashItemUnsynced": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item kind"
+  },
+  "dashItemUnsyncedDetail": "آخر مزامنة: {date}",
+  "@dashItemUnsyncedDetail": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item detail",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashKeepGoal": "إبقاء الهدف",
+  "@dashKeepGoal": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 goal action"
+  },
+  "dashLess": "أقل",
+  "@dashLess": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 frequency minus"
+  },
+  "dashLibraryForChild": "مكتبة الأنشطة – {name}",
+  "@dashLibraryForChild": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 title for a child",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashLibraryReplacing": "اختر النشاط الذي يحل محل النشاط الحالي",
+  "@dashLibraryReplacing": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 replacing subtitle"
+  },
+  "dashLibrarySubtitle": "الأنشطة المنشورة، مع المعاينة بدون تسجيل أي نتائج",
+  "@dashLibrarySubtitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 subtitle"
+  },
+  "dashLibraryTitle": "مكتبة الأنشطة",
+  "@dashLibraryTitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 title"
+  },
+  "dashLocaleWarning": "غير متوفر بلغة الطفل",
+  "@dashLocaleWarning": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05/W06 locale warning (FR-AS-07)"
+  },
+  "dashLockDifficulty": "تثبيت الصعوبة",
+  "@dashLockDifficulty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 lock"
+  },
+  "dashLocked": "مثبّتة",
+  "@dashLocked": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 locked difficulty"
+  },
+  "dashMakePrivate": "جعلها خاصة بالفريق",
+  "@dashMakePrivate": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observation"
+  },
+  "dashMakeReleasable": "جعلها قابلة للمشاركة",
+  "@dashMakeReleasable": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observation"
+  },
+  "dashMarkReviewed": "تمت المراجعة",
+  "@dashMarkReviewed": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 action"
+  },
+  "dashMarkReviewedTitle": "مراجعة نتائج {name}",
+  "@dashMarkReviewedTitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 review dialog",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashMarkedReviewed": "سُجّلت المراجعة.",
+  "@dashMarkedReviewed": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 snackbar"
+  },
+  "dashMenuContent": "مراجعة المحتوى",
+  "@dashMenuContent": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): menu"
+  },
+  "dashMenuHome": "الرئيسية",
+  "@dashMenuHome": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): menu"
+  },
+  "dashMenuLibrary": "مكتبة الأنشطة",
+  "@dashMenuLibrary": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): menu"
+  },
+  "dashMetricIndependent": "دقة بدون مساعدة",
+  "@dashMetricIndependent": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): criteria metric"
+  },
+  "dashMetricSessions": "جلسات مكتملة",
+  "@dashMetricSessions": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): criteria metric"
+  },
+  "dashMetricWithHints": "دقة مع المساعدة",
+  "@dashMetricWithHints": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): criteria metric"
+  },
+  "dashModeFixed": "ثابت",
+  "@dashModeFixed": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 difficulty mode"
+  },
+  "dashMore": "أكثر",
+  "@dashMore": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 frequency plus"
+  },
+  "dashNewerVersion": "تتوفر نسخة أحدث: {version}",
+  "@dashNewerVersion": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 newer version marker (FR-AS-10)",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "dashObservationBody": "الملاحظة",
+  "@dashObservationBody": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observation text"
+  },
+  "dashObservationsEmpty": "لا توجد ملاحظات بعد.",
+  "@dashObservationsEmpty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 empty"
+  },
+  "dashObservationsNote": "الملاحظات الخاصة لا تظهر للأهل أبداً. القابلة للمشاركة تظهر فقط بعد أن تشاركها.",
+  "@dashObservationsNote": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observations note"
+  },
+  "dashOpenPlan": "فتح الخطة",
+  "@dashOpenPlan": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): open W04"
+  },
+  "dashOverrides": "إعدادات خاصة بالطفل",
+  "@dashOverrides": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 overrides"
+  },
+  "dashParentGuidance": "إرشاد للأهل",
+  "@dashParentGuidance": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 guidance"
+  },
+  "dashParentTextAr": "النص للأهل بالعربية",
+  "@dashParentTextAr": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): parent text ar"
+  },
+  "dashParentTextEn": "النص للأهل بالإنجليزية",
+  "@dashParentTextEn": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): parent text en"
+  },
+  "dashParentTextValue": "للأهل: {text}",
+  "@dashParentTextValue": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 parent text",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "dashPause": "إيقاف مؤقت",
+  "@dashPause": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment action"
+  },
+  "dashPendingDecision": "بانتظار القرار {id}",
+  "@dashPendingDecision": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): pending decision note",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "dashPerWeek": "{count} مرات في الأسبوع",
+  "@dashPerWeek": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): frequency",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashPlace": "المكان",
+  "@dashPlace": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 place"
+  },
+  "dashPlaceBoth": "المركز والبيت",
+  "@dashPlaceBoth": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): place"
+  },
+  "dashPlaceCenter": "المركز",
+  "@dashPlaceCenter": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): place"
+  },
+  "dashPlaceHome": "البيت",
+  "@dashPlaceHome": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): place"
+  },
+  "dashPlanConflict": "لم تُحفظ تعديلاتك: حفظ شخص آخر الخطة بعد أن فتحتها. لم يُكتب فوق أي شيء.",
+  "@dashPlanConflict": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 conflict banner"
+  },
+  "dashPlanEmpty": "لا توجد خطة لهذا الطفل بعد.",
+  "@dashPlanEmpty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 empty"
+  },
+  "dashPlanSavedVersion": "حُفظت النسخة {version}.",
+  "@dashPlanSavedVersion": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 saved",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "dashPlanSection": "الخطة",
+  "@dashPlanSection": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 section"
+  },
+  "dashPlanSubtitle": "{status} · النسخة {version}",
+  "@dashPlanSubtitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 subtitle",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "dashPlanTitle": "الخطة الفردية – {name}",
+  "@dashPlanTitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 title",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashPreview": "معاينة",
+  "@dashPreview": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 preview"
+  },
+  "dashPreviewCorrect": "صحيح – التالي",
+  "@dashPreviewCorrect": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview feedback"
+  },
+  "dashPreviewEnded": "انتهت المعاينة.",
+  "@dashPreviewEnded": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview end"
+  },
+  "dashPreviewHint": "مساعدة",
+  "@dashPreviewHint": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview hint"
+  },
+  "dashPreviewNotRecorded": "معاينة: لا يُسجَّل أي شيء لأي طفل",
+  "@dashPreviewNotRecorded": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview banner (FR-LIB-05)"
+  },
+  "dashPreviewProgress": "السؤال {current} من {total}",
+  "@dashPreviewProgress": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview progress",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dashPreviewRestart": "إعادة",
+  "@dashPreviewRestart": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview restart"
+  },
+  "dashPreviewTitle": "معاينة: {title}",
+  "@dashPreviewTitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview title",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "dashPreviewTryAgain": "حاول مرة أخرى – متابعة",
+  "@dashPreviewTryAgain": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview feedback"
+  },
+  "dashPreviewUnavailable": "المعاينة غير متوفرة لهذا النشاط في هذه النسخة من لوحة التحكم.",
+  "@dashPreviewUnavailable": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview unavailable"
+  },
+  "dashPublish": "نشر",
+  "@dashPublish": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 publish"
+  },
+  "dashPublishBody": "بعد النشر يمكن إسناد هذه النسخة للأطفال.",
+  "@dashPublishBody": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 publish confirm"
+  },
+  "dashQuestionCount": "عدد الأسئلة",
+  "@dashQuestionCount": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 question count"
+  },
+  "dashQuestionsValue": "{count} أسئلة",
+  "@dashQuestionsValue": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 questions",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashReadOnlyVersion": "نسخة سابقة للقراءة فقط.",
+  "@dashReadOnlyVersion": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 version viewer"
+  },
+  "dashReadyForReview": "جاهز للمراجعة",
+  "@dashReadyForReview": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 section"
+  },
+  "dashRefresh": "تحديث",
+  "@dashRefresh": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): refresh"
+  },
+  "dashReleaseActive": "ظاهر للأهل",
+  "@dashReleaseActive": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release state"
+  },
+  "dashReleaseConfirm": "مشاركة مع الأهل",
+  "@dashReleaseConfirm": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release confirm"
+  },
+  "dashReleaseGoalProgress": "تقدم في هدف",
+  "@dashReleaseGoalProgress": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release kind"
+  },
+  "dashReleaseHelp": "يظهر هذا النص للأهل كما تكتبه. لا تستخدم لغة تشخيصية.",
+  "@dashReleaseHelp": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release help"
+  },
+  "dashReleaseKind": "النوع",
+  "@dashReleaseKind": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release kind field"
+  },
+  "dashReleaseObservation": "ملاحظة",
+  "@dashReleaseObservation": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release kind"
+  },
+  "dashReleaseRecommendation": "توصية للبيت",
+  "@dashReleaseRecommendation": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release kind"
+  },
+  "dashReleaseRevoked": "سُحبت",
+  "@dashReleaseRevoked": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release state"
+  },
+  "dashReleaseSkillSummary": "ملخص مهارة",
+  "@dashReleaseSkillSummary": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release kind"
+  },
+  "dashReleaseToParents": "مشاركة مع الأهل",
+  "@dashReleaseToParents": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release action"
+  },
+  "dashReleased": "تمت مشاركتها",
+  "@dashReleased": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation released badge"
+  },
+  "dashReleasedDone": "تمت المشاركة مع الأهل.",
+  "@dashReleasedDone": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release snackbar"
+  },
+  "dashReleasesEmpty": "لم تُشارك أي معلومات مع الأهل بعد.",
+  "@dashReleasesEmpty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 releases empty"
+  },
+  "dashReleasesNote": "لا يرى الأهل إلا ما تشاركه هنا. يمكنك سحب أي مشاركة.",
+  "@dashReleasesNote": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 releases note"
+  },
+  "dashReloadPlan": "إعادة تحميل الخطة",
+  "@dashReloadPlan": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 conflict reload"
+  },
+  "dashReplace": "استبدال",
+  "@dashReplace": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment action"
+  },
+  "dashRequestChanges": "طلب تعديلات",
+  "@dashRequestChanges": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 action"
+  },
+  "dashResume": "استئناف",
+  "@dashResume": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment action"
+  },
+  "dashRetire": "إيقاف النشر",
+  "@dashRetire": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 retire"
+  },
+  "dashRetireBody": "لن تُسند هذه النسخة بعد الآن. الإسنادات الحالية تبقى كما هي.",
+  "@dashRetireBody": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 retire confirm"
+  },
+  "dashReviewApproved": "معتمد",
+  "@dashReviewApproved": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status"
+  },
+  "dashReviewChangesRequested": "مطلوب تعديلات",
+  "@dashReviewChangesRequested": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status"
+  },
+  "dashReviewComment": "تعليق المراجعة",
+  "@dashReviewComment": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 comment"
+  },
+  "dashReviewDate": "تاريخ المراجعة",
+  "@dashReviewDate": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 review date"
+  },
+  "dashReviewDraft": "مسودة",
+  "@dashReviewDraft": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status"
+  },
+  "dashReviewInReview": "قيد المراجعة",
+  "@dashReviewInReview": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status"
+  },
+  "dashReviewListEmpty": "لا يوجد شيء للمراجعة الآن.",
+  "@dashReviewListEmpty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 empty"
+  },
+  "dashReviewNoteOptional": "ملاحظة (اختيارية)",
+  "@dashReviewNoteOptional": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 review note"
+  },
+  "dashReviewOf": "مراجعة: {title} – النسخة {version}",
+  "@dashReviewOf": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 dialog title",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "dashReviewPublished": "منشور",
+  "@dashReviewPublished": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status"
+  },
+  "dashReviewRetired": "موقوف",
+  "@dashReviewRetired": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status"
+  },
+  "dashRevoke": "سحب المشاركة",
+  "@dashRevoke": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release revoke"
+  },
+  "dashRevokeBody": "لن يرى الأهل هذه المعلومة بعد الآن.",
+  "@dashRevokeBody": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release revoke confirm"
+  },
+  "dashSaveVersion": "حفظ كنسخة جديدة",
+  "@dashSaveVersion": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 save"
+  },
+  "dashSavedNextSync": "حُفظ. يصل إلى جهاز الطفل عند المزامنة التالية.",
+  "@dashSavedNextSync": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): saved snackbar"
+  },
+  "dashSeconds": "الثواني",
+  "@dashSeconds": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 seconds"
+  },
+  "dashSkillOnly": "المهارة فقط: {skill}",
+  "@dashSkillOnly": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 no goal option",
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "dashSkillOptional": "المهارة (اختيارية)",
+  "@dashSkillOptional": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observation skill"
+  },
+  "dashStaffOnly": "للفريق فقط",
+  "@dashStaffOnly": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): badge"
+  },
+  "dashSuggestionCriteriaMet": "قد يكون هدف المهارة {skill} جاهزاً للمراجعة",
+  "@dashSuggestionCriteriaMet": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): suggestion, non-diagnostic (FR-CP-07)",
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "dashSuggestionManyAssisted": "محاولات كثيرة بمساعدة في {skill}: قد يفيد تعديل المستوى",
+  "@dashSuggestionManyAssisted": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): suggestion, non-diagnostic",
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "dashSuggestionNoHomeActivity": "لا نشاط في البيت منذ {days} أيام",
+  "@dashSuggestionNoHomeActivity": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): suggestion, non-diagnostic",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "dashSuggestionsEmpty": "لا توجد اقتراحات الآن.",
+  "@dashSuggestionsEmpty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 empty"
+  },
+  "dashSuggestionsNote": "اقتراحات محسوبة من البيانات للفريق فقط. ليست تشخيصاً ولا تظهر للأهل.",
+  "@dashSuggestionsNote": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 suggestions note"
+  },
+  "dashSuitableForHome": "مناسب للبيت",
+  "@dashSuitableForHome": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 badge"
+  },
+  "dashSyncNote": "تصل التغييرات إلى جهاز الطفل عند المزامنة التالية.",
+  "@dashSyncNote": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 sync note"
+  },
+  "dashTabAssessments": "التقييمات",
+  "@dashTabAssessments": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 tab"
+  },
+  "dashTabObservations": "الملاحظات",
+  "@dashTabObservations": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 tab"
+  },
+  "dashTabReleases": "ما شُورك مع الأهل",
+  "@dashTabReleases": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 tab"
+  },
+  "dashTabSuggestions": "اقتراحات",
+  "@dashTabSuggestions": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 tab"
+  },
+  "dashTargetLevel": "المستوى المستهدف",
+  "@dashTargetLevel": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 target level"
+  },
+  "dashTargetLevelValue": "المستهدف: {level}",
+  "@dashTargetLevelValue": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 target level value",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "dashTimeLimit": "حد زمني",
+  "@dashTimeLimit": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 time limit"
+  },
+  "dashTimeLimitOff": "بدون حد زمني",
+  "@dashTimeLimitOff": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): time limit off"
+  },
+  "dashTimeLimitValue": "{seconds} ثانية",
+  "@dashTimeLimitValue": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): time limit value",
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "dashVersionTitle": "النسخة {version}",
+  "@dashVersionTitle": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 version dialog",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "dashVersionsEmpty": "لا توجد نسخ محفوظة بعد.",
+  "@dashVersionsEmpty": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 versions empty"
+  },
+  "dashVersionsSection": "نسخ الخطة",
+  "@dashVersionsSection": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 versions section"
+  },
+  "dashVisibilityPrivate": "خاصة بالفريق",
+  "@dashVisibilityPrivate": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation visibility"
+  },
+  "dashVisibilityPrivateHelp": "لا تظهر للأهل أبداً.",
+  "@dashVisibilityPrivateHelp": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation visibility help"
+  },
+  "dashVisibilityReleasable": "قابلة للمشاركة",
+  "@dashVisibilityReleasable": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation visibility"
+  },
+  "dashVisibilityReleasableHelp": "تظهر للأهل فقط بعد أن تشاركها.",
+  "@dashVisibilityReleasableHelp": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation visibility help"
+  },
+  "dashWeekProgress": "{done} من {planned}",
+  "@dashWeekProgress": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekly progress (FR-MON-05)",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "planned": {
+        "type": "String"
+      }
+    }
+  },
+  "dashEndActivity": "إنهاء النشاط",
+  "@dashEndActivity": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 end an activity assignment"
+  },
+  "dashEndActivityBody": "لن يظهر هذا النشاط للطفل بعد المزامنة التالية. تبقى نتائجه السابقة محفوظة.",
+  "@dashEndActivityBody": {
+    "description": "Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 end activity confirm (FR-AS-08)"
   }
 }
