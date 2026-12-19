@@ -4,7 +4,8 @@
 /// that exist are registered: A01 splash (initial location, BK-102), A02
 /// welcome, A04 picker (BK-103), A-GENDER boy / girl (BK-110), A-COMING (portrait coming-soon page of
 /// the picker cards without screens yet), C01 child home, C02 skills
-/// world, C05 the activity player (D71, first game), and C-COMING, the
+/// world, C02-WORLD one world with its assigned activities (BK-064), C05
+/// the activity player (D71, first game), and C-COMING, the
 /// one generic coming-soon page (BK-101) shown for
 /// every child destination or tile not developed yet. Child routes exist
 /// only while the Skill Building module flag is on. Unknown locations show
@@ -21,7 +22,9 @@ import '../../child/child_home_screen.dart';
 import '../../child/child_nav_rail.dart';
 import '../../child/child_shell.dart';
 import '../../child/coming_soon_screen.dart';
+import '../../child/skill_world.dart';
 import '../../child/skills_world_screen.dart';
+import '../../child/world_activities_screen.dart';
 import '../../choice/child_choice_screen.dart';
 import '../../play/activity_catalog.dart';
 import '../../play/activity_player_screen.dart';
@@ -69,6 +72,12 @@ enum AppRoute {
   /// C02 – Skills world (landscape, D8).
   skillsWorld('C02', '/child/:childRef/skills'),
 
+  /// C02-WORLD – one skill world opened from C02 (BK-064): the child's
+  /// assigned activities of its domain. Path parameter `world`: the
+  /// [SkillWorld] name. No sitemap ID of its own yet (docs/07 C02 "world
+  /// detail").
+  skillWorld('C02-WORLD', '/child/:childRef/skills/:world'),
+
   /// C05 – Activity player (D71: the first game), with C06 completed at
   /// its end. Full screen, outside the child shell (references C05_01,
   /// C06_01); landscape (D8).
@@ -104,10 +113,25 @@ const String pickerAreaParameter = 'area';
 /// [ChildDestination] highlighted in the rail.
 const String comingSoonFromParameter = 'from';
 
+/// Query parameter of [AppRoute.activityPlayer] (BK-064): name of the
+/// [SkillWorld] the activity was opened from; leaving the player goes back
+/// to that world instead of the child home.
+const String playerWorldParameter = 'world';
+
+/// The [SkillWorld] named [name], or null.
+SkillWorld? _worldNamed(String? name) {
+  for (final w in SkillWorld.values) {
+    if (w.name == name) return w;
+  }
+  return null;
+}
+
 /// Rail item highlighted for the child route of [state].
 ChildDestination _railDestination(GoRouterState state) {
   final name = state.topRoute?.name;
-  if (name == AppRoute.skillsWorld.id) return ChildDestination.skills;
+  if (name == AppRoute.skillsWorld.id || name == AppRoute.skillWorld.id) {
+    return ChildDestination.skills;
+  }
   if (name == AppRoute.comingSoon.id) {
     final from = state.uri.queryParameters[comingSoonFromParameter];
     for (final d in ChildDestination.values) {
@@ -248,19 +272,31 @@ GoRouter createAppRouter({
           pageBuilder: (context, state) {
             final ref = state.pathParameters['childRef'] ?? childRef;
             final activityId = state.pathParameters['activityId']!;
+            // Opened from a skill world (BK-064): leaving goes back there.
+            final world = _worldNamed(
+              state.uri.queryParameters[playerWorldParameter],
+            );
             return NoTransitionPage<void>(
               key: state.pageKey,
               child: ActivityPlayerScreen(
                 activityId: activityId,
-                onExit: () => context.goNamed(
-                  AppRoute.childHome.id,
-                  pathParameters: {'childRef': ref},
-                ),
+                onExit: () => world == null
+                    ? context.goNamed(
+                        AppRoute.childHome.id,
+                        pathParameters: {'childRef': ref},
+                      )
+                    : context.goNamed(
+                        AppRoute.skillWorld.id,
+                        pathParameters: {'childRef': ref, 'world': world.name},
+                      ),
                 onNewActivity: () => context.goNamed(
                   AppRoute.activityPlayer.id,
                   pathParameters: {
                     'childRef': ref,
                     'activityId': nextDemoActivity(activityId),
+                  },
+                  queryParameters: {
+                    if (world != null) playerWorldParameter: world.name,
                   },
                 ),
               ),
@@ -276,6 +312,8 @@ GoRouter createAppRouter({
               destination: _railDestination(state),
               scene: top == AppRoute.skillsWorld.id
                   ? ChildScene.skills
+                  : top == AppRoute.skillWorld.id
+                  ? ChildScene.skillWorld
                   : top == AppRoute.comingSoon.id
                   ? ChildScene.comingSoon
                   : ChildScene.home,
@@ -316,8 +354,51 @@ GoRouter createAppRouter({
               path: AppRoute.skillsWorld.path,
               pageBuilder: (context, state) => NoTransitionPage<void>(
                 key: state.pageKey,
-                child: SkillsWorldScreen(compact: _compact(context)),
+                child: SkillsWorldScreen(
+                  compact: _compact(context),
+                  onOpenWorld: (world) => context.goNamed(
+                    AppRoute.skillWorld.id,
+                    pathParameters: {
+                      'childRef': state.pathParameters['childRef'] ?? childRef,
+                      'world': world.name,
+                    },
+                  ),
+                ),
               ),
+            ),
+            GoRoute(
+              name: AppRoute.skillWorld.id,
+              path: AppRoute.skillWorld.path,
+              // An unknown world name goes back to the skills world.
+              redirect: (context, state) =>
+                  _worldNamed(state.pathParameters['world']) == null
+                  ? AppRoute.skillsWorld.location(
+                      childRef: state.pathParameters['childRef'] ?? childRef,
+                    )
+                  : null,
+              pageBuilder: (context, state) {
+                final ref = state.pathParameters['childRef'] ?? childRef;
+                final world = _worldNamed(state.pathParameters['world'])!;
+                return NoTransitionPage<void>(
+                  key: state.pageKey,
+                  child: WorldActivitiesScreen(
+                    world: world,
+                    compact: _compact(context),
+                    onBack: () => context.goNamed(
+                      AppRoute.skillsWorld.id,
+                      pathParameters: {'childRef': ref},
+                    ),
+                    onPlay: (activityId) => context.goNamed(
+                      AppRoute.activityPlayer.id,
+                      pathParameters: {
+                        'childRef': ref,
+                        'activityId': activityId,
+                      },
+                      queryParameters: {playerWorldParameter: world.name},
+                    ),
+                  ),
+                );
+              },
             ),
             GoRoute(
               name: AppRoute.comingSoon.id,

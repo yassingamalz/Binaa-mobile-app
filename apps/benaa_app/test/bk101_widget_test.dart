@@ -214,8 +214,11 @@ void main() {
     expect(find.byType(SnackBar), findsNothing);
   });
 
-  testWidgets('skills world tiles open the coming-soon page with skills '
-      'highlighted', (tester) async {
+  // BK-064: a world tile opens the world (its assigned activities, or a
+  // calm empty state), no longer the coming-soon page.
+  testWidgets('skills world tiles open the world with skills highlighted', (
+    tester,
+  ) async {
     setDevice(tester, _tablet, Orientation.landscape);
     final handle = tester.ensureSemantics();
     await pumpBenaaApp(
@@ -225,7 +228,9 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('world_focus')));
     await settle(tester);
-    expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
+    // The world's content (cards or empty state) is covered by
+    // bk064_widget_test.dart.
+    expect(find.byKey(const Key('worldActivitiesScreen')), findsOneWidget);
     expect(_selected(tester, 'skills'), isTrue);
     // Skills in the rail goes back to the skills world.
     await tester.tap(find.byKey(const Key('nav_skills')));

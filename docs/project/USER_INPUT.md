@@ -95,3 +95,31 @@ Written into: BK-113, CHANGELOG.
 > Why did you regenerate it with icons on the welcome screen? Buttons and why did you call it benna again?
 > Answer: welcome buttons "Text only, like before (V3)"
 Written into: BK-113, CHANGELOG, LESSONS_LEARNED L27; APK files renamed «binaa-…».
+
+## 2026-12-19 – Local setup on the user's PC, next block, goldens, voices, work as PR
+> Answers: next block "BK-058 memory cards (Recommended),Skills world → games" · goldens on Windows "Linux CI is the reference (Recommended)" · voices (GEMINI_API_KEY not set) "Later" · phone test "emualtor in piu aspetta che il repo si agginra cosi ongi immaigne che ti srrve o asset lo prendiamo da cli chatgpt"
+> Repo updated, go
+> devi lavoroare come pr
+
+Interpretation: emulator for now; images and assets come from the ChatGPT/Codex CLI procedure (D73). New work goes on a branch from main and reaches main through a pull request.
+Written into: BK-058, BK-064, CHANGELOG; branch `binaa/bk-058-064-memory-skills-world`.
+
+## 2026-12-19 – Memory game images and Codex as the rule for every asset
+> Answer: memory game images "New animals via Codex"
+> stati utilizzando chatgpt cli per le foto? vedi che un'altra sessione ha fatto anche delel cose che hai su main ora come pr con merge
+> dobbiamo mettere anche per il futturo come lezione di generare aqulaisi cosa che voglaimo con cli di codex
+
+Written into: LESSONS_LEARNED L42, ASSET_REQUESTS AR-029, BK-058.
+
+## 2026-12-19 – Parallel sessions: BK-114 and BK-053 (interactive questions, D65)
+> BK-114: PostgreSQL version "17 (Recommended)" · backend job image "Sì, allinea (Recommended)" · Supabase CLI "Fissa a 3.7.0 (Recommended)"
+> BK-053: validator language and location "Python in tool/content (Recommended)" · missing referenced image "Error (Recommended)"
+
+Written into: BK-114, BK-053, BK-115, D74, D75, D76.
+
+## 2026-12-19 – gh and main
+> già fatto il gh
+> sistemi main e dammi il commando per inizare la prossiama sessione ora che abbaimo chatgtp a desopoisine
+
+Interpretation: open PR #5 with gh; bring main in order by merging the finished PRs (#3 BK-114, #4 BK-053, then #5 once green) and recording their tracking lines; then give the prompt for the next session, which generates its images with Codex CLI (D73).
+Written into: BACKLOG, DECISIONS, CHANGELOG.

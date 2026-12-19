@@ -21,6 +21,7 @@ const List<String> demoActivityIds = [
   'ACT-MATCH_SHAPE-0001',
   'ACT-SORT_COLOR-0001',
   'ACT-ODD_COLOR-0001',
+  'ACT-MEMORY_ANIMAL-0001',
 ];
 
 /// The demo activity after [activityId] (round robin).

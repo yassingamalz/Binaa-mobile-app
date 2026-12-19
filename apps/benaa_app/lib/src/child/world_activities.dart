@@ -1,0 +1,157 @@
+import 'dart:async';
+
+import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../play/activity_catalog.dart';
+import 'skill_world.dart';
+
+/// Activities assigned to the current child (BK-064).
+///
+/// **[Assumption – pending D27]** Until plans and assignments exist, the
+/// assigned activities are the demo list of the player ([demoActivityIds],
+/// D71). Free practice is off: activities that are not assigned are not
+/// shown at all (FR-CM-03), not shown as locked.
+final assignedActivityIdsProvider = Provider<List<String>>(
+  (ref) => demoActivityIds,
+);
+
+/// The assigned activities of [SkillWorld] (FR-CM-03): those whose config
+/// `domain` is the world's taxonomy domain, in assignment order. The
+/// domain is read from each activity's config, never from its id.
+///
+/// An activity that cannot be loaded or played on this app version (bad
+/// data, engine not registered) is left out: the child only sees games
+/// that open.
+final worldActivitiesProvider =
+    FutureProvider.family<List<LoadedActivity>, SkillWorld>((ref, world) async {
+      final ids = ref.watch(assignedActivityIdsProvider);
+      final loaded = await Future.wait([
+        for (final id in ids) _firstResult(ref, id),
+      ]);
+      return [
+        for (final a in loaded)
+          if (a != null && a.config.domain.value == world.domainCode) a,
+      ];
+    });
+
+/// The first outcome of loading [id]: the activity, or null when it fails.
+/// Not `.future`: Riverpod retries a failing provider and its future only
+/// ends after the last retry, which would keep the world loading.
+Future<LoadedActivity?> _firstResult(Ref ref, String id) {
+  final done = Completer<LoadedActivity?>();
+  final sub = ref.listen<AsyncValue<LoadedActivity>>(activityProvider(id), (
+    _,
+    next,
+  ) {
+    if (done.isCompleted) return;
+    if (next.hasError) {
+      done.complete(null);
+    } else if (next.hasValue) {
+      done.complete(next.value);
+    }
+  }, fireImmediately: true);
+  return done.future.whenComplete(sub.close);
+}
+
+/// Card title of [activity] in [locale]: the activity's own `title` in its
+/// content strings when it has one (written with the content, per
+/// locale), otherwise the name of its engine from the ARB files.
+String activityCardTitle(
+  LoadedActivity activity,
+  ContentLocale locale,
+  AppLocalizations l10n, {
+  Addressee addressee = Addressee.boy,
+}) {
+  final strings = activity.strings[locale];
+  if (strings != null && strings.has('title')) {
+    return strings.text('title', addressee: addressee);
+  }
+  return switch (activity.config.engineId.value) {
+    'ENG.ODD_ONE_OUT' => l10n.activityNameOddOneOut,
+    'ENG.MATCH_IDENTICAL' => l10n.activityNameMatchIdentical,
+    'ENG.CATEGORY_SORT' => l10n.activityNameCategorySort,
+    'ENG.MEMORY_CARDS' => l10n.activityNameMemoryCards,
+    _ => l10n.activityNameDefault,
+  };
+}
+
+/// A few items of the activity's own content set, chosen so the card
+/// picture hints at the game (BK-064, no new image assets):
+/// - odd one out: two alike and the different one in the middle (by the
+///   activity's `basis`, shape or colour);
+/// - match identical and memory cards: a pair of the same item;
+/// - category sort: one item of each bin;
+/// - other engines: the first items of the set.
+///
+/// The choice is fixed per activity (the same picture every time).
+List<ContentItem> activityPreviewItems(LoadedActivity activity) {
+  // Only the items the activity plays with (contentRef.itemTags), so the
+  // picture never shows an item the game does not use.
+  final wanted = activity.config.contentRef.itemTags;
+  final tagged = [
+    for (final item in activity.content.items)
+      if (item.matches(wanted)) item,
+  ];
+  final items = tagged.isEmpty ? activity.content.items : tagged;
+  final params = activity.config.engineParams;
+  // Start item: fixed per activity id, so two cards of one engine differ.
+  final seed = activity.config.activityId.value.codeUnits.fold<int>(
+    0,
+    (sum, c) => (sum * 31 + c) % 2147483647,
+  );
+  final first = items[seed % items.length];
+
+  ContentItem? other(bool Function(ContentItem item) test) {
+    for (final item in items) {
+      if (test(item)) return item;
+    }
+    return null;
+  }
+
+  switch (activity.config.engineId.value) {
+    case 'ENG.ODD_ONE_OUT':
+      final basis = params['basis'];
+      if (basis is String) {
+        final rest = first.tags.entries.where((e) => e.key != basis);
+        final odd =
+            other(
+              (i) =>
+                  i.tags[basis] != first.tags[basis] &&
+                  rest.every((e) => i.tags[e.key] == e.value),
+            ) ??
+            other((i) => i.tags[basis] != first.tags[basis]);
+        if (odd != null) return [first, odd, first];
+      }
+      return _distinct(items, first, 3);
+    case 'ENG.MATCH_IDENTICAL':
+    case 'ENG.MEMORY_CARDS':
+      return [first, first];
+    case 'ENG.CATEGORY_SORT':
+      final sortBy = params['sortBy'];
+      final bins = params['bins'];
+      if (sortBy is String && bins is List) {
+        final picked = [
+          for (final bin in bins) ?other((i) => i.tags[sortBy] == bin),
+        ];
+        if (picked.length >= 2) return picked.take(3).toList();
+      }
+      return _distinct(items, first, 3);
+    default:
+      return _distinct(items, first, 3);
+  }
+}
+
+/// [count] items starting at [first], in set order.
+List<ContentItem> _distinct(
+  List<ContentItem> items,
+  ContentItem first,
+  int count,
+) {
+  final start = items.indexOf(first);
+  return [
+    for (var i = 0; i < count && i < items.length; i++)
+      items[(start + i) % items.length],
+  ];
+}

@@ -602,14 +602,15 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-035, D3, D15
 
 ### BK-053 – Activity schema, content validator and CI content job
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-19 parallel sessions · Status: Done (PR #4, merged 2026-12-19)
 - Visual: no
 - Labels: phase:3, type:feature, area:engine, scope:mvp
 - Story: As a content author, I want activity JSON checked automatically against a versioned schema, so that a broken exercise never reaches a child.
 - Acceptance criteria:
-  - [ ] Versioned JSON schema for activity config and content set (FR-LIB-01, FR-LIB-02 – all brief section 6 metadata; D17 shared config + per-locale text/audio, FR-LIB-08)
-  - [ ] Dart validator CLI in `packages/content`: schema, engine params, skill IDs, asset presence per listed locale, TTS flag vs review status, asset budgets (NFR-MAINT-04, NFR-L10N-05, NFR-CONT-04)
-  - [ ] CI `content` job fails with exact field errors
+  - [x] Versioned JSON schema for activity config and content set (FR-LIB-01, FR-LIB-02 – all brief section 6 metadata; D17 shared config + per-locale text/audio, FR-LIB-08) – `tool/content/schemas/activity.v1`, `content-set.v1`, `locale-strings.v1`
+  - [x] Validator CLI: schema, engine params, skill IDs, asset presence per listed locale – in Python at `tool/content/validate.py` instead of Dart in `packages/content` (D74). TTS flag vs review status and asset budgets: not yet, no TTS flag, manifest or budget exists → BK-115 (NFR-MAINT-04, NFR-L10N-05, NFR-CONT-04)
+  - [x] CI `content` job fails with exact field errors (`.github/workflows/content.yml`)
+- Progress (2026-12-19): 44 tests; existing content 0 errors, 0 warnings; missing audio is a warning, a missing picture an error (D75). When merged with BK-058 the orchestrator added `ENG.MEMORY_CARDS` to the validator's engine list (pairType, pairCount, flipBackDelayMs, questionCount a multiple of pairCount), 3 more tests, and made the test copy keep a stub for every picture so content with pictures still resolves (47 tests). Rule for engine authors: a new engine goes into `ENGINES` in `tool/content/validate.py` in the same PR; the drift test fails until it does.
 - Depends on: BK-052, D17, D18, D28
 
 ### BK-054 – Shared play components
@@ -664,13 +665,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-054, D6
 
 ### BK-058 – "Memory matching cards" engine (Pairing preset)
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-19 memory and worlds (PR) · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want a memory cards game, so that I can train visual memory with a configurable number of pairs.
 - Acceptance criteria:
   - [ ] Preset `ENG.MEMORY_CARDS` on F2 (catalog #1): flip mode, pairs from config, calm flip animation off in low-stimulation
   - [ ] Contract suite and goldens as in BK-055
+- Progress (2026-12-19): `ENG.MEMORY_CARDS` in packages/engines/pairing (one trial = one pair found; hint ladder 1 replay, 2 glow, 3 fade others, 4 show the pair; instant flip in low stimulation). Demo ACT-MEMORY_ANIMAL-0001 (COG.MEM, 4 pairs) on the new CS-ANIMALS-01 with the AR-029 animals (lion, elephant, turtle, butterfly, generated with Codex CLI, D73), like reference BK-032_04; ACT-MEMORY_SHAPE-0001 kept as a test activity on CS-SHAPES-01. No instruction voice yet (user: voices "Later"). [Assumption – pending D6] values and trial definition. Open: wrong pairs count as attempts (specialists, D6).
 - Depends on: BK-057, D6
 
 ### BK-059 – Slots family and "Sort objects into categories" engine
@@ -735,13 +737,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-034, BK-050, BK-042
 
 ### BK-064 – Skills world: assigned activities and free practice
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: 2026-12-19 memory and worlds (PR) · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a child, I want to open the skill worlds and find my activities, so that I can practise what my specialist chose for me.
 - Acceptance criteria:
   - [ ] FR-CM-03 met (C02): 9 worlds = 9 domains; assigned activities shown; unassigned hidden, not locked
   - [ ] Free practice only when switched on for this child; results tagged `free_practice` (FR-AS-08, D27)
+- Progress (2026-12-19): a C02 tile opens its world (route C02-WORLD `/child/:childRef/skills/:world`, rail on Skills): C03-style cards of the assigned activities whose `domain` matches the world, «العب» opens C05 and leaving returns to the world; calm empty state with «عوالم أخرى». [Assumption – pending D27] assigned = the demo list, free practice off, unassigned hidden. Open questions for the user: "done today" check on the cards, empty-state wording, return to world or home.
 - Depends on: BK-063, BK-070, D27
 
 ### BK-065 – Activity details, player and completion
@@ -1353,12 +1356,28 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - User approval: "Not tested yet" (2026-12-09).
 
 ### BK-114 – Supabase CI job: database version the CLI accepts
-- Phase: P2 · Batch: TBD · Status: To do (needs the user's choice of the PostgreSQL version, D1/D7)
+- Phase: P2 · Batch: 2026-12-19 parallel sessions · Status: Done (PR #3, merged 2026-12-19)
 - Visual: no
 - Labels: type:chore, area:backend, area:ci
 - Story: As the team, we want the backend-supabase CI job to start the local database again, so that schema and RLS tests run on every change.
 - Origin: CI of PR #1 (2026-12-09): `supabase db start` fails with "Failed reading config: Invalid db.major_version: 16" (backend/supabase/config.toml, line 19), also on main at b1b8af0. User answer (2026-12-09, interactive question, word for word): "New backlog item (Recommended)".
 - Acceptance criteria:
-  - [ ] The user chooses: pin the Supabase CLI version in the workflow, or move the local database to a version the CLI supports
-  - [ ] backend-supabase job green on main; schema and RLS tests still pass
+  - [x] The user chooses: pin the Supabase CLI version in the workflow, or move the local database to a version the CLI supports
+  - [x] backend-supabase job green (PR #3, #4 and #5 after merging main); schema and RLS tests still pass
+- User choice (2026-12-19, interactive questions, word for word): PostgreSQL version → "17 (Recommended)"; backend job image → "Sì, allinea (Recommended)"; CLI version → "Fissa a 3.7.0 (Recommended)". Recorded as D76.
+- Cause: the Supabase CLI accepts `db.major_version` 15 or 17 only; there were never PostgreSQL 16 images. Changes: `backend/supabase/config.toml` 16 → 17, `backend` job image `postgres:17`, `supabase/setup-cli` pinned to 3.7.0.
+- Next step: remove `continue-on-error` from the `backend-supabase` job once it is green on main.
 - Depends on: D1, D7
+
+### BK-115 – Content validator: budgets, TTS flag, manifests, version bump
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:3, type:feature, area:engine, scope:mvp
+- Story: As a content author, I want the validator to also check asset budgets, TTS use, manifests and version bumps, so that published content meets NFR-PERF-05, NFR-CONT-04 and docs/17 §9.1.
+- Origin: open points of BK-053 (PR #4, 2026-12-19).
+- Acceptance criteria:
+  - [ ] Asset budget per activity once measured (docs/17 §6.2)
+  - [ ] TTS audio only with review.status = draft, once the audio manifest has the flag
+  - [ ] Manifest complete (origin, licence, aiGenerated, audioOrigin, sha256 matches)
+  - [ ] version incremented when an activity or content set changed compared with main
+- Depends on: BK-053, BK-061, D18

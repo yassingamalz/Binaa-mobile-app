@@ -35,7 +35,10 @@ void main() {
     test('the demo activity passes the registry checks', () {
       final registry = EngineRegistry();
       registerPairingFamily(registry);
-      expect(registry.engineIds, [MatchIdenticalPreset.id]);
+      expect(registry.engineIds, [
+        MatchIdenticalPreset.id,
+        MemoryCardsPreset.id,
+      ]);
       expect(registry.resolve(_activity(), _shapes), same(preset));
       expect(preset.familyId, 'F2_PAIRING');
     });

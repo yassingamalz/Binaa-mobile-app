@@ -1,0 +1,520 @@
+import 'dart:math' as math;
+
+import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../choice/child_gender.dart';
+import '../common/gradient_button.dart';
+import '../common/illustrations.dart';
+import '../common/portrait_backdrop.dart' show PortraitBackButton;
+import '../play/activity_catalog.dart';
+import 'child_home_screen.dart' show HomeSizes;
+import 'skill_world.dart';
+import 'world_activities.dart';
+
+/// One skill world opened from the skills world C02 (BK-064, FR-CM-03):
+/// the child's assigned activities of the world's domain as cards like
+/// the today's-activities reference C03_01 (white rounded card, picture,
+/// title, purple «العب» pill). Inside the child shell, rail B (D68).
+///
+/// - The picture of a card is drawn from the activity's own content set,
+///   the way the engines draw it (no new image assets).
+/// - Nothing about results, scores or times (D23, CLAUDE.md §10).
+/// - A world with no assigned activity shows a calm empty state, never
+///   locked items (FR-CM-03, D27).
+///
+/// D61: text, buttons and the back button have fixed sizes
+/// ([HomeSizes.factor], as C02); the cards take the room left, at most
+/// three side by side, more scroll sideways.
+class WorldActivitiesScreen extends ConsumerWidget {
+  const WorldActivitiesScreen({
+    super.key,
+    required this.world,
+    required this.compact,
+    required this.onBack,
+    required this.onPlay,
+  });
+
+  final SkillWorld world;
+
+  /// Phone layout (short side < 600).
+  final bool compact;
+
+  /// Back to the skills world C02.
+  final VoidCallback onBack;
+
+  /// Opens the activity player C05 for an activity id.
+  final ValueChanged<String> onPlay;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tokens = BenaaTokens.of(context);
+    final f = HomeSizes.factor(MediaQuery.sizeOf(context));
+    final activities = ref.watch(worldActivitiesProvider(world));
+
+    return LayoutBuilder(
+      key: const Key('worldActivitiesScreen'),
+      builder: (context, constraints) {
+        final m = _WorldSizes(
+          f,
+          constraints.biggest,
+          compact: compact,
+          scaler: MediaQuery.textScalerOf(context),
+        );
+        return Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: m.padSide,
+            vertical: m.padVertical,
+          ),
+          // Header and cards as one group in the middle (as C02): on
+          // tablets it stays clear of the corner waves.
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _Header(world: world, m: m, onBack: onBack),
+              SizedBox(height: m.gapHeader),
+              SizedBox(
+                height: m.cardHeight,
+                child: switch (activities) {
+                  AsyncData(:final value) when value.isEmpty => _EmptyWorld(
+                    world: world,
+                    m: m,
+                    onBack: onBack,
+                  ),
+                  AsyncData(:final value) => _CardRow(
+                    activities: value,
+                    world: world,
+                    m: m,
+                    onPlay: onPlay,
+                  ),
+                  // The provider leaves out activities that fail; an error
+                  // here is unexpected: show the calm empty state.
+                  AsyncError() => _EmptyWorld(
+                    world: world,
+                    m: m,
+                    onBack: onBack,
+                  ),
+                  _ => Center(
+                    child: SizedBox.square(
+                      dimension: 40 * f,
+                      child: CircularProgressIndicator(
+                        key: const Key('worldActivitiesLoading'),
+                        color: tokens.primary,
+                      ),
+                    ),
+                  ),
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Sizes of the world screen (D61). [f] is 1 on the 393-dp phone and 1.5
+/// on tablets.
+class _WorldSizes {
+  _WorldSizes(
+    this.f,
+    Size content, {
+    required this.compact,
+    required TextScaler scaler,
+  }) {
+    headerHeight = math.max(backButton, scaler.scale(titleFont) * 1.4);
+    titleBox = scaler.scale(cardTitleFont) * 1.25 * 2;
+    final width = content.width - 2 * padSide;
+    final height = content.height - 2 * padVertical - headerHeight - gapHeader;
+    // Three cards side by side when the room allows; a card is about as
+    // tall as the reference card (0.75 : 1), never taller than the room.
+    cardWidth = math.max(
+      0,
+      [240 * f, (width - 2 * gap) / 3, height * 0.8].reduce(math.min),
+    );
+    cardHeight = math.max(0, math.min(height, cardWidth / 0.75));
+  }
+
+  final double f;
+  final bool compact;
+
+  late final double headerHeight;
+  late final double titleBox;
+  late final double cardWidth;
+  late final double cardHeight;
+
+  double get padSide => compact ? BenaaSpacing.md : BenaaSpacing.xl;
+  double get padVertical => compact ? BenaaSpacing.sm : BenaaSpacing.lg;
+  double get gapHeader => 10 * f;
+  double get gap => 16 * f;
+
+  double get titleFont => 30 * f;
+  double get worldIcon => 44 * f;
+  double get backButton => math.max(52 * f, BenaaSizes.childTouchTarget);
+
+  double get cardRadius => 28 * f;
+  double get cardPadding => 12 * f;
+  double get cardTitleFont => 20 * f;
+  double get buttonHeight => math.max(50 * f, BenaaSizes.childTouchTarget);
+  double get buttonFont => 22 * f;
+
+  double get emptyTitleFont => 26 * f;
+  double get emptyHintFont => 17 * f;
+}
+
+/// Back button on the start side, the world's icon and name in the middle.
+class _Header extends StatelessWidget {
+  const _Header({required this.world, required this.m, required this.onBack});
+
+  final SkillWorld world;
+  final _WorldSizes m;
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BenaaTokens.of(context);
+    final l10n = AppLocalizations.of(context);
+    final highContrast = tokens.mode == BenaaThemeMode.highContrast;
+    return SizedBox(
+      height: m.headerHeight,
+      child: Row(
+        children: [
+          PortraitBackButton(
+            key: const Key('worldBackButton'),
+            onPressed: onBack,
+            width: m.backButton,
+            height: m.backButton,
+          ),
+          SizedBox(width: BenaaSpacing.sm * m.f),
+          Expanded(
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    BenaaIllustration(
+                      world.icon,
+                      width: m.worldIcon,
+                      height: m.worldIcon,
+                    ),
+                    SizedBox(width: BenaaSpacing.sm * m.f),
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        world.title(l10n),
+                        key: const Key('worldActivitiesTitle'),
+                        maxLines: 1,
+                        style: Theme.of(context).textTheme.headlineMedium
+                            ?.copyWith(
+                              fontSize: m.titleFont,
+                              fontWeight: BenaaFonts.extraBold,
+                              color: highContrast
+                                  ? tokens.ink
+                                  : tokens.primaryDark,
+                              height: 1.3,
+                            ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          // Balances the back button, so the title stays in the middle.
+          SizedBox(width: m.backButton + BenaaSpacing.sm * m.f),
+        ],
+      ),
+    );
+  }
+}
+
+/// The cards side by side, centred; more than fit scroll sideways.
+class _CardRow extends StatelessWidget {
+  const _CardRow({
+    required this.activities,
+    required this.world,
+    required this.m,
+    required this.onPlay,
+  });
+
+  final List<LoadedActivity> activities;
+  final SkillWorld world;
+  final _WorldSizes m;
+  final ValueChanged<String> onPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        key: const Key('worldActivitiesList'),
+        scrollDirection: Axis.horizontal,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minWidth: box.maxWidth),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (final (i, a) in activities.indexed) ...[
+                if (i > 0) SizedBox(width: m.gap),
+                SizedBox(
+                  width: m.cardWidth,
+                  height: m.cardHeight,
+                  child: _ActivityCard(
+                    activity: a,
+                    world: world,
+                    m: m,
+                    onPlay: () => onPlay(a.config.activityId.value),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// White rounded card (reference C03_01): picture of the activity's own
+/// items on the world's pastel, the title (two lines) and «العب».
+class _ActivityCard extends ConsumerWidget {
+  const _ActivityCard({
+    required this.activity,
+    required this.world,
+    required this.m,
+    required this.onPlay,
+  });
+
+  final LoadedActivity activity;
+  final SkillWorld world;
+  final _WorldSizes m;
+  final VoidCallback onPlay;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tokens = BenaaTokens.of(context);
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final standard = tokens.mode == BenaaThemeMode.standard;
+    final locale = Localizations.localeOf(context).languageCode == 'en'
+        ? ContentLocale.en
+        : ContentLocale.ar;
+    final addressee = ref.watch(childGenderProvider) == ChildGender.girl
+        ? Addressee.girl
+        : Addressee.boy;
+    final title = activityCardTitle(
+      activity,
+      locale,
+      l10n,
+      addressee: addressee,
+    );
+    final id = activity.config.activityId.value;
+    final colors = world.colors;
+    final pictureBackground = switch (tokens.mode) {
+      BenaaThemeMode.standard => colors.background,
+      BenaaThemeMode.lowStimulation => colors.calmBackground,
+      BenaaThemeMode.highContrast => tokens.surfaceCard,
+    };
+    final inner = BorderRadius.circular(m.cardRadius - m.cardPadding);
+
+    return Semantics(
+      key: Key('activityCard_$id'),
+      container: true,
+      label: title,
+      child: Container(
+        padding: EdgeInsets.all(m.cardPadding),
+        decoration: tokens.cardDecoration(radius: m.cardRadius),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: ExcludeSemantics(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: pictureBackground,
+                    borderRadius: inner,
+                    border: standard
+                        ? null
+                        : Border.all(
+                            color: tokens.outline,
+                            width: tokens.outlineWidth,
+                          ),
+                  ),
+                  child: Padding(
+                    padding: EdgeInsets.all(m.cardPadding),
+                    child: _CardPicture(activity: activity),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 6 * m.f),
+            SizedBox(
+              height: m.titleBox,
+              child: LayoutBuilder(
+                builder: (context, box) => FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: box.maxWidth,
+                    child: ExcludeSemantics(
+                      child: Text(
+                        title,
+                        key: Key('activityTitle_$id'),
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        style: textTheme.titleLarge?.copyWith(
+                          fontSize: m.cardTitleFont,
+                          fontWeight: BenaaFonts.extraBold,
+                          color: standard ? tokens.primaryDark : tokens.ink,
+                          height: 1.25,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 6 * m.f),
+            GradientButton(
+              key: Key('playActivity_$id'),
+              label: l10n.skillWorldPlay,
+              centerLabel: true,
+              height: m.buttonHeight,
+              horizontalPadding: BenaaSpacing.sm * m.f,
+              textStyle: textTheme.titleLarge?.copyWith(fontSize: m.buttonFont),
+              onPressed: onPlay,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Items of the activity's content set in a row, drawn by the engines'
+/// [ItemPicture] (no new image assets).
+class _CardPicture extends StatelessWidget {
+  const _CardPicture({required this.activity});
+
+  final LoadedActivity activity;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = activityPreviewItems(activity);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final n = items.length;
+        final gap = box.maxWidth * 0.04;
+        final side = math.max(
+          0.0,
+          math.min(box.maxHeight * 0.8, (box.maxWidth - gap * (n - 1)) / n),
+        );
+        return Center(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            // Content pictures are not mirrored in RTL (catalog §2.8).
+            textDirection: TextDirection.ltr,
+            children: [
+              for (final (i, item) in items.indexed) ...[
+                if (i > 0) SizedBox(width: gap),
+                ItemPicture(
+                  key: Key('cardItem_$i'),
+                  item: item,
+                  size: side,
+                  assetRoot: contentAssetRoot,
+                ),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Calm empty state (FR-CM-03): the world's picture, a short line, a hint
+/// to pick another world and a button back to the worlds. No lock, no
+/// "coming soon", no blame.
+class _EmptyWorld extends ConsumerWidget {
+  const _EmptyWorld({
+    required this.world,
+    required this.m,
+    required this.onBack,
+  });
+
+  final SkillWorld world;
+  final _WorldSizes m;
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tokens = BenaaTokens.of(context);
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final highContrast = tokens.mode == BenaaThemeMode.highContrast;
+    final gender = ref.watch(childGenderProvider) == ChildGender.girl
+        ? 'female'
+        : 'other';
+    return LayoutBuilder(
+      key: const Key('worldEmptyState'),
+      builder: (context, box) {
+        final scaler = MediaQuery.textScalerOf(context);
+        final texts =
+            scaler.scale(m.emptyTitleFont) * 1.4 +
+            scaler.scale(m.emptyHintFont) * 1.5;
+        final picture = math.max(
+          0.0,
+          math.min(
+            160 * m.f,
+            box.maxHeight - texts - m.buttonHeight - 2 * m.gap,
+          ),
+        );
+        return Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                BenaaIllustration(world.icon, width: picture, height: picture),
+                Text(
+                  l10n.skillWorldEmptyTitle,
+                  key: const Key('worldEmptyTitle'),
+                  maxLines: 1,
+                  style: textTheme.headlineSmall?.copyWith(
+                    fontSize: m.emptyTitleFont,
+                    fontWeight: BenaaFonts.extraBold,
+                    color: highContrast ? tokens.ink : tokens.primaryDark,
+                    height: 1.4,
+                  ),
+                ),
+                Text(
+                  l10n.skillWorldEmptyHint(gender),
+                  maxLines: 1,
+                  style: textTheme.bodyLarge?.copyWith(
+                    fontSize: m.emptyHintFont,
+                    color: tokens.ink,
+                    height: 1.5,
+                  ),
+                ),
+                SizedBox(height: m.gap),
+                GradientButton(
+                  key: const Key('worldEmptyBack'),
+                  label: l10n.skillWorldOtherWorlds,
+                  centerLabel: true,
+                  height: m.buttonHeight,
+                  textStyle: textTheme.titleLarge?.copyWith(
+                    fontSize: m.buttonFont,
+                  ),
+                  onPressed: onBack,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

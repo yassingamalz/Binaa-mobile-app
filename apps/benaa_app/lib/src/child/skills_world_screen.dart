@@ -21,11 +21,18 @@ import 'skill_world.dart';
 ///
 /// D61: text and the title have fixed sizes (393-dp phone, ×1.5 on
 /// tablets); the tiles take the room left, up to 136 dp × f wide.
+///
+/// BK-064: a tile opens its world (the child's assigned activities of
+/// that domain) through [onOpenWorld].
 class SkillsWorldScreen extends ConsumerWidget {
-  const SkillsWorldScreen({super.key, required this.compact});
+  const SkillsWorldScreen({super.key, required this.compact, this.onOpenWorld});
 
   /// Phone layout (short side < 600).
   final bool compact;
+
+  /// Opens a world (BK-064). When null, a tile opens the coming-soon page
+  /// (BK-101).
+  final ValueChanged<SkillWorld>? onOpenWorld;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -77,7 +84,7 @@ class SkillsWorldScreen extends ConsumerWidget {
               SizedBox(
                 width: tile,
                 height: tile * aspect,
-                child: _WorldTile(world: w, f: f),
+                child: _WorldTile(world: w, f: f, onOpen: onOpenWorld),
               ),
             ],
           ],
@@ -141,10 +148,11 @@ class SkillsWorldScreen extends ConsumerWidget {
 }
 
 class _WorldTile extends StatelessWidget {
-  const _WorldTile({required this.world, required this.f});
+  const _WorldTile({required this.world, required this.f, this.onOpen});
 
   final SkillWorld world;
   final double f;
+  final ValueChanged<SkillWorld>? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -180,10 +188,17 @@ class _WorldTile extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             key: Key('world_${world.name}'),
-            onTap: () => ChildShell.openComingSoon(
-              context,
-              highlight: ChildDestination.skills,
-            ),
+            onTap: () {
+              final open = onOpen;
+              if (open != null) {
+                open(world);
+              } else {
+                ChildShell.openComingSoon(
+                  context,
+                  highlight: ChildDestination.skills,
+                );
+              }
+            },
             child: Padding(
               padding: EdgeInsets.fromLTRB(6 * f, 4 * f, 6 * f, 6 * f),
               child: Column(

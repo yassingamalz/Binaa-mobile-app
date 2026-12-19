@@ -816,6 +816,60 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لا يمكن فتح هذا النشاط الآن'**
   String get playLoadError;
+
+  /// BK-064: play button on an activity card of a skill world (reference C03_01).
+  ///
+  /// In ar, this message translates to:
+  /// **'العب'**
+  String get skillWorldPlay;
+
+  /// BK-064: calm empty state of a skill world with no assigned activity (FR-CM-03); no lock, no blame.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد ألعاب هنا الآن'**
+  String get skillWorldEmptyTitle;
+
+  /// BK-064: line under the empty-state title. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري عالمًا آخر لتلعبي فيه} other{اختر عالمًا آخر لتلعب فيه}}'**
+  String skillWorldEmptyHint(String gender);
+
+  /// BK-064: button of the empty state, back to the skills world C02.
+  ///
+  /// In ar, this message translates to:
+  /// **'عوالم أخرى'**
+  String get skillWorldOtherWorlds;
+
+  /// BK-064: card title of an ENG.ODD_ONE_OUT activity that has no title of its own in its content strings.
+  ///
+  /// In ar, this message translates to:
+  /// **'المختلف'**
+  String get activityNameOddOneOut;
+
+  /// BK-064: card title of an ENG.MATCH_IDENTICAL activity without its own title.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطابق'**
+  String get activityNameMatchIdentical;
+
+  /// BK-064: card title of an ENG.CATEGORY_SORT activity without its own title.
+  ///
+  /// In ar, this message translates to:
+  /// **'صنّف'**
+  String get activityNameCategorySort;
+
+  /// BK-064: card title of an ENG.MEMORY_CARDS activity without its own title (reference C03_01).
+  ///
+  /// In ar, this message translates to:
+  /// **'لعبة الذاكرة'**
+  String get activityNameMemoryCards;
+
+  /// BK-064: card title of an activity of any other engine without its own title.
+  ///
+  /// In ar, this message translates to:
+  /// **'لعبة'**
+  String get activityNameDefault;
 }
 
 class _AppLocalizationsDelegate

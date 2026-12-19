@@ -119,5 +119,14 @@
   "playNewActivity": "New activity",
   "playBack": "Back",
   "playStarsLabel": "Three stars for finishing the activity",
-  "playLoadError": "This activity can't open right now"
+  "playLoadError": "This activity can't open right now",
+  "skillWorldPlay": "Play",
+  "skillWorldEmptyTitle": "No games here for now",
+  "skillWorldEmptyHint": "{gender, select, female{Pick another world to play in} other{Pick another world to play in}}",
+  "skillWorldOtherWorlds": "Other worlds",
+  "activityNameOddOneOut": "Odd one out",
+  "activityNameMatchIdentical": "Find the same",
+  "activityNameCategorySort": "Sort it out",
+  "activityNameMemoryCards": "Memory game",
+  "activityNameDefault": "Game"
 }
