@@ -68,7 +68,7 @@ What Supabase does **not** give out of the box, and how it is covered [Unverifie
 | Gap | Covered by |
 | --- | --- |
 | Offline cache and sync for Flutter | Own `data` package: drift outbox + sync worker (§9) |
-| Content validation | Own Dart CLI in CI (§8.4) |
+| Content validation | Python validator `tool/content/validate.py` in CI (§8.4, D74) |
 | Audit log | Postgres triggers writing to an append-only `audit_log` table (NFR-SEC-09) |
 | Crash reporting | D31 (§14.3) |
 
@@ -491,12 +491,12 @@ Flame (F5 Path only, D3): the preset's `build` returns a `GameWidget` hosting a 
 | Step | Where | What is checked |
 | --- | --- | --- |
 | Author | `content/shared/activities/*.json` + `content/ar|en/...` (D17) | – |
-| Local check | `dart run benaa_content:validate` (package `packages/content`) | Same as CI |
+| Local check | `python tool/content/validate.py` (D74) | Same as CI |
 | CI | Job `content` | (1) JSON Schema of the common activity fields (CAT §2.2) per `schemaVersion`; (2) `engineParams` against the preset's `paramsSchema` from the registry; (3) `engineId` exists; primary skill in `eligibleSkills` and in the taxonomy list; (4) every referenced item, image and audio file exists per declared locale (NFR-L10N-05, NFR-L10N-10, NFR-CONT-03); (5) asset budgets (NFR-PERF-05); (6) TTS audio only with `review.status = draft` (NFR-CONT-04); (7) no text-bearing fields outside ARB/content keys; (8) IDs unique, `version` incremented when content changed vs `main` |
 | Publish | Dashboard W10 "publish" → Edge Function, or CI job on tagged commit [Suggestion] | Only `approved` activities (NFR-CONT-01); builds a versioned **content bundle** (activity JSON + manifest) and uploads assets to Storage; inserts `activity_versions` rows |
 | Device | Loader before play | Schema + params re-validated (defence in depth; a stale app may meet a newer schema) |
 
-Schemas are written once as JSON Schema files in `packages/game_engine/schemas/` [Suggestion], so the same files can be used by the Dart validator and by editors (autocomplete for authors).
+Schemas are written once as JSON Schema files in `tool/content/schemas/` (D74), so the same files can be used by the validator and by editors (autocomplete for authors).
 
 ### 8.5 Shipping a new exercise as JSON only (Gate G3)
 
@@ -718,7 +718,7 @@ Current: `.github/workflows/ci.yml` runs Melos bootstrap, format check, analyze,
 | --- | --- | --- |
 | `flutter` (exists) | PR, push to main | format, analyze, unit/widget/golden tests; upload golden failures |
 | `checks` | PR | ARB key parity (NFR-L10N-02), no hex colours outside `design_system` (NFR-MAINT-05), package dependency rules (§5.2), dependency allow-list (NFR-PRIV-05), secret scan (NFR-SEC-10), fictional-data scan (NFR-PRIV-11) |
-| `content` | PR touching `content/` or `packages/game_engine/schemas` | Content validator (§8.4) |
+| `content` | Every PR and main (`.github/workflows/content.yml`) | Content validator (§8.4) |
 | `backend` | PR touching `backend/` | Start local Supabase, apply migrations, run RLS tests and the "RLS enabled on all tables" check (NFR-SEC-02, NFR-REL-07) [Unverified – Docker availability on runners is standard on Ubuntu runners, to be confirmed] |
 | `build` | Tag `v*` | Android App Bundle and iOS IPA for `staging`/`prod` flavors with signing secrets; Flutter Web build of the dashboard |
 | `deploy-staging` | Merge to main | Apply migrations to staging; publish approved content to staging; deploy dashboard web build to static hosting (host: pending D7) |

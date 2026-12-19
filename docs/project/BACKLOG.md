@@ -602,14 +602,15 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-035, D3, D15
 
 ### BK-053 – Activity schema, content validator and CI content job
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-19 parallel sessions · Status: Done (PR #4, merged 2026-12-19)
 - Visual: no
 - Labels: phase:3, type:feature, area:engine, scope:mvp
 - Story: As a content author, I want activity JSON checked automatically against a versioned schema, so that a broken exercise never reaches a child.
 - Acceptance criteria:
-  - [ ] Versioned JSON schema for activity config and content set (FR-LIB-01, FR-LIB-02 – all brief section 6 metadata; D17 shared config + per-locale text/audio, FR-LIB-08)
-  - [ ] Dart validator CLI in `packages/content`: schema, engine params, skill IDs, asset presence per listed locale, TTS flag vs review status, asset budgets (NFR-MAINT-04, NFR-L10N-05, NFR-CONT-04)
-  - [ ] CI `content` job fails with exact field errors
+  - [x] Versioned JSON schema for activity config and content set (FR-LIB-01, FR-LIB-02 – all brief section 6 metadata; D17 shared config + per-locale text/audio, FR-LIB-08) – `tool/content/schemas/activity.v1`, `content-set.v1`, `locale-strings.v1`
+  - [x] Validator CLI: schema, engine params, skill IDs, asset presence per listed locale – in Python at `tool/content/validate.py` instead of Dart in `packages/content` (D74). TTS flag vs review status and asset budgets: not yet, no TTS flag, manifest or budget exists → BK-115 (NFR-MAINT-04, NFR-L10N-05, NFR-CONT-04)
+  - [x] CI `content` job fails with exact field errors (`.github/workflows/content.yml`)
+- Progress (2026-12-19): 44 tests; existing content 0 errors, 0 warnings; missing audio is a warning, a missing picture an error (D75). When merged with BK-058 the orchestrator added `ENG.MEMORY_CARDS` to the validator's engine list (pairType, pairCount, flipBackDelayMs, questionCount a multiple of pairCount), 3 more tests, and made the test copy keep a stub for every picture so content with pictures still resolves (47 tests). Rule for engine authors: a new engine goes into `ENGINES` in `tool/content/validate.py` in the same PR; the drift test fails until it does.
 - Depends on: BK-052, D17, D18, D28
 
 ### BK-054 – Shared play components
@@ -1355,12 +1356,28 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - User approval: "Not tested yet" (2026-12-09).
 
 ### BK-114 – Supabase CI job: database version the CLI accepts
-- Phase: P2 · Batch: TBD · Status: To do (needs the user's choice of the PostgreSQL version, D1/D7)
+- Phase: P2 · Batch: 2026-12-19 parallel sessions · Status: Done (PR #3, merged 2026-12-19)
 - Visual: no
 - Labels: type:chore, area:backend, area:ci
 - Story: As the team, we want the backend-supabase CI job to start the local database again, so that schema and RLS tests run on every change.
 - Origin: CI of PR #1 (2026-12-09): `supabase db start` fails with "Failed reading config: Invalid db.major_version: 16" (backend/supabase/config.toml, line 19), also on main at b1b8af0. User answer (2026-12-09, interactive question, word for word): "New backlog item (Recommended)".
 - Acceptance criteria:
-  - [ ] The user chooses: pin the Supabase CLI version in the workflow, or move the local database to a version the CLI supports
-  - [ ] backend-supabase job green on main; schema and RLS tests still pass
+  - [x] The user chooses: pin the Supabase CLI version in the workflow, or move the local database to a version the CLI supports
+  - [x] backend-supabase job green (PR #3, #4 and #5 after merging main); schema and RLS tests still pass
+- User choice (2026-12-19, interactive questions, word for word): PostgreSQL version → "17 (Recommended)"; backend job image → "Sì, allinea (Recommended)"; CLI version → "Fissa a 3.7.0 (Recommended)". Recorded as D76.
+- Cause: the Supabase CLI accepts `db.major_version` 15 or 17 only; there were never PostgreSQL 16 images. Changes: `backend/supabase/config.toml` 16 → 17, `backend` job image `postgres:17`, `supabase/setup-cli` pinned to 3.7.0.
+- Next step: remove `continue-on-error` from the `backend-supabase` job once it is green on main.
 - Depends on: D1, D7
+
+### BK-115 – Content validator: budgets, TTS flag, manifests, version bump
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:3, type:feature, area:engine, scope:mvp
+- Story: As a content author, I want the validator to also check asset budgets, TTS use, manifests and version bumps, so that published content meets NFR-PERF-05, NFR-CONT-04 and docs/17 §9.1.
+- Origin: open points of BK-053 (PR #4, 2026-12-19).
+- Acceptance criteria:
+  - [ ] Asset budget per activity once measured (docs/17 §6.2)
+  - [ ] TTS audio only with review.status = draft, once the audio manifest has the flag
+  - [ ] Manifest complete (origin, licence, aiGenerated, audioOrigin, sha256 matches)
+  - [ ] version incremented when an activity or content set changed compared with main
+- Depends on: BK-053, BK-061, D18

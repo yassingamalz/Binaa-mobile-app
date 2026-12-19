@@ -738,3 +738,30 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision (2026-12-19, chat, word for word): "registra entrambi, fa il commit e il push e sistema anche il main, così procediamo con il resto."
 - Date decided: 2026-12-19
 - Impact: CLAUDE.md section 7, ASSET_REQUESTS.md from AR-028 on, `design/asset-generation-codex.md`, `tool/assets/codex_generate.ps1`, `tool/assets/check_asset.ps1`
+
+### D74 – Language and location of the content validator (BK-053)
+- Status: Decided
+- Question: BK-053: BACKLOG and docs/12 §8.4 ask for a Dart validator CLI in packages/content (dart run benaa_content:validate), with schemas in packages/game_engine/schemas. My brief limits me to tool/content/** and a new content.yml. Which language and location should the validator use?
+- Options: A) Python in tool/content  B) Dart CLI in tool/content  C) Dart in packages/content
+- Claude recommendation [Suggestion]: A
+- User decision (2026-12-19, interactive question, word for word): "Python in tool/content (Recommended)"
+- Date decided: 2026-12-19
+- Impact: BK-053; docs/12 §2 and §8.4 updated; schemas live in `tool/content/schemas`, not `packages/game_engine/schemas`
+
+### D75 – Missing picture in content (BK-053)
+- Status: Decided
+- Question: Missing audio is a warning. What about a referenced image file that is missing (the app then shows a labelled placeholder in development)?
+- Options: A) Error  B) Warning
+- Claude recommendation [Suggestion]: A
+- User decision (2026-12-19, interactive question, word for word): "Error (Recommended)"
+- Date decided: 2026-12-19
+- Impact: BK-053, BK-055, BK-061
+
+### D76 – Local and CI database on PostgreSQL 17, Supabase CLI pinned (BK-114)
+- Status: Decided
+- Question: The Supabase CLI accepts only db.major_version 15 or 17 (no CLI version ever accepted 16). Which version for the local database, the `backend` CI image, and which CLI version in CI?
+- Options: database 15 or 17; align the `backend` job image or not; CLI `latest` or a fixed version
+- Claude recommendation [Suggestion]: 17, align, fix 3.7.0
+- User decision (2026-12-19, interactive questions, word for word): "17 (Recommended)"; "Sì, allinea (Recommended)"; "Fissa a 3.7.0 (Recommended)"
+- Date decided: 2026-12-19
+- Impact: BK-114, D1, D7 (the hosted Supabase project must also be on PostgreSQL 17, the default for new projects – check when it is created), docs/16 §2

@@ -318,6 +318,19 @@ def _match_identical(params: dict, items: list[dict], item_tags: dict) -> list[s
     return ["itemsPerTrial", "basis"]
 
 
+def _memory_cards(params: dict, items: list[dict], item_tags: dict) -> list[str]:
+    """memory_cards.dart MemoryCardsPreset.params + validate (questionCount: Engine.trials_per)."""
+    pair_type = params.get("pairType")
+    if pair_type is not None and pair_type != "identical":
+        raise ParamError("engineParams.pairType", 'only "identical" is supported')
+    pairs = _int_param(params, "pairCount", 2, 8)
+    _int_param(params, "flipBackDelayMs", 0, 5000)
+    pool = [i for i in items if all(i["tags"].get(k) == v for k, v in item_tags.items())]
+    if len(pool) < pairs:
+        raise ParamError("engineParams.pairCount", f"needs {pairs} different items, the content has {len(pool)}")
+    return ["pairCount", "pairType", "flipBackDelayMs"]
+
+
 def _category_sort(params: dict, items: list[dict], item_tags: dict) -> list[str]:
     """category_sort.dart CategorySortPreset.params + validate."""
     raw = params.get("bins")
@@ -359,6 +372,8 @@ class Engine:
     check: Callable[[dict, list[dict], dict], list[str]]
     # engineParams whose values are text keys of the locale texts.
     text_key_maps: tuple[str, ...] = ()
+    # engineParams key whose value must divide questionCount (one trial per unit).
+    trials_per: str | None = None
 
 
 ENGINES: dict[str, Engine] = {
@@ -371,6 +386,12 @@ ENGINES: dict[str, Engine] = {
         "packages/engines/pairing/lib/src/match_identical.dart",
         frozenset({"VIS.MAS", "VIS.DSC"}),
         _match_identical,
+    ),
+    "ENG.MEMORY_CARDS": Engine(
+        "packages/engines/pairing/lib/src/memory_cards.dart",
+        frozenset({"COG.MEM", "VIS.MEM"}),
+        _memory_cards,
+        trials_per="pairCount",
     ),
     "ENG.CATEGORY_SORT": Engine(
         "packages/engines/slots/lib/src/category_sort.dart",
@@ -650,6 +671,9 @@ class Validator:
             except ParamError as e:
                 rep.error(r, e.field, e.message)
             else:
+                unit = a["engineParams"].get(engine.trials_per) if engine.trials_per else None
+                if isinstance(unit, int) and unit > 0 and a["questionCount"] % unit != 0:
+                    rep.error(r, "questionCount", f"one trial is one unit: expected a multiple of {engine.trials_per} ({unit})")
                 for key in a["engineParams"]:
                     if key not in known:
                         rep.warning(r, f"engineParams.{key}", f"not read by {engine_id}")

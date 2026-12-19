@@ -29,6 +29,7 @@ sys.path.insert(0, TOOL)
 import validate as v  # noqa: E402
 
 ODD = "ACT-ODD_SHAPE-0001"
+MEMORY = "ACT-MEMORY_SHAPE-0001"
 SORT = "ACT-SORT_COLOR-0001"
 SET = "CS-SHAPES-01"
 
@@ -58,6 +59,9 @@ class RepositoryContent(unittest.TestCase):
         self.assertEqual(cli("--root", REPO, "--quiet-warnings"), 0)
 
 
+STUB_IMAGES = {".png": b"\x89PNG\r\n\x1a\n", ".webp": b"RIFF\x00\x00\x00\x00WEBP"}
+
+
 class Fixture(unittest.TestCase):
     """A temporary copy of the parts of the repository the validator reads."""
 
@@ -71,6 +75,14 @@ class Fixture(unittest.TestCase):
             return []
         shutil.copytree(os.path.join(REPO, "content"), os.path.join(self.root, "content"), ignore=skip_images)
         shutil.copytree(os.path.join(REPO, v.APP_COPY), os.path.join(self.root, v.APP_COPY), ignore=skip_images)
+        # Skipped pictures become tiny files with a valid signature, so references still resolve.
+        for top in ("content", v.APP_COPY):
+            for dirpath, _, files in os.walk(os.path.join(REPO, top)):
+                for n in files:
+                    dst = os.path.join(self.root, os.path.relpath(os.path.join(dirpath, n), REPO))
+                    if n.endswith(v.IMAGE_KINDS) and not os.path.exists(dst):
+                        with open(dst, "wb") as f:
+                            f.write(STUB_IMAGES[os.path.splitext(n)[1]])
         shutil.copy(os.path.join(REPO, v.APP_PUBSPEC), os.path.join(self.root, v.APP_PUBSPEC))
         os.makedirs(os.path.join(self.root, "docs"))
         for doc in (v.TAXONOMY_DOC, v.CATALOG_DOC):
@@ -164,8 +176,20 @@ class IdsAndReferences(Fixture):
         self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineId", "unknown engine"))
 
     def test_catalog_engine_not_in_this_app(self):
-        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(engineId="ENG.MEMORY_CARDS"))
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(engineId="ENG.EMOTION_FACES"))
         self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineId", "no engine for it"))
+
+    def test_memory_cards_pair_type(self):
+        self.edit(f"shared/activities/{MEMORY}.json", lambda a: a["engineParams"].update(pairType="related"))
+        self.assertOnlyErrors(run(self.root), (f"{MEMORY}.json", "engineParams.pairType", "only \"identical\""))
+
+    def test_memory_cards_more_pairs_than_items(self):
+        self.edit(f"shared/activities/{MEMORY}.json", lambda a: a["contentRef"].update(itemTags={"shape": "circle"}) or a["engineParams"].update(pairCount=8) or a.update(questionCount=8))
+        self.assertOnlyErrors(run(self.root), (f"{MEMORY}.json", "engineParams.pairCount", "different items"))
+
+    def test_memory_cards_question_count_not_a_multiple(self):
+        self.edit(f"shared/activities/{MEMORY}.json", lambda a: a.update(questionCount=a["engineParams"]["pairCount"] + 1))
+        self.assertOnlyErrors(run(self.root), (f"{MEMORY}.json", "questionCount", "multiple of pairCount"))
 
     def test_primary_skill_not_eligible(self):
         self.edit(f"shared/activities/{ODD}.json", lambda a: a["targetSkills"].update(primary="VIS.MAS", secondary=[]))
