@@ -1175,4 +1175,60 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashMfaLater => 'لاحقاً';
+
+  @override
+  String get syncStatusTitle => 'النتائج';
+
+  @override
+  String get syncStatusAllSent => 'وصلت كل النتائج إلى المركز';
+
+  @override
+  String syncStatusPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة محفوظة على هذا الجهاز',
+      few: '$count نتائج محفوظة على هذا الجهاز',
+      two: 'نتيجتان محفوظتان على هذا الجهاز',
+      one: 'نتيجة واحدة محفوظة على هذا الجهاز',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncStatusWillSend =>
+      'سنرسلها إلى المركز تلقائيًا عند توفر الإنترنت.';
+
+  @override
+  String get syncStatusSending => 'جارٍ الإرسال إلى المركز…';
+
+  @override
+  String get syncStatusSignIn => 'سنرسلها بعد تسجيل الدخول مرة أخرى.';
+
+  @override
+  String get syncStatusLocalOnly => 'النتائج محفوظة بأمان على هذا الجهاز.';
+
+  @override
+  String syncStatusLastSent(String time) {
+    return 'آخر إرسال: $time';
+  }
+
+  @override
+  String get syncStatusNeverSent => 'لم يُرسَل شيء بعد';
+
+  @override
+  String syncStatusRejected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة لم يقبلها المركز',
+      few: '$count نتائج لم يقبلها المركز',
+      two: 'نتيجتان لم يقبلهما المركز',
+      one: 'نتيجة واحدة لم يقبلها المركز',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncNowAction => 'أرسل الآن';
 }

@@ -1149,4 +1149,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashMfaLater => 'Later';
+
+  @override
+  String get syncStatusTitle => 'Results';
+
+  @override
+  String get syncStatusAllSent => 'All results have reached the center';
+
+  @override
+  String syncStatusPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results are saved on this device',
+      one: '1 result is saved on this device',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncStatusWillSend =>
+      'They will be sent to the center automatically when the internet is available.';
+
+  @override
+  String get syncStatusSending => 'Sending to the center…';
+
+  @override
+  String get syncStatusSignIn => 'They will be sent after you sign in again.';
+
+  @override
+  String get syncStatusLocalOnly => 'Results are kept safely on this device.';
+
+  @override
+  String syncStatusLastSent(String time) {
+    return 'Last sent: $time';
+  }
+
+  @override
+  String get syncStatusNeverSent => 'Nothing has been sent yet';
+
+  @override
+  String syncStatusRejected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results were not accepted by the center',
+      one: '1 result was not accepted by the center',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncNowAction => 'Send now';
 }

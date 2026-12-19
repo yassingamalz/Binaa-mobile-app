@@ -2069,6 +2069,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لاحقاً'**
   String get dashMfaLater;
+
+  /// BK-051: small heading of the sync status card (P01, S01, A06; never in child mode, FR-CM-18). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتائج'**
+  String get syncStatusTitle;
+
+  /// BK-051: every result saved on the device reached the center.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت كل النتائج إلى المركز'**
+  String get syncStatusAllSent;
+
+  /// BK-051: results kept on the device and not yet sent (calm, not an error). count: number of results.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{نتيجة واحدة محفوظة على هذا الجهاز} =2{نتيجتان محفوظتان على هذا الجهاز} few{{count} نتائج محفوظة على هذا الجهاز} other{{count} نتيجة محفوظة على هذا الجهاز}}'**
+  String syncStatusPending(int count);
+
+  /// BK-051: hint under the pending line: sent automatically when online (NFR-OFF-08).
+  ///
+  /// In ar, this message translates to:
+  /// **'سنرسلها إلى المركز تلقائيًا عند توفر الإنترنت.'**
+  String get syncStatusWillSend;
+
+  /// BK-051: hint while an upload runs.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ الإرسال إلى المركز…'**
+  String get syncStatusSending;
+
+  /// BK-051: hint when the session expired: results wait for sign-in.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنرسلها بعد تسجيل الدخول مرة أخرى.'**
+  String get syncStatusSignIn;
+
+  /// BK-051: no backend in this build yet: results stay on the device.
+  ///
+  /// In ar, this message translates to:
+  /// **'النتائج محفوظة بأمان على هذا الجهاز.'**
+  String get syncStatusLocalOnly;
+
+  /// BK-051: when results last reached the center (FR-SY-04). time: date and time already formatted.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر إرسال: {time}'**
+  String syncStatusLastSent(String time);
+
+  /// BK-051: nothing has reached the center yet from this device.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُرسَل شيء بعد'**
+  String get syncStatusNeverSent;
+
+  /// BK-051, staff only: results the server refused (kept on the device, NFR-OFF-11). count: number of results.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{نتيجة واحدة لم يقبلها المركز} =2{نتيجتان لم يقبلهما المركز} few{{count} نتائج لم يقبلها المركز} other{{count} نتيجة لم يقبلها المركز}}'**
+  String syncStatusRejected(int count);
+
+  /// BK-051: manual send button (FR-SY-04; before sign-out, FR-ID-10).
+  ///
+  /// In ar, this message translates to:
+  /// **'أرسل الآن'**
+  String get syncNowAction;
 }
 
 class _AppLocalizationsDelegate

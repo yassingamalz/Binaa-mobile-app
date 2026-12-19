@@ -11,6 +11,7 @@ import 'app/routing/app_router.dart';
 import 'choice/child_gender.dart';
 import 'common/full_screen.dart';
 import 'common/voice_prompts.dart';
+import 'data/sync.dart';
 import 'demo/demo_child_profile.dart';
 
 /// First screen of the app: the splash (A01, BK-102) in the real app;
@@ -156,7 +157,10 @@ class BenaaRouterApp extends ConsumerWidget {
       // size changes the text only a little and never the layout (D58).
       builder: (context, child) => MediaQuery.withClampedTextScaling(
         maxScaleFactor: benaaMaxTextScale,
-        child: BenaaFullScreen(child: child ?? const SizedBox.shrink()),
+        // Result sync (BK-050): starts only when a backend is configured.
+        child: SyncHost(
+          child: BenaaFullScreen(child: child ?? const SizedBox.shrink()),
+        ),
       ),
     );
   }
