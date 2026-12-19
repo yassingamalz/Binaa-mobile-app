@@ -22,7 +22,9 @@ import 'world_activities.dart';
 ///
 /// - The picture of a card is drawn from the activity's own content set,
 ///   the way the engines draw it (no new image assets).
-/// - Nothing about results, scores or times (D23, CLAUDE.md §10).
+/// - Nothing about results, scores or times (D23, CLAUDE.md §10); only a
+///   light check on a card the child already finished today (user
+///   decision 2026-12-19): the card stays playable, no score, no penalty.
 /// - A world with no assigned activity shows a calm empty state, never
 ///   locked items (FR-CM-03, D27).
 ///
@@ -54,6 +56,8 @@ class WorldActivitiesScreen extends ConsumerWidget {
     final tokens = BenaaTokens.of(context);
     final f = HomeSizes.factor(MediaQuery.sizeOf(context));
     final activities = ref.watch(worldActivitiesProvider(world));
+    // No check while the results load or cannot be read.
+    final playedToday = ref.watch(playedTodayProvider).value ?? const {};
 
     return LayoutBuilder(
       key: const Key('worldActivitiesScreen'),
@@ -87,6 +91,7 @@ class WorldActivitiesScreen extends ConsumerWidget {
                   ),
                   AsyncData(:final value) => _CardRow(
                     activities: value,
+                    playedToday: playedToday,
                     world: world,
                     m: m,
                     onPlay: onPlay,
@@ -161,6 +166,9 @@ class _WorldSizes {
   double get cardTitleFont => 20 * f;
   double get buttonHeight => math.max(50 * f, BenaaSizes.childTouchTarget);
   double get buttonFont => 22 * f;
+
+  /// The "played today" check: about 26 dp on phones, 28 on tablets.
+  double get doneBadge => f > 1 ? 28 : 26;
 
   double get emptyTitleFont => 26 * f;
   double get emptyHintFont => 17 * f;
@@ -237,12 +245,16 @@ class _Header extends StatelessWidget {
 class _CardRow extends StatelessWidget {
   const _CardRow({
     required this.activities,
+    required this.playedToday,
     required this.world,
     required this.m,
     required this.onPlay,
   });
 
   final List<LoadedActivity> activities;
+
+  /// Ids of the activities finished today (BK-064).
+  final Set<String> playedToday;
   final SkillWorld world;
   final _WorldSizes m;
   final ValueChanged<String> onPlay;
@@ -265,6 +277,9 @@ class _CardRow extends StatelessWidget {
                   height: m.cardHeight,
                   child: _ActivityCard(
                     activity: a,
+                    playedToday: playedToday.contains(
+                      a.config.activityId.value,
+                    ),
                     world: world,
                     m: m,
                     onPlay: () => onPlay(a.config.activityId.value),
@@ -280,16 +295,21 @@ class _CardRow extends StatelessWidget {
 }
 
 /// White rounded card (reference C03_01): picture of the activity's own
-/// items on the world's pastel, the title (two lines) and «العب».
+/// items on the world's pastel, the title (two lines) and «العب». A card
+/// finished today carries a small check in its top end corner (BK-064).
 class _ActivityCard extends ConsumerWidget {
   const _ActivityCard({
     required this.activity,
+    required this.playedToday,
     required this.world,
     required this.m,
     required this.onPlay,
   });
 
   final LoadedActivity activity;
+
+  /// The child finished this activity today: shows the check.
+  final bool playedToday;
   final SkillWorld world;
   final _WorldSizes m;
   final VoidCallback onPlay;
@@ -298,8 +318,6 @@ class _ActivityCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final tokens = BenaaTokens.of(context);
     final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    final standard = tokens.mode == BenaaThemeMode.standard;
     final locale = Localizations.localeOf(context).languageCode == 'en'
         ? ContentLocale.en
         : ContentLocale.ar;
@@ -313,6 +331,39 @@ class _ActivityCard extends ConsumerWidget {
       addressee: addressee,
     );
     final id = activity.config.activityId.value;
+
+    return Semantics(
+      key: Key('activityCard_$id'),
+      container: true,
+      label: title,
+      child: Stack(
+        children: [
+          Positioned.fill(child: _cardBody(context, tokens, l10n, title, id)),
+          if (playedToday)
+            // Top end corner, on the edge of the picture: its items stay
+            // in view (they are centred).
+            PositionedDirectional(
+              top: m.cardPadding / 2,
+              end: m.cardPadding / 2,
+              child: _PlayedTodayBadge(
+                key: Key('playedToday_$id'),
+                size: m.doneBadge,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _cardBody(
+    BuildContext context,
+    BenaaTokens tokens,
+    AppLocalizations l10n,
+    String title,
+    String id,
+  ) {
+    final textTheme = Theme.of(context).textTheme;
+    final standard = tokens.mode == BenaaThemeMode.standard;
     final colors = world.colors;
     final pictureBackground = switch (tokens.mode) {
       BenaaThemeMode.standard => colors.background,
@@ -320,74 +371,101 @@ class _ActivityCard extends ConsumerWidget {
       BenaaThemeMode.highContrast => tokens.surfaceCard,
     };
     final inner = BorderRadius.circular(m.cardRadius - m.cardPadding);
-
-    return Semantics(
-      key: Key('activityCard_$id'),
-      container: true,
-      label: title,
-      child: Container(
-        padding: EdgeInsets.all(m.cardPadding),
-        decoration: tokens.cardDecoration(radius: m.cardRadius),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: ExcludeSemantics(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: pictureBackground,
-                    borderRadius: inner,
-                    border: standard
-                        ? null
-                        : Border.all(
-                            color: tokens.outline,
-                            width: tokens.outlineWidth,
-                          ),
-                  ),
-                  child: Padding(
-                    padding: EdgeInsets.all(m.cardPadding),
-                    child: _CardPicture(activity: activity),
-                  ),
+    return Container(
+      padding: EdgeInsets.all(m.cardPadding),
+      decoration: tokens.cardDecoration(radius: m.cardRadius),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: ExcludeSemantics(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: pictureBackground,
+                  borderRadius: inner,
+                  border: standard
+                      ? null
+                      : Border.all(
+                          color: tokens.outline,
+                          width: tokens.outlineWidth,
+                        ),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(m.cardPadding),
+                  child: _CardPicture(activity: activity),
                 ),
               ),
             ),
-            SizedBox(height: 6 * m.f),
-            SizedBox(
-              height: m.titleBox,
-              child: LayoutBuilder(
-                builder: (context, box) => FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: SizedBox(
-                    width: box.maxWidth,
-                    child: ExcludeSemantics(
-                      child: Text(
-                        title,
-                        key: Key('activityTitle_$id'),
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        style: textTheme.titleLarge?.copyWith(
-                          fontSize: m.cardTitleFont,
-                          fontWeight: BenaaFonts.extraBold,
-                          color: standard ? tokens.primaryDark : tokens.ink,
-                          height: 1.25,
-                        ),
+          ),
+          SizedBox(height: 6 * m.f),
+          SizedBox(
+            height: m.titleBox,
+            child: LayoutBuilder(
+              builder: (context, box) => FittedBox(
+                fit: BoxFit.scaleDown,
+                child: SizedBox(
+                  width: box.maxWidth,
+                  child: ExcludeSemantics(
+                    child: Text(
+                      title,
+                      key: Key('activityTitle_$id'),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      style: textTheme.titleLarge?.copyWith(
+                        fontSize: m.cardTitleFont,
+                        fontWeight: BenaaFonts.extraBold,
+                        color: standard ? tokens.primaryDark : tokens.ink,
+                        height: 1.25,
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-            SizedBox(height: 6 * m.f),
-            GradientButton(
-              key: Key('playActivity_$id'),
-              label: l10n.skillWorldPlay,
-              centerLabel: true,
-              height: m.buttonHeight,
-              horizontalPadding: BenaaSpacing.sm * m.f,
-              textStyle: textTheme.titleLarge?.copyWith(fontSize: m.buttonFont),
-              onPressed: onPlay,
-            ),
-          ],
+          ),
+          SizedBox(height: 6 * m.f),
+          GradientButton(
+            key: Key('playActivity_$id'),
+            label: l10n.skillWorldPlay,
+            centerLabel: true,
+            height: m.buttonHeight,
+            horizontalPadding: BenaaSpacing.sm * m.f,
+            textStyle: textTheme.titleLarge?.copyWith(fontSize: m.buttonFont),
+            onPressed: onPlay,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The light "played today" check (BK-064): a small green circle with a
+/// white check. Static (no animation, any comfort mode); its label is read
+/// by screen readers after the card title.
+class _PlayedTodayBadge extends StatelessWidget {
+  const _PlayedTodayBadge({super.key, required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BenaaTokens.of(context);
+    return Semantics(
+      label: AppLocalizations.of(context).skillWorldPlayedToday,
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: tokens.success,
+          shape: BoxShape.circle,
+          border: Border.all(color: tokens.surfaceCard, width: 2),
+        ),
+        child: ExcludeSemantics(
+          child: Icon(
+            Icons.check_rounded,
+            size: size * 0.7,
+            color: tokens.onPrimary,
+          ),
         ),
       ),
     );

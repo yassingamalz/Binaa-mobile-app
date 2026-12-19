@@ -4,6 +4,7 @@ import 'package:benaa_game_engine/benaa_game_engine.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/local_results.dart';
 import '../play/activity_catalog.dart';
 import 'skill_world.dart';
 
@@ -35,6 +36,46 @@ final worldActivitiesProvider =
           if (a != null && a.config.domain.value == world.domainCode) a,
       ];
     });
+
+/// Ids of the activities the child finished on the device's current local
+/// date (BK-064, user decision 2026-12-19: a light "played today" check on
+/// the world cards; the card stays playable, no score, no penalty).
+///
+/// "Finished" = an `activity_ended` event with `completed: true` of the
+/// demo child ([demoChildRefUuid], the one the player writes, pending
+/// D27) whose device time falls on today's local date ([clockProvider]).
+/// Read from the stored results and from events the device could not
+/// store this session. If the results cannot be read, no check is shown.
+/// Auto-disposed: a world opened again (after a game) reads them anew.
+final playedTodayProvider = FutureProvider.autoDispose<Set<String>>((
+  ref,
+) async {
+  final now = ref.watch(clockProvider)().toLocal();
+  final startOfDay = DateTime(now.year, now.month, now.day);
+  final events = <ResultEvent>[];
+  // Only a sink the player already made (no database opened for this).
+  if (ref.read(resultSinkProvider.exists)) {
+    final sink = ref.read(resultSinkProvider);
+    if (sink is OutboxResultSink) events.addAll(sink.unsaved);
+  }
+  try {
+    final read = ref.watch(storedResultsReaderProvider);
+    events.addAll(await read(demoChildRefUuid, startOfDay));
+  } on Object {
+    // No readable store (no cipher or key storage): only this session's.
+  }
+  return {
+    for (final e in events)
+      if (e.childRef == demoChildRefUuid &&
+          e.eventType == ResultEventType.activityEnded &&
+          e.payload['completed'] == true &&
+          _sameDate(e.deviceTime.toLocal(), now))
+        e.activityId.value,
+  };
+});
+
+bool _sameDate(DateTime a, DateTime b) =>
+    a.year == b.year && a.month == b.month && a.day == b.day;
 
 /// The first outcome of loading [id]: the activity, or null when it fails.
 /// Not `.future`: Riverpod retries a failing provider and its future only

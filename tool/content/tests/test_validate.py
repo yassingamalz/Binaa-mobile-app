@@ -29,6 +29,7 @@ sys.path.insert(0, TOOL)
 import validate as v  # noqa: E402
 
 ODD = "ACT-ODD_SHAPE-0001"
+EMOTION = "ACT-EMOTION_FACE-0001"
 MEMORY = "ACT-MEMORY_SHAPE-0001"
 SORT = "ACT-SORT_COLOR-0001"
 SET = "CS-SHAPES-01"
@@ -176,7 +177,7 @@ class IdsAndReferences(Fixture):
         self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineId", "unknown engine"))
 
     def test_catalog_engine_not_in_this_app(self):
-        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(engineId="ENG.EMOTION_FACES"))
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(engineId="ENG.SEQUENCE_COMPLETE"))
         self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineId", "no engine for it"))
 
     def test_memory_cards_pair_type(self):
@@ -190,6 +191,29 @@ class IdsAndReferences(Fixture):
     def test_memory_cards_question_count_not_a_multiple(self):
         self.edit(f"shared/activities/{MEMORY}.json", lambda a: a.update(questionCount=a["engineParams"]["pairCount"] + 1))
         self.assertOnlyErrors(run(self.root), (f"{MEMORY}.json", "questionCount", "multiple of pairCount"))
+
+    def test_emotion_faces_task_mode(self):
+        self.edit(f"shared/activities/{EMOTION}.json", lambda a: a["engineParams"].update(taskMode="face_to_face"))
+        self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "engineParams.taskMode", "not supported yet"))
+
+    def test_emotion_faces_set_smaller_than_options(self):
+        self.edit(f"shared/activities/{EMOTION}.json", lambda a: a["engineParams"].update(optionsCount=3, emotionSet=["happy", "sad"]))
+        self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "engineParams.emotionSet", "at least optionsCount"))
+
+    def test_emotion_faces_duplicate_emotion(self):
+        self.edit(f"shared/activities/{EMOTION}.json", lambda a: a["engineParams"].update(emotionSet=["happy", "sad", "happy"]))
+        self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "engineParams.emotionSet[2]", "duplicate"))
+
+    def test_emotion_faces_character_without_enough_faces(self):
+        def keep_two_girl_faces(cs):
+            cs["items"] = [i for i in cs["items"] if i["tags"]["character"] == "boy" or i["tags"]["emotion"] in ("happy", "sad")]
+        self.edit("shared/content-sets/CS-EMOTIONS-01.json", keep_two_girl_faces)
+        self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "contentRef", 'character "girl" has faces of 2 emotions'))
+
+    def test_emotion_word_key_missing(self):
+        self.edit("en/content-sets/CS-EMOTIONS-01.json", lambda t: t.pop("emotion_calm"))
+        report = run(self.root)
+        self.assertTrue(has(report, "error", f"{EMOTION}.json", "engineParams.emotionSet[5]", '"emotion_calm" missing'))
 
     def test_primary_skill_not_eligible(self):
         self.edit(f"shared/activities/{ODD}.json", lambda a: a["targetSkills"].update(primary="VIS.MAS", secondary=[]))

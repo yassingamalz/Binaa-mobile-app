@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-EMOTION_FACE-0001",
+  "version": 1,
+  "engineId": "ENG.EMOTION_FACES",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "SOC",
+  "targetSkills": {
+    "primary": "SOC.EMR",
+    "secondary": [
+      "LNG.VOC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction"
+    },
+    "en": {
+      "text": "instruction"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 2,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "taskMode": "word_to_face",
+    "optionsCount": 3,
+    "emotionSet": [
+      "happy",
+      "sad",
+      "angry",
+      "scared",
+      "surprised",
+      "calm"
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-EMOTIONS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Demo activity (BK-083): six emotions on the boy and the girl from AR-030 (Codex CLI, D73), word to face, 3 faces per trial. Emotion set, values and wording are placeholders pending D6; not a clinical setting. No instruction audio yet (voices postponed by the user)."
+  }
+}

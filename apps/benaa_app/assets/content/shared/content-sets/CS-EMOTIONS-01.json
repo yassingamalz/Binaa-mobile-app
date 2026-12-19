@@ -1,0 +1,150 @@
+{
+  "contentSetId": "CS-EMOTIONS-01",
+  "version": 1,
+  "items": [
+    {
+      "itemId": "face_boy_happy",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_happy.png"
+      },
+      "label": "face_boy_happy",
+      "tags": {
+        "emotion": "happy",
+        "character": "boy"
+      }
+    },
+    {
+      "itemId": "face_boy_sad",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_sad.png"
+      },
+      "label": "face_boy_sad",
+      "tags": {
+        "emotion": "sad",
+        "character": "boy"
+      }
+    },
+    {
+      "itemId": "face_boy_angry",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_angry.png"
+      },
+      "label": "face_boy_angry",
+      "tags": {
+        "emotion": "angry",
+        "character": "boy"
+      }
+    },
+    {
+      "itemId": "face_boy_scared",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_scared.png"
+      },
+      "label": "face_boy_scared",
+      "tags": {
+        "emotion": "scared",
+        "character": "boy"
+      }
+    },
+    {
+      "itemId": "face_boy_surprised",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_surprised.png"
+      },
+      "label": "face_boy_surprised",
+      "tags": {
+        "emotion": "surprised",
+        "character": "boy"
+      }
+    },
+    {
+      "itemId": "face_boy_calm",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_calm.png"
+      },
+      "label": "face_boy_calm",
+      "tags": {
+        "emotion": "calm",
+        "character": "boy"
+      }
+    },
+    {
+      "itemId": "face_girl_happy",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/girl_happy.png"
+      },
+      "label": "face_girl_happy",
+      "tags": {
+        "emotion": "happy",
+        "character": "girl"
+      }
+    },
+    {
+      "itemId": "face_girl_sad",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/girl_sad.png"
+      },
+      "label": "face_girl_sad",
+      "tags": {
+        "emotion": "sad",
+        "character": "girl"
+      }
+    },
+    {
+      "itemId": "face_girl_angry",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/girl_angry.png"
+      },
+      "label": "face_girl_angry",
+      "tags": {
+        "emotion": "angry",
+        "character": "girl"
+      }
+    },
+    {
+      "itemId": "face_girl_scared",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/girl_scared.png"
+      },
+      "label": "face_girl_scared",
+      "tags": {
+        "emotion": "scared",
+        "character": "girl"
+      }
+    },
+    {
+      "itemId": "face_girl_surprised",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/girl_surprised.png"
+      },
+      "label": "face_girl_surprised",
+      "tags": {
+        "emotion": "surprised",
+        "character": "girl"
+      }
+    },
+    {
+      "itemId": "face_girl_calm",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/girl_calm.png"
+      },
+      "label": "face_girl_calm",
+      "tags": {
+        "emotion": "calm",
+        "character": "girl"
+      }
+    }
+  ]
+}

@@ -3,9 +3,15 @@ import 'dart:io';
 import 'dart:ui' show Tristate;
 
 import 'package:benaa_app/src/app.dart';
+import 'package:benaa_app/src/app/providers.dart';
+import 'package:benaa_app/src/app/routing/app_router.dart';
 import 'package:benaa_app/src/child/skill_world.dart';
+import 'package:benaa_app/src/data/local_results.dart';
+import 'package:benaa_app/src/demo/demo_child_profile.dart';
 import 'package:benaa_app/src/play/activity_catalog.dart';
 import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -63,4 +69,108 @@ GoRouter appRouter(WidgetTester tester) =>
 bool railSelected(WidgetTester tester, String name) {
   final semantics = tester.getSemantics(find.byKey(Key('nav_$name')));
   return semantics.flagsCollection.isSelected == Tristate.isTrue;
+}
+
+/// Fixed "now" of the device (local time) for the "played today"
+/// check (BK-064).
+final playedTodayNow = DateTime(2026, 12, 19, 10, 30);
+
+/// Fictional UUID only (CLAUDE.md section 2).
+const _session = '33333333-3333-4333-8333-333333333333';
+var _n = 0;
+
+/// An `activity_ended` event of [activityId] at the local [time]
+/// (finished unless [completed] is false).
+ResultEvent finishedGame(
+  String activityId,
+  DateTime time, {
+  bool completed = true,
+  String childRef = demoChildRefUuid,
+}) => ResultEvent(
+  eventId:
+      'aaaaaaaa-aaaa-4aaa-8aaa-${(++_n).toRadixString(16).padLeft(12, '0')}',
+  eventType: ResultEventType.activityEnded,
+  childRef: childRef,
+  sessionId: _session,
+  activityId: ActivityId(activityId),
+  activityVersion: 1,
+  engineId: EngineId('ENG.MATCH_IDENTICAL'),
+  skillIds: TargetSkills(primary: SkillId('VIS.DIS')),
+  context: PlayContext.home,
+  isFreePractice: true,
+  deviceTime: time,
+  deviceTzOffsetMin: time.timeZoneOffset.inMinutes,
+  appVersion: '0.1.0',
+  payload: {'completed': completed, 'trialsDone': 4, 'trialsTotal': 4},
+);
+
+/// The app on the skills world C02, as [BenaaApp] builds it, with the
+/// clock fixed at [playedTodayNow] and the stored results read by [reader] (one
+/// scope: overrides in a nested scope would not reach the router).
+Widget _app(
+  Locale locale,
+  StoredResultsReader reader, {
+  BenaaThemeMode themeMode = BenaaThemeMode.standard,
+}) => ProviderScope(
+  overrides: [
+    initialLocaleProvider.overrideWithValue(locale),
+    initialComfortSettingsProvider.overrideWithValue(
+      ComfortSettings.forMode(themeMode),
+    ),
+    currentChildProvider.overrideWithValue(demoChildProfile),
+    initialLocationProvider.overrideWithValue(
+      AppRoute.skillsWorld.location(childRef: demoChildProfile.childRef),
+    ),
+    clockProvider.overrideWithValue(() => playedTodayNow),
+    storedResultsReaderProvider.overrideWithValue(reader),
+  ],
+  child: const BenaaRouterApp(),
+);
+
+/// Like [openWorld], on [_app] with the stored results [stored] (or
+/// [reader]) and the clock at [playedTodayNow].
+Future<void> openWorldWithResults(
+  WidgetTester tester,
+  Locale locale,
+  List<ResultEvent> stored, {
+  BenaaThemeMode themeMode = BenaaThemeMode.standard,
+  StoredResultsReader? reader,
+  SkillWorld world = SkillWorld.shapesColours,
+}) async {
+  rootBundle.clear();
+  await tester.pumpWidget(
+    _app(
+      locale,
+      reader ??
+          (childRef, since) async => [
+            for (final e in stored)
+              if (e.childRef == childRef) e,
+          ],
+      themeMode: themeMode,
+    ),
+  );
+  await tester.runAsync(() async {
+    for (final element in find.byType(Image).evaluate()) {
+      final image = element.widget as Image;
+      await precacheImage(image.image, element, onError: (_, _) {});
+    }
+  });
+  await settle(tester);
+  await tester.tap(find.byKey(Key('world_${world.name}')));
+  await settle(tester);
+  for (var i = 0; i < 50; i++) {
+    final loading = find.byKey(const Key('worldActivitiesLoading'));
+    if (loading.evaluate().isEmpty) break;
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
+  }
+  await tester.runAsync(() async {
+    for (final element in find.byType(Image).evaluate()) {
+      final image = element.widget as Image;
+      await precacheImage(image.image, element, onError: (_, _) {});
+    }
+  });
+  await settle(tester);
 }

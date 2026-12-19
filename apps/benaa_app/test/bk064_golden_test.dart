@@ -4,6 +4,8 @@
 //   (focus: none assigned): 2 languages x 5 devices x landscape = 20 (D8)
 // - world_list in low-stimulation and high-contrast mode: ipad11 and
 //   iphone landscape, 2 languages = 8
+// - world_list_played: the "played today" check on one card (user
+//   decision 2026-12-19): ipad11 and iphone landscape, 2 languages = 4
 // Files in test/goldens/. Regenerate with:
 //   flutter test --update-goldens test/bk064_golden_test.dart
 import 'package:benaa_app/src/child/skill_world.dart';
@@ -83,6 +85,24 @@ void main() {
           ),
         );
       }
+    }
+  }
+
+  for (final languageCode in ['ar', 'en']) {
+    for (final device in modeDevices) {
+      final name =
+          'BK-064_world_list_played_${languageCode}_${device.id}_landscape';
+      testWidgets(name, (tester) async {
+        setDevice(tester, device, Orientation.landscape);
+        await openWorldWithResults(tester, Locale(languageCode), [
+          finishedGame('ACT-MATCH_SHAPE-0001', playedTodayNow),
+        ]);
+        expect(tester.takeException(), isNull);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('goldens/$name.png'),
+        );
+      });
     }
   }
 }

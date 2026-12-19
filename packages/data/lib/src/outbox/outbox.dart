@@ -183,6 +183,29 @@ class Outbox implements OutboxResultStore {
         );
   }
 
+  /// Events of [childRef] queued at or after [since], oldest first,
+  /// whatever their delivery state (read-only). For on-device views such
+  /// as the "played today" check of the skill worlds (BK-064); sent rows
+  /// stay readable until [purgeSent] removes them.
+  Future<List<ResultEvent>> eventsSince(String childRef, DateTime since) async {
+    final sinceMs = since.toUtc().millisecondsSinceEpoch;
+    final rows =
+        await (_db.select(_t)
+              ..where(
+                (r) =>
+                    r.childRef.equals(childRef) &
+                    r.createdAtMs.isBiggerOrEqualValue(sinceMs),
+              )
+              ..orderBy([(r) => OrderingTerm.asc(r.seq)]))
+            .get();
+    return [
+      for (final r in rows)
+        ResultEvent.fromJson(
+          (jsonDecode(r.payload) as Map).cast<String, Object?>(),
+        ),
+    ];
+  }
+
   /// Number of rows with [status] (default: pending, due or not).
   Future<int> count({OutboxStatus status = OutboxStatus.pending}) async {
     final c = _t.seq.count();

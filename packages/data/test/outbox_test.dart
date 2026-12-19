@@ -134,6 +134,22 @@ void main() {
     });
   });
 
+  test('eventsSince reads a child\'s events from a time, any state '
+      '(BK-064)', () async {
+    await outbox.enqueue(trialEvent(1));
+    clock.advance(const Duration(hours: 1));
+    final from = clock.now;
+    await outbox.enqueue(trialEvent(2));
+    await outbox.enqueue(
+      trialEvent(3, childRef: '44444444-4444-4444-8444-444444444444'),
+    );
+    await outbox.enqueue(trialEvent(4));
+    await outbox.markSent([eventIdFor(4)]);
+    final events = await outbox.eventsSince(childA, from);
+    expect([for (final e in events) e.eventId], [eventIdFor(2), eventIdFor(4)]);
+    expect(events.first, trialEvent(2).copyWith(queuedOffline: true));
+  });
+
   group('Backoff', () {
     test('cap and jitter range', () {
       const b = Backoff(

@@ -33,7 +33,11 @@ final localDatabaseProvider = Provider<LocalDatabase>((ref) {
       keys: DatabaseKeyProvider(const SecureKeyStore(FlutterSecureStorage())),
     ).open(),
   );
-  ref.onDispose(db.close);
+  // A database that never opened (no cipher or key storage) fails again
+  // on close: nothing to close then, and nothing is logged (§10).
+  ref.onDispose(
+    () => unawaited(db.close().then<void>((_) {}, onError: (Object _) {})),
+  );
   return db;
 });
 
@@ -64,3 +68,20 @@ class OutboxResultSink implements ResultSink {
     );
   }
 }
+
+/// The device clock (BK-064: "played today" uses the device's local date).
+/// Tests fix the date with an override.
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// Reads the result events of a child stored on the device, queued at or
+/// after a time, oldest first.
+typedef StoredResultsReader = Future<List<ResultEvent>> Function(
+  String childRef,
+  DateTime since,
+);
+
+/// The stored results: the outbox on the device (BK-050). Read-only.
+final storedResultsReaderProvider = Provider<StoredResultsReader>((ref) {
+  final outbox = ref.watch(outboxProvider);
+  return outbox.eventsSince;
+});
