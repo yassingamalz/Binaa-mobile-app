@@ -165,6 +165,18 @@ Written into: BK-045–048, CHANGELOG.
 Interpretation: Claude merges every open PR once its CI is green, without asking per PR; the user gives visual approvals only at the final test of the application, so items stay `Awaiting visual approval (final test)` and Claude does not ask for approval of each screen in between.
 Written into: PLAN.md (how we work), CLAUDE.md section 6.
 
+## 2026-12-19 – Next block: BK-083 follow-ups and BK-061 content (interactive questions, D65)
+> Answers: PR #6 "Sì, mergiala ora (Recommended)" · block "Seguiti + BK-061 (Recommended)" · images "Vestiti (Recommended),Oggetti di casa (Recommended),Verdure e cibo,Veicoli" · activities "≥2 per motore, oggetti veri (Recommended)"
+
+Interpretation: PR #6 merged into main (d7e39cb) with BK-083 and BK-064 still awaiting visual approval. New branch `binaa/bk-083-followups-bk-061-content` from main: the three BK-083 follow-ups (emotion chosen in the result event, test helper `currentAnswer`, real engine checks in the d71 test) and a first BK-061 slice: the shared picture bank CS-OBJECTS-01 with four new families generated with Codex CLI (clothes AR-031, home things AR-032, vegetables and food AR-033, vehicles AR-034, six each; first image of each family shown for approval) plus the AR-028 fruit and animals, and new demo activities so every engine has at least two. Voices stay "later".
+Written into: BK-061, BK-083, AR-031 – AR-034, CHANGELOG.
+
+## 2026-12-19 – AR-031 – AR-034 first images (interactive question, D65)
+> Answer: first images (t-shirt, cup, carrot, car) "Rifai l'auto, poi procedi"
+
+Interpretation: t-shirt, cup and carrot approved as the first image of their family; the car is generated again without the handle on the roof, then the other 20 pictures follow.
+Written into: AR-031 – AR-034.
+
 ## 2026-12-19 – D77 and D78 (interactive questions, D65)
 > Answers: D77 "Muta ora, streaming dopo (Recommended)" · D78 "Configurabile per centro"
 

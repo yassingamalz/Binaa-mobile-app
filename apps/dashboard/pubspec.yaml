@@ -36,6 +36,7 @@ flutter:
     - assets/brand/
     # Copy of content/ for the activity preview (W05, W10; FR-LIB-05). Made
     # by tool/bundle_content.py; never edit here. No audio (silent preview).
+    # BEGIN bundled content (tool/bundle_content.py)
     - assets/content/ar/activities/
     - assets/content/ar/content-sets/
     - assets/content/en/activities/
@@ -43,5 +44,10 @@ flutter:
     - assets/content/shared/activities/
     - assets/content/shared/content-sets/
     - assets/content/shared/images/animals/
+    - assets/content/shared/images/clothes/
     - assets/content/shared/images/emotions/
+    - assets/content/shared/images/food/
     - assets/content/shared/images/fruit/
+    - assets/content/shared/images/household/
+    - assets/content/shared/images/vehicles/
+    # END bundled content

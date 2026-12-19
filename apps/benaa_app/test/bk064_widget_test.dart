@@ -28,7 +28,16 @@ import 'helpers/test_fonts.dart';
 
 TestDevice _device(String id) => testDevices.firstWhere((d) => d.id == id);
 
+/// The VIS activities of the demo list, in assignment order.
 const _visIds = [
+  'ACT-ODD_SHAPE-0001',
+  'ACT-MATCH_SHAPE-0001',
+  'ACT-ODD_COLOR-0001',
+  'ACT-MATCH_OBJECT-0001',
+];
+
+/// The VIS activities among the shape and colour activities.
+const _shapeVisIds = [
   'ACT-ODD_SHAPE-0001',
   'ACT-MATCH_SHAPE-0001',
   'ACT-ODD_COLOR-0001',
@@ -62,9 +71,10 @@ void main() {
     expect(find.text('الشكل المختلف'), findsOneWidget);
     expect(find.text('الشكل المطابق'), findsOneWidget);
     expect(find.text('اللون المختلف'), findsOneWidget);
-    expect(find.text('العب'), findsNWidgets(3));
+    expect(find.text('الصورة المطابقة'), findsOneWidget);
+    expect(find.text('العب'), findsNWidgets(_visIds.length));
     // Pictures drawn from the content set, never placeholders.
-    expect(find.byKey(const Key('cardItem_0')), findsNWidgets(3));
+    expect(find.byKey(const Key('cardItem_0')), findsNWidgets(_visIds.length));
     expect(find.byKey(const Key('itemPlaceholder')), findsNothing);
     // No lock, no score on the cards.
     expect(find.byIcon(Icons.lock_rounded), findsNothing);
@@ -203,7 +213,7 @@ void main() {
         'ACT-MATCH_SHAPE-0001',
         'ACT-ODD_COLOR-0001',
       ];
-      expect(await ids(SkillWorld.shapesColours, assigned), _visIds);
+      expect(await ids(SkillWorld.shapesColours, assigned), _shapeVisIds);
       expect(await ids(SkillWorld.thinking, assigned), ['ACT-SORT_COLOR-0001']);
       for (final w in SkillWorld.values) {
         if (w == SkillWorld.shapesColours || w == SkillWorld.thinking) {
@@ -307,6 +317,9 @@ void main() {
                     for (final id in _visIds) 'playActivity_$id',
                   ];
             for (final k in keys) {
+              // More cards than fit scroll sideways (_CardRow).
+              await tester.ensureVisible(find.byKey(Key(k)));
+              await tester.pump(const Duration(milliseconds: 300));
               final rect = tester.getRect(find.byKey(Key(k)));
               expect(
                 screen.contains(rect.topLeft) &&
@@ -341,7 +354,7 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       expect(layoutProblems(tester), isEmpty);
-      expect(find.text('العب'), findsNWidgets(3));
+      expect(find.text('العب'), findsNWidgets(_visIds.length));
     });
   }
 }

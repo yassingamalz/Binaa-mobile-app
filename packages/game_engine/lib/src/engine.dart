@@ -26,13 +26,21 @@ abstract class Trial {
 
 /// The engine's judgement of one response.
 class TrialResponse {
-  const TrialResponse.correct() : correct = true, errorType = null;
-  const TrialResponse.incorrect(this.errorType) : correct = false;
+  const TrialResponse.correct()
+    : correct = true,
+      errorType = null,
+      errorDetail = null;
+  const TrialResponse.incorrect(this.errorType, {this.errorDetail})
+    : correct = false;
 
   final bool correct;
 
   /// Engine-specific error code (catalog §4), e.g. `chose_member`.
   final String? errorType;
+
+  /// Optional content detail of the error, e.g. the emotion of the face
+  /// chosen for `confused_with` (`sad`). A content value, never child data.
+  final String? errorDetail;
 }
 
 /// What the play area of one trial shows and how it answers. Built by the

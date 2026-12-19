@@ -23,6 +23,13 @@ const List<String> demoActivityIds = [
   'ACT-ODD_COLOR-0001',
   'ACT-MEMORY_ANIMAL-0001',
   'ACT-EMOTION_FACE-0001',
+  // BK-061: real pictures (CS-OBJECTS-01, Codex CLI, D73).
+  'ACT-ODD_OBJECT-0001',
+  'ACT-MATCH_OBJECT-0001',
+  'ACT-SORT_FRUIT_ANIMAL-0001',
+  'ACT-MEMORY_FRUIT-0001',
+  'ACT-SORT_CLOTHES_HOME-0001',
+  'ACT-EMOTION_FACE-0002',
 ];
 
 /// The demo activity after [activityId] (round robin).

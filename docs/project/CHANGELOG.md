@@ -1,5 +1,14 @@
 # Changelog
 
+## BK-083 follow-ups and first MVP content (2026-12-19, PR from binaa/bk-083-followups-bk-061-content)
+- Block chosen by the user with interactive questions (D65): PR #6 merged first ("Sì, mergiala ora (Recommended)"), then "Seguiti + BK-061 (Recommended)", images "Vestiti (Recommended),Oggetti di casa (Recommended),Verdure e cibo,Veicoli", activities "≥2 per motore, oggetti veri (Recommended)".
+- BK-083 follow-ups: `trial_result` gets an optional `errorDetail` (engine `TrialResponse.errorDetail`, runner, `TrialResultPayload`); ENG.EMOTION_FACES stores the emotion of the face chosen next to `confused_with`. Old events keep their JSON shape. Test helper `currentAnswer` knows the emotions play area; the d71 test loads every bundled activity through `activityProvider`, so the registry runs the real engine checks. docs/04 updated.
+- BK-061 first slice: shared picture bank CS-OBJECTS-01 (36 pictures in six groups: AR-028 fruit and home animals, and the new AR-031 clothes, AR-032 home things, AR-033 vegetables and food, AR-034 vehicles, generated with Codex CLI, D73). Tags `group`, `kind` (fruit and food are both `food`, so "odd one out" never asks to tell a tomato from fruit) and `name`.
+- Six new demo activities (draft, pending D6, no voice): ACT-ODD_OBJECT-0001, ACT-MATCH_OBJECT-0001, ACT-SORT_FRUIT_ANIMAL-0001, ACT-SORT_CLOTHES_HOME-0001, ACT-MEMORY_FRUIT-0001, ACT-EMOTION_FACE-0002 (four faces, D2). Demo list: 12 activities, every engine at least two.
+- AR-031 – AR-034: first image of each family shown to the user; the car redone without the roof handle (user: "Rifai l'auto, poi procedi"), the bicycle redone once (background not transparent). All 24 reframed to 10% padding. About 20 MB of PNG more in the app.
+- BK-064: the shapes & colours world now has four cards (ACT-MATCH_OBJECT-0001); its 22 goldens deleted in their own commit and regenerated on Linux; the fit test scrolls each card into view.
+- Validator: the girl-faces test expects the error on both emotion activities. Goldens BK-061_* and BK-064_world_list_* are generated on Linux CI ([update-goldens]).
+
 ## Parent area and results aggregation (2026-12-19, PR #11 from binaa/wave-b3-parent, Wave B track B3)
 - BK-071: `skill_summaries` kept by triggers per child, skill, day, context, source and free practice (no total across skills, duplicates ignored, backfill); `v_child_evidence`, `child_skill_results` (assigned specialist only), `goal_criteria_status` / `refresh_goal_criteria` (criteria met → pending review, never closes a goal), `guardian_overview` (D26 C, released items only), `guardian_report_task`. Migration `20261219500001_results_aggregation.sql`, SQL tests 50–51.
 - BK-075 P01 parent home (child switcher, week in plain words, offline cache, sync status card, consent card); the picker's Parent card now opens P01. BK-076 P02 home activities, 7-day marks, "how to help" guidance, off-screen tasks, start child mode. BK-077 P03 progress and P04 notes, only after release, never a diagnosis, no percentages.
@@ -113,7 +122,6 @@
 - Session branch brought to 3adb8ac (fast-forward). Screen sheets app vs reference in design/explorations/2026-12-08_screen_sheets/ (goldens, no new render).
 - Review page «Binaa – screens and pictures to generate» with tick boxes: AR-010/011 prompts updated to the portrait family; AR-018 – AR-027 proposed (girl character, boy/girl screen, empty coming-soon sign, C03–C09 references); AR-012, AR-007, AR-008, AR-009 proposed to close.
 - User answers (interactive questions): BK-100, BK-102, BK-105, BK-106, BK-107 approved on the phone (Done); BK-111 checked with the BK-099 APK; D60 scope decided (later, before store → BK-112); D66 decided (C: cards now, profile later).
-
 
 ## BK-111 – Same sizes on every phone (D61 C) – 2026-12-08
 - New `FixedSizes` (common/entry_header.dart): text, buttons, logo and back button on the welcome, picker, coming-soon and rotate screens keep the sizes of a 393-dp phone on every phone; narrower phones get a little less; tablets one ×1.5 set (user choice; first version ×1.25).

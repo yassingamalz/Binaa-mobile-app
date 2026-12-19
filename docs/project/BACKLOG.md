@@ -701,7 +701,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-053, BK-036, D28, D18
 
 ### BK-061 – MVP content set: pictures, Egyptian Arabic and English audio
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-19 content (PR) · Status: In progress – pictures and demo activities awaiting visual approval; audio and specialist review open
 - Visual: yes
 - Labels: phase:3, type:content, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want a small, reviewed set of activities for each MVP engine, so that the pilot children have real exercises to play.
@@ -710,6 +710,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Shared picture bank via asset requests (ARs with ChatGPT prompts, D25); environmental sounds with a licence note (NFR-CONT-05)
   - [ ] Arabic audio recorded Egyptian Arabic for released versions; TTS only in drafts (D18); English per docs/14-mvp-scope.md section 5
   - [ ] Levels and criteria filled by the clinical owner; every activity `approved` by a specialist before publishing [Assumption – pending D6]
+- Progress (2026-12-19, PR binaa/bk-083-followups-bk-061-content): user answers (interactive questions) images "Vestiti (Recommended),Oggetti di casa (Recommended),Verdure e cibo,Veicoli", activities "≥2 per motore, oggetti veri (Recommended)". Shared picture bank CS-OBJECTS-01: 36 pictures in six groups (fruit and home animals from AR-028; clothes, home things, vegetables and food, vehicles from AR-031 – AR-034, generated with Codex CLI, D73), tags `group`, `kind`, `name`. Six new demo activities: ACT-ODD_OBJECT-0001 (COG.CLS, basis `kind`), ACT-MATCH_OBJECT-0001 (VIS.MAS), ACT-SORT_FRUIT_ANIMAL-0001 and ACT-SORT_CLOTHES_HOME-0001 (COG.CLS), ACT-MEMORY_FRUIT-0001 (COG.MEM), ACT-EMOTION_FACE-0002 (SOC.EMR, four faces, D2). With the earlier ones: 13 activities, every MVP engine but ENG.SOUND_PICTURE (not built, BK-056) has at least two; 12 in the demo list. [Assumption – pending D6] groups, item names, levels and values are placeholders; every activity stays `draft`. Not done: audio (voices "later"), environmental sounds, specialist review, item names spoken. Follow-up found in the screenshots: ENG.ODD_ONE_OUT repeats one member item (three identical buses + cheese); with real objects three different members of the kind would train classification better → BK-116.
 - Depends on: BK-053, BK-026, BK-027, D6, D18, D25
 
 ### BK-062 – Content review and publish screen (W10)
@@ -964,7 +965,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Acceptance criteria:
   - [ ] Preset `ENG.EMOTION_FACES` on F1 (catalog #12); emotion set and style approved by the clinical owner
   - [ ] Candidate to swap into the MVP if the specialists choose it (catalog Q16) [Assumption – pending D6]
-- Progress (2026-12-19): `ENG.EMOTION_FACES` in packages/engines/choice, task mode `word_to_face` (user: "Parola → volto (Recommended)"): the emotion word (Arabic in the gender of the face, «سعيد / سعيدة») above `optionsCount` faces of the same character; error code `confused_with`, hint ladder as BK-055. Demo ACT-EMOTION_FACE-0001 (SOC.EMR, 6 questions, 3 faces) on the new CS-EMOTIONS-01 with the AR-030 faces (six emotions "6 emozioni" + "Calmo (Recommended)", boy and girl "Bambino e bambina", generated with Codex CLI, D73). In the validator's `ENGINES`. No instruction voice yet (voices "Later"). [Assumption – pending D6] emotion set, wording and values; other task modes (face → word, face → face, situation → face) later. Faces enlarged after the first screenshots (user: "Yes, bigger faces"): the picture fills 92% of the card. Open for the specialists: should the word also be spoken as a hint (audio label)? Follow-ups found in review: the result keeps errorType `confused_with` but not which emotion was chosen (`EmotionFacesPreset.chosenEmotion` exists, not yet stored: needs a result-event field); test helper `currentAnswer` does not know this play area; d71 "every demo activity passes the engine checks" only parses the JSON (BK-083's own test runs the real check).
+- Progress (2026-12-19): `ENG.EMOTION_FACES` in packages/engines/choice, task mode `word_to_face` (user: "Parola → volto (Recommended)"): the emotion word (Arabic in the gender of the face, «سعيد / سعيدة») above `optionsCount` faces of the same character; error code `confused_with`, hint ladder as BK-055. Demo ACT-EMOTION_FACE-0001 (SOC.EMR, 6 questions, 3 faces) on the new CS-EMOTIONS-01 with the AR-030 faces (six emotions "6 emozioni" + "Calmo (Recommended)", boy and girl "Bambino e bambina", generated with Codex CLI, D73). In the validator's `ENGINES`. No instruction voice yet (voices "Later"). [Assumption – pending D6] emotion set, wording and values; other task modes (face → word, face → face, situation → face) later. Faces enlarged after the first screenshots (user: "Yes, bigger faces"): the picture fills 92% of the card. Open for the specialists: should the word also be spoken as a hint (audio label)? Follow-ups found in review: the result keeps errorType `confused_with` but not which emotion was chosen (`EmotionFacesPreset.chosenEmotion` exists, not yet stored: needs a result-event field); test helper `currentAnswer` does not know this play area; d71 "every demo activity passes the engine checks" only parses the JSON (BK-083's own test runs the real check). Follow-ups done 2026-12-19 (PR binaa/bk-083-followups-bk-061-content): `errorDetail` in `trial_result` carries the emotion chosen; `currentAnswer` knows `EmotionFacesPlayArea`; the d71 test runs the engine checks of every bundled activity. Second activity ACT-EMOTION_FACE-0002 (four faces, D2) for BK-061.
 - Depends on: BK-055, D6
 
 ### BK-084 – Remaining presets on the Choice, Pairing and Slots families
@@ -1271,7 +1272,6 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Screenshots and animation frames approved by the user (2026-12-08)
 - Depends on: D62
 
-
 ### BK-109 – "Turn your phone" screen before Skill Building (A-ROTATE)
 - Phase: P2 · Batch: TBD · Status: Done – approved by the user 2026-12-08 after the phone test (interactive question, answer: "Approved") – look A chosen by the user 2026-12-08 (D63); voice Laomedeia (ar) and Puck (en), D64
 - Visual: yes
@@ -1337,7 +1337,6 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] flutter analyze and all tests pass; CI guards updated
 - Depends on: D60, BK-107
 
-
 ### BK-113 – Same style as the references in the whole app (D69)
 - Phase: P0 · Batch: TBD · Status: Awaiting visual approval (2026-12-09)
 - Visual: yes
@@ -1383,6 +1382,28 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Manifest complete (origin, licence, aiGenerated, audioOrigin, sha256 matches)
   - [ ] version incremented when an activity or content set changed compared with main
 - Depends on: BK-053, BK-061, D18
+
+### BK-116 – Odd one out with different members of a kind (real objects)
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a specialist, I want the members of an odd-one-out trial to be different items of the same kind (three vehicles + one food), so that the game trains classification and not only visual sameness.
+- Origin: BK-061 screenshots (2026-12-19): ACT-ODD_OBJECT-0001 shows three identical buses and a cheese, because ENG.ODD_ONE_OUT repeats one member item (right for the shapes).
+- Acceptance criteria:
+  - [ ] New engine parameter (e.g. `members: "same" | "distinct"`), default as today; in the validator's `ENGINES` in the same PR
+  - [ ] ACT-ODD_OBJECT-0001 uses distinct members; contract tests and goldens
+- Depends on: BK-055, BK-061, D6
+
+### BK-117 – Smaller content pictures in the app
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:3, type:chore, area:engine, scope:mvp
+- Story: As a family with a small phone, I want a smaller app, so that it installs and updates quickly.
+- Origin: BK-061 (2026-12-19): 60 content pictures at 1024 px PNG are about 50 MB; the cards show them at most about 300 px.
+- Acceptance criteria:
+  - [ ] Bundle pictures at 512 px (WebP or PNG), originals kept outside the app; asset budget of BK-115
+  - [ ] Goldens unchanged or regenerated on Linux
+- Depends on: BK-061, BK-115
 
 ### BK-118 – "New home results" window configurable per center (D78)
 - Phase: P4 · Batch: TBD · Status: To do

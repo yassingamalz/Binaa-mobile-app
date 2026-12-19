@@ -142,7 +142,7 @@ Every event carries: `eventId` (UUID, for de-duplication after offline sync), `e
 | Event | Extra fields | Brief section 9 metric |
 | --- | --- | --- |
 | `activity_started` | difficulty, developmental level, accessibility settings in use | Difficulty progression (start point) |
-| `trial_result` | `trialIndex`, `itemId`, `outcome` (`correct` · `incorrect` · `timed_out` · `modelled`), `attempts`, `responseTimeMs` (first response and final), `hintsUsed`, `highestHintLevel`, `assisted` (true if any hint or adult assist), `independent` (= not assisted), `chosenOptionId`, `errorType` (engine-specific code, section 4) | Correct and incorrect answers; response time; number of attempts; independent responses; responses requiring assistance; number of hints; error patterns |
+| `trial_result` | `trialIndex`, `itemId`, `outcome` (`correct` · `incorrect` · `timed_out` · `modelled`), `attempts`, `responseTimeMs` (first response and final), `hintsUsed`, `highestHintLevel`, `assisted` (true if any hint or adult assist), `independent` (= not assisted), `chosenOptionId`, `errorType` (engine-specific code, section 4), `errorDetail` (optional content detail of the last error, e.g. the emotion chosen for `confused_with`; added 2026-12-19, BK-083 follow-up) | Correct and incorrect answers; response time; number of attempts; independent responses; responses requiring assistance; number of hints; error patterns |
 | `hint_shown` | hint level, trigger (button · auto after errors · auto after idle) | Number of hints |
 | `adult_assist` | marked by a specialist/parent tap (optional "helped" button) [Suggestion] | Responses requiring assistance |
 | `difficulty_recommendation` | current values, recommended values, reason code, applied or not | Difficulty progression |

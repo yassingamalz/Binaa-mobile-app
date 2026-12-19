@@ -298,6 +298,8 @@ void main() {
     final wrong = preset.evaluate(t, other);
     expect(wrong.correct, isFalse);
     expect(wrong.errorType, 'confused_with');
+    expect(wrong.errorDetail, t.optionEmotions[other]);
+    expect(preset.evaluate(t, t.answerOptionId).errorDetail, isNull);
     expect(EmotionFacesPreset.confusedWith, 'confused_with');
     expect(EmotionFacesPreset.chosenEmotion(t, other), isNot(t.targetEmotion));
     expect(EmotionFacesPreset.chosenEmotion(t, 'nope'), isNull);

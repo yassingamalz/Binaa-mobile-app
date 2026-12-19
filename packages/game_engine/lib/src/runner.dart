@@ -90,6 +90,7 @@ class ActivityRunner extends ChangeNotifier {
   bool _autoHintPending = false;
   String? _wrongOptionId;
   String? _lastError;
+  String? _lastErrorDetail;
   DateTime? _startedAt;
   DateTime? _trialStart;
   DateTime? _pausedAt;
@@ -173,7 +174,10 @@ class ActivityRunner extends ChangeNotifier {
     } else {
       _wrongAttempts++;
       _wrongOptionId = optionId;
-      _lastError = response.errorType ?? _lastError;
+      if (response.errorType != null) {
+        _lastError = response.errorType;
+        _lastErrorDetail = response.errorDetail;
+      }
       if (_phase != RunnerPhase.modelling) {
         final model = config.attemptsBeforeModel;
         if (model != null && _wrongAttempts >= model) {
@@ -261,6 +265,7 @@ class ActivityRunner extends ChangeNotifier {
     _autoHintPending = false;
     _wrongOptionId = null;
     _lastError = null;
+    _lastErrorDetail = null;
     _firstResponseMs = null;
     _pausedInTrial = Duration.zero;
     _trialStart = clock.now();
@@ -317,6 +322,7 @@ class ActivityRunner extends ChangeNotifier {
       'independent': !assisted,
       'chosenOptionId': chosen,
       'errorType': _lastError,
+      'errorDetail': _lastErrorDetail,
     });
   }
 
