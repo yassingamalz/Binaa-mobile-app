@@ -729,3 +729,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision (2026-12-14, interactive question, word for word): "SQLCipher (Recommended)"
 - Date decided: 2026-12-14
 - Impact: BK-050 (app wiring of the outbox), BK-080
+
+### D73 – Generate image assets with Codex CLI (ChatGPT subscription), Claude as quality gate
+- Status: Decided
+- Question: Should Claude Code generate the image assets itself through Codex CLI with the user's ChatGPT Plus subscription (no paid API), instead of the user pasting the prompts in ChatGPT?
+- Options: A) Codex CLI run by Claude: Claude prepares the prompts, checks every file and redoes the ones that fail; the user approves the first image of each family  B) As before: the user generates the images in ChatGPT and delivers them
+- Claude recommendation [Suggestion]: A), with B) as fallback when Codex is not available (plan, login, usage limits). Tested on 2026-12-19 with AR-028 `apple_red.png`. Procedure: `design/asset-generation-codex.md`; lessons L29–L39.
+- User decision (2026-12-19, chat, word for word): "registra entrambi, fa il commit e il push e sistema anche il main, così procediamo con il resto."
+- Date decided: 2026-12-19
+- Impact: CLAUDE.md section 7, ASSET_REQUESTS.md from AR-028 on, `design/asset-generation-codex.md`, `tool/assets/codex_generate.ps1`, `tool/assets/check_asset.ps1`
