@@ -303,6 +303,9 @@ class EmotionFacesPlayArea extends StatelessWidget {
 
   final PlayAreaProps props;
 
+  /// Face picture size as a share of the card (inside the border).
+  static const double faceShare = 0.92;
+
   /// Height of the word chip as a share of the play area.
   static const double chipShare = 0.26;
 
@@ -375,7 +378,19 @@ class EmotionFacesPlayArea extends StatelessWidget {
       state: EmotionFacesPreset.cardState(props, option),
       semanticLabel: props.strings.text(item.labelKey),
       onTap: open ? () => props.onChoose(option.optionId) : null,
-      child: ItemPicture(item: item, size: size, assetRoot: props.assetRoot),
+      // The card keeps a 13% inner margin and the face pictures carry
+      // their own 10% padding (AR-030), so the face is drawn over the
+      // card's margin to read well on a phone (user 2026-12-19: "Yes,
+      // bigger faces").
+      child: OverflowBox(
+        maxWidth: size * faceShare,
+        maxHeight: size * faceShare,
+        child: ItemPicture(
+          item: item,
+          size: size * faceShare,
+          assetRoot: props.assetRoot,
+        ),
+      ),
     );
   }
 }
