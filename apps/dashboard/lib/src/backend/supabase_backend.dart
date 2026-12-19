@@ -17,7 +17,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'backend.dart';
 import 'models.dart';
 
-class SupabaseDashboardBackend implements DashboardBackend {
+part 'supabase_specialist.dart';
+
+class SupabaseDashboardBackend
+    with _SupabaseSpecialist
+    implements DashboardBackend {
   SupabaseDashboardBackend(this._client, {this.passwordResetRedirect});
 
   final SupabaseClient _client;
@@ -27,6 +31,13 @@ class SupabaseDashboardBackend implements DashboardBackend {
 
   StaffUser? _user;
 
+  @override
+  SupabaseClient get _db => _client;
+
+  @override
+  StaffUser? get _staffUser => _user;
+
+  @override
   String get _uid {
     final id = _client.auth.currentUser?.id;
     if (id == null) {
@@ -49,6 +60,7 @@ class SupabaseDashboardBackend implements DashboardBackend {
   String _nowIso() => DateTime.now().toUtc().toIso8601String();
 
   /// Runs [body] and maps backend errors to [BackendException].
+  @override
   Future<T> _call<T>(Future<T> Function() body) async {
     try {
       return await body();
@@ -78,6 +90,7 @@ class SupabaseDashboardBackend implements DashboardBackend {
     'BNI04' => BackendErrorKind.invitationEmailMismatch,
     'BNA01' => BackendErrorKind.cannotChangeSelf,
     'BNA02' || 'PGRST116' => BackendErrorKind.notFound,
+    '40001' => BackendErrorKind.conflict,
     '22023' || '22P02' || '23505' || '23514' => BackendErrorKind.invalidInput,
     _ => BackendErrorKind.unknown,
   };
@@ -409,6 +422,7 @@ class SupabaseDashboardBackend implements DashboardBackend {
     return _childById(id as String);
   });
 
+  @override
   Future<Map<String, String>> _names(Iterable<String> ids) async {
     if (ids.isEmpty) return {};
     final rows = _rows(
@@ -731,6 +745,7 @@ class SupabaseDashboardBackend implements DashboardBackend {
           'p_purpose_note': purpose.note,
         },
       ) as Map<String, dynamic>;
+      _adminClinical[childId] = data;
       entries = _rows(data['profile'])
           .where((e) => e['removed_at'] == null)
           .toList();

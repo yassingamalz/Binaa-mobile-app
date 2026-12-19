@@ -1201,4 +1201,829 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncNowAction => 'Send now';
+
+  @override
+  String get dashErrorConflict =>
+      'Someone else saved this plan after you opened it. Reload it to see the latest version, then edit again.';
+
+  @override
+  String get dashErrorPublishBlocked =>
+      'Cannot approve or publish: the version has machine-generated audio or incomplete asset notes.';
+
+  @override
+  String get dashErrorNotAssignable =>
+      'This activity cannot be assigned: it is not published or not suitable for this place.';
+
+  @override
+  String get dashActions => 'Actions';
+
+  @override
+  String get dashAddActivity => 'Add activity';
+
+  @override
+  String get dashAddAssessment => 'Add assessment';
+
+  @override
+  String get dashAddGoal => 'Add goal';
+
+  @override
+  String get dashAddObservation => 'Add observation';
+
+  @override
+  String get dashAiGenerated => 'AI-generated';
+
+  @override
+  String get dashAll => 'All';
+
+  @override
+  String get dashApply => 'Apply';
+
+  @override
+  String get dashApprove => 'Approve';
+
+  @override
+  String dashApprovedBy(String name, String date) {
+    return 'Approved by $name on $date';
+  }
+
+  @override
+  String get dashAssessmentSummary => 'Summary';
+
+  @override
+  String get dashAssessmentType => 'Assessment type';
+
+  @override
+  String get dashAssessmentsEmpty =>
+      'No assessments recorded. Work can go on without one.';
+
+  @override
+  String get dashAssessmentsNote =>
+      'Assessment records are for staff only and are not shown to parents.';
+
+  @override
+  String get dashAssign => 'Assign';
+
+  @override
+  String get dashAssignGoal => 'Goal';
+
+  @override
+  String get dashAssignTitle => 'Assign activity';
+
+  @override
+  String get dashAssignmentActive => 'Active';
+
+  @override
+  String get dashAssignmentEnded => 'Ended';
+
+  @override
+  String get dashAssignmentPaused => 'Paused';
+
+  @override
+  String get dashAssignmentReplaced => 'Replaced';
+
+  @override
+  String get dashAssignmentsEmpty => 'No activities assigned yet.';
+
+  @override
+  String get dashAssignmentsSection => 'Assigned activities';
+
+  @override
+  String get dashBackToPlan => 'Back to the plan';
+
+  @override
+  String get dashBackToProfile => 'Back to the profile';
+
+  @override
+  String get dashBlockerAssetNotes => 'Asset notes incomplete';
+
+  @override
+  String get dashBlockerTts => 'Contains machine-generated audio';
+
+  @override
+  String get dashBoy => 'Boy';
+
+  @override
+  String get dashChangeReason => 'Reason for the change';
+
+  @override
+  String get dashCheckFail => 'No';
+
+  @override
+  String get dashCheckNa => 'N/A';
+
+  @override
+  String get dashCheckPass => 'Yes';
+
+  @override
+  String get dashChecklist => 'Review checklist';
+
+  @override
+  String get dashChecklistA => 'A – Clinical';
+
+  @override
+  String get dashChecklistB => 'B – Language';
+
+  @override
+  String get dashChecklistC => 'C – Cultural';
+
+  @override
+  String get dashChecklistD => 'D – Accessibility';
+
+  @override
+  String get dashChecklistE => 'E – Low stimulation and sensory';
+
+  @override
+  String get dashChecklistF => 'F – No diagnosis language and safety';
+
+  @override
+  String get dashChecklistG => 'G – Rights, privacy and technical';
+
+  @override
+  String get dashChecklistH => 'H – AI-generated content';
+
+  @override
+  String get dashCloseGoal => 'Close goal';
+
+  @override
+  String get dashColChild => 'Child';
+
+  @override
+  String get dashColLastHome => 'Last home activity';
+
+  @override
+  String get dashColReady => 'To review';
+
+  @override
+  String get dashColThisWeek => 'This week';
+
+  @override
+  String get dashContentSubtitle =>
+      'Review, approve and publish activity versions';
+
+  @override
+  String get dashContentTitle => 'Content review';
+
+  @override
+  String get dashContextOther => 'Other';
+
+  @override
+  String get dashCreatePlan => 'Create plan';
+
+  @override
+  String get dashCriteriaHelp =>
+      'Fields start empty. Set the criteria or choose “not yet set”.';
+
+  @override
+  String get dashCriteriaMetric => 'Measure';
+
+  @override
+  String get dashCriteriaNotSet => 'Criteria not yet set';
+
+  @override
+  String get dashCriteriaSection => 'Mastery criteria';
+
+  @override
+  String get dashCriteriaSessions => 'Number of sessions';
+
+  @override
+  String dashCriteriaSummary(
+    String metric,
+    String threshold,
+    String sessions,
+    String contexts,
+  ) {
+    return '$metric $threshold% over $sessions sessions · $contexts';
+  }
+
+  @override
+  String get dashCriteriaThreshold => 'Required percentage %';
+
+  @override
+  String get dashDate => 'Date';
+
+  @override
+  String get dashDayFri => 'Fri';
+
+  @override
+  String get dashDayMon => 'Mon';
+
+  @override
+  String get dashDaySat => 'Sat';
+
+  @override
+  String get dashDaySun => 'Sun';
+
+  @override
+  String get dashDayThu => 'Thu';
+
+  @override
+  String get dashDayTue => 'Tue';
+
+  @override
+  String get dashDayWed => 'Wed';
+
+  @override
+  String get dashDifficulty => 'Difficulty';
+
+  @override
+  String dashDifficultyValue(String value) {
+    return 'Difficulty: $value';
+  }
+
+  @override
+  String get dashDismiss => 'Dismiss';
+
+  @override
+  String dashDistractorsValue(String count) {
+    return '$count distractors';
+  }
+
+  @override
+  String get dashEdit => 'Edit';
+
+  @override
+  String get dashEditAssignment => 'Edit assignment';
+
+  @override
+  String get dashEditGoal => 'Edit goal';
+
+  @override
+  String get dashFilterDomain => 'Domain';
+
+  @override
+  String get dashFilterEngine => 'Engine';
+
+  @override
+  String get dashFilterHome => 'Suitable for home';
+
+  @override
+  String get dashFilterLevel => 'Level';
+
+  @override
+  String get dashFilterLocale => 'Language';
+
+  @override
+  String get dashFilterSkill => 'Skill';
+
+  @override
+  String get dashFreePractice => 'Free practice';
+
+  @override
+  String get dashFreePracticeHelp =>
+      'The child picks from published activities in the chosen domains.';
+
+  @override
+  String get dashFreePracticeSwitch => 'Allow free practice';
+
+  @override
+  String get dashFrequency => 'Times per week and days';
+
+  @override
+  String get dashGirl => 'Girl';
+
+  @override
+  String get dashGoalActive => 'Active';
+
+  @override
+  String get dashGoalClinicalText => 'Goal text for staff';
+
+  @override
+  String get dashGoalClosed => 'Closed';
+
+  @override
+  String get dashGoalIncomplete =>
+      'Pick the skill, then complete the criteria or choose “not yet set”.';
+
+  @override
+  String get dashGoalReadyForReview => 'Criteria met – awaiting review';
+
+  @override
+  String get dashGoalsEmpty => 'No goals yet.';
+
+  @override
+  String get dashGoalsSection => 'Goals';
+
+  @override
+  String get dashGuidanceFrustrated => 'If the child gets upset';
+
+  @override
+  String get dashGuidanceHow => 'How to help';
+
+  @override
+  String get dashGuidanceHowLong => 'How long';
+
+  @override
+  String get dashGuidanceWhat => 'What it trains';
+
+  @override
+  String dashHintLevelsValue(String levels) {
+    return 'Hint levels: $levels';
+  }
+
+  @override
+  String get dashHintsOn => 'Hints on';
+
+  @override
+  String get dashHistory => 'History';
+
+  @override
+  String get dashHistoryCreated => 'Created';
+
+  @override
+  String get dashHistoryEdited => 'Edited';
+
+  @override
+  String get dashHistoryEmpty => 'No history yet.';
+
+  @override
+  String get dashHistoryEnded => 'Ended';
+
+  @override
+  String get dashHistoryLocked => 'Difficulty locked';
+
+  @override
+  String get dashHistoryPaused => 'Paused';
+
+  @override
+  String get dashHistoryReplaced => 'Replaced';
+
+  @override
+  String get dashHistoryResumed => 'Resumed';
+
+  @override
+  String get dashHistoryUnlocked => 'Difficulty unlocked';
+
+  @override
+  String get dashHomeChildren => 'My children';
+
+  @override
+  String get dashHomeSubtitle =>
+      'What needs your review and each child’s home activity';
+
+  @override
+  String dashHomeTitle(String name) {
+    return 'Hello $name';
+  }
+
+  @override
+  String get dashItemCriteriaMet => 'Criteria met';
+
+  @override
+  String dashItemCriteriaMetDetail(String skill) {
+    return 'The goal for $skill reached the set criteria';
+  }
+
+  @override
+  String get dashItemNewResults => 'New home results';
+
+  @override
+  String dashItemNewResultsDetail(String count) {
+    return '$count sessions since the last review';
+  }
+
+  @override
+  String get dashItemUnsynced => 'Device not synced for a while';
+
+  @override
+  String dashItemUnsyncedDetail(String date) {
+    return 'Last sync: $date';
+  }
+
+  @override
+  String get dashKeepGoal => 'Keep goal';
+
+  @override
+  String get dashLess => 'Fewer';
+
+  @override
+  String dashLibraryForChild(String name) {
+    return 'Activity library – $name';
+  }
+
+  @override
+  String get dashLibraryReplacing =>
+      'Pick the activity that replaces the current one';
+
+  @override
+  String get dashLibrarySubtitle =>
+      'Published activities, with a preview that records nothing';
+
+  @override
+  String get dashLibraryTitle => 'Activity library';
+
+  @override
+  String get dashLocaleWarning => 'Not available in the child’s language';
+
+  @override
+  String get dashLockDifficulty => 'Lock difficulty';
+
+  @override
+  String get dashLocked => 'Locked';
+
+  @override
+  String get dashMakePrivate => 'Make staff-only';
+
+  @override
+  String get dashMakeReleasable => 'Make shareable';
+
+  @override
+  String get dashMarkReviewed => 'Mark reviewed';
+
+  @override
+  String dashMarkReviewedTitle(String name) {
+    return 'Review results of $name';
+  }
+
+  @override
+  String get dashMarkedReviewed => 'Review recorded.';
+
+  @override
+  String get dashMenuContent => 'Content review';
+
+  @override
+  String get dashMenuHome => 'Home';
+
+  @override
+  String get dashMenuLibrary => 'Activity library';
+
+  @override
+  String get dashMetricIndependent => 'Accuracy without help';
+
+  @override
+  String get dashMetricSessions => 'Completed sessions';
+
+  @override
+  String get dashMetricWithHints => 'Accuracy with help';
+
+  @override
+  String get dashModeFixed => 'Fixed';
+
+  @override
+  String get dashMore => 'More';
+
+  @override
+  String dashNewerVersion(String version) {
+    return 'Newer version available: $version';
+  }
+
+  @override
+  String get dashObservationBody => 'Observation';
+
+  @override
+  String get dashObservationsEmpty => 'No observations yet.';
+
+  @override
+  String get dashObservationsNote =>
+      'Staff-only observations are never shown to parents. Shareable ones appear only after you share them.';
+
+  @override
+  String get dashOpenPlan => 'Open plan';
+
+  @override
+  String get dashOverrides => 'Settings for this child';
+
+  @override
+  String get dashParentGuidance => 'Guidance for parents';
+
+  @override
+  String get dashParentTextAr => 'Text for parents in Arabic';
+
+  @override
+  String get dashParentTextEn => 'Text for parents in English';
+
+  @override
+  String dashParentTextValue(String text) {
+    return 'For parents: $text';
+  }
+
+  @override
+  String get dashPause => 'Pause';
+
+  @override
+  String dashPendingDecision(String id) {
+    return 'Pending decision $id';
+  }
+
+  @override
+  String dashPerWeek(String count) {
+    return '$count times a week';
+  }
+
+  @override
+  String get dashPlace => 'Place';
+
+  @override
+  String get dashPlaceBoth => 'Center and home';
+
+  @override
+  String get dashPlaceCenter => 'Center';
+
+  @override
+  String get dashPlaceHome => 'Home';
+
+  @override
+  String get dashPlanConflict =>
+      'Your changes were not saved: someone else saved the plan after you opened it. Nothing was overwritten.';
+
+  @override
+  String get dashPlanEmpty => 'This child has no plan yet.';
+
+  @override
+  String dashPlanSavedVersion(String version) {
+    return 'Version $version saved.';
+  }
+
+  @override
+  String get dashPlanSection => 'Plan';
+
+  @override
+  String dashPlanSubtitle(String status, String version) {
+    return '$status · version $version';
+  }
+
+  @override
+  String dashPlanTitle(String name) {
+    return 'Individual plan – $name';
+  }
+
+  @override
+  String get dashPreview => 'Preview';
+
+  @override
+  String get dashPreviewCorrect => 'Correct – next';
+
+  @override
+  String get dashPreviewEnded => 'Preview finished.';
+
+  @override
+  String get dashPreviewHint => 'Hint';
+
+  @override
+  String get dashPreviewNotRecorded =>
+      'Preview: nothing is recorded for any child';
+
+  @override
+  String dashPreviewProgress(String current, String total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String get dashPreviewRestart => 'Restart';
+
+  @override
+  String dashPreviewTitle(String title) {
+    return 'Preview: $title';
+  }
+
+  @override
+  String get dashPreviewTryAgain => 'Try again – continue';
+
+  @override
+  String get dashPreviewUnavailable =>
+      'Preview is not available for this activity in this dashboard version.';
+
+  @override
+  String get dashPublish => 'Publish';
+
+  @override
+  String get dashPublishBody =>
+      'Once published, this version can be assigned to children.';
+
+  @override
+  String get dashQuestionCount => 'Number of questions';
+
+  @override
+  String dashQuestionsValue(String count) {
+    return '$count questions';
+  }
+
+  @override
+  String get dashReadOnlyVersion => 'Earlier version, read-only.';
+
+  @override
+  String get dashReadyForReview => 'Ready for review';
+
+  @override
+  String get dashRefresh => 'Refresh';
+
+  @override
+  String get dashReleaseActive => 'Visible to parents';
+
+  @override
+  String get dashReleaseConfirm => 'Share with parents';
+
+  @override
+  String get dashReleaseGoalProgress => 'Goal progress';
+
+  @override
+  String get dashReleaseHelp =>
+      'Parents see this text as you write it. Do not use diagnostic language.';
+
+  @override
+  String get dashReleaseKind => 'Type';
+
+  @override
+  String get dashReleaseObservation => 'Observation';
+
+  @override
+  String get dashReleaseRecommendation => 'Home recommendation';
+
+  @override
+  String get dashReleaseRevoked => 'Withdrawn';
+
+  @override
+  String get dashReleaseSkillSummary => 'Skill summary';
+
+  @override
+  String get dashReleaseToParents => 'Share with parents';
+
+  @override
+  String get dashReleased => 'Shared';
+
+  @override
+  String get dashReleasedDone => 'Shared with parents.';
+
+  @override
+  String get dashReleasesEmpty => 'Nothing has been shared with parents yet.';
+
+  @override
+  String get dashReleasesNote =>
+      'Parents see only what you share here. You can withdraw any share.';
+
+  @override
+  String get dashReloadPlan => 'Reload plan';
+
+  @override
+  String get dashReplace => 'Replace';
+
+  @override
+  String get dashRequestChanges => 'Request changes';
+
+  @override
+  String get dashResume => 'Resume';
+
+  @override
+  String get dashRetire => 'Retire';
+
+  @override
+  String get dashRetireBody =>
+      'This version will no longer be assigned. Current assignments stay as they are.';
+
+  @override
+  String get dashReviewApproved => 'Approved';
+
+  @override
+  String get dashReviewChangesRequested => 'Changes requested';
+
+  @override
+  String get dashReviewComment => 'Review comment';
+
+  @override
+  String get dashReviewDate => 'Review date';
+
+  @override
+  String get dashReviewDraft => 'Draft';
+
+  @override
+  String get dashReviewInReview => 'In review';
+
+  @override
+  String get dashReviewListEmpty => 'Nothing to review right now.';
+
+  @override
+  String get dashReviewNoteOptional => 'Note (optional)';
+
+  @override
+  String dashReviewOf(String title, String version) {
+    return 'Review: $title – version $version';
+  }
+
+  @override
+  String get dashReviewPublished => 'Published';
+
+  @override
+  String get dashReviewRetired => 'Retired';
+
+  @override
+  String get dashRevoke => 'Withdraw';
+
+  @override
+  String get dashRevokeBody => 'Parents will no longer see this.';
+
+  @override
+  String get dashSaveVersion => 'Save as new version';
+
+  @override
+  String get dashSavedNextSync =>
+      'Saved. It reaches the child’s device at the next sync.';
+
+  @override
+  String get dashSeconds => 'Seconds';
+
+  @override
+  String dashSkillOnly(String skill) {
+    return 'Skill only: $skill';
+  }
+
+  @override
+  String get dashSkillOptional => 'Skill (optional)';
+
+  @override
+  String get dashStaffOnly => 'Staff only';
+
+  @override
+  String dashSuggestionCriteriaMet(String skill) {
+    return 'The goal for $skill may be ready for review';
+  }
+
+  @override
+  String dashSuggestionManyAssisted(String skill) {
+    return 'Many assisted trials in $skill: adjusting the level may help';
+  }
+
+  @override
+  String dashSuggestionNoHomeActivity(String days) {
+    return 'No home activity for $days days';
+  }
+
+  @override
+  String get dashSuggestionsEmpty => 'No suggestions right now.';
+
+  @override
+  String get dashSuggestionsNote =>
+      'Suggestions computed from the data, for staff only. They do not diagnose and are never shown to parents.';
+
+  @override
+  String get dashSuitableForHome => 'Suitable for home';
+
+  @override
+  String get dashSyncNote =>
+      'Changes reach the child’s device at the next sync.';
+
+  @override
+  String get dashTabAssessments => 'Assessments';
+
+  @override
+  String get dashTabObservations => 'Observations';
+
+  @override
+  String get dashTabReleases => 'Shared with parents';
+
+  @override
+  String get dashTabSuggestions => 'Suggestions';
+
+  @override
+  String get dashTargetLevel => 'Target level';
+
+  @override
+  String dashTargetLevelValue(String level) {
+    return 'Target: $level';
+  }
+
+  @override
+  String get dashTimeLimit => 'Time limit';
+
+  @override
+  String get dashTimeLimitOff => 'No time limit';
+
+  @override
+  String dashTimeLimitValue(String seconds) {
+    return '$seconds seconds';
+  }
+
+  @override
+  String dashVersionTitle(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get dashVersionsEmpty => 'No saved versions yet.';
+
+  @override
+  String get dashVersionsSection => 'Plan versions';
+
+  @override
+  String get dashVisibilityPrivate => 'Staff-only';
+
+  @override
+  String get dashVisibilityPrivateHelp => 'Never shown to parents.';
+
+  @override
+  String get dashVisibilityReleasable => 'Shareable';
+
+  @override
+  String get dashVisibilityReleasableHelp =>
+      'Shown to parents only after you share it.';
+
+  @override
+  String dashWeekProgress(String done, String planned) {
+    return '$done of $planned';
+  }
+
+  @override
+  String get dashEndActivity => 'End activity';
+
+  @override
+  String get dashEndActivityBody =>
+      'The child will no longer see this activity after the next sync. Earlier results are kept.';
 }

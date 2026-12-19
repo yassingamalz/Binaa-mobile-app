@@ -2135,6 +2135,1481 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أرسل الآن'**
   String get syncNowAction;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): error: concurrent save refused (FR-PL-07)
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ شخص آخر هذه الخطة بعد أن فتحتها. أعد تحميلها لترى آخر نسخة، ثم عدّل من جديد.'**
+  String get dashErrorConflict;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): error: publish blocked (docs/18 §2.1)
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن الاعتماد أو النشر: النسخة فيها صوت مولّد آلياً أو ملاحظات صور ناقصة.'**
+  String get dashErrorPublishBlocked;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): error: activity not assignable (FR-AS-01)
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن إسناد هذا النشاط: هو غير منشور أو غير مناسب لهذا المكان.'**
+  String get dashErrorNotAssignable;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): menu tooltip
+  ///
+  /// In ar, this message translates to:
+  /// **'إجراءات'**
+  String get dashActions;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 button to the library
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة نشاط'**
+  String get dashAddActivity;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 assessments
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة تقييم'**
+  String get dashAddAssessment;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 goals
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة هدف'**
+  String get dashAddGoal;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observations
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة ملاحظة'**
+  String get dashAddObservation;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 badge
+  ///
+  /// In ar, this message translates to:
+  /// **'مولّد بالذكاء الاصطناعي'**
+  String get dashAiGenerated;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): filter: no filter
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get dashAll;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): dialog apply button
+  ///
+  /// In ar, this message translates to:
+  /// **'تطبيق'**
+  String get dashApply;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 reviewer approve
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتماد'**
+  String get dashApprove;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 approval line
+  ///
+  /// In ar, this message translates to:
+  /// **'اعتمده {name} في {date}'**
+  String dashApprovedBy(String name, String date);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 assessment summary field
+  ///
+  /// In ar, this message translates to:
+  /// **'الملخص'**
+  String get dashAssessmentSummary;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 assessment type field
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع التقييم'**
+  String get dashAssessmentType;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 empty state (D19)
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تقييمات مسجّلة. يمكن العمل بدون تقييم.'**
+  String get dashAssessmentsEmpty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 assessments note
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات التقييم للفريق فقط ولا تظهر للأهل.'**
+  String get dashAssessmentsNote;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 assign button
+  ///
+  /// In ar, this message translates to:
+  /// **'إسناد'**
+  String get dashAssign;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 goal field
+  ///
+  /// In ar, this message translates to:
+  /// **'الهدف'**
+  String get dashAssignGoal;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 title
+  ///
+  /// In ar, this message translates to:
+  /// **'إسناد نشاط'**
+  String get dashAssignTitle;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment status
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get dashAssignmentActive;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment status
+  ///
+  /// In ar, this message translates to:
+  /// **'منتهٍ'**
+  String get dashAssignmentEnded;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment status
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوف مؤقتاً'**
+  String get dashAssignmentPaused;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment status
+  ///
+  /// In ar, this message translates to:
+  /// **'مستبدَل'**
+  String get dashAssignmentReplaced;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 assignments empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أنشطة مسندة بعد.'**
+  String get dashAssignmentsEmpty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 section
+  ///
+  /// In ar, this message translates to:
+  /// **'الأنشطة المسندة'**
+  String get dashAssignmentsSection;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 back
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى الخطة'**
+  String get dashBackToPlan;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 back
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى الملف'**
+  String get dashBackToProfile;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 blocker
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات الصور ناقصة'**
+  String get dashBlockerAssetNotes;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 blocker
+  ///
+  /// In ar, this message translates to:
+  /// **'فيها صوت مولّد آلياً'**
+  String get dashBlockerTts;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview addressee
+  ///
+  /// In ar, this message translates to:
+  /// **'ولد'**
+  String get dashBoy;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 version reason
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب التغيير'**
+  String get dashChangeReason;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist result
+  ///
+  /// In ar, this message translates to:
+  /// **'لا'**
+  String get dashCheckFail;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist result
+  ///
+  /// In ar, this message translates to:
+  /// **'لا ينطبق'**
+  String get dashCheckNa;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist result
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم'**
+  String get dashCheckPass;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 checklist title
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة المراجعة'**
+  String get dashChecklist;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section A (docs/18 §4)
+  ///
+  /// In ar, this message translates to:
+  /// **'أ – المحتوى العلاجي'**
+  String get dashChecklistA;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section B
+  ///
+  /// In ar, this message translates to:
+  /// **'ب – اللغة'**
+  String get dashChecklistB;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section C
+  ///
+  /// In ar, this message translates to:
+  /// **'ج – الملاءمة الثقافية'**
+  String get dashChecklistC;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section D
+  ///
+  /// In ar, this message translates to:
+  /// **'د – سهولة الاستخدام'**
+  String get dashChecklistD;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section E
+  ///
+  /// In ar, this message translates to:
+  /// **'هـ – الهدوء الحسي'**
+  String get dashChecklistE;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section F
+  ///
+  /// In ar, this message translates to:
+  /// **'و – لغة غير تشخيصية وسلامة'**
+  String get dashChecklistF;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section G
+  ///
+  /// In ar, this message translates to:
+  /// **'ز – الحقوق والخصوصية والجانب التقني'**
+  String get dashChecklistG;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): checklist section H
+  ///
+  /// In ar, this message translates to:
+  /// **'ح – محتوى مولّد بالذكاء الاصطناعي'**
+  String get dashChecklistH;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 goal action
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق الهدف'**
+  String get dashCloseGoal;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 column
+  ///
+  /// In ar, this message translates to:
+  /// **'الطفل'**
+  String get dashColChild;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 column
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر نشاط في البيت'**
+  String get dashColLastHome;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 column
+  ///
+  /// In ar, this message translates to:
+  /// **'للمراجعة'**
+  String get dashColReady;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 column
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الأسبوع'**
+  String get dashColThisWeek;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 subtitle
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة نسخ الأنشطة واعتمادها ونشرها'**
+  String get dashContentSubtitle;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 title
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة المحتوى'**
+  String get dashContentTitle;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation context
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان آخر'**
+  String get dashContextOther;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 create plan
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء خطة'**
+  String get dashCreatePlan;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria help (NFR-CONT-06)
+  ///
+  /// In ar, this message translates to:
+  /// **'الحقول فارغة في البداية. حدّد المعيار أو اختر «لم يُحدَّد بعد».'**
+  String get dashCriteriaHelp;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria metric
+  ///
+  /// In ar, this message translates to:
+  /// **'المقياس'**
+  String get dashCriteriaMetric;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria not set
+  ///
+  /// In ar, this message translates to:
+  /// **'المعيار لم يُحدَّد بعد'**
+  String get dashCriteriaNotSet;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria section
+  ///
+  /// In ar, this message translates to:
+  /// **'معيار تحقيق الهدف'**
+  String get dashCriteriaSection;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria sessions
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الجلسات'**
+  String get dashCriteriaSessions;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria summary
+  ///
+  /// In ar, this message translates to:
+  /// **'{metric} {threshold}٪ في {sessions} جلسات · {contexts}'**
+  String dashCriteriaSummary(
+    String metric,
+    String threshold,
+    String sessions,
+    String contexts,
+  );
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria threshold
+  ///
+  /// In ar, this message translates to:
+  /// **'النسبة المطلوبة ٪'**
+  String get dashCriteriaThreshold;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): date field
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get dashDate;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday
+  ///
+  /// In ar, this message translates to:
+  /// **'الجمعة'**
+  String get dashDayFri;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday
+  ///
+  /// In ar, this message translates to:
+  /// **'الاثنين'**
+  String get dashDayMon;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday
+  ///
+  /// In ar, this message translates to:
+  /// **'السبت'**
+  String get dashDaySat;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday
+  ///
+  /// In ar, this message translates to:
+  /// **'الأحد'**
+  String get dashDaySun;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday
+  ///
+  /// In ar, this message translates to:
+  /// **'الخميس'**
+  String get dashDayThu;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday
+  ///
+  /// In ar, this message translates to:
+  /// **'الثلاثاء'**
+  String get dashDayTue;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekday
+  ///
+  /// In ar, this message translates to:
+  /// **'الأربعاء'**
+  String get dashDayWed;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 difficulty
+  ///
+  /// In ar, this message translates to:
+  /// **'مستوى الصعوبة'**
+  String get dashDifficulty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): difficulty label
+  ///
+  /// In ar, this message translates to:
+  /// **'الصعوبة: {value}'**
+  String dashDifficultyValue(String value);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 suggestion dismiss
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء'**
+  String get dashDismiss;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 distractors
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} خيارات مشتتة'**
+  String dashDistractorsValue(String count);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): edit action
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get dashEdit;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 edit
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الإسناد'**
+  String get dashEditAssignment;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 edit goal
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الهدف'**
+  String get dashEditGoal;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter
+  ///
+  /// In ar, this message translates to:
+  /// **'المجال'**
+  String get dashFilterDomain;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع اللعبة'**
+  String get dashFilterEngine;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسب للبيت'**
+  String get dashFilterHome;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى'**
+  String get dashFilterLevel;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة'**
+  String get dashFilterLocale;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 filter
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارة'**
+  String get dashFilterSkill;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 free practice
+  ///
+  /// In ar, this message translates to:
+  /// **'اللعب الحر'**
+  String get dashFreePractice;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 free practice help
+  ///
+  /// In ar, this message translates to:
+  /// **'يختار الطفل من الأنشطة المنشورة في المجالات المحددة.'**
+  String get dashFreePracticeHelp;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 free practice switch
+  ///
+  /// In ar, this message translates to:
+  /// **'السماح باللعب الحر'**
+  String get dashFreePracticeSwitch;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 frequency
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد المرات في الأسبوع والأيام'**
+  String get dashFrequency;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview addressee
+  ///
+  /// In ar, this message translates to:
+  /// **'بنت'**
+  String get dashGirl;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): goal status
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get dashGoalActive;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 clinical text
+  ///
+  /// In ar, this message translates to:
+  /// **'نص الهدف للفريق'**
+  String get dashGoalClinicalText;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): goal status
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلق'**
+  String get dashGoalClosed;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 goal incomplete
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المهارة، ثم أكمل المعيار أو اختر «لم يُحدَّد بعد».'**
+  String get dashGoalIncomplete;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): goal status
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقق المعيار – بانتظار المراجعة'**
+  String get dashGoalReadyForReview;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 goals empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أهداف بعد.'**
+  String get dashGoalsEmpty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 section
+  ///
+  /// In ar, this message translates to:
+  /// **'الأهداف'**
+  String get dashGoalsSection;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 guidance
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا انزعج الطفل'**
+  String get dashGuidanceFrustrated;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 guidance
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تساعد'**
+  String get dashGuidanceHow;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 guidance
+  ///
+  /// In ar, this message translates to:
+  /// **'كم من الوقت'**
+  String get dashGuidanceHowLong;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 guidance
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا يدرّب هذا النشاط'**
+  String get dashGuidanceWhat;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 hint levels
+  ///
+  /// In ar, this message translates to:
+  /// **'مستويات المساعدة: {levels}'**
+  String dashHintLevelsValue(String levels);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 override
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعدة مفعّلة'**
+  String get dashHintsOn;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): history title
+  ///
+  /// In ar, this message translates to:
+  /// **'السجل'**
+  String get dashHistory;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنشئ'**
+  String get dashHistoryCreated;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history
+  ///
+  /// In ar, this message translates to:
+  /// **'عُدّل'**
+  String get dashHistoryEdited;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): history empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد سجل بعد.'**
+  String get dashHistoryEmpty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history
+  ///
+  /// In ar, this message translates to:
+  /// **'أُنهي'**
+  String get dashHistoryEnded;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history
+  ///
+  /// In ar, this message translates to:
+  /// **'ثُبّتت الصعوبة'**
+  String get dashHistoryLocked;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history
+  ///
+  /// In ar, this message translates to:
+  /// **'أُوقف مؤقتاً'**
+  String get dashHistoryPaused;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history
+  ///
+  /// In ar, this message translates to:
+  /// **'استُبدل'**
+  String get dashHistoryReplaced;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history
+  ///
+  /// In ar, this message translates to:
+  /// **'استُؤنف'**
+  String get dashHistoryResumed;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history
+  ///
+  /// In ar, this message translates to:
+  /// **'أُلغي تثبيت الصعوبة'**
+  String get dashHistoryUnlocked;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 section
+  ///
+  /// In ar, this message translates to:
+  /// **'أطفالي'**
+  String get dashHomeChildren;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 subtitle
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يحتاج إلى مراجعتك ونشاط البيت لكل طفل'**
+  String get dashHomeSubtitle;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 title
+  ///
+  /// In ar, this message translates to:
+  /// **'مرحباً {name}'**
+  String dashHomeTitle(String name);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item kind
+  ///
+  /// In ar, this message translates to:
+  /// **'تحقق المعيار'**
+  String get dashItemCriteriaMet;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item detail
+  ///
+  /// In ar, this message translates to:
+  /// **'هدف المهارة {skill} بلغ المعيار المحدد'**
+  String dashItemCriteriaMetDetail(String skill);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item kind
+  ///
+  /// In ar, this message translates to:
+  /// **'نتائج جديدة من البيت'**
+  String get dashItemNewResults;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item detail
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} جلسات منذ آخر مراجعة'**
+  String dashItemNewResultsDetail(String count);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item kind
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتزامن الجهاز منذ مدة'**
+  String get dashItemUnsynced;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item detail
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر مزامنة: {date}'**
+  String dashItemUnsyncedDetail(String date);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 goal action
+  ///
+  /// In ar, this message translates to:
+  /// **'إبقاء الهدف'**
+  String get dashKeepGoal;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 frequency minus
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل'**
+  String get dashLess;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 title for a child
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة الأنشطة – {name}'**
+  String dashLibraryForChild(String name);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 replacing subtitle
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر النشاط الذي يحل محل النشاط الحالي'**
+  String get dashLibraryReplacing;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 subtitle
+  ///
+  /// In ar, this message translates to:
+  /// **'الأنشطة المنشورة، مع المعاينة بدون تسجيل أي نتائج'**
+  String get dashLibrarySubtitle;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 title
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة الأنشطة'**
+  String get dashLibraryTitle;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05/W06 locale warning (FR-AS-07)
+  ///
+  /// In ar, this message translates to:
+  /// **'غير متوفر بلغة الطفل'**
+  String get dashLocaleWarning;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 lock
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت الصعوبة'**
+  String get dashLockDifficulty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 locked difficulty
+  ///
+  /// In ar, this message translates to:
+  /// **'مثبّتة'**
+  String get dashLocked;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observation
+  ///
+  /// In ar, this message translates to:
+  /// **'جعلها خاصة بالفريق'**
+  String get dashMakePrivate;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observation
+  ///
+  /// In ar, this message translates to:
+  /// **'جعلها قابلة للمشاركة'**
+  String get dashMakeReleasable;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 action
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت المراجعة'**
+  String get dashMarkReviewed;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 review dialog
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة نتائج {name}'**
+  String dashMarkReviewedTitle(String name);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 snackbar
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجّلت المراجعة.'**
+  String get dashMarkedReviewed;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): menu
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة المحتوى'**
+  String get dashMenuContent;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): menu
+  ///
+  /// In ar, this message translates to:
+  /// **'الرئيسية'**
+  String get dashMenuHome;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): menu
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة الأنشطة'**
+  String get dashMenuLibrary;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): criteria metric
+  ///
+  /// In ar, this message translates to:
+  /// **'دقة بدون مساعدة'**
+  String get dashMetricIndependent;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): criteria metric
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات مكتملة'**
+  String get dashMetricSessions;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): criteria metric
+  ///
+  /// In ar, this message translates to:
+  /// **'دقة مع المساعدة'**
+  String get dashMetricWithHints;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 difficulty mode
+  ///
+  /// In ar, this message translates to:
+  /// **'ثابت'**
+  String get dashModeFixed;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 frequency plus
+  ///
+  /// In ar, this message translates to:
+  /// **'أكثر'**
+  String get dashMore;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 newer version marker (FR-AS-10)
+  ///
+  /// In ar, this message translates to:
+  /// **'تتوفر نسخة أحدث: {version}'**
+  String dashNewerVersion(String version);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observation text
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحظة'**
+  String get dashObservationBody;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد ملاحظات بعد.'**
+  String get dashObservationsEmpty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observations note
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحظات الخاصة لا تظهر للأهل أبداً. القابلة للمشاركة تظهر فقط بعد أن تشاركها.'**
+  String get dashObservationsNote;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): open W04
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الخطة'**
+  String get dashOpenPlan;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 overrides
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات خاصة بالطفل'**
+  String get dashOverrides;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 guidance
+  ///
+  /// In ar, this message translates to:
+  /// **'إرشاد للأهل'**
+  String get dashParentGuidance;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): parent text ar
+  ///
+  /// In ar, this message translates to:
+  /// **'النص للأهل بالعربية'**
+  String get dashParentTextAr;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): parent text en
+  ///
+  /// In ar, this message translates to:
+  /// **'النص للأهل بالإنجليزية'**
+  String get dashParentTextEn;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 parent text
+  ///
+  /// In ar, this message translates to:
+  /// **'للأهل: {text}'**
+  String dashParentTextValue(String text);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment action
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف مؤقت'**
+  String get dashPause;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): pending decision note
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار القرار {id}'**
+  String dashPendingDecision(String id);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): frequency
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} مرات في الأسبوع'**
+  String dashPerWeek(String count);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 place
+  ///
+  /// In ar, this message translates to:
+  /// **'المكان'**
+  String get dashPlace;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): place
+  ///
+  /// In ar, this message translates to:
+  /// **'المركز والبيت'**
+  String get dashPlaceBoth;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): place
+  ///
+  /// In ar, this message translates to:
+  /// **'المركز'**
+  String get dashPlaceCenter;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): place
+  ///
+  /// In ar, this message translates to:
+  /// **'البيت'**
+  String get dashPlaceHome;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 conflict banner
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُحفظ تعديلاتك: حفظ شخص آخر الخطة بعد أن فتحتها. لم يُكتب فوق أي شيء.'**
+  String get dashPlanConflict;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خطة لهذا الطفل بعد.'**
+  String get dashPlanEmpty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 saved
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظت النسخة {version}.'**
+  String dashPlanSavedVersion(String version);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 section
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطة'**
+  String get dashPlanSection;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 subtitle
+  ///
+  /// In ar, this message translates to:
+  /// **'{status} · النسخة {version}'**
+  String dashPlanSubtitle(String status, String version);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 title
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطة الفردية – {name}'**
+  String dashPlanTitle(String name);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 preview
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة'**
+  String get dashPreview;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview feedback
+  ///
+  /// In ar, this message translates to:
+  /// **'صحيح – التالي'**
+  String get dashPreviewCorrect;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview end
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت المعاينة.'**
+  String get dashPreviewEnded;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview hint
+  ///
+  /// In ar, this message translates to:
+  /// **'مساعدة'**
+  String get dashPreviewHint;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview banner (FR-LIB-05)
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة: لا يُسجَّل أي شيء لأي طفل'**
+  String get dashPreviewNotRecorded;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview progress
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال {current} من {total}'**
+  String dashPreviewProgress(String current, String total);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview restart
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة'**
+  String get dashPreviewRestart;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview title
+  ///
+  /// In ar, this message translates to:
+  /// **'معاينة: {title}'**
+  String dashPreviewTitle(String title);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview feedback
+  ///
+  /// In ar, this message translates to:
+  /// **'حاول مرة أخرى – متابعة'**
+  String get dashPreviewTryAgain;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview unavailable
+  ///
+  /// In ar, this message translates to:
+  /// **'المعاينة غير متوفرة لهذا النشاط في هذه النسخة من لوحة التحكم.'**
+  String get dashPreviewUnavailable;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 publish
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر'**
+  String get dashPublish;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 publish confirm
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد النشر يمكن إسناد هذه النسخة للأطفال.'**
+  String get dashPublishBody;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 question count
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الأسئلة'**
+  String get dashQuestionCount;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 questions
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} أسئلة'**
+  String dashQuestionsValue(String count);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 version viewer
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة سابقة للقراءة فقط.'**
+  String get dashReadOnlyVersion;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 section
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز للمراجعة'**
+  String get dashReadyForReview;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): refresh
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث'**
+  String get dashRefresh;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release state
+  ///
+  /// In ar, this message translates to:
+  /// **'ظاهر للأهل'**
+  String get dashReleaseActive;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release confirm
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة مع الأهل'**
+  String get dashReleaseConfirm;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release kind
+  ///
+  /// In ar, this message translates to:
+  /// **'تقدم في هدف'**
+  String get dashReleaseGoalProgress;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release help
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر هذا النص للأهل كما تكتبه. لا تستخدم لغة تشخيصية.'**
+  String get dashReleaseHelp;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release kind field
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get dashReleaseKind;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release kind
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة'**
+  String get dashReleaseObservation;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release kind
+  ///
+  /// In ar, this message translates to:
+  /// **'توصية للبيت'**
+  String get dashReleaseRecommendation;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release state
+  ///
+  /// In ar, this message translates to:
+  /// **'سُحبت'**
+  String get dashReleaseRevoked;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release kind
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص مهارة'**
+  String get dashReleaseSkillSummary;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release action
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة مع الأهل'**
+  String get dashReleaseToParents;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation released badge
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت مشاركتها'**
+  String get dashReleased;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release snackbar
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت المشاركة مع الأهل.'**
+  String get dashReleasedDone;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 releases empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُشارك أي معلومات مع الأهل بعد.'**
+  String get dashReleasesEmpty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 releases note
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يرى الأهل إلا ما تشاركه هنا. يمكنك سحب أي مشاركة.'**
+  String get dashReleasesNote;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 conflict reload
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة تحميل الخطة'**
+  String get dashReloadPlan;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment action
+  ///
+  /// In ar, this message translates to:
+  /// **'استبدال'**
+  String get dashReplace;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 action
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب تعديلات'**
+  String get dashRequestChanges;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment action
+  ///
+  /// In ar, this message translates to:
+  /// **'استئناف'**
+  String get dashResume;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 retire
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف النشر'**
+  String get dashRetire;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 retire confirm
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تُسند هذه النسخة بعد الآن. الإسنادات الحالية تبقى كما هي.'**
+  String get dashRetireBody;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status
+  ///
+  /// In ar, this message translates to:
+  /// **'معتمد'**
+  String get dashReviewApproved;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status
+  ///
+  /// In ar, this message translates to:
+  /// **'مطلوب تعديلات'**
+  String get dashReviewChangesRequested;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 comment
+  ///
+  /// In ar, this message translates to:
+  /// **'تعليق المراجعة'**
+  String get dashReviewComment;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 review date
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ المراجعة'**
+  String get dashReviewDate;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get dashReviewDraft;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد المراجعة'**
+  String get dashReviewInReview;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد شيء للمراجعة الآن.'**
+  String get dashReviewListEmpty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 review note
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة (اختيارية)'**
+  String get dashReviewNoteOptional;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة: {title} – النسخة {version}'**
+  String dashReviewOf(String title, String version);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get dashReviewPublished;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): review status
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوف'**
+  String get dashReviewRetired;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release revoke
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب المشاركة'**
+  String get dashRevoke;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): release revoke confirm
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يرى الأهل هذه المعلومة بعد الآن.'**
+  String get dashRevokeBody;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 save
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ كنسخة جديدة'**
+  String get dashSaveVersion;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): saved snackbar
+  ///
+  /// In ar, this message translates to:
+  /// **'حُفظ. يصل إلى جهاز الطفل عند المزامنة التالية.'**
+  String get dashSavedNextSync;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 seconds
+  ///
+  /// In ar, this message translates to:
+  /// **'الثواني'**
+  String get dashSeconds;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 no goal option
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارة فقط: {skill}'**
+  String dashSkillOnly(String skill);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observation skill
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارة (اختيارية)'**
+  String get dashSkillOptional;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): badge
+  ///
+  /// In ar, this message translates to:
+  /// **'للفريق فقط'**
+  String get dashStaffOnly;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): suggestion, non-diagnostic (FR-CP-07)
+  ///
+  /// In ar, this message translates to:
+  /// **'قد يكون هدف المهارة {skill} جاهزاً للمراجعة'**
+  String dashSuggestionCriteriaMet(String skill);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): suggestion, non-diagnostic
+  ///
+  /// In ar, this message translates to:
+  /// **'محاولات كثيرة بمساعدة في {skill}: قد يفيد تعديل المستوى'**
+  String dashSuggestionManyAssisted(String skill);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): suggestion, non-diagnostic
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نشاط في البيت منذ {days} أيام'**
+  String dashSuggestionNoHomeActivity(String days);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد اقتراحات الآن.'**
+  String get dashSuggestionsEmpty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 suggestions note
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراحات محسوبة من البيانات للفريق فقط. ليست تشخيصاً ولا تظهر للأهل.'**
+  String get dashSuggestionsNote;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 badge
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسب للبيت'**
+  String get dashSuitableForHome;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 sync note
+  ///
+  /// In ar, this message translates to:
+  /// **'تصل التغييرات إلى جهاز الطفل عند المزامنة التالية.'**
+  String get dashSyncNote;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 tab
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييمات'**
+  String get dashTabAssessments;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 tab
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحظات'**
+  String get dashTabObservations;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 tab
+  ///
+  /// In ar, this message translates to:
+  /// **'ما شُورك مع الأهل'**
+  String get dashTabReleases;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 tab
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراحات'**
+  String get dashTabSuggestions;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 target level
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى المستهدف'**
+  String get dashTargetLevel;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 target level value
+  ///
+  /// In ar, this message translates to:
+  /// **'المستهدف: {level}'**
+  String dashTargetLevelValue(String level);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 time limit
+  ///
+  /// In ar, this message translates to:
+  /// **'حد زمني'**
+  String get dashTimeLimit;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): time limit off
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون حد زمني'**
+  String get dashTimeLimitOff;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): time limit value
+  ///
+  /// In ar, this message translates to:
+  /// **'{seconds} ثانية'**
+  String dashTimeLimitValue(String seconds);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 version dialog
+  ///
+  /// In ar, this message translates to:
+  /// **'النسخة {version}'**
+  String dashVersionTitle(String version);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 versions empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نسخ محفوظة بعد.'**
+  String get dashVersionsEmpty;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 versions section
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ الخطة'**
+  String get dashVersionsSection;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation visibility
+  ///
+  /// In ar, this message translates to:
+  /// **'خاصة بالفريق'**
+  String get dashVisibilityPrivate;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation visibility help
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تظهر للأهل أبداً.'**
+  String get dashVisibilityPrivateHelp;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation visibility
+  ///
+  /// In ar, this message translates to:
+  /// **'قابلة للمشاركة'**
+  String get dashVisibilityReleasable;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation visibility help
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر للأهل فقط بعد أن تشاركها.'**
+  String get dashVisibilityReleasableHelp;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): weekly progress (FR-MON-05)
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {planned}'**
+  String dashWeekProgress(String done, String planned);
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 end an activity assignment
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء النشاط'**
+  String get dashEndActivity;
+
+  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 end activity confirm (FR-AS-08)
+  ///
+  /// In ar, this message translates to:
+  /// **'لن يظهر هذا النشاط للطفل بعد المزامنة التالية. تبقى نتائجه السابقة محفوظة.'**
+  String get dashEndActivityBody;
 }
 
 class _AppLocalizationsDelegate

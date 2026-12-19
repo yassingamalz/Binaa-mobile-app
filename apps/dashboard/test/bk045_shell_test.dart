@@ -45,13 +45,16 @@ void main() {
     expect(currentPath(tester), '/sign-in');
   });
 
-  testWidgets('specialist lands on W02 with specialist menu only', (
+  testWidgets('specialist lands on W01 with specialist menu only', (
     tester,
   ) async {
     await pumpDashboard(tester);
     await signInWithForm(tester, DemoAccounts.specialist);
-    expect(currentPath(tester), '/children');
+    expect(currentPath(tester), '/home');
+    expect(find.byKey(const Key('menu_home')), findsOneWidget);
     expect(find.byKey(const Key('menu_children')), findsOneWidget);
+    expect(find.byKey(const Key('menu_library')), findsOneWidget);
+    expect(find.byKey(const Key('menu_content')), findsOneWidget);
     expect(find.byKey(const Key('menu_settings')), findsOneWidget);
     expect(find.byKey(const Key('menu_users')), findsNothing);
     expect(find.byKey(const Key('menu_children_admin')), findsNothing);
@@ -63,6 +66,7 @@ void main() {
     expect(find.byKey(const Key('menu_users')), findsOneWidget);
     expect(find.byKey(const Key('menu_children_admin')), findsOneWidget);
     expect(find.byKey(const Key('menu_children')), findsNothing);
+    expect(find.byKey(const Key('menu_home')), findsNothing);
   });
 
   testWidgets('account with two roles sees both menus (FR-ID-04)', (
@@ -85,7 +89,7 @@ void main() {
       signInAs: DemoAccounts.specialist,
       location: '/admin/users',
     );
-    expect(currentPath(tester), '/children');
+    expect(currentPath(tester), '/home');
   });
 
   testWidgets('signed-out visitors are sent to sign-in', (tester) async {
