@@ -338,7 +338,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: D20
 
 ### BK-032 – Welcome, child home and skills world from the user's references
-- Phase: P0 · Batch: 03 · Status: Blocked – visual not approved (2026-12-06), changes in BK-033
+- Phase: P0 · Batch: 03 · Status: Superseded (2026-12-19) – changes went to BK-033, then the redesign BK-099
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want the home screen to follow my visual reference, so that the app looks the way the center wants.
@@ -367,7 +367,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-032, AR-001, AR-003 – AR-006, D34, D35
 
 ### BK-034 – Child screens: closer to the references and full RTL (BK-033 changes)
-- Phase: P0 · Batch: 05 · Status: Changes requested (2026-12-06) → BK-095
+- Phase: P0 · Batch: 05 · Status: Superseded (2026-12-19) – changes went to BK-095, then the redesign BK-099
 - Visual: yes
 - Labels: phase:0, type:feature, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want the three screens closer to my references and fully mirrored in Arabic, so that I can approve them.
@@ -1069,7 +1069,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-054, BK-082, D6
 
 ### BK-095 – Child screens: spacing, centring, overlaps, language toggle (BK-034 changes)
-- Phase: P0 · Batch: 06 · Status: Changes requested (2026-12-06, phone test) → BK-098, BK-099
+- Phase: P0 · Batch: 06 · Status: Superseded (2026-12-19) – phone-test changes went to BK-098 and the redesign BK-099
 - Visual: yes
 - Labels: phase:0, type:bug, area:child, area:design, lang:ar, lang:en
 - Story: As the product owner, I want clean spacing and no overlaps on the three screens, so that I can approve them.

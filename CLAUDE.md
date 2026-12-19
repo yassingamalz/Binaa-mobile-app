@@ -8,7 +8,7 @@ Read this file at the start of every session and follow it.
 - One single **modular** app (decided 2026-12-06, D10). The games are one module, named **تنمية المهارات / Skill Building** (D9). Further modules may follow (e.g. communication with parents). Features depend on the role (child, parent, specialist); the specialist/admin dashboard stays a separate web app (D2).
 - Source brief: `docs/brief-center.md` (center brief, the project objectives) and `docs/brief.md` (project plan). Logo: `assets/brand/logo.jpg`.
 - Core principle: about 25 reusable, data-driven **game engines**; new exercises come from JSON config and content, not new code.
-- **No GitHub access** (company policy). Work in the local folder `benaa/` exactly as if it were the repository. Use **local git** (`git init`, commits) for history. Nothing is pushed anywhere. The user moves each batch to GitHub manually.
+- **GitHub (since 2026-12-19)**: repository `yassingamalz/Binaa-mobile-app`. Work goes through pull requests to `main` (user: "devi lavorare come pr"): a new `binaa/<topic>` branch from `main`, one git worktree per parallel session or agent (other sessions share the main checkout and may switch its branch), PR to `main`, CI on GitHub is the reference (goldens are generated on Linux). The earlier local-only rule (no GitHub, zip packages in `out/batch-NN/`) applied to batches 01–07.
 
 ## 2. Repository discipline (nothing may be lost)
 
@@ -89,12 +89,12 @@ Rules for decisions:
 4. **Screenshots** for every item with `Visual: yes` (section 6). Those items stay `Awaiting visual approval` until the user approves.
 5. **Update** `BACKLOG.md`, `TIMELINE.md`, `PLAN.md`, `CHANGELOG.md`.
 6. **Commit locally**: one commit per backlog item, message `BK-012: <title>` (plus the per-task commits from section 2).
-7. **Package** into `out/batch-NN/`:
+7. **Package** (batches 01–07 only; since 2026-12-19 the pull request replaces the package and its description replaces `BATCH-NN.md`) into `out/batch-NN/`:
    - `batch-NN-changes.zip` – only files added or changed in this batch, folder paths preserved (for upload through the GitHub web UI).
    - `batch-NN-full-repo.zip` – full repository snapshot including `.git`, excluding build folders (so the user can push the whole history with `git remote add origin <url>` and `git push`).
    - `BATCH-NN.md` – report: backlog items done, files added/changed/deleted, how to apply, how to test, suggested commit/PR description, open decisions for the user, list of screenshots awaiting approval, open asset requests with their ChatGPT prompts.
    - `screenshots/` – the PNGs from section 6.
-8. **Send** the zips, the report and the screenshots to the user and stop. The next batch starts only after the user's OK.
+8. **Send** the PR link, the report and the screenshots to the user. Since 2026-12-19 the user asked to move fast towards the complete application: parallel tracks of `docs/project/PLAN.md` may start without a new OK per batch; visual approval and decisions still follow sections 4 and 6.
 
 ## 6. Visual confirmation (screenshots required)
 
@@ -119,6 +119,7 @@ The user must see and approve anything visual before it is `Done`. Send screensh
 - If neither can run in this environment, say so in the report, keep the item `Awaiting visual approval`, and list the exact command for the user to generate the screenshots locally. Never present a mock-up drawn by hand as a screenshot of the app.
 
 **Approval**
+- Since 2026-12-19 (user: "l'approvazione lo faccio solo quando faccio il test finale"): visual approval is collected once, at the final test of the application. Until then visual items stay `Awaiting visual approval (final test)`; screenshots are still produced and listed in each PR, but the user is not asked per screen. PRs are merged by Claude when CI is green.
 - The user replies per item: approved, or changes requested. Record the result in `BACKLOG.md`.
 - Changes requested → a new backlog item linked to the original.
 
