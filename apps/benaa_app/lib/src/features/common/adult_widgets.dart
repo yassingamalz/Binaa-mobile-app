@@ -5,6 +5,8 @@
 /// Design-system tokens only; the layout follows the text direction (RTL
 /// in Arabic, LTR in English) and fits phones and tablets in both
 /// orientations (one centred column, at most [AdultPage.maxWidth] wide).
+/// Phones are held in portrait on these pages, like the welcome screen
+/// and the picker (D53).
 library;
 
 import 'package:benaa_design_system/benaa_design_system.dart';
@@ -12,6 +14,7 @@ import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/benaa_logo.dart';
+import '../../common/orientation_lock.dart';
 
 /// A scrolling adult page: back button (optional), logo, title, subtitle
 /// and [children] in one column.
@@ -44,86 +47,88 @@ class AdultPage extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final back = onBack;
     final shortScreen = MediaQuery.sizeOf(context).height < 500;
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) back?.call();
-      },
-      child: Scaffold(
-        backgroundColor: tokens.surface,
-        body: SafeArea(
-          child: Column(
-            children: [
-              SizedBox(
-                height: BenaaSizes.minTouchTarget + BenaaSpacing.sm,
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: back == null
-                      ? null
-                      : Padding(
-                          padding: const EdgeInsetsDirectional.only(
-                            start: BenaaSpacing.sm,
-                          ),
-                          child: IconButton(
-                            key: backKey,
-                            tooltip: AppLocalizations.of(context).backAction,
-                            iconSize: BenaaSizes.icon,
-                            constraints: const BoxConstraints(
-                              minWidth: BenaaSizes.minTouchTarget,
-                              minHeight: BenaaSizes.minTouchTarget,
+    return _PhonePortrait(
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) back?.call();
+        },
+        child: Scaffold(
+          backgroundColor: tokens.surface,
+          body: SafeArea(
+            child: Column(
+              children: [
+                SizedBox(
+                  height: BenaaSizes.minTouchTarget + BenaaSpacing.sm,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: back == null
+                        ? null
+                        : Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                              start: BenaaSpacing.sm,
                             ),
-                            color: tokens.ink,
-                            onPressed: back,
-                            icon: const Icon(Icons.arrow_back_rounded),
-                          ),
-                        ),
-                ),
-              ),
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(
-                    BenaaSpacing.lg,
-                    0,
-                    BenaaSpacing.lg,
-                    BenaaSpacing.xl,
-                  ),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: maxWidth),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          if (showLogo && !shortScreen) ...[
-                            const Center(child: BenaaLogo(height: 88)),
-                            const SizedBox(height: BenaaSpacing.md),
-                          ],
-                          Text(
-                            title,
-                            textAlign: TextAlign.center,
-                            style: text.headlineSmall?.copyWith(
+                            child: IconButton(
+                              key: backKey,
+                              tooltip: AppLocalizations.of(context).backAction,
+                              iconSize: BenaaSizes.icon,
+                              constraints: const BoxConstraints(
+                                minWidth: BenaaSizes.minTouchTarget,
+                                minHeight: BenaaSizes.minTouchTarget,
+                              ),
                               color: tokens.ink,
-                              fontWeight: FontWeight.w700,
+                              onPressed: back,
+                              icon: const Icon(Icons.arrow_back_rounded),
                             ),
                           ),
-                          if (subtitle != null) ...[
-                            const SizedBox(height: BenaaSpacing.sm),
+                  ),
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(
+                      BenaaSpacing.lg,
+                      0,
+                      BenaaSpacing.lg,
+                      BenaaSpacing.xl,
+                    ),
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: maxWidth),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (showLogo && !shortScreen) ...[
+                              const Center(child: BenaaLogo(height: 88)),
+                              const SizedBox(height: BenaaSpacing.md),
+                            ],
                             Text(
-                              subtitle!,
+                              title,
                               textAlign: TextAlign.center,
-                              style: text.bodyLarge?.copyWith(
-                                color: tokens.inkMuted,
+                              style: text.headlineSmall?.copyWith(
+                                color: tokens.ink,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
+                            if (subtitle != null) ...[
+                              const SizedBox(height: BenaaSpacing.sm),
+                              Text(
+                                subtitle!,
+                                textAlign: TextAlign.center,
+                                style: text.bodyLarge?.copyWith(
+                                  color: tokens.inkMuted,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: BenaaSpacing.lg),
+                            ...children,
                           ],
-                          const SizedBox(height: BenaaSpacing.lg),
-                          ...children,
-                        ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -371,4 +376,38 @@ class DigitKeypad extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Holds phones (short side < 600) in portrait while an adult page is
+/// shown (D53, [OrientationLock]); tablets stay free.
+class _PhonePortrait extends StatefulWidget {
+  const _PhonePortrait({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_PhonePortrait> createState() => _PhonePortraitState();
+}
+
+class _PhonePortraitState extends State<_PhonePortrait> {
+  Object? _lock;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_lock == null &&
+        MediaQuery.sizeOf(context).shortestSide < BenaaBreakpoints.medium) {
+      _lock = OrientationLock.request(OrientationLock.portrait);
+    }
+  }
+
+  @override
+  void dispose() {
+    final lock = _lock;
+    if (lock != null) OrientationLock.release(lock);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

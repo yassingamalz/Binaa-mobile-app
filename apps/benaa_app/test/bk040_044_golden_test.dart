@@ -9,7 +9,6 @@
 // landscape) and a tablet (ipad11, landscape).
 // Files in test/goldens/; made on Linux CI (update-goldens.yml). Regenerate:
 //   flutter test --update-goldens test/bk040_044_golden_test.dart
-import 'package:benaa_app/src/app.dart';
 import 'package:benaa_app/src/app/routing/app_router.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -87,12 +86,23 @@ void main() {
     for (final deviceId in ['phone_small', 'ipad11']) {
       final name = 'BK-042_gate_${code}_${deviceId}_landscape';
       testWidgets(name, (tester) async {
-        setDevice(tester, _device(deviceId), Orientation.landscape);
-        await pumpBenaaApp(
+        // Adult screens in portrait, child mode in landscape.
+        setDevice(tester, _device(deviceId), Orientation.portrait);
+        // Guardian child mode through the identity harness, whose gate
+        // numbers are fixed (Random(7)); the demo build shows the same gate.
+        await pumpIdentityApp(tester, locale: Locale(code));
+        await signInAs(tester, 'guardian@example.test');
+        await tapVisible(tester, find.byKey(const Key('consentDone')));
+        await tapVisible(
           tester,
-          Locale(code),
-          startScreen: BenaaStartScreen.childHome,
+          find.byKey(const Key('pickerCard_skillBuilding')),
         );
+        await tapVisible(tester, find.byKey(const Key('child_c-demo-0001')));
+        setDevice(tester, _device(deviceId), Orientation.landscape);
+        await settle(tester);
+        await chooseBoy(tester);
+        await precacheImages(tester);
+        await settle(tester);
         await tester.tap(find.byKey(const Key('nav_settings')));
         await settle(tester);
         expect(tester.takeException(), isNull);

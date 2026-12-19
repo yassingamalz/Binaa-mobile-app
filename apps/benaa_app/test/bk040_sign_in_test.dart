@@ -6,6 +6,7 @@ import 'package:benaa_app/src/app/routing/app_router.dart';
 import 'package:benaa_app/src/features/auth/auth_models.dart';
 import 'package:benaa_app/src/features/auth/fake_auth_repository.dart';
 import 'package:benaa_app/src/features/auth/session.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -304,5 +305,42 @@ void main() {
 
   test('BenaaStartScreen is unchanged for the demo flow', () {
     expect(BenaaStartScreen.values.first, BenaaStartScreen.splash);
+  });
+
+  group('orientation (D53)', () {
+    late List<MethodCall> calls;
+    setUp(() {
+      calls = [];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+            calls.add(call);
+            return null;
+          });
+    });
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null);
+    });
+    List<Object?> orientations() => [
+      for (final c in calls)
+        if (c.method == 'SystemChrome.setPreferredOrientations') c.arguments,
+    ];
+
+    testWidgets('adult pages hold a phone in portrait', (tester) async {
+      setDevice(tester, _phone, Orientation.portrait);
+      await pumpIdentityApp(tester);
+      expect(orientations(), isNotEmpty);
+      expect(orientations().last, ['DeviceOrientation.portraitUp']);
+    });
+
+    testWidgets('tablets stay free on adult pages', (tester) async {
+      setDevice(
+        tester,
+        testDevices.firstWhere((d) => d.id == 'ipad11'),
+        Orientation.landscape,
+      );
+      await pumpIdentityApp(tester);
+      expect(orientations(), isEmpty);
+    });
   });
 }
