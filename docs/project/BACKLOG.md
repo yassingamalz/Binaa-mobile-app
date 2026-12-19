@@ -664,13 +664,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-054, D6
 
 ### BK-058 – "Memory matching cards" engine (Pairing preset)
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-19 memory and worlds (PR) · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want a memory cards game, so that I can train visual memory with a configurable number of pairs.
 - Acceptance criteria:
   - [ ] Preset `ENG.MEMORY_CARDS` on F2 (catalog #1): flip mode, pairs from config, calm flip animation off in low-stimulation
   - [ ] Contract suite and goldens as in BK-055
+- Progress (2026-12-19): `ENG.MEMORY_CARDS` in packages/engines/pairing (one trial = one pair found; hint ladder 1 replay, 2 glow, 3 fade others, 4 show the pair; instant flip in low stimulation). Demo ACT-MEMORY_ANIMAL-0001 (COG.MEM, 4 pairs) on the new CS-ANIMALS-01 with the AR-029 animals (lion, elephant, turtle, butterfly, generated with Codex CLI, D73), like reference BK-032_04; ACT-MEMORY_SHAPE-0001 kept as a test activity on CS-SHAPES-01. No instruction voice yet (user: voices "Later"). [Assumption – pending D6] values and trial definition. Open: wrong pairs count as attempts (specialists, D6).
 - Depends on: BK-057, D6
 
 ### BK-059 – Slots family and "Sort objects into categories" engine
@@ -735,13 +736,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-034, BK-050, BK-042
 
 ### BK-064 – Skills world: assigned activities and free practice
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: 2026-12-19 memory and worlds (PR) · Status: Awaiting visual approval
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a child, I want to open the skill worlds and find my activities, so that I can practise what my specialist chose for me.
 - Acceptance criteria:
   - [ ] FR-CM-03 met (C02): 9 worlds = 9 domains; assigned activities shown; unassigned hidden, not locked
   - [ ] Free practice only when switched on for this child; results tagged `free_practice` (FR-AS-08, D27)
+- Progress (2026-12-19): a C02 tile opens its world (route C02-WORLD `/child/:childRef/skills/:world`, rail on Skills): C03-style cards of the assigned activities whose `domain` matches the world, «العب» opens C05 and leaving returns to the world; calm empty state with «عوالم أخرى». [Assumption – pending D27] assigned = the demo list, free practice off, unassigned hidden. Open questions for the user: "done today" check on the cards, empty-state wording, return to world or home.
 - Depends on: BK-063, BK-070, D27
 
 ### BK-065 – Activity details, player and completion

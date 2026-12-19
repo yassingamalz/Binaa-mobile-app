@@ -1,5 +1,12 @@
 # Changelog
 
+## Memory game and skill worlds (2026-12-19, PR from binaa/bk-058-064-memory-skills-world)
+- Setup moved from the cloud session to the user's Windows PC (Flutter 3.50.3, Android SDK, emulator). Work now goes through pull requests to main (user: "devi lavoroare come pr").
+- BK-058: `ENG.MEMORY_CARDS` on the Pairing family; demo ACT-MEMORY_ANIMAL-0001 in the Thinking world with the AR-029 animals (lion, elephant, turtle, butterfly) generated with Codex CLI (D73), new content set CS-ANIMALS-01 (AR-029 + AR-028 animals). No instruction voice yet.
+- BK-064: a skill world opens with its assigned activities as C03-style cards; «العب» opens the player and leaving returns to the world; calm empty state. bk101 test updated (tiles no longer open the coming-soon page).
+- CI: new workflow `update-goldens.yml` regenerates missing goldens on Linux with Flutter 3.50.2 and commits them to the branch (user: "Linux CI is the reference (Recommended)"); goldens made on Windows are not committed.
+- Lesson L42: every image or asset is generated with Codex CLI.
+
 ## Two more engines and the result outbox (2026-12-14)
 - Work split over three subagents (user: "continua fai le altre parti dell'app con diversi agent"), integrated and checked by the orchestrator.
 - BK-057: `packages/engines/pairing`, preset `ENG.MATCH_IDENTICAL` «اختر الشكل المطابق / Find the same one» (tap, tap target then option, drag; tap-to-place always works), demo ACT-MATCH_SHAPE-0001.
