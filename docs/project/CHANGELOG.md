@@ -5,6 +5,7 @@
 - BK-083: `ENG.EMOTION_FACES` on the Choice family (task mode `word_to_face`, `optionsCount` 2–4, `emotionSet`; error code `confused_with`; hint ladder as the odd one out). Each trial shows the emotion word (Arabic in the character's gender, «سعيد / سعيدة») above three faces of the same character. Demo ACT-EMOTION_FACE-0001 (SOC.EMR, 6 questions) in the Social world, new content set CS-EMOTIONS-01. Validator: engine in `ENGINES`, checks of the parameters and of the `emotion_<x>` word keys; 52 validator tests. No instruction voice yet.
 - AR-030: 12 faces (happy, sad, angry, scared, surprised, calm × the boy and the girl already in the app) generated with Codex CLI (D73); first face approved by the user; both "surprised" faces redone once (too mild), five files rescaled from 1254 to 1024 px; all reframed to 10% padding. New fixed character <GIRL> in design/asset-style.md.
 - BK-064: small green check «لعبتها اليوم / Played today» on the world's cards for activities finished today on this device (read from the encrypted outbox, new `Outbox.eventsSince`); the card stays playable. Return to the world after a game and the empty-state text unchanged (user answers).
+- After the first screenshots the user asked "Yes, bigger faces": the face picture now fills 92% of the answer card (about 74% face instead of 59%); BK-083 goldens regenerated on Linux.
 - Goldens BK-083_* and BK-064_world_list_played_* are generated on Linux CI ([update-goldens]).
 
 ## Parallel sessions merged into main (2026-12-19)

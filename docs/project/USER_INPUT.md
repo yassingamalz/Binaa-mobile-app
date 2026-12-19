@@ -137,3 +137,9 @@ Written into: BK-083, BK-064, AR-030, CHANGELOG.
 
 Interpretation: the other eleven faces follow the approved boy face; the girl is the one already in the app (`girl_avatar.png`: curly hair in two puffs with orange hair ties, pink hoodie, purple backpack), which also fits the earlier answer "Coetanea, codini".
 Written into: AR-030, design/asset-style.md (<GIRL>).
+
+## 2026-12-19 – BK-083 face size
+> Answer: "Yes, bigger faces"
+
+Interpretation: the faces in the BK-083 answer cards were about 59% of the card (card margin + the 10% padding of the AR-030 pictures); now the picture fills 92% of the card (face about 74%). Card size unchanged (D61). Only ENG.EMOTION_FACES changes.
+Written into: BK-083, CHANGELOG.
