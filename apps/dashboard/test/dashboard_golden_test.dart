@@ -1,0 +1,71 @@
+// Golden screenshots of the dashboard (BK-045..048, CLAUDE.md section 6):
+// sign-in, W02, W03 (Nour), W08, W09 (Nour), W11
+// x Arabic (RTL) and English (LTR) x web wide and tablet landscape = 24.
+// Files in test/goldens/. Linux CI is the reference: the PNGs are made by
+// the "Update goldens" workflow, never on Windows. Regenerate with:
+//   flutter test --update-goldens test/dashboard_golden_test.dart
+import 'package:benaa_dashboard/src/backend/demo_backend.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'helpers/pump.dart';
+import 'helpers/test_fonts.dart';
+
+class _Screen {
+  const _Screen(this.id, this.account, this.location);
+  final String id;
+  final String? account;
+  final String? location;
+}
+
+const _screens = [
+  _Screen('sign_in', null, null),
+  _Screen('w02_children', DemoAccounts.specialist, '/children'),
+  _Screen(
+    'w03_profile',
+    DemoAccounts.specialist,
+    '/children/${DemoDashboardBackend.childNour}',
+  ),
+  _Screen('w08_users', DemoAccounts.admin, '/admin/users'),
+  _Screen(
+    'w09_children_admin',
+    DemoAccounts.admin,
+    '/admin/children/${DemoDashboardBackend.childNour}',
+  ),
+  _Screen('w11_settings', DemoAccounts.lead, '/settings'),
+];
+
+const _sizes = {'web': webWide, 'tablet': tabletLandscape};
+
+void main() {
+  setUpAll(loadTestFonts);
+
+  for (final screen in _screens) {
+    for (final languageCode in ['ar', 'en']) {
+      for (final size in _sizes.entries) {
+        final name = 'dashboard_${screen.id}_${languageCode}_${size.key}';
+        testWidgets(name, (tester) async {
+          await pumpDashboard(
+            tester,
+            signInAs: screen.account,
+            location: screen.location,
+            locale: Locale(languageCode),
+            size: size.value,
+          );
+          await tester.runAsync(() async {
+            for (final element in find.byType(Image).evaluate()) {
+              final image = element.widget as Image;
+              await precacheImage(image.image, element, onError: (_, _) {});
+            }
+          });
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull);
+          await expectLater(
+            find.byType(MaterialApp),
+            matchesGoldenFile('goldens/$name.png'),
+          );
+        });
+      }
+    }
+  }
+}

@@ -2,7 +2,9 @@
 // contrast, profile, help, about, sign out), language switch without
 // restart, sign-out purges the cached child data (FR-LC-01, FR-ID-10,
 // NFR-OFF-10).
+import 'package:benaa_app/src/app/config/app_config.dart';
 import 'package:benaa_app/src/app/providers.dart';
+import 'package:benaa_app/src/data/sync.dart';
 import 'package:benaa_app/src/app/routing/app_router.dart';
 import 'package:benaa_app/src/choice/child_gender.dart';
 import 'package:benaa_app/src/features/auth/fake_auth_repository.dart';
@@ -51,8 +53,24 @@ void main() {
     );
     expect(await repo.accessToken(), isNotNull);
     expect(await repo.refreshAccessToken(), isNotNull);
+    final tokens = AuthSessionTokens(repo);
+    expect(await tokens.accessToken(), await repo.accessToken());
+    expect(await tokens.refresh(), isNotNull);
     await repo.signOut();
     expect(await repo.accessToken(), isNull);
+    expect(await tokens.accessToken(), isNull);
+
+    // The fake / demo session sends nothing to a backend.
+    final fake = ProviderContainer(
+      overrides: [
+        appConfigProvider.overrideWithValue(
+          AppConfig.dev().copyWith(authMode: BenaaAuthMode.fake),
+        ),
+        authSessionTokensOverride,
+      ],
+    );
+    addTearDown(fake.dispose);
+    expect(fake.read(sessionTokensProvider), isNull);
   });
 
   testWidgets('A06 has every item of docs/07 §2.1', (tester) async {

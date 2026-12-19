@@ -507,7 +507,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E03 – Dashboard: admin and child records
 
 ### BK-045 – Dashboard shell, staff sign-in and account settings
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Done – approved by the user 2026-12-19 (interactive question, verbatim: "Approvate, ritocchi dopo"); built in PR #10 (2026-12-19); real Supabase backend [Unverified] until D7
 - Visual: yes
 - Labels: phase:2, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist or admin, I want to sign in to a bilingual web dashboard with a menu for my roles, so that I can do my work from the center's computers and tablets.
@@ -518,7 +518,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-036, BK-037, D2
 
 ### BK-046 – Admin: users and invitations
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Done – approved by the user 2026-12-19 (interactive question, verbatim: "Approvate, ritocchi dopo"); built in PR #10 (2026-12-19); invitation e-mail pending D7 (link copied by the admin)
 - Visual: yes
 - Labels: phase:2, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As the center admin, I want to invite, resend and deactivate accounts with the fixed roles, so that only people the center knows can use Benaa.
@@ -529,7 +529,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-045
 
 ### BK-047 – Admin: children, guardians, specialist assignment and center settings
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Done – approved by the user 2026-12-19 (interactive question, verbatim: "Approvate, ritocchi dopo"); built in PR #10 (2026-12-19)
 - Visual: yes
 - Labels: phase:2, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As the center admin, I want to create child records, link guardians and assign specialists, so that each child is connected to the right family and team.
@@ -540,7 +540,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-046, BK-041, D7
 
 ### BK-048 – Children list and child profile
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Done – approved by the user 2026-12-19 (interactive question, verbatim: "Approvate, ritocchi dopo"); built in PR #10 (2026-12-19); with BK-040 this is the child-profile part of Gate G2
 - Visual: yes
 - Labels: phase:2, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want to see my assigned children and open a child's profile with settings and accommodations, so that I know who I work with before I build a plan.
@@ -565,7 +565,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E04 – Offline cache and sync
 
 ### BK-050 – Encrypted local cache, outbox and sync worker
-- Phase: P2 · Batch: 2026-12-14 engines · Status: In progress
+- Phase: P2 · Batch: 2026-12-14 engines · Status: In progress – remote side done (PR #8, 2026-12-19): Supabase remote, register_device RPC, sync service; still to do: cache of assignments and content, server pull (FR-SY-01/05); real backend after D7
 - Visual: no
 - Labels: phase:2, type:feature, area:backend, scope:mvp
 - Story: As a child playing at home without internet, I want my assigned activities to work offline and my results to reach the center later, so that home practice is never lost.
@@ -578,7 +578,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-035, BK-036, D4, D39, D40
 
 ### BK-051 – Sync status for families and staff
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: In progress – status model and card done (PR #8, 2026-12-19); to place in P01, S01, A06 and the dashboard when those screens exist
 - Visual: yes
 - Labels: phase:4, type:feature, area:parent, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want to see when a child's device last synced and whether results are pending, so that I know whether "no home activity" means no play or no sync.

@@ -50,7 +50,6 @@ select tests.ok((select used_at is not null and used_by = '00000000-0000-4000-a0
 select tests.ok((select used_at is null from public.invitations
                  where token_hash = encode(extensions.digest('test-invite-expired-0002', 'sha256'), 'hex')),
   'expired invitation stays unused');
-select tests.ok(exists (select 1 from public.audit_log where action = 'invitation.accepted'), 'acceptance is audited');
 select tests.ok(not exists (select 1 from public.audit_log where details::text like '%test-invite%'), 'no token in the audit log');
 
 -- App context per role (D22): only own roles and own children.

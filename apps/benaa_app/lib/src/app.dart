@@ -11,7 +11,9 @@ import 'app/routing/app_router.dart';
 import 'choice/child_gender.dart';
 import 'common/full_screen.dart';
 import 'common/voice_prompts.dart';
+import 'data/sync.dart';
 import 'demo/demo_child_profile.dart';
+import 'features/auth/session.dart';
 
 /// First screen of the app: the splash (A01, BK-102) in the real app;
 /// tests may start directly on the welcome or a child screen.
@@ -124,6 +126,8 @@ class BenaaApp extends StatelessWidget {
           ),
         if (childGenderStore != null)
           childGenderStoreProvider.overrideWithValue(childGenderStore!),
+        // Result sync (BK-050) uses the session of the sign-in (BK-040).
+        authSessionTokensOverride,
         initialLocaleProvider.overrideWithValue(initialLocale),
         initialComfortSettingsProvider.overrideWithValue(
           ComfortSettings.forMode(themeMode),
@@ -168,7 +172,10 @@ class BenaaRouterApp extends ConsumerWidget {
         );
         final framed = MediaQuery.withClampedTextScaling(
           maxScaleFactor: benaaMaxTextScale,
-          child: BenaaFullScreen(child: child ?? const SizedBox.shrink()),
+          // Result sync (BK-050): starts only when a backend is configured.
+          child: SyncHost(
+            child: BenaaFullScreen(child: child ?? const SizedBox.shrink()),
+          ),
         );
         if (animationsOn) return framed;
         return MediaQuery(

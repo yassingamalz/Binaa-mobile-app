@@ -9,12 +9,14 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:benaa_data/benaa_data.dart' show SessionTokens;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../app/config/app_config.dart';
 import '../../app/providers.dart';
 import '../../child/world_activities.dart';
 import '../../choice/child_gender.dart';
+import '../../data/sync.dart';
 import '../../demo/demo_child_profile.dart';
 import '../../play/activity_catalog.dart';
 import 'auth_models.dart';
@@ -72,6 +74,29 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
     return repository;
   }
   return FakeAuthRepository();
+});
+
+/// The auth session for the result sync (BK-050): access token and
+/// refresh of the [AuthRepository].
+class AuthSessionTokens implements SessionTokens {
+  const AuthSessionTokens(this._repository);
+
+  final AuthRepository _repository;
+
+  @override
+  Future<String?> accessToken() => _repository.accessToken();
+
+  @override
+  Future<String?> refresh() => _repository.refreshAccessToken();
+}
+
+/// Override of [sessionTokensProvider] (data/sync.dart): tokens of the
+/// real Supabase session only; demo and fake sessions send nothing.
+final authSessionTokensOverride = sessionTokensProvider.overrideWith((ref) {
+  if (ref.watch(appConfigProvider).authMode != BenaaAuthMode.supabase) {
+    return null;
+  }
+  return AuthSessionTokens(ref.watch(authRepositoryProvider));
 });
 
 /// Who opened child mode (D11): the gate asks a guardian for the parental
@@ -137,7 +162,10 @@ class SessionController extends Notifier<SessionState> {
   Future<AuthAccount?> restore() async {
     try {
       final account = await _repo.restoreSession();
-      if (account != null) state = SessionState(account: account);
+      if (account != null) {
+        state = SessionState(account: account);
+        _sessionChanged();
+      }
       return account;
     } on Object {
       return null;
@@ -150,6 +178,7 @@ class SessionController extends Notifier<SessionState> {
   }) async {
     final account = await _repo.signIn(email: email, password: password);
     state = SessionState(account: account);
+    _sessionChanged();
     _log('signed_in');
     return account;
   }
@@ -165,6 +194,7 @@ class SessionController extends Notifier<SessionState> {
       password: password,
     );
     state = SessionState(account: account);
+    _sessionChanged();
     _log('invitation_accepted');
     return account;
   }
@@ -250,6 +280,21 @@ class SessionController extends Notifier<SessionState> {
     await _repo.signOut();
     state = const SessionState();
     _log('signed_out');
+  }
+
+  /// Tells the result sync (BK-050) that a session is there: it registers
+  /// the device and sends what waits. Only with the real backend session.
+  void _sessionChanged() {
+    if (ref.read(appConfigProvider).authMode != BenaaAuthMode.supabase) {
+      return;
+    }
+    try {
+      unawaited(
+        ref.read(syncServiceProvider).onSignedIn().catchError((Object _) {}),
+      );
+    } on Object {
+      // No local database: nothing to send.
+    }
   }
 
   void _log(String action) =>
