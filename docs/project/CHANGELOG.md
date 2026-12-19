@@ -1,5 +1,14 @@
 # Changelog
 
+## BK-083 follow-ups and first MVP content (2026-12-19, PR from binaa/bk-083-followups-bk-061-content)
+- Block chosen by the user with interactive questions (D65): PR #6 merged first ("Sì, mergiala ora (Recommended)"), then "Seguiti + BK-061 (Recommended)", images "Vestiti (Recommended),Oggetti di casa (Recommended),Verdure e cibo,Veicoli", activities "≥2 per motore, oggetti veri (Recommended)".
+- BK-083 follow-ups: `trial_result` gets an optional `errorDetail` (engine `TrialResponse.errorDetail`, runner, `TrialResultPayload`); ENG.EMOTION_FACES stores the emotion of the face chosen next to `confused_with`. Old events keep their JSON shape. Test helper `currentAnswer` knows the emotions play area; the d71 test loads every bundled activity through `activityProvider`, so the registry runs the real engine checks. docs/04 updated.
+- BK-061 first slice: shared picture bank CS-OBJECTS-01 (36 pictures in six groups: AR-028 fruit and home animals, and the new AR-031 clothes, AR-032 home things, AR-033 vegetables and food, AR-034 vehicles, generated with Codex CLI, D73). Tags `group`, `kind` (fruit and food are both `food`, so "odd one out" never asks to tell a tomato from fruit) and `name`.
+- Six new demo activities (draft, pending D6, no voice): ACT-ODD_OBJECT-0001, ACT-MATCH_OBJECT-0001, ACT-SORT_FRUIT_ANIMAL-0001, ACT-SORT_CLOTHES_HOME-0001, ACT-MEMORY_FRUIT-0001, ACT-EMOTION_FACE-0002 (four faces, D2). Demo list: 12 activities, every engine at least two.
+- AR-031 – AR-034: first image of each family shown to the user; the car redone without the roof handle (user: "Rifai l'auto, poi procedi"), the bicycle redone once (background not transparent). All 24 reframed to 10% padding. About 20 MB of PNG more in the app.
+- BK-064: the shapes & colours world now has four cards (ACT-MATCH_OBJECT-0001); its 22 goldens deleted in their own commit and regenerated on Linux; the fit test scrolls each card into view.
+- Validator: the girl-faces test expects the error on both emotion activities. Goldens BK-061_* and BK-064_world_list_* are generated on Linux CI ([update-goldens]).
+
 ## Emotions game and "played today" (2026-12-19, PR from binaa/bk-083-emotions)
 - Block chosen by the user with interactive questions (D65): "BK-083 emozioni (Recommended)", six emotions, boy and girl, word → face; BK-064 answers in the same PR.
 - BK-083: `ENG.EMOTION_FACES` on the Choice family (task mode `word_to_face`, `optionsCount` 2–4, `emotionSet`; error code `confused_with`; hint ladder as the odd one out). Each trial shows the emotion word (Arabic in the character's gender, «سعيد / سعيدة») above three faces of the same character. Demo ACT-EMOTION_FACE-0001 (SOC.EMR, 6 questions) in the Social world, new content set CS-EMOTIONS-01. Validator: engine in `ENGINES`, checks of the parameters and of the `emotion_<x>` word keys; 52 validator tests. No instruction voice yet.

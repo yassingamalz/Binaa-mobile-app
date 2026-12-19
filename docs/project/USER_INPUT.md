@@ -143,3 +143,15 @@ Written into: AR-030, design/asset-style.md (<GIRL>).
 
 Interpretation: the faces in the BK-083 answer cards were about 59% of the card (card margin + the 10% padding of the AR-030 pictures); now the picture fills 92% of the card (face about 74%). Card size unchanged (D61). Only ENG.EMOTION_FACES changes.
 Written into: BK-083, CHANGELOG.
+
+## 2026-12-19 – Next block: BK-083 follow-ups and BK-061 content (interactive questions, D65)
+> Answers: PR #6 "Sì, mergiala ora (Recommended)" · block "Seguiti + BK-061 (Recommended)" · images "Vestiti (Recommended),Oggetti di casa (Recommended),Verdure e cibo,Veicoli" · activities "≥2 per motore, oggetti veri (Recommended)"
+
+Interpretation: PR #6 merged into main (d7e39cb) with BK-083 and BK-064 still awaiting visual approval. New branch `binaa/bk-083-followups-bk-061-content` from main: the three BK-083 follow-ups (emotion chosen in the result event, test helper `currentAnswer`, real engine checks in the d71 test) and a first BK-061 slice: the shared picture bank CS-OBJECTS-01 with four new families generated with Codex CLI (clothes AR-031, home things AR-032, vegetables and food AR-033, vehicles AR-034, six each; first image of each family shown for approval) plus the AR-028 fruit and animals, and new demo activities so every engine has at least two. Voices stay "later".
+Written into: BK-061, BK-083, AR-031 – AR-034, CHANGELOG.
+
+## 2026-12-19 – AR-031 – AR-034 first images (interactive question, D65)
+> Answer: first images (t-shirt, cup, carrot, car) "Rifai l'auto, poi procedi"
+
+Interpretation: t-shirt, cup and carrot approved as the first image of their family; the car is generated again without the handle on the roof, then the other 20 pictures follow.
+Written into: AR-031 – AR-034.
