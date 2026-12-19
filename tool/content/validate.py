@@ -1,0 +1,839 @@
+#!/usr/bin/env python3
+"""BK-053 content validator: checks content/ (D17) before it reaches a child.
+
+Run from the repository root (Python 3.9+, standard library only):
+    python3 tool/content/validate.py
+Exit code 1 when there is an error; warnings never fail the run unless
+--warnings-as-errors is given. CI job `content` (.github/workflows/content.yml)
+runs the same command.
+
+What it checks (docs/12 §8.4, docs/17 §9.1):
+  - every JSON file of content/shared, content/ar, content/en parses;
+  - activities, content sets and locale texts against the JSON schemas in
+    tool/content/schemas/ (one file per schema version);
+  - the rules of the app's loader that a schema cannot express
+    (ActivityConfig, ContentSet, ContentStrings in packages/game_engine,
+    and the engine presets in packages/engines/*): instructions per locale,
+    hint levels ascending, primary skill eligible for the engine,
+    engineParams and the content set they need;
+  - file name = ID, IDs unique, engineId known (docs/04 §4) and played by
+    this app version, domain and skill IDs in docs/03-skill-taxonomy.md;
+  - contentRef points to an existing content set;
+  - text keys: every key an activity or item uses exists in each declared
+    locale, and ar and en have the same keys;
+  - referenced files exist: a missing picture is an error, missing audio a
+    warning (voices are postponed, BK-061 / D18);
+  - the app's copy apps/benaa_app/assets/content/ is identical to content/
+    (tool/content/bundle.py) and pubspec.yaml lists every folder it needs.
+
+The engine rules below are a copy of the Dart presets. When a preset in
+packages/engines changes, change ENGINES here too (the tests name the
+Dart files they mirror).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+from dataclasses import dataclass, field
+from typing import Any, Callable
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_ROOT = os.path.dirname(os.path.dirname(HERE))
+SCHEMA_DIR = os.path.join(HERE, "schemas")
+
+LOCALES = ("ar", "en")
+TOPS = ("shared",) + LOCALES
+# Same list as tool/content/bundle.py: other files are not copied into the app.
+BUNDLED_KINDS = (".json", ".mp3", ".png", ".webp", ".m4a")
+AUDIO_KINDS = (".mp3", ".m4a")
+IMAGE_KINDS = (".png", ".webp")
+ACTIVITY_SCHEMA_VERSIONS = (1,)  # activitySchemaVersion in activity_config.dart
+APP_COPY = os.path.join("apps", "benaa_app", "assets", "content")
+APP_PUBSPEC = os.path.join("apps", "benaa_app", "pubspec.yaml")
+TAXONOMY_DOC = os.path.join("docs", "03-skill-taxonomy.md")
+CATALOG_DOC = os.path.join("docs", "04-game-engine-catalog.md")
+
+
+# --------------------------------------------------------------------------
+# Report
+
+
+@dataclass
+class Finding:
+    level: str  # "error" | "warning"
+    file: str  # path relative to the repository root, "/" separators
+    field: str  # JSON field path, "" for the whole file
+    message: str
+
+    def __str__(self) -> str:
+        where = f"{self.file}: {self.field}" if self.field else self.file
+        return f"{self.level.upper()} {where}: {self.message}"
+
+
+@dataclass
+class Report:
+    findings: list[Finding] = field(default_factory=list)
+
+    def error(self, file: str, fld: str, message: str) -> None:
+        self.findings.append(Finding("error", file, fld, message))
+
+    def warning(self, file: str, fld: str, message: str) -> None:
+        self.findings.append(Finding("warning", file, fld, message))
+
+    @property
+    def errors(self) -> list[Finding]:
+        return [f for f in self.findings if f.level == "error"]
+
+    @property
+    def warnings(self) -> list[Finding]:
+        return [f for f in self.findings if f.level == "warning"]
+
+
+def join_path(prefix: str, key: str | int) -> str:
+    if isinstance(key, int):
+        return f"{prefix}[{key}]"
+    return f"{prefix}.{key}" if prefix else key
+
+
+# --------------------------------------------------------------------------
+# Minimal JSON Schema (draft 2020-12 subset used by tool/content/schemas)
+
+SUPPORTED_KEYWORDS = {
+    "$schema", "$id", "$defs", "$ref", "title", "description",
+    "type", "properties", "required", "additionalProperties",
+    "enum", "const", "pattern", "minimum", "maximum",
+    "minItems", "maxItems", "items", "uniqueItems", "oneOf",
+}
+
+
+def _type_ok(value: Any, t: str) -> bool:
+    if t == "null":
+        return value is None
+    if t == "boolean":
+        return isinstance(value, bool)
+    if t == "integer":
+        return isinstance(value, int) and not isinstance(value, bool)
+    if t == "number":
+        return isinstance(value, (int, float)) and not isinstance(value, bool)
+    if t == "string":
+        return isinstance(value, str)
+    if t == "array":
+        return isinstance(value, list)
+    if t == "object":
+        return isinstance(value, dict)
+    raise ValueError(f"unsupported type {t}")
+
+
+def _describe(value: Any) -> str:
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "a boolean"
+    if isinstance(value, (int, float)):
+        return "a number"
+    if isinstance(value, str):
+        return "a string"
+    if isinstance(value, list):
+        return "a list"
+    return "an object"
+
+
+def schema_errors(value: Any, schema: dict, root: dict, path: str = "") -> list[tuple[str, str]]:
+    """Returns (field path, message) pairs; empty when [value] is valid."""
+    out: list[tuple[str, str]] = []
+    if "$ref" in schema:
+        ref = schema["$ref"]
+        if not ref.startswith("#/$defs/"):
+            raise ValueError(f"unsupported $ref {ref}")
+        return schema_errors(value, root["$defs"][ref[len("#/$defs/"):]], root, path)
+    here = path or "$"
+
+    if "oneOf" in schema:
+        branches = schema["oneOf"]
+        results = [schema_errors(value, b, root, path) for b in branches]
+        ok = [r for r in results if not r]
+        if len(ok) == 1:
+            return out
+        if len(ok) > 1:
+            return [(here, "matches more than one allowed form")]
+        # Pick the branch the value means (same "kind" const), else a summary.
+        if isinstance(value, dict) and "kind" in value:
+            for b, r in zip(branches, results):
+                target = root["$defs"][b["$ref"][len("#/$defs/"):]] if "$ref" in b else b
+                kind = target.get("properties", {}).get("kind", {}).get("const")
+                if kind == value["kind"]:
+                    return r
+            kinds = []
+            for b in branches:
+                target = root["$defs"][b["$ref"][len("#/$defs/"):]] if "$ref" in b else b
+                k = target.get("properties", {}).get("kind", {}).get("const")
+                if k:
+                    kinds.append(f'"{k}"')
+            return [(join_path(path, "kind"), "expected " + " or ".join(kinds))]
+        # Only one branch has the value's type: its errors are the useful ones.
+        typed = [r for b, r in zip(branches, results) if not any(m.startswith("expected ") and p == here for p, m in r)]
+        if len(typed) == 1:
+            return typed[0]
+        return [(here, _oneof_summary(branches, root))]
+
+    types = schema.get("type")
+    if types is not None:
+        tlist = types if isinstance(types, list) else [types]
+        if not any(_type_ok(value, t) for t in tlist):
+            return [(here, f"expected {' or '.join(tlist)}, found {_describe(value)}")]
+    if "const" in schema and value != schema["const"]:
+        return [(here, f"expected {json.dumps(schema['const'])}")]
+    if "enum" in schema and value not in schema["enum"]:
+        return [(here, "expected one of " + ", ".join(json.dumps(e) for e in schema["enum"]))]
+
+    if isinstance(value, str) and "pattern" in schema:
+        if not re.search(schema["pattern"], value):
+            if schema["pattern"] == "\\S":
+                out.append((here, "expected a non-empty string"))
+            else:
+                out.append((here, f"does not match {schema['pattern']}"))
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        if "minimum" in schema and value < schema["minimum"]:
+            out.append((here, f"must be >= {schema['minimum']}"))
+        if "maximum" in schema and value > schema["maximum"]:
+            out.append((here, f"must be <= {schema['maximum']}"))
+    if isinstance(value, list):
+        if "minItems" in schema and len(value) < schema["minItems"]:
+            out.append((here, f"expected at least {schema['minItems']} entries"))
+        if "maxItems" in schema and len(value) > schema["maxItems"]:
+            out.append((here, f"expected at most {schema['maxItems']} entries"))
+        if schema.get("uniqueItems"):
+            seen: list[Any] = []
+            for i, v in enumerate(value):
+                if v in seen:
+                    out.append((join_path(path, i), "duplicate entry"))
+                seen.append(v)
+        if "items" in schema:
+            for i, v in enumerate(value):
+                out += schema_errors(v, schema["items"], root, join_path(path, i))
+    if isinstance(value, dict):
+        props = schema.get("properties", {})
+        for key in schema.get("required", []):
+            if value.get(key) is None:
+                out.append((join_path(path, key), "required"))
+        extra = schema.get("additionalProperties", True)
+        for key, v in value.items():
+            p = join_path(path, key)
+            if key in props:
+                out += schema_errors(v, props[key], root, p)
+            elif extra is False:
+                out.append((p, "unknown field"))
+            elif isinstance(extra, dict):
+                out += schema_errors(v, extra, root, p)
+    return out
+
+
+def _oneof_summary(branches: list, root: dict) -> str:
+    names = []
+    for b in branches:
+        t = root["$defs"][b["$ref"][len("#/$defs/"):]] if "$ref" in b else b
+        names.append("{" + ", ".join(t.get("required", [])) + "}" if t.get("type") == "object" else t.get("type", "?"))
+    return "expected " + " or ".join(str(n) for n in names)
+
+
+def load_schema(name: str) -> dict:
+    with open(os.path.join(SCHEMA_DIR, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+# --------------------------------------------------------------------------
+# Engine presets (copy of packages/engines/*/lib/src/*.dart)
+
+
+class ParamError(Exception):
+    def __init__(self, fld: str, message: str):
+        super().__init__(message)
+        self.field = fld
+        self.message = message
+
+
+def _int_param(params: dict, key: str, lo: int, hi: int) -> int:
+    v = params.get(key)
+    p = f"engineParams.{key}"
+    if not isinstance(v, int) or isinstance(v, bool):
+        raise ParamError(p, "expected an integer")
+    if v < lo:
+        raise ParamError(p, f"must be >= {lo}")
+    if v > hi:
+        raise ParamError(p, f"must be <= {hi}")
+    return v
+
+
+def _str_param(params: dict, key: str) -> str:
+    v = params.get(key)
+    if isinstance(v, str) and v.strip():
+        return v
+    raise ParamError(f"engineParams.{key}", "expected a non-empty string")
+
+
+def _str_map_param(params: dict, key: str) -> dict[str, str]:
+    v = params.get(key)
+    if v is None:
+        return {}
+    if not isinstance(v, dict):
+        raise ParamError(f"engineParams.{key}", "expected a JSON object")
+    for k, s in v.items():
+        if not isinstance(s, str):
+            raise ParamError(f"engineParams.{key}.{k}", "expected a string")
+    return v
+
+
+def _pool(items: list[dict], item_tags: dict[str, str], key: str) -> list[dict]:
+    return [
+        i for i in items
+        if all(i["tags"].get(k) == v for k, v in item_tags.items()) and key in i["tags"]
+    ]
+
+
+def _odd_one_out(params: dict, items: list[dict], item_tags: dict) -> list[str]:
+    """odd_one_out.dart OddOneOutPreset.params + validate."""
+    _int_param(params, "itemsPerTrial", 3, 6)
+    basis = _str_param(params, "basis")
+    pool = _pool(items, item_tags, basis)
+    if len({i["tags"][basis] for i in pool}) < 2:
+        raise ParamError("contentRef", f'needs items with at least two values of tag "{basis}"')
+    return ["itemsPerTrial", "basis"]
+
+
+def _match_identical(params: dict, items: list[dict], item_tags: dict) -> list[str]:
+    """match_identical.dart MatchIdenticalPreset.params + validate."""
+    per_trial = _int_param(params, "itemsPerTrial", 2, 6)
+    basis = _str_param(params, "basis")
+    pool = _pool(items, item_tags, basis)
+    if len({i["tags"][basis] for i in pool}) < 2:
+        raise ParamError("contentRef", f'needs items with at least two values of tag "{basis}"')
+    if len(pool) < per_trial:
+        raise ParamError(
+            "engineParams.itemsPerTrial",
+            f"needs {per_trial} different items, the content has {len(pool)}",
+        )
+    return ["itemsPerTrial", "basis"]
+
+
+def _category_sort(params: dict, items: list[dict], item_tags: dict) -> list[str]:
+    """category_sort.dart CategorySortPreset.params + validate."""
+    raw = params.get("bins")
+    if not isinstance(raw, list):
+        raise ParamError("engineParams.bins", "expected a list")
+    if len(raw) < 2 or len(raw) > 4:
+        raise ParamError("engineParams.bins", "expected 2–4 bins")
+    bins: list[str] = []
+    for i, v in enumerate(raw):
+        if not isinstance(v, str) or not v.strip():
+            raise ParamError(f"engineParams.bins[{i}]", "expected a tag value")
+        if v in bins:
+            raise ParamError(f"engineParams.bins[{i}]", "duplicate bin")
+        bins.append(v)
+    sort_by = _str_param(params, "sortBy")
+    labels = _str_map_param(params, "binLabels")
+    samples = _str_map_param(params, "binSamples")
+    pool = _pool(items, item_tags, sort_by)
+    if not pool:
+        raise ParamError("engineParams.sortBy", f'no item of the content set has tag "{sort_by}"')
+    for i, b in enumerate(bins):
+        if not any(item["tags"].get(sort_by) == b for item in pool):
+            raise ParamError(f"engineParams.bins[{i}]", f'no item has {sort_by} "{b}"')
+    for name, m in (("binLabels", labels), ("binSamples", samples)):
+        for key in m:
+            if key not in bins:
+                raise ParamError(f"engineParams.{name}.{key}", f'"{key}" is not one of the bins')
+    for key, item_id in samples.items():
+        match = [i for i in items if i["itemId"] == item_id]
+        if not match or match[0]["tags"].get(sort_by) != key:
+            raise ParamError(f"engineParams.binSamples.{key}", f'expected an item with {sort_by} "{key}"')
+    return ["bins", "sortBy", "binLabels", "binSamples"]
+
+
+@dataclass(frozen=True)
+class Engine:
+    dart_file: str
+    eligible_skills: frozenset[str]
+    check: Callable[[dict, list[dict], dict], list[str]]
+    # engineParams whose values are text keys of the locale texts.
+    text_key_maps: tuple[str, ...] = ()
+
+
+ENGINES: dict[str, Engine] = {
+    "ENG.ODD_ONE_OUT": Engine(
+        "packages/engines/choice/lib/src/odd_one_out.dart",
+        frozenset({"COG.CLS", "COG.LOG", "VIS.DSC"}),
+        _odd_one_out,
+    ),
+    "ENG.MATCH_IDENTICAL": Engine(
+        "packages/engines/pairing/lib/src/match_identical.dart",
+        frozenset({"VIS.MAS", "VIS.DSC"}),
+        _match_identical,
+    ),
+    "ENG.CATEGORY_SORT": Engine(
+        "packages/engines/slots/lib/src/category_sort.dart",
+        frozenset({"COG.CLS", "VIS.MAS"}),
+        _category_sort,
+        text_key_maps=("binLabels",),
+    ),
+}
+
+
+# --------------------------------------------------------------------------
+# Reference lists read from the docs (single source, not copied here)
+
+
+def read_taxonomy(root: str, report: Report) -> tuple[set[str], set[str]]:
+    path = os.path.join(root, TAXONOMY_DOC)
+    rel = TAXONOMY_DOC.replace(os.sep, "/")
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        report.error(rel, "", "missing: skill IDs cannot be checked")
+        return set(), set()
+    skills = set(re.findall(r"^\| `([A-Z]{3}\.[A-Z]{3}(?:\.[0-9]{2})?)` \|", text, re.M))
+    if not skills:
+        report.error(rel, "", "no skill rows found (| `XXX.YYY` | …)")
+    return skills, {s.split(".")[0] for s in skills}
+
+
+def read_catalog_engines(root: str, report: Report) -> set[str]:
+    path = os.path.join(root, CATALOG_DOC)
+    rel = CATALOG_DOC.replace(os.sep, "/")
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        report.error(rel, "", "missing: engine IDs cannot be checked")
+        return set()
+    ids = set(re.findall(r"^#### [0-9]+ · .*`(ENG\.[A-Z_]+)`", text, re.M))
+    if not ids:
+        report.error(rel, "", "no engine headings found (#### n · … – `ENG.X`)")
+    return ids
+
+
+# --------------------------------------------------------------------------
+# Validator
+
+
+def rel(root: str, path: str) -> str:
+    return os.path.relpath(path, root).replace(os.sep, "/")
+
+
+class Validator:
+    def __init__(self, root: str):
+        self.root = os.path.abspath(root)
+        self.content = os.path.join(self.root, "content")
+        self.report = Report()
+        self.activity_schema = {v: load_schema(f"activity.v{v}.schema.json") for v in ACTIVITY_SCHEMA_VERSIONS}
+        self.set_schema = load_schema("content-set.v1.schema.json")
+        self.strings_schema = load_schema("locale-strings.v1.schema.json")
+        self.activities: dict[str, tuple[str, dict]] = {}  # id -> (file, json)
+        self.sets: dict[str, tuple[str, dict]] = {}
+        self.strings: dict[tuple[str, str, str], tuple[str, dict]] = {}  # (locale, kind, id)
+        self.valid_activities: set[str] = set()
+        self.valid_sets: set[str] = set()
+
+    # -- helpers ------------------------------------------------------------
+
+    def _load_json(self, path: str) -> Any:
+        r = rel(self.root, path)
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except UnicodeDecodeError:
+            self.report.error(r, "", "not UTF-8")
+        except json.JSONDecodeError as e:
+            self.report.error(r, f"line {e.lineno} column {e.colno}", f"invalid JSON: {e.msg}")
+        return _INVALID
+
+    def _schema(self, file: str, value: Any, schema: dict) -> bool:
+        errs = schema_errors(value, schema, schema)
+        for p, m in errs:
+            self.report.error(file, p, m)
+        return not errs
+
+    def _json_files(self, *parts: str) -> list[str]:
+        d = os.path.join(self.content, *parts)
+        if not os.path.isdir(d):
+            return []
+        return sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith(".json"))
+
+    # -- run ----------------------------------------------------------------
+
+    def run(self) -> Report:
+        if not os.path.isdir(self.content):
+            self.report.error("content", "", "folder not found")
+            return self.report
+        self.skills, self.domains = read_taxonomy(self.root, self.report)
+        self.catalog = read_catalog_engines(self.root, self.report)
+        self.check_all_json_parses()
+        self.load_sets()
+        self.load_activities()
+        self.load_strings()
+        for set_id in sorted(self.valid_sets):
+            self.check_set_files(set_id)
+        for act_id in sorted(self.valid_activities):
+            self.check_activity(act_id)
+        self.check_text_parity()
+        self.check_orphan_texts()
+        self.check_app_copy()
+        return self.report
+
+    def check_all_json_parses(self) -> None:
+        """Every JSON file anywhere under shared/ar/en, not only the known folders."""
+        known = {
+            os.path.join(self.content, "shared", "activities"),
+            os.path.join(self.content, "shared", "content-sets"),
+        } | {os.path.join(self.content, l, k) for l in LOCALES for k in ("activities", "content-sets")}
+        for top in TOPS:
+            for dirpath, _, files in os.walk(os.path.join(self.content, top)):
+                for f in sorted(files):
+                    if f.endswith(".json") and dirpath not in known:
+                        path = os.path.join(dirpath, f)
+                        self._load_json(path)
+                        self.report.warning(rel(self.root, path), "", "JSON file outside the known content folders (D17 layout)")
+
+    # -- content sets ---------------------------------------------------------
+
+    def load_sets(self) -> None:
+        for path in self._json_files("shared", "content-sets"):
+            r = rel(self.root, path)
+            data = self._load_json(path)
+            if data is _INVALID:
+                continue
+            ok = self._schema(r, data, self.set_schema)
+            set_id = data.get("contentSetId") if isinstance(data, dict) else None
+            stem = os.path.basename(path)[: -len(".json")]
+            if isinstance(set_id, str):
+                if set_id != stem:
+                    self.report.error(r, "contentSetId", f'"{set_id}" differs from the file name "{stem}.json"')
+                    ok = False
+                if set_id in self.sets:
+                    self.report.error(r, "contentSetId", f"duplicate ID, also in {self.sets[set_id][0]}")
+                    ok = False
+                else:
+                    self.sets[set_id] = (r, data)
+            if not ok:
+                continue
+            seen: dict[str, int] = {}
+            for i, item in enumerate(data["items"]):
+                if item["itemId"] in seen:
+                    self.report.error(r, f"items[{i}].itemId", f'duplicate item {item["itemId"]} (also items[{seen[item["itemId"]]}])')
+                    ok = False
+                else:
+                    seen[item["itemId"]] = i
+                item.setdefault("tags", None)
+                if item["tags"] is None:
+                    item["tags"] = {}
+            if ok:
+                self.valid_sets.add(set_id)
+
+    def check_set_files(self, set_id: str) -> None:
+        r, data = self.sets[set_id]
+        for i, item in enumerate(data["items"]):
+            vis = item["visual"]
+            if vis["kind"] == "image":
+                self.check_file_ref(r, f"items[{i}].visual.image", vis["image"], "shared", required=True)
+            for loc, audio in (item.get("audio") or {}).items():
+                if audio:
+                    self.check_file_ref(r, f"items[{i}].audio.{loc}", audio, loc, required=False)
+
+    # -- activities -----------------------------------------------------------
+
+    def load_activities(self) -> None:
+        for path in self._json_files("shared", "activities"):
+            r = rel(self.root, path)
+            data = self._load_json(path)
+            if data is _INVALID:
+                continue
+            if not isinstance(data, dict):
+                self.report.error(r, "$", "expected a JSON object")
+                continue
+            version = data.get("schemaVersion")
+            if not isinstance(version, int) or isinstance(version, bool) or version < 1:
+                self.report.error(r, "schemaVersion", "expected an integer >= 1")
+                continue
+            if version not in self.activity_schema:
+                self.report.error(
+                    r, "schemaVersion",
+                    f"this app reads schema version {max(ACTIVITY_SCHEMA_VERSIONS)} at most",
+                )
+                continue
+            ok = self._schema(r, data, self.activity_schema[version])
+            act_id = data.get("activityId")
+            stem = os.path.basename(path)[: -len(".json")]
+            if isinstance(act_id, str):
+                if act_id != stem:
+                    self.report.error(r, "activityId", f'"{act_id}" differs from the file name "{stem}.json"')
+                    ok = False
+                if act_id in self.activities:
+                    self.report.error(r, "activityId", f"duplicate ID, also in {self.activities[act_id][0]}")
+                    ok = False
+                else:
+                    self.activities[act_id] = (r, data)
+            if ok:
+                self.valid_activities.add(act_id)
+
+    def load_strings(self) -> None:
+        for loc in LOCALES:
+            for kind in ("activities", "content-sets"):
+                for path in self._json_files(loc, kind):
+                    r = rel(self.root, path)
+                    data = self._load_json(path)
+                    if data is _INVALID:
+                        continue
+                    if self._schema(r, data, self.strings_schema):
+                        stem = os.path.basename(path)[: -len(".json")]
+                        self.strings[(loc, kind, stem)] = (r, data)
+
+    def check_activity(self, act_id: str) -> None:
+        r, a = self.activities[act_id]
+        rep = self.report
+        locales: list[str] = a["locales"]
+
+        # Rules of ActivityConfig.fromJson / TargetSkills / HintSettings.
+        for loc in locales:
+            if loc not in a["instructions"]:
+                rep.error(r, f"instructions.{loc}", "required for every declared locale")
+        for loc in a["instructions"]:
+            if loc not in locales:
+                rep.warning(r, f"instructions.{loc}", f"locale {loc} is not in locales; the app ignores it")
+        ts = a["targetSkills"]
+        secondary = ts.get("secondary") or []
+        if ts["primary"] in secondary:
+            rep.error(r, "targetSkills.secondary", "must not repeat the primary skill")
+        levels = (a.get("hints") or {}).get("levels") or []
+        for i in range(1, len(levels)):
+            if levels[i] <= levels[i - 1]:
+                rep.error(r, f"hints.levels[{i}]", "levels must be ascending without repeats")
+
+        # Taxonomy (docs/03) and catalog (docs/04).
+        if self.domains and a["domain"] not in self.domains:
+            rep.error(r, "domain", f'"{a["domain"]}" is not a domain of {TAXONOMY_DOC.replace(os.sep, "/")}')
+        if self.skills:
+            for p, s in [("targetSkills.primary", ts["primary"])] + [
+                (f"targetSkills.secondary[{i}]", s) for i, s in enumerate(secondary)
+            ]:
+                if s not in self.skills:
+                    rep.error(r, p, f'"{s}" is not in {TAXONOMY_DOC.replace(os.sep, "/")}')
+
+        engine_id = a["engineId"]
+        engine = ENGINES.get(engine_id)
+        if engine is None:
+            if engine_id in self.catalog:
+                rep.error(r, "engineId", f"{engine_id} is in the catalog but this app version has no engine for it")
+            else:
+                rep.error(r, "engineId", f"unknown engine {engine_id} (docs/04 §4)")
+        elif ts["primary"] not in engine.eligible_skills:
+            rep.error(r, "targetSkills.primary", f'{ts["primary"]} is not eligible for {engine_id}')
+
+        review = a.get("review") or {}
+        if review.get("status") in ("approved", "published") and not (review.get("approvedBy") and review.get("date")):
+            rep.warning(r, "review", f'status "{review["status"]}" without approvedBy and date')
+
+        # Content set and engine parameters.
+        set_id = a["contentRef"]["contentSetId"]
+        item_tags = a["contentRef"].get("itemTags") or {}
+        content = self.sets.get(set_id)
+        if content is None:
+            rep.error(r, "contentRef.contentSetId", f"no content set {set_id} in content/shared/content-sets/")
+        elif set_id in self.valid_sets and engine is not None:
+            items = content[1]["items"]
+            if item_tags and not any(all(i["tags"].get(k) == v for k, v in item_tags.items()) for i in items):
+                rep.error(r, "contentRef.itemTags", "no item of the content set has all these tags")
+            try:
+                known = engine.check(a["engineParams"], items, item_tags)
+            except ParamError as e:
+                rep.error(r, e.field, e.message)
+            else:
+                for key in a["engineParams"]:
+                    if key not in known:
+                        rep.warning(r, f"engineParams.{key}", f"not read by {engine_id}")
+
+        # Files referenced per locale.
+        for loc, ins in a["instructions"].items():
+            for key in ("audio", "audioGirl"):
+                if ins.get(key):
+                    self.check_file_ref(r, f"instructions.{loc}.{key}", ins[key], loc, required=False)
+            if ins.get("demoAnimation"):
+                self.check_file_ref(r, f"instructions.{loc}.demoAnimation", ins["demoAnimation"], loc, required=True)
+
+        # Texts per declared locale: the app merges the content-set texts and
+        # the activity texts (activity_catalog.dart) and reads keys from both.
+        for loc in locales:
+            at = self.strings.get((loc, "activities", act_id))
+            if at is None:
+                if os.path.exists(os.path.join(self.content, loc, "activities", act_id + ".json")):
+                    continue  # already reported as invalid
+                rep.error(r, "locales", f"missing {loc}/activities/{act_id}.json for declared locale {loc}")
+                continue
+            st = self.strings.get((loc, "content-sets", set_id))
+            if st is None and set_id in self.sets:
+                if not os.path.exists(os.path.join(self.content, loc, "content-sets", set_id + ".json")):
+                    rep.error(r, "contentRef.contentSetId", f"missing {loc}/content-sets/{set_id}.json for declared locale {loc}")
+            merged = dict(st[1]) if st else {}
+            merged.update(at[1])
+            used: list[tuple[str, str]] = []
+            if loc in a["instructions"]:
+                used.append((f"instructions.{loc}.text", a["instructions"][loc]["text"]))
+            if a.get("objective"):
+                used.append(("objective", a["objective"]))
+            notes = (a.get("specialistNotes") or {}).get(loc)
+            if notes:
+                used.append((f"specialistNotes.{loc}", notes))
+            if engine is not None:
+                for m in engine.text_key_maps:
+                    v = a["engineParams"].get(m)
+                    if isinstance(v, dict):
+                        used += [(f"engineParams.{m}.{k}", key) for k, key in v.items() if isinstance(key, str)]
+            for p, key in used:
+                if key not in merged:
+                    rep.error(r, p, f'text key "{key}" missing in {at[0]}')
+            if st and set_id in self.valid_sets:
+                for i, item in enumerate(self.sets[set_id][1]["items"]):
+                    if item["label"] not in merged:
+                        rep.error(
+                            self.sets[set_id][0], f"items[{i}].label",
+                            f'text key "{item["label"]}" missing in {st[0]}',
+                        )
+
+    # -- files ------------------------------------------------------------------
+
+    def check_file_ref(self, file: str, fld: str, ref: str, expected_top: str, required: bool) -> None:
+        parts = ref.split("/")
+        if ".." in parts or "" in parts or "." in parts:
+            self.report.error(file, fld, f'"{ref}" must be a plain path inside content/')
+            return
+        if parts[0] != expected_top:
+            self.report.error(file, fld, f'"{ref}" must be under {expected_top}/')
+            return
+        ext = os.path.splitext(ref)[1].lower()
+        if not ref.endswith(BUNDLED_KINDS):
+            self.report.error(file, fld, f'"{ref}": {ext or "no extension"} is not copied into the app (bundle.py: {", ".join(BUNDLED_KINDS)})')
+            return
+        path = os.path.join(self.content, *parts)
+        if not os.path.isfile(path):
+            if required:
+                self.report.error(file, fld, f"file not found: content/{ref}")
+            else:
+                self.report.warning(file, fld, f"audio not found: content/{ref} (allowed while voices are postponed)")
+            return
+        if ext in IMAGE_KINDS and not _image_signature_ok(path, ext):
+            self.report.error(file, fld, f"content/{ref} is not a valid {ext[1:].upper()} file")
+
+    # -- ar / en parity -----------------------------------------------------------
+
+    def check_text_parity(self) -> None:
+        for kind in ("activities", "content-sets"):
+            ids = {k[2] for k in self.strings if k[1] == kind}
+            for i in sorted(ids):
+                ar = self.strings.get(("ar", kind, i))
+                en = self.strings.get(("en", kind, i))
+                if not ar or not en:
+                    continue
+                for key in sorted(set(ar[1]) - set(en[1])):
+                    self.report.error(en[0], key, f"key missing (present in {ar[0]})")
+                for key in sorted(set(en[1]) - set(ar[1])):
+                    self.report.error(ar[0], key, f"key missing (present in {en[0]})")
+
+    def check_orphan_texts(self) -> None:
+        # A content set's texts may exist before an activity uses the set.
+        for (loc, kind, i), (r, _) in sorted(self.strings.items()):
+            shared = os.path.join(self.content, "shared", kind, i + ".json")
+            if kind == "activities":
+                if not os.path.isfile(shared):
+                    self.report.error(r, "", f"no shared/activities/{i}.json for these texts")
+                elif i in self.activities:
+                    locs = self.activities[i][1].get("locales")
+                    if isinstance(locs, list) and loc not in locs:
+                        self.report.warning(r, "", f"{i} does not declare locale {loc}; the app does not read this file")
+            elif not os.path.isfile(shared):
+                self.report.error(r, "", f"no shared/content-sets/{i}.json for these texts")
+
+    # -- app copy -----------------------------------------------------------------
+
+    def check_app_copy(self) -> None:
+        copy = os.path.join(self.root, APP_COPY)
+        copy_rel = APP_COPY.replace(os.sep, "/")
+        if not os.path.isdir(copy):
+            self.report.error(copy_rel, "", "missing: run python3 tool/content/bundle.py")
+            return
+        src = _bundled_files(self.content)
+        dst = _bundled_files(copy)
+        fix = "run python3 tool/content/bundle.py"
+        for f in sorted(set(src) - set(dst)):
+            self.report.error(f"{copy_rel}/{f}", "", f"missing in the app copy ({fix})")
+        for f in sorted(set(dst) - set(src)):
+            self.report.error(f"{copy_rel}/{f}", "", f"not in content/ ({fix})")
+        for f in sorted(set(src) & set(dst)):
+            with open(src[f], "rb") as a, open(dst[f], "rb") as b:
+                if a.read() != b.read():
+                    self.report.error(f"{copy_rel}/{f}", "", f"differs from content/{f} ({fix})")
+        # Flutter does not read sub-folders: pubspec.yaml lists each folder.
+        pubspec = os.path.join(self.root, APP_PUBSPEC)
+        if not os.path.isfile(pubspec):
+            return
+        with open(pubspec, encoding="utf-8") as f:
+            listed = set(re.findall(r"^\s*-\s*(assets/content/\S+?)/?\s*(?:#.*)?$", f.read(), re.M))
+        folders = sorted({os.path.dirname(p) for p in src})
+        for d in folders:
+            if f"assets/content/{d}" not in listed:
+                self.report.error(APP_PUBSPEC.replace(os.sep, "/"), "flutter.assets", f"folder assets/content/{d}/ is not listed; the app cannot load its files")
+
+
+_INVALID = object()
+
+
+def _bundled_files(base: str) -> dict[str, str]:
+    out = {}
+    for top in TOPS:
+        for dirpath, _, files in os.walk(os.path.join(base, top)):
+            for f in files:
+                if f.endswith(BUNDLED_KINDS):
+                    full = os.path.join(dirpath, f)
+                    out[os.path.relpath(full, base).replace(os.sep, "/")] = full
+    return out
+
+
+def _image_signature_ok(path: str, ext: str) -> bool:
+    with open(path, "rb") as f:
+        head = f.read(12)
+    if ext == ".png":
+        return head.startswith(b"\x89PNG\r\n\x1a\n")
+    if ext == ".webp":
+        return head[:4] == b"RIFF" and head[8:12] == b"WEBP"
+    return True
+
+
+# --------------------------------------------------------------------------
+# CLI
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Validate content/ (BK-053).")
+    ap.add_argument("--root", default=DEFAULT_ROOT, help="repository root (default: this checkout)")
+    ap.add_argument("--warnings-as-errors", action="store_true", help="fail on warnings too")
+    ap.add_argument("--quiet-warnings", action="store_true", help="print only errors")
+    args = ap.parse_args(argv)
+
+    report = Validator(args.root).run()
+    gh = os.environ.get("GITHUB_ACTIONS") == "true"
+    for f in report.findings:
+        if f.level == "warning" and args.quiet_warnings:
+            continue
+        print(f)
+        if gh:
+            field_txt = f"{f.field}: " if f.field else ""
+            msg = (field_txt + f.message).replace("%", "%25").replace("\n", "%0A")
+            print(f"::{f.level} file={f.file},title=content::{msg}")
+    n_err, n_warn = len(report.errors), len(report.warnings)
+    print(f"Content validator: {n_err} error(s), {n_warn} warning(s).")
+    return 1 if n_err or (args.warnings_as_errors and n_warn) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
