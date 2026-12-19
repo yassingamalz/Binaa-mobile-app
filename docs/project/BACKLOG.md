@@ -449,7 +449,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E02 – Identity, access and consent
 
 ### BK-040 – Sign-in by invitation and role-based profile picker
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); open: invitation deep links on the platforms, admin role card in mixed-role accounts
 - Visual: yes
 - Labels: phase:2, type:feature, area:child, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian or specialist invited by the center, I want to sign in and see only my own roles and linked children, so that I reach the right area without choosing a role I do not have.
@@ -461,7 +461,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-036, BK-037, BK-034, D22
 
 ### BK-041 – Guardian consent per child
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); consent text placeholder [Assumption – pending D7]
 - Visual: yes
 - Labels: phase:2, type:feature, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian, I want to give, see and withdraw consent for each of my children, so that the center processes my child's data only with my agreement.
@@ -472,7 +472,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-040, D7
 
 ### BK-042 – Adult gate and protected child mode
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19)
 - Visual: yes
 - Labels: phase:2, type:feature, area:child, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian, I want my child to stay inside child mode until an adult passes a gate, so that the child cannot reach settings, the parent area or links out.
@@ -483,7 +483,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-040, D11
 
 ### BK-043 – Specialist PIN and fast child switching on center tablets
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19)
 - Visual: yes
 - Labels: phase:2, type:feature, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a specialist working with several children on one center tablet, I want to unlock with a PIN and switch child quickly, so that sessions start fast and each child's data stays separate.
@@ -494,7 +494,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-040, BK-036, D11, D40, D42
 
 ### BK-044 – Settings, language and sign-out data purge
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); open: "send now" button in the sign-out dialog
 - Visual: yes
 - Labels: phase:2, type:feature, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian or specialist, I want to change language and app settings and to sign out safely, so that the app fits me and no child data stays on a device I leave.

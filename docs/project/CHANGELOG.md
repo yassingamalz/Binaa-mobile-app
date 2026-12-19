@@ -1,5 +1,13 @@
 # Changelog
 
+## Identity in the app (2026-12-19, PR #9 from binaa/bk-040-044-app-identity, Wave A track A1)
+- BK-040: auth behind an interface (fake for tests and `BENAA_AUTH=fake`, Supabase from config only [Assumption – pending D7]); A03 sign-in, recovery and invitation acceptance with the dashboard's `accept_invitation`; no sign-up without invitation; A04 shows only the account's roles and children (D22); admin-only accounts are sent to the web dashboard. New RPC `my_app_context()` with SQL test 10. The demo flow without login still works.
+- BK-041: consent per child at the first guardian sign-in (A05), view and withdraw in A06; no child mode without consent.
+- BK-042: adult gate with a two-digit sum and big keypad (specialists use the PIN) on every exit from child mode, the rail Settings and system back.
+- BK-043: specialist PIN (`set_staff_pin` / `verify_staff_pin`, lock after 5 tries), assigned children only, child switch clears the previous child's state.
+- BK-044: A06 settings (language without restart, sound, animation, low stimulation, high contrast, profile, help, about, PIN, sign out); sign out warns about unsent results and purges the outbox through the BK-050 sync service; auth tokens feed the sync.
+- Adult screens stay portrait on phones (D53). About 100 ARB keys (MSA, no Codex needed). Tests: 251 local tests pass, 36 goldens generated on Linux; CI green.
+
 ## Plan to the complete application (2026-12-19, PR from binaa/plan-full-app)
 - Status review against the original plan: P0 and P1 done, P2 about 40% (identity and dashboard not started), P3 about 55%, P4 child side only.
 - PLAN.md rewritten: goal is the complete application (user: "Vorrei chiudere l'applicativo, non solo le MVP"), waves A (foundations, G2, G3), B (MVP, G4), C (P5 features), pilot last; blocking decisions D6, D7, D21, D30, D31.
