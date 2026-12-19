@@ -54,8 +54,12 @@ flutter:
     # Real-object pictures AR-028 (generated with Codex CLI, D73), for the
     # content set CS-OBJECTS-01 (BK-055).
     - assets/content/shared/images/animals/
+    - assets/content/shared/images/clothes/
     - assets/content/shared/images/emotions/
+    - assets/content/shared/images/food/
     - assets/content/shared/images/fruit/
+    - assets/content/shared/images/household/
+    - assets/content/shared/images/vehicles/
     # Illustrations AR-003 – AR-006 (integrated 2026-12-06, used by BK-033;
     # catalogue in lib/src/common/illustrations.dart).
     - assets/illustrations/scenes/

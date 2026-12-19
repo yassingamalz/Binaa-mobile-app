@@ -59,7 +59,7 @@
   },
   "engineParams": {
     "itemsPerTrial": 4,
-    "basis": "group"
+    "basis": "kind"
   },
   "contentRef": {
     "contentSetId": "CS-OBJECTS-01",
