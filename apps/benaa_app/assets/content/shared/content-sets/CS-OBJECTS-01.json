@@ -1,0 +1,150 @@
+{
+  "contentSetId": "CS-OBJECTS-01",
+  "version": 1,
+  "items": [
+    {
+      "itemId": "fruit_apple",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/apple_red.png"
+      },
+      "label": "fruit_apple",
+      "tags": {
+        "group": "fruit",
+        "name": "apple"
+      }
+    },
+    {
+      "itemId": "fruit_banana",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/banana.png"
+      },
+      "label": "fruit_banana",
+      "tags": {
+        "group": "fruit",
+        "name": "banana"
+      }
+    },
+    {
+      "itemId": "fruit_orange",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/orange.png"
+      },
+      "label": "fruit_orange",
+      "tags": {
+        "group": "fruit",
+        "name": "orange"
+      }
+    },
+    {
+      "itemId": "fruit_grapes",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/grapes.png"
+      },
+      "label": "fruit_grapes",
+      "tags": {
+        "group": "fruit",
+        "name": "grapes"
+      }
+    },
+    {
+      "itemId": "fruit_strawberry",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/strawberry.png"
+      },
+      "label": "fruit_strawberry",
+      "tags": {
+        "group": "fruit",
+        "name": "strawberry"
+      }
+    },
+    {
+      "itemId": "fruit_pear",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/pear.png"
+      },
+      "label": "fruit_pear",
+      "tags": {
+        "group": "fruit",
+        "name": "pear"
+      }
+    },
+    {
+      "itemId": "animal_cat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cat.png"
+      },
+      "label": "animal_cat",
+      "tags": {
+        "group": "animal",
+        "name": "cat"
+      }
+    },
+    {
+      "itemId": "animal_dog",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/dog.png"
+      },
+      "label": "animal_dog",
+      "tags": {
+        "group": "animal",
+        "name": "dog"
+      }
+    },
+    {
+      "itemId": "animal_fish",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/fish.png"
+      },
+      "label": "animal_fish",
+      "tags": {
+        "group": "animal",
+        "name": "fish"
+      }
+    },
+    {
+      "itemId": "animal_bird",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/bird.png"
+      },
+      "label": "animal_bird",
+      "tags": {
+        "group": "animal",
+        "name": "bird"
+      }
+    },
+    {
+      "itemId": "animal_rabbit",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/rabbit.png"
+      },
+      "label": "animal_rabbit",
+      "tags": {
+        "group": "animal",
+        "name": "rabbit"
+      }
+    },
+    {
+      "itemId": "animal_cow",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cow.png"
+      },
+      "label": "animal_cow",
+      "tags": {
+        "group": "animal",
+        "name": "cow"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "fruit_apple": "apple",
+  "fruit_banana": "banana",
+  "fruit_orange": "orange",
+  "fruit_grapes": "grapes",
+  "fruit_strawberry": "strawberry",
+  "fruit_pear": "pear",
+  "animal_cat": "cat",
+  "animal_dog": "dog",
+  "animal_fish": "fish",
+  "animal_bird": "bird",
+  "animal_rabbit": "rabbit",
+  "animal_cow": "cow"
+}
