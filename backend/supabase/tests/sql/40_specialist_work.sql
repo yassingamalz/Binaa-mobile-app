@@ -39,8 +39,10 @@ select tests.ok(not exists (select 1 from jsonb_array_elements(public.specialist
   'after mark reviewed the new results leave W01');
 select tests.ok(exists (select 1 from public.review_marks where child_id = tests.u('nour')
                         and reviewer_id = tests.u('spec_one') and note = 'Fictional review note'), 'review mark stored with the note');
+select tests.logout();  -- audit_log is read by the owner, not by staff
 select tests.ok(exists (select 1 from public.audit_log where action = 'review.marked' and child_id = tests.u('nour')
                         and actor_id = tests.u('spec_one')), 'review.marked audited');
+select tests.login(tests.u('spec_one'));
 select tests.throws($$select public.mark_child_reviewed('00000000-0000-4000-b000-000000000001', repeat('x', 1001))$$,
   '22023', 'review note longer than 1000 characters refused');
 
@@ -66,10 +68,14 @@ select tests.is((select target_level_label from public.goals where skill_id = 'L
 select tests.ok(exists (select 1 from public.plan_versions where plan_id = tests.u('plan_nour') and version_no = 1
                         and reason = 'Fictional reason' and author_id = tests.u('spec_one')
                         and jsonb_array_length(snapshot->'goals') = 2), 'version 1 keeps author, reason and the goals');
+select tests.logout();  -- audit_log is read by the owner, not by staff
 select tests.ok(exists (select 1 from public.audit_log where action = 'plan.version_created' and child_id = tests.u('nour')),
   'plan.version_created audited');
+select tests.login(tests.u('spec_one'));
+select tests.logout();  -- audit_log is read by the owner, not by staff
 select tests.ok(exists (select 1 from public.audit_log where action = 'goal.created' and child_id = tests.u('nour')),
   'goal.created audited');
+select tests.login(tests.u('spec_one'));
 
 -- Concurrent edit (FR-PL-07): the stale row version writes nothing.
 select tests.throws(format($$select public.save_plan_with_goals(%L, %s, 'Stale', '[{"skillId":"COG.ATT","criteria":null}]')$$,
@@ -96,18 +102,24 @@ select tests.is((select jsonb_array_length(snapshot->'goals') from public.plan_v
 -- Clinical records are audited (FR-MON-12) without their text.
 insert into public.assessment_records (center_id, child_id, assessed_on, assessment_type, summary, author_id)
 values (tests.u('center_a'), tests.u('nour'), current_date, 'fictional_review', 'Fictional summary two', tests.u('spec_one'));
+select tests.logout();  -- audit_log is read by the owner, not by staff
 select tests.ok(exists (select 1 from public.audit_log where action = 'assessment.created' and child_id = tests.u('nour')
                         and not details::text like '%Fictional summary two%'), 'assessment.created audited without the text');
+select tests.login(tests.u('spec_one'));
 insert into public.observations (center_id, child_id, context, visibility, observed_on, body, author_id)
 values (tests.u('center_a'), tests.u('nour'), 'home', 'private', current_date, 'Fictional observation three', tests.u('spec_one'));
+select tests.logout();  -- audit_log is read by the owner, not by staff
 select tests.ok(exists (select 1 from public.audit_log where action = 'observation.created' and child_id = tests.u('nour')),
   'observation.created audited');
+select tests.login(tests.u('spec_one'));
 select tests.is(tests.affected($$update public.staff_suggestions set dismissed_at = now(),
                                  dismissed_by = '00000000-0000-4000-a000-000000000002'
                                  where child_id = '00000000-0000-4000-b000-000000000001'$$), 1::bigint,
   'assigned specialist dismisses a suggestion');
+select tests.logout();  -- audit_log is read by the owner, not by staff
 select tests.ok(exists (select 1 from public.audit_log where action = 'suggestion.dismissed' and child_id = tests.u('nour')),
   'suggestion.dismissed audited');
+select tests.login(tests.u('spec_one'));
 
 -- Specialist Two (not assigned) ------------------------------------------------
 select tests.login(tests.u('spec_two'));
