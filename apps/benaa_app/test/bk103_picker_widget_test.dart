@@ -324,7 +324,8 @@ void main() {
       expect(_routeId(tester, 'pickerScreen'), 'A04');
       await tester.tap(find.byKey(const Key('pickerCard_parent')));
       await settle(tester);
-      expect(find.byKey(const Key('portraitComingSoonScreen')), findsOneWidget);
+      // The parent card opens the parent home P01 (BK-075).
+      expect(find.byKey(const Key('parentHomeScreen')), findsOneWidget);
     });
   }
 
@@ -423,7 +424,8 @@ void main() {
       expect(find.byKey(const Key('pickerScreen')), findsOneWidget);
     });
 
-    for (final area in ['parent', 'specialist']) {
+    // The parent card opens P01 since BK-075 (bk075_077_parent_test.dart).
+    for (final area in ['specialist']) {
       testWidgets('$area opens the portrait coming-soon page; "back to '
           'home", the back button and system back return to A04', (
         tester,

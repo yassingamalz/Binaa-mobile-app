@@ -9,6 +9,7 @@ select tests.ok((select bool_and(c.relrowsecurity) from pg_class c join pg_names
 select tests.is((select count(*) from information_schema.columns c
                  where c.table_schema = 'public' and c.column_name = 'child_id'
                    and c.table_name <> 'audit_log'   -- audit rows survive child deletion; center_id null only for global content
+                   and c.table_name in (select tablename from pg_tables where schemaname = 'public')  -- views (v_child_evidence, BK-071) report every column as nullable
                    and not exists (select 1 from information_schema.columns cc
                                    where cc.table_schema = 'public' and cc.table_name = c.table_name
                                      and cc.column_name = 'center_id' and cc.is_nullable = 'NO')), 0::bigint,

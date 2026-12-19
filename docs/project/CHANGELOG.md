@@ -1,5 +1,11 @@
 # Changelog
 
+## Parent area and results aggregation (2026-12-19, PR #11 from binaa/wave-b3-parent, Wave B track B3)
+- BK-071: `skill_summaries` kept by triggers per child, skill, day, context, source and free practice (no total across skills, duplicates ignored, backfill); `v_child_evidence`, `child_skill_results` (assigned specialist only), `goal_criteria_status` / `refresh_goal_criteria` (criteria met → pending review, never closes a goal), `guardian_overview` (D26 C, released items only), `guardian_report_task`. Migration `20261219500001_results_aggregation.sql`, SQL tests 50–51.
+- BK-075 P01 parent home (child switcher, week in plain words, offline cache, sync status card, consent card); the picker's Parent card now opens P01. BK-076 P02 home activities, 7-day marks, "how to help" guidance, off-screen tasks, start child mode. BK-077 P03 progress and P04 notes, only after release, never a diagnosis, no percentages.
+- `ParentRepository` with fake, Supabase [Assumption – pending D7] and device-cache implementations. 58 parent UI strings and 21 guidance texts in Arabic made with Codex CLI (all plural forms checked).
+- D77 and D78 decided by the user; new BK-118. Tests: 22 parent tests, 24 goldens on Linux; CI green.
+
 ## Specialist work in the dashboard (2026-12-19, PR #13 from binaa/wave-b1-specialist, Wave B track B1)
 - BK-073 W01 specialist home with the ready-for-review list (`specialist_home`, `mark_child_reviewed`); BK-068 W04 plan and goals with versions and conflict refusal (`save_plan_with_goals`); BK-069 W05 library of published versions with a live engine preview (silent, D77); BK-070 W06 assign and configure, pause, replace, end, free practice; BK-049 assessments, observations, staff-only suggestions; BK-074 releases to parents and audited control actions; BK-062 W10 content review with checklist A–G (+H for AI content), admin-only publish.
 - The dashboard bundles a copy of `content/` without audio (`tool/bundle_content.py`, a test checks it matches).

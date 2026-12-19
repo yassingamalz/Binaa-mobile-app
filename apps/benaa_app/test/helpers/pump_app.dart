@@ -132,7 +132,9 @@ Future<void> pumpPortraitComingSoon(
   WidgetTester tester,
   Locale locale, {
   BenaaThemeMode themeMode = BenaaThemeMode.standard,
-  String area = 'parent',
+  // The parent card opens P01 since BK-075; the specialist card of the
+  // demo build still opens this page.
+  String area = 'specialist',
 }) async {
   await pumpBenaaApp(
     tester,
