@@ -129,5 +129,16 @@
   "activityNameMatchIdentical": "Find the same",
   "activityNameCategorySort": "Sort it out",
   "activityNameMemoryCards": "Memory game",
-  "activityNameDefault": "Game"
+  "activityNameDefault": "Game",
+  "syncStatusTitle": "Results",
+  "syncStatusAllSent": "All results have reached the center",
+  "syncStatusPending": "{count, plural, =1{1 result is saved on this device} other{{count} results are saved on this device}}",
+  "syncStatusWillSend": "They will be sent to the center automatically when the internet is available.",
+  "syncStatusSending": "Sending to the center…",
+  "syncStatusSignIn": "They will be sent after you sign in again.",
+  "syncStatusLocalOnly": "Results are kept safely on this device.",
+  "syncStatusLastSent": "Last sent: {time}",
+  "syncStatusNeverSent": "Nothing has been sent yet",
+  "syncStatusRejected": "{count, plural, =1{1 result was not accepted by the center} other{{count} results were not accepted by the center}}",
+  "syncNowAction": "Send now"
 }

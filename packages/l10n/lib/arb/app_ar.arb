@@ -623,5 +623,64 @@
   "activityNameDefault": "لعبة",
   "@activityNameDefault": {
     "description": "BK-064: card title of an activity of any other engine without its own title."
+  },
+  "syncStatusTitle": "النتائج",
+  "@syncStatusTitle": {
+    "description": "BK-051: small heading of the sync status card (P01, S01, A06; never in child mode, FR-CM-18). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+  },
+  "syncStatusAllSent": "وصلت كل النتائج إلى المركز",
+  "@syncStatusAllSent": {
+    "description": "BK-051: every result saved on the device reached the center."
+  },
+  "syncStatusPending": "{count, plural, =1{نتيجة واحدة محفوظة على هذا الجهاز} =2{نتيجتان محفوظتان على هذا الجهاز} few{{count} نتائج محفوظة على هذا الجهاز} other{{count} نتيجة محفوظة على هذا الجهاز}}",
+  "@syncStatusPending": {
+    "description": "BK-051: results kept on the device and not yet sent (calm, not an error). count: number of results.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncStatusWillSend": "سنرسلها إلى المركز تلقائيًا عند توفر الإنترنت.",
+  "@syncStatusWillSend": {
+    "description": "BK-051: hint under the pending line: sent automatically when online (NFR-OFF-08)."
+  },
+  "syncStatusSending": "جارٍ الإرسال إلى المركز…",
+  "@syncStatusSending": {
+    "description": "BK-051: hint while an upload runs."
+  },
+  "syncStatusSignIn": "سنرسلها بعد تسجيل الدخول مرة أخرى.",
+  "@syncStatusSignIn": {
+    "description": "BK-051: hint when the session expired: results wait for sign-in."
+  },
+  "syncStatusLocalOnly": "النتائج محفوظة بأمان على هذا الجهاز.",
+  "@syncStatusLocalOnly": {
+    "description": "BK-051: no backend in this build yet: results stay on the device."
+  },
+  "syncStatusLastSent": "آخر إرسال: {time}",
+  "@syncStatusLastSent": {
+    "description": "BK-051: when results last reached the center (FR-SY-04). time: date and time already formatted.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncStatusNeverSent": "لم يُرسَل شيء بعد",
+  "@syncStatusNeverSent": {
+    "description": "BK-051: nothing has reached the center yet from this device."
+  },
+  "syncStatusRejected": "{count, plural, =1{نتيجة واحدة لم يقبلها المركز} =2{نتيجتان لم يقبلهما المركز} few{{count} نتائج لم يقبلها المركز} other{{count} نتيجة لم يقبلها المركز}}",
+  "@syncStatusRejected": {
+    "description": "BK-051, staff only: results the server refused (kept on the device, NFR-OFF-11). count: number of results.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncNowAction": "أرسل الآن",
+  "@syncNowAction": {
+    "description": "BK-051: manual send button (FR-SY-04; before sign-out, FR-ID-10)."
   }
 }
