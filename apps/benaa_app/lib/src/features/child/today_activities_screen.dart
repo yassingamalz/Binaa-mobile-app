@@ -180,7 +180,7 @@ class _TodayCard extends ConsumerWidget {
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     style: textTheme.titleLarge?.copyWith(
-                      fontSize: 21 * f,
+                      fontSize: f * 21,
                       fontWeight: BenaaFonts.extraBold,
                       color: tokens.mode == BenaaThemeMode.standard
                           ? tokens.primaryDark
@@ -228,7 +228,7 @@ class _TodayCard extends ConsumerWidget {
                 centerLabel: true,
                 height: buttonHeight,
                 horizontalPadding: BenaaSpacing.sm * f,
-                textStyle: textTheme.titleLarge?.copyWith(fontSize: 21 * f),
+                textStyle: textTheme.titleLarge?.copyWith(fontSize: f * 21),
                 onPressed: onOpen,
               ),
           ],
@@ -275,7 +275,7 @@ class _DoneOrEmpty extends ConsumerWidget {
               empty ? l10n.childTodayEmpty(g) : l10n.childTodayDoneTitle(g),
               textAlign: TextAlign.center,
               style: textTheme.headlineSmall?.copyWith(
-                fontSize: 26 * f,
+                fontSize: f * 26,
                 fontWeight: BenaaFonts.extraBold,
                 color: tokens.mode == BenaaThemeMode.standard
                     ? tokens.primaryDark
@@ -288,7 +288,7 @@ class _DoneOrEmpty extends ConsumerWidget {
                 l10n.childTodayDoneBody(g),
                 textAlign: TextAlign.center,
                 style: textTheme.bodyLarge?.copyWith(
-                  fontSize: 18 * f,
+                  fontSize: f * 18,
                   color: tokens.ink,
                 ),
               ),
@@ -302,7 +302,7 @@ class _DoneOrEmpty extends ConsumerWidget {
                 icon: Icons.home_rounded,
                 centerLabel: true,
                 height: math.max(48 * f, BenaaSizes.minTouchTarget),
-                textStyle: textTheme.titleLarge?.copyWith(fontSize: 20 * f),
+                textStyle: textTheme.titleLarge?.copyWith(fontSize: f * 20),
                 onPressed: onHome,
               ),
             ),

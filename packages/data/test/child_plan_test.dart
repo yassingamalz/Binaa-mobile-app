@@ -56,7 +56,7 @@ void main() {
       expect(s.comfort, const PlanComfortSettings());
       expect(s.comfort.soundVolume, 70);
       expect(s.comfort.rowVersion, 0);
-      expect(s.accommodations, const ChildAccommodations());
+      expect(s.accommodations, const PlanAccommodations());
       expect(s.accommodations.numeralStyle, 'western');
       expect(s.freePractice, const FreePractice());
       expect(s.avatar, isEmpty);

@@ -176,7 +176,7 @@ class _ActivityDetailsScreenState extends ConsumerState<ActivityDetailsScreen> {
                           textAlign: TextAlign.center,
                           maxLines: 2,
                           style: textTheme.headlineMedium?.copyWith(
-                            fontSize: 32 * f,
+                            fontSize: f * 32,
                             fontWeight: BenaaFonts.extraBold,
                             color: standard ? tokens.primaryDark : tokens.ink,
                           ),
@@ -200,7 +200,7 @@ class _ActivityDetailsScreenState extends ConsumerState<ActivityDetailsScreen> {
                                 key: const Key('detailsGoal'),
                                 maxLines: 2,
                                 style: textTheme.titleLarge?.copyWith(
-                                  fontSize: 22 * f,
+                                  fontSize: f * 22,
                                   color: tokens.ink,
                                 ),
                               ),
@@ -219,7 +219,7 @@ class _ActivityDetailsScreenState extends ConsumerState<ActivityDetailsScreen> {
                             // FR-CM-04: child target size (NFR-A11Y-01).
                             height: math.max(64 * f, 64),
                             textStyle: textTheme.titleLarge?.copyWith(
-                              fontSize: 26 * f,
+                              fontSize: f * 26,
                             ),
                             onPressed: widget.onStart,
                           ),

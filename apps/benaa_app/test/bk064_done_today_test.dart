@@ -20,6 +20,7 @@ import 'bk064_helpers.dart';
 import 'helpers/devices.dart';
 import 'helpers/layout_checks.dart';
 import 'helpers/pump_app.dart';
+import 'helpers/pump_identity.dart';
 import 'helpers/test_fonts.dart';
 
 TestDevice _device(String id) => testDevices.firstWhere((d) => d.id == id);
@@ -141,6 +142,10 @@ void main() {
     await tester.tap(find.byKey(const Key('playerPause')));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('playerLeave')));
+    await settle(tester);
+    // Leaving mid-game goes through the adult gate (FR-CM-09, BK-065).
+    expect(find.byKey(const Key('adultGateDialog')), findsOneWidget);
+    await typeDigits(tester, gateAnswer(tester));
     await settle(tester);
     // Back in the world it came from (BK-064).
     expect(find.byKey(const Key('worldActivitiesScreen')), findsOneWidget);

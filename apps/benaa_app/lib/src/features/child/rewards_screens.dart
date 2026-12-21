@@ -118,7 +118,7 @@ class _BadgeTile extends StatelessWidget {
                 label,
                 maxLines: 1,
                 style: textTheme.titleMedium?.copyWith(
-                  fontSize: 18 * f,
+                  fontSize: f * 18,
                   fontWeight: BenaaFonts.extraBold,
                   color: tokens.mode == BenaaThemeMode.standard
                       ? tokens.primaryDark
@@ -197,7 +197,7 @@ class RewardsScreen extends ConsumerWidget {
                       Text(
                         '${progress.stars}',
                         style: textTheme.headlineSmall?.copyWith(
-                          fontSize: 26 * f,
+                          fontSize: f * 26,
                           fontWeight: BenaaFonts.extraBold,
                           color: standard ? tokens.primaryDark : tokens.ink,
                         ),
@@ -231,13 +231,16 @@ class RewardsScreen extends ConsumerWidget {
               SizedBox(height: gap),
               SizedBox(
                 height: avatarRow,
-                child: _AvatarRow(
-                  progress: progress,
-                  avatar: avatar,
-                  character: character,
-                  f: f,
-                  onChanged: (choice) =>
-                      ref.read(childPlanProvider.notifier).setAvatar(choice),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: _AvatarRow(
+                    progress: progress,
+                    avatar: avatar,
+                    character: character,
+                    f: f,
+                    onChanged: (choice) =>
+                        ref.read(childPlanProvider.notifier).setAvatar(choice),
+                  ),
                 ),
               ),
             ],
@@ -287,33 +290,38 @@ class _RewardTile extends StatelessWidget {
             SizedBox(height: 4 * f),
             // The milestone (reference C08_01): a star and a number; a
             // check once reached. No price, no buy action (D24).
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: 10 * f,
-                vertical: 2 * f,
-              ),
-              decoration: BoxDecoration(
-                color: tokens.star.withValues(alpha: 0.16),
-                borderRadius: BorderRadius.circular(16 * f),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    unlocked ? Icons.check_circle_rounded : Icons.star_rounded,
-                    size: 20 * f,
-                    color: unlocked ? tokens.success : tokens.star,
-                  ),
-                  SizedBox(width: 4 * f),
-                  Text(
-                    '${reward.stars}',
-                    style: textTheme.titleMedium?.copyWith(
-                      fontSize: 17 * f,
-                      fontWeight: BenaaFonts.extraBold,
-                      color: tokens.ink,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: 10 * f,
+                  vertical: 2 * f,
+                ),
+                decoration: BoxDecoration(
+                  color: tokens.star.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(16 * f),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      unlocked
+                          ? Icons.check_circle_rounded
+                          : Icons.star_rounded,
+                      size: 20 * f,
+                      color: unlocked ? tokens.success : tokens.star,
                     ),
-                  ),
-                ],
+                    SizedBox(width: 4 * f),
+                    Text(
+                      '${reward.stars}',
+                      style: textTheme.titleMedium?.copyWith(
+                        fontSize: f * 17,
+                        fontWeight: BenaaFonts.extraBold,
+                        color: tokens.ink,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -346,12 +354,12 @@ class _AvatarRow extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final size = math.max(52 * f, BenaaSizes.minTouchTarget);
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
       children: [
         Text(
           l10n.childAvatarTitle,
           style: textTheme.titleLarge?.copyWith(
-            fontSize: 20 * f,
+            fontSize: f * 20,
             fontWeight: BenaaFonts.extraBold,
             color: tokens.mode == BenaaThemeMode.standard
                 ? tokens.primaryDark
@@ -437,7 +445,9 @@ class _Choice extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: selected ? tokens.primary : Colors.transparent,
+                  color: selected
+                      ? tokens.primary
+                      : tokens.primary.withValues(alpha: 0),
                   width: 3,
                 ),
               ),

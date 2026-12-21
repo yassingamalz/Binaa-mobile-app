@@ -1,7 +1,10 @@
 import 'package:benaa_app/src/app.dart';
+import 'package:benaa_app/src/app/routing/app_router.dart';
+import 'package:benaa_app/src/demo/demo_child_profile.dart';
 import 'package:benaa_app/src/choice/child_gender.dart';
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'devices.dart';
@@ -75,7 +78,7 @@ Future<void> pumpBenaaApp(
   await settle(tester);
 }
 
-/// Opens the coming-soon page from the rail and waits for its images.
+/// Opens the coming-soon page (rail item [from] highlighted) and waits for its images.
 Future<void> pumpComingSoon(
   WidgetTester tester,
   Locale locale, {
@@ -88,7 +91,14 @@ Future<void> pumpComingSoon(
     startScreen: BenaaStartScreen.childHome,
     themeMode: themeMode,
   );
-  await tester.tap(find.byKey(Key('nav_$from')));
+  // The rail items now open their own pages (BK-067): the page is opened
+  // by its route, with the rail item [from] highlighted.
+  GoRouter.of(tester.element(find.byKey(const Key('childNavRail')))).go(
+    Uri(
+      path: AppRoute.comingSoon.location(childRef: demoChildProfile.childRef),
+      queryParameters: {comingSoonFromParameter: from},
+    ).toString(),
+  );
   await settle(tester);
   await tester.runAsync(() async {
     for (final element in find.byType(Image).evaluate()) {

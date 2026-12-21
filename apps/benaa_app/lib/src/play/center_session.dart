@@ -122,7 +122,7 @@ class CenterSessionBar extends StatelessWidget {
               Text(
                 l10n.childCenterSession,
                 style: text.labelLarge?.copyWith(
-                  fontSize: 13 * f,
+                  fontSize: f * 13,
                   color: tokens.ink,
                 ),
               ),
@@ -141,7 +141,7 @@ class CenterSessionBar extends StatelessWidget {
             ),
             label: Text(
               marked ? l10n.childAdultAssistMarked : l10n.childAdultAssist,
-              style: TextStyle(fontSize: 14 * f),
+              style: TextStyle(fontSize: f * 14),
             ),
           ),
         ),

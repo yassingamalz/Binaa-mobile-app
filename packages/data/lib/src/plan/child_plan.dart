@@ -376,16 +376,16 @@ final class PlanComfortSettings {
 
 /// Accommodations (D33: set by the specialist; read-only in the app for
 /// guardians). [numeralStyle] is `western` or `eastern_arabic` (D16).
-final class ChildAccommodations {
-  const ChildAccommodations({
+final class PlanAccommodations {
+  const PlanAccommodations({
     this.tapToPlace = false,
     this.numeralStyle = 'western',
   });
 
-  factory ChildAccommodations.fromJson(Object? json) {
+  factory PlanAccommodations.fromJson(Object? json) {
     final m = _map(json);
     final style = m['numeralStyle'];
-    return ChildAccommodations(
+    return PlanAccommodations(
       tapToPlace: _bool(m['tapToPlace'], false),
       numeralStyle: style is String ? style : 'western',
     );
@@ -403,7 +403,7 @@ final class ChildAccommodations {
 
   @override
   bool operator ==(Object other) =>
-      other is ChildAccommodations &&
+      other is PlanAccommodations &&
       other.tapToPlace == tapToPlace &&
       other.numeralStyle == numeralStyle;
 
@@ -452,7 +452,7 @@ final class ChildPlanSnapshot {
     List<PlanAssignment> assignments = const [],
     List<ActivityVersionRecord> activities = const [],
     this.comfort = const PlanComfortSettings(),
-    this.accommodations = const ChildAccommodations(),
+    this.accommodations = const PlanAccommodations(),
     this.freePractice = const FreePractice(),
     Map<String, String> avatar = const {},
     this.starsTotal = 0,
@@ -489,7 +489,7 @@ final class ChildPlanSnapshot {
           for (final a in list) ?ActivityVersionRecord.tryFromJson(a),
       ],
       comfort: PlanComfortSettings.fromJson(m['comfort']),
-      accommodations: ChildAccommodations.fromJson(m['accommodations']),
+      accommodations: PlanAccommodations.fromJson(m['accommodations']),
       freePractice: FreePractice.fromJson(m['freePractice']),
       avatar: {
         for (final e in rawAvatar.entries)
@@ -507,7 +507,7 @@ final class ChildPlanSnapshot {
   final List<PlanAssignment> assignments;
   final List<ActivityVersionRecord> activities;
   final PlanComfortSettings comfort;
-  final ChildAccommodations accommodations;
+  final PlanAccommodations accommodations;
   final FreePractice freePractice;
 
   /// Avatar preset IDs (never a photo).
