@@ -145,6 +145,28 @@ mixin _SupabaseSpecialist {
     final l = lib['$id@$version'];
     final newest = latest[id];
     final overrides = a['overrides'] as Map<String, dynamic>? ?? const {};
+    if (a['kind'] == AssignmentKind.offscreenTask.wire) {
+      final task = BiText.fromJson(a['task_text']);
+      return PlanAssignment(
+        id: a['id'] as String,
+        kind: AssignmentKind.offscreenTask,
+        taskText: task,
+        activityId: '',
+        activityVersion: 0,
+        title: task,
+        engineId: '',
+        goalId: a['goal_id'] as String?,
+        skillId: a['skill_id'] as String?,
+        place: AssignmentPlace.fromWire(a['place']),
+        frequencyPerWeek: (a['frequency_per_week'] as num?)?.toInt() ?? 1,
+        days: [
+          for (final d in (a['days'] as List?) ?? const []) (d as num).toInt(),
+        ],
+        guidance: ParentGuidance.fromJson(a['parent_guidance']),
+        status: AssignmentStatus.fromWire(a['status']),
+        homeDoneThisWeek: doneThisWeek[a['id']] ?? 0,
+      );
+    }
     return PlanAssignment(
       id: a['id'] as String,
       activityId: id,
@@ -479,7 +501,21 @@ mixin _SupabaseSpecialist {
 
   // --- W06 -----------------------------------------------------------------
 
-  Map<String, Object?> _assignmentRow(AssignmentDraft d) => {
+  Map<String, Object?> _assignmentRow(AssignmentDraft d) => d.isTask
+      ? {
+          // Off-screen task (FR-AS-09): no activity, the text for the
+          // guardian in task_text (docs/11 §9).
+          'goal_id': d.goalId,
+          'skill_id': d.skillId,
+          'activity_id': null,
+          'activity_version': null,
+          'task_text': d.taskText.toJson(),
+          'place': AssignmentPlace.home.wire,
+          'frequency_per_week': d.frequencyPerWeek,
+          'days': d.days.isEmpty ? null : d.days,
+          'parent_guidance': d.guidance.isEmpty ? null : d.guidance.toJson(),
+        }
+      : {
     'goal_id': d.goalId,
     'skill_id': d.skillId,
     'activity_id': d.activityId,
@@ -487,7 +523,7 @@ mixin _SupabaseSpecialist {
     'place': d.place.wire,
     'frequency_per_week': d.frequencyPerWeek,
     'days': d.days.isEmpty ? null : d.days,
-    'difficulty_mode': DifficultyMode.fixed.wire,
+    'difficulty_mode': d.difficultyMode.wire,
     'difficulty_bounds': d.difficulty == null ? null : {'start': d.difficulty},
     'difficulty_locked': d.difficultyLocked,
     'overrides': d.overrides.toJson(),
@@ -516,7 +552,7 @@ mixin _SupabaseSpecialist {
           'center_id': child['center_id'],
           'child_id': childId,
           'plan_id': plan.planId,
-          'kind': 'activity',
+          'kind': draft.kind.wire,
           'created_by': _uid,
         })
         .select('id')

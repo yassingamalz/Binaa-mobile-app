@@ -131,6 +131,7 @@ class _AssignPanelState extends State<AssignPanel> {
           ? widget.activity.difficulty!
           : difficultyLabels.first);
   late bool _locked = _start?.difficultyLocked ?? false;
+  late DifficultyMode _mode = _start?.difficultyMode ?? DifficultyMode.fixed;
   late bool _hints = _start?.overrides.hintsOn ?? true;
   late final _questions = TextEditingController(
     text:
@@ -170,6 +171,7 @@ class _AssignPanelState extends State<AssignPanel> {
       place: _place,
       frequencyPerWeek: _frequency,
       days: _days.toList()..sort(),
+      difficultyMode: _mode,
       difficulty: _difficulty,
       difficultyLocked: _locked,
       overrides: AssignmentOverrides(
@@ -375,8 +377,6 @@ class _AssignPanelState extends State<AssignPanel> {
                       setState(() => _difficulty = v ?? _difficulty),
                 ),
               ),
-              const SizedBox(width: BenaaSpacing.md),
-              StatusChip(l.dashModeFixed, tone: ChipTone.neutral),
               const Spacer(),
               Text(l.dashLockDifficulty),
               Switch(
@@ -386,6 +386,36 @@ class _AssignPanelState extends State<AssignPanel> {
               ),
             ],
           ),
+          const SizedBox(height: BenaaSpacing.sm),
+          // FR-AS-05: `fixed` (default) or `recommend` (W07 shows
+          // suggestions; the specialist decides, BK-089). No automatic
+          // changes **[Assumption – pending D6]**.
+          SegmentedButton<DifficultyMode>(
+            key: const Key('assignMode'),
+            segments: [
+              ButtonSegment(
+                value: DifficultyMode.fixed,
+                label: Text(l.dashModeFixed),
+              ),
+              ButtonSegment(
+                value: DifficultyMode.recommend,
+                label: Text(l.dashModeRecommend),
+              ),
+            ],
+            selected: {_mode},
+            onSelectionChanged: (v) => setState(() => _mode = v.first),
+          ),
+          if (_mode == DifficultyMode.recommend)
+            Padding(
+              padding: const EdgeInsets.only(top: BenaaSpacing.xs),
+              child: Text(
+                _locked ? l.dashModeRecommendLocked : l.dashModeRecommendHint,
+                key: const Key('assignModeHint'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: tokens.inkMuted,
+                ),
+              ),
+            ),
           gap,
           label(l.dashOverrides),
           SwitchListTile(

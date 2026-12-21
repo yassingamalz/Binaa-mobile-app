@@ -581,6 +581,25 @@ mixin _DemoSpecialist {
 
   PlanAssignment _assignmentView(_PlanAssignment a) {
     final d = a.draft;
+    if (d.isTask) {
+      return PlanAssignment(
+        id: a.id,
+        kind: AssignmentKind.offscreenTask,
+        taskText: d.taskText,
+        activityId: '',
+        activityVersion: 0,
+        title: d.taskText,
+        engineId: '',
+        goalId: d.goalId,
+        skillId: d.skillId,
+        place: d.place,
+        frequencyPerWeek: d.frequencyPerWeek,
+        days: d.days,
+        guidance: d.guidance,
+        status: a.status,
+        homeDoneThisWeek: _doneThisWeek(a.id),
+      );
+    }
     final lib = _version(d.activityId, d.activityVersion);
     final latest = _latestPublished(d.activityId);
     return PlanAssignment(
@@ -594,6 +613,7 @@ mixin _DemoSpecialist {
       place: d.place,
       frequencyPerWeek: d.frequencyPerWeek,
       days: d.days,
+      difficultyMode: d.difficultyMode,
       difficulty: d.difficulty,
       difficultyLocked: d.difficultyLocked,
       overrides: d.overrides,
@@ -676,6 +696,25 @@ mixin _DemoSpecialist {
   }
 
   void _checkDraft(_Child child, AssignmentDraft d, {bool newVersion = true}) {
+    if (d.isTask) {
+      // Off-screen task (FR-AS-09): home only, a text in every language
+      // and a goal or a skill (assignments check, docs/11 §9).
+      if (d.taskText.ar.trim().isEmpty ||
+          d.taskText.en.trim().isEmpty ||
+          d.place != AssignmentPlace.home ||
+          (d.goalId == null && d.skillId == null) ||
+          d.frequencyPerWeek < 1 ||
+          d.frequencyPerWeek > 14 ||
+          d.days.any((x) => x < 1 || x > 7)) {
+        throw const BackendException(BackendErrorKind.invalidInput, 'task');
+      }
+      final plan = _openPlan(child.id);
+      if (d.goalId != null &&
+          (plan == null || !plan.goals.any((g) => g.id == d.goalId))) {
+        throw const BackendException(BackendErrorKind.invalidInput, 'goal');
+      }
+      return;
+    }
     final lib = _version(d.activityId, d.activityVersion);
     if (lib == null) throw const BackendException(BackendErrorKind.notFound);
     if (newVersion && !lib.assignable) {
