@@ -24,6 +24,8 @@ Future<bool> showAssignPanel(
   ContentLocale? childLocale,
   PlanAssignment? existing,
   String? replacing,
+  String? initialDifficulty,
+  bool? initialHintsOn,
 }) async {
   final l = AppLocalizations.of(context);
   final saved = await showGeneralDialog<bool>(
@@ -44,6 +46,8 @@ Future<bool> showAssignPanel(
             childLocale: childLocale,
             existing: existing,
             replacing: replacing,
+            initialDifficulty: initialDifficulty,
+            initialHintsOn: initialHintsOn,
           ),
         ),
       ),
@@ -61,6 +65,8 @@ class AssignPanel extends StatefulWidget {
     this.childLocale,
     this.existing,
     this.replacing,
+    this.initialDifficulty,
+    this.initialHintsOn,
   });
 
   final String childId;
@@ -69,6 +75,11 @@ class AssignPanel extends StatefulWidget {
   final ContentLocale? childLocale;
   final PlanAssignment? existing;
   final String? replacing;
+
+  /// A suggestion the specialist opened from W07 (BK-089): the panel starts
+  /// with it; nothing is saved until the specialist saves.
+  final String? initialDifficulty;
+  final bool? initialHintsOn;
 
   @override
   State<AssignPanel> createState() => _AssignPanelState();
@@ -126,12 +137,14 @@ class _AssignPanelState extends State<AssignPanel> {
   late int _frequency = _start?.frequencyPerWeek ?? 2;
   late Set<int> _days = {...?_start?.days};
   late String _difficulty =
+      widget.initialDifficulty ??
       _start?.difficulty ??
       (difficultyLabels.contains(widget.activity.difficulty)
           ? widget.activity.difficulty!
           : difficultyLabels.first);
   late bool _locked = _start?.difficultyLocked ?? false;
-  late bool _hints = _start?.overrides.hintsOn ?? true;
+  late DifficultyMode _mode = _start?.difficultyMode ?? DifficultyMode.fixed;
+  late bool _hints = widget.initialHintsOn ?? _start?.overrides.hintsOn ?? true;
   late final _questions = TextEditingController(
     text:
         (_start?.overrides.questionCount ?? widget.activity.questionCount)
@@ -170,6 +183,7 @@ class _AssignPanelState extends State<AssignPanel> {
       place: _place,
       frequencyPerWeek: _frequency,
       days: _days.toList()..sort(),
+      difficultyMode: _mode,
       difficulty: _difficulty,
       difficultyLocked: _locked,
       overrides: AssignmentOverrides(
@@ -375,8 +389,6 @@ class _AssignPanelState extends State<AssignPanel> {
                       setState(() => _difficulty = v ?? _difficulty),
                 ),
               ),
-              const SizedBox(width: BenaaSpacing.md),
-              StatusChip(l.dashModeFixed, tone: ChipTone.neutral),
               const Spacer(),
               Text(l.dashLockDifficulty),
               Switch(
@@ -386,6 +398,36 @@ class _AssignPanelState extends State<AssignPanel> {
               ),
             ],
           ),
+          const SizedBox(height: BenaaSpacing.sm),
+          // FR-AS-05: `fixed` (default) or `recommend` (W07 shows
+          // suggestions; the specialist decides, BK-089). No automatic
+          // changes **[Assumption – pending D6]**.
+          SegmentedButton<DifficultyMode>(
+            key: const Key('assignMode'),
+            segments: [
+              ButtonSegment(
+                value: DifficultyMode.fixed,
+                label: Text(l.dashModeFixed),
+              ),
+              ButtonSegment(
+                value: DifficultyMode.recommend,
+                label: Text(l.dashModeRecommend),
+              ),
+            ],
+            selected: {_mode},
+            onSelectionChanged: (v) => setState(() => _mode = v.first),
+          ),
+          if (_mode == DifficultyMode.recommend)
+            Padding(
+              padding: const EdgeInsets.only(top: BenaaSpacing.xs),
+              child: Text(
+                _locked ? l.dashModeRecommendLocked : l.dashModeRecommendHint,
+                key: const Key('assignModeHint'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: tokens.inkMuted,
+                ),
+              ),
+            ),
           gap,
           label(l.dashOverrides),
           SwitchListTile(

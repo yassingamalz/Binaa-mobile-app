@@ -1,5 +1,11 @@
 # Changelog
 
+## Specialist tools (2026-12-21, PR #17 from binaa/wave-c2-specialist-tools, Wave C track C2)
+- BK-089: rule-based difficulty suggestions in W07 for assignments in the new W06 mode "recommend" (evidence and thresholds shown, not an assessment, "Apply" opens W06 prefilled; thresholds [pending D6]); AI support interface, off by default, de-identified input [pending D7].
+- BK-090: 8 off-screen tasks and 9 parent guides under `content/` (Egyptian Arabic with Codex CLI, draft), schemas and validator rules; W04 "Add off-screen task"; P02 "How to help at home".
+- BK-092: activity builder `/content/builder` from W10 (engine templates, picture banks, check with the app loader, live preview, draft, send to review); migration `20261221900001` (`builder_save_draft`, `builder_submit_for_review`, author cannot approve own activity), SQL test 90.
+- Tests: dashboard 118 tests, validator 61, parent P02; goldens on Linux; CI green.
+
 ## Sound–picture engine, odd one out with real kinds, smaller pictures (2026-12-21, PR from binaa/bk-056-116-117-sound-odd-webp)
 - Block chosen by the user with interactive questions (D65): "BK-056 + BK-116 + BK-117 (Recommended)", "Parola parlata (Recommended)", "WebP 512 px (Recommended)", "Esistente + 1 nuova (Recommended)". PR #12 merged into main first (CHANGELOG conflict solved keeping both parts).
 - BK-056: `ENG.SOUND_PICTURE` (spoken word) on the Choice family; per-locale item `audio`, `promptAudio` hook, `VoicePrompts.playAssets`; «listen» button, muted speaker plus the word when the sound is off. In the validator's `ENGINES`. No bundled activity until the voices exist (BK-119, a later chat); words and instruction in Egyptian Arabic written with Codex CLI.

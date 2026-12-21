@@ -22,6 +22,7 @@ import 'package:benaa_app/src/features/settings/device_data.dart';
 import 'package:benaa_data/benaa_data.dart';
 import 'package:benaa_data/testing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -248,6 +249,68 @@ void main() {
       expect(find.byType(Slider), findsNothing);
       expect(find.byIcon(Icons.delete_outline_rounded), findsNothing);
       expect(find.byIcon(Icons.edit_rounded), findsNothing);
+    });
+
+    testWidgets('general tips for the skills of the plan (BK-090, FR-PA-10)', (
+      tester,
+    ) async {
+      setDevice(tester, _device('iphone'), Orientation.portrait);
+      // Earlier tests started loading the same files in their own fake
+      // clock; drop those cached loads so this test reads them afresh
+      // (content files are read with real IO).
+      rootBundle.clear();
+      await pumpParent(tester, location: '/parent/activities');
+      // The section is at the end of a lazy list: scroll while waiting.
+      for (var i = 0; i < 80; i++) {
+        if (find
+            .byKey(const Key('parentGuide_PG-COG'), skipOffstage: false)
+            .evaluate()
+            .isNotEmpty) {
+          break;
+        }
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 30)),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+        final vertical = find.byWidgetPredicate(
+          (w) =>
+              w is Scrollable &&
+              axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+        );
+        if (vertical.evaluate().isNotEmpty) {
+          await tester.drag(
+            vertical.first,
+            const Offset(0, -300),
+            warnIfMissed: false,
+          );
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+      }
+      await settle(tester);
+      expect(
+        find.byKey(const Key('parentGeneralGuidance'), skipOffstage: false),
+        findsOneWidget,
+      );
+      // Domains of this child's skills (COG, VIS), nothing else.
+      for (final id in ['PG-COG', 'PG-VIS']) {
+        expect(
+          find.byKey(Key('parentGuide_$id'), skipOffstage: false),
+          findsOneWidget,
+          reason: id,
+        );
+      }
+      expect(
+        find.byKey(const Key('parentGuide_PG-LNG'), skipOffstage: false),
+        findsNothing,
+      );
+      await tapVisible(tester, find.byKey(const Key('parentGuide_PG-COG')));
+      expect(
+        find.textContaining('Sort things at home together'),
+        findsOneWidget,
+      );
+      // Still nothing that changes the plan, and no scores.
+      expect(find.byType(TextField), findsNothing);
+      expect(_texts(tester).where((t) => t.contains('%')), isEmpty);
     });
 
     testWidgets('an off-screen task is marked "we did it today" (FR-PA-07)', (

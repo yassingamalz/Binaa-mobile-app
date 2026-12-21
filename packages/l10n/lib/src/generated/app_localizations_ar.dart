@@ -3556,4 +3556,249 @@ class AppLocalizationsAr extends AppLocalizations {
   String dashSessionAdultHelped(int count) {
     return 'بمساعدة شخص بالغ: $count';
   }
+
+  @override
+  String get parentGeneralGuidanceTitle => 'إزاي تساعدوا طفلك في البيت';
+
+  @override
+  String get parentGeneralGuidanceIntro =>
+      'نصايح عامة للمهارات اللي طفلك بيتمرن عليها. افتحوا أي موضوع واقروه.';
+
+  @override
+  String get parentGeneralGuidanceNote =>
+      'دي نصايح عامة من مركز بناء، ومش عن نتائج طفلك.';
+
+  @override
+  String get dashOffscreenTask => 'نشاط بعيد عن الشاشة';
+
+  @override
+  String get dashAddOffscreenTask => 'إضافة نشاط بعيد عن الشاشة';
+
+  @override
+  String get dashOffscreenEditTitle => 'تعديل نشاط بعيد عن الشاشة';
+
+  @override
+  String get dashOffscreenNote =>
+      'نشاط واقعي يُنفذ في المنزل. يحدد ولي الأمر في التطبيق إن كان قد تم أو لم يتم؛ وتظهر هذه العلامات في النتائج كتقارير من ولي الأمر، بشكل منفصل عن نتائج الألعاب.';
+
+  @override
+  String get dashOffscreenTemplate => 'البدء بمهمة من القائمة';
+
+  @override
+  String get dashOffscreenTemplateNone => 'كتابة مهمة خاصة';
+
+  @override
+  String get dashOffscreenDraftNote =>
+      'مهام القائمة تكون مسودات حتى يراجعها المسؤول الإكلينيكي';
+
+  @override
+  String get dashOffscreenTaskText => 'ما الذي يجب فعله';
+
+  @override
+  String get dashOffscreenNoGoal => 'لا يوجد هدف: اختر هدفا أو مهمة من القائمة';
+
+  @override
+  String get dashOffscreenNeedText => 'اكتب ما يجب فعله بالعربية والإنجليزية.';
+
+  @override
+  String get dashOffscreenNeedSkill =>
+      'اختر هدفا أو مهمة من القائمة لتحديد المهارة.';
+
+  @override
+  String get dashModeRecommend => 'اقتراح تغييرات';
+
+  @override
+  String get dashModeRecommendHint =>
+      'ستعرض صفحة النتائج اقتراحا لتغيير مستوى الصعوبة عندما تستوفي نتائج التدريب القواعد. لا يتغير شيء حتى تحفظه.';
+
+  @override
+  String get dashModeRecommendLocked =>
+      'مستوى الصعوبة مقفل: لا تظهر اقتراحات ما دام القفل مفعلا.';
+
+  @override
+  String get dashRecTitle => 'اقتراحات للمراجعة';
+
+  @override
+  String get dashRecNotice =>
+      'تأتي الاقتراحات من قواعد بسيطة تطبق على نتائج التدريب في هذه الفترة. وهي ليست تقييما أو تشخيصا. القرار لك: لا يتغير شيء حتى تحفظه في لوحة التكليف.';
+
+  @override
+  String dashRecPendingD6(String trials, String raise, String lower) {
+    return 'قواعد مؤقتة حتى يحددها المسؤول الإكلينيكي: $trials محاولات على الأقل، زيادة عند $raise% إجابات صحيحة دون مساعدة، ومزيد من الدعم أقل من $lower%';
+  }
+
+  @override
+  String get dashRecNone =>
+      'لا توجد اقتراحات لهذه الفترة. تظهر الاقتراحات فقط للأنشطة في وضع «اقتراح تغييرات» دون قفل، وللأهداف التي بلا نشاط.';
+
+  @override
+  String dashRecRaise(String activity, String from, String to) {
+    return '$activity: يُقترح الانتقال من $from إلى $to';
+  }
+
+  @override
+  String dashRecLower(String activity, String from, String to) {
+    return '$activity: يُقترح الرجوع من $from إلى $to';
+  }
+
+  @override
+  String dashRecHints(String activity) {
+    return '$activity: يُقترح تفعيل التلميحات مرة أخرى';
+  }
+
+  @override
+  String dashRecRelated(String activity, String other) {
+    return '$activity يسير بشكل جيد في أعلى مستوى: يُقترح أيضا $other';
+  }
+
+  @override
+  String dashRecGoal(String goal, String other) {
+    return 'الهدف $goal ليس له نشاط بعد: يُقترح $other';
+  }
+
+  @override
+  String dashRecEvidence(String trials, String independent, String assisted) {
+    return 'استنادا إلى $trials محاولة: $independent% إجابات صحيحة دون مساعدة، و$assisted% إجابات صحيحة مع المساعدة';
+  }
+
+  @override
+  String get dashRecOpenW06 => 'المراجعة في لوحة التكليف';
+
+  @override
+  String get dashRecOpenLibrary => 'فتح المكتبة';
+
+  @override
+  String get dashRecDismiss => 'تجاهل';
+
+  @override
+  String get dashAiTitle => 'دعم الذكاء الاصطناعي';
+
+  @override
+  String get dashAiRules =>
+      'يمكن للذكاء الاصطناعي إعداد مسودات نصوص لك فقط. لا يقرر أو يشخص أو يعتمد أو ينشر أو يغير خطة، ولا يكتب لولي الأمر أو الطفل.';
+
+  @override
+  String get dashAiOff =>
+      'متوقف: يلزم أولا اتخاذ قرار الاستضافة وحماية البيانات';
+
+  @override
+  String get dashAiPrivacy =>
+      'تُرسل رموز المهارات والأعداد فقط. لا يُرسل اسم أو معرّف أو تاريخ ميلاد أو ملاحظات.';
+
+  @override
+  String get dashAiDraftSummary => 'إعداد مسودة ملخص التقدم';
+
+  @override
+  String get dashAiDraftLabel => 'مسودة من الذكاء الاصطناعي: راجع وعدّل';
+
+  @override
+  String get dashAiDraftNote =>
+      'لا يُحفظ أو يُشارك أي شيء تلقائيا. استخدم النص بعد مراجعته فقط.';
+
+  @override
+  String get dashAiDiscard => 'حذف المسودة';
+
+  @override
+  String get dashAiFailed => 'تعذر إعداد مسودة الذكاء الاصطناعي. حاول لاحقا.';
+
+  @override
+  String get dashBuilderTitle => 'منشئ الأنشطة';
+
+  @override
+  String get dashBuilderSubtitle =>
+      'أنشئ نشاطا جديدا للعبة موجودة من بنك الصور. يُحفظ كمسودة ويمر بالمراجعة قبل أن يتمكن الأطفال من استخدامه.';
+
+  @override
+  String get dashBuilderFormTitle => 'نشاط جديد';
+
+  @override
+  String get dashBuilderNotice =>
+      'ابدأ بلعبة موجودة في التطبيق. يُفحص كل نشاط وفقا لقواعد التطبيق نفسها، ثم يعتمده مراجع لم ينشئه، وينشره مسؤول. لا يمكن تكليف الأطفال إلا بالأنشطة المنشورة.';
+
+  @override
+  String get dashBuilderEngine => 'اللعبة';
+
+  @override
+  String get dashBuilderBank => 'بنك الصور';
+
+  @override
+  String dashBuilderPictures(String count) {
+    return '$count صورة';
+  }
+
+  @override
+  String get dashBuilderTags => 'الصور المطلوبة';
+
+  @override
+  String get dashBuilderAllPictures => 'كل صور البنك';
+
+  @override
+  String get dashBuilderSkill => 'المهارة الرئيسية';
+
+  @override
+  String get dashBuilderHome => 'مناسب للمنزل';
+
+  @override
+  String get dashBuilderSettings => 'إعدادات اللعبة';
+
+  @override
+  String get dashBuilderTexts => 'النصوص بالعربية والإنجليزية';
+
+  @override
+  String get dashBuilderBoy => 'للولد';
+
+  @override
+  String get dashBuilderGirl => 'للبنت';
+
+  @override
+  String get dashBuilderAiDraft => 'إعداد مسودة النصوص بالذكاء الاصطناعي';
+
+  @override
+  String get dashBuilderCheck => 'فحص';
+
+  @override
+  String get dashBuilderValid => 'جاهز: النشاط يلتزم بقواعد التطبيق';
+
+  @override
+  String get dashBuilderInvalid => 'أصلح هذه الحقول أولا:';
+
+  @override
+  String get dashBuilderFiles => 'عرض الملفات';
+
+  @override
+  String get dashBuilderFilesNote =>
+      'هي نفس الملفات الموجودة في مجلد المحتوى في المستودع. ويمكن إضافتها هناك أيضا.';
+
+  @override
+  String get dashBuilderSave => 'حفظ كمسودة';
+
+  @override
+  String dashBuilderSaved(String id) {
+    return 'حُفظت كمسودة $id. أرسلها إلى المراجعة عندما تكون جاهزة.';
+  }
+
+  @override
+  String get dashBuilderSubmit => 'إرسال إلى المراجعة';
+
+  @override
+  String get dashBuilderSubmitted =>
+      'أُرسلت إلى المراجعة. سيجدها مراجع في مراجعة المحتوى.';
+
+  @override
+  String get dashBuilderVersions => 'الأنشطة المنشأة بالمنشئ';
+
+  @override
+  String get dashBuilderNoVersions => 'لا توجد أنشطة منشأة بالمنشئ حتى الآن.';
+
+  @override
+  String get dashBuilderOpenReview => 'فتح مراجعة المحتوى';
+
+  @override
+  String get dashBuilderNoEngines => 'لا توجد لعبة متاحة للمنشئ.';
+
+  @override
+  String get dashBuilderMade => 'أُنشئ بالمنشئ';
+
+  @override
+  String get dashBuilderOwnNoApprove => 'أنشأته أنت؛ يوافق عليه مراجع آخر';
 }

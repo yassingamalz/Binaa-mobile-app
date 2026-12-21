@@ -1,6 +1,7 @@
 import 'package:benaa_dashboard/src/app.dart';
 import 'package:benaa_dashboard/src/backend/demo_backend.dart';
 import 'package:benaa_dashboard/src/config.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -43,6 +44,10 @@ Future<DemoDashboardBackend> pumpDashboard(
   final b = backend ?? DemoDashboardBackend(now: c.call);
   if (signInAs != null) await b.signIn(signInAs, demoPassword);
   setSize(tester, size);
+  // Bundled content read by an earlier test stays cached as a load that
+  // belongs to that test's fake clock and never completes here: read it
+  // afresh (W06 off-screen catalogue, activity builder).
+  rootBundle.clear();
   // A fresh app each call (a second call starts a new router).
   await tester.pumpWidget(const SizedBox.shrink());
   await tester.pumpWidget(

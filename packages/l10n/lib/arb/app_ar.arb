@@ -4669,5 +4669,360 @@
         "type": "int"
       }
     }
+  },
+  "parentGeneralGuidanceTitle": "إزاي تساعدوا طفلك في البيت",
+  "@parentGeneralGuidanceTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card title (FR-PA-10), parent-facing"
+  },
+  "parentGeneralGuidanceIntro": "نصايح عامة للمهارات اللي طفلك بيتمرن عليها. افتحوا أي موضوع واقروه.",
+  "@parentGeneralGuidanceIntro": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card intro, parent-facing"
+  },
+  "parentGeneralGuidanceNote": "دي نصايح عامة من مركز بناء، ومش عن نتائج طفلك.",
+  "@parentGeneralGuidanceNote": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance footnote: not about the child's results, never a diagnosis"
+  },
+  "dashOffscreenTask": "نشاط بعيد عن الشاشة",
+  "@dashOffscreenTask": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W04 chip and label of an off-screen task (FR-AS-09)"
+  },
+  "dashAddOffscreenTask": "إضافة نشاط بعيد عن الشاشة",
+  "@dashAddOffscreenTask": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W04 button and W06 title: assign an off-screen task"
+  },
+  "dashOffscreenEditTitle": "تعديل نشاط بعيد عن الشاشة",
+  "@dashOffscreenEditTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 title when editing an off-screen task"
+  },
+  "dashOffscreenNote": "نشاط واقعي يُنفذ في المنزل. يحدد ولي الأمر في التطبيق إن كان قد تم أو لم يتم؛ وتظهر هذه العلامات في النتائج كتقارير من ولي الأمر، بشكل منفصل عن نتائج الألعاب.",
+  "@dashOffscreenNote": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task explanation (FR-PA-07, FR-RA-06)"
+  },
+  "dashOffscreenTemplate": "البدء بمهمة من القائمة",
+  "@dashOffscreenTemplate": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: catalogue dropdown label"
+  },
+  "dashOffscreenTemplateNone": "كتابة مهمة خاصة",
+  "@dashOffscreenTemplateNone": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: no catalogue task"
+  },
+  "dashOffscreenDraftNote": "مهام القائمة تكون مسودات حتى يراجعها المسؤول الإكلينيكي",
+  "@dashOffscreenDraftNote": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06: catalogue tasks are drafts (pending D6)"
+  },
+  "dashOffscreenTaskText": "ما الذي يجب فعله",
+  "@dashOffscreenTaskText": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: text for the guardian"
+  },
+  "dashOffscreenNoGoal": "لا يوجد هدف: اختر هدفا أو مهمة من القائمة",
+  "@dashOffscreenNoGoal": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: goal dropdown when no skill is set"
+  },
+  "dashOffscreenNeedText": "اكتب ما يجب فعله بالعربية والإنجليزية.",
+  "@dashOffscreenNeedText": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: validation error"
+  },
+  "dashOffscreenNeedSkill": "اختر هدفا أو مهمة من القائمة لتحديد المهارة.",
+  "@dashOffscreenNeedSkill": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: validation error"
+  },
+  "dashModeRecommend": "اقتراح تغييرات",
+  "@dashModeRecommend": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 difficulty mode recommend (FR-AS-05)"
+  },
+  "dashModeRecommendHint": "ستعرض صفحة النتائج اقتراحا لتغيير مستوى الصعوبة عندما تستوفي نتائج التدريب القواعد. لا يتغير شيء حتى تحفظه.",
+  "@dashModeRecommendHint": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 hint for mode recommend"
+  },
+  "dashModeRecommendLocked": "مستوى الصعوبة مقفل: لا تظهر اقتراحات ما دام القفل مفعلا.",
+  "@dashModeRecommendLocked": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 hint: locked assignment gets no suggestion"
+  },
+  "dashRecTitle": "اقتراحات للمراجعة",
+  "@dashRecTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 card title: rule-based suggestions (BK-089)"
+  },
+  "dashRecNotice": "تأتي الاقتراحات من قواعد بسيطة تطبق على نتائج التدريب في هذه الفترة. وهي ليست تقييما أو تشخيصا. القرار لك: لا يتغير شيء حتى تحفظه في لوحة التكليف.",
+  "@dashRecNotice": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestions notice (NFR-SAFE-05)"
+  },
+  "dashRecPendingD6": "قواعد مؤقتة حتى يحددها المسؤول الإكلينيكي: {trials} محاولات على الأقل، زيادة عند {raise}% إجابات صحيحة دون مساعدة، ومزيد من الدعم أقل من {lower}%",
+  "@dashRecPendingD6": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 thresholds chip (pending D6)",
+    "placeholders": {
+      "trials": {
+        "type": "String"
+      },
+      "raise": {
+        "type": "String"
+      },
+      "lower": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecNone": "لا توجد اقتراحات لهذه الفترة. تظهر الاقتراحات فقط للأنشطة في وضع «اقتراح تغييرات» دون قفل، وللأهداف التي بلا نشاط.",
+  "@dashRecNone": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 no suggestions"
+  },
+  "dashRecRaise": "{activity}: يُقترح الانتقال من {from} إلى {to}",
+  "@dashRecRaise": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: raise difficulty",
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecLower": "{activity}: يُقترح الرجوع من {from} إلى {to}",
+  "@dashRecLower": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: lower difficulty",
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecHints": "{activity}: يُقترح تفعيل التلميحات مرة أخرى",
+  "@dashRecHints": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: hints on",
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecRelated": "{activity} يسير بشكل جيد في أعلى مستوى: يُقترح أيضا {other}",
+  "@dashRecRelated": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: related activity (FR-AI-02)",
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecGoal": "الهدف {goal} ليس له نشاط بعد: يُقترح {other}",
+  "@dashRecGoal": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: activity for a goal (FR-AI-02)",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecEvidence": "استنادا إلى {trials} محاولة: {independent}% إجابات صحيحة دون مساعدة، و{assisted}% إجابات صحيحة مع المساعدة",
+  "@dashRecEvidence": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion evidence",
+    "placeholders": {
+      "trials": {
+        "type": "String"
+      },
+      "independent": {
+        "type": "String"
+      },
+      "assisted": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecOpenW06": "المراجعة في لوحة التكليف",
+  "@dashRecOpenW06": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: open W06 prefilled"
+  },
+  "dashRecOpenLibrary": "فتح المكتبة",
+  "@dashRecOpenLibrary": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: open W05"
+  },
+  "dashRecDismiss": "تجاهل",
+  "@dashRecDismiss": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: dismiss"
+  },
+  "dashAiTitle": "دعم الذكاء الاصطناعي",
+  "@dashAiTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI support card title (FR-AI-06)"
+  },
+  "dashAiRules": "يمكن للذكاء الاصطناعي إعداد مسودات نصوص لك فقط. لا يقرر أو يشخص أو يعتمد أو ينشر أو يغير خطة، ولا يكتب لولي الأمر أو الطفل.",
+  "@dashAiRules": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: what AI may and may not do"
+  },
+  "dashAiOff": "متوقف: يلزم أولا اتخاذ قرار الاستضافة وحماية البيانات",
+  "@dashAiOff": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: disabled default (pending D7)"
+  },
+  "dashAiPrivacy": "تُرسل رموز المهارات والأعداد فقط. لا يُرسل اسم أو معرّف أو تاريخ ميلاد أو ملاحظات.",
+  "@dashAiPrivacy": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: de-identified input (NFR-PRIV-12)"
+  },
+  "dashAiDraftSummary": "إعداد مسودة ملخص التقدم",
+  "@dashAiDraftSummary": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card button"
+  },
+  "dashAiDraftLabel": "مسودة من الذكاء الاصطناعي: راجع وعدّل",
+  "@dashAiDraftLabel": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft label (NFR-SAFE-08)"
+  },
+  "dashAiDraftNote": "لا يُحفظ أو يُشارك أي شيء تلقائيا. استخدم النص بعد مراجعته فقط.",
+  "@dashAiDraftNote": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft note (FR-AI-06)"
+  },
+  "dashAiDiscard": "حذف المسودة",
+  "@dashAiDiscard": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft discard"
+  },
+  "dashAiFailed": "تعذر إعداد مسودة الذكاء الاصطناعي. حاول لاحقا.",
+  "@dashAiFailed": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI error"
+  },
+  "dashBuilderTitle": "منشئ الأنشطة",
+  "@dashBuilderTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder page title and W10 button (BK-092)"
+  },
+  "dashBuilderSubtitle": "أنشئ نشاطا جديدا للعبة موجودة من بنك الصور. يُحفظ كمسودة ويمر بالمراجعة قبل أن يتمكن الأطفال من استخدامه.",
+  "@dashBuilderSubtitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder page subtitle"
+  },
+  "dashBuilderFormTitle": "نشاط جديد",
+  "@dashBuilderFormTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder form card title"
+  },
+  "dashBuilderNotice": "ابدأ بلعبة موجودة في التطبيق. يُفحص كل نشاط وفقا لقواعد التطبيق نفسها، ثم يعتمده مراجع لم ينشئه، وينشره مسؤول. لا يمكن تكليف الأطفال إلا بالأنشطة المنشورة.",
+  "@dashBuilderNotice": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder notice: validator and W10 review (D28, D48)"
+  },
+  "dashBuilderEngine": "اللعبة",
+  "@dashBuilderEngine": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: engine dropdown"
+  },
+  "dashBuilderBank": "بنك الصور",
+  "@dashBuilderBank": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: content set dropdown"
+  },
+  "dashBuilderPictures": "{count} صورة",
+  "@dashBuilderPictures": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: number of items of a picture bank",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashBuilderTags": "الصور المطلوبة",
+  "@dashBuilderTags": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: item tag filter"
+  },
+  "dashBuilderAllPictures": "كل صور البنك",
+  "@dashBuilderAllPictures": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: no tag filter"
+  },
+  "dashBuilderSkill": "المهارة الرئيسية",
+  "@dashBuilderSkill": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: primary skill"
+  },
+  "dashBuilderHome": "مناسب للمنزل",
+  "@dashBuilderHome": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: suitable for home switch"
+  },
+  "dashBuilderSettings": "إعدادات اللعبة",
+  "@dashBuilderSettings": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: engine parameters heading"
+  },
+  "dashBuilderTexts": "النصوص بالعربية والإنجليزية",
+  "@dashBuilderTexts": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: texts heading"
+  },
+  "dashBuilderBoy": "للولد",
+  "@dashBuilderBoy": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: text variant for a boy (D70)"
+  },
+  "dashBuilderGirl": "للبنت",
+  "@dashBuilderGirl": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: text variant for a girl (D70)"
+  },
+  "dashBuilderAiDraft": "إعداد مسودة النصوص بالذكاء الاصطناعي",
+  "@dashBuilderAiDraft": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: AI draft button (FR-AI-04)"
+  },
+  "dashBuilderCheck": "فحص",
+  "@dashBuilderCheck": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: run the validator"
+  },
+  "dashBuilderValid": "جاهز: النشاط يلتزم بقواعد التطبيق",
+  "@dashBuilderValid": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: validation passed"
+  },
+  "dashBuilderInvalid": "أصلح هذه الحقول أولا:",
+  "@dashBuilderInvalid": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: validation failed"
+  },
+  "dashBuilderFiles": "عرض الملفات",
+  "@dashBuilderFiles": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: show the generated JSON files"
+  },
+  "dashBuilderFilesNote": "هي نفس الملفات الموجودة في مجلد المحتوى في المستودع. ويمكن إضافتها هناك أيضا.",
+  "@dashBuilderFilesNote": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder files dialog note"
+  },
+  "dashBuilderSave": "حفظ كمسودة",
+  "@dashBuilderSave": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: save draft"
+  },
+  "dashBuilderSaved": "حُفظت كمسودة {id}. أرسلها إلى المراجعة عندما تكون جاهزة.",
+  "@dashBuilderSaved": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: saved message",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "dashBuilderSubmit": "إرسال إلى المراجعة",
+  "@dashBuilderSubmit": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: draft to in review"
+  },
+  "dashBuilderSubmitted": "أُرسلت إلى المراجعة. سيجدها مراجع في مراجعة المحتوى.",
+  "@dashBuilderSubmitted": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: submitted message"
+  },
+  "dashBuilderVersions": "الأنشطة المنشأة بالمنشئ",
+  "@dashBuilderVersions": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: versions card title"
+  },
+  "dashBuilderNoVersions": "لا توجد أنشطة منشأة بالمنشئ حتى الآن.",
+  "@dashBuilderNoVersions": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: empty list"
+  },
+  "dashBuilderOpenReview": "فتح مراجعة المحتوى",
+  "@dashBuilderOpenReview": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: go to W10"
+  },
+  "dashBuilderNoEngines": "لا توجد لعبة متاحة للمنشئ.",
+  "@dashBuilderNoEngines": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: no template"
+  },
+  "dashBuilderMade": "أُنشئ بالمنشئ",
+  "@dashBuilderMade": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W10 chip of a builder version"
+  },
+  "dashBuilderOwnNoApprove": "أنشأته أنت؛ يوافق عليه مراجع آخر",
+  "@dashBuilderOwnNoApprove": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W10 chip: the author of a builder activity cannot approve it (docs/18)"
   }
 }

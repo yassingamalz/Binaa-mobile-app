@@ -8,6 +8,7 @@ import '../backend/backend.dart';
 import '../backend/models.dart';
 import '../router.dart';
 import '../scope.dart';
+import '../tools/offscreen_task_panel.dart';
 import '../widgets/assign_panel.dart';
 import '../widgets/common.dart';
 import '../widgets/labels.dart';
@@ -937,6 +938,16 @@ class _AssignmentsCard extends StatelessWidget {
   }
 
   Future<void> _edit(BuildContext context, PlanAssignment a) async {
+    if (a.isTask) {
+      final saved = await showOffscreenTaskPanel(
+        context,
+        childId: plan.childId,
+        plan: plan,
+        existing: a,
+      );
+      if (saved && context.mounted) onChanged();
+      return;
+    }
     final backend = DashboardScope.of(context).backend;
     final lib = await backend.library(includeUnpublished: true);
     if (!context.mounted) return;
@@ -1016,6 +1027,22 @@ class _AssignmentsCard extends StatelessWidget {
       key: const Key('assignmentsCard'),
       title: l.dashAssignmentsSection,
       icon: Icons.playlist_add_check_outlined,
+      // Off-screen task (BK-090, FR-AS-09).
+      trailing: readOnly
+          ? null
+          : TextButton.icon(
+              key: const Key('addOffscreenTask'),
+              icon: const Icon(Icons.directions_run_outlined),
+              label: Text(l.dashAddOffscreenTask),
+              onPressed: () async {
+                final saved = await showOffscreenTaskPanel(
+                  context,
+                  childId: plan.childId,
+                  plan: plan,
+                );
+                if (saved && context.mounted) onChanged();
+              },
+            ),
       child: open.isEmpty
           ? Text(
               l.dashAssignmentsEmpty,
@@ -1065,10 +1092,18 @@ class _AssignmentsCard extends StatelessWidget {
                                     key: Key('status_${a.id}'),
                                     tone: assignmentStatusTone(a.status),
                                   ),
-                                  CodeChip(
-                                    'v${a.activityVersion}',
-                                    tone: ChipTone.neutral,
-                                  ),
+                                  if (a.isTask)
+                                    StatusChip(
+                                      l.dashOffscreenTask,
+                                      key: Key('task_${a.id}'),
+                                      tone: ChipTone.brand,
+                                      icon: Icons.directions_run_outlined,
+                                    )
+                                  else
+                                    CodeChip(
+                                      'v${a.activityVersion}',
+                                      tone: ChipTone.neutral,
+                                    ),
                                   if (a.newerVersion != null)
                                     StatusChip(
                                       l.dashNewerVersion('${a.newerVersion}'),
@@ -1086,10 +1121,14 @@ class _AssignmentsCard extends StatelessWidget {
                                     a.days
                                         .map((d) => weekdayLabel(l, d))
                                         .join('، '),
-                                  l.dashDifficultyValue(
-                                    a.difficulty ?? l.dashNotSet,
-                                  ),
+                                  if (!a.isTask)
+                                    l.dashDifficultyValue(
+                                      a.difficulty ?? l.dashNotSet,
+                                    ),
                                   if (a.difficultyLocked) l.dashLocked,
+                                  if (a.difficultyMode ==
+                                      DifficultyMode.recommend)
+                                    l.dashModeRecommend,
                                   if (a.isHome)
                                     weekProgress(
                                       l,
@@ -1152,11 +1191,12 @@ class _AssignmentsCard extends StatelessWidget {
                                   value: 'resume',
                                   child: Text(l.dashResume),
                                 ),
-                              PopupMenuItem(
-                                key: const Key('menuReplace'),
-                                value: 'replace',
-                                child: Text(l.dashReplace),
-                              ),
+                              if (!a.isTask)
+                                PopupMenuItem(
+                                  key: const Key('menuReplace'),
+                                  value: 'replace',
+                                  child: Text(l.dashReplace),
+                                ),
                               PopupMenuItem(
                                 key: const Key('menuEnd'),
                                 value: 'end',

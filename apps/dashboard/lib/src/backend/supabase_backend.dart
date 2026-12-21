@@ -21,10 +21,15 @@ import 'models.dart';
 
 part 'supabase_reports.dart';
 part 'supabase_results.dart';
+part 'supabase_builder.dart';
 part 'supabase_specialist.dart';
 
 class SupabaseDashboardBackend
-    with _SupabaseSpecialist, _SupabaseResults, _SupabaseReports
+    with
+        _SupabaseSpecialist,
+        _SupabaseResults,
+        _SupabaseBuilder,
+        _SupabaseReports
     implements DashboardBackend {
   SupabaseDashboardBackend(this._client, {this.passwordResetRedirect});
 

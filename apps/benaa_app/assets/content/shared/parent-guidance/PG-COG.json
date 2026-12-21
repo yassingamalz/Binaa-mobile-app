@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "guideId": "PG-COG",
+  "version": 1,
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "skills": [
+    "COG.MEM",
+    "COG.CLS",
+    "COG.SEQ"
+  ],
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Demo draft of BK-090 [Assumption – pending D6]: wording and frequency are placeholders for the specialists; not a clinical setting."
+  }
+}

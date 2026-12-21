@@ -24,7 +24,10 @@ What it checks (docs/12 §8.4, docs/17 §9.1):
   - referenced files exist: a missing picture is an error, missing audio a
     warning (voices are postponed, BK-061 / D18);
   - the app's copy apps/benaa_app/assets/content/ is identical to content/
-    (tool/content/bundle.py) and pubspec.yaml lists every folder it needs.
+    (tool/content/bundle.py) and pubspec.yaml lists every folder it needs;
+  - off-screen tasks and general parent guidance (BK-090): schema, file
+    name = ID, domain and skills in the taxonomy, texts for every declared
+    locale with the same keys (and the same number of tips) in ar and en.
 
 The engine rules below are a copy of the Dart presets. When a preset in
 packages/engines changes, change ENGINES here too (the tests name the
@@ -55,6 +58,11 @@ APP_COPY = os.path.join("apps", "benaa_app", "assets", "content")
 APP_PUBSPEC = os.path.join("apps", "benaa_app", "pubspec.yaml")
 TAXONOMY_DOC = os.path.join("docs", "03-skill-taxonomy.md")
 CATALOG_DOC = os.path.join("docs", "04-game-engine-catalog.md")
+# BK-090: home content that is not a game. kind -> (shared schema, texts schema, ID field).
+HOME_KINDS = {
+    "offscreen-tasks": ("offscreen-task.v1.schema.json", "offscreen-task-texts.v1.schema.json", "taskId"),
+    "parent-guidance": ("parent-guidance.v1.schema.json", "parent-guidance-texts.v1.schema.json", "guideId"),
+}
 
 
 # --------------------------------------------------------------------------
@@ -557,6 +565,9 @@ class Validator:
         self.strings: dict[tuple[str, str, str], tuple[str, dict]] = {}  # (locale, kind, id)
         self.valid_activities: set[str] = set()
         self.valid_sets: set[str] = set()
+        self.home_schemas = {
+            kind: (load_schema(shared), load_schema(texts)) for kind, (shared, texts, _) in HOME_KINDS.items()
+        }
 
     # -- helpers ------------------------------------------------------------
 
@@ -601,6 +612,8 @@ class Validator:
             self.check_activity(act_id)
         self.check_text_parity()
         self.check_orphan_texts()
+        for kind in HOME_KINDS:
+            self.check_home_content(kind)
         self.check_app_copy()
         return self.report
 
@@ -609,7 +622,9 @@ class Validator:
         known = {
             os.path.join(self.content, "shared", "activities"),
             os.path.join(self.content, "shared", "content-sets"),
-        } | {os.path.join(self.content, l, k) for l in LOCALES for k in ("activities", "content-sets")}
+        } | {os.path.join(self.content, l, k) for l in LOCALES for k in ("activities", "content-sets")} | {
+            os.path.join(self.content, t, k) for t in TOPS for k in HOME_KINDS
+        }
         for top in TOPS:
             for dirpath, _, files in os.walk(os.path.join(self.content, top)):
                 for f in sorted(files):
@@ -879,6 +894,60 @@ class Validator:
                         self.report.warning(r, "", f"{i} does not declare locale {loc}; the app does not read this file")
             elif not os.path.isfile(shared):
                 self.report.error(r, "", f"no shared/content-sets/{i}.json for these texts")
+
+    # -- off-screen tasks and parent guidance (BK-090) ----------------------------
+
+    def check_home_content(self, kind: str) -> None:
+        shared_schema, texts_schema = self.home_schemas[kind]
+        id_field = HOME_KINDS[kind][2]
+        declared: dict[str, list[str]] = {}
+        for path in self._json_files("shared", kind):
+            r = rel(self.root, path)
+            data = self._load_json(path)
+            if data is _INVALID or not self._schema(r, data, shared_schema):
+                continue
+            stem = os.path.basename(path)[: -len(".json")]
+            item_id = data[id_field]
+            if item_id != stem:
+                self.report.error(r, id_field, f"{item_id} differs from the file name {stem}")
+                continue
+            domain = data["domain"]
+            if self.domains and domain not in self.domains:
+                self.report.error(r, "domain", f"{domain} is not a domain of {TAXONOMY_DOC.replace(os.sep, '/')}")
+            skills = [data["primarySkill"]] if "primarySkill" in data else list(data.get("skills", []))
+            fld = "primarySkill" if "primarySkill" in data else "skills"
+            for i, skill in enumerate(skills):
+                where = fld if fld == "primarySkill" else join_path(fld, i)
+                if self.skills and skill not in self.skills:
+                    self.report.error(r, where, f"{skill} is not in {TAXONOMY_DOC.replace(os.sep, '/')}")
+                elif skill.split(".")[0] != domain:
+                    self.report.error(r, where, f"{skill} is not a skill of domain {domain}")
+            declared[stem] = list(data["locales"])
+        texts: dict[tuple[str, str], tuple[str, dict]] = {}
+        for loc in LOCALES:
+            for path in self._json_files(loc, kind):
+                r = rel(self.root, path)
+                data = self._load_json(path)
+                if data is _INVALID or not self._schema(r, data, texts_schema):
+                    continue
+                stem = os.path.basename(path)[: -len(".json")]
+                if not os.path.isfile(os.path.join(self.content, "shared", kind, stem + ".json")):
+                    self.report.error(r, "", f"no shared/{kind}/{stem}.json for these texts")
+                    continue
+                texts[(loc, stem)] = (r, data)
+        for stem, locales in sorted(declared.items()):
+            for loc in locales:
+                if (loc, stem) not in texts and not os.path.isfile(os.path.join(self.content, loc, kind, stem + ".json")):
+                    self.report.error(f"content/shared/{kind}/{stem}.json", "locales", f"missing {loc}/{kind}/{stem}.json for declared locale {loc}")
+            ar, en = texts.get(("ar", stem)), texts.get(("en", stem))
+            if ar and en:
+                for key in sorted(set(ar[1]) - set(en[1])):
+                    self.report.error(en[0], key, f"key missing (present in {ar[0]})")
+                for key in sorted(set(en[1]) - set(ar[1])):
+                    self.report.error(ar[0], key, f"key missing (present in {en[0]})")
+                if isinstance(ar[1].get("tips"), list) and isinstance(en[1].get("tips"), list) \
+                        and len(ar[1]["tips"]) != len(en[1]["tips"]):
+                    self.report.error(ar[0], "tips", f"{len(ar[1]['tips'])} tips, {en[0]} has {len(en[1]['tips'])}")
 
     # -- app copy -----------------------------------------------------------------
 

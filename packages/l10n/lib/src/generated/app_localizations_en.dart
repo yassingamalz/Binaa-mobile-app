@@ -3532,4 +3532,253 @@ class AppLocalizationsEn extends AppLocalizations {
   String dashSessionAdultHelped(int count) {
     return 'Adult helped: $count';
   }
+
+  @override
+  String get parentGeneralGuidanceTitle => 'How to help at home';
+
+  @override
+  String get parentGeneralGuidanceIntro =>
+      'General tips for the skills your child practises. Open a topic to read them.';
+
+  @override
+  String get parentGeneralGuidanceNote =>
+      'These are general tips from Benaa Center, not about your child\'s results.';
+
+  @override
+  String get dashOffscreenTask => 'Off-screen task';
+
+  @override
+  String get dashAddOffscreenTask => 'Add off-screen task';
+
+  @override
+  String get dashOffscreenEditTitle => 'Edit off-screen task';
+
+  @override
+  String get dashOffscreenNote =>
+      'A real-world task for home. The guardian marks it done or not done in the app; the marks appear in the results as parent reports, apart from game results.';
+
+  @override
+  String get dashOffscreenTemplate => 'Start from a task of the list';
+
+  @override
+  String get dashOffscreenTemplateNone => 'Write my own task';
+
+  @override
+  String get dashOffscreenDraftNote =>
+      'Tasks of the list are drafts until the clinical lead reviews them';
+
+  @override
+  String get dashOffscreenTaskText => 'What to do';
+
+  @override
+  String get dashOffscreenNoGoal =>
+      'No goal: choose a goal or a task from the list';
+
+  @override
+  String get dashOffscreenNeedText =>
+      'Write what to do in Arabic and in English.';
+
+  @override
+  String get dashOffscreenNeedSkill =>
+      'Choose a goal, or a task from the list so the skill is known.';
+
+  @override
+  String get dashModeRecommend => 'Suggest changes';
+
+  @override
+  String get dashModeRecommendHint =>
+      'The results page will suggest a difficulty change when the practice results meet the rules. Nothing changes until you save it.';
+
+  @override
+  String get dashModeRecommendLocked =>
+      'The difficulty is locked: no suggestions while the lock is on.';
+
+  @override
+  String get dashRecTitle => 'Suggestions to review';
+
+  @override
+  String get dashRecNotice =>
+      'Suggestions come from simple rules over the practice results of this period. They are not an assessment or a diagnosis. You decide: nothing changes until you save in the assignment panel.';
+
+  @override
+  String dashRecPendingD6(String trials, String raise, String lower) {
+    return 'Placeholder rules until the clinical lead sets them: at least $trials trials, raise at $raise% correct without help, more support below $lower%';
+  }
+
+  @override
+  String get dashRecNone =>
+      'No suggestions for this period. Only activities in \"suggest changes\" mode without a lock, and goals without an activity, get suggestions.';
+
+  @override
+  String dashRecRaise(String activity, String from, String to) {
+    return '$activity: consider moving from $from to $to';
+  }
+
+  @override
+  String dashRecLower(String activity, String from, String to) {
+    return '$activity: consider moving back from $from to $to';
+  }
+
+  @override
+  String dashRecHints(String activity) {
+    return '$activity: consider turning hints back on';
+  }
+
+  @override
+  String dashRecRelated(String activity, String other) {
+    return '$activity goes well at the highest level: consider also $other';
+  }
+
+  @override
+  String dashRecGoal(String goal, String other) {
+    return 'Goal $goal has no activity yet: consider $other';
+  }
+
+  @override
+  String dashRecEvidence(String trials, String independent, String assisted) {
+    return 'Based on $trials trials: $independent% correct without help, $assisted% correct with help';
+  }
+
+  @override
+  String get dashRecOpenW06 => 'Review in the assignment panel';
+
+  @override
+  String get dashRecOpenLibrary => 'Open the library';
+
+  @override
+  String get dashRecDismiss => 'Dismiss';
+
+  @override
+  String get dashAiTitle => 'AI support';
+
+  @override
+  String get dashAiRules =>
+      'AI can only draft texts for you. It never decides, diagnoses, approves, publishes or changes a plan, and it never writes to parents or children.';
+
+  @override
+  String get dashAiOff =>
+      'Off: needs the hosting and data protection decision first';
+
+  @override
+  String get dashAiPrivacy =>
+      'Only skill codes and counts are sent. No name, ID, birth date or notes.';
+
+  @override
+  String get dashAiDraftSummary => 'Draft a progress summary';
+
+  @override
+  String get dashAiDraftLabel => 'AI draft: check and edit';
+
+  @override
+  String get dashAiDraftNote =>
+      'Nothing is saved or shared automatically. Use the text only after you checked it.';
+
+  @override
+  String get dashAiDiscard => 'Discard draft';
+
+  @override
+  String get dashAiFailed => 'The AI draft could not be made. Try again later.';
+
+  @override
+  String get dashBuilderTitle => 'Activity builder';
+
+  @override
+  String get dashBuilderSubtitle =>
+      'Build a new activity for an existing game from the picture banks. It is saved as a draft and goes through review before children can play it.';
+
+  @override
+  String get dashBuilderFormTitle => 'New activity';
+
+  @override
+  String get dashBuilderNotice =>
+      'Start from a game the app already has. Every activity is checked with the same rules as the app, then a reviewer who did not build it approves it and an admin publishes it. Only published activities can be assigned.';
+
+  @override
+  String get dashBuilderEngine => 'Game';
+
+  @override
+  String get dashBuilderBank => 'Picture bank';
+
+  @override
+  String dashBuilderPictures(String count) {
+    return '$count pictures';
+  }
+
+  @override
+  String get dashBuilderTags => 'Which pictures';
+
+  @override
+  String get dashBuilderAllPictures => 'All pictures of the bank';
+
+  @override
+  String get dashBuilderSkill => 'Main skill';
+
+  @override
+  String get dashBuilderHome => 'Suitable for home';
+
+  @override
+  String get dashBuilderSettings => 'Game settings';
+
+  @override
+  String get dashBuilderTexts => 'Texts in Arabic and English';
+
+  @override
+  String get dashBuilderBoy => 'for a boy';
+
+  @override
+  String get dashBuilderGirl => 'for a girl';
+
+  @override
+  String get dashBuilderAiDraft => 'Draft the texts with AI';
+
+  @override
+  String get dashBuilderCheck => 'Check';
+
+  @override
+  String get dashBuilderValid => 'Ready: the activity follows the app\'s rules';
+
+  @override
+  String get dashBuilderInvalid => 'Fix these fields first:';
+
+  @override
+  String get dashBuilderFiles => 'Show files';
+
+  @override
+  String get dashBuilderFilesNote =>
+      'The same files as in the content folder of the repository. They can also be added there.';
+
+  @override
+  String get dashBuilderSave => 'Save as draft';
+
+  @override
+  String dashBuilderSaved(String id) {
+    return 'Saved as draft $id. Send it to review when it is ready.';
+  }
+
+  @override
+  String get dashBuilderSubmit => 'Send to review';
+
+  @override
+  String get dashBuilderSubmitted =>
+      'Sent to review. A reviewer will find it in content review.';
+
+  @override
+  String get dashBuilderVersions => 'Activities made with the builder';
+
+  @override
+  String get dashBuilderNoVersions =>
+      'No activities made with the builder yet.';
+
+  @override
+  String get dashBuilderOpenReview => 'Open content review';
+
+  @override
+  String get dashBuilderNoEngines => 'No game is available for the builder.';
+
+  @override
+  String get dashBuilderMade => 'Made with the builder';
+
+  @override
+  String get dashBuilderOwnNoApprove =>
+      'You built it: another reviewer approves it';
 }

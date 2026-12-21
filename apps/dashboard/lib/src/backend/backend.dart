@@ -9,10 +9,12 @@ library;
 
 import 'package:benaa_core_models/benaa_core_models.dart';
 
+import 'builder_backend.dart';
 import 'models.dart';
 import 'reports_backend.dart';
 import 'specialist_backend.dart';
 
+export 'builder_backend.dart';
 export 'reports_backend.dart';
 export 'reports_models.dart';
 export 'results_models.dart';
@@ -63,7 +65,7 @@ class BackendException implements Exception {
 }
 
 abstract interface class DashboardBackend
-    implements SpecialistBackend, ReportsBackend {
+    implements SpecialistBackend, BuilderBackend, ReportsBackend {
   // --- Session (BK-045) ---------------------------------------------------
 
   /// Signs in with e-mail and password (FR-ID-02). Throws
