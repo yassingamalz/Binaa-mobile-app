@@ -424,5 +424,52 @@ class DriftWithDart(unittest.TestCase):
             walk(v.load_schema(name), name)
 
 
+TASK = "OST-MOT-0001"
+GUIDE = "PG-COG"
+
+
+class HomeContent(Fixture):
+    """Off-screen tasks and general parent guidance (BK-090)."""
+
+    def test_unknown_field_in_task(self):
+        self.edit(f"shared/offscreen-tasks/{TASK}.json", lambda t: t.update(minutes=10))
+        self.assertOnlyErrors(run(self.root), (f"{TASK}.json", "minutes", "unknown field"))
+
+    def test_task_id_must_match_file_name(self):
+        self.edit(f"shared/offscreen-tasks/{TASK}.json", lambda t: t.update(taskId="OST-MOT-0009"))
+        self.assertOnlyErrors(run(self.root), (f"{TASK}.json", "taskId", "differs from the file name"))
+
+    def test_skill_must_be_in_taxonomy_and_domain(self):
+        self.edit(f"shared/offscreen-tasks/{TASK}.json", lambda t: t.update(primarySkill="SOC.TRN"))
+        self.assertOnlyErrors(run(self.root), (f"{TASK}.json", "primarySkill", "not a skill of domain MOT"))
+        self.edit(f"shared/offscreen-tasks/{TASK}.json", lambda t: t.update(primarySkill="MOT.XYZ"))
+        self.assertOnlyErrors(run(self.root), (f"{TASK}.json", "primarySkill", "is not in docs/03"))
+
+    def test_missing_locale_texts(self):
+        self.remove(f"ar/offscreen-tasks/{TASK}.json")
+        self.assertOnlyErrors(run(self.root), (f"{TASK}.json", "locales", "missing ar/offscreen-tasks"))
+
+    def test_task_text_parity(self):
+        self.edit(f"en/offscreen-tasks/{TASK}.json", lambda t: t.pop("howLong"))
+        report = run(self.root)
+        self.assertTrue(has(report, "error", f"en/offscreen-tasks/{TASK}.json", "howLong", "required"))
+
+    def test_empty_text_is_an_error(self):
+        self.edit(f"ar/offscreen-tasks/{TASK}.json", lambda t: t.update(task="  "))
+        self.assertOnlyErrors(run(self.root), (f"ar/offscreen-tasks/{TASK}.json", "task", ""))
+
+    def test_orphan_texts(self):
+        self.write("en/parent-guidance/PG-XYZ.json", {"title": "x", "intro": "y", "tips": ["z"]})
+        self.assertOnlyErrors(run(self.root), ("en/parent-guidance/PG-XYZ.json", "", "no shared/parent-guidance"))
+
+    def test_tip_count_parity(self):
+        self.edit(f"ar/parent-guidance/{GUIDE}.json", lambda g: g["tips"].pop())
+        self.assertOnlyErrors(run(self.root), (f"ar/parent-guidance/{GUIDE}.json", "tips", "2 tips"))
+
+    def test_guidance_skills_in_domain(self):
+        self.edit(f"shared/parent-guidance/{GUIDE}.json", lambda g: g["skills"].append("LNG.VOC"))
+        self.assertOnlyErrors(run(self.root), (f"{GUIDE}.json", "skills[3]", "not a skill of domain COG"))
+
+
 if __name__ == "__main__":
     unittest.main()

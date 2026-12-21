@@ -52,6 +52,13 @@ flutter:
     - assets/content/en/content-sets/
     - assets/content/shared/activities/
     - assets/content/shared/content-sets/
+    # Off-screen tasks and general parent guidance (BK-090), read by P02.
+    - assets/content/ar/offscreen-tasks/
+    - assets/content/ar/parent-guidance/
+    - assets/content/en/offscreen-tasks/
+    - assets/content/en/parent-guidance/
+    - assets/content/shared/offscreen-tasks/
+    - assets/content/shared/parent-guidance/
     # Real-object pictures AR-028 (generated with Codex CLI, D73), for the
     # content set CS-OBJECTS-01 (BK-055).
     - assets/content/shared/images/animals/

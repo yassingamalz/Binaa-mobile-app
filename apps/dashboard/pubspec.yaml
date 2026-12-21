@@ -39,8 +39,12 @@ flutter:
     # BEGIN bundled content (tool/bundle_content.py)
     - assets/content/ar/activities/
     - assets/content/ar/content-sets/
+    - assets/content/ar/offscreen-tasks/
+    - assets/content/ar/parent-guidance/
     - assets/content/en/activities/
     - assets/content/en/content-sets/
+    - assets/content/en/offscreen-tasks/
+    - assets/content/en/parent-guidance/
     - assets/content/shared/activities/
     - assets/content/shared/content-sets/
     - assets/content/shared/images/animals/
@@ -50,4 +54,6 @@ flutter:
     - assets/content/shared/images/fruit/
     - assets/content/shared/images/household/
     - assets/content/shared/images/vehicles/
+    - assets/content/shared/offscreen-tasks/
+    - assets/content/shared/parent-guidance/
     # END bundled content

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://benaa.invalid/schemas/offscreen-task-texts.v1.schema.json",
+  "title": "Benaa off-screen task texts of one locale",
+  "description": "content/<locale>/offscreen-tasks/<taskId>.json (BK-090). Written for the guardian; the four guidance parts follow FR-AS-06.",
+  "type": "object",
+  "required": [
+    "title",
+    "task",
+    "whatItTrains",
+    "howToHelp",
+    "howLong",
+    "ifFrustrated"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "task": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "whatItTrains": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "howToHelp": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "howLong": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "ifFrustrated": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}
