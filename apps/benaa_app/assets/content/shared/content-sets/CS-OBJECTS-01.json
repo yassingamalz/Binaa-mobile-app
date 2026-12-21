@@ -6,7 +6,7 @@
       "itemId": "fruit_apple",
       "visual": {
         "kind": "image",
-        "image": "shared/images/fruit/apple_red.png"
+        "image": "shared/images/fruit/apple_red.webp"
       },
       "label": "fruit_apple",
       "tags": {
@@ -19,7 +19,7 @@
       "itemId": "fruit_banana",
       "visual": {
         "kind": "image",
-        "image": "shared/images/fruit/banana.png"
+        "image": "shared/images/fruit/banana.webp"
       },
       "label": "fruit_banana",
       "tags": {
@@ -32,7 +32,7 @@
       "itemId": "fruit_orange",
       "visual": {
         "kind": "image",
-        "image": "shared/images/fruit/orange.png"
+        "image": "shared/images/fruit/orange.webp"
       },
       "label": "fruit_orange",
       "tags": {
@@ -45,7 +45,7 @@
       "itemId": "fruit_grapes",
       "visual": {
         "kind": "image",
-        "image": "shared/images/fruit/grapes.png"
+        "image": "shared/images/fruit/grapes.webp"
       },
       "label": "fruit_grapes",
       "tags": {
@@ -58,7 +58,7 @@
       "itemId": "fruit_strawberry",
       "visual": {
         "kind": "image",
-        "image": "shared/images/fruit/strawberry.png"
+        "image": "shared/images/fruit/strawberry.webp"
       },
       "label": "fruit_strawberry",
       "tags": {
@@ -71,7 +71,7 @@
       "itemId": "fruit_pear",
       "visual": {
         "kind": "image",
-        "image": "shared/images/fruit/pear.png"
+        "image": "shared/images/fruit/pear.webp"
       },
       "label": "fruit_pear",
       "tags": {
@@ -84,7 +84,7 @@
       "itemId": "food_carrot",
       "visual": {
         "kind": "image",
-        "image": "shared/images/food/carrot.png"
+        "image": "shared/images/food/carrot.webp"
       },
       "label": "food_carrot",
       "tags": {
@@ -97,7 +97,7 @@
       "itemId": "food_tomato",
       "visual": {
         "kind": "image",
-        "image": "shared/images/food/tomato.png"
+        "image": "shared/images/food/tomato.webp"
       },
       "label": "food_tomato",
       "tags": {
@@ -110,7 +110,7 @@
       "itemId": "food_bread",
       "visual": {
         "kind": "image",
-        "image": "shared/images/food/bread.png"
+        "image": "shared/images/food/bread.webp"
       },
       "label": "food_bread",
       "tags": {
@@ -123,7 +123,7 @@
       "itemId": "food_milk",
       "visual": {
         "kind": "image",
-        "image": "shared/images/food/milk.png"
+        "image": "shared/images/food/milk.webp"
       },
       "label": "food_milk",
       "tags": {
@@ -136,7 +136,7 @@
       "itemId": "food_egg",
       "visual": {
         "kind": "image",
-        "image": "shared/images/food/egg.png"
+        "image": "shared/images/food/egg.webp"
       },
       "label": "food_egg",
       "tags": {
@@ -149,7 +149,7 @@
       "itemId": "food_cheese",
       "visual": {
         "kind": "image",
-        "image": "shared/images/food/cheese.png"
+        "image": "shared/images/food/cheese.webp"
       },
       "label": "food_cheese",
       "tags": {
@@ -162,7 +162,7 @@
       "itemId": "animal_cat",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/cat.png"
+        "image": "shared/images/animals/cat.webp"
       },
       "label": "animal_cat",
       "tags": {
@@ -175,7 +175,7 @@
       "itemId": "animal_dog",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/dog.png"
+        "image": "shared/images/animals/dog.webp"
       },
       "label": "animal_dog",
       "tags": {
@@ -188,7 +188,7 @@
       "itemId": "animal_fish",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/fish.png"
+        "image": "shared/images/animals/fish.webp"
       },
       "label": "animal_fish",
       "tags": {
@@ -201,7 +201,7 @@
       "itemId": "animal_bird",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/bird.png"
+        "image": "shared/images/animals/bird.webp"
       },
       "label": "animal_bird",
       "tags": {
@@ -214,7 +214,7 @@
       "itemId": "animal_rabbit",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/rabbit.png"
+        "image": "shared/images/animals/rabbit.webp"
       },
       "label": "animal_rabbit",
       "tags": {
@@ -227,7 +227,7 @@
       "itemId": "animal_cow",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/cow.png"
+        "image": "shared/images/animals/cow.webp"
       },
       "label": "animal_cow",
       "tags": {
@@ -240,7 +240,7 @@
       "itemId": "clothes_tshirt",
       "visual": {
         "kind": "image",
-        "image": "shared/images/clothes/tshirt.png"
+        "image": "shared/images/clothes/tshirt.webp"
       },
       "label": "clothes_tshirt",
       "tags": {
@@ -253,7 +253,7 @@
       "itemId": "clothes_trousers",
       "visual": {
         "kind": "image",
-        "image": "shared/images/clothes/trousers.png"
+        "image": "shared/images/clothes/trousers.webp"
       },
       "label": "clothes_trousers",
       "tags": {
@@ -266,7 +266,7 @@
       "itemId": "clothes_shoes",
       "visual": {
         "kind": "image",
-        "image": "shared/images/clothes/shoes.png"
+        "image": "shared/images/clothes/shoes.webp"
       },
       "label": "clothes_shoes",
       "tags": {
@@ -279,7 +279,7 @@
       "itemId": "clothes_hat",
       "visual": {
         "kind": "image",
-        "image": "shared/images/clothes/hat.png"
+        "image": "shared/images/clothes/hat.webp"
       },
       "label": "clothes_hat",
       "tags": {
@@ -292,7 +292,7 @@
       "itemId": "clothes_socks",
       "visual": {
         "kind": "image",
-        "image": "shared/images/clothes/socks.png"
+        "image": "shared/images/clothes/socks.webp"
       },
       "label": "clothes_socks",
       "tags": {
@@ -305,7 +305,7 @@
       "itemId": "clothes_jacket",
       "visual": {
         "kind": "image",
-        "image": "shared/images/clothes/jacket.png"
+        "image": "shared/images/clothes/jacket.webp"
       },
       "label": "clothes_jacket",
       "tags": {
@@ -318,7 +318,7 @@
       "itemId": "household_cup",
       "visual": {
         "kind": "image",
-        "image": "shared/images/household/cup.png"
+        "image": "shared/images/household/cup.webp"
       },
       "label": "household_cup",
       "tags": {
@@ -331,7 +331,7 @@
       "itemId": "household_spoon",
       "visual": {
         "kind": "image",
-        "image": "shared/images/household/spoon.png"
+        "image": "shared/images/household/spoon.webp"
       },
       "label": "household_spoon",
       "tags": {
@@ -344,7 +344,7 @@
       "itemId": "household_chair",
       "visual": {
         "kind": "image",
-        "image": "shared/images/household/chair.png"
+        "image": "shared/images/household/chair.webp"
       },
       "label": "household_chair",
       "tags": {
@@ -357,7 +357,7 @@
       "itemId": "household_bed",
       "visual": {
         "kind": "image",
-        "image": "shared/images/household/bed.png"
+        "image": "shared/images/household/bed.webp"
       },
       "label": "household_bed",
       "tags": {
@@ -370,7 +370,7 @@
       "itemId": "household_lamp",
       "visual": {
         "kind": "image",
-        "image": "shared/images/household/lamp.png"
+        "image": "shared/images/household/lamp.webp"
       },
       "label": "household_lamp",
       "tags": {
@@ -383,7 +383,7 @@
       "itemId": "household_toothbrush",
       "visual": {
         "kind": "image",
-        "image": "shared/images/household/toothbrush.png"
+        "image": "shared/images/household/toothbrush.webp"
       },
       "label": "household_toothbrush",
       "tags": {
@@ -396,7 +396,7 @@
       "itemId": "vehicle_car",
       "visual": {
         "kind": "image",
-        "image": "shared/images/vehicles/car.png"
+        "image": "shared/images/vehicles/car.webp"
       },
       "label": "vehicle_car",
       "tags": {
@@ -409,7 +409,7 @@
       "itemId": "vehicle_bus",
       "visual": {
         "kind": "image",
-        "image": "shared/images/vehicles/bus.png"
+        "image": "shared/images/vehicles/bus.webp"
       },
       "label": "vehicle_bus",
       "tags": {
@@ -422,7 +422,7 @@
       "itemId": "vehicle_bicycle",
       "visual": {
         "kind": "image",
-        "image": "shared/images/vehicles/bicycle.png"
+        "image": "shared/images/vehicles/bicycle.webp"
       },
       "label": "vehicle_bicycle",
       "tags": {
@@ -435,7 +435,7 @@
       "itemId": "vehicle_train",
       "visual": {
         "kind": "image",
-        "image": "shared/images/vehicles/train.png"
+        "image": "shared/images/vehicles/train.webp"
       },
       "label": "vehicle_train",
       "tags": {
@@ -448,7 +448,7 @@
       "itemId": "vehicle_airplane",
       "visual": {
         "kind": "image",
-        "image": "shared/images/vehicles/airplane.png"
+        "image": "shared/images/vehicles/airplane.webp"
       },
       "label": "vehicle_airplane",
       "tags": {
@@ -461,7 +461,7 @@
       "itemId": "vehicle_boat",
       "visual": {
         "kind": "image",
-        "image": "shared/images/vehicles/boat.png"
+        "image": "shared/images/vehicles/boat.webp"
       },
       "label": "vehicle_boat",
       "tags": {

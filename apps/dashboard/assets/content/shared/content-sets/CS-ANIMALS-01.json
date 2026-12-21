@@ -6,7 +6,7 @@
       "itemId": "animal_lion",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/lion.png"
+        "image": "shared/images/animals/lion.webp"
       },
       "label": "animal_lion",
       "tags": {
@@ -18,7 +18,7 @@
       "itemId": "animal_elephant",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/elephant.png"
+        "image": "shared/images/animals/elephant.webp"
       },
       "label": "animal_elephant",
       "tags": {
@@ -30,7 +30,7 @@
       "itemId": "animal_turtle",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/turtle.png"
+        "image": "shared/images/animals/turtle.webp"
       },
       "label": "animal_turtle",
       "tags": {
@@ -42,7 +42,7 @@
       "itemId": "animal_butterfly",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/butterfly.png"
+        "image": "shared/images/animals/butterfly.webp"
       },
       "label": "animal_butterfly",
       "tags": {
@@ -54,7 +54,7 @@
       "itemId": "animal_cat",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/cat.png"
+        "image": "shared/images/animals/cat.webp"
       },
       "label": "animal_cat",
       "tags": {
@@ -66,7 +66,7 @@
       "itemId": "animal_dog",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/dog.png"
+        "image": "shared/images/animals/dog.webp"
       },
       "label": "animal_dog",
       "tags": {
@@ -78,7 +78,7 @@
       "itemId": "animal_fish",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/fish.png"
+        "image": "shared/images/animals/fish.webp"
       },
       "label": "animal_fish",
       "tags": {
@@ -90,7 +90,7 @@
       "itemId": "animal_bird",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/bird.png"
+        "image": "shared/images/animals/bird.webp"
       },
       "label": "animal_bird",
       "tags": {
@@ -102,7 +102,7 @@
       "itemId": "animal_rabbit",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/rabbit.png"
+        "image": "shared/images/animals/rabbit.webp"
       },
       "label": "animal_rabbit",
       "tags": {
@@ -114,7 +114,7 @@
       "itemId": "animal_cow",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/cow.png"
+        "image": "shared/images/animals/cow.webp"
       },
       "label": "animal_cow",
       "tags": {

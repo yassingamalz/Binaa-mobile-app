@@ -55,6 +55,7 @@ class ContentItem {
     required this.visual,
     required this.labelKey,
     this.tags = const {},
+    this.audio = const {},
   });
 
   final String itemId;
@@ -65,6 +66,11 @@ class ContentItem {
 
   /// Tags that drive the engine logic (category, colour, shape …).
   final Map<String, String> tags;
+
+  /// Spoken word of the item per locale (BK-056), relative to the content
+  /// bundle, e.g. `ar/audio/words/fruit_apple.mp3`. Empty when the item
+  /// has no recording; a locale without a file is left out.
+  final Map<ContentLocale, String> audio;
 
   /// True when the item has all [wanted] tag values.
   bool matches(Map<String, String> wanted) =>
@@ -103,6 +109,7 @@ class ContentSet {
           visual: ItemVisual.fromJson(f.object('visual')),
           labelKey: f.string('label'),
           tags: Map.unmodifiable(f.stringMap('tags')),
+          audio: _audio(f),
         ),
       );
     }
@@ -159,6 +166,20 @@ class ContentStrings {
     }
     return ContentStrings(locale, values);
   }
+}
+
+/// The optional `audio` object of an item: `{ "ar": path, "en": path }`,
+/// each value a bundle path or null.
+Map<ContentLocale, String> _audio(JsonFields item) {
+  final o = item.optObject('audio');
+  if (o == null) return const {};
+  final audio = <ContentLocale, String>{};
+  for (final e in o.raw.entries) {
+    final locale = o.field(e.key, (_) => ContentLocale.fromWire(e.key));
+    final path = o.optString(e.key);
+    if (path != null) audio[locale] = path;
+  }
+  return Map.unmodifiable(audio);
 }
 
 T _enumByName<T extends Enum>(List<T> values, Object? v) {

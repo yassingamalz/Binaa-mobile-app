@@ -31,6 +31,10 @@ class RecordingVoice implements VoicePrompts {
   Future<void> playAsset(String assetPath) async => played.add(assetPath);
 
   @override
+  Future<void> playAssets(List<String> assetPaths) async =>
+      played.addAll(assetPaths);
+
+  @override
   Future<void> stop() async => stops++;
 
   @override
@@ -47,6 +51,10 @@ class PlayerHarness {
   final List<String> newActivities;
 }
 
+/// Reads a file of the bundled content copy (no real I/O waits).
+Future<String> readBundledContent(String path) async =>
+    File('$contentAssetRoot$path').readAsStringSync();
+
 /// Shows the activity player (C05) for [activityId] with the questions
 /// and cards in a fixed order ([seed]), the theme of [mode] and the boy /
 /// girl choice [gender]; waits for the content and the pictures.
@@ -57,6 +65,7 @@ Future<PlayerHarness> pumpPlayer(
   ChildGender gender = ChildGender.boy,
   BenaaThemeMode mode = BenaaThemeMode.standard,
   int seed = 3,
+  ContentReader? reader,
   String? assignmentId,
   bool lastOfToday = false,
   Future<bool> Function(BuildContext context)? confirmLeave,
@@ -75,9 +84,7 @@ Future<PlayerHarness> pumpPlayer(
         voicePromptsProvider.overrideWithValue(voice),
         resultSinkProvider.overrideWithValue(sink),
         // The bundled files, read without real I/O waits.
-        contentReaderProvider.overrideWithValue(
-          (path) async => File('$contentAssetRoot$path').readAsStringSync(),
-        ),
+        contentReaderProvider.overrideWithValue(reader ?? readBundledContent),
         // No database in widget tests: progress kept in memory (BK-067).
         childProgressStoreProvider.overrideWithValue(ChildProgressStore(null)),
         ...overrides,

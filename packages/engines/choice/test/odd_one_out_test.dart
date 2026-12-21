@@ -113,6 +113,116 @@ void main() {
     );
   });
 
+  group('BK-116 distinct members', () {
+    final objects = ContentSet.fromJson(
+      _json('shared/content-sets/CS-OBJECTS-01.json'),
+    );
+    const distinct = ['ACT-ODD_OBJECT-0001', 'ACT-ODD_OBJECT-0002'];
+
+    test('the object activities use distinct members and pass the checks', () {
+      final registry = EngineRegistry();
+      registerChoiceFamily(registry);
+      for (final id in distinct) {
+        final config = _activity(id);
+        expect(
+          OddOneOutPreset.params(config).members,
+          OddOneOutPreset.membersDistinct,
+        );
+        expect(registry.resolve(config, objects), same(preset));
+      }
+      // The shapes keep the same item on every member card (default).
+      expect(
+        OddOneOutPreset.params(_activity('ACT-ODD_SHAPE-0001')).members,
+        OddOneOutPreset.membersSame,
+      );
+    });
+
+    for (final id in distinct) {
+      test('$id: different members of one kind and one odd item', () {
+        final config = _activity(id);
+        final p = OddOneOutPreset.params(config);
+        for (var seed = 0; seed < 40; seed++) {
+          final trials = preset.planTrials(config, objects, Random(seed));
+          expect(trials, hasLength(config.questionCount));
+          String? lastGroup;
+          String? lastOdd;
+          int? lastIndex;
+          for (final t in trials) {
+            expect(t.options, hasLength(p.itemsPerTrial));
+            final memberIds = [for (final m in t.members) m.itemId];
+            expect(memberIds.toSet(), hasLength(p.itemsPerTrial - 1));
+            final group = objects.item(memberIds.first).tags[p.basis];
+            for (final m in memberIds) {
+              final item = objects.item(m);
+              expect(item.tags[p.basis], group);
+              expect(item.matches(config.contentRef.itemTags), isTrue);
+            }
+            final odd = objects.item(t.oddItemId);
+            expect(odd.tags[p.basis], isNot(group));
+            expect(odd.matches(config.contentRef.itemTags), isTrue);
+            expect(t.memberItemId, memberIds.first);
+            expect(group, isNot(lastGroup));
+            expect(t.oddItemId, isNot(lastOdd));
+            final index = t.options.indexWhere(
+              (o) => o.optionId == t.oddOptionId,
+            );
+            expect(index, isNot(lastIndex));
+            lastGroup = group;
+            lastOdd = t.oddItemId;
+            lastIndex = index;
+          }
+        }
+      });
+    }
+
+    test('the same seed plans the same trials', () {
+      final config = _activity('ACT-ODD_OBJECT-0001');
+      List<List<String>> plan(int seed) => [
+        for (final t in preset.planTrials(config, objects, Random(seed)))
+          [for (final o in t.options) o.itemId],
+      ];
+      expect(plan(7), plan(7));
+    });
+
+    test('members must be "same" or "distinct", with enough items', () {
+      final json =
+          _json('shared/activities/ACT-ODD_OBJECT-0001.json')!
+              as Map<String, Object?>;
+      ActivityConfig withParams(Map<String, Object?> params) =>
+          ActivityConfig.fromJson({...json, 'engineParams': params});
+      expect(
+        () => preset.validate(
+          withParams({'itemsPerTrial': 4, 'basis': 'kind', 'members': 'x'}),
+          objects,
+        ),
+        throwsA(
+          isA<ActivityDataException>().having(
+            (e) => e.path,
+            'path',
+            'engineParams.members',
+          ),
+        ),
+      );
+      expect(
+        () => preset.validate(
+          withParams({
+            'itemsPerTrial': 4,
+            'basis': 'name',
+            'members': 'distinct',
+          }),
+          objects,
+        ),
+        throwsA(
+          isA<ActivityDataException>().having(
+            (e) => e.path,
+            'path',
+            'contentRef',
+          ),
+        ),
+      );
+    });
+  });
+
   group('play area', () {
     final config = _activity('ACT-ODD_SHAPE-0001');
     final trial = preset.planTrials(config, _shapes, Random(2)).first;

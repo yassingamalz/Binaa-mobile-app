@@ -15,6 +15,12 @@ abstract class VoicePrompts {
   /// activity's instruction); a prompt that is still playing stops first.
   Future<void> playAsset(String assetPath);
 
+  /// Plays the audio files [assetPaths] one after the other, each to its
+  /// end (BK-056: the instruction, then the word to find). A prompt that
+  /// is still playing stops first; a later prompt or [stop] cuts the rest
+  /// of the list. A file that cannot play is skipped.
+  Future<void> playAssets(List<String> assetPaths);
+
   /// Stops the prompt that is playing, if any.
   Future<void> stop();
 
@@ -37,6 +43,9 @@ class SilentVoicePrompts implements VoicePrompts {
   Future<void> playAsset(String assetPath) async {}
 
   @override
+  Future<void> playAssets(List<String> assetPaths) async {}
+
+  @override
   Future<void> stop() async {}
 
   @override
@@ -49,24 +58,39 @@ class SilentVoicePrompts implements VoicePrompts {
 class JustAudioVoicePrompts implements VoicePrompts {
   AudioPlayer? _player;
 
+  /// Bumped by every new prompt and by [stop]: a list that is playing
+  /// stops when it sees a newer number.
+  int _generation = 0;
+
   @override
   Future<void> play(String name, Locale locale) =>
       playAsset(VoicePrompts.assetOf(name, locale));
 
   @override
-  Future<void> playAsset(String assetPath) async {
-    try {
-      final player = _player ??= AudioPlayer();
-      await player.stop();
-      await player.setAsset(assetPath);
-      await player.play();
-    } on Object {
-      // Sound is a help, never a requirement.
+  Future<void> playAsset(String assetPath) => playAssets([assetPath]);
+
+  @override
+  Future<void> playAssets(List<String> assetPaths) async {
+    final generation = ++_generation;
+    for (final path in assetPaths) {
+      if (generation != _generation) return;
+      try {
+        final player = _player ??= AudioPlayer();
+        await player.stop();
+        if (generation != _generation) return;
+        await player.setAsset(path);
+        if (generation != _generation) return;
+        // Completes when the file has played to its end (or is stopped).
+        await player.play();
+      } on Object {
+        // Sound is a help, never a requirement: skip this file.
+      }
     }
   }
 
   @override
   Future<void> stop() async {
+    _generation++;
     try {
       await _player?.stop();
     } on Object {
@@ -96,6 +120,10 @@ class SwitchableVoicePrompts implements VoicePrompts {
   @override
   Future<void> playAsset(String assetPath) =>
       isOn() ? inner.playAsset(assetPath) : Future<void>.value();
+
+  @override
+  Future<void> playAssets(List<String> assetPaths) =>
+      isOn() ? inner.playAssets(assetPaths) : Future<void>.value();
 
   @override
   Future<void> stop() => inner.stop();

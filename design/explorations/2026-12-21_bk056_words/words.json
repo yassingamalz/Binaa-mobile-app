@@ -1,0 +1,155 @@
+{
+  "words": {
+    "fruit_apple": {
+      "ar": "تُفّاحة",
+      "en": "apple"
+    },
+    "fruit_banana": {
+      "ar": "موزة",
+      "en": "banana"
+    },
+    "fruit_orange": {
+      "ar": "برتقانة",
+      "en": "orange"
+    },
+    "fruit_grapes": {
+      "ar": "عنب",
+      "en": "grapes"
+    },
+    "fruit_strawberry": {
+      "ar": "فراولة",
+      "en": "strawberry"
+    },
+    "fruit_pear": {
+      "ar": "كمثرى",
+      "en": "pear"
+    },
+    "food_carrot": {
+      "ar": "جَزَرة",
+      "en": "carrot"
+    },
+    "food_tomato": {
+      "ar": "طماطماية",
+      "en": "tomato"
+    },
+    "food_bread": {
+      "ar": "رغيف",
+      "en": "bread"
+    },
+    "food_milk": {
+      "ar": "لبن",
+      "en": "milk"
+    },
+    "food_egg": {
+      "ar": "بيضة",
+      "en": "egg"
+    },
+    "food_cheese": {
+      "ar": "جبنة",
+      "en": "cheese"
+    },
+    "animal_cat": {
+      "ar": "قطة",
+      "en": "cat"
+    },
+    "animal_dog": {
+      "ar": "كلب",
+      "en": "dog"
+    },
+    "animal_fish": {
+      "ar": "سمكة",
+      "en": "fish"
+    },
+    "animal_bird": {
+      "ar": "عصفورة",
+      "en": "bird"
+    },
+    "animal_rabbit": {
+      "ar": "أرنب",
+      "en": "rabbit"
+    },
+    "animal_cow": {
+      "ar": "بقرة",
+      "en": "cow"
+    },
+    "clothes_tshirt": {
+      "ar": "تي شيرت",
+      "en": "t-shirt"
+    },
+    "clothes_trousers": {
+      "ar": "بنطلون",
+      "en": "trousers"
+    },
+    "clothes_shoes": {
+      "ar": "جزم",
+      "en": "shoes"
+    },
+    "clothes_hat": {
+      "ar": "كاب",
+      "en": "hat"
+    },
+    "clothes_socks": {
+      "ar": "شرابات",
+      "en": "socks"
+    },
+    "clothes_jacket": {
+      "ar": "جاكت",
+      "en": "jacket"
+    },
+    "household_cup": {
+      "ar": "كباية",
+      "en": "cup"
+    },
+    "household_spoon": {
+      "ar": "معلقة",
+      "en": "spoon"
+    },
+    "household_chair": {
+      "ar": "كرسي",
+      "en": "chair"
+    },
+    "household_bed": {
+      "ar": "سرير",
+      "en": "bed"
+    },
+    "household_lamp": {
+      "ar": "لمبة",
+      "en": "lamp"
+    },
+    "household_toothbrush": {
+      "ar": "فرشة أسنان",
+      "en": "toothbrush"
+    },
+    "vehicle_car": {
+      "ar": "عربية",
+      "en": "car"
+    },
+    "vehicle_bus": {
+      "ar": "أتوبيس",
+      "en": "bus"
+    },
+    "vehicle_bicycle": {
+      "ar": "عجلة",
+      "en": "bicycle"
+    },
+    "vehicle_train": {
+      "ar": "قطر",
+      "en": "train"
+    },
+    "vehicle_airplane": {
+      "ar": "طيارة",
+      "en": "airplane"
+    },
+    "vehicle_boat": {
+      "ar": "مركب",
+      "en": "boat"
+    }
+  },
+  "instruction": {
+    "boy": "اسمع الكلمة، وبعدين دوس على صورتها!",
+    "girl": "اسمعي الكلمة، وبعدين دوسي على صورتها!",
+    "en": "Listen to the word, then tap its picture!"
+  },
+  "notes": "تي شيرت وفرشة أسنان تعبيران من كلمتين؛ اخترتهما لأنهما الأكثر شيوعًا في المصرية.",
+  "source": "Codex CLI (ChatGPT subscription), 2026-12-21: spoken Cairene Arabic words a parent says to a small child, and the instruction for ENG.SOUND_PICTURE (BK-056). Draft voice text pending specialist review (D6)."
+}

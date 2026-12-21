@@ -13,7 +13,7 @@ Source: roadmap in `docs/brief.md` and `docs/15-roadmap.md`.
 | P0 – Repo and tooling | Monorepo, CLAUDE.md, Melos, labels, CI | G0: CI green on a starter app in both languages | Done in practice: CI green on GitHub (PR #3–#6). G0 was tied to BK-095, now superseded; to be confirmed by the user |
 | P1 – Discovery docs | The 20 deliverables of the center brief | G1: specialist approves the taxonomy; MVP scope frozen | Docs done. G1-scope approved (D47); G1-clinical waits for D6 |
 | P2 – Foundations | Design system, RTL/LTR, ARB, core models, backend and auth with 4 roles, consent, offline cache and sync | G2: login and child profile work end to end in both languages | About 40%: BK-035–038 and BK-114 done; BK-050 outbox on the device only; **BK-040–048 not started** |
-| P3 – Game engines | Engine contract and runner, 5 MVP engines, JSON content, Egyptian Arabic audio | G3: new exercises from JSON only | About 55%: 4 of 5 MVP engines (BK-055, BK-057, BK-058, BK-059) plus emotions (BK-083); validator BK-053. Missing BK-056, BK-060, BK-061, BK-115 |
+| P3 – Game engines | Engine contract and runner, 5 MVP engines, JSON content, Egyptian Arabic audio | G3: new exercises from JSON only | About 70% (2026-12-21): 5 of 5 MVP engines (BK-055, BK-056, BK-057, BK-058, BK-059) plus emotions (BK-083); validator BK-053; pictures as WebP (BK-117). Missing BK-060, BK-061 (audio, review), BK-115, voices BK-119 |
 | P4 – MVP | Binaa app (Skill Building + parent area), specialist dashboard | G4: specialist assigns, child plays, parent sees results per skill | About 10%: child screens only (BK-063, BK-064, BK-065 in part) |
 | P5 – Pilot and growth | Pilot; remaining engines, reports, AI, multi-center | – | Not started, except BK-083 |
 

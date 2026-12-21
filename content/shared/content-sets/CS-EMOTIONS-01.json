@@ -6,7 +6,7 @@
       "itemId": "face_boy_happy",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/boy_happy.png"
+        "image": "shared/images/emotions/boy_happy.webp"
       },
       "label": "face_boy_happy",
       "tags": {
@@ -18,7 +18,7 @@
       "itemId": "face_boy_sad",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/boy_sad.png"
+        "image": "shared/images/emotions/boy_sad.webp"
       },
       "label": "face_boy_sad",
       "tags": {
@@ -30,7 +30,7 @@
       "itemId": "face_boy_angry",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/boy_angry.png"
+        "image": "shared/images/emotions/boy_angry.webp"
       },
       "label": "face_boy_angry",
       "tags": {
@@ -42,7 +42,7 @@
       "itemId": "face_boy_scared",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/boy_scared.png"
+        "image": "shared/images/emotions/boy_scared.webp"
       },
       "label": "face_boy_scared",
       "tags": {
@@ -54,7 +54,7 @@
       "itemId": "face_boy_surprised",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/boy_surprised.png"
+        "image": "shared/images/emotions/boy_surprised.webp"
       },
       "label": "face_boy_surprised",
       "tags": {
@@ -66,7 +66,7 @@
       "itemId": "face_boy_calm",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/boy_calm.png"
+        "image": "shared/images/emotions/boy_calm.webp"
       },
       "label": "face_boy_calm",
       "tags": {
@@ -78,7 +78,7 @@
       "itemId": "face_girl_happy",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/girl_happy.png"
+        "image": "shared/images/emotions/girl_happy.webp"
       },
       "label": "face_girl_happy",
       "tags": {
@@ -90,7 +90,7 @@
       "itemId": "face_girl_sad",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/girl_sad.png"
+        "image": "shared/images/emotions/girl_sad.webp"
       },
       "label": "face_girl_sad",
       "tags": {
@@ -102,7 +102,7 @@
       "itemId": "face_girl_angry",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/girl_angry.png"
+        "image": "shared/images/emotions/girl_angry.webp"
       },
       "label": "face_girl_angry",
       "tags": {
@@ -114,7 +114,7 @@
       "itemId": "face_girl_scared",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/girl_scared.png"
+        "image": "shared/images/emotions/girl_scared.webp"
       },
       "label": "face_girl_scared",
       "tags": {
@@ -126,7 +126,7 @@
       "itemId": "face_girl_surprised",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/girl_surprised.png"
+        "image": "shared/images/emotions/girl_surprised.webp"
       },
       "label": "face_girl_surprised",
       "tags": {
@@ -138,7 +138,7 @@
       "itemId": "face_girl_calm",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/girl_calm.png"
+        "image": "shared/images/emotions/girl_calm.webp"
       },
       "label": "face_girl_calm",
       "tags": {

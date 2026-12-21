@@ -7,6 +7,7 @@ import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../app/providers.dart' show appPreferencesProvider;
 import '../child/child_home_screen.dart' show HomeSizes;
 import '../choice/child_gender.dart';
 import '../common/illustrations.dart';
@@ -188,6 +189,7 @@ class _PlayerState extends ConsumerState<_Player> {
   bool _continueOnResume = false;
   RunnerPhase _lastPhase = RunnerPhase.ready;
   int _lastHint = 0;
+  int _lastTrial = 0;
 
   @override
   void initState() {
@@ -297,15 +299,42 @@ class _PlayerState extends ConsumerState<_Player> {
     _voices.play('$name$girl', Localizations.localeOf(context));
   }
 
-  void _playInstruction() {
+  /// Asset of the spoken instruction for this child, if any.
+  String? get _instructionAsset {
     final instruction =
         widget.activity.config.instructions[_locale] ??
         widget.activity.config.instructions.values.first;
     final audio = _gender == ChildGender.girl
         ? instruction.audioGirl ?? instruction.audio
         : instruction.audio;
-    if (audio == null) return;
-    _voices.playAsset('$contentAssetRoot$audio');
+    return audio == null ? null : '$contentAssetRoot$audio';
+  }
+
+  /// Asset of the current trial's own sound (e.g. the spoken word of
+  /// ENG.SOUND_PICTURE, BK-056), if the engine has one.
+  String? get _promptAsset {
+    if (_runner.isOver) return null;
+    final a = widget.activity;
+    final path = a.preset.promptAudio(_runner.trial, a.content, _locale);
+    return path == null ? null : '$contentAssetRoot$path';
+  }
+
+  /// The instruction, then the trial's sound (first trial, hint level 1
+  /// and the replay button of the prompt).
+  void _playInstruction() {
+    final instruction = _instructionAsset;
+    final prompt = _promptAsset;
+    if (prompt == null) {
+      if (instruction != null) _voices.playAsset(instruction);
+      return;
+    }
+    _voices.playAssets([?instruction, prompt]);
+  }
+
+  /// Only the trial's sound (a new trial, the "listen" button).
+  void _playPrompt() {
+    final prompt = _promptAsset;
+    if (prompt != null) _voices.playAsset(prompt);
   }
 
   void _onRunner() {
@@ -325,6 +354,11 @@ class _PlayerState extends ConsumerState<_Player> {
         default:
           break;
       }
+    }
+    final trial = _runner.trialIndex;
+    if (trial != _lastTrial) {
+      _lastTrial = trial;
+      if (phase == RunnerPhase.play) _playPrompt();
     }
     final hint = _runner.hintLevel;
     if (hint != _lastHint) {
@@ -452,6 +486,8 @@ class _PlayerState extends ConsumerState<_Player> {
         a.config.instructions[_locale]?.textKey ?? 'instruction';
     final phase = _runner.phase;
     final open = phase == RunnerPhase.play || phase == RunnerPhase.modelling;
+    final soundOn = ref.watch(appPreferencesProvider).soundOn;
+    final hasPrompt = _promptAsset != null;
     final cheering = phase == RunnerPhase.feedbackCorrect;
     final boldStyle = textTheme.titleLarge!.copyWith(
       fontWeight: BenaaFonts.extraBold,
@@ -522,6 +558,8 @@ class _PlayerState extends ConsumerState<_Player> {
                               onChoose: open ? _runner.choose : (_) {},
                               targetSize: m.card,
                               assetRoot: contentAssetRoot,
+                              onReplayPrompt: hasPrompt ? _playPrompt : null,
+                              soundOn: soundOn,
                             ),
                           ),
                         ),
