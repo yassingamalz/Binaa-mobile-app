@@ -192,8 +192,7 @@ void main() {
     expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
   });
 
-  testWidgets('placeholder destinations open the "coming soon" page '
-      '(BK-101)', (tester) async {
+  testWidgets('rewards opens its own page C08 (BK-067)', (tester) async {
     setDevice(tester, _tablet, Orientation.landscape);
     await pumpBenaaApp(
       tester,
@@ -202,8 +201,8 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('nav_rewards')));
     await settle(tester);
-    expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
-    expect(find.text('Coming soon'), findsOneWidget);
+    expect(find.byKey(const Key('rewardsScreen')), findsOneWidget);
+    expect(find.text('Rewards'), findsWidgets);
   });
 
   testWidgets('settings open the adult-gate placeholder with the language '

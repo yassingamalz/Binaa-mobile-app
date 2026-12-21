@@ -565,7 +565,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E04 – Offline cache and sync
 
 ### BK-050 – Encrypted local cache, outbox and sync worker
-- Phase: P2 · Batch: 2026-12-14 engines · Status: In progress – remote side done (PR #8, 2026-12-19): Supabase remote, register_device RPC, sync service; still to do: cache of assignments and content, server pull (FR-SY-01/05); real backend after D7
+- Phase: P2 · Batch: 2026-12-14 engines · Status: Awaiting visual approval (final test) – remote side PR #8, server pull of the plan and comfort settings PR #15 (2026-12-21); real backend after D7; sign-out does not yet clear the cached plan, progress and avatar
 - Visual: no
 - Labels: phase:2, type:feature, area:backend, scope:mvp
 - Story: As a child playing at home without internet, I want my assigned activities to work offline and my results to reach the center later, so that home practice is never lost.
@@ -727,7 +727,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E08 – Child mode: Skill Building
 
 ### BK-063 – Child home and today's activities from the plan
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #15 (2026-12-21)
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a child, I want to see my avatar and today's activities and start with one big button, so that I know what to do without reading.
@@ -750,7 +750,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-063, BK-070, D27
 
 ### BK-065 – Activity details, player and completion
-- Phase: P4 · Batch: D71 first game (2026-12-09) · Status: In progress
+- Phase: P4 · Batch: D71 first game (2026-12-09) · Status: Awaiting visual approval (final test) – built in PR #15 (2026-12-21)
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a child, I want to hear what the game is about, play it, pause it and see a kind ending, so that playing feels safe and rewarding.
@@ -763,7 +763,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-063, BK-055, BK-050, BK-042
 
 ### BK-066 – Comfort settings: guardian edits, child mode applies
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #15 (2026-12-21)
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian, I want to switch on low-stimulation, high contrast and adjust sound and animation for my child, so that play suits my child's sensory needs.
@@ -775,7 +775,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-063, BK-039, BK-050, D16, D33, D43
 
 ### BK-067 – Achievements, rewards, avatar and my progress
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #15 (2026-12-21)
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, area:design, lang:ar, lang:en, scope:mvp
 - Story: As a child, I want badges, avatar items and a picture journey of what I did, so that I feel my effort is seen without being compared.
@@ -834,7 +834,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-036, BK-050, BK-052
 
 ### BK-072 – Progress and results view (W07)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #14
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want to see a child's progress per skill and per goal with drill-down to sessions and trials, so that I can decide how to update the plan.
@@ -900,7 +900,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E12 – Center session
 
 ### BK-078 – Center session overlay and adult-assisted tag (S02)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #15 (2026-12-21); the center-session tag in W07 is still to do (dashboard)
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a specialist in a session, I want results tagged as center session and to mark a trial as adult-assisted with one tap, so that center and home data stay apart and assisted answers are not counted as independent.
@@ -912,7 +912,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E13 – Pilot readiness
 
 ### BK-079 – Privacy policy and consent texts in Arabic and English
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #14; texts are DRAFT, legal review and publication wait for D7
 - Visual: yes
 - Labels: phase:4, type:feature, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian, I want to read the privacy policy and consent text in my language inside the app, so that I understand what the center does with my child's data.
@@ -922,7 +922,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-041, D7
 
 ### BK-080 – Pilot hardening: security review, backups and error reporting
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #14
 - Visual: no
 - Labels: phase:4, type:feature, area:backend, scope:mvp
 - Story: As the center, I want a security and RLS review, tested backups and privacy-safe error reporting before real children use Benaa, so that the pilot is safe.
@@ -1406,7 +1406,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-061, BK-115
 
 ### BK-118 – "New home results" window configurable per center (D78)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #14
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a center admin, I want to choose whether the specialist home counts new home results since the last review or over the last 7 days, so that the ready-for-review list fits how our center works.

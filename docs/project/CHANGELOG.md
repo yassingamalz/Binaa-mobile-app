@@ -1,5 +1,18 @@
 # Changelog
 
+## Child side of the app (2026-12-21, PR #15 from binaa/wave-b2-child, Wave B track B2)
+- BK-050 server pull: `child_device_plan`, `set_child_comfort_settings` (stale save refused), `set_child_avatar` (migration `20261219600001`, SQL tests 60–61); `RemotePlanApi` and `PlanSync` with a plan cache (drift schema v2); child mode plays from the cache and pulls in the background.
+- BK-063 C03 today's list (specialist's order, green checks, "done for today" with only a home button, no time/streak/score). BK-065 C04 details with spoken goal, player records child/assignment/context, A07 gate on exit, C06 day completed. BK-066 P05 comfort settings per child (low stimulation, high contrast, sound, volume, animation; specialist accommodations read-only) applied in child mode and synced. BK-067 C07 badges, C08 stars and rewards (never bought, never decrease, D24), avatar and frame, C09 journey without numbers (D23). BK-078 center session tag and one-tap adult assist (results marked assisted).
+- Images AR-035 (8 badges) and AR-036 (6 rewards) with Codex CLI; child lines in Egyptian Arabic with Codex (plural forms written by Claude).
+- Tests: bk063_067 tests and 22 goldens on Linux; P01 goldens regenerated (comfort tile); data package 107 tests; CI green.
+
+## Results view, privacy texts and pilot hardening (2026-12-21, PR #14 from binaa/wave-b4-results-dashboard, Wave B track B4)
+- BK-072 W07 progress and results (`/children/:id/results`): per-skill table (primary/secondary, home/center, activity/parent report, free practice; correct without help and with help always apart, no total across skills), weekly trend with printed values, goals with criteria status, home adherence, observations, drill-down to trials, 4/8/12-week and context filters, non-diagnostic notice. Fix: `goal_criteria_eval` now also evaluates the criteria shape saved by W04 (migration `20261219700001`).
+- BK-118 (D78): `center_settings.new_results_window` (`since_last_review` default, `last_7_days`), admin dropdown in W11, audited; W01 follows it.
+- BK-079: privacy policy and consent texts ar/en in `docs/legal/`, version `2027-01-draft-1`, DRAFT – needs legal review [pending D7]; rows in `consent_texts` stay unpublished, sha256 checked in CI. Arabic written with Codex CLI and checked against the English. A05 shows the summary and the draft notice.
+- BK-080: `docs/security/` security review (gaps G1–G13 for the user), backup/restore runbook [pending D7], error-reporting design [pending D31]; SQL test 71 for RLS coverage; 10 write grants without a policy revoked (migration `20261219700003`); dashboard `ErrorReporter` with PII scrubbing, no-op until D31.
+- Tests: dashboard 94 bk tests, SQL tests 70–72, W07 goldens on Linux; CI green.
+
 ## BK-083 follow-ups and first MVP content (2026-12-19, PR from binaa/bk-083-followups-bk-061-content)
 - Block chosen by the user with interactive questions (D65): PR #6 merged first ("Sì, mergiala ora (Recommended)"), then "Seguiti + BK-061 (Recommended)", images "Vestiti (Recommended),Oggetti di casa (Recommended),Verdure e cibo,Veicoli", activities "≥2 per motore, oggetti veri (Recommended)".
 - BK-083 follow-ups: `trial_result` gets an optional `errorDetail` (engine `TrialResponse.errorDetail`, runner, `TrialResultPayload`); ENG.EMOTION_FACES stores the emotion of the face chosen next to `confused_with`. Old events keep their JSON shape. Test helper `currentAnswer` knows the emotions play area; the d71 test loads every bundled activity through `activityProvider`, so the registry runs the real engine checks. docs/04 updated.

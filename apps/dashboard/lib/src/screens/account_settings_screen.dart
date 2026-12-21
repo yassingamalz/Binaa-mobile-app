@@ -397,6 +397,25 @@ class _CenterCardState extends State<_CenterCard> {
                     setState(() => _edit = s.copyWith(defaultNumeralStyle: v)),
               ),
               const SizedBox(height: BenaaSpacing.md),
+              DropdownButtonFormField<NewResultsWindow>(
+                isExpanded: true,
+                key: const Key('centerResultsWindow'),
+                initialValue: s.newResultsWindow,
+                decoration: InputDecoration(labelText: l.dashNewResultsWindow),
+                items: [
+                  DropdownMenuItem(
+                    value: NewResultsWindow.sinceLastReview,
+                    child: Text(l.dashWindowSinceReview),
+                  ),
+                  DropdownMenuItem(
+                    value: NewResultsWindow.last7Days,
+                    child: Text(l.dashWindowLast7Days),
+                  ),
+                ],
+                onChanged: (v) =>
+                    setState(() => _edit = s.copyWith(newResultsWindow: v)),
+              ),
+              const SizedBox(height: BenaaSpacing.md),
               TextField(
                 key: const Key('centerHours'),
                 controller: _hours,

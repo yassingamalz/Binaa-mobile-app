@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:benaa_app/src/choice/child_gender.dart';
 import 'package:benaa_app/src/common/voice_prompts.dart';
+import 'package:benaa_app/src/features/child/child_data.dart';
+import 'package:benaa_app/src/features/child/child_progress.dart';
 import 'package:benaa_app/src/play/activity_catalog.dart';
 import 'package:benaa_app/src/play/activity_player_screen.dart';
 import 'package:benaa_design_system/benaa_design_system.dart';
@@ -12,6 +14,7 @@ import 'package:benaa_engine_slots/benaa_engine_slots.dart';
 import 'package:benaa_game_engine/benaa_game_engine.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -63,6 +66,10 @@ Future<PlayerHarness> pumpPlayer(
   BenaaThemeMode mode = BenaaThemeMode.standard,
   int seed = 3,
   ContentReader? reader,
+  String? assignmentId,
+  bool lastOfToday = false,
+  Future<bool> Function(BuildContext context)? confirmLeave,
+  List<Override> overrides = const [],
 }) async {
   final sink = MemoryResultSink();
   final voice = RecordingVoice();
@@ -78,6 +85,9 @@ Future<PlayerHarness> pumpPlayer(
         resultSinkProvider.overrideWithValue(sink),
         // The bundled files, read without real I/O waits.
         contentReaderProvider.overrideWithValue(reader ?? readBundledContent),
+        // No database in widget tests: progress kept in memory (BK-067).
+        childProgressStoreProvider.overrideWithValue(ChildProgressStore(null)),
+        ...overrides,
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -88,6 +98,9 @@ Future<PlayerHarness> pumpPlayer(
         home: ActivityPlayerScreen(
           activityId: activityId,
           random: Random(seed),
+          assignmentId: assignmentId,
+          lastOfToday: lastOfToday,
+          confirmLeave: confirmLeave,
           onExit: () => exits.add(activityId),
           onNewActivity: () => newActivities.add(activityId),
         ),

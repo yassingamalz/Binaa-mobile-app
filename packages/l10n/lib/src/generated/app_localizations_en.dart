@@ -1329,12 +1329,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentTitle => 'Consent to data use';
 
   @override
-  String get consentPlaceholderNotice =>
-      'Placeholder text – pending legal review';
+  String get consentPlaceholderNotice => 'Draft – needs legal review';
 
   @override
   String get consentBody =>
-      'Benaa Center uses your child\'s play results to follow progress and plan sessions. This data is not shared with anyone outside the center. You can withdraw your consent at any time in the settings.';
+      'Binaa keeps your child\'s nickname, birth year and month, settings and activity results so specialists can follow progress and plan practice. Results show practice, not a diagnosis. No photos, voice, video or location. Specialists and center administrators see the data; administrator access is logged. You can withdraw consent at any time in settings.';
 
   @override
   String consentForChild(String name) {
@@ -2620,4 +2619,446 @@ class AppLocalizationsEn extends AppLocalizations {
     });
     return '$_temp0';
   }
+
+  @override
+  String get dashResultsTitle => 'Progress and results';
+
+  @override
+  String dashResultsSubtitle(String name, String from, String to) {
+    return '$name · $from – $to';
+  }
+
+  @override
+  String get dashOpenResults => 'Progress and results';
+
+  @override
+  String get dashResultsNotice =>
+      'Practice results and indicators from activities at home and at the center. They are not a test or a diagnosis, and they are not compared with other children.';
+
+  @override
+  String get dashPeriodLabel => 'Period';
+
+  @override
+  String dashPeriodWeeks(String count) {
+    return '$count weeks';
+  }
+
+  @override
+  String get dashContextAll => 'Home and center';
+
+  @override
+  String get dashSkillsSection => 'Per skill';
+
+  @override
+  String get dashSkillsHelp =>
+      'Each skill on its own: there is no total across skills. Correct answers without help and with help are shown apart.';
+
+  @override
+  String get dashColSkill => 'Skill';
+
+  @override
+  String get dashColRole => 'Role';
+
+  @override
+  String get dashColContext => 'Place';
+
+  @override
+  String get dashColSource => 'Source';
+
+  @override
+  String get dashColDays => 'Days';
+
+  @override
+  String get dashColTrials => 'Trials';
+
+  @override
+  String get dashColIndependent => 'Correct without help';
+
+  @override
+  String get dashColAssisted => 'Correct with help';
+
+  @override
+  String get dashColHints => 'Hints';
+
+  @override
+  String get dashColCompleted => 'Activities completed';
+
+  @override
+  String get dashRolePrimary => 'Main';
+
+  @override
+  String get dashRoleSecondary => 'Also practised';
+
+  @override
+  String get dashSourceGame => 'Activity';
+
+  @override
+  String get dashSourceParentReport => 'Parent report';
+
+  @override
+  String get dashSourceObservation => 'Specialist observation';
+
+  @override
+  String get dashFreePracticeTag => 'Free practice';
+
+  @override
+  String dashCountPct(String count, String pct) {
+    return '$count ($pct%)';
+  }
+
+  @override
+  String get dashResultsEmpty => 'No results in this period.';
+
+  @override
+  String get dashTrendSection => 'Over time';
+
+  @override
+  String get dashTrendHelp =>
+      'Share of trials per week. Marks show plan versions and difficulty changes.';
+
+  @override
+  String get dashTrendIndependentShort => 'W';
+
+  @override
+  String get dashTrendAssistedShort => 'H';
+
+  @override
+  String get dashTrendLegendIndependent => 'W = correct without help';
+
+  @override
+  String get dashTrendLegendAssisted => 'H = correct with help';
+
+  @override
+  String dashTrendTrials(String count) {
+    return '$count trials';
+  }
+
+  @override
+  String dashMarkerPlan(String version) {
+    return 'Plan version $version';
+  }
+
+  @override
+  String get dashMarkerDifficulty => 'Difficulty changed';
+
+  @override
+  String dashMarkerOn(String label, String date) {
+    return '$label · $date';
+  }
+
+  @override
+  String get dashGoalCriteriaMet => 'Criteria met – ready for review';
+
+  @override
+  String get dashGoalCriteriaNotYet => 'Criteria not met yet';
+
+  @override
+  String dashGoalFigures(String trials, String pct) {
+    return 'Last sessions: $trials trials, $pct% correct without help';
+  }
+
+  @override
+  String get dashGoalFeeds => 'Activities for this goal';
+
+  @override
+  String get dashUpdatePlan => 'Update the plan';
+
+  @override
+  String get dashAdherenceSection => 'Home practice';
+
+  @override
+  String get dashAdherenceHelp =>
+      'Sessions done per week compared with the plan. Parent reports are counted apart.';
+
+  @override
+  String dashAdherenceParent(String count) {
+    return 'Parent: $count done';
+  }
+
+  @override
+  String get dashObservationsPeriod => 'Observations in this period';
+
+  @override
+  String get dashSessionsAction => 'Sessions';
+
+  @override
+  String dashSessionsTitle(String skill) {
+    return 'Sessions · $skill';
+  }
+
+  @override
+  String get dashSessionsEmpty => 'No sessions for this skill in the period.';
+
+  @override
+  String dashSessionLine(String date, String place, String version) {
+    return '$date · $place · v$version';
+  }
+
+  @override
+  String dashTrialsTitle(String activity) {
+    return 'Trials · $activity';
+  }
+
+  @override
+  String get dashColOutcome => 'Answer';
+
+  @override
+  String get dashColAttempts => 'Attempts';
+
+  @override
+  String get dashColResponse => 'Response time';
+
+  @override
+  String get dashColHelp => 'Help';
+
+  @override
+  String get dashColErrorType => 'Error type';
+
+  @override
+  String get dashOutcomeCorrect => 'Correct';
+
+  @override
+  String get dashOutcomeIncorrect => 'Not correct';
+
+  @override
+  String get dashOutcomeTimedOut => 'No answer in time';
+
+  @override
+  String get dashOutcomeModelled => 'Shown by the adult';
+
+  @override
+  String get dashHelpNone => 'Without help';
+
+  @override
+  String get dashHelpGiven => 'With help';
+
+  @override
+  String dashSecondsValue(String value) {
+    return '$value s';
+  }
+
+  @override
+  String get dashSessionCompleted => 'Completed';
+
+  @override
+  String get dashSessionStopped => 'Stopped early';
+
+  @override
+  String get dashNewResultsWindow =>
+      '\"New home results\" in the specialist home';
+
+  @override
+  String get dashWindowSinceReview => 'Since the last review';
+
+  @override
+  String get dashWindowLast7Days => 'Last 7 days';
+
+  @override
+  String dashItemNewResults7Days(String count) {
+    return '$count sessions in the last 7 days';
+  }
+
+  @override
+  String childTodayDoneTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'All done for today!',
+      'other': 'All done for today!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childTodayDoneBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Great effort! See you next time.',
+      'other': 'Great effort! See you next time.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childTodayEmpty(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Nothing to play today. Rest a little!',
+      'other': 'Nothing to play today. Rest a little!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get childTodayGoHome => 'Back home';
+
+  @override
+  String get childDetailsStart => 'Let\'s start';
+
+  @override
+  String childDetailsListen(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Listen',
+      'other': 'Listen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childDayCompletedPraise(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You finished today\'s training!',
+      'other': 'You finished today\'s training!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childBadgeNotYet(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Not yet – keep playing to get it',
+      'other': 'Not yet – keep playing to get it',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childBadgeGot(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You got it!',
+      'other': 'You got it!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childBadgeName(String badge) {
+    String _temp0 = intl.Intl.selectLogic(badge, {
+      'firstStar': 'First star',
+      'thinking': 'Thinking',
+      'focus': 'Focus',
+      'puzzle': 'Puzzles',
+      'explorer': 'Explorer',
+      'listening': 'Listening',
+      'builder': 'Builder',
+      'challenge': 'Challenge',
+      'other': 'Badge',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childRewardOpensAt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Opens at $count stars',
+      one: 'Opens at 1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get childRewardYours => 'It\'s yours!';
+
+  @override
+  String get childAvatarTitle => 'My picture';
+
+  @override
+  String childAvatarCharacter(String character) {
+    String _temp0 = intl.Intl.selectLogic(character, {
+      'girl': 'Girl',
+      'other': 'Boy',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childAvatarFrame(String frame) {
+    String _temp0 = intl.Intl.selectLogic(frame, {
+      'lilac': 'Lilac frame',
+      'orange': 'Orange frame',
+      'mint': 'Mint frame',
+      'sky': 'Sky frame',
+      'other': 'Frame',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childProgressPlayed(String gender, String world) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': '$world: you played here',
+      'other': '$world: you played here',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childProgressNotYet(String gender, String world) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': '$world: coming on your journey',
+      'other': '$world: coming on your journey',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childProgressYouAreHere(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You are here!',
+      'other': 'You are here!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get childCenterSession => 'Center session';
+
+  @override
+  String get childAdultAssist => 'Adult helped';
+
+  @override
+  String get childAdultAssistMarked => 'Marked as helped';
+
+  @override
+  String get childComfortTitle => 'Comfort settings';
+
+  @override
+  String childComfortIntro(String name) {
+    return 'These settings apply to every screen and game of $name, on every device.';
+  }
+
+  @override
+  String get childComfortVolume => 'Volume';
+
+  @override
+  String get childComfortSpecialistSection => 'Set by the specialist';
+
+  @override
+  String get childComfortTapToPlace => 'Tap instead of drag';
+
+  @override
+  String get childComfortNumerals => 'Numbers in activities';
+
+  @override
+  String childComfortNumeralsValue(String style) {
+    String _temp0 = intl.Intl.selectLogic(style, {
+      'eastern': '١ ٢ ٣',
+      'other': '1 2 3',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childComfortOnOff(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {'yes': 'On', 'other': 'Off'});
+    return '$_temp0';
+  }
+
+  @override
+  String get childComfortSaved =>
+      'Saved. The child\'s other devices get them at the next sync.';
+
+  @override
+  String get childComfortOpen => 'Child comfort settings';
+
+  @override
+  String get childDetailsLabel => 'Activity details';
 }

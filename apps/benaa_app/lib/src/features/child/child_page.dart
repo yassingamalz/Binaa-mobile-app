@@ -1,0 +1,238 @@
+import 'dart:math' as math;
+
+import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../child/child_home_screen.dart' show HomeSizes;
+import '../../child/skills_world_screen.dart' show TitleRays;
+import '../../choice/child_gender.dart';
+import '../../common/illustrations.dart';
+
+/// Layout of the child pages C03, C07, C08 (references C03_01, C07_01,
+/// C08_01): a title with golden rays at the top, the boy or girl of the
+/// A-GENDER choice standing on the end side (left in Arabic, D46), and
+/// the page's content in the remaining room. [f] is the D61 size factor.
+class ChildPage extends ConsumerWidget {
+  const ChildPage({
+    super.key,
+    required this.title,
+    required this.builder,
+    this.pose = ChildPose.cheer,
+    this.showCharacter = true,
+  });
+
+  final String title;
+
+  /// Builds the content for its box size and the size factor.
+  final Widget Function(BuildContext context, Size box, double f) builder;
+
+  final ChildPose pose;
+  final bool showCharacter;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final tokens = BenaaTokens.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final f = HomeSizes.factor(MediaQuery.sizeOf(context));
+    final compact =
+        MediaQuery.sizeOf(context).shortestSide < BenaaBreakpoints.medium;
+    final girl = ref.watch(childGenderProvider) == ChildGender.girl;
+    final highContrast = tokens.mode == BenaaThemeMode.highContrast;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final size = constraints.biggest;
+        final pad = compact ? BenaaSpacing.md : BenaaSpacing.xl;
+        final titleFont = 30 * f;
+        final titleHeight =
+            MediaQuery.textScalerOf(context).scale(titleFont) * 1.45;
+        final characterWidth = showCharacter ? size.width * 0.22 : 0.0;
+        final spec = switch ((girl, pose)) {
+          (true, ChildPose.cheer) => BenaaIllustrations.girlCheer,
+          (true, ChildPose.point) => BenaaIllustrations.girlPoint,
+          (false, ChildPose.cheer) => BenaaIllustrations.boyCheer,
+          (false, ChildPose.point) => BenaaIllustrations.boyPoint,
+        };
+        final contentSize = Size(
+          math.max(0, size.width - characterWidth - 2 * pad),
+          math.max(0, size.height - titleHeight - 2 * pad - 8 * f),
+        );
+        return Stack(
+          children: [
+            if (showCharacter)
+              PositionedDirectional(
+                end: 0,
+                bottom: 0,
+                width: characterWidth,
+                height: size.height * 0.86,
+                child: IgnorePointer(
+                  child: BenaaIllustration(
+                    spec,
+                    key: const Key('childPageCharacter'),
+                    mirrorInLtr: true,
+                    alignment: Alignment.bottomCenter,
+                  ),
+                ),
+              ),
+            Padding(
+              padding: EdgeInsetsDirectional.only(
+                start: pad,
+                end: pad + characterWidth,
+                top: pad,
+                bottom: pad,
+              ),
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: titleHeight,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          TitleRays(
+                            size: 26 * f,
+                            color: tokens.star,
+                            start: true,
+                          ),
+                          SizedBox(width: 12 * f),
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              title,
+                              key: const Key('childPageTitle'),
+                              maxLines: 1,
+                              style: textTheme.headlineMedium?.copyWith(
+                                fontSize: titleFont,
+                                fontWeight: BenaaFonts.extraBold,
+                                color: highContrast
+                                    ? tokens.ink
+                                    : tokens.primaryDark,
+                                height: 1.3,
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 12 * f),
+                          TitleRays(
+                            size: 26 * f,
+                            color: tokens.star,
+                            start: false,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 8 * f),
+                  Expanded(child: builder(context, contentSize, f)),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+enum ChildPose { cheer, point }
+
+/// A white rounded card of the child pages (token card decoration).
+class ChildCard extends StatelessWidget {
+  const ChildCard({
+    super.key,
+    required this.child,
+    required this.f,
+    this.padding,
+  });
+
+  final Widget child;
+  final double f;
+  final double? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BenaaTokens.of(context);
+    return Container(
+      padding: EdgeInsets.all(padding ?? 10 * f),
+      decoration: tokens.cardDecoration(radius: 24 * f),
+      child: child,
+    );
+  }
+}
+
+/// Greys out a picture that is not unlocked yet (calm, no red, no cross).
+class LockedPicture extends StatelessWidget {
+  const LockedPicture({
+    super.key,
+    required this.locked,
+    required this.child,
+    required this.lockSize,
+  });
+
+  final bool locked;
+  final Widget child;
+  final double lockSize;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!locked) return child;
+    final tokens = BenaaTokens.of(context);
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: Opacity(
+            opacity: 0.55,
+            child: ColorFiltered(
+              colorFilter: const ColorFilter.matrix([
+                0.33, 0.33, 0.33, 0, 20, //
+                0.33, 0.33, 0.33, 0, 20, //
+                0.33, 0.33, 0.33, 0, 20, //
+                0, 0, 0, 1, 0, //
+              ]),
+              child: child,
+            ),
+          ),
+        ),
+        PositionedDirectional(
+          end: 0,
+          bottom: 0,
+          child: Container(
+            width: lockSize,
+            height: lockSize,
+            decoration: BoxDecoration(
+              color: tokens.surfaceCard,
+              shape: BoxShape.circle,
+              border: Border.all(color: tokens.outline, width: 1.5),
+            ),
+            child: Icon(
+              Icons.lock_rounded,
+              size: lockSize * 0.55,
+              color: tokens.ink.withValues(alpha: 0.6),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Picture from an asset path (badges, rewards) with a calm grey box when
+/// the file is missing.
+class ChildAssetPicture extends StatelessWidget {
+  const ChildAssetPicture(this.assetPath, {super.key});
+
+  final String assetPath;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    assetPath,
+    fit: BoxFit.contain,
+    errorBuilder: (context, _, _) => ColoredBox(
+      color: BenaaTokens.of(context).outline.withValues(alpha: 0.2),
+    ),
+  );
+}
+
+/// The ARB gender argument of the boy / girl choice: `female` or `other`.
+String childGenderArg(WidgetRef ref) =>
+    ref.watch(childGenderProvider) == ChildGender.girl ? 'female' : 'other';

@@ -13,7 +13,10 @@ import '../choice/child_gender.dart';
 import '../common/illustrations.dart';
 import '../common/orientation_lock.dart';
 import '../common/voice_prompts.dart';
+import '../child/world_activities.dart' show playedTodayProvider;
+import '../features/child/child_data.dart';
 import 'activity_catalog.dart';
+import 'center_session.dart';
 import 'completed_view.dart';
 import 'play_background.dart';
 
@@ -67,9 +70,23 @@ class ActivityPlayerScreen extends ConsumerWidget {
     required this.onExit,
     required this.onNewActivity,
     this.random,
+    this.assignmentId,
+    this.lastOfToday = false,
+    this.confirmLeave,
   });
 
   final String activityId;
+
+  /// The assignment played (BK-063); null = free practice or the demo.
+  final String? assignmentId;
+
+  /// This is the last open activity of today's list (FR-CM-02): the end
+  /// screen is the "day completed" variant without «نشاط جديد».
+  final bool lastOfToday;
+
+  /// Asked before leaving mid-activity (FR-CM-09: the adult gate A07).
+  /// Leaves at once when null.
+  final Future<bool> Function(BuildContext context)? confirmLeave;
 
   /// Back to the child home (end screen «العودة», or leaving early).
   final VoidCallback onExit;
@@ -96,6 +113,9 @@ class ActivityPlayerScreen extends ConsumerWidget {
               onExit: onExit,
               onNewActivity: onNewActivity,
               random: random,
+              assignmentId: assignmentId,
+              lastOfToday: lastOfToday,
+              confirmLeave: confirmLeave,
             ),
             AsyncError() => _LoadError(onExit: onExit),
             _ => const SizedBox.shrink(),
@@ -142,12 +162,18 @@ class _Player extends ConsumerStatefulWidget {
     required this.onExit,
     required this.onNewActivity,
     this.random,
+    this.assignmentId,
+    this.lastOfToday = false,
+    this.confirmLeave,
   });
 
   final LoadedActivity activity;
   final VoidCallback onExit;
   final VoidCallback onNewActivity;
   final math.Random? random;
+  final String? assignmentId;
+  final bool lastOfToday;
+  final Future<bool> Function(BuildContext context)? confirmLeave;
 
   @override
   ConsumerState<_Player> createState() => _PlayerState();
@@ -171,6 +197,13 @@ class _PlayerState extends ConsumerState<_Player> {
     _landscape;
     _voices;
     final a = widget.activity;
+    final playContext = ref.read(playContextProvider);
+    final sink = ref.read(resultSinkProvider);
+    // S02 (BK-078): a center session can tag questions as adult-assisted.
+    _assist = playContext == PlayContext.centerSession
+        ? AssistTaggingSink(sink)
+        : null;
+    final assignment = widget.assignmentId;
     _runner = ActivityRunner(
       config: a.config,
       preset: a.preset,
@@ -179,16 +212,21 @@ class _PlayerState extends ConsumerState<_Player> {
         a.content,
         widget.random ?? math.Random(),
       ),
-      sink: ref.read(resultSinkProvider),
-      session: const PlaySessionInfo(
-        childRef: demoChildRefUuid,
+      sink: _assist ?? sink,
+      session: PlaySessionInfo(
+        childRef: ref.read(childResultRefProvider),
         appVersion: benaaAppVersion,
+        assignmentId: assignment == null || assignment.isEmpty
+            ? null
+            : assignment,
+        context: playContext,
       ),
     )..addListener(_onRunner);
     _runner.start();
     WidgetsBinding.instance.addPostFrameCallback((_) => _firstInstruction());
   }
 
+  AssistTaggingSink? _assist;
   ProviderSubscription<ChildGender?>? _genderWait;
   Timer? _genderTimeout;
 
@@ -312,6 +350,7 @@ class _PlayerState extends ConsumerState<_Player> {
           _scheduleContinue(tryAgainDuration);
         case RunnerPhase.ended:
           _voice('activity_done');
+          _recordCompletion();
         default:
           break;
       }
@@ -327,6 +366,19 @@ class _PlayerState extends ConsumerState<_Player> {
       _lastHint = hint;
     }
     if (mounted) setState(() {});
+  }
+
+  /// BK-067: stars, badges and the journey count a completed activity;
+  /// the "done today" checks read the new result.
+  void _recordCompletion() {
+    final domain = widget.activity.config.domain.value;
+    unawaited(
+      ref
+          .read(childProgressProvider.notifier)
+          .recordCompletion(domain)
+          .catchError((Object _) {}),
+    );
+    ref.invalidate(playedTodayProvider);
   }
 
   void _scheduleContinue(Duration after) {
@@ -354,8 +406,20 @@ class _PlayerState extends ConsumerState<_Player> {
     }
   }
 
-  void _leave() {
+  bool _leaving = false;
+
+  Future<void> _leave() async {
+    if (_leaving) return;
+    final confirm = widget.confirmLeave;
+    if (confirm != null) {
+      _leaving = true;
+      final ok = await confirm(context);
+      _leaving = false;
+      // Not passed: the game stays paused, nothing is lost.
+      if (!ok || !mounted) return;
+    }
     _runner.exitEarly();
+    ref.invalidate(playedTodayProvider);
     widget.onExit();
   }
 
@@ -377,7 +441,11 @@ class _PlayerState extends ConsumerState<_Player> {
           SafeArea(
             child: ended
                 ? CompletedView(
-                    praise: AppLocalizations.of(context).playPraise(_genderArg),
+                    praise: widget.lastOfToday
+                        ? AppLocalizations.of(context)
+                              .childDayCompletedPraise(_genderArg)
+                        : AppLocalizations.of(context).playPraise(_genderArg),
+                    showNewActivity: !widget.lastOfToday,
                     gender: _gender,
                     sizes: m,
                     onNewActivity: widget.onNewActivity,
@@ -385,6 +453,20 @@ class _PlayerState extends ConsumerState<_Player> {
                   )
                 : _playLayout(context, m),
           ),
+          if (_assist case final assist? when !ended && !_runner.paused)
+            PositionedDirectional(
+              start: m.gap,
+              bottom: m.gap,
+              child: CenterSessionBar(
+                f: m.f,
+                marked: assist.tagged.contains(_runner.trialIndex),
+                enabled:
+                    _runner.phase == RunnerPhase.play ||
+                    _runner.phase == RunnerPhase.modelling ||
+                    _runner.phase == RunnerPhase.feedbackTryAgain,
+                onAssist: () => setState(() => assist.markAssisted(_runner)),
+              ),
+            ),
           if (_runner.paused)
             _PausePanel(sizes: m, onContinue: _resume, onLeave: _leave),
         ],
@@ -448,7 +530,14 @@ class _PlayerState extends ConsumerState<_Player> {
                       children: [
                         SizedBox(height: m.gap * 1.6),
                         PromptBar(
-                          text: strings.text(instruction, addressee: addressee),
+                          text: applyNumerals(
+                            strings.text(instruction, addressee: addressee),
+                            eastern:
+                                _locale == ContentLocale.ar &&
+                                ref
+                                    .watch(childAccommodationsProvider)
+                                    .easternArabicNumerals,
+                          ),
                           onReplay: _playInstruction,
                           replayLabel: l10n.playReplayInstruction,
                           height: m.prompt,
@@ -758,4 +847,15 @@ class _PausePanel extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Content digits as Eastern Arabic numerals when the child's setting asks
+/// for them (D16, FR-LC-03); child-mode UI digits stay Western (D43).
+String applyNumerals(String text, {required bool eastern}) {
+  if (!eastern) return text;
+  const digits = '٠١٢٣٤٥٦٧٨٩';
+  return text.replaceAllMapped(
+    RegExp('[0-9]'),
+    (m) => digits[m.group(0)!.codeUnitAt(0) - 48],
+  );
 }

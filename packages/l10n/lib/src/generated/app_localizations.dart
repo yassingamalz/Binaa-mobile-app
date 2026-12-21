@@ -2367,13 +2367,13 @@ abstract class AppLocalizations {
   /// BK-041 A05: notice that the consent text is a placeholder [Assumption – pending D7].
   ///
   /// In ar, this message translates to:
-  /// **'نص مؤقت – بانتظار المراجعة القانونية'**
+  /// **'مسودة – تحتاج مراجعة قانونية'**
   String get consentPlaceholderNotice;
 
   /// BK-041 A05: PLACEHOLDER consent text until the legal check [Assumption – pending D7]. Must be replaced by the approved text.
   ///
   /// In ar, this message translates to:
-  /// **'يستخدم مركز بناء نتائج لعب طفلك لمتابعة تقدّمه والتخطيط لجلساته. لا تُشارك هذه البيانات مع أي جهة خارج المركز. يمكنك سحب موافقتك في أي وقت من الإعدادات.'**
+  /// **'يحتفظ بناء بالاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته ونتائج الأنشطة، حتى يتابع الأخصائيون تقدمه ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا. لا صور ولا صوت ولا فيديو ولا موقع. يرى الأخصائيون وإدارة المركز البيانات، ويُسجَّل كل اطلاع لمسؤولي المركز عليها. يمكنك سحب الموافقة في أي وقت من الإعدادات.'**
   String get consentBody;
 
   /// BK-041 A05/A06: heading of one child's consent. name = the child's nickname.
@@ -4558,6 +4558,612 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{day, select, sat{سبت} sun{أحد} mon{اثنين} tue{ثلاثاء} wed{أربعاء} thu{خميس} fri{جمعة} other{يوم}}'**
   String parentWeekdayShort(String day);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): W07 title
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدم والنتائج'**
+  String get dashResultsTitle;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): W07 subtitle
+  ///
+  /// In ar, this message translates to:
+  /// **'{name} · {from} – {to}'**
+  String dashResultsSubtitle(String name, String from, String to);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): button to W07
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدم والنتائج'**
+  String get dashOpenResults;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): FR-RA-09 non-diagnostic notice
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه نتائج تدريب ومؤشرات من الأنشطة في البيت وفي المركز. ليست اختبارًا ولا تشخيصًا، ولا تُقارن بأطفال آخرين.'**
+  String get dashResultsNotice;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): filter label
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة'**
+  String get dashPeriodLabel;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): period option
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} أسابيع'**
+  String dashPeriodWeeks(String count);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): context filter: all
+  ///
+  /// In ar, this message translates to:
+  /// **'البيت والمركز'**
+  String get dashContextAll;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): section
+  ///
+  /// In ar, this message translates to:
+  /// **'حسب المهارة'**
+  String get dashSkillsSection;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): section help
+  ///
+  /// In ar, this message translates to:
+  /// **'كل مهارة وحدها: لا يوجد مجموع لكل المهارات. الإجابات الصحيحة دون مساعدة وبمساعدة تُعرض منفصلة.'**
+  String get dashSkillsHelp;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارة'**
+  String get dashColSkill;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'الدور'**
+  String get dashColRole;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'المكان'**
+  String get dashColContext;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر'**
+  String get dashColSource;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام'**
+  String get dashColDays;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'المحاولات'**
+  String get dashColTrials;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'صحيح دون مساعدة'**
+  String get dashColIndependent;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'صحيح بمساعدة'**
+  String get dashColAssisted;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'التلميحات'**
+  String get dashColHints;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشطة مكتملة'**
+  String get dashColCompleted;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): skill role
+  ///
+  /// In ar, this message translates to:
+  /// **'رئيسية'**
+  String get dashRolePrimary;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): skill role
+  ///
+  /// In ar, this message translates to:
+  /// **'تُمارَس أيضًا'**
+  String get dashRoleSecondary;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): source game
+  ///
+  /// In ar, this message translates to:
+  /// **'النشاط'**
+  String get dashSourceGame;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): source parent_report
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير ولي الأمر'**
+  String get dashSourceParentReport;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): source specialist_observation
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة الأخصائي'**
+  String get dashSourceObservation;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): tag
+  ///
+  /// In ar, this message translates to:
+  /// **'تدريب حر'**
+  String get dashFreePracticeTag;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): count with share
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} ({pct}٪)'**
+  String dashCountPct(String count, String pct);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نتائج في هذه الفترة.'**
+  String get dashResultsEmpty;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): section
+  ///
+  /// In ar, this message translates to:
+  /// **'مع الوقت'**
+  String get dashTrendSection;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): section help
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة المحاولات في كل أسبوع. العلامات تُظهر نسخ الخطة وتغييرات الصعوبة.'**
+  String get dashTrendHelp;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): bar letter: correct without help
+  ///
+  /// In ar, this message translates to:
+  /// **'د'**
+  String get dashTrendIndependentShort;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): bar letter: correct with help
+  ///
+  /// In ar, this message translates to:
+  /// **'م'**
+  String get dashTrendAssistedShort;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): legend
+  ///
+  /// In ar, this message translates to:
+  /// **'د = صحيح دون مساعدة'**
+  String get dashTrendLegendIndependent;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): legend
+  ///
+  /// In ar, this message translates to:
+  /// **'م = صحيح بمساعدة'**
+  String get dashTrendLegendAssisted;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): bar caption
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} محاولات'**
+  String dashTrendTrials(String count);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): marker
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخة الخطة {version}'**
+  String dashMarkerPlan(String version);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): marker
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت الصعوبة'**
+  String get dashMarkerDifficulty;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): marker line
+  ///
+  /// In ar, this message translates to:
+  /// **'{label} · {date}'**
+  String dashMarkerOn(String label, String date);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): goal criteria status
+  ///
+  /// In ar, this message translates to:
+  /// **'تحققت المعايير – جاهز للمراجعة'**
+  String get dashGoalCriteriaMet;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): goal criteria status
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تتحقق المعايير بعد'**
+  String get dashGoalCriteriaNotYet;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): goal figures
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر الجلسات: {trials} محاولات، {pct}٪ صحيح دون مساعدة'**
+  String dashGoalFigures(String trials, String pct);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): goal assignments label
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشطة هذا الهدف'**
+  String get dashGoalFeeds;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): button to W04
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث الخطة'**
+  String get dashUpdatePlan;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): section
+  ///
+  /// In ar, this message translates to:
+  /// **'التدريب في البيت'**
+  String get dashAdherenceSection;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): section help
+  ///
+  /// In ar, this message translates to:
+  /// **'الجلسات المنجزة في كل أسبوع مقارنة بالخطة. تقارير أولياء الأمور تُحسب منفصلة.'**
+  String get dashAdherenceHelp;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): parent reports per week
+  ///
+  /// In ar, this message translates to:
+  /// **'ولي الأمر: {count} منجز'**
+  String dashAdherenceParent(String count);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): section
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحظات في هذه الفترة'**
+  String get dashObservationsPeriod;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): drill-down button
+  ///
+  /// In ar, this message translates to:
+  /// **'الجلسات'**
+  String get dashSessionsAction;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'الجلسات · {skill}'**
+  String dashSessionsTitle(String skill);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد جلسات لهذه المهارة في الفترة.'**
+  String get dashSessionsEmpty;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): session line
+  ///
+  /// In ar, this message translates to:
+  /// **'{date} · {place} · v{version}'**
+  String dashSessionLine(String date, String place, String version);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'المحاولات · {activity}'**
+  String dashTrialsTitle(String activity);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجابة'**
+  String get dashColOutcome;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد المحاولات'**
+  String get dashColAttempts;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'زمن الاستجابة'**
+  String get dashColResponse;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'المساعدة'**
+  String get dashColHelp;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): column
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الخطأ'**
+  String get dashColErrorType;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): trial outcome
+  ///
+  /// In ar, this message translates to:
+  /// **'صحيح'**
+  String get dashOutcomeCorrect;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): trial outcome
+  ///
+  /// In ar, this message translates to:
+  /// **'غير صحيح'**
+  String get dashOutcomeIncorrect;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): trial outcome
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُجب في الوقت'**
+  String get dashOutcomeTimedOut;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): trial outcome
+  ///
+  /// In ar, this message translates to:
+  /// **'عرضه الشخص البالغ'**
+  String get dashOutcomeModelled;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): trial help
+  ///
+  /// In ar, this message translates to:
+  /// **'دون مساعدة'**
+  String get dashHelpNone;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): trial help
+  ///
+  /// In ar, this message translates to:
+  /// **'بمساعدة'**
+  String get dashHelpGiven;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): seconds
+  ///
+  /// In ar, this message translates to:
+  /// **'{value} ث'**
+  String dashSecondsValue(String value);
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): session state
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتمل'**
+  String get dashSessionCompleted;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): session state
+  ///
+  /// In ar, this message translates to:
+  /// **'توقف مبكرًا'**
+  String get dashSessionStopped;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): W11 setting label (D78)
+  ///
+  /// In ar, this message translates to:
+  /// **'\"نتائج جديدة من البيت\" في صفحة الأخصائي'**
+  String get dashNewResultsWindow;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): W11 option
+  ///
+  /// In ar, this message translates to:
+  /// **'منذ آخر مراجعة'**
+  String get dashWindowSinceReview;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): W11 option
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر 7 أيام'**
+  String get dashWindowLast7Days;
+
+  /// Wave B4 dashboard (BK-072 W07, BK-118): W01 item detail (D78)
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} جلسات في آخر 7 أيام'**
+  String dashItemNewResults7Days(String count);
+
+  /// C03 (BK-063): title when every activity of today is done (NFR-SAFE-04). Egyptian Arabic via Codex CLI. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{خلّصتي!} other{خلّصت!}}'**
+  String childTodayDoneTitle(String gender);
+
+  /// C03: calm line under the done title; does not push the child to keep playing. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{برافو عليكي! نشوفك تاني.} other{برافو عليك! نشوفك تاني.}}'**
+  String childTodayDoneBody(String gender);
+
+  /// C03: no activity planned today. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{مفيش لعب النهارده. ارتاحي شوية!} other{مفيش لعب النهارده. ارتاح شوية!}}'**
+  String childTodayEmpty(String gender);
+
+  /// C03 / C06: button back to the child home C01.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلا نرجع'**
+  String get childTodayGoHome;
+
+  /// C04 (BK-065): big start button of the activity details.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلا نبدأ'**
+  String get childDetailsStart;
+
+  /// C04: button that plays the activity goal again. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اسمعي} other{اسمع}}'**
+  String childDetailsListen(String gender);
+
+  /// C06 day-completed variant (FR-CM-02): ribbon after the last activity of today. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{خلّصتي لعب النهارده كله!} other{خلّصت لعب النهارده كله!}}'**
+  String childDayCompletedPraise(String gender);
+
+  /// C07 (BK-067): label of a badge not reached yet; no pressure. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{العبي وخليها بتاعتك} other{العب وخليها بتاعتك}}'**
+  String childBadgeNotYet(String gender);
+
+  /// C07: label of a reached badge. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{خَدتيها!} other{خَدتها!}}'**
+  String childBadgeGot(String gender);
+
+  /// C07: badge name under the badge picture. badge: the badge id.
+  ///
+  /// In ar, this message translates to:
+  /// **'{badge, select, firstStar{أول نجمة} thinking{تفكير} focus{تركيز} puzzle{ألغاز} explorer{مستكشف} listening{سَمّيع} builder{بنّاء} challenge{تحدّي} other{وسام}}'**
+  String childBadgeName(String badge);
+
+  /// C08 (BK-067, D24): label of a reward not unlocked yet; the number is a milestone, never a price.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{بتتفتح عند نجمة واحدة} =2{بتتفتح عند نجمتين} few{بتتفتح عند {count} نجوم} many{بتتفتح عند {count} نجمة} other{بتتفتح عند {count} نجمة}}'**
+  String childRewardOpensAt(int count);
+
+  /// C08: label of an unlocked reward.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقت بتاعتك!'**
+  String get childRewardYours;
+
+  /// C08: section where the child picks the avatar and its frame.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورتي'**
+  String get childAvatarTitle;
+
+  /// C08: label of an avatar character choice. character: boy or girl.
+  ///
+  /// In ar, this message translates to:
+  /// **'{character, select, girl{بنت} other{ولد}}'**
+  String childAvatarCharacter(String character);
+
+  /// C08: label of an avatar frame colour. frame: lilac, orange, mint or sky.
+  ///
+  /// In ar, this message translates to:
+  /// **'{frame, select, lilac{إطار بنفسجي} orange{إطار برتقالي} mint{إطار أخضر} sky{إطار أزرق} other{إطار}}'**
+  String childAvatarFrame(String frame);
+
+  /// C09 (BK-067): label of a world the child visited; no numbers (D23). gender, world.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{{world}: إنتي لعبتي هنا} other{{world}: إنت لعبت هنا}}'**
+  String childProgressPlayed(String gender, String world);
+
+  /// C09: world not visited yet. gender, world.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{{world}: هتروحي له في رحلتك} other{{world}: هتروحه في رحلتك}}'**
+  String childProgressNotYet(String gender, String world);
+
+  /// C09: label of the child on the journey path. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{إنتي هنا!} other{إنت هنا!}}'**
+  String childProgressYouAreHere(String gender);
+
+  /// S02 (BK-078): tag shown to the specialist over the player in a center session.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة في المركز'**
+  String get childCenterSession;
+
+  /// S02 (BK-078, FR-CS-03): one-tap button that marks the current question as adult-assisted.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعده الأخصائي'**
+  String get childAdultAssist;
+
+  /// S02: state of the button after the current question was marked as adult-assisted.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجّلت المساعدة'**
+  String get childAdultAssistMarked;
+
+  /// P05 (BK-066): title of the child's comfort settings, edited by the guardian.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الراحة'**
+  String get childComfortTitle;
+
+  /// P05: intro line. name: the child's nickname.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُطبَّق هذه الإعدادات على كل شاشات {name} وألعابه، على كل أجهزته.'**
+  String childComfortIntro(String name);
+
+  /// P05: sound volume slider.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستوى الصوت'**
+  String get childComfortVolume;
+
+  /// P05: read-only section of the specialist's accommodations (D33).
+  ///
+  /// In ar, this message translates to:
+  /// **'يحددها الأخصائي'**
+  String get childComfortSpecialistSection;
+
+  /// P05: read-only accommodation (FR-CM-12).
+  ///
+  /// In ar, this message translates to:
+  /// **'اللمس بدل السحب'**
+  String get childComfortTapToPlace;
+
+  /// P05: read-only numeral setting of the activities (D16).
+  ///
+  /// In ar, this message translates to:
+  /// **'الأرقام في الأنشطة'**
+  String get childComfortNumerals;
+
+  /// P05: value of the numeral setting. style: eastern or western.
+  ///
+  /// In ar, this message translates to:
+  /// **'{style, select, eastern{١ ٢ ٣} other{1 2 3}}'**
+  String childComfortNumeralsValue(String style);
+
+  /// P05: value of a read-only switch. on: yes or no.
+  ///
+  /// In ar, this message translates to:
+  /// **'{on, select, yes{مفعّل} other{غير مفعّل}}'**
+  String childComfortOnOff(String on);
+
+  /// P05: confirmation after a change.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ. تصل الإعدادات إلى أجهزة الطفل الأخرى عند المزامنة.'**
+  String get childComfortSaved;
+
+  /// Parent home P01: entry to P05.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الراحة للطفل'**
+  String get childComfortOpen;
+
+  /// C04: screen-reader label of the activity details screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل النشاط'**
+  String get childDetailsLabel;
 }
 
 class _AppLocalizationsDelegate

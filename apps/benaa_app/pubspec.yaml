@@ -67,3 +67,6 @@ flutter:
     - assets/illustrations/characters/
     - assets/illustrations/worlds/
     - assets/illustrations/decor/
+    # Badges and rewards of C07 / C08 (BK-067, generated with Codex CLI, D73).
+    - assets/illustrations/badges/
+    - assets/illustrations/rewards/

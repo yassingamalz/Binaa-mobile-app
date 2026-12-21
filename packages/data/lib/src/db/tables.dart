@@ -45,3 +45,28 @@ class OutboxEvents extends Table {
   /// When the server confirmed the event (accepted or duplicate).
   IntColumn get sentAtMs => integer().nullable()();
 }
+
+/// Key–value cache of data pulled from the server (BK-050, FR-SY-01,
+/// NFR-OFF-01): the child's plan snapshot (`plan:<childId>`) and edits not
+/// yet sent (`comfort_pending:<childId>`, `avatar_pending:<childId>`).
+///
+/// [value] is JSON text. It holds pseudonymous IDs, activity configuration
+/// and settings only: no names, no clinical text (CLAUDE.md section 10).
+/// The whole database file is encrypted (D39). Times are UTC milliseconds.
+@DataClassName('CacheRow')
+class CacheEntries extends Table {
+  @override
+  String get tableName => 'cache';
+
+  /// Namespaced key, e.g. `plan:<childId>`.
+  TextColumn get key => text()();
+
+  /// JSON text.
+  TextColumn get value => text()();
+
+  /// When the value was last written (device clock).
+  IntColumn get updatedAtMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {key};
+}

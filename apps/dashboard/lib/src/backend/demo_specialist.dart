@@ -149,6 +149,7 @@ mixin _DemoSpecialist {
   Map<String, _User> get _userMap;
   Map<String, _Child> get _childMap;
   int get _unsyncedThreshold;
+  NewResultsWindow get _newResultsWindow;
   void _log(String action, {String? target, String? child});
 
   final Map<String, _Plan> _plans = {};
@@ -721,11 +722,14 @@ mixin _DemoSpecialist {
       }
     }
     final marks = _reviewMarks[c.id] ?? const [];
-    final lastReview = marks.isEmpty ? null : marks.first.at;
+    // D78 / BK-118: since the last review mark, or the last 7 days.
+    final DateTime? newSince = switch (_newResultsWindow) {
+      NewResultsWindow.sinceLastReview => marks.isEmpty ? null : marks.first.at,
+      NewResultsWindow.last7Days => _clock().subtract(const Duration(days: 7)),
+    };
     final fresh = [
       for (final s in _homeSessions)
-        if (s.childId == c.id &&
-            (lastReview == null || s.at.isAfter(lastReview)))
+        if (s.childId == c.id && (newSince == null || s.at.isAfter(newSince)))
           s,
     ];
     if (fresh.isNotEmpty) {
@@ -736,6 +740,7 @@ mixin _DemoSpecialist {
           childName: c.displayName,
           count: fresh.length,
           since: fresh.map((s) => s.at).reduce((a, b) => a.isBefore(b) ? a : b),
+          lastSevenDays: _newResultsWindow == NewResultsWindow.last7Days,
         ),
       );
     }

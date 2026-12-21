@@ -12,6 +12,7 @@ import 'package:benaa_core_models/benaa_core_models.dart';
 import 'models.dart';
 import 'specialist_backend.dart';
 
+export 'results_models.dart';
 export 'specialist_backend.dart';
 export 'specialist_models.dart';
 

@@ -9,6 +9,9 @@ import '../app/providers.dart';
 import '../common/entry_header.dart';
 import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
+import '../features/child/child_data.dart';
+import '../features/child/child_progress.dart';
+import '../features/child/rewards_screens.dart' show avatarFrameColor;
 import '../demo/demo_child_profile.dart';
 import 'child_nav_rail.dart';
 import 'child_shell.dart';
@@ -46,7 +49,27 @@ class ChildHomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final DemoChildProfile shown = profile ?? ref.watch(currentChildProvider);
+    final DemoChildProfile base = profile ?? ref.watch(currentChildProvider);
+    // BK-067: the child's own stars and badges once known (the demo
+    // child's progress starts from the demo numbers).
+    final progress = profile == null
+        ? ref.watch(childProgressProvider).value
+        : null;
+    final shown = progress == null
+        ? base
+        : DemoChildProfile(
+            childRef: base.childRef,
+            nameAr: base.nameAr,
+            nameEn: base.nameEn,
+            gender: base.gender,
+            journeyStage: base.journeyStage,
+            stageProgress: base.stageProgress,
+            activitiesCompleted: base.activitiesCompleted,
+            stars: progress.stars,
+            badges: progress.badges.length,
+            todayActivityCount: base.todayActivityCount,
+          );
+    final avatar = profile == null ? ref.watch(avatarChoiceProvider) : null;
     final f = HomeSizes.factor(MediaQuery.sizeOf(context));
     return LayoutBuilder(
       key: const Key('childHomeScreen'),
@@ -64,7 +87,7 @@ class ChildHomeScreen extends ConsumerWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  ChildGreeting(profile: shown, m: m),
+                  ChildGreeting(profile: shown, m: m, avatar: avatar),
                   SizedBox(height: m.gapHeader),
                   SizedBox(
                     height: m.cardHeight,
@@ -150,10 +173,15 @@ class ChildGreeting extends StatelessWidget {
     required this.profile,
     required this.m,
     this.startPadding,
+    this.avatar,
   });
 
   final DemoChildProfile profile;
   final HomeSizes m;
+
+  /// The avatar chosen in C08 (BK-067); the boy in the lilac ring when
+  /// null.
+  final AvatarChoice? avatar;
 
   /// Space before the avatar; the card padding of C01 when null.
   final double? startPadding;
@@ -190,12 +218,17 @@ class ChildGreeting extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: Color.lerp(tokens.primary, tokens.surfaceCard, 0.86),
                 border: Border.all(
-                  color: Color.lerp(tokens.primary, tokens.surfaceCard, 0.6)!,
+                  color: avatarFrameColor(
+                    tokens,
+                    avatar?.frame ?? AvatarFrame.lilac,
+                  ),
                   width: 2 * m.f,
                 ),
               ),
-              child: const BenaaIllustration(
-                BenaaIllustrations.boyAvatar,
+              child: BenaaIllustration(
+                avatar?.character == 'girl'
+                    ? BenaaIllustrations.girlAvatar
+                    : BenaaIllustrations.boyAvatar,
                 circle: true,
               ),
             ),
