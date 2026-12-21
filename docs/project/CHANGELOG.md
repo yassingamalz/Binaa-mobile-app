@@ -1,5 +1,14 @@
 # Changelog
 
+## Remaining engines and motor access (2026-12-21, PR #19 from binaa/wave-c3-engines, Wave C track C3)
+- PR opened by the orchestrator after the user's answer (interactive question, D65): "Aprila tu".
+- BK-084: Choice presets (missing part, compare, social choice, object function, colours and shapes, counting), Pairing match related, Slots presets (sequence complete, drag puzzle, routine order, sentence builder).
+- BK-085: Recall (repeat sequence, what is missing), Scene (hidden objects, audio instructions, spot the difference), Story, Path on Flame (trace and maze, paused game loop) (D3).
+- BK-086: gap engine drafts (tap only, cause and effect, rule switch) [pending D6].
+- BK-094: switch step button and arrow pad, whole-hand taps.
+- Draft demo activities [pending D6]; validator rules per family (113 validator tests); en ARB values fixed.
+- Checks on Windows: flutter analyze --fatal-infos clean (app, engines, game_engine), content validator 0 errors; goldens on Linux CI.
+
 ## Specialist tools (2026-12-21, PR #17 from binaa/wave-c2-specialist-tools, Wave C track C2)
 - BK-089: rule-based difficulty suggestions in W07 for assignments in the new W06 mode "recommend" (evidence and thresholds shown, not an assessment, "Apply" opens W06 prefilled; thresholds [pending D6]); AI support interface, off by default, de-identified input [pending D7].
 - BK-090: 8 off-screen tasks and 9 parent guides under `content/` (Egyptian Arabic with Codex CLI, draft), schemas and validator rules; W04 "Add off-screen task"; P02 "How to help at home".
