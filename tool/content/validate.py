@@ -362,6 +362,34 @@ def _odd_one_out(params: dict, items: list[dict], item_tags: dict) -> list[str]:
     return ["itemsPerTrial", "basis", "members"]
 
 
+SOUND_TYPES = ("spoken_word",)
+
+
+def _sound_picture(params: dict, items: list[dict], item_tags: dict) -> list[str]:
+    """sound_picture.dart SoundPicturePreset.params + validate (BK-056).
+
+    Every activity of this project lists both locales, so both need enough
+    recorded words."""
+    sound_type = _str_param(params, "soundType")
+    if sound_type not in SOUND_TYPES:
+        raise ParamError("engineParams.soundType", f'sound type "{sound_type}" is not supported yet; expected one of {", ".join(SOUND_TYPES)}')
+    options = _int_param(params, "optionsCount", 2, 4)
+    label = params.get("showTextLabel", False)
+    if not isinstance(label, bool):
+        raise ParamError("engineParams.showTextLabel", "expected true or false")
+    if params.get("distractors", "any") not in ("any", "same_group"):
+        raise ParamError("engineParams.distractors", 'expected "any" or "same_group"')
+    pool = [i for i in items if i.get("audio") and all(i["tags"].get(k) == val for k, val in item_tags.items())]
+    for loc in LOCALES:
+        words = {i["tags"].get("name", i["itemId"]) for i in pool if (i.get("audio") or {}).get(loc)}
+        if len(words) < options:
+            raise ParamError(
+                "contentRef",
+                f'needs items with "audio.{loc}" and at least optionsCount ({options}) different "name" tags; found {len(words)}',
+            )
+    return ["soundType", "optionsCount", "showTextLabel", "distractors"]
+
+
 def _match_identical(params: dict, items: list[dict], item_tags: dict) -> list[str]:
     """match_identical.dart MatchIdenticalPreset.params + validate."""
     per_trial = _int_param(params, "itemsPerTrial", 2, 6)
@@ -459,6 +487,11 @@ ENGINES: dict[str, Engine] = {
         frozenset({"COG.CLS", "VIS.MAS"}),
         _category_sort,
         text_key_maps=("binLabels",),
+    ),
+    "ENG.SOUND_PICTURE": Engine(
+        "packages/engines/choice/lib/src/sound_picture.dart",
+        frozenset({"AUD.REC", "AUD.ENV", "AUD.DSC", "LNG.REC", "LNG.VOC"}),
+        _sound_picture,
     ),
     "ENG.EMOTION_FACES": Engine(
         "packages/engines/choice/lib/src/emotion_faces.dart",

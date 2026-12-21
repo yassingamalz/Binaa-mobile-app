@@ -266,6 +266,38 @@ class EngineParams(Fixture):
             ("ACT-ODD_OBJECT-0001.json", "contentRef", 'members "distinct" needs a value of tag "name" with at least 3 items'),
         )
 
+    def _sound_activity(self):
+        # BK-056: no sound-picture activity is bundled until the voices exist,
+        # so the test turns the odd-object demo into one.
+        def change(a):
+            a["engineId"] = "ENG.SOUND_PICTURE"
+            a["targetSkills"] = {"primary": "LNG.REC", "secondary": []}
+            a["engineParams"] = {"soundType": "spoken_word", "optionsCount": 3}
+        self.edit("shared/activities/ACT-ODD_OBJECT-0001.json", change)
+
+    def test_sound_picture_needs_recorded_words(self):
+        self._sound_activity()
+        self.assertOnlyErrors(
+            run(self.root),
+            ("ACT-ODD_OBJECT-0001.json", "contentRef", 'needs items with "audio.ar"'),
+        )
+
+    def test_sound_picture_with_words_passes(self):
+        self._sound_activity()
+        def add_audio(s):
+            for item in s["items"][:3]:
+                item["audio"] = {"ar": "ar/audio/instr/instr_odd_one_out.mp3", "en": "en/audio/instr/instr_odd_one_out.mp3"}
+        self.edit("shared/content-sets/CS-OBJECTS-01.json", add_audio)
+        self.assertEqual([str(f) for f in run(self.root).errors], [])
+
+    def test_sound_picture_type(self):
+        self._sound_activity()
+        self.edit("shared/activities/ACT-ODD_OBJECT-0001.json", lambda a: a["engineParams"].update(soundType="rhyme"))
+        self.assertOnlyErrors(
+            run(self.root),
+            ("ACT-ODD_OBJECT-0001.json", "engineParams.soundType", 'sound type "rhyme" is not supported yet'),
+        )
+
     def test_bin_without_items(self):
         self.edit(f"shared/activities/{SORT}.json", lambda a: a["engineParams"].update(bins=["blue", "red"], binLabels={}))
         self.assertOnlyErrors(run(self.root), (f"{SORT}.json", "engineParams.bins[1]", 'no item has color "red"'))
