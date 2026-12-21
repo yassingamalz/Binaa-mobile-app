@@ -862,15 +862,27 @@ class _SessionsDialogState extends State<_SessionsDialog> {
                               subtitle: Text(
                                 '${l.dashSessionLine(formatDayTime(context, s.startedAt), contextLabel(l, s.context), '${s.activityVersion}')} · '
                                 '${l.dashColIndependent}: ${s.correctIndependent}/${s.trials} · '
-                                '${l.dashColAssisted}: ${s.correctAssisted}/${s.trials}',
+                                '${l.dashColAssisted}: ${s.correctAssisted}/${s.trials}'
+                                '${s.adultAssisted > 0 ? ' · ${l.dashSessionAdultHelped(s.adultAssisted)}' : ''}',
                               ),
-                              trailing: s.completed == null
-                                  ? null
-                                  : StatusChip(
-                                      s.completed!
+                              trailing: Wrap(
+                                spacing: BenaaSpacing.xs,
+                                children: [
+                                  if (s.centerSession)
+                                    StatusChip(
+                                      l.dashTagCenterSession,
+                                      key: Key('sessionCenter_${s.id}'),
+                                      tone: ChipTone.brand,
+                                      icon: Icons.groups_outlined,
+                                    ),
+                                  if (s.completed case final done?)
+                                    StatusChip(
+                                      done
                                           ? l.dashSessionCompleted
                                           : l.dashSessionStopped,
                                     ),
+                                ],
+                              ),
                               onTap: () => _openSession(s),
                             ),
                         ],
@@ -924,6 +936,8 @@ class _SessionsDialogState extends State<_SessionsDialog> {
                                       ? '–'
                                       : t.independent
                                       ? l.dashHelpNone
+                                      : t.adultAssisted
+                                      ? l.dashHelpAdult
                                       : l.dashHelpGiven,
                                 ),
                               ),

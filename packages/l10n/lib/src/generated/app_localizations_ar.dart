@@ -3545,4 +3545,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get parentExportEmpty => 'لم تتم مشاركة أي شيء معك بعد.';
+
+  @override
+  String get dashTagCenterSession => 'جلسة في المركز';
+
+  @override
+  String get dashHelpAdult => 'بمساعدة شخص بالغ';
+
+  @override
+  String dashSessionAdultHelped(int count) {
+    return 'بمساعدة شخص بالغ: $count';
+  }
 }

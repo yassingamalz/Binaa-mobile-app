@@ -3521,4 +3521,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parentExportEmpty => 'Nothing has been shared with you yet.';
+
+  @override
+  String get dashTagCenterSession => 'Center session';
+
+  @override
+  String get dashHelpAdult => 'Adult helped';
+
+  @override
+  String dashSessionAdultHelped(int count) {
+    return 'Adult helped: $count';
+  }
 }

@@ -4652,5 +4652,22 @@
   "parentExportEmpty": "لم تتم مشاركة أي شيء معك بعد.",
   "@parentExportEmpty": {
     "description": "Wave C1 parent area (BK-088 FR-RP-03 parent export): empty"
+  },
+  "dashTagCenterSession": "جلسة في المركز",
+  "@dashTagCenterSession": {
+    "description": "W07 tag on a session played with the specialist at the center (context center_session, BK-078)"
+  },
+  "dashHelpAdult": "بمساعدة شخص بالغ",
+  "@dashHelpAdult": {
+    "description": "W07 trial help cell: the adult at the center helped with this answer (adultAssisted, BK-078)"
+  },
+  "dashSessionAdultHelped": "بمساعدة شخص بالغ: {count}",
+  "@dashSessionAdultHelped": {
+    "description": "W07 session line: number of answers the adult helped with in a center session",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

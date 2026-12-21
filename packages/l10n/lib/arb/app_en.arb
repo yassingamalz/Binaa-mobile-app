@@ -977,5 +977,8 @@
   "parentExportMade": "Made on {date}",
   "parentExportCopy": "Copy text",
   "parentExportCopied": "Copied. You can paste it in a message or a note.",
-  "parentExportEmpty": "Nothing has been shared with you yet."
+  "parentExportEmpty": "Nothing has been shared with you yet.",
+  "dashTagCenterSession": "Center session",
+  "dashHelpAdult": "Adult helped",
+  "dashSessionAdultHelped": "Adult helped: {count}"
 }

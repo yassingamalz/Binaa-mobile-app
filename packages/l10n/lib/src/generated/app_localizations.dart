@@ -5974,6 +5974,24 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لم تتم مشاركة أي شيء معك بعد.'**
   String get parentExportEmpty;
+
+  /// W07 tag on a session played with the specialist at the center (context center_session, BK-078)
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة في المركز'**
+  String get dashTagCenterSession;
+
+  /// W07 trial help cell: the adult at the center helped with this answer (adultAssisted, BK-078)
+  ///
+  /// In ar, this message translates to:
+  /// **'بمساعدة شخص بالغ'**
+  String get dashHelpAdult;
+
+  /// W07 session line: number of answers the adult helped with in a center session
+  ///
+  /// In ar, this message translates to:
+  /// **'بمساعدة شخص بالغ: {count}'**
+  String dashSessionAdultHelped(int count);
 }
 
 class _AppLocalizationsDelegate

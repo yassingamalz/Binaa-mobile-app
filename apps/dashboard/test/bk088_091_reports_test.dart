@@ -2,6 +2,7 @@
 // (FR-RP-04) and audit log viewer (FR-AD-06). BK-091: retention periods
 // [Assumption – pending D7], dry run by default, deletion off until D7,
 // export on request (NFR-PRIV-07).
+import 'package:benaa_core_models/benaa_core_models.dart';
 import 'package:benaa_dashboard/src/backend/backend.dart';
 import 'package:benaa_dashboard/src/backend/demo_backend.dart';
 import 'package:benaa_dashboard/src/backend/models.dart';
@@ -268,6 +269,66 @@ void main() {
       );
       expect(find.byKey(const Key('menu_reports')), findsNothing);
       expect(currentPath(tester), '/home');
+    });
+  });
+
+  group('W07 center sessions (BK-078 dashboard part)', () {
+    test('center sessions count adult-assisted answers as assisted', () async {
+      final backend = DemoDashboardBackend(now: () => testNow);
+      await backend.signIn(DemoAccounts.specialist, demoPassword);
+      final results = await backend.childResults(
+        nour,
+        from: DateTime.utc(2027, 1, 4),
+        to: DateTime.utc(2027, 3, 10),
+      );
+      final center = results.skills.firstWhere(
+        (r) =>
+            r.context == PlayContext.centerSession &&
+            r.role == SkillRole.primary,
+      );
+      final sessions = await backend.resultSessions(
+        nour,
+        skillId: center.skillId,
+        from: DateTime.utc(2027, 1, 4),
+        to: DateTime.utc(2027, 3, 10),
+        context: PlayContext.centerSession,
+      );
+      expect(sessions, isNotEmpty);
+      expect(sessions.every((s) => s.centerSession), isTrue);
+      final helped = sessions.firstWhere((s) => s.adultAssisted > 0);
+      final trials = await backend.sessionTrials(nour, helped.id);
+      final adult = trials.where((t) => t.adultAssisted).toList();
+      expect(adult, hasLength(helped.adultAssisted));
+      expect(adult.every((t) => t.assisted && !t.independent), isTrue);
+    });
+
+    testWidgets('session list tags center sessions; trials mark adult help', (
+      tester,
+    ) async {
+      await pumpDashboard(
+        tester,
+        signInAs: DemoAccounts.specialist,
+        location: '/children/$nour/results',
+        locale: const Locale('en'),
+      );
+      final l = lookupAppLocalizations(const Locale('en'));
+      final open = find.byWidgetPredicate((w) {
+        final k = w.key;
+        return k is ValueKey<String> &&
+            k.value.startsWith('sessions_') &&
+            k.value.endsWith('_center_session');
+      });
+      await tester.ensureVisible(open.first);
+      await tester.pumpAndSettle();
+      await tester.tap(open.first);
+      await tester.pumpAndSettle();
+      expect(find.text(l.dashTagCenterSession), findsWidgets);
+      final helped = find.textContaining(l.dashSessionAdultHelped(1));
+      expect(helped, findsWidgets);
+      await tester.tap(helped.first);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('trialsTable')), findsOneWidget);
+      expect(find.text(l.dashHelpAdult), findsWidgets);
     });
   });
 }
