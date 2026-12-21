@@ -2880,4 +2880,458 @@ class AppLocalizationsAr extends AppLocalizations {
   String dashItemNewResults7Days(String count) {
     return '$count جلسات في آخر 7 أيام';
   }
+
+  @override
+  String get dashReportAction => 'تقرير للطباعة';
+
+  @override
+  String get dashReportTitle => 'تقرير التقدم في التدريب';
+
+  @override
+  String dashReportChildLine(String name) {
+    return 'الطفل: $name';
+  }
+
+  @override
+  String dashReportPeriodLine(String from, String to) {
+    return 'الفترة: من $from إلى $to';
+  }
+
+  @override
+  String dashReportGeneratedLine(String date, String author) {
+    return 'أُعدّ في $date بواسطة $author';
+  }
+
+  @override
+  String get dashReportPrint => 'طباعة أو حفظ كملف PDF';
+
+  @override
+  String get dashReportPrintUnavailable =>
+      'الطباعة متاحة في لوحة التحكم على المتصفح. افتح هذه الصفحة من المتصفح.';
+
+  @override
+  String get dashReportSkills => 'التدريب لكل مهارة';
+
+  @override
+  String get dashReportGoals => 'أهداف الخطة';
+
+  @override
+  String get dashReportRecommendations => 'توصيات تمت مشاركتها مع الأسرة';
+
+  @override
+  String get dashReportNoRecommendations =>
+      'لم تتم مشاركة أي توصيات مع الأسرة بعد.';
+
+  @override
+  String get dashReportNoOverall =>
+      'لا توجد درجة كلية. كل مهارة معروضة وحدها، والإجابات الصحيحة بدون مساعدة وبمساعدة منفصلة.';
+
+  @override
+  String get dashReportFooter =>
+      'مركز بناء · تقرير تدريب · ليس تشخيصًا وليس نتيجة اختبار';
+
+  @override
+  String get dashReportOpenedPrint => 'تم فتح التقرير في نافذة جديدة للطباعة.';
+
+  @override
+  String get dashMenuReports => 'التقارير';
+
+  @override
+  String get dashReportsTitle => 'التقارير والبيانات';
+
+  @override
+  String get dashTabUsage => 'الاستخدام';
+
+  @override
+  String get dashTabAudit => 'سجل المراجعة';
+
+  @override
+  String get dashTabData => 'مدة الحفظ والتصدير';
+
+  @override
+  String dashLastDays(String days) {
+    return 'آخر $days يومًا';
+  }
+
+  @override
+  String get dashUsageNotice =>
+      'أرقام استخدام المركز فقط. هذا التقرير لا يحتوي على نتائج الأطفال ولا على ملاحظات علاجية.';
+
+  @override
+  String get dashUsageChildren => 'الأطفال';
+
+  @override
+  String get dashUsageActive => 'نشط';
+
+  @override
+  String get dashUsageDeactivated => 'موقوف';
+
+  @override
+  String get dashUsageDeletionPending => 'طُلب الحذف';
+
+  @override
+  String get dashUsageWithPlan => 'لديهم خطة نشطة';
+
+  @override
+  String get dashUsagePlayed => 'تدربوا خلال الفترة';
+
+  @override
+  String get dashUsageAssignments => 'الأنشطة المعيّنة';
+
+  @override
+  String get dashUsageActiveHome => 'نشطة في البيت';
+
+  @override
+  String get dashUsageActiveCenter => 'نشطة في المركز';
+
+  @override
+  String get dashUsagePaused => 'متوقفة مؤقتًا';
+
+  @override
+  String get dashUsageCreated => 'أضيفت خلال الفترة';
+
+  @override
+  String get dashUsageSessions => 'جلسات التدريب خلال الفترة';
+
+  @override
+  String get dashUsageDevices => 'الأجهزة والمزامنة';
+
+  @override
+  String get dashUsageDevicesActive => 'الأجهزة المسجلة';
+
+  @override
+  String get dashUsageDevicesHome => 'هواتف وأجهزة الأسر';
+
+  @override
+  String get dashUsageDevicesCenter => 'أجهزة المركز اللوحية';
+
+  @override
+  String dashUsageNotSynced(String hours) {
+    return 'لم تتم مزامنتها منذ أكثر من $hours ساعة';
+  }
+
+  @override
+  String get dashUsagePending => 'لديها بيانات في انتظار المزامنة';
+
+  @override
+  String get dashUsageRejected => 'عمليات رفع رفضها الخادم';
+
+  @override
+  String get dashUsageStaff => 'الحسابات النشطة';
+
+  @override
+  String get dashAuditHelp =>
+      'من فعل ماذا ومتى. لا يمكن تعديل السجلات، وهي تحتوي على رموز فقط وليس على نصوص علاجية.';
+
+  @override
+  String get dashAuditFilter => 'عرض';
+
+  @override
+  String get dashAuditAll => 'كل الإجراءات';
+
+  @override
+  String get dashAuditSignIn => 'تسجيلات الدخول';
+
+  @override
+  String get dashAuditClinicalRead => 'اطلاع الإدارة على البيانات العلاجية';
+
+  @override
+  String get dashAuditProfileOpened => 'فتح ملفات الأطفال';
+
+  @override
+  String get dashAuditAccounts => 'الحسابات والأدوار';
+
+  @override
+  String get dashAuditInvitations => 'الدعوات';
+
+  @override
+  String get dashAuditChildren => 'سجلات الأطفال';
+
+  @override
+  String get dashAuditGuardians => 'ربط أولياء الأمور والأخصائيين';
+
+  @override
+  String get dashAuditConsent => 'الموافقة';
+
+  @override
+  String get dashAuditPlans => 'الخطط والأهداف';
+
+  @override
+  String get dashAuditAssignments => 'الأنشطة المعيّنة';
+
+  @override
+  String get dashAuditReleases => 'ما تمت مشاركته مع الأسر';
+
+  @override
+  String get dashAuditContent => 'مراجعة المحتوى';
+
+  @override
+  String get dashAuditSettings => 'الإعدادات';
+
+  @override
+  String get dashAuditData => 'تصدير البيانات وحذفها';
+
+  @override
+  String get dashAuditRetention => 'مهمة مدة الحفظ';
+
+  @override
+  String get dashAuditColTime => 'الوقت';
+
+  @override
+  String get dashAuditColActor => 'من';
+
+  @override
+  String get dashAuditColAction => 'الإجراء';
+
+  @override
+  String get dashAuditColChild => 'الطفل';
+
+  @override
+  String get dashAuditColPurpose => 'الغرض';
+
+  @override
+  String get dashAuditColClient => 'المصدر';
+
+  @override
+  String get dashAuditSystem => 'النظام';
+
+  @override
+  String get dashAuditClientApp => 'التطبيق';
+
+  @override
+  String get dashAuditClientDashboard => 'لوحة التحكم';
+
+  @override
+  String get dashAuditClientServer => 'الخادم';
+
+  @override
+  String get dashAuditEmpty => 'لا توجد سجلات لهذا الاختيار.';
+
+  @override
+  String get dashAuditLoadMore => 'عرض السجلات الأقدم';
+
+  @override
+  String get dashAuditChildRemoved => 'طفل مجهول الهوية';
+
+  @override
+  String get dashRetentionTitle => 'مدة حفظ البيانات';
+
+  @override
+  String get dashRetentionPending =>
+      'هذه المدد مقترحة إلى أن يتم الفحص القانوني لحماية البيانات (القرار D7). حتى ذلك الحين لا يُحذف أي شيء، والمهمة تقوم بالعد فقط.';
+
+  @override
+  String get dashRetentionResults => 'نتائج التدريب بعد إيقاف الطفل';
+
+  @override
+  String get dashRetentionClinical =>
+      'الخطط والملاحظات العلاجية بعد إيقاف الطفل';
+
+  @override
+  String get dashRetentionAudit => 'سجل المراجعة';
+
+  @override
+  String get dashRetentionExports => 'ملفات التصدير';
+
+  @override
+  String get dashRetentionInvitations =>
+      'البريد الإلكتروني للدعوات المستخدمة أو المنتهية';
+
+  @override
+  String get dashRetentionNotifications => 'إشعارات الأهل';
+
+  @override
+  String get dashRetentionDays => 'الأيام';
+
+  @override
+  String dashRetentionProposal(String days) {
+    return 'المقترح: $days يومًا';
+  }
+
+  @override
+  String get dashRetentionCenterValue => 'حدده المركز';
+
+  @override
+  String get dashRetentionSave => 'حفظ المدد';
+
+  @override
+  String get dashRetentionSaved => 'تم حفظ المدد';
+
+  @override
+  String get dashRetentionInvalid => 'أدخل عدد أيام صحيحًا من 1 إلى 3650.';
+
+  @override
+  String get dashRetentionRunTitle => 'تجربة بدون حذف';
+
+  @override
+  String get dashRetentionRunHelp =>
+      'تعدّ ما كانت مهمة مدة الحفظ ستعالجه اليوم. التجربة لا تغيّر أي شيء وتُسجَّل في سجل المراجعة.';
+
+  @override
+  String get dashRetentionRunAction => 'تشغيل تجربة بدون حذف';
+
+  @override
+  String dashRetentionRunDone(String date) {
+    return 'تجربة $date: لم يُحذف أي شيء.';
+  }
+
+  @override
+  String get dashRetentionCandidates => 'تجاوزت المدة';
+
+  @override
+  String get dashRetentionDeletionOff => 'الحذف متوقف حتى القرار D7';
+
+  @override
+  String get dashExportTitle => 'تصدير البيانات عند الطلب';
+
+  @override
+  String get dashExportHelp =>
+      'يصدّر كل ما هو محفوظ عن طفل واحد في ملف JSON، بناءً على طلب الأسرة. كل عملية تصدير تُسجَّل في سجل المراجعة.';
+
+  @override
+  String get dashExportChild => 'الطفل';
+
+  @override
+  String get dashExportAction => 'تصدير البيانات';
+
+  @override
+  String dashExportReady(String date) {
+    return 'التصدير جاهز. ينتهي الملف في $date.';
+  }
+
+  @override
+  String get dashExportDownload => 'تنزيل JSON';
+
+  @override
+  String get dashExportCopy => 'نسخ JSON';
+
+  @override
+  String get dashExportCopied => 'تم النسخ';
+
+  @override
+  String get parentNotifTile => 'الإشعارات';
+
+  @override
+  String get parentNotifTileHint => 'أخبار من المركز عن التدريب في البيت';
+
+  @override
+  String get parentNotifTitle => 'الإشعارات';
+
+  @override
+  String parentNotifUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إشعار جديد',
+      many: '$count إشعارًا جديدًا',
+      few: '$count إشعارات جديدة',
+      two: 'إشعاران جديدان',
+      one: 'إشعار جديد واحد',
+      zero: 'لا توجد إشعارات جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get parentNotifHomeActivity => 'تمت إضافة نشاط منزلي جديد إلى الخطة.';
+
+  @override
+  String get parentNotifPlanChanged => 'قام الأخصائي بتحديث خطة البيت.';
+
+  @override
+  String get parentNotifNoteShared => 'شارك الأخصائي ملاحظة أو نصيحة جديدة.';
+
+  @override
+  String get parentNotifProgressShared => 'شارك الأخصائي ملخصًا عن المتابعة.';
+
+  @override
+  String get parentNotifNew => 'جديد';
+
+  @override
+  String get parentNotifEmpty => 'لا توجد إشعارات بعد. ستظهر هنا أخبار المركز.';
+
+  @override
+  String get parentNotifMarkAllRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get parentNotifSettings => 'إعدادات الإشعارات';
+
+  @override
+  String get parentNotifPrefsTitle => 'ما الذي تريد أن تعرفه';
+
+  @override
+  String get parentNotifPrefHome => 'أنشطة منزلية جديدة';
+
+  @override
+  String get parentNotifPrefPlan => 'تغييرات في الخطة';
+
+  @override
+  String get parentNotifPrefNotes => 'ملاحظات ونصائح';
+
+  @override
+  String get parentNotifPrefProgress => 'ملخصات المتابعة';
+
+  @override
+  String get parentNotifPushTitle => 'تنبيهات الهاتف';
+
+  @override
+  String get parentNotifPush => 'نبّهني أيضًا على هذا الهاتف';
+
+  @override
+  String get parentNotifPushPending =>
+      'تنبيهات الهاتف غير متاحة بعد. ستجد كل شيء هنا داخل التطبيق.';
+
+  @override
+  String get parentNotifQuietTitle => 'ساعات الهدوء';
+
+  @override
+  String get parentNotifQuiet => 'لا تنبيهات على الهاتف في ساعات الهدوء';
+
+  @override
+  String parentNotifQuietFrom(String time) {
+    return 'من $time';
+  }
+
+  @override
+  String parentNotifQuietTo(String time) {
+    return 'إلى $time';
+  }
+
+  @override
+  String get parentNotifQuietSame => 'يجب أن تختلف بداية الوقت عن نهايته.';
+
+  @override
+  String get parentNotifSaved => 'تم الحفظ';
+
+  @override
+  String get parentPushPreview =>
+      'فيه أخبار جديدة من المركز. افتح بناء علشان تشوفها.';
+
+  @override
+  String get parentExportAction => 'حفظ ملخص أو مشاركته';
+
+  @override
+  String get parentExportTitle => 'ملخص للحفظ أو المشاركة';
+
+  @override
+  String get parentExportHelp => 'يحتوي فقط على ما شاركه الأخصائي معك.';
+
+  @override
+  String parentExportHeading(String name) {
+    return 'ملخص عن $name';
+  }
+
+  @override
+  String parentExportMade(String date) {
+    return 'أُعدّ في $date';
+  }
+
+  @override
+  String get parentExportCopy => 'نسخ النص';
+
+  @override
+  String get parentExportCopied => 'تم النسخ. يمكنك لصقه في رسالة أو ملاحظة.';
+
+  @override
+  String get parentExportEmpty => 'لم تتم مشاركة أي شيء معك بعد.';
 }

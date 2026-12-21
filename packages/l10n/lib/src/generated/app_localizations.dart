@@ -4972,6 +4972,816 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{count} جلسات في آخر 7 أيام'**
   String dashItemNewResults7Days(String count);
+
+  /// Wave C1 dashboard (BK-088 reports): W07 button
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير للطباعة'**
+  String get dashReportAction;
+
+  /// Wave C1 dashboard (BK-088 reports): title
+  ///
+  /// In ar, this message translates to:
+  /// **'تقرير التقدم في التدريب'**
+  String get dashReportTitle;
+
+  /// Wave C1 dashboard (BK-088 reports): child line
+  ///
+  /// In ar, this message translates to:
+  /// **'الطفل: {name}'**
+  String dashReportChildLine(String name);
+
+  /// Wave C1 dashboard (BK-088 reports): period
+  ///
+  /// In ar, this message translates to:
+  /// **'الفترة: من {from} إلى {to}'**
+  String dashReportPeriodLine(String from, String to);
+
+  /// Wave C1 dashboard (BK-088 reports): generated date and author
+  ///
+  /// In ar, this message translates to:
+  /// **'أُعدّ في {date} بواسطة {author}'**
+  String dashReportGeneratedLine(String date, String author);
+
+  /// Wave C1 dashboard (BK-088 reports): print button
+  ///
+  /// In ar, this message translates to:
+  /// **'طباعة أو حفظ كملف PDF'**
+  String get dashReportPrint;
+
+  /// Wave C1 dashboard (BK-088 reports): print not available here
+  ///
+  /// In ar, this message translates to:
+  /// **'الطباعة متاحة في لوحة التحكم على المتصفح. افتح هذه الصفحة من المتصفح.'**
+  String get dashReportPrintUnavailable;
+
+  /// Wave C1 dashboard (BK-088 reports): section
+  ///
+  /// In ar, this message translates to:
+  /// **'التدريب لكل مهارة'**
+  String get dashReportSkills;
+
+  /// Wave C1 dashboard (BK-088 reports): section
+  ///
+  /// In ar, this message translates to:
+  /// **'أهداف الخطة'**
+  String get dashReportGoals;
+
+  /// Wave C1 dashboard (BK-088 reports): section
+  ///
+  /// In ar, this message translates to:
+  /// **'توصيات تمت مشاركتها مع الأسرة'**
+  String get dashReportRecommendations;
+
+  /// Wave C1 dashboard (BK-088 reports): empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تتم مشاركة أي توصيات مع الأسرة بعد.'**
+  String get dashReportNoRecommendations;
+
+  /// Wave C1 dashboard (BK-088 reports): FR-RA-04 note
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد درجة كلية. كل مهارة معروضة وحدها، والإجابات الصحيحة بدون مساعدة وبمساعدة منفصلة.'**
+  String get dashReportNoOverall;
+
+  /// Wave C1 dashboard (BK-088 reports): footer
+  ///
+  /// In ar, this message translates to:
+  /// **'مركز بناء · تقرير تدريب · ليس تشخيصًا وليس نتيجة اختبار'**
+  String get dashReportFooter;
+
+  /// Wave C1 dashboard (BK-088 reports): snackbar
+  ///
+  /// In ar, this message translates to:
+  /// **'تم فتح التقرير في نافذة جديدة للطباعة.'**
+  String get dashReportOpenedPrint;
+
+  /// Wave C1 dashboard (BK-088 reports): rail entry (admin)
+  ///
+  /// In ar, this message translates to:
+  /// **'التقارير'**
+  String get dashMenuReports;
+
+  /// Wave C1 dashboard (BK-088 reports): admin page title
+  ///
+  /// In ar, this message translates to:
+  /// **'التقارير والبيانات'**
+  String get dashReportsTitle;
+
+  /// Wave C1 dashboard (BK-088 reports): tab
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستخدام'**
+  String get dashTabUsage;
+
+  /// Wave C1 dashboard (BK-088 reports): tab
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل المراجعة'**
+  String get dashTabAudit;
+
+  /// Wave C1 dashboard (BK-088 reports): tab
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة الحفظ والتصدير'**
+  String get dashTabData;
+
+  /// Wave C1 dashboard (BK-088 reports): period option
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر {days} يومًا'**
+  String dashLastDays(String days);
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): notice
+  ///
+  /// In ar, this message translates to:
+  /// **'أرقام استخدام المركز فقط. هذا التقرير لا يحتوي على نتائج الأطفال ولا على ملاحظات علاجية.'**
+  String get dashUsageNotice;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): section
+  ///
+  /// In ar, this message translates to:
+  /// **'الأطفال'**
+  String get dashUsageChildren;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'نشط'**
+  String get dashUsageActive;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'موقوف'**
+  String get dashUsageDeactivated;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'طُلب الحذف'**
+  String get dashUsageDeletionPending;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'لديهم خطة نشطة'**
+  String get dashUsageWithPlan;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'تدربوا خلال الفترة'**
+  String get dashUsagePlayed;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): section
+  ///
+  /// In ar, this message translates to:
+  /// **'الأنشطة المعيّنة'**
+  String get dashUsageAssignments;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'نشطة في البيت'**
+  String get dashUsageActiveHome;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'نشطة في المركز'**
+  String get dashUsageActiveCenter;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقفة مؤقتًا'**
+  String get dashUsagePaused;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'أضيفت خلال الفترة'**
+  String get dashUsageCreated;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): section
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسات التدريب خلال الفترة'**
+  String get dashUsageSessions;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): section
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجهزة والمزامنة'**
+  String get dashUsageDevices;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجهزة المسجلة'**
+  String get dashUsageDevicesActive;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'هواتف وأجهزة الأسر'**
+  String get dashUsageDevicesHome;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'أجهزة المركز اللوحية'**
+  String get dashUsageDevicesCenter;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تتم مزامنتها منذ أكثر من {hours} ساعة'**
+  String dashUsageNotSynced(String hours);
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'لديها بيانات في انتظار المزامنة'**
+  String get dashUsagePending;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
+  ///
+  /// In ar, this message translates to:
+  /// **'عمليات رفع رفضها الخادم'**
+  String get dashUsageRejected;
+
+  /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): section
+  ///
+  /// In ar, this message translates to:
+  /// **'الحسابات النشطة'**
+  String get dashUsageStaff;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): help
+  ///
+  /// In ar, this message translates to:
+  /// **'من فعل ماذا ومتى. لا يمكن تعديل السجلات، وهي تحتوي على رموز فقط وليس على نصوص علاجية.'**
+  String get dashAuditHelp;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter label
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض'**
+  String get dashAuditFilter;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الإجراءات'**
+  String get dashAuditAll;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيلات الدخول'**
+  String get dashAuditSignIn;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلاع الإدارة على البيانات العلاجية'**
+  String get dashAuditClinicalRead;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح ملفات الأطفال'**
+  String get dashAuditProfileOpened;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'الحسابات والأدوار'**
+  String get dashAuditAccounts;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'الدعوات'**
+  String get dashAuditInvitations;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'سجلات الأطفال'**
+  String get dashAuditChildren;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط أولياء الأمور والأخصائيين'**
+  String get dashAuditGuardians;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'الموافقة'**
+  String get dashAuditConsent;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطط والأهداف'**
+  String get dashAuditPlans;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'الأنشطة المعيّنة'**
+  String get dashAuditAssignments;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تمت مشاركته مع الأسر'**
+  String get dashAuditReleases;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة المحتوى'**
+  String get dashAuditContent;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعدادات'**
+  String get dashAuditSettings;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير البيانات وحذفها'**
+  String get dashAuditData;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
+  ///
+  /// In ar, this message translates to:
+  /// **'مهمة مدة الحفظ'**
+  String get dashAuditRetention;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت'**
+  String get dashAuditColTime;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column
+  ///
+  /// In ar, this message translates to:
+  /// **'من'**
+  String get dashAuditColActor;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجراء'**
+  String get dashAuditColAction;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column
+  ///
+  /// In ar, this message translates to:
+  /// **'الطفل'**
+  String get dashAuditColChild;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column
+  ///
+  /// In ar, this message translates to:
+  /// **'الغرض'**
+  String get dashAuditColPurpose;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر'**
+  String get dashAuditColClient;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): actor of a job
+  ///
+  /// In ar, this message translates to:
+  /// **'النظام'**
+  String get dashAuditSystem;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): client
+  ///
+  /// In ar, this message translates to:
+  /// **'التطبيق'**
+  String get dashAuditClientApp;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): client
+  ///
+  /// In ar, this message translates to:
+  /// **'لوحة التحكم'**
+  String get dashAuditClientDashboard;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): client
+  ///
+  /// In ar, this message translates to:
+  /// **'الخادم'**
+  String get dashAuditClientServer;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد سجلات لهذا الاختيار.'**
+  String get dashAuditEmpty;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): paging
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض السجلات الأقدم'**
+  String get dashAuditLoadMore;
+
+  /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): child no longer named
+  ///
+  /// In ar, this message translates to:
+  /// **'طفل مجهول الهوية'**
+  String get dashAuditChildRemoved;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): section
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة حفظ البيانات'**
+  String get dashRetentionTitle;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): pending notice
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه المدد مقترحة إلى أن يتم الفحص القانوني لحماية البيانات (القرار D7). حتى ذلك الحين لا يُحذف أي شيء، والمهمة تقوم بالعد فقط.'**
+  String get dashRetentionPending;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type
+  ///
+  /// In ar, this message translates to:
+  /// **'نتائج التدريب بعد إيقاف الطفل'**
+  String get dashRetentionResults;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطط والملاحظات العلاجية بعد إيقاف الطفل'**
+  String get dashRetentionClinical;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type
+  ///
+  /// In ar, this message translates to:
+  /// **'سجل المراجعة'**
+  String get dashRetentionAudit;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type
+  ///
+  /// In ar, this message translates to:
+  /// **'ملفات التصدير'**
+  String get dashRetentionExports;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type
+  ///
+  /// In ar, this message translates to:
+  /// **'البريد الإلكتروني للدعوات المستخدمة أو المنتهية'**
+  String get dashRetentionInvitations;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type
+  ///
+  /// In ar, this message translates to:
+  /// **'إشعارات الأهل'**
+  String get dashRetentionNotifications;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): field label
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام'**
+  String get dashRetentionDays;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): default hint
+  ///
+  /// In ar, this message translates to:
+  /// **'المقترح: {days} يومًا'**
+  String dashRetentionProposal(String days);
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): chip
+  ///
+  /// In ar, this message translates to:
+  /// **'حدده المركز'**
+  String get dashRetentionCenterValue;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ المدد'**
+  String get dashRetentionSave;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): snackbar
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ المدد'**
+  String get dashRetentionSaved;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): validation
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل عدد أيام صحيحًا من 1 إلى 3650.'**
+  String get dashRetentionInvalid;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): section
+  ///
+  /// In ar, this message translates to:
+  /// **'تجربة بدون حذف'**
+  String get dashRetentionRunTitle;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): help
+  ///
+  /// In ar, this message translates to:
+  /// **'تعدّ ما كانت مهمة مدة الحفظ ستعالجه اليوم. التجربة لا تغيّر أي شيء وتُسجَّل في سجل المراجعة.'**
+  String get dashRetentionRunHelp;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل تجربة بدون حذف'**
+  String get dashRetentionRunAction;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): result line
+  ///
+  /// In ar, this message translates to:
+  /// **'تجربة {date}: لم يُحذف أي شيء.'**
+  String dashRetentionRunDone(String date);
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): column
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاوزت المدة'**
+  String get dashRetentionCandidates;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): chip
+  ///
+  /// In ar, this message translates to:
+  /// **'الحذف متوقف حتى القرار D7'**
+  String get dashRetentionDeletionOff;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): section
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير البيانات عند الطلب'**
+  String get dashExportTitle;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): help
+  ///
+  /// In ar, this message translates to:
+  /// **'يصدّر كل ما هو محفوظ عن طفل واحد في ملف JSON، بناءً على طلب الأسرة. كل عملية تصدير تُسجَّل في سجل المراجعة.'**
+  String get dashExportHelp;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): field
+  ///
+  /// In ar, this message translates to:
+  /// **'الطفل'**
+  String get dashExportChild;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير البيانات'**
+  String get dashExportAction;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): result
+  ///
+  /// In ar, this message translates to:
+  /// **'التصدير جاهز. ينتهي الملف في {date}.'**
+  String dashExportReady(String date);
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button
+  ///
+  /// In ar, this message translates to:
+  /// **'تنزيل JSON'**
+  String get dashExportDownload;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ JSON'**
+  String get dashExportCopy;
+
+  /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): snackbar
+  ///
+  /// In ar, this message translates to:
+  /// **'تم النسخ'**
+  String get dashExportCopied;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): P01 tile
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get parentNotifTile;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): P01 tile hint
+  ///
+  /// In ar, this message translates to:
+  /// **'أخبار من المركز عن التدريب في البيت'**
+  String get parentNotifTileHint;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): A08 title
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get parentNotifTitle;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): unread count
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا توجد إشعارات جديدة} =1{إشعار جديد واحد} =2{إشعاران جديدان} few{{count} إشعارات جديدة} many{{count} إشعارًا جديدًا} other{{count} إشعار جديد}}'**
+  String parentNotifUnread(int count);
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): kind text (no names, FR-NT-03)
+  ///
+  /// In ar, this message translates to:
+  /// **'تمت إضافة نشاط منزلي جديد إلى الخطة.'**
+  String get parentNotifHomeActivity;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): kind text
+  ///
+  /// In ar, this message translates to:
+  /// **'قام الأخصائي بتحديث خطة البيت.'**
+  String get parentNotifPlanChanged;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): kind text
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك الأخصائي ملاحظة أو نصيحة جديدة.'**
+  String get parentNotifNoteShared;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): kind text
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك الأخصائي ملخصًا عن المتابعة.'**
+  String get parentNotifProgressShared;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): unread badge
+  ///
+  /// In ar, this message translates to:
+  /// **'جديد'**
+  String get parentNotifNew;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إشعارات بعد. ستظهر هنا أخبار المركز.'**
+  String get parentNotifEmpty;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): button
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الكل كمقروء'**
+  String get parentNotifMarkAllRead;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): settings section
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الإشعارات'**
+  String get parentNotifSettings;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): preferences
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي تريد أن تعرفه'**
+  String get parentNotifPrefsTitle;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): preference
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشطة منزلية جديدة'**
+  String get parentNotifPrefHome;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): preference
+  ///
+  /// In ar, this message translates to:
+  /// **'تغييرات في الخطة'**
+  String get parentNotifPrefPlan;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): preference
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظات ونصائح'**
+  String get parentNotifPrefNotes;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): preference
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخصات المتابعة'**
+  String get parentNotifPrefProgress;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): push section
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات الهاتف'**
+  String get parentNotifPushTitle;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): push switch
+  ///
+  /// In ar, this message translates to:
+  /// **'نبّهني أيضًا على هذا الهاتف'**
+  String get parentNotifPush;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): push pending D30/D7
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات الهاتف غير متاحة بعد. ستجد كل شيء هنا داخل التطبيق.'**
+  String get parentNotifPushPending;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): quiet hours section
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات الهدوء'**
+  String get parentNotifQuietTitle;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): quiet switch
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تنبيهات على الهاتف في ساعات الهدوء'**
+  String get parentNotifQuiet;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): quiet start
+  ///
+  /// In ar, this message translates to:
+  /// **'من {time}'**
+  String parentNotifQuietFrom(String time);
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): quiet end
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى {time}'**
+  String parentNotifQuietTo(String time);
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): validation
+  ///
+  /// In ar, this message translates to:
+  /// **'يجب أن تختلف بداية الوقت عن نهايته.'**
+  String get parentNotifQuietSame;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): snackbar
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ'**
+  String get parentNotifSaved;
+
+  /// Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): generic push preview, never names or results (FR-NT-03)
+  ///
+  /// In ar, this message translates to:
+  /// **'فيه أخبار جديدة من المركز. افتح بناء علشان تشوفها.'**
+  String get parentPushPreview;
+
+  /// Wave C1 parent area (BK-088 FR-RP-03 parent export): P03 button
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ ملخص أو مشاركته'**
+  String get parentExportAction;
+
+  /// Wave C1 parent area (BK-088 FR-RP-03 parent export): title
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص للحفظ أو المشاركة'**
+  String get parentExportTitle;
+
+  /// Wave C1 parent area (BK-088 FR-RP-03 parent export): help
+  ///
+  /// In ar, this message translates to:
+  /// **'يحتوي فقط على ما شاركه الأخصائي معك.'**
+  String get parentExportHelp;
+
+  /// Wave C1 parent area (BK-088 FR-RP-03 parent export): heading
+  ///
+  /// In ar, this message translates to:
+  /// **'ملخص عن {name}'**
+  String parentExportHeading(String name);
+
+  /// Wave C1 parent area (BK-088 FR-RP-03 parent export): date line
+  ///
+  /// In ar, this message translates to:
+  /// **'أُعدّ في {date}'**
+  String parentExportMade(String date);
+
+  /// Wave C1 parent area (BK-088 FR-RP-03 parent export): button
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ النص'**
+  String get parentExportCopy;
+
+  /// Wave C1 parent area (BK-088 FR-RP-03 parent export): snackbar
+  ///
+  /// In ar, this message translates to:
+  /// **'تم النسخ. يمكنك لصقه في رسالة أو ملاحظة.'**
+  String get parentExportCopied;
+
+  /// Wave C1 parent area (BK-088 FR-RP-03 parent export): empty
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تتم مشاركة أي شيء معك بعد.'**
+  String get parentExportEmpty;
 }
 
 class _AppLocalizationsDelegate
