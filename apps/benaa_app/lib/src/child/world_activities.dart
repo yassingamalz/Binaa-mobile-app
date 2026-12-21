@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/local_results.dart';
 import '../play/activity_catalog.dart';
+import '../features/child/child_data.dart';
 import 'skill_world.dart';
 
 /// Activities assigned to the current child (BK-064).
@@ -14,9 +15,20 @@ import 'skill_world.dart';
 /// assigned activities are the demo list of the player ([demoActivityIds],
 /// D71). Free practice is off: activities that are not assigned are not
 /// shown at all (FR-CM-03), not shown as locked.
-final assignedActivityIdsProvider = Provider<List<String>>(
-  (ref) => demoActivityIds,
-);
+final assignedActivityIdsProvider = Provider<List<String>>((ref) {
+  // BK-063: the cached plan of the child (demo plan without accounts).
+  final plan = ref.watch(childPlanProvider).value;
+  if (plan == null) return demoActivityIds;
+  final context = ref.watch(playContextProvider).wire;
+  final ids = <String>[];
+  for (final a in [...plan.assignments]
+    ..sort((a, b) => a.orderIndex.compareTo(b.orderIndex))) {
+    if (a.status == 'active' && a.playableIn(context) && !ids.contains(a.activityId)) {
+      ids.add(a.activityId);
+    }
+  }
+  return ids;
+});
 
 /// The assigned activities of [SkillWorld] (FR-CM-03): those whose config
 /// `domain` is the world's taxonomy domain, in assignment order. The
@@ -29,7 +41,7 @@ final worldActivitiesProvider =
     FutureProvider.family<List<LoadedActivity>, SkillWorld>((ref, world) async {
       final ids = ref.watch(assignedActivityIdsProvider);
       final loaded = await Future.wait([
-        for (final id in ids) _firstResult(ref, id),
+        for (final id in ids) firstActivityResult(ref, id),
       ]);
       return [
         for (final a in loaded)
@@ -51,6 +63,7 @@ final playedTodayProvider = FutureProvider.autoDispose<Set<String>>((
   ref,
 ) async {
   final now = ref.watch(clockProvider)().toLocal();
+  final childRef = ref.watch(childResultRefProvider);
   final startOfDay = DateTime(now.year, now.month, now.day);
   final events = <ResultEvent>[];
   // Only a sink the player already made (no database opened for this).
@@ -60,13 +73,13 @@ final playedTodayProvider = FutureProvider.autoDispose<Set<String>>((
   }
   try {
     final read = ref.watch(storedResultsReaderProvider);
-    events.addAll(await read(demoChildRefUuid, startOfDay));
+    events.addAll(await read(childRef, startOfDay));
   } on Object {
     // No readable store (no cipher or key storage): only this session's.
   }
   return {
     for (final e in events)
-      if (e.childRef == demoChildRefUuid &&
+      if (e.childRef == childRef &&
           e.eventType == ResultEventType.activityEnded &&
           e.payload['completed'] == true &&
           _sameDate(e.deviceTime.toLocal(), now))
@@ -80,7 +93,7 @@ bool _sameDate(DateTime a, DateTime b) =>
 /// The first outcome of loading [id]: the activity, or null when it fails.
 /// Not `.future`: Riverpod retries a failing provider and its future only
 /// ends after the last retry, which would keep the world loading.
-Future<LoadedActivity?> _firstResult(Ref ref, String id) {
+Future<LoadedActivity?> firstActivityResult(Ref ref, String id) {
   final done = Completer<LoadedActivity?>();
   final sub = ref.listen<AsyncValue<LoadedActivity>>(activityProvider(id), (
     _,
