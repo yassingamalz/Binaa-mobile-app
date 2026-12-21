@@ -233,7 +233,10 @@ void main() {
           f.path.substring(root.path.length + 1);
       Map<String, List<int>> files(Directory root) => {
         for (final f in root.listSync(recursive: true).whereType<File>())
-          if (!f.path.endsWith('README.md')) rel(f, root): f.readAsBytesSync(),
+          // README and the asset manifest (BK-115) stay out of the app.
+          if (!f.path.endsWith('README.md') &&
+              !f.path.endsWith('manifest.json'))
+            rel(f, root): f.readAsBytesSync(),
       };
       final a = files(source);
       final b = files(bundle);

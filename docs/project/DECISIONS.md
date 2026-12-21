@@ -784,3 +784,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Date decided: 2026-12-19
 - Impact: BK-073
 
+### D79 – Download budget per activity (NFR-PERF-05)
+- Status: Open
+- Question: The validator fails an activity whose pictures and audio together exceed a budget (docs/17 §6.2: set after measuring the first real content set). Measured 2026-12-21: the largest activities use 1,001,002 bytes (all 36 CS-OBJECTS-01 pictures, 512 px WebP, no audio yet). Which limit?
+- Options: A) 2 MiB per activity (room for the voices of BK-119)  B) 1.5 MiB  C) 5 MiB
+- Claude recommendation [Suggestion]: A – about twice today's largest activity; the voices add tens of kB per word.
+- User decision:
+- Date decided:
+- Impact: BK-115 (`BUDGET_BYTES_PER_ACTIVITY` in `tool/content/validate.py`, today 2 MiB [Assumption – pending D79]), BK-061, BK-119
+

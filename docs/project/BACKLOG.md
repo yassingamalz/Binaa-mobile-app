@@ -590,15 +590,16 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E05 – Game engine framework
 
 ### BK-052 – Engine contract, registry, runner and result emitter
-- Phase: P3 · Batch: D71 first game (2026-12-09) · Status: In progress
+- Phase: P3 · Batch: D71 first game (2026-12-09) · Status: Done (PR #20, 2026-12-21)
 - Visual: no
 - Labels: phase:3, type:feature, area:engine, scope:mvp
 - Story: As the developer, I want one engine contract with a registry, a lifecycle runner and a result emitter, so that about 25 engines can be added as presets of a few families without changing the app.
 - Acceptance criteria:
   - [ ] `packages/game_engine` per docs/12-architecture.md 8.2–8.3 and docs/04-game-engine-catalog.md 2.1, 2.4, 2.5: registry by `engineId`, lifecycle state machine, scoring hooks, difficulty hook (fixed + lock only in MVP, FR-AS-05)
   - [ ] Results leave only through a `ResultSink` interface (no dependency on `data`); events of FR-RA-01
-  - [ ] Shared contract test suite that every preset must pass (docs/12-architecture.md 8.7); golden harness for engine states × ar/en × devices
+  - [x] Shared contract test suite that every preset must pass (docs/12-architecture.md 8.7); golden harness for engine states × ar/en × devices
 - Progress (2026-12-09, D71): `packages/game_engine` built: ActivityConfig/ContentSet readers, EnginePreset contract, EngineRegistry (engine, schema, eligible skill, content set checks), ActivityRunner state machine (hints, modelling, pause, early exit), ResultSink with FR-RA-01 events (`MemoryResultSink` only; the outbox comes with BK-050). 14 runner tests. Open: shared contract test suite for every preset, difficulty hook.
+- Progress (2026-12-21, PR #20): `apps/benaa_app/test/engine_contract_test.dart` runs every activity in `content/` (no list in the code) through the app registry and the dashboard preview registry: planned trials = questionCount with a fixed seed, `answerOf` correct, every wrong option incorrect, a full run into a `MemoryResultSink` with the FR-RA-01 events in order; every registered engine has an activity (exception ENG.SOUND_PICTURE until BK-119); gap drafts refused by the child app. 75 tests. Engine golden harness: the goldens per engine and device already in the app. The first two criteria were met in D71 and wave C3.
 - Depends on: BK-035, D3, D15
 
 ### BK-053 – Activity schema, content validator and CI content job
@@ -692,14 +693,15 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E07 – Content pipeline and MVP content
 
 ### BK-060 – Publish pipeline, activity versions and the Gate G3 test
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-21 G3 block · Status: Done (PR #20, 2026-12-21) – upload to the hosted Storage and the taxonomy in the database go to BK-120 (D7)
 - Visual: no
 - Labels: phase:3, type:feature, area:backend, area:engine, scope:mvp
 - Story: As the product owner, I want approved JSON activities published as immutable versions, so that a new exercise reaches children without any code change.
 - Acceptance criteria:
-  - [ ] Bundle builder and publish function: uploads assets, inserts immutable `activity_version` (FR-LIB-06, FR-LIB-07, FR-LIB-09, FR-LIB-11, D28)
-  - [ ] Publishing blocked for TTS audio or a non-approved review status (FR-LIB-10, NFR-CONT-01, NFR-CONT-04)
-  - [ ] G3 integration test: a new activity JSON for an existing preset is validated, published to a local backend and played with a fake sink, with no `.dart` change (docs/12-architecture.md 8.5, NFR-MAINT-03)
+  - [x] Bundle builder and publish function: uploads assets, inserts immutable `activity_version` (FR-LIB-06, FR-LIB-07, FR-LIB-09, FR-LIB-11, D28)
+  - [x] Publishing blocked for TTS audio or a non-approved review status (FR-LIB-10, NFR-CONT-01, NFR-CONT-04)
+  - [x] G3 integration test: a new activity JSON for an existing preset is validated, published to a local backend and played with a fake sink, with no `.dart` change (docs/12-architecture.md 8.5, NFR-MAINT-03)
+- Progress (2026-12-21, PR #20): `tool/content/publish.py` builds the bundle of `tool/content/BUNDLE_FORMAT.md` (activity, content set, texts per locale, used assets with sha256, files stored by hash `global/<sha256>.<ext>`), after the validator; refuses non-approved and TTS. Migration `20261222100001_publish_bundle.sql`: activity ID check accepts the repository IDs (`ACT-ODD_OBJECT-0001`), `import_content_bundle` (admin or service role; refuses non-approved, TTS, a changed config for an existing version; identical bundle → unchanged; inserts the version `in_review` for the W10 review), `review_content_set` (an activity cannot be approved before its content set; there was no function for it), approved content set versions frozen. G3: fictional activity ACT-ODD_OBJECT-0901 (existing preset ENG.ODD_ONE_OUT) validated and published by `test_g3_publish.py`, imported, approved and published in SQL test 96, played from its bundle by `g3_json_only_test.dart` (plays every bundle in the folder; no `.dart` change for a new one). `ActivityBundle` reader in `packages/game_engine`. The actual upload to Supabase Storage is not done: no hosted project yet (D7).
 - Depends on: BK-053, BK-036, D28, D18
 
 ### BK-061 – MVP content set: pictures, Egyptian Arabic and English audio
@@ -1374,16 +1376,17 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D1, D7
 
 ### BK-115 – Content validator: budgets, TTS flag, manifests, version bump
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-21 G3 block · Status: Done (PR #20, 2026-12-21) – budget value [Assumption – pending D79]
 - Visual: no
 - Labels: phase:3, type:feature, area:engine, scope:mvp
 - Story: As a content author, I want the validator to also check asset budgets, TTS use, manifests and version bumps, so that published content meets NFR-PERF-05, NFR-CONT-04 and docs/17 §9.1.
 - Origin: open points of BK-053 (PR #4, 2026-12-19).
 - Acceptance criteria:
-  - [ ] Asset budget per activity once measured (docs/17 §6.2)
-  - [ ] TTS audio only with review.status = draft, once the audio manifest has the flag
-  - [ ] Manifest complete (origin, licence, aiGenerated, audioOrigin, sha256 matches)
-  - [ ] version incremented when an activity or content set changed compared with main
+  - [x] Asset budget per activity once measured (docs/17 §6.2)
+  - [x] TTS audio only with review.status = draft, once the audio manifest has the flag
+  - [x] Manifest complete (origin, licence, aiGenerated, audioOrigin, sha256 matches)
+  - [x] version incremented when an activity or content set changed compared with main
+- Progress (2026-12-21, PR #20): `content/manifest.json` (61 files; `tool/content/manifest.py` fills bytes, sha256 and picture size, keeps origin, licence, aiGenerated, audioOrigin; pictures Codex CLI AR-028 – AR-034, the 9 instruction mp3 Gemini TTS, D64). Validator: manifest complete and true, TTS only in draft, budget per activity (largest today 1,001,002 bytes: the eight activities with all 36 CS-OBJECTS-01 pictures; limit 2 MiB [Assumption – pending D79]), version bump with `--base` (CI: `origin/<base>` on pull requests, `HEAD~1` on main). 161 validator tests.
 - Depends on: BK-053, BK-061, D18
 
 ### BK-116 – Odd one out with different members of a kind (real objects)
@@ -1433,3 +1436,16 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Instruction voices for the activities that have none yet (memory, emotions, BK-061 slice, ACT-ODD_OBJECT-0002)
   - [ ] Recorded voice before release (D18)
 - Depends on: BK-056, BK-061, D6, D18
+
+### BK-120 – Taxonomy and engines in the database; upload of published bundles
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: no
+- Labels: phase:3, type:feature, area:backend, scope:mvp
+- Story: As the product owner, I want the backend to know every domain, skill and engine of the repository and to store the bundle files, so that an approved activity can be published to the real project.
+- Origin: BK-060 (PR #20, 2026-12-21): the seed has only domains COG and LAN, three skills and two engines, so `import_content_bundle` refuses most repository activities; the bundle files are written by hash but not uploaded.
+- Acceptance criteria:
+  - [ ] Domains and skills from `docs/03-skill-taxonomy.md`, engines and eligible skills from `ENGINES` in `tool/content/validate.py`, in a migration or a sync script, with a test that they match
+  - [ ] `publish.py` (or a CI job / Edge Function) uploads `storage/global/<sha256>.<ext>` to the `content-media` bucket and calls `import_content_bundle`
+  - [ ] `import_content_bundle` also checks that the engine accepts the primary skill (`engine_skills`)
+- Depends on: BK-060, D7
+

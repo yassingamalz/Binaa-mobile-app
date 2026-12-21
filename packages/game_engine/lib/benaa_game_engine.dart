@@ -8,6 +8,7 @@ library;
 export 'package:benaa_core_models/benaa_core_models.dart';
 
 export 'src/activity_config.dart';
+export 'src/bundle.dart';
 export 'src/content_set.dart';
 export 'src/engine.dart';
 export 'src/json_reader.dart' show ActivityDataException, JsonFields;

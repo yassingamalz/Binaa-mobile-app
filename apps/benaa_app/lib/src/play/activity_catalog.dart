@@ -128,10 +128,12 @@ final activityProvider = FutureProvider.family<LoadedActivity, String>((
     final itemTexts = jsonDecode(
       await read('${locale.wire}/content-sets/$setId.json'),
     ) as Map<String, Object?>;
-    strings[locale] = ContentStrings.fromJson(locale, {
-      ...itemTexts,
-      ...activityTexts,
-    });
+    // Same merge rule as a published bundle (ActivityBundle, BK-060).
+    strings[locale] = mergeContentStrings(
+      locale,
+      contentSetTexts: itemTexts,
+      activityTexts: activityTexts,
+    );
   }
   final preset = ref.watch(engineRegistryProvider).resolve(config, content);
   return LoadedActivity(
