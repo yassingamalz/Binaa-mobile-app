@@ -72,6 +72,12 @@ class DashboardShell extends StatelessWidget {
         Icons.family_restroom_outlined,
         l.dashMenuChildrenAdmin,
       ),
+      _MenuItem(
+        'menu_reports',
+        DashRoutes.reports,
+        Icons.assessment_outlined,
+        l.dashMenuReports,
+      ),
     ],
     _MenuItem(
       'menu_settings',

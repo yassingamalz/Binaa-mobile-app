@@ -42,7 +42,10 @@ import '../../features/auth/account_screens.dart';
 import '../../features/auth/auth_models.dart';
 import '../../features/auth/session.dart';
 import '../../features/auth/sign_in_screen.dart';
+import '../../features/notifications/notification_models.dart';
+import '../../features/notifications/notifications_screen.dart';
 import '../../features/parent/parent_activities_screen.dart';
+import '../../features/parent/parent_export_screen.dart';
 import '../../features/parent/parent_home_screen.dart';
 import '../../features/parent/parent_progress_screens.dart';
 import '../../features/settings/settings_screen.dart';
@@ -107,6 +110,12 @@ enum AppRoute {
 
   /// P04 – Recommendations and notes (BK-077, D26).
   parentNotes('P04', '/parent/notes'),
+
+  /// P03 summary to keep or share (BK-088, FR-RP-03).
+  parentExport('P03-EXPORT', '/parent/progress/export'),
+
+  /// A08 – Guardian notifications and their settings (BK-087).
+  parentNotifications('A08', '/parent/notifications'),
 
   /// P05 – Comfort settings of the selected child (BK-066, FR-PA-06).
   parentChildComfort('P05', '/parent/child-settings'),
@@ -586,6 +595,8 @@ GoRouter createAppRouter({
                 context.goNamed(AppRoute.parentActivities.id),
             onOpenProgress: () => context.goNamed(AppRoute.parentProgress.id),
             onOpenNotes: () => context.goNamed(AppRoute.parentNotes.id),
+            onOpenNotifications: () =>
+                context.goNamed(AppRoute.parentNotifications.id),
             onOpenChildComfort: () =>
                 context.goNamed(AppRoute.parentChildComfort.id),
             onOpenSettings: () => context.goNamed(
@@ -631,6 +642,33 @@ GoRouter createAppRouter({
           key: state.pageKey,
           child: ParentProgressScreen(
             onBack: () => context.goNamed(AppRoute.parentHome.id),
+            onExport: () => context.goNamed(AppRoute.parentExport.id),
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.parentExport.id,
+        path: AppRoute.parentExport.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: ParentExportScreen(
+            onBack: () => context.goNamed(AppRoute.parentProgress.id),
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.parentNotifications.id,
+        path: AppRoute.parentNotifications.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: NotificationsScreen(
+            onBack: () => context.goNamed(AppRoute.parentHome.id),
+            onOpen: (kind) => context.goNamed(switch (kind) {
+              NotificationKind.homeActivity ||
+              NotificationKind.planChanged => AppRoute.parentActivities.id,
+              NotificationKind.progressShared => AppRoute.parentProgress.id,
+              NotificationKind.noteShared => AppRoute.parentNotes.id,
+            }),
           ),
         ),
       ),

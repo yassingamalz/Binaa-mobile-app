@@ -7,6 +7,13 @@
 - BK-117: content pictures as 512 px WebP (45 MB → 1.7 MB per copy); originals in `design/originals/content-images/`.
 - Tests: non-golden tests of the touched packages, the app and the dashboard on Windows; content validator 0 errors, 60 validator tests; goldens changed by the pictures, the new demo activity and BK-056 regenerated on Linux CI.
 
+## Reports, retention and parent notifications (2026-12-21, PR #16 from binaa/wave-c1-reports, Wave C track C1)
+- BK-088: printable specialist report from W07 (`/children/:id/report`, print or save as PDF, no overall score, independent and assisted apart, non-diagnostic notice); parent summary export from P03 (released items only); admin Reports with usage counts (`admin_usage_report`) and audit-log viewer (`admin_audit_log`).
+- BK-091 [Assumption – pending D7]: retention periods per center and data type, audited; `run_retention` dry run only, real deletion refused until D7; per-child JSON export for data-rights requests, audited, expiring.
+- BK-087 A08 parent notifications [pending D30/D7]: triggers for new home assignments, active plan versions, released notes and progress (codes and IDs only, linked guardians only); list, unread count, per-kind settings, quiet hours; push behind `PushDelivery` (no-op).
+- BK-078 dashboard part: W07 center-session tag and "adult helped" marks.
+- SQL tests 80–82; dashboard 104 bk tests, app notification tests; 48 new goldens on Linux; CI green.
+
 ## Child side of the app (2026-12-21, PR #15 from binaa/wave-b2-child, Wave B track B2)
 - BK-050 server pull: `child_device_plan`, `set_child_comfort_settings` (stale save refused), `set_child_avatar` (migration `20261219600001`, SQL tests 60–61); `RemotePlanApi` and `PlanSync` with a plan cache (drift schema v2); child mode plays from the cache and pulls in the background.
 - BK-063 C03 today's list (specialist's order, green checks, "done for today" with only a home button, no time/streak/score). BK-065 C04 details with spoken goal, player records child/assignment/context, A07 gate on exit, C06 day completed. BK-066 P05 comfort settings per child (low stimulation, high contrast, sound, volume, animation; specialist accommodations read-only) applied in child mode and synced. BK-067 C07 badges, C08 stars and rewards (never bought, never decrease, D24), avatar and frame, C09 journey without numbers (D23). BK-078 center session tag and one-tap adult assist (results marked assisted).

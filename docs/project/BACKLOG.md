@@ -903,7 +903,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E12 – Center session
 
 ### BK-078 – Center session overlay and adult-assisted tag (S02)
-- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #15 (2026-12-21); the center-session tag in W07 is still to do (dashboard)
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – app side PR #15, W07 center-session tag and adult-helped marks PR #16 (2026-12-21)
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a specialist in a session, I want results tagged as center session and to mark a trial as adult-assisted with one tap, so that center and home data stay apart and assisted answers are not counted as independent.
@@ -1000,7 +1000,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-082, D29, D6
 
 ### BK-087 – Guardian notifications (A08)
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #16 (2026-12-21); in-app only, push delivery (app and server sender) waits for D30/D7
 - Visual: yes
 - Labels: phase:5, type:feature, area:parent, lang:ar, lang:en, scope:later
 - Story: As a parent, I want to be told when new home activities or recommendations arrive, so that I do not miss them.
@@ -1009,7 +1009,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-077, D30
 
 ### BK-088 – Reports: printable, parent export, admin usage and audit viewer
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #16 (2026-12-21)
 - Visual: yes
 - Labels: phase:5, type:feature, area:dashboard, lang:ar, lang:en, scope:later
 - Story: As a specialist or admin, I want printable reports and an audit viewer, so that I can share progress offline and check access.
@@ -1037,7 +1037,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-070, BK-076
 
 ### BK-091 – Automated retention and data export
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #16 (2026-12-21); real deletion stays off until D7 (`private.retention_deletion_enabled()`), retention periods are assumptions
 - Visual: no
 - Labels: phase:5, type:feature, area:backend, scope:later
 - Story: As the center, I want retention periods applied automatically and data exports on request, so that we keep children's data no longer than allowed.

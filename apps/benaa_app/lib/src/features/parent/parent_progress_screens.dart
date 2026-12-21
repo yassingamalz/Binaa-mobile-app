@@ -22,9 +22,12 @@ import 'parent_widgets.dart';
 
 /// P03.
 class ParentProgressScreen extends ConsumerWidget {
-  const ParentProgressScreen({super.key, required this.onBack});
+  const ParentProgressScreen({super.key, required this.onBack, this.onExport});
 
   final VoidCallback onBack;
+
+  /// Summary to keep or share (BK-088, FR-RP-03); no button when null.
+  final VoidCallback? onExport;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -80,6 +83,12 @@ class ParentProgressScreen extends ConsumerWidget {
               else
                 for (final r in value.progressReleases) ReleaseCard(item: r),
               const _NotDiagnosis(),
+              if (onExport case final export? when value.releases.isNotEmpty)
+                AdultLink(
+                  key: const Key('parentExportOpen'),
+                  label: l10n.parentExportAction,
+                  onPressed: export,
+                ),
             ],
             AsyncError() => [
               ParentLoadError(

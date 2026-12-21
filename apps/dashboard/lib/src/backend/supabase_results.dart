@@ -318,6 +318,11 @@ mixin _SupabaseResults on _SupabaseSpecialist {
           trials: e.value.length,
           correctIndependent: ind,
           correctAssisted: correct - ind,
+          adultAssisted: e.value
+              .where(
+                (t) => t['outcome'] == 'correct' && t['adult_assisted'] == true,
+              )
+              .length,
         ),
       );
     }
@@ -358,6 +363,7 @@ mixin _SupabaseResults on _SupabaseSpecialist {
                       _int(rows[i]['hints_used']) > 0)),
           assisted:
               rows[i]['assisted'] == true || rows[i]['adult_assisted'] == true,
+          adultAssisted: rows[i]['adult_assisted'] == true,
           errorType: rows[i]['error_type'] as String?,
         ),
     ];
