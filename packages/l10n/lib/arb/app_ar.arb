@@ -4043,5 +4043,135 @@
   "dashAiFailed": "The AI draft could not be made. Try again later.",
   "@dashAiFailed": {
     "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI error"
+  },
+  "dashBuilderTitle": "Activity builder",
+  "@dashBuilderTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder page title and W10 button (BK-092)"
+  },
+  "dashBuilderSubtitle": "Build a new activity for an existing game from the picture banks. It is saved as a draft and goes through review before children can play it.",
+  "@dashBuilderSubtitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder page subtitle"
+  },
+  "dashBuilderFormTitle": "New activity",
+  "@dashBuilderFormTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder form card title"
+  },
+  "dashBuilderNotice": "Start from a game the app already has. Every activity is checked with the same rules as the app, then a reviewer who did not build it approves it and an admin publishes it. Only published activities can be assigned.",
+  "@dashBuilderNotice": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder notice: validator and W10 review (D28, D48)"
+  },
+  "dashBuilderEngine": "Game",
+  "@dashBuilderEngine": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: engine dropdown"
+  },
+  "dashBuilderBank": "Picture bank",
+  "@dashBuilderBank": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: content set dropdown"
+  },
+  "dashBuilderPictures": "{count} pictures",
+  "@dashBuilderPictures": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: number of items of a picture bank",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashBuilderTags": "Which pictures",
+  "@dashBuilderTags": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: item tag filter"
+  },
+  "dashBuilderAllPictures": "All pictures of the bank",
+  "@dashBuilderAllPictures": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: no tag filter"
+  },
+  "dashBuilderSkill": "Main skill",
+  "@dashBuilderSkill": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: primary skill"
+  },
+  "dashBuilderHome": "Suitable for home",
+  "@dashBuilderHome": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: suitable for home switch"
+  },
+  "dashBuilderSettings": "Game settings",
+  "@dashBuilderSettings": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: engine parameters heading"
+  },
+  "dashBuilderTexts": "Texts in Arabic and English",
+  "@dashBuilderTexts": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: texts heading"
+  },
+  "dashBuilderBoy": "for a boy",
+  "@dashBuilderBoy": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: text variant for a boy (D70)"
+  },
+  "dashBuilderGirl": "for a girl",
+  "@dashBuilderGirl": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: text variant for a girl (D70)"
+  },
+  "dashBuilderAiDraft": "Draft the texts with AI",
+  "@dashBuilderAiDraft": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: AI draft button (FR-AI-04)"
+  },
+  "dashBuilderCheck": "Check",
+  "@dashBuilderCheck": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: run the validator"
+  },
+  "dashBuilderValid": "Ready: the activity follows the app's rules",
+  "@dashBuilderValid": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: validation passed"
+  },
+  "dashBuilderInvalid": "Fix these fields first:",
+  "@dashBuilderInvalid": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: validation failed"
+  },
+  "dashBuilderFiles": "Show files",
+  "@dashBuilderFiles": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: show the generated JSON files"
+  },
+  "dashBuilderFilesNote": "The same files as in the content folder of the repository. They can also be added there.",
+  "@dashBuilderFilesNote": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder files dialog note"
+  },
+  "dashBuilderSave": "Save as draft",
+  "@dashBuilderSave": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: save draft"
+  },
+  "dashBuilderSaved": "Saved as draft {id}. Send it to review when it is ready.",
+  "@dashBuilderSaved": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: saved message",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "dashBuilderSubmit": "Send to review",
+  "@dashBuilderSubmit": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: draft to in review"
+  },
+  "dashBuilderSubmitted": "Sent to review. A reviewer will find it in content review.",
+  "@dashBuilderSubmitted": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: submitted message"
+  },
+  "dashBuilderVersions": "Activities made with the builder",
+  "@dashBuilderVersions": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: versions card title"
+  },
+  "dashBuilderNoVersions": "No activities made with the builder yet.",
+  "@dashBuilderNoVersions": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: empty list"
+  },
+  "dashBuilderOpenReview": "Open content review",
+  "@dashBuilderOpenReview": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: go to W10"
+  },
+  "dashBuilderNoEngines": "No game is available for the builder.",
+  "@dashBuilderNoEngines": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: no template"
+  },
+  "dashBuilderMade": "Made with the builder",
+  "@dashBuilderMade": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W10 chip of a builder version"
   }
 }

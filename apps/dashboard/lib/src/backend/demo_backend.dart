@@ -9,6 +9,7 @@
 /// access change (NFR-SEC-09).
 library;
 
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:benaa_core_models/benaa_core_models.dart';
@@ -18,6 +19,7 @@ import 'backend.dart';
 import 'models.dart';
 
 part 'demo_results.dart';
+part 'demo_builder.dart';
 part 'demo_specialist.dart';
 
 /// Password of every demo account (fictional, demo mode only).
@@ -134,7 +136,7 @@ class _Consent {
 
 /// In-memory [DashboardBackend].
 class DemoDashboardBackend
-    with _DemoSpecialist, _DemoResults
+    with _DemoSpecialist, _DemoResults, _DemoBuilder
     implements DashboardBackend {
   /// Creates the backend with the fictional seed. [now] is the clock (tests
   /// move it to check invitation expiry); [latency] delays every call.

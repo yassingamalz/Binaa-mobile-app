@@ -97,6 +97,11 @@ class _ContentState {
   DateTime? approvedAt;
   DateTime? publishedAt;
   final List<ContentReviewEntry> history = [];
+
+  /// Activity builder versions (BK-092): author and content files.
+  String? authorId;
+  DateTime? createdAt;
+  Map<String, String>? builderFiles;
 }
 
 /// Demo activities: the real drafts of `content/` (titles from the
@@ -1315,6 +1320,7 @@ mixin _DemoSpecialist {
     approvedByName: c.approvedBy == null ? null : _nameOf(c.approvedBy),
     approvedAt: c.approvedAt,
     publishedAt: c.publishedAt,
+    builderFiles: c.builderFiles,
   );
 
   Future<List<ContentVersion>> contentVersions() async {
@@ -1379,6 +1385,11 @@ mixin _DemoSpecialist {
       }
     } else {
       throw const BackendException(BackendErrorKind.invalidInput, 'move');
+    }
+    // The author of a builder version never approves it (docs/18 §2,
+    // NFR-CONT-01).
+    if (to == ReviewStatus.approved && c.authorId == me.id) {
+      throw const BackendException(BackendErrorKind.notAllowed, 'author');
     }
     final a = c.activity;
     if ((to == ReviewStatus.approved || to == ReviewStatus.published) &&

@@ -11,6 +11,8 @@
 /// D7. The SQL behind it is covered by backend/supabase/tests/sql/20–22.
 library;
 
+import 'dart:convert';
+
 import 'package:benaa_core_models/benaa_core_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -18,10 +20,11 @@ import 'backend.dart';
 import 'models.dart';
 
 part 'supabase_results.dart';
+part 'supabase_builder.dart';
 part 'supabase_specialist.dart';
 
 class SupabaseDashboardBackend
-    with _SupabaseSpecialist, _SupabaseResults
+    with _SupabaseSpecialist, _SupabaseResults, _SupabaseBuilder
     implements DashboardBackend {
   SupabaseDashboardBackend(this._client, {this.passwordResetRedirect});
 

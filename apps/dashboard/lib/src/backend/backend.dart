@@ -9,9 +9,11 @@ library;
 
 import 'package:benaa_core_models/benaa_core_models.dart';
 
+import 'builder_backend.dart';
 import 'models.dart';
 import 'specialist_backend.dart';
 
+export 'builder_backend.dart';
 export 'results_models.dart';
 export 'specialist_backend.dart';
 export 'specialist_models.dart';
@@ -59,7 +61,8 @@ class BackendException implements Exception {
       'BackendException(${kind.name}${detail == null ? '' : ': $detail'})';
 }
 
-abstract interface class DashboardBackend implements SpecialistBackend {
+abstract interface class DashboardBackend
+    implements SpecialistBackend, BuilderBackend {
   // --- Session (BK-045) ---------------------------------------------------
 
   /// Signs in with e-mail and password (FR-ID-02). Throws

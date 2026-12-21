@@ -16,6 +16,7 @@ import 'screens/specialist_home_screen.dart';
 import 'screens/users_screen.dart';
 import 'session.dart';
 import 'shell.dart';
+import 'tools/builder_screen.dart';
 
 /// Routes of the dashboard (docs/07-sitemap.md, W01 – W11).
 abstract final class DashRoutes {
@@ -46,6 +47,9 @@ abstract final class DashRoutes {
 
   /// W10 content review and publish (BK-062).
   static const content = '/content';
+
+  /// Activity builder (BK-092), reached from W10.
+  static const builder = '/content/builder';
 
   /// W08 users and invitations (admin).
   static const users = '/admin/users';
@@ -131,6 +135,13 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
             path: DashRoutes.content,
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: ContentReviewScreen()),
+            routes: [
+              GoRoute(
+                path: 'builder',
+                pageBuilder: (context, state) =>
+                    const NoTransitionPage(child: BuilderScreen()),
+              ),
+            ],
           ),
           GoRoute(
             path: DashRoutes.children,

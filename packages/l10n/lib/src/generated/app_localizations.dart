@@ -5206,6 +5206,186 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'The AI draft could not be made. Try again later.'**
   String get dashAiFailed;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder page title and W10 button (BK-092)
+  ///
+  /// In ar, this message translates to:
+  /// **'Activity builder'**
+  String get dashBuilderTitle;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder page subtitle
+  ///
+  /// In ar, this message translates to:
+  /// **'Build a new activity for an existing game from the picture banks. It is saved as a draft and goes through review before children can play it.'**
+  String get dashBuilderSubtitle;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder form card title
+  ///
+  /// In ar, this message translates to:
+  /// **'New activity'**
+  String get dashBuilderFormTitle;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder notice: validator and W10 review (D28, D48)
+  ///
+  /// In ar, this message translates to:
+  /// **'Start from a game the app already has. Every activity is checked with the same rules as the app, then a reviewer who did not build it approves it and an admin publishes it. Only published activities can be assigned.'**
+  String get dashBuilderNotice;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: engine dropdown
+  ///
+  /// In ar, this message translates to:
+  /// **'Game'**
+  String get dashBuilderEngine;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: content set dropdown
+  ///
+  /// In ar, this message translates to:
+  /// **'Picture bank'**
+  String get dashBuilderBank;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: number of items of a picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} pictures'**
+  String dashBuilderPictures(String count);
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: item tag filter
+  ///
+  /// In ar, this message translates to:
+  /// **'Which pictures'**
+  String get dashBuilderTags;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: no tag filter
+  ///
+  /// In ar, this message translates to:
+  /// **'All pictures of the bank'**
+  String get dashBuilderAllPictures;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: primary skill
+  ///
+  /// In ar, this message translates to:
+  /// **'Main skill'**
+  String get dashBuilderSkill;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: suitable for home switch
+  ///
+  /// In ar, this message translates to:
+  /// **'Suitable for home'**
+  String get dashBuilderHome;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: engine parameters heading
+  ///
+  /// In ar, this message translates to:
+  /// **'Game settings'**
+  String get dashBuilderSettings;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: texts heading
+  ///
+  /// In ar, this message translates to:
+  /// **'Texts in Arabic and English'**
+  String get dashBuilderTexts;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: text variant for a boy (D70)
+  ///
+  /// In ar, this message translates to:
+  /// **'for a boy'**
+  String get dashBuilderBoy;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: text variant for a girl (D70)
+  ///
+  /// In ar, this message translates to:
+  /// **'for a girl'**
+  String get dashBuilderGirl;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: AI draft button (FR-AI-04)
+  ///
+  /// In ar, this message translates to:
+  /// **'Draft the texts with AI'**
+  String get dashBuilderAiDraft;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: run the validator
+  ///
+  /// In ar, this message translates to:
+  /// **'Check'**
+  String get dashBuilderCheck;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: validation passed
+  ///
+  /// In ar, this message translates to:
+  /// **'Ready: the activity follows the app\'s rules'**
+  String get dashBuilderValid;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: validation failed
+  ///
+  /// In ar, this message translates to:
+  /// **'Fix these fields first:'**
+  String get dashBuilderInvalid;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: show the generated JSON files
+  ///
+  /// In ar, this message translates to:
+  /// **'Show files'**
+  String get dashBuilderFiles;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder files dialog note
+  ///
+  /// In ar, this message translates to:
+  /// **'The same files as in the content folder of the repository. They can also be added there.'**
+  String get dashBuilderFilesNote;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: save draft
+  ///
+  /// In ar, this message translates to:
+  /// **'Save as draft'**
+  String get dashBuilderSave;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: saved message
+  ///
+  /// In ar, this message translates to:
+  /// **'Saved as draft {id}. Send it to review when it is ready.'**
+  String dashBuilderSaved(String id);
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: draft to in review
+  ///
+  /// In ar, this message translates to:
+  /// **'Send to review'**
+  String get dashBuilderSubmit;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: submitted message
+  ///
+  /// In ar, this message translates to:
+  /// **'Sent to review. A reviewer will find it in content review.'**
+  String get dashBuilderSubmitted;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: versions card title
+  ///
+  /// In ar, this message translates to:
+  /// **'Activities made with the builder'**
+  String get dashBuilderVersions;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'No activities made with the builder yet.'**
+  String get dashBuilderNoVersions;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: go to W10
+  ///
+  /// In ar, this message translates to:
+  /// **'Open content review'**
+  String get dashBuilderOpenReview;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: no template
+  ///
+  /// In ar, this message translates to:
+  /// **'No game is available for the builder.'**
+  String get dashBuilderNoEngines;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W10 chip of a builder version
+  ///
+  /// In ar, this message translates to:
+  /// **'Made with the builder'**
+  String get dashBuilderMade;
 }
 
 class _AppLocalizationsDelegate

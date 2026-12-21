@@ -882,7 +882,8 @@ mixin _SupabaseSpecialist {
       await _db
           .from('activity_versions')
           .select(
-            'activity_id, version, approved_by, approved_at, published_at',
+            'activity_id, version, approved_by, approved_at, published_at, '
+            'authored_by_ref, config, activity_version_locales(locale, texts)',
           ),
     );
     final names = await _names({
@@ -892,6 +893,21 @@ mixin _SupabaseSpecialist {
     final meta = {
       for (final r in rows) '${r['activity_id']}@${r['version']}': r,
     };
+    const json = JsonEncoder.withIndent('  ');
+    // Builder versions (BK-092) carry their files for the W10 preview.
+    Map<String, String>? files(Map<String, dynamic>? r) {
+      if (r == null ||
+          !('${r['authored_by_ref'] ?? ''}').startsWith('builder:')) {
+        return null;
+      }
+      final id = r['activity_id'] as String;
+      return {
+        'shared/activities/$id.json': json.convert(r['config']),
+        for (final l in _list(r['activity_version_locales']))
+          '${l['locale']}/activities/$id.json': json.convert(l['texts']),
+      };
+    }
+
     return [
       for (final a in lib)
         ContentVersion(
@@ -899,6 +915,7 @@ mixin _SupabaseSpecialist {
           approvedByName: names[meta[a.key]?['approved_by']],
           approvedAt: _at(meta[a.key]?['approved_at']),
           publishedAt: _at(meta[a.key]?['published_at']),
+          builderFiles: files(meta[a.key]),
         ),
     ];
   });

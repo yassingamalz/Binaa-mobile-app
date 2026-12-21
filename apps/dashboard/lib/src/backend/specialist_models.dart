@@ -949,9 +949,14 @@ class ContentVersion {
     this.approvedByName,
     this.approvedAt,
     this.publishedAt,
+    this.builderFiles,
   });
 
   final LibraryActivity activity;
+
+  /// A version made with the activity builder (BK-092): its content files
+  /// (path relative to `content/` → JSON text), for the W10 preview.
+  final Map<String, String>? builderFiles;
   final String? approvedByName;
   final DateTime? approvedAt;
   final DateTime? publishedAt;

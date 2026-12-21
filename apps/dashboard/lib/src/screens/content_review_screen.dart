@@ -1,10 +1,13 @@
 import 'package:benaa_core_models/benaa_core_models.dart';
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/backend.dart';
+import '../router.dart';
 import '../scope.dart';
+import '../tools/offscreen_catalog.dart' show bundledContent;
 import '../widgets/common.dart';
 import '../widgets/labels.dart';
 import '../widgets/preview_player.dart';
@@ -51,7 +54,19 @@ class _ContentReviewScreenState extends State<ContentReviewScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PageHeader(title: l.dashContentTitle, subtitle: l.dashContentSubtitle),
+        PageHeader(
+          title: l.dashContentTitle,
+          subtitle: l.dashContentSubtitle,
+          actions: [
+            // Activity builder (BK-092): its drafts come back here.
+            FilledButton.tonalIcon(
+              key: const Key('openBuilder'),
+              icon: const Icon(Icons.construction_outlined),
+              label: Text(l.dashBuilderTitle),
+              onPressed: () => context.go(DashRoutes.builder),
+            ),
+          ],
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(
             BenaaSpacing.lg,
@@ -292,6 +307,12 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                   ),
                   if (a.aiGenerated)
                     StatusChip(l.dashAiGenerated, icon: Icons.auto_awesome),
+                  if (v.builderFiles != null)
+                    StatusChip(
+                      l.dashBuilderMade,
+                      key: const Key('reviewBuilderChip'),
+                      icon: Icons.construction_outlined,
+                    ),
                   if (v.approvedByName != null && v.approvedAt != null)
                     Text(
                       l.dashApprovedBy(
@@ -308,6 +329,12 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                       context,
                       activityId: a.activityId,
                       title: title,
+                      read: switch (v.builderFiles) {
+                        final files? => (
+                          p,
+                        ) async => files[p] ?? await bundledContent(p),
+                        null => null,
+                      },
                     ),
                   ),
                 ],
