@@ -22,6 +22,7 @@ import 'package:benaa_app/src/features/settings/device_data.dart';
 import 'package:benaa_data/benaa_data.dart';
 import 'package:benaa_data/testing.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -254,9 +255,13 @@ void main() {
       tester,
     ) async {
       setDevice(tester, _device('iphone'), Orientation.portrait);
+      // Earlier tests started loading the same files in their own fake
+      // clock; drop those cached loads so this test reads them afresh
+      // (content files are read with real IO).
+      rootBundle.clear();
       await pumpParent(tester, location: '/parent/activities');
-      // Content files are read with real IO.
-      for (var i = 0; i < 50; i++) {
+      // The section is at the end of a lazy list: scroll while waiting.
+      for (var i = 0; i < 80; i++) {
         if (find
             .byKey(const Key('parentGuide_PG-COG'), skipOffstage: false)
             .evaluate()
@@ -264,9 +269,22 @@ void main() {
           break;
         }
         await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          () => Future<void>.delayed(const Duration(milliseconds: 30)),
         );
         await tester.pump(const Duration(milliseconds: 100));
+        final vertical = find.byWidgetPredicate(
+          (w) =>
+              w is Scrollable &&
+              axisDirectionToAxis(w.axisDirection) == Axis.vertical,
+        );
+        if (vertical.evaluate().isNotEmpty) {
+          await tester.drag(
+            vertical.first,
+            const Offset(0, -300),
+            warnIfMissed: false,
+          );
+          await tester.pump(const Duration(milliseconds: 100));
+        }
       }
       await settle(tester);
       expect(
