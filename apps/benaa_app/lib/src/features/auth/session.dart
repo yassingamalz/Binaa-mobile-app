@@ -274,9 +274,10 @@ class SessionController extends Notifier<SessionState> {
     ref.invalidate(worldActivitiesProvider);
     // The child's plan, progress, stars and avatar kept in memory (the
     // copies on the device are purged at sign-out, device_data.dart).
-    ref.invalidate(childPlanProvider);
+    // childPlanProvider and childProgressProvider watch the current child,
+    // which watches this session: they rebuild when the child changes, and
+    // invalidating them from here is a circular dependency in Riverpod.
     ref.invalidate(childProgressStoreProvider);
-    ref.invalidate(childProgressProvider);
   }
 
   /// Ends the session: the caller purged the device data first (A06).
