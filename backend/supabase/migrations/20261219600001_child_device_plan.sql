@@ -148,9 +148,12 @@ begin
         raise exception 'invalid settings' using errcode = '22023';
       end if;
     elsif v_key = 'soundVolume' then
-      if case when jsonb_typeof(v_val) <> 'number' then true
-              else (v_val #>> '{}')::numeric <> trunc((v_val #>> '{}')::numeric)
-                   or (v_val #>> '{}')::numeric not between 0 and 100 end then
+      -- plpgsql ends an IF condition at the first THEN: no CASE in here.
+      if jsonb_typeof(v_val) <> 'number' then
+        raise exception 'invalid settings' using errcode = '22023';
+      end if;
+      if (v_val #>> '{}')::numeric <> trunc((v_val #>> '{}')::numeric)
+         or (v_val #>> '{}')::numeric not between 0 and 100 then
         raise exception 'invalid settings' using errcode = '22023';
       end if;
     else
