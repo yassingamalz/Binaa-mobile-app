@@ -8,6 +8,8 @@ import 'package:drift/native.dart';
 import 'src/db/local_database.dart';
 
 import 'src/db/opener.dart';
+import 'src/plan/child_plan.dart';
+import 'src/plan/remote_plan_api.dart';
 import 'src/sync/remote_result_api.dart';
 import 'src/sync/rpc_transport.dart';
 import 'src/sync/supabase_remote_result_api.dart';
@@ -235,5 +237,75 @@ class FakeIngestRpc implements RpcTransport {
       default:
         return const RpcResponse(404, {'code': 'PGRST202'});
     }
+  }
+}
+
+/// In-memory [RemotePlanApi] that behaves like the plan RPCs (tests):
+/// snapshots per child, comfort saves with the row-version check of
+/// `set_child_comfort_settings` (stale → conflict, else version + 1),
+/// failures on demand and call counters.
+class FakeRemotePlanApi implements RemotePlanApi {
+  /// The "server" state by child ID. A child not in the map is refused
+  /// with [PlanErrorCategory.forbidden].
+  final Map<String, ChildPlanSnapshot> server = {};
+
+  /// When set, every call throws [RemotePlanException] with it.
+  PlanErrorCategory? failWith;
+
+  int fetchCalls = 0;
+  int saveComfortCalls = 0;
+  int saveAvatarCalls = 0;
+
+  /// The comfort settings received by the last save call.
+  PlanComfortSettings? lastComfort;
+
+  ChildPlanSnapshot _child(String childId) {
+    final fail = failWith;
+    if (fail != null) throw RemotePlanException(fail);
+    final s = server[childId];
+    if (s == null) {
+      throw const RemotePlanException(PlanErrorCategory.forbidden);
+    }
+    return s;
+  }
+
+  @override
+  Future<ChildPlanSnapshot> fetch(String childId) async {
+    fetchCalls++;
+    return _child(childId);
+  }
+
+  @override
+  Future<PlanComfortSettings> saveComfort(
+    String childId,
+    PlanComfortSettings settings,
+  ) async {
+    saveComfortCalls++;
+    lastComfort = settings;
+    final s = _child(childId);
+    if (settings.rowVersion != s.comfort.rowVersion) {
+      throw const RemotePlanException(PlanErrorCategory.conflict);
+    }
+    if (settings.soundVolume < 0 || settings.soundVolume > 100) {
+      throw const RemotePlanException(PlanErrorCategory.invalid);
+    }
+    final stored = settings.copyWith(rowVersion: s.comfort.rowVersion + 1);
+    server[childId] = s.copyWith(comfort: stored);
+    return stored;
+  }
+
+  @override
+  Future<Map<String, String>> saveAvatar(
+    String childId,
+    Map<String, String> avatar,
+  ) async {
+    saveAvatarCalls++;
+    final s = _child(childId);
+    if (avatar.length > 8 ||
+        avatar.values.any((v) => v.isEmpty || v.length > 64)) {
+      throw const RemotePlanException(PlanErrorCategory.invalid);
+    }
+    server[childId] = s.copyWith(avatar: avatar);
+    return Map.of(avatar);
   }
 }

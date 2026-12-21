@@ -4,7 +4,7 @@
 //
 import 'package:drift/drift.dart';
 
-class Outbox extends Table with TableInfo {
+class Outbox extends Table with TableInfo<Outbox, OutboxData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -113,8 +113,50 @@ class Outbox extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {seq};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  OutboxData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return OutboxData(
+      seq: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seq'],
+      )!,
+      eventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}event_id'],
+      )!,
+      childRef: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}child_ref'],
+      )!,
+      payload: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      createdAtMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_ms'],
+      )!,
+      attempts: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}attempts'],
+      )!,
+      lastError: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_error'],
+      ),
+      nextAttemptAtMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}next_attempt_at_ms'],
+      ),
+      sentAtMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sent_at_ms'],
+      ),
+    );
   }
 
   @override
@@ -124,6 +166,341 @@ class Outbox extends Table with TableInfo {
 
   @override
   bool get dontWriteConstraints => true;
+}
+
+class OutboxData extends DataClass implements Insertable<OutboxData> {
+  final int seq;
+  final String eventId;
+  final String childRef;
+  final String payload;
+  final String status;
+  final int createdAtMs;
+  final int attempts;
+  final String? lastError;
+  final int? nextAttemptAtMs;
+  final int? sentAtMs;
+  const OutboxData({
+    required this.seq,
+    required this.eventId,
+    required this.childRef,
+    required this.payload,
+    required this.status,
+    required this.createdAtMs,
+    required this.attempts,
+    this.lastError,
+    this.nextAttemptAtMs,
+    this.sentAtMs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['seq'] = Variable<int>(seq);
+    map['event_id'] = Variable<String>(eventId);
+    map['child_ref'] = Variable<String>(childRef);
+    map['payload'] = Variable<String>(payload);
+    map['status'] = Variable<String>(status);
+    map['created_at_ms'] = Variable<int>(createdAtMs);
+    map['attempts'] = Variable<int>(attempts);
+    if (!nullToAbsent || lastError != null) {
+      map['last_error'] = Variable<String>(lastError);
+    }
+    if (!nullToAbsent || nextAttemptAtMs != null) {
+      map['next_attempt_at_ms'] = Variable<int>(nextAttemptAtMs);
+    }
+    if (!nullToAbsent || sentAtMs != null) {
+      map['sent_at_ms'] = Variable<int>(sentAtMs);
+    }
+    return map;
+  }
+
+  OutboxCompanion toCompanion(bool nullToAbsent) {
+    return OutboxCompanion(
+      seq: Value(seq),
+      eventId: Value(eventId),
+      childRef: Value(childRef),
+      payload: Value(payload),
+      status: Value(status),
+      createdAtMs: Value(createdAtMs),
+      attempts: Value(attempts),
+      lastError: lastError == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastError),
+      nextAttemptAtMs: nextAttemptAtMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nextAttemptAtMs),
+      sentAtMs: sentAtMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sentAtMs),
+    );
+  }
+
+  factory OutboxData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return OutboxData(
+      seq: serializer.fromJson<int>(json['seq']),
+      eventId: serializer.fromJson<String>(json['eventId']),
+      childRef: serializer.fromJson<String>(json['childRef']),
+      payload: serializer.fromJson<String>(json['payload']),
+      status: serializer.fromJson<String>(json['status']),
+      createdAtMs: serializer.fromJson<int>(json['createdAtMs']),
+      attempts: serializer.fromJson<int>(json['attempts']),
+      lastError: serializer.fromJson<String?>(json['lastError']),
+      nextAttemptAtMs: serializer.fromJson<int?>(json['nextAttemptAtMs']),
+      sentAtMs: serializer.fromJson<int?>(json['sentAtMs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'seq': serializer.toJson<int>(seq),
+      'eventId': serializer.toJson<String>(eventId),
+      'childRef': serializer.toJson<String>(childRef),
+      'payload': serializer.toJson<String>(payload),
+      'status': serializer.toJson<String>(status),
+      'createdAtMs': serializer.toJson<int>(createdAtMs),
+      'attempts': serializer.toJson<int>(attempts),
+      'lastError': serializer.toJson<String?>(lastError),
+      'nextAttemptAtMs': serializer.toJson<int?>(nextAttemptAtMs),
+      'sentAtMs': serializer.toJson<int?>(sentAtMs),
+    };
+  }
+
+  OutboxData copyWith({
+    int? seq,
+    String? eventId,
+    String? childRef,
+    String? payload,
+    String? status,
+    int? createdAtMs,
+    int? attempts,
+    Value<String?> lastError = const Value.absent(),
+    Value<int?> nextAttemptAtMs = const Value.absent(),
+    Value<int?> sentAtMs = const Value.absent(),
+  }) => OutboxData(
+    seq: seq ?? this.seq,
+    eventId: eventId ?? this.eventId,
+    childRef: childRef ?? this.childRef,
+    payload: payload ?? this.payload,
+    status: status ?? this.status,
+    createdAtMs: createdAtMs ?? this.createdAtMs,
+    attempts: attempts ?? this.attempts,
+    lastError: lastError.present ? lastError.value : this.lastError,
+    nextAttemptAtMs: nextAttemptAtMs.present
+        ? nextAttemptAtMs.value
+        : this.nextAttemptAtMs,
+    sentAtMs: sentAtMs.present ? sentAtMs.value : this.sentAtMs,
+  );
+  OutboxData copyWithCompanion(OutboxCompanion data) {
+    return OutboxData(
+      seq: data.seq.present ? data.seq.value : this.seq,
+      eventId: data.eventId.present ? data.eventId.value : this.eventId,
+      childRef: data.childRef.present ? data.childRef.value : this.childRef,
+      payload: data.payload.present ? data.payload.value : this.payload,
+      status: data.status.present ? data.status.value : this.status,
+      createdAtMs: data.createdAtMs.present
+          ? data.createdAtMs.value
+          : this.createdAtMs,
+      attempts: data.attempts.present ? data.attempts.value : this.attempts,
+      lastError: data.lastError.present ? data.lastError.value : this.lastError,
+      nextAttemptAtMs: data.nextAttemptAtMs.present
+          ? data.nextAttemptAtMs.value
+          : this.nextAttemptAtMs,
+      sentAtMs: data.sentAtMs.present ? data.sentAtMs.value : this.sentAtMs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OutboxData(')
+          ..write('seq: $seq, ')
+          ..write('eventId: $eventId, ')
+          ..write('childRef: $childRef, ')
+          ..write('payload: $payload, ')
+          ..write('status: $status, ')
+          ..write('createdAtMs: $createdAtMs, ')
+          ..write('attempts: $attempts, ')
+          ..write('lastError: $lastError, ')
+          ..write('nextAttemptAtMs: $nextAttemptAtMs, ')
+          ..write('sentAtMs: $sentAtMs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    seq,
+    eventId,
+    childRef,
+    payload,
+    status,
+    createdAtMs,
+    attempts,
+    lastError,
+    nextAttemptAtMs,
+    sentAtMs,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is OutboxData &&
+          other.seq == this.seq &&
+          other.eventId == this.eventId &&
+          other.childRef == this.childRef &&
+          other.payload == this.payload &&
+          other.status == this.status &&
+          other.createdAtMs == this.createdAtMs &&
+          other.attempts == this.attempts &&
+          other.lastError == this.lastError &&
+          other.nextAttemptAtMs == this.nextAttemptAtMs &&
+          other.sentAtMs == this.sentAtMs);
+}
+
+class OutboxCompanion extends UpdateCompanion<OutboxData> {
+  final Value<int> seq;
+  final Value<String> eventId;
+  final Value<String> childRef;
+  final Value<String> payload;
+  final Value<String> status;
+  final Value<int> createdAtMs;
+  final Value<int> attempts;
+  final Value<String?> lastError;
+  final Value<int?> nextAttemptAtMs;
+  final Value<int?> sentAtMs;
+  const OutboxCompanion({
+    this.seq = const Value.absent(),
+    this.eventId = const Value.absent(),
+    this.childRef = const Value.absent(),
+    this.payload = const Value.absent(),
+    this.status = const Value.absent(),
+    this.createdAtMs = const Value.absent(),
+    this.attempts = const Value.absent(),
+    this.lastError = const Value.absent(),
+    this.nextAttemptAtMs = const Value.absent(),
+    this.sentAtMs = const Value.absent(),
+  });
+  OutboxCompanion.insert({
+    this.seq = const Value.absent(),
+    required String eventId,
+    required String childRef,
+    required String payload,
+    this.status = const Value.absent(),
+    required int createdAtMs,
+    this.attempts = const Value.absent(),
+    this.lastError = const Value.absent(),
+    this.nextAttemptAtMs = const Value.absent(),
+    this.sentAtMs = const Value.absent(),
+  }) : eventId = Value(eventId),
+       childRef = Value(childRef),
+       payload = Value(payload),
+       createdAtMs = Value(createdAtMs);
+  static Insertable<OutboxData> custom({
+    Expression<int>? seq,
+    Expression<String>? eventId,
+    Expression<String>? childRef,
+    Expression<String>? payload,
+    Expression<String>? status,
+    Expression<int>? createdAtMs,
+    Expression<int>? attempts,
+    Expression<String>? lastError,
+    Expression<int>? nextAttemptAtMs,
+    Expression<int>? sentAtMs,
+  }) {
+    return RawValuesInsertable({
+      if (seq != null) 'seq': seq,
+      if (eventId != null) 'event_id': eventId,
+      if (childRef != null) 'child_ref': childRef,
+      if (payload != null) 'payload': payload,
+      if (status != null) 'status': status,
+      if (createdAtMs != null) 'created_at_ms': createdAtMs,
+      if (attempts != null) 'attempts': attempts,
+      if (lastError != null) 'last_error': lastError,
+      if (nextAttemptAtMs != null) 'next_attempt_at_ms': nextAttemptAtMs,
+      if (sentAtMs != null) 'sent_at_ms': sentAtMs,
+    });
+  }
+
+  OutboxCompanion copyWith({
+    Value<int>? seq,
+    Value<String>? eventId,
+    Value<String>? childRef,
+    Value<String>? payload,
+    Value<String>? status,
+    Value<int>? createdAtMs,
+    Value<int>? attempts,
+    Value<String?>? lastError,
+    Value<int?>? nextAttemptAtMs,
+    Value<int?>? sentAtMs,
+  }) {
+    return OutboxCompanion(
+      seq: seq ?? this.seq,
+      eventId: eventId ?? this.eventId,
+      childRef: childRef ?? this.childRef,
+      payload: payload ?? this.payload,
+      status: status ?? this.status,
+      createdAtMs: createdAtMs ?? this.createdAtMs,
+      attempts: attempts ?? this.attempts,
+      lastError: lastError ?? this.lastError,
+      nextAttemptAtMs: nextAttemptAtMs ?? this.nextAttemptAtMs,
+      sentAtMs: sentAtMs ?? this.sentAtMs,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (seq.present) {
+      map['seq'] = Variable<int>(seq.value);
+    }
+    if (eventId.present) {
+      map['event_id'] = Variable<String>(eventId.value);
+    }
+    if (childRef.present) {
+      map['child_ref'] = Variable<String>(childRef.value);
+    }
+    if (payload.present) {
+      map['payload'] = Variable<String>(payload.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (createdAtMs.present) {
+      map['created_at_ms'] = Variable<int>(createdAtMs.value);
+    }
+    if (attempts.present) {
+      map['attempts'] = Variable<int>(attempts.value);
+    }
+    if (lastError.present) {
+      map['last_error'] = Variable<String>(lastError.value);
+    }
+    if (nextAttemptAtMs.present) {
+      map['next_attempt_at_ms'] = Variable<int>(nextAttemptAtMs.value);
+    }
+    if (sentAtMs.present) {
+      map['sent_at_ms'] = Variable<int>(sentAtMs.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('OutboxCompanion(')
+          ..write('seq: $seq, ')
+          ..write('eventId: $eventId, ')
+          ..write('childRef: $childRef, ')
+          ..write('payload: $payload, ')
+          ..write('status: $status, ')
+          ..write('createdAtMs: $createdAtMs, ')
+          ..write('attempts: $attempts, ')
+          ..write('lastError: $lastError, ')
+          ..write('nextAttemptAtMs: $nextAttemptAtMs, ')
+          ..write('sentAtMs: $sentAtMs')
+          ..write(')'))
+        .toString();
+  }
 }
 
 class DatabaseAtV1 extends GeneratedDatabase {

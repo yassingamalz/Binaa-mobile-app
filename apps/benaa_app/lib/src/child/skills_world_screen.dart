@@ -104,7 +104,7 @@ class SkillsWorldScreen extends ConsumerWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      _Rays(size: 26 * f, color: tokens.star, start: true),
+                      TitleRays(size: 26 * f, color: tokens.star, start: true),
                       SizedBox(width: 12 * f),
                       Text(
                         l10n.skillsWorldTitle,
@@ -118,7 +118,7 @@ class SkillsWorldScreen extends ConsumerWidget {
                         ),
                       ),
                       SizedBox(width: 12 * f),
-                      _Rays(size: 26 * f, color: tokens.star, start: false),
+                      TitleRays(size: 26 * f, color: tokens.star, start: false),
                     ],
                   ),
                 ),
@@ -250,8 +250,13 @@ class _WorldTile extends StatelessWidget {
 
 /// Three short golden rays beside the title (reference BK-099_02), pointing
 /// away from it; [start] = on the start side of the title.
-class _Rays extends StatelessWidget {
-  const _Rays({required this.size, required this.color, required this.start});
+class TitleRays extends StatelessWidget {
+  const TitleRays({
+    super.key,
+    required this.size,
+    required this.color,
+    required this.start,
+  });
 
   final double size;
   final Color color;

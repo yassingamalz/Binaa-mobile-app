@@ -22,9 +22,13 @@ class CompletedView extends StatelessWidget {
     required this.sizes,
     required this.onNewActivity,
     required this.onBack,
+    this.showNewActivity = true,
   });
 
   final String praise;
+
+  /// False on the "day completed" variant (FR-CM-02): only the way back.
+  final bool showNewActivity;
   final ChildGender gender;
   final PlaySizes sizes;
   final VoidCallback onNewActivity;
@@ -142,18 +146,20 @@ class CompletedView extends StatelessWidget {
         final buttons = Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
-              width: 200 * f * scale,
-              child: GradientButton(
-                key: const Key('completedNewActivity'),
-                label: l10n.playNewActivity,
-                height: buttonHeight,
-                centerLabel: true,
-                textStyle: buttonStyle,
-                onPressed: onNewActivity,
+            if (showNewActivity) ...[
+              SizedBox(
+                width: 200 * f * scale,
+                child: GradientButton(
+                  key: const Key('completedNewActivity'),
+                  label: l10n.playNewActivity,
+                  height: buttonHeight,
+                  centerLabel: true,
+                  textStyle: buttonStyle,
+                  onPressed: onNewActivity,
+                ),
               ),
-            ),
-            SizedBox(width: 16 * f * scale),
+              SizedBox(width: 16 * f * scale),
+            ],
             SizedBox(
               width: 170 * f * scale,
               child: SecondaryButton(

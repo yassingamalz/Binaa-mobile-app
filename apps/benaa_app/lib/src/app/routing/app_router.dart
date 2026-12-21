@@ -26,7 +26,15 @@ import '../../child/coming_soon_screen.dart';
 import '../../child/skill_world.dart';
 import '../../child/skills_world_screen.dart';
 import '../../child/world_activities_screen.dart';
+import '../../child/world_activities.dart' show playedTodayProvider;
 import '../../choice/child_choice_screen.dart';
+import '../../features/child/activity_details_screen.dart';
+import '../../features/child/child_comfort.dart';
+import '../../features/child/child_data.dart';
+import '../../features/child/progress_screen.dart';
+import '../../features/child/rewards_screens.dart';
+import '../../features/child/today_activities_screen.dart';
+import '../../features/parent/parent_providers.dart' show parentChildProvider;
 import '../../play/activity_catalog.dart';
 import '../../play/activity_player_screen.dart';
 import '../../common/feedback.dart';
@@ -109,6 +117,9 @@ enum AppRoute {
   /// A08 – Guardian notifications and their settings (BK-087).
   parentNotifications('A08', '/parent/notifications'),
 
+  /// P05 – Comfort settings of the selected child (BK-066, FR-PA-06).
+  parentChildComfort('P05', '/parent/child-settings'),
+
   /// A-COMING – portrait coming-soon page for the picker cards whose area
   /// does not exist yet (specialist in the demo build). Query parameter
   /// [pickerAreaParameter]: the card that opened it.
@@ -133,6 +144,22 @@ enum AppRoute {
   /// [SkillWorld] name. No sitemap ID of its own yet (docs/07 C02 "world
   /// detail").
   skillWorld('C02-WORLD', '/child/:childRef/skills/:world'),
+
+  /// C03 – Today's activities (BK-063): the plan items due today.
+  todayActivities('C03', '/child/:childRef/today'),
+
+  /// C04 – Activity details (BK-065), full screen before C05. Query
+  /// parameter [assignmentParameter]: the assignment of today's list.
+  activityDetails('C04', '/child/:childRef/details/:activityId'),
+
+  /// C07 – Achievements (BK-067).
+  achievements('C07', '/child/:childRef/achievements'),
+
+  /// C08 – Rewards and avatar (BK-067, D24).
+  rewards('C08', '/child/:childRef/rewards'),
+
+  /// C09 – My progress (BK-067, D23).
+  progress('C09', '/child/:childRef/progress'),
 
   /// C05 – Activity player (D71: the first game), with C06 completed at
   /// its end. Full screen, outside the child shell (references C05_01,
@@ -181,6 +208,14 @@ const String comingSoonFromParameter = 'from';
 /// to that world instead of the child home.
 const String playerWorldParameter = 'world';
 
+/// Query parameter of [AppRoute.activityDetails] and
+/// [AppRoute.activityPlayer] (BK-063): the plan assignment played.
+const String assignmentParameter = 'assignment';
+
+/// Query parameter of [AppRoute.activityPlayer]: `today` when opened from
+/// today's list C03 (leaving goes back there).
+const String playerFromParameter = 'from';
+
 /// The [SkillWorld] named [name], or null.
 SkillWorld? _worldNamed(String? name) {
   for (final w in SkillWorld.values) {
@@ -195,6 +230,9 @@ ChildDestination _railDestination(GoRouterState state) {
   if (name == AppRoute.skillsWorld.id || name == AppRoute.skillWorld.id) {
     return ChildDestination.skills;
   }
+  if (name == AppRoute.achievements.id) return ChildDestination.achievements;
+  if (name == AppRoute.rewards.id) return ChildDestination.rewards;
+  if (name == AppRoute.progress.id) return ChildDestination.progress;
   if (name == AppRoute.comingSoon.id) {
     final from = state.uri.queryParameters[comingSoonFromParameter];
     for (final d in ChildDestination.values) {
@@ -559,6 +597,8 @@ GoRouter createAppRouter({
             onOpenNotes: () => context.goNamed(AppRoute.parentNotes.id),
             onOpenNotifications: () =>
                 context.goNamed(AppRoute.parentNotifications.id),
+            onOpenChildComfort: () =>
+                context.goNamed(AppRoute.parentChildComfort.id),
             onOpenSettings: () => context.goNamed(
               AppRoute.settings.id,
               queryParameters: {fromParameter: 'parent'},
@@ -643,6 +683,23 @@ GoRouter createAppRouter({
         ),
       ),
       GoRoute(
+        name: AppRoute.parentChildComfort.id,
+        path: AppRoute.parentChildComfort.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: Consumer(
+            builder: (context, ref, _) {
+              final child = ref.watch(parentChildProvider);
+              void back() => context.goNamed(AppRoute.parentHome.id);
+              if (child == null) {
+                return PortraitComingSoonScreen(onBack: back);
+              }
+              return ChildComfortScreen(child: child, onBack: back);
+            },
+          ),
+        ),
+      ),
+      GoRoute(
         name: AppRoute.pickerComingSoon.id,
         path: AppRoute.pickerComingSoon.path,
         pageBuilder: (context, state) => NoTransitionPage<void>(
@@ -696,6 +753,36 @@ GoRouter createAppRouter({
         ),
       if (childMode)
         GoRoute(
+          name: AppRoute.activityDetails.id,
+          path: AppRoute.activityDetails.path,
+          pageBuilder: (context, state) {
+            final ref = state.pathParameters['childRef'] ?? childRef();
+            final activityId = state.pathParameters['activityId']!;
+            final assignment = state.uri.queryParameters[assignmentParameter];
+            return NoTransitionPage<void>(
+              key: state.pageKey,
+              child: ChildComfortScope(
+                child: ActivityDetailsScreen(
+                  activityId: activityId,
+                  onBack: () => context.goNamed(
+                    AppRoute.todayActivities.id,
+                    pathParameters: {'childRef': ref},
+                  ),
+                  onStart: () => context.goNamed(
+                    AppRoute.activityPlayer.id,
+                    pathParameters: {'childRef': ref, 'activityId': activityId},
+                    queryParameters: {
+                      playerFromParameter: 'today',
+                      assignmentParameter: ?assignment,
+                    },
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      if (childMode)
+        GoRoute(
           name: AppRoute.activityPlayer.id,
           path: AppRoute.activityPlayer.path,
           pageBuilder: (context, state) {
@@ -705,28 +792,90 @@ GoRouter createAppRouter({
             final world = _worldNamed(
               state.uri.queryParameters[playerWorldParameter],
             );
+            final assignment = state.uri.queryParameters[assignmentParameter];
+            final fromToday =
+                state.uri.queryParameters[playerFromParameter] == 'today';
+            // Today's list (BK-063): the next open item, or none when
+            // this is the last one (C06 "day completed").
+            TodayItem? nextOfToday() {
+              final container = ProviderScope.containerOf(
+                context,
+                listen: false,
+              );
+              final items =
+                  container.read(todayActivitiesProvider).value ?? const [];
+              final done =
+                  container.read(playedTodayProvider).value ?? const {};
+              for (final item in items) {
+                if (item.activityId != activityId &&
+                    !done.contains(item.activityId)) {
+                  return item;
+                }
+              }
+              return null;
+            }
+
+            void toToday() => context.goNamed(
+              AppRoute.todayActivities.id,
+              pathParameters: {'childRef': ref},
+            );
+            if (fromToday) {
+              return NoTransitionPage<void>(
+                key: state.pageKey,
+                child: ChildComfortScope(
+                  child: ActivityPlayerScreen(
+                    activityId: activityId,
+                    assignmentId: assignment,
+                    lastOfToday: nextOfToday() == null,
+                    confirmLeave: showAdultGate,
+                    onExit: toToday,
+                    onNewActivity: () {
+                      final next = nextOfToday();
+                      if (next == null) return toToday();
+                      context.goNamed(
+                        AppRoute.activityDetails.id,
+                        pathParameters: {
+                          'childRef': ref,
+                          'activityId': next.activityId,
+                        },
+                        queryParameters: {
+                          if (next.assignmentId case final a? when a.isNotEmpty)
+                            assignmentParameter: a,
+                        },
+                      );
+                    },
+                  ),
+                ),
+              );
+            }
             return NoTransitionPage<void>(
               key: state.pageKey,
-              child: ActivityPlayerScreen(
-                activityId: activityId,
-                onExit: () => world == null
-                    ? context.goNamed(
-                        AppRoute.childHome.id,
-                        pathParameters: {'childRef': ref},
-                      )
-                    : context.goNamed(
-                        AppRoute.skillWorld.id,
-                        pathParameters: {'childRef': ref, 'world': world.name},
-                      ),
-                onNewActivity: () => context.goNamed(
-                  AppRoute.activityPlayer.id,
-                  pathParameters: {
-                    'childRef': ref,
-                    'activityId': nextDemoActivity(activityId),
-                  },
-                  queryParameters: {
-                    if (world != null) playerWorldParameter: world.name,
-                  },
+              child: ChildComfortScope(
+                child: ActivityPlayerScreen(
+                  activityId: activityId,
+                  confirmLeave: showAdultGate,
+                  onExit: () => world == null
+                      ? context.goNamed(
+                          AppRoute.childHome.id,
+                          pathParameters: {'childRef': ref},
+                        )
+                      : context.goNamed(
+                          AppRoute.skillWorld.id,
+                          pathParameters: {
+                            'childRef': ref,
+                            'world': world.name,
+                          },
+                        ),
+                  onNewActivity: () => context.goNamed(
+                    AppRoute.activityPlayer.id,
+                    pathParameters: {
+                      'childRef': ref,
+                      'activityId': nextDemoActivity(activityId),
+                    },
+                    queryParameters: {
+                      if (world != null) playerWorldParameter: world.name,
+                    },
+                  ),
                 ),
               ),
             );
@@ -737,28 +886,40 @@ GoRouter createAppRouter({
           builder: (context, state, child) {
             final ref = state.pathParameters['childRef'] ?? childRef();
             final top = state.topRoute?.name;
-            return ChildShell(
-              destination: _railDestination(state),
-              scene: top == AppRoute.skillsWorld.id
-                  ? ChildScene.skills
-                  : top == AppRoute.skillWorld.id
-                  ? ChildScene.skillWorld
-                  : top == AppRoute.comingSoon.id
-                  ? ChildScene.comingSoon
-                  : ChildScene.home,
-              onNavigate: (destination) => context.goNamed(
-                destination == ChildDestination.skills
-                    ? AppRoute.skillsWorld.id
-                    : AppRoute.childHome.id,
-                pathParameters: {'childRef': ref},
+            return ChildComfortScope(
+              child: ChildShell(
+                destination: _railDestination(state),
+                scene: top == AppRoute.skillsWorld.id
+                    ? ChildScene.skills
+                    : top == AppRoute.skillWorld.id
+                    ? ChildScene.skillWorld
+                    : top == AppRoute.comingSoon.id
+                    ? ChildScene.comingSoon
+                    : top == AppRoute.todayActivities.id
+                    ? ChildScene.today
+                    : top == AppRoute.achievements.id ||
+                          top == AppRoute.rewards.id ||
+                          top == AppRoute.progress.id
+                    ? ChildScene.page
+                    : ChildScene.home,
+                onNavigate: (destination) => context.goNamed(
+                  switch (destination) {
+                    ChildDestination.skills => AppRoute.skillsWorld.id,
+                    ChildDestination.achievements => AppRoute.achievements.id,
+                    ChildDestination.rewards => AppRoute.rewards.id,
+                    ChildDestination.progress => AppRoute.progress.id,
+                    _ => AppRoute.childHome.id,
+                  },
+                  pathParameters: {'childRef': ref},
+                ),
+                onGate: (target) => gate(context, target),
+                onComingSoon: (highlight) => context.goNamed(
+                  AppRoute.comingSoon.id,
+                  pathParameters: {'childRef': ref},
+                  queryParameters: {comingSoonFromParameter: highlight.name},
+                ),
+                child: child,
               ),
-              onGate: (target) => gate(context, target),
-              onComingSoon: (highlight) => context.goNamed(
-                AppRoute.comingSoon.id,
-                pathParameters: {'childRef': ref},
-                queryParameters: {comingSoonFromParameter: highlight.name},
-              ),
-              child: child,
             );
           },
           routes: [
@@ -769,15 +930,66 @@ GoRouter createAppRouter({
                 key: state.pageKey,
                 child: ChildHomeScreen(
                   compact: _compact(context),
+                  // FR-CM-02: «ابدأ التدريب» opens today's list C03.
                   onStartTraining: () => context.goNamed(
-                    AppRoute.activityPlayer.id,
+                    AppRoute.todayActivities.id,
                     pathParameters: {
                       'childRef':
                           state.pathParameters['childRef'] ?? childRef(),
-                      'activityId': demoActivityIds.first,
                     },
                   ),
                 ),
+              ),
+            ),
+            GoRoute(
+              name: AppRoute.todayActivities.id,
+              path: AppRoute.todayActivities.path,
+              pageBuilder: (context, state) {
+                final ref = state.pathParameters['childRef'] ?? childRef();
+                return NoTransitionPage<void>(
+                  key: state.pageKey,
+                  child: TodayActivitiesScreen(
+                    onHome: () => context.goNamed(
+                      AppRoute.childHome.id,
+                      pathParameters: {'childRef': ref},
+                    ),
+                    onOpen: (item) => context.goNamed(
+                      AppRoute.activityDetails.id,
+                      pathParameters: {
+                        'childRef': ref,
+                        'activityId': item.activityId,
+                      },
+                      queryParameters: {
+                        if (item.assignmentId case final a? when a.isNotEmpty)
+                          assignmentParameter: a,
+                      },
+                    ),
+                  ),
+                );
+              },
+            ),
+            GoRoute(
+              name: AppRoute.achievements.id,
+              path: AppRoute.achievements.path,
+              pageBuilder: (context, state) => NoTransitionPage<void>(
+                key: state.pageKey,
+                child: const AchievementsScreen(),
+              ),
+            ),
+            GoRoute(
+              name: AppRoute.rewards.id,
+              path: AppRoute.rewards.path,
+              pageBuilder: (context, state) => NoTransitionPage<void>(
+                key: state.pageKey,
+                child: const RewardsScreen(),
+              ),
+            ),
+            GoRoute(
+              name: AppRoute.progress.id,
+              path: AppRoute.progress.path,
+              pageBuilder: (context, state) => NoTransitionPage<void>(
+                key: state.pageKey,
+                child: const ProgressScreen(),
               ),
             ),
             GoRoute(

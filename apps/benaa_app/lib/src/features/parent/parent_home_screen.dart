@@ -29,6 +29,7 @@ class ParentHomeScreen extends ConsumerWidget {
     required this.onOpenNotes,
     required this.onOpenSettings,
     this.onOpenNotifications,
+    this.onOpenChildComfort,
     required this.onConsent,
   });
 
@@ -40,6 +41,9 @@ class ParentHomeScreen extends ConsumerWidget {
 
   /// A08 notifications (BK-087); no tile when null.
   final VoidCallback? onOpenNotifications;
+
+  /// P05 – comfort settings of the selected child (BK-066).
+  final VoidCallback? onOpenChildComfort;
 
   /// The consent A05 for a child without consent.
   final ValueChanged<LinkedChild> onConsent;
@@ -99,6 +103,14 @@ class ParentHomeScreen extends ConsumerWidget {
             hint: l10n.parentNotesTileHint,
             onTap: onOpenNotes,
           ),
+          if (onOpenChildComfort case final open?)
+            ParentNavTile(
+              key: const Key('parentNavChildComfort'),
+              icon: Icons.tune_rounded,
+              title: l10n.childComfortOpen,
+              hint: l10n.childComfortTitle,
+              onTap: open,
+            ),
         ],
         if (onOpenNotifications case final open?)
           ParentNavTile(
