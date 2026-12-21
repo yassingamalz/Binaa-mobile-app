@@ -17,6 +17,7 @@ import 'package:flutter/foundation.dart';
 import 'backend.dart';
 import 'models.dart';
 
+part 'demo_results.dart';
 part 'demo_specialist.dart';
 
 /// Password of every demo account (fictional, demo mode only).
@@ -132,7 +133,9 @@ class _Consent {
 }
 
 /// In-memory [DashboardBackend].
-class DemoDashboardBackend with _DemoSpecialist implements DashboardBackend {
+class DemoDashboardBackend
+    with _DemoSpecialist, _DemoResults
+    implements DashboardBackend {
   /// Creates the backend with the fictional seed. [now] is the clock (tests
   /// move it to check invitation expiry); [latency] delays every call.
   DemoDashboardBackend({
@@ -153,6 +156,7 @@ class DemoDashboardBackend with _DemoSpecialist implements DashboardBackend {
   ContentLocale _defaultLocale = ContentLocale.ar;
   NumeralStyle _defaultNumerals = NumeralStyle.western;
   int _unsyncedHours = 72;
+  NewResultsWindow _resultsWindow = NewResultsWindow.sinceLastReview;
 
   final Map<String, _User> _users = {};
   final List<_Membership> _memberships = [];
@@ -336,6 +340,9 @@ class DemoDashboardBackend with _DemoSpecialist implements DashboardBackend {
 
   @override
   int get _unsyncedThreshold => _unsyncedHours;
+
+  @override
+  NewResultsWindow get _newResultsWindow => _resultsWindow;
 
   /// Makes [userId] the signed-in account without a password: tests of the
   /// authorization rules (e.g. a guardian account calling staff-only
@@ -889,6 +896,7 @@ class DemoDashboardBackend with _DemoSpecialist implements DashboardBackend {
       defaultLocale: _defaultLocale,
       defaultNumeralStyle: _defaultNumerals,
       unsyncedThresholdHours: _unsyncedHours,
+      newResultsWindow: _resultsWindow,
     );
   }
 
@@ -905,6 +913,7 @@ class DemoDashboardBackend with _DemoSpecialist implements DashboardBackend {
     _defaultLocale = settings.defaultLocale;
     _defaultNumerals = settings.defaultNumeralStyle;
     _unsyncedHours = settings.unsyncedThresholdHours;
+    _resultsWindow = settings.newResultsWindow;
     _log('center.settings_changed', target: centerId);
     return centerSettings();
   }

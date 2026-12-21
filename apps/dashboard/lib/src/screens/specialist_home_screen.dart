@@ -182,7 +182,9 @@ class _ReviewTile extends StatelessWidget {
         Icons.home_outlined,
         ChipTone.brand,
         l.dashItemNewResults,
-        l.dashItemNewResultsDetail('${item.count}'),
+        item.lastSevenDays
+            ? l.dashItemNewResults7Days('${item.count}')
+            : l.dashItemNewResultsDetail('${item.count}'),
       ),
       ReviewItemKind.unsynced => (
         Icons.sync_problem_outlined,
@@ -225,31 +227,40 @@ class _ReviewTile extends StatelessWidget {
           Icon(icon, color: tokens.primary),
           const SizedBox(width: BenaaSpacing.sm),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: BenaaSpacing.sm,
-                  runSpacing: BenaaSpacing.xxs,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    Text(
-                      item.childName,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        color: tokens.ink,
-                        fontWeight: BenaaFonts.bold,
+            child: InkWell(
+              key: item.kind == ReviewItemKind.newHomeResults
+                  ? Key('openResults_${item.childId}')
+                  : null,
+              // New home results open W07 (BK-072).
+              onTap: item.kind == ReviewItemKind.newHomeResults
+                  ? () => context.go(DashRoutes.results(item.childId))
+                  : null,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: BenaaSpacing.sm,
+                    runSpacing: BenaaSpacing.xxs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        item.childName,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          color: tokens.ink,
+                          fontWeight: BenaaFonts.bold,
+                        ),
                       ),
-                    ),
-                    StatusChip(kind, tone: tone),
-                  ],
-                ),
-                Text(
-                  detail,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: tokens.inkMuted,
+                      StatusChip(kind, tone: tone),
+                    ],
                   ),
-                ),
-              ],
+                  Text(
+                    detail,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: tokens.inkMuted,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           action,

@@ -10,6 +10,7 @@ import 'screens/children_screen.dart';
 import 'screens/content_review_screen.dart';
 import 'screens/library_screen.dart';
 import 'screens/plan_screen.dart';
+import 'screens/results_screen.dart';
 import 'screens/sign_in_screen.dart';
 import 'screens/specialist_home_screen.dart';
 import 'screens/users_screen.dart';
@@ -32,6 +33,9 @@ abstract final class DashRoutes {
 
   /// W04 plan and goals (BK-068).
   static String plan(String id) => '/children/$id/plan';
+
+  /// W07 progress and results (BK-072).
+  static String results(String id) => '/children/$id/results';
 
   /// W05 activity library (BK-069); for a child it offers W06.
   static const library = '/library';
@@ -83,7 +87,8 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
       final specialistOnly =
           path == DashRoutes.children ||
           path == DashRoutes.specialistHome ||
-          path.endsWith('/plan');
+          path.endsWith('/plan') ||
+          path.endsWith('/results');
       if (specialistOnly && !user.isSpecialist) {
         return DashRoutes.home(user);
       }
@@ -141,6 +146,17 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
                   ),
                 ),
                 routes: [
+                  GoRoute(
+                    path: 'results',
+                    pageBuilder: (context, state) => NoTransitionPage(
+                      child: ResultsScreen(
+                        key: ValueKey(
+                          'results_${state.pathParameters['childId']}',
+                        ),
+                        childId: state.pathParameters['childId']!,
+                      ),
+                    ),
+                  ),
                   GoRoute(
                     path: 'plan',
                     pageBuilder: (context, state) => NoTransitionPage(

@@ -11,6 +11,7 @@ library;
 
 import 'package:benaa_core_models/benaa_core_models.dart';
 
+import 'results_models.dart';
 import 'specialist_models.dart';
 
 abstract interface class SpecialistBackend {
@@ -26,6 +27,32 @@ abstract interface class SpecialistBackend {
 
   /// Review marks of a child, newest first.
   Future<List<ReviewMark>> reviewMarks(String childId);
+
+  // --- W07 (BK-072) -------------------------------------------------------
+
+  /// Per-skill results, weekly trend with plan and difficulty markers, goal
+  /// criteria status and home adherence of [childId] between [from] and
+  /// [to] (dates, inclusive). [context] filters home or center
+  /// (FR-MON-02). Assigned specialists only (FR-RA-11).
+  Future<ChildResults> childResults(
+    String childId, {
+    required DateTime from,
+    required DateTime to,
+    PlayContext? context,
+  });
+
+  /// Sessions with trials of [skillId] (as primary skill) in the period,
+  /// newest first (FR-MON-04).
+  Future<List<ResultSession>> resultSessions(
+    String childId, {
+    required String skillId,
+    required DateTime from,
+    required DateTime to,
+    PlayContext? context,
+  });
+
+  /// Trials of one session in order (FR-MON-04).
+  Future<List<TrialDetail>> sessionTrials(String childId, String sessionId);
 
   // --- W04 (BK-068) -------------------------------------------------------
 

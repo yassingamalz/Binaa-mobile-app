@@ -8,6 +8,7 @@ import 'src/backend/backend.dart';
 import 'src/backend/demo_backend.dart';
 import 'src/backend/supabase_backend.dart';
 import 'src/config.dart';
+import 'src/errors/error_reporter.dart';
 
 /// Entry point of the staff dashboard (BK-045). Build with
 /// `flutter build web --dart-define-from-file=config/<flavor>.json`.
@@ -15,6 +16,8 @@ import 'src/config.dart';
 /// data (never in `prod`).
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // BK-080: no reporting tool yet [Assumption – pending D31].
+  installErrorReporting(const NoopErrorReporter());
   final config = DashboardConfig.fromEnvironment();
   final DashboardBackend backend;
   if (config.hasBackend) {
