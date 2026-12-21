@@ -1,0 +1,29 @@
+name: Security checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  # BK-079 / BK-080: every consent_texts row in a migration points at a file in docs/legal/
+  # whose SHA-256 matches body_sha256 (published consent texts are immutable, NFR-PRIV-10).
+  consent-text-hashes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consent text hashes
+        run: |
+          set -euo pipefail
+          fail=0; n=0
+          while IFS='|' read -r path hash; do
+            n=$((n + 1))
+            file="docs/legal/${path#global/}"
+            if [[ ! -f "$file" ]]; then echo "missing $file"; fail=1; continue; fi
+            got="$(sha256sum "$file" | cut -c1-64)"
+            if [[ "$got" != "$hash" ]]; then echo "hash mismatch $file: $got != $hash"; fail=1; else echo "ok $file"; fi
+          done < <(grep -hoE "'global/[a-z_]+/[0-9a-z-]+/(ar|en)\.md',[[:space:]]*'[0-9a-f]{64}'" \
+                     backend/supabase/migrations/*.sql | sed -E "s/'([^']+)',[[:space:]]*'([0-9a-f]+)'/\1|\2/")
+          echo "$n consent text rows checked"
+          [[ $n -gt 0 && $fail -eq 0 ]]
