@@ -189,6 +189,27 @@ final childAccommodationsProvider = Provider<PlanAccommodations>(
       const PlanAccommodations(),
 );
 
+/// Motor access of the current child (BK-094, NFR-A11Y-10, NFR-A11Y-14):
+/// the specialist's accommodations as the engines' [MotorAccess]. Every
+/// engine's play area follows it ([MotorAccessScope] in the player).
+final childMotorAccessProvider = Provider<MotorAccess>(
+  (ref) => motorAccessOf(ref.watch(childAccommodationsProvider)),
+);
+
+/// [MotorAccess] of [a]; [MotorAccess.none] when nothing is switched on.
+MotorAccess motorAccessOf(PlanAccommodations a) {
+  if (!a.motorAccessOn) return MotorAccess.none;
+  final interval = a.scanIntervalMs;
+  return MotorAccess(
+    ignoreRepeat: Duration(milliseconds: a.ignoreRepeatMs),
+    firstTouchOnly: a.wholeHandTaps,
+    scan: SwitchScanMode.fromWire(a.switchScan),
+    scanInterval: interval == null
+        ? MotorAccess.defaultScanInterval
+        : Duration(milliseconds: interval),
+  );
+}
+
 /// The guidance voice is on: the adult switch of A06 and, in child mode,
 /// the child's own sound setting (BK-066).
 final effectiveSoundOnProvider = Provider<bool>(

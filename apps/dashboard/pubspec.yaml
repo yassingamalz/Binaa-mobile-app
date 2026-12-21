@@ -20,7 +20,11 @@ dependencies:
   benaa_game_engine: any
   benaa_engine_choice: any
   benaa_engine_pairing: any
+  benaa_engine_path: any
+  benaa_engine_recall: any
+  benaa_engine_scene: any
   benaa_engine_slots: any
+  benaa_engine_story: any
   go_router: ^18.1.5
   intl: any
   supabase_flutter: ^2.10.0

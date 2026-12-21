@@ -38,6 +38,7 @@ void main() {
       expect(registry.engineIds, [
         MatchIdenticalPreset.id,
         MemoryCardsPreset.id,
+        MatchRelatedPreset.id,
       ]);
       expect(registry.resolve(_activity(), _shapes), same(preset));
       expect(preset.familyId, 'F2_PAIRING');

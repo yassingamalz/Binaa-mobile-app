@@ -1,0 +1,42 @@
+{
+  "contentSetId": "CS-C3A_FACES-01",
+  "version": 1,
+  "items": [
+    {
+      "itemId": "face_boy_sad",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_sad.webp"
+      },
+      "label": "face_boy_sad",
+      "tags": {
+        "emotion": "sad",
+        "character": "boy"
+      }
+    },
+    {
+      "itemId": "face_girl_scared",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/girl_scared.webp"
+      },
+      "label": "face_girl_scared",
+      "tags": {
+        "emotion": "scared",
+        "character": "girl"
+      }
+    },
+    {
+      "itemId": "face_girl_happy",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/girl_happy.webp"
+      },
+      "label": "face_girl_happy",
+      "tags": {
+        "emotion": "happy",
+        "character": "girl"
+      }
+    }
+  ]
+}

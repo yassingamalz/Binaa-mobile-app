@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-SEQUENCE_COMPLETE-0001",
+  "version": 1,
+  "engineId": "ENG.SEQUENCE_COMPLETE",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.SEQ",
+    "secondary": [
+      "COG.LOG"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction"
+    },
+    "en": {
+      "text": "instruction"
+    }
+  },
+  "questionCount": 5,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "sequenceType": "pattern",
+    "pattern": "AB",
+    "patternBy": "shape",
+    "visibleLength": 6,
+    "missingPositions": "last",
+    "answerMode": "tapOption",
+    "optionsCount": 3
+  },
+  "contentRef": {
+    "contentSetId": "CS-SHAPES-01",
+    "selection": "random",
+    "itemTags": {
+      "color": "blue"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "demo placeholder pending D6: first Complete the sequence activity (BK-084). Parameters, hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting [pending D6]."
+  }
+}

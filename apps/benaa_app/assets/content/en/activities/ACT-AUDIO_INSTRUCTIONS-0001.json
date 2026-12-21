@@ -1,0 +1,7 @@
+{
+  "title": "Listen and touch",
+  "instruction": "Listen and touch the right thing",
+  "cmd_cup": "Touch the cup",
+  "cmd_car": "Touch the car",
+  "cmd_cat": "Touch the cat"
+}

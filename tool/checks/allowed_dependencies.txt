@@ -10,6 +10,8 @@ build_runner
 drift
 # drift_dev: dev only, drift code generator and schema/migration test helpers (BK-050); MIT, no runtime code, no analytics.
 drift_dev
+# flame: 2D game engine for the Path family only (ENG.TRACE, ENG.MAZE; D3 option C "Flame where needed", BK-085); MIT, flame-engine.org; rendering and input only, no network or analytics. tool/checks/dependency_rules.sh allows it only in packages/engines/path.
+flame
 flutter_lints
 flutter_riverpod
 go_router

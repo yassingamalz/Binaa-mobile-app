@@ -1,0 +1,16 @@
+{
+  "title": "What do I do?",
+  "instruction": "Choose what fits",
+  "social_sad_prompt": "Your friend is sad. What do you do?",
+  "social_sad_ask": "I ask him what is wrong",
+  "social_sad_laugh": "I laugh at him",
+  "social_sad_leave": "I walk away",
+  "social_scared_prompt": "Your friend is scared of the dark. What do you do?",
+  "social_scared_stay": "I stay with her and turn on the light",
+  "social_scared_tease": "I make fun of her",
+  "social_scared_dark": "I turn off the light",
+  "social_drawing_prompt": "Your friend shows you her new drawing. What do you say?",
+  "social_drawing_nice": "It's beautiful!",
+  "social_drawing_ugly": "It's ugly",
+  "social_drawing_ignore": "I say nothing and look away"
+}

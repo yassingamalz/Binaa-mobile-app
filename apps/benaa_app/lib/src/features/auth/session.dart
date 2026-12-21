@@ -19,6 +19,7 @@ import '../../choice/child_gender.dart';
 import '../../data/sync.dart';
 import '../../demo/demo_child_profile.dart';
 import '../../play/activity_catalog.dart';
+import '../child/child_data.dart';
 import 'auth_models.dart';
 import 'auth_repository.dart';
 import 'fake_auth_repository.dart';
@@ -271,6 +272,12 @@ class SessionController extends Notifier<SessionState> {
     ref.invalidate(resultSinkProvider);
     ref.invalidate(playedTodayProvider);
     ref.invalidate(worldActivitiesProvider);
+    // The child's plan, progress, stars and avatar kept in memory (the
+    // copies on the device are purged at sign-out, device_data.dart).
+    // childPlanProvider and childProgressProvider watch the current child,
+    // which watches this session: they rebuild when the child changes, and
+    // invalidating them from here is a circular dependency in Riverpod.
+    ref.invalidate(childProgressStoreProvider);
   }
 
   /// Ends the session: the caller purged the device data first (A06).

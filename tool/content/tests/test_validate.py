@@ -177,7 +177,12 @@ class IdsAndReferences(Fixture):
         self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineId", "unknown engine"))
 
     def test_catalog_engine_not_in_this_app(self):
-        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(engineId="ENG.SEQUENCE_COMPLETE"))
+        # Every catalog engine has a preset now (BK-084, BK-085): add a
+        # future one to the catalog copy.
+        catalog = os.path.join(self.root, "docs", "04-game-engine-catalog.md")
+        with open(catalog, "a", encoding="utf-8") as f:
+            f.write("\n#### 99 · Future engine – `ENG.FUTURE_TEST`\n")
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(engineId="ENG.FUTURE_TEST"))
         self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineId", "no engine for it"))
 
     def test_memory_cards_pair_type(self):
@@ -431,7 +436,10 @@ class DriftWithDart(unittest.TestCase):
                     for bad in (int(lo) - 1, int(hi) + 1):
                         with self.assertRaises(v.ParamError):
                             v._int_param({key: bad}, key, int(lo), int(hi))
-                    py_src = self.read("tool/content/validate.py")
+                    py_src = "".join(
+                        self.read(f"tool/content/{m}.py")
+                        for m in ("validate",) + tuple(x.__name__ for x in v.RULE_MODULES)
+                    )
                     self.assertIn(f'_int_param(params, "{key}", {lo}, {hi})', py_src)
 
     def test_schema_enums_match_dart_enums(self):

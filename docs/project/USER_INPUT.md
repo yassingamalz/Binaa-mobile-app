@@ -200,3 +200,9 @@ Written into: no tracking change.
 
 Interpretation: no voices in this PR; BK-056 ships the engine, tests and goldens without a bundled activity; all voices (sound–picture words and the missing instructions) go to a later chat, new item BK-119, with the Codex text and the TTS script ready.
 Written into: BK-056, BK-119, CHANGELOG.
+
+## 2026-12-21 – Next block: close G3, wave C3 PR, logo (interactive questions, D65)
+> Answers: block "Chiudere G3 (Recommended)" · wave C3 "Aprila tu" · AR-001 logo "Chiedo il file al Centro (Recommended)"
+
+Interpretation: the start message of this session described an older main (BK-083 and the first BK-061 slice were already merged), so the block was chosen again from the current backlog. The orchestrator opens the PR for `binaa/wave-c3-engines` (BK-084, BK-085, BK-086, BK-094) and merges it with CI green; then one PR on `binaa/bk-060-115-052-g3` with BK-060, BK-115 and the BK-052 contract test suite. AR-001 stays open until the Center sends the original vector logo; Codex makes raster images only and is not used to redraw the Center's logo.
+Written into: BACKLOG BK-084 – BK-086, BK-094, CHANGELOG, ASSET_REQUESTS AR-001.

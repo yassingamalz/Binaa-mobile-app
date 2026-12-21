@@ -972,7 +972,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-055, D6
 
 ### BK-084 – Remaining presets on the Choice, Pairing and Slots families
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #19 (2026-12-21); demo activities draft [pending D6]
 - Visual: yes
 - Labels: phase:5, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:later
 - Story: As a specialist, I want the other engines that reuse the three MVP families, so that most of the brief's 25 engines are available with little new code.
@@ -982,7 +982,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-082, BK-055, BK-057, BK-059, D6
 
 ### BK-085 – Remaining engine families: Recall, Scene, Story, Path
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #19 (2026-12-21); Path family on Flame (D3); demo activities draft [pending D6]
 - Visual: yes
 - Labels: phase:5, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:later
 - Story: As a specialist, I want the remaining engine mechanics, so that all 25 brief engines exist.
@@ -991,7 +991,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-082, BK-052, D3, D6
 
 ### BK-086 – Gap engines #26–#28
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: In progress – drafts of the three gap engines in PR #19 (2026-12-21); clinical confirmation waits for D6
 - Visual: yes
 - Labels: phase:5, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:later
 - Story: As a specialist, I want activities for attention shifting, response inhibition and cause and effect, so that skills without a brief engine can be practised.
@@ -1064,7 +1064,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-082, BK-028, D7
 
 ### BK-094 – Motor-access accommodations: switch access and whole-hand taps
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #19 (2026-12-21)
 - Visual: yes
 - Labels: phase:5, type:feature, area:engine, area:child, lang:ar, lang:en, needs-specialist-review, scope:later
 - Story: As a child with motor limitations, I want to play with a switch or with imprecise taps, so that I can take part like other children.

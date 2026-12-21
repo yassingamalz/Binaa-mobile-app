@@ -2,7 +2,11 @@ import 'dart:convert';
 
 import 'package:benaa_engine_choice/benaa_engine_choice.dart';
 import 'package:benaa_engine_pairing/benaa_engine_pairing.dart';
+import 'package:benaa_engine_path/benaa_engine_path.dart';
+import 'package:benaa_engine_recall/benaa_engine_recall.dart';
+import 'package:benaa_engine_scene/benaa_engine_scene.dart';
 import 'package:benaa_engine_slots/benaa_engine_slots.dart';
+import 'package:benaa_engine_story/benaa_engine_story.dart';
 import 'package:benaa_game_engine/benaa_game_engine.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -67,12 +71,23 @@ class LoadedActivity {
       strings[locale] ?? strings[config.locales.first]!;
 }
 
-/// Engines of this app version (docs/12 §8.2).
+/// The gap engines #26–#28 (BK-086) are not played by children: D29
+/// adds them after the pilot, with the clinical owner's approval. Until
+/// then the child app does not register them, so an activity of theirs is
+/// never offered (docs/12 §8.2) [pending D6].
+const bool gapEngineDraftsInChildApp = false;
+
+/// Engines of this app version (docs/12 §8.2): the seven families of the
+/// catalog (§5.1).
 final engineRegistryProvider = Provider<EngineRegistry>((ref) {
   final registry = EngineRegistry();
-  registerChoiceFamily(registry);
+  registerChoiceFamily(registry, gapDrafts: gapEngineDraftsInChildApp);
   registerPairingFamily(registry);
-  registerSlotsFamily(registry);
+  registerSlotsFamily(registry, gapDrafts: gapEngineDraftsInChildApp);
+  registerRecallFamily(registry);
+  registerSceneFamily(registry);
+  registerStoryFamily(registry);
+  registerPathFamily(registry);
   return registry;
 });
 

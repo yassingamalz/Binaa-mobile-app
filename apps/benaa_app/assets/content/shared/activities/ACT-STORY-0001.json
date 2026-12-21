@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-STORY-0001",
+  "version": 1,
+  "engineId": "ENG.STORY",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "LNG",
+  "targetSkills": {
+    "primary": "LNG.STO",
+    "secondary": [
+      "LNG.QST",
+      "LNG.REC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction"
+    },
+    "en": {
+      "text": "instruction"
+    }
+  },
+  "questionCount": 2,
+  "distractorCount": 2,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "pages": [
+      {
+        "picture": "face_boy_happy",
+        "text": "page_1"
+      },
+      {
+        "picture": "fruit_apple",
+        "text": "page_2"
+      },
+      {
+        "picture": "animal_dog",
+        "text": "page_3"
+      },
+      {
+        "picture": "face_boy_surprised",
+        "text": "page_4"
+      }
+    ],
+    "questions": [
+      {
+        "text": "q_bag",
+        "afterPage": 2,
+        "answerPage": 2,
+        "answer": "fruit_apple",
+        "options": [
+          "fruit_apple",
+          "fruit_banana",
+          "household_cup"
+        ]
+      },
+      {
+        "text": "q_park",
+        "afterPage": 4,
+        "answerPage": 3,
+        "answer": "animal_dog",
+        "options": [
+          "animal_dog",
+          "animal_cat",
+          "animal_cow"
+        ]
+      }
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-C3C_STORY-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "demo placeholder pending D6: first Story activity (BK-085). Fictional story; pages reuse existing pictures. Hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting [pending D6]."
+  }
+}

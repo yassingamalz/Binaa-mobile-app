@@ -492,6 +492,9 @@ class _PlayerState extends ConsumerState<_Player> {
     final boldStyle = textTheme.titleLarge!.copyWith(
       fontWeight: BenaaFonts.extraBold,
     );
+    final eastern =
+        _locale == ContentLocale.ar &&
+        ref.watch(childAccommodationsProvider).easternArabicNumerals;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -532,11 +535,7 @@ class _PlayerState extends ConsumerState<_Player> {
                         PromptBar(
                           text: applyNumerals(
                             strings.text(instruction, addressee: addressee),
-                            eastern:
-                                _locale == ContentLocale.ar &&
-                                ref
-                                    .watch(childAccommodationsProvider)
-                                    .easternArabicNumerals,
+                            eastern: eastern,
                           ),
                           onReplay: _playInstruction,
                           replayLabel: l10n.playReplayInstruction,
@@ -545,21 +544,31 @@ class _PlayerState extends ConsumerState<_Player> {
                         ),
                         SizedBox(height: m.gap * 1.6),
                         Expanded(
-                          child: a.preset.buildPlayArea(
-                            context,
-                            PlayAreaProps(
-                              trial: _runner.trial,
-                              phase: phase,
-                              hintLevel: _runner.hintLevel,
-                              wrongOptionId: _runner.wrongOptionId,
-                              content: a.content,
-                              strings: strings,
-                              addressee: addressee,
-                              onChoose: open ? _runner.choose : (_) {},
-                              targetSize: m.card,
-                              assetRoot: contentAssetRoot,
-                              onReplayPrompt: hasPrompt ? _playPrompt : null,
-                              soundOn: soundOn,
+                          // BK-094: whole-hand and repeated taps, switch
+                          // access – the same for every engine.
+                          child: MotorAccessScope(
+                            access: ref.watch(childMotorAccessProvider),
+                            child: Builder(
+                              builder: (context) => a.preset.buildPlayArea(
+                                context,
+                                PlayAreaProps(
+                                  trial: _runner.trial,
+                                  phase: phase,
+                                  hintLevel: _runner.hintLevel,
+                                  wrongOptionId: _runner.wrongOptionId,
+                                  content: a.content,
+                                  strings: strings,
+                                  addressee: addressee,
+                                  onChoose: open ? _runner.choose : (_) {},
+                                  targetSize: m.card,
+                                  assetRoot: contentAssetRoot,
+                                  easternNumerals: eastern,
+                                  onReplayPrompt: hasPrompt
+                                      ? _playPrompt
+                                      : null,
+                                  soundOn: soundOn,
+                                ),
+                              ),
                             ),
                           ),
                         ),

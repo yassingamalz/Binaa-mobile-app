@@ -5024,5 +5024,85 @@
   "dashBuilderOwnNoApprove": "أنشأته أنت؛ يوافق عليه مراجع آخر",
   "@dashBuilderOwnNoApprove": {
     "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W10 chip: the author of a builder activity cannot approve it (docs/18)"
+  },
+  "playReadyAction": "{gender, select, female{أنا جاهزة} other{أنا جاهز}}",
+  "@playReadyAction": {
+    "description": "BK-085 Recall: button the child taps after looking at the pictures (no time pressure). gender: female or other (D70). Arabic: Egyptian, Codex CLI.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "playWatchLabel": "{gender, select, female{بصي} other{بص}}",
+  "@playWatchLabel": {
+    "description": "BK-085 Recall: chip while the game shows the sequence. gender: female or other (D70). Arabic: Egyptian, Codex CLI.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "playYourTurnLabel": "دورك",
+  "@playYourTurnLabel": {
+    "description": "BK-085 Recall: chip when the child repeats the sequence. Arabic: Egyptian, Codex CLI."
+  },
+  "playShowAgain": "وريني تاني",
+  "@playShowAgain": {
+    "description": "BK-085 Recall: button that shows the sequence again. Arabic: Egyptian, Codex CLI."
+  },
+  "playNextPage": "الصفحة الجاية",
+  "@playNextPage": {
+    "description": "BK-085 Story: page button (screen-reader name). Arabic: Egyptian, Codex CLI."
+  },
+  "playPreviousPage": "الصفحة اللي فاتت",
+  "@playPreviousPage": {
+    "description": "BK-085 Story: page button (screen-reader name). Arabic: Egyptian, Codex CLI."
+  },
+  "playNotThisOne": "مش دي",
+  "@playNotThisOne": {
+    "description": "BK-086 gap draft #27: card the child taps when the picture is not the one asked for. Arabic: Egyptian, Codex CLI."
+  },
+  "playMoveUp": "فوق",
+  "@playMoveUp": {
+    "description": "BK-085 Maze: arrow button (screen-reader name). Arabic: Egyptian, Codex CLI."
+  },
+  "playMoveDown": "تحت",
+  "@playMoveDown": {
+    "description": "BK-085 Maze: arrow button (screen-reader name). Arabic: Egyptian, Codex CLI."
+  },
+  "playMoveLeft": "شمال",
+  "@playMoveLeft": {
+    "description": "BK-085 Maze: arrow button; the child's real left, never mirrored (catalog 2.8). Arabic: Egyptian, Codex CLI."
+  },
+  "playMoveRight": "يمين",
+  "@playMoveRight": {
+    "description": "BK-085 Maze: arrow button; the child's real right, never mirrored (catalog 2.8). Arabic: Egyptian, Codex CLI."
+  },
+  "playTraceStep": "{gender, select, female{ارسمي} other{ارسم}}",
+  "@playTraceStep": {
+    "description": "BK-085/BK-094 Trace with switch access: button that draws the next part of the line. gender: female or other (D70). Arabic: Egyptian, Codex CLI.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "playStartHere": "ابدأ هنا",
+  "@playStartHere": {
+    "description": "BK-085 Trace: screen-reader name of the start dot. Arabic: Egyptian, Codex CLI."
+  },
+  "playFindItem": "دور على {item}",
+  "@playFindItem": {
+    "description": "BK-085 Scene: screen-reader name of a picture to find. item: the thing's name. Arabic: Egyptian, Codex CLI.",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "playScenePicture": "الصورة",
+  "@playScenePicture": {
+    "description": "BK-085 Scene: screen-reader name of the big scene picture. Arabic: Egyptian, Codex CLI."
   }
 }

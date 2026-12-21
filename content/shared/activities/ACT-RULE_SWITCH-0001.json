@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-RULE_SWITCH-0001",
+  "version": 1,
+  "engineId": "ENG.RULE_SWITCH",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "ATT",
+  "targetSkills": {
+    "primary": "ATT.SHF",
+    "secondary": []
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction"
+    },
+    "en": {
+      "text": "instruction"
+    }
+  },
+  "questionCount": 8,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "rules": [
+      "color",
+      "shape"
+    ],
+    "binSamples": [
+      "shape_circle_blue",
+      "shape_square_orange"
+    ],
+    "switchAfter": 4,
+    "ruleLabels": {
+      "color": "rule_color",
+      "shape": "rule_shape"
+    }
+  },
+  "contentRef": {
+    "contentSetId": "CS-SHAPES-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "demo placeholder pending D6: first Rule switch (gap draft #26) activity (BK-086). Parameters, hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting [pending D6]. Gap engine #26: D29 (after the pilot, with the clinical owner's approval); draft only."
+  }
+}

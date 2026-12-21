@@ -50,7 +50,7 @@ void main() {
   test('the demo activity passes the registry checks', () {
     final registry = EngineRegistry();
     registerSlotsFamily(registry);
-    expect(registry.engineIds, [CategorySortPreset.id]);
+    expect(registry.engineIds.first, CategorySortPreset.id);
     expect(registry.resolve(_activity(), _shapes), same(preset));
     expect(preset.familyId, 'F3_SLOTS');
   });

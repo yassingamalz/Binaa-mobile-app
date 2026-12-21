@@ -1050,5 +1050,20 @@
   "dashBuilderOpenReview": "Open content review",
   "dashBuilderNoEngines": "No game is available for the builder.",
   "dashBuilderMade": "Made with the builder",
-  "dashBuilderOwnNoApprove": "You built it: another reviewer approves it"
+  "dashBuilderOwnNoApprove": "You built it: another reviewer approves it",
+  "playReadyAction": "{gender, select, female{I'm ready} other{I'm ready}}",
+  "playWatchLabel": "{gender, select, female{Watch} other{Watch}}",
+  "playYourTurnLabel": "Your turn",
+  "playShowAgain": "Show me again",
+  "playNextPage": "Next page",
+  "playPreviousPage": "Previous page",
+  "playNotThisOne": "Not this one",
+  "playMoveUp": "Up",
+  "playMoveDown": "Down",
+  "playMoveLeft": "Left",
+  "playMoveRight": "Right",
+  "playTraceStep": "{gender, select, female{Draw} other{Draw}}",
+  "playStartHere": "Start here",
+  "playFindItem": "Find: {item}",
+  "playScenePicture": "The picture"
 }

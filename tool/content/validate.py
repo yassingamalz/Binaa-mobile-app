@@ -256,49 +256,14 @@ def load_schema(name: str) -> dict:
 # Engine presets (copy of packages/engines/*/lib/src/*.dart)
 
 
-class ParamError(Exception):
-    def __init__(self, fld: str, message: str):
-        super().__init__(message)
-        self.field = fld
-        self.message = message
-
-
-def _int_param(params: dict, key: str, lo: int, hi: int) -> int:
-    v = params.get(key)
-    p = f"engineParams.{key}"
-    if not isinstance(v, int) or isinstance(v, bool):
-        raise ParamError(p, "expected an integer")
-    if v < lo:
-        raise ParamError(p, f"must be >= {lo}")
-    if v > hi:
-        raise ParamError(p, f"must be <= {hi}")
-    return v
-
-
-def _str_param(params: dict, key: str) -> str:
-    v = params.get(key)
-    if isinstance(v, str) and v.strip():
-        return v
-    raise ParamError(f"engineParams.{key}", "expected a non-empty string")
-
-
-def _str_map_param(params: dict, key: str) -> dict[str, str]:
-    v = params.get(key)
-    if v is None:
-        return {}
-    if not isinstance(v, dict):
-        raise ParamError(f"engineParams.{key}", "expected a JSON object")
-    for k, s in v.items():
-        if not isinstance(s, str):
-            raise ParamError(f"engineParams.{key}.{k}", "expected a string")
-    return v
-
-
-def _pool(items: list[dict], item_tags: dict[str, str], key: str) -> list[dict]:
-    return [
-        i for i in items
-        if all(i["tags"].get(k) == v for k, v in item_tags.items()) and key in i["tags"]
-    ]
+from rules_base import (  # noqa: E402,F401  (re-exported for the tests)
+    Engine,
+    ParamError,
+    _int_param,
+    _pool,
+    _str_map_param,
+    _str_param,
+)
 
 
 EMOTION_TASK_MODES = ("word_to_face",)
@@ -460,19 +425,6 @@ def _category_sort(params: dict, items: list[dict], item_tags: dict) -> list[str
     return ["bins", "sortBy", "binLabels", "binSamples"]
 
 
-@dataclass(frozen=True)
-class Engine:
-    dart_file: str
-    eligible_skills: frozenset[str]
-    check: Callable[[dict, list[dict], dict], list[str]]
-    # engineParams whose values are text keys of the locale texts.
-    text_key_maps: tuple[str, ...] = ()
-    # engineParams key whose value must divide questionCount (one trial per unit).
-    trials_per: str | None = None
-    # Text keys the engine derives from engineParams: (field, key) pairs.
-    derived_text_keys: Callable[[dict], list[tuple[str, str]]] | None = None
-
-
 ENGINES: dict[str, Engine] = {
     "ENG.ODD_ONE_OUT": Engine(
         "packages/engines/choice/lib/src/odd_one_out.dart",
@@ -508,6 +460,20 @@ ENGINES: dict[str, Engine] = {
         derived_text_keys=_emotion_word_keys,
     ),
 }
+
+# Families added in Wave C (BK-084, BK-085, BK-086): one rules module per
+# track, merged here. A module never redefines an engine of another one.
+import rules_choice_pairing  # noqa: E402
+import rules_path  # noqa: E402
+import rules_scene_story  # noqa: E402
+import rules_slots_recall  # noqa: E402
+
+RULE_MODULES = (rules_choice_pairing, rules_slots_recall, rules_scene_story, rules_path)
+for _module in RULE_MODULES:
+    for _engine_id, _engine in _module.ENGINES.items():
+        if _engine_id in ENGINES:
+            raise RuntimeError(f"{_engine_id} defined twice ({_module.__name__})")
+        ENGINES[_engine_id] = _engine
 
 
 # --------------------------------------------------------------------------
@@ -766,6 +732,12 @@ class Validator:
                 rep.error(r, "engineId", f"unknown engine {engine_id} (docs/04 §4)")
         elif ts["primary"] not in engine.eligible_skills:
             rep.error(r, "targetSkills.primary", f'{ts["primary"]} is not eligible for {engine_id}')
+        if engine is not None and engine.draft_only and (a.get("review") or {}).get("status") != "draft":
+            rep.error(
+                r, "review.status",
+                f"{engine_id} is a gap engine (D29: after the pilot, with clinical-owner approval): "
+                "only \"draft\" is allowed until the clinical owner approves it [pending D6]",
+            )
 
         review = a.get("review") or {}
         if review.get("status") in ("approved", "published") and not (review.get("approvedBy") and review.get("date")):
@@ -789,6 +761,11 @@ class Validator:
                 unit = a["engineParams"].get(engine.trials_per) if engine.trials_per else None
                 if isinstance(unit, int) and unit > 0 and a["questionCount"] % unit != 0:
                     rep.error(r, "questionCount", f"one trial is one unit: expected a multiple of {engine.trials_per} ({unit})")
+                if engine.item_refs is not None:
+                    ids = {i["itemId"] for i in items}
+                    for p, item_id in engine.item_refs(a["engineParams"]):
+                        if item_id not in ids:
+                            rep.error(r, p, f'no item "{item_id}" in {set_id}')
                 for key in a["engineParams"]:
                     if key not in known:
                         rep.warning(r, f"engineParams.{key}", f"not read by {engine_id}")

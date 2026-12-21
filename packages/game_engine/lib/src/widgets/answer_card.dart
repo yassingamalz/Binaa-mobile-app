@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'motor_access.dart';
+
 /// How an answer card looks (references C05_01, C05_01b).
 enum AnswerCardState {
   /// White card, open for a tap.
@@ -224,6 +226,20 @@ class _AnswerCardState extends State<AnswerCard> with TickerProviderStateMixin {
     };
     final enabled = widget.onTap != null && state != AnswerCardState.hidden;
 
+    // Switch access (BK-094): the highlight reaches every open card.
+    return ScanTarget(
+      onActivate: enabled ? widget.onTap : null,
+      borderRadius: BorderRadius.circular(radius),
+      child: _semantics(enabled, state, opacity, card),
+    );
+  }
+
+  Widget _semantics(
+    bool enabled,
+    AnswerCardState state,
+    double opacity,
+    Widget card,
+  ) {
     return Semantics(
       button: enabled,
       enabled: enabled,
