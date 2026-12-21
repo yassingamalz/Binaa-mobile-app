@@ -342,12 +342,24 @@ def _emotion_word_keys(params: dict) -> list[tuple[str, str]]:
 
 def _odd_one_out(params: dict, items: list[dict], item_tags: dict) -> list[str]:
     """odd_one_out.dart OddOneOutPreset.params + validate."""
-    _int_param(params, "itemsPerTrial", 3, 6)
+    per_trial = _int_param(params, "itemsPerTrial", 3, 6)
     basis = _str_param(params, "basis")
+    members = params.get("members", "same")
+    if members not in ("same", "distinct"):
+        raise ParamError("engineParams.members", 'expected "same" or "distinct"')
     pool = _pool(items, item_tags, basis)
     if len({i["tags"][basis] for i in pool}) < 2:
         raise ParamError("contentRef", f'needs items with at least two values of tag "{basis}"')
-    return ["itemsPerTrial", "basis"]
+    if members == "distinct":
+        counts: dict[str, int] = {}
+        for i in pool:
+            counts[i["tags"][basis]] = counts.get(i["tags"][basis], 0) + 1
+        if not any(c >= per_trial - 1 for c in counts.values()):
+            raise ParamError(
+                "contentRef",
+                f'members "distinct" needs a value of tag "{basis}" with at least {per_trial - 1} items',
+            )
+    return ["itemsPerTrial", "basis", "members"]
 
 
 def _match_identical(params: dict, items: list[dict], item_tags: dict) -> list[str]:

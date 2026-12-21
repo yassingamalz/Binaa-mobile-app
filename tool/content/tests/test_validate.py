@@ -69,10 +69,10 @@ class Fixture(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp(prefix="bk053-")
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
-        # Pictures are most of the 11 MB: keep one (cat.png) for the image tests.
+        # Pictures are most of the 11 MB: keep one (cat.webp) for the image tests.
         def skip_images(d, names):
             if os.path.basename(os.path.dirname(d)) == "images" or os.path.basename(d) == "images":
-                return [n for n in names if n.endswith(v.IMAGE_KINDS) and n != "cat.png"]
+                return [n for n in names if n.endswith(v.IMAGE_KINDS) and n != "cat.webp"]
             return []
         shutil.copytree(os.path.join(REPO, "content"), os.path.join(self.root, "content"), ignore=skip_images)
         shutil.copytree(os.path.join(REPO, v.APP_COPY), os.path.join(self.root, v.APP_COPY), ignore=skip_images)
@@ -254,6 +254,18 @@ class EngineParams(Fixture):
         self.edit(f"shared/activities/{ODD}.json", lambda a: a["contentRef"].update(itemTags={"shape": "circle"}))
         self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "contentRef", 'two values of tag "shape"'))
 
+    def test_odd_members_value(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a["engineParams"].update(members="mixed"))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineParams.members", '"same" or "distinct"'))
+
+    def test_odd_distinct_members_need_enough_items(self):
+        # BK-116: every name is unique, so no value has the three member items.
+        self.edit("shared/activities/ACT-ODD_OBJECT-0001.json", lambda a: a["engineParams"].update(basis="name"))
+        self.assertOnlyErrors(
+            run(self.root),
+            ("ACT-ODD_OBJECT-0001.json", "contentRef", 'members "distinct" needs a value of tag "name" with at least 3 items'),
+        )
+
     def test_bin_without_items(self):
         self.edit(f"shared/activities/{SORT}.json", lambda a: a["engineParams"].update(bins=["blue", "red"], binLabels={}))
         self.assertOnlyErrors(run(self.root), (f"{SORT}.json", "engineParams.bins[1]", 'no item has color "red"'))
@@ -322,7 +334,7 @@ class Files(Fixture):
 
     def test_existing_image_passes(self):
         def to_image(s):
-            s["items"][0]["visual"] = {"kind": "image", "image": "shared/images/animals/cat.png"}
+            s["items"][0]["visual"] = {"kind": "image", "image": "shared/images/animals/cat.webp"}
         self.edit(f"shared/content-sets/{SET}.json", to_image)
         self.assertEqual([str(f) for f in run(self.root).errors], [])
 
