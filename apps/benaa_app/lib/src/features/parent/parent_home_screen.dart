@@ -16,6 +16,7 @@ import '../../common/gradient_button.dart';
 import '../../data/sync_status_card.dart';
 import '../auth/auth_models.dart';
 import '../common/adult_widgets.dart';
+import '../notifications/notifications_providers.dart';
 import 'parent_providers.dart';
 import 'parent_widgets.dart';
 
@@ -27,6 +28,7 @@ class ParentHomeScreen extends ConsumerWidget {
     required this.onOpenProgress,
     required this.onOpenNotes,
     required this.onOpenSettings,
+    this.onOpenNotifications,
     this.onOpenChildComfort,
     required this.onConsent,
   });
@@ -36,6 +38,9 @@ class ParentHomeScreen extends ConsumerWidget {
   final VoidCallback onOpenProgress;
   final VoidCallback onOpenNotes;
   final VoidCallback onOpenSettings;
+
+  /// A08 notifications (BK-087); no tile when null.
+  final VoidCallback? onOpenNotifications;
 
   /// P05 – comfort settings of the selected child (BK-066).
   final VoidCallback? onOpenChildComfort;
@@ -107,6 +112,18 @@ class ParentHomeScreen extends ConsumerWidget {
               onTap: open,
             ),
         ],
+        if (onOpenNotifications case final open?)
+          ParentNavTile(
+            key: const Key('parentNavNotifications'),
+            icon: Icons.notifications_none_rounded,
+            title: l10n.parentNotifTile,
+            hint: switch (ref.watch(guardianNotificationsProvider)) {
+              AsyncData(:final value) when value.any((n) => !n.read) =>
+                l10n.parentNotifUnread(value.where((n) => !n.read).length),
+              _ => l10n.parentNotifTileHint,
+            },
+            onTap: open,
+          ),
         ParentNavTile(
           key: const Key('parentNavSettings'),
           icon: Icons.settings_rounded,

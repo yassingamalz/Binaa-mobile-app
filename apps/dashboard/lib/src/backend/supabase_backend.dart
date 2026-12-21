@@ -11,17 +11,20 @@
 /// D7. The SQL behind it is covered by backend/supabase/tests/sql/20–22.
 library;
 
+import 'dart:convert';
+
 import 'package:benaa_core_models/benaa_core_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'backend.dart';
 import 'models.dart';
 
+part 'supabase_reports.dart';
 part 'supabase_results.dart';
 part 'supabase_specialist.dart';
 
 class SupabaseDashboardBackend
-    with _SupabaseSpecialist, _SupabaseResults
+    with _SupabaseSpecialist, _SupabaseResults, _SupabaseReports
     implements DashboardBackend {
   SupabaseDashboardBackend(this._client, {this.passwordResetRedirect});
 
@@ -50,6 +53,7 @@ class SupabaseDashboardBackend
     return id;
   }
 
+  @override
   String get _center {
     final user = _user;
     if (user == null) {
@@ -84,7 +88,7 @@ class SupabaseDashboardBackend
   }
 
   static BackendErrorKind _kindOf(String? code) => switch (code) {
-    '42501' => BackendErrorKind.notAllowed,
+    '42501' || '55000' => BackendErrorKind.notAllowed,
     'BNI01' => BackendErrorKind.invitationNotFound,
     'BNI02' => BackendErrorKind.invitationUsed,
     'BNI03' => BackendErrorKind.invitationExpired,

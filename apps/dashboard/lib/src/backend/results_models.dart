@@ -185,6 +185,7 @@ class ResultSession {
     required this.correctAssisted,
     this.freePractice = false,
     this.completed,
+    this.adultAssisted = 0,
   });
 
   final String id;
@@ -198,6 +199,12 @@ class ResultSession {
   final int trials;
   final int correctIndependent;
   final int correctAssisted;
+
+  /// Correct answers an adult helped with (S02 center sessions,
+  /// `adultAssisted`, BK-078); counted in [correctAssisted].
+  final int adultAssisted;
+
+  bool get centerSession => context == PlayContext.centerSession;
 }
 
 /// One trial of a session (FR-MON-04): outcome, attempts, hints, response
@@ -212,6 +219,7 @@ class TrialDetail {
     this.responseMs,
     this.independent = false,
     this.assisted = false,
+    this.adultAssisted = false,
     this.errorType,
   });
 
@@ -222,6 +230,9 @@ class TrialDetail {
   final int? responseMs;
   final bool independent;
   final bool assisted;
+
+  /// An adult helped (S02 center session, BK-078); also [assisted].
+  final bool adultAssisted;
   final String? errorType;
 }
 

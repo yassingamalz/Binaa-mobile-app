@@ -4041,5 +4041,633 @@
   "childDetailsLabel": "تفاصيل النشاط",
   "@childDetailsLabel": {
     "description": "C04: screen-reader label of the activity details screen."
+  },
+  "dashReportAction": "تقرير قابل للطباعة",
+  "@dashReportAction": {
+    "description": "Wave C1 dashboard (BK-088 reports): W07 button"
+  },
+  "dashReportTitle": "تقرير متابعة التدريب",
+  "@dashReportTitle": {
+    "description": "Wave C1 dashboard (BK-088 reports): title"
+  },
+  "dashReportChildLine": "الطفل: {name}",
+  "@dashReportChildLine": {
+    "description": "Wave C1 dashboard (BK-088 reports): child line",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dashReportPeriodLine": "الفترة: من {from} إلى {to}",
+  "@dashReportPeriodLine": {
+    "description": "Wave C1 dashboard (BK-088 reports): period",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "dashReportGeneratedLine": "أُعِدّ في {date} بواسطة {author}",
+  "@dashReportGeneratedLine": {
+    "description": "Wave C1 dashboard (BK-088 reports): generated date and author",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "dashReportPrint": "طباعة أو حفظ كملف PDF",
+  "@dashReportPrint": {
+    "description": "Wave C1 dashboard (BK-088 reports): print button"
+  },
+  "dashReportPrintUnavailable": "الطباعة متاحة في لوحة التحكم على الويب. افتح هذه الصفحة في متصفح.",
+  "@dashReportPrintUnavailable": {
+    "description": "Wave C1 dashboard (BK-088 reports): print not available here"
+  },
+  "dashReportSkills": "التدريب حسب المهارة",
+  "@dashReportSkills": {
+    "description": "Wave C1 dashboard (BK-088 reports): section"
+  },
+  "dashReportGoals": "أهداف الخطة",
+  "@dashReportGoals": {
+    "description": "Wave C1 dashboard (BK-088 reports): section"
+  },
+  "dashReportRecommendations": "التوصيات التي تمت مشاركتها مع الأسرة",
+  "@dashReportRecommendations": {
+    "description": "Wave C1 dashboard (BK-088 reports): section"
+  },
+  "dashReportNoRecommendations": "لم تتم مشاركة أي توصيات مع الأسرة بعد.",
+  "@dashReportNoRecommendations": {
+    "description": "Wave C1 dashboard (BK-088 reports): empty"
+  },
+  "dashReportNoOverall": "لا يوجد ملخص واحد لجميع المهارات. تُعرض كل مهارة على حدة، مع فصل الإجابات الصحيحة دون مساعدة عن الإجابات الصحيحة بمساعدة.",
+  "@dashReportNoOverall": {
+    "description": "Wave C1 dashboard (BK-088 reports): FR-RA-04 note"
+  },
+  "dashReportFooter": "مركز بناء · تقرير تدريب · ليس تشخيصًا وليس نتيجة اختبار",
+  "@dashReportFooter": {
+    "description": "Wave C1 dashboard (BK-088 reports): footer"
+  },
+  "dashReportOpenedPrint": "فُتح التقرير في علامة تبويب جديدة للطباعة.",
+  "@dashReportOpenedPrint": {
+    "description": "Wave C1 dashboard (BK-088 reports): snackbar"
+  },
+  "dashMenuReports": "التقارير",
+  "@dashMenuReports": {
+    "description": "Wave C1 dashboard (BK-088 reports): rail entry (admin)"
+  },
+  "dashReportsTitle": "التقارير والبيانات",
+  "@dashReportsTitle": {
+    "description": "Wave C1 dashboard (BK-088 reports): admin page title"
+  },
+  "dashTabUsage": "الاستخدام",
+  "@dashTabUsage": {
+    "description": "Wave C1 dashboard (BK-088 reports): tab"
+  },
+  "dashTabAudit": "سجل المراجعة",
+  "@dashTabAudit": {
+    "description": "Wave C1 dashboard (BK-088 reports): tab"
+  },
+  "dashTabData": "الحفظ والتصدير",
+  "@dashTabData": {
+    "description": "Wave C1 dashboard (BK-088 reports): tab"
+  },
+  "dashLastDays": "آخر {days} يومًا",
+  "@dashLastDays": {
+    "description": "Wave C1 dashboard (BK-088 reports): period option",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "dashUsageNotice": "أرقام استخدام المركز فقط. لا يتضمن هذا التقرير بيانات أداء الأطفال أو ملاحظات المتابعة.",
+  "@dashUsageNotice": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): notice"
+  },
+  "dashUsageChildren": "الأطفال",
+  "@dashUsageChildren": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): section"
+  },
+  "dashUsageActive": "نشط",
+  "@dashUsageActive": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageDeactivated": "موقوف",
+  "@dashUsageDeactivated": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageDeletionPending": "طُلب الحذف",
+  "@dashUsageDeletionPending": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageWithPlan": "لديهم خطة نشطة",
+  "@dashUsageWithPlan": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsagePlayed": "تدرّبوا خلال الفترة",
+  "@dashUsagePlayed": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageAssignments": "الأنشطة المعيّنة",
+  "@dashUsageAssignments": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): section"
+  },
+  "dashUsageActiveHome": "نشطة في المنزل",
+  "@dashUsageActiveHome": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageActiveCenter": "نشطة في المركز",
+  "@dashUsageActiveCenter": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsagePaused": "متوقفة مؤقتًا",
+  "@dashUsagePaused": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageCreated": "أُضيفت خلال الفترة",
+  "@dashUsageCreated": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageSessions": "جلسات التدريب خلال الفترة",
+  "@dashUsageSessions": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): section"
+  },
+  "dashUsageDevices": "الأجهزة والمزامنة",
+  "@dashUsageDevices": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): section"
+  },
+  "dashUsageDevicesActive": "الأجهزة المسجلة",
+  "@dashUsageDevicesActive": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageDevicesHome": "هواتف وأجهزة الأسر اللوحية",
+  "@dashUsageDevicesHome": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageDevicesCenter": "أجهزة المركز اللوحية",
+  "@dashUsageDevicesCenter": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageNotSynced": "لم تتم مزامنتها منذ أكثر من {hours} ساعة",
+  "@dashUsageNotSynced": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure",
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "dashUsagePending": "لديها بيانات بانتظار المزامنة",
+  "@dashUsagePending": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageRejected": "عمليات رفع رفضها الخادم",
+  "@dashUsageRejected": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
+  },
+  "dashUsageStaff": "الحسابات النشطة",
+  "@dashUsageStaff": {
+    "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): section"
+  },
+  "dashAuditHelp": "من قام بماذا ومتى. لا يمكن تعديل السجلات، وهي تحتوي على رموز فقط، وليس على نصوص ملاحظات المتابعة.",
+  "@dashAuditHelp": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): help"
+  },
+  "dashAuditFilter": "عرض",
+  "@dashAuditFilter": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter label"
+  },
+  "dashAuditAll": "كل الإجراءات",
+  "@dashAuditAll": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditSignIn": "تسجيلات الدخول",
+  "@dashAuditSignIn": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditClinicalRead": "اطلاع الإدارة على بيانات المتابعة",
+  "@dashAuditClinicalRead": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditProfileOpened": "فتح ملفات الأطفال",
+  "@dashAuditProfileOpened": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditAccounts": "الحسابات والأدوار",
+  "@dashAuditAccounts": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditInvitations": "الدعوات",
+  "@dashAuditInvitations": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditChildren": "سجلات الأطفال",
+  "@dashAuditChildren": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditGuardians": "ربط أولياء الأمور والأخصائيين",
+  "@dashAuditGuardians": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditConsent": "الموافقة",
+  "@dashAuditConsent": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditPlans": "الخطط والأهداف",
+  "@dashAuditPlans": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditAssignments": "الأنشطة المعيّنة",
+  "@dashAuditAssignments": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditReleases": "ما تمت مشاركته مع الأسر",
+  "@dashAuditReleases": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditContent": "مراجعة المحتوى",
+  "@dashAuditContent": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditSettings": "الإعدادات",
+  "@dashAuditSettings": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditData": "تصدير البيانات وحذفها",
+  "@dashAuditData": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditRetention": "مهمة الحفظ",
+  "@dashAuditRetention": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
+  },
+  "dashAuditColTime": "الوقت",
+  "@dashAuditColTime": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column"
+  },
+  "dashAuditColActor": "من",
+  "@dashAuditColActor": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column"
+  },
+  "dashAuditColAction": "الإجراء",
+  "@dashAuditColAction": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column"
+  },
+  "dashAuditColChild": "الطفل",
+  "@dashAuditColChild": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column"
+  },
+  "dashAuditColPurpose": "الغرض",
+  "@dashAuditColPurpose": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column"
+  },
+  "dashAuditColClient": "المصدر",
+  "@dashAuditColClient": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column"
+  },
+  "dashAuditSystem": "النظام",
+  "@dashAuditSystem": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): actor of a job"
+  },
+  "dashAuditClientApp": "التطبيق",
+  "@dashAuditClientApp": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): client"
+  },
+  "dashAuditClientDashboard": "لوحة التحكم",
+  "@dashAuditClientDashboard": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): client"
+  },
+  "dashAuditClientServer": "الخادم",
+  "@dashAuditClientServer": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): client"
+  },
+  "dashAuditEmpty": "لا توجد سجلات لهذا الاختيار.",
+  "@dashAuditEmpty": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): empty"
+  },
+  "dashAuditLoadMore": "عرض السجلات الأقدم",
+  "@dashAuditLoadMore": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): paging"
+  },
+  "dashAuditChildRemoved": "طفل مجهول الهوية",
+  "@dashAuditChildRemoved": {
+    "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): child no longer named"
+  },
+  "dashRetentionTitle": "مدد حفظ البيانات",
+  "@dashRetentionTitle": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): section"
+  },
+  "dashRetentionPending": "هذه المدد مقترحة إلى أن تكتمل المراجعة القانونية لحماية البيانات (القرار D7). حتى ذلك الحين، لا يُحذف أي شيء؛ تقتصر المهمة على العد.",
+  "@dashRetentionPending": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): pending notice"
+  },
+  "dashRetentionResults": "بيانات التدريب بعد إيقاف الطفل",
+  "@dashRetentionResults": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type"
+  },
+  "dashRetentionClinical": "الخطط وملاحظات المتابعة بعد إيقاف الطفل",
+  "@dashRetentionClinical": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type"
+  },
+  "dashRetentionAudit": "سجل المراجعة",
+  "@dashRetentionAudit": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type"
+  },
+  "dashRetentionExports": "ملفات التصدير",
+  "@dashRetentionExports": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type"
+  },
+  "dashRetentionInvitations": "البريد الإلكتروني للدعوات المستخدمة أو المنتهية",
+  "@dashRetentionInvitations": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type"
+  },
+  "dashRetentionNotifications": "إشعارات أولياء الأمور",
+  "@dashRetentionNotifications": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type"
+  },
+  "dashRetentionDays": "الأيام",
+  "@dashRetentionDays": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): field label"
+  },
+  "dashRetentionProposal": "المقترح: {days} يومًا",
+  "@dashRetentionProposal": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): default hint",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRetentionCenterValue": "يحددها المركز",
+  "@dashRetentionCenterValue": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): chip"
+  },
+  "dashRetentionSave": "حفظ المدد",
+  "@dashRetentionSave": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button"
+  },
+  "dashRetentionSaved": "تم حفظ المدد",
+  "@dashRetentionSaved": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): snackbar"
+  },
+  "dashRetentionInvalid": "أدخل عددًا صحيحًا من الأيام بين 1 و3650.",
+  "@dashRetentionInvalid": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): validation"
+  },
+  "dashRetentionRunTitle": "تشغيل تجريبي",
+  "@dashRetentionRunTitle": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): section"
+  },
+  "dashRetentionRunHelp": "يحسب ما ستعالجه مهمة الحفظ اليوم. لا يغيّر التشغيل التجريبي شيئًا، ويُسجَّل في سجل المراجعة.",
+  "@dashRetentionRunHelp": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): help"
+  },
+  "dashRetentionRunAction": "تشغيل تجريبي",
+  "@dashRetentionRunAction": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button"
+  },
+  "dashRetentionRunDone": "تشغيل تجريبي بتاريخ {date}: لم يُحذف أي شيء.",
+  "@dashRetentionRunDone": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): result line",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRetentionCandidates": "تجاوزت مدة الحفظ",
+  "@dashRetentionCandidates": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): column"
+  },
+  "dashRetentionDeletionOff": "الحذف متوقف حتى القرار D7",
+  "@dashRetentionDeletionOff": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): chip"
+  },
+  "dashExportTitle": "تصدير البيانات عند الطلب",
+  "@dashExportTitle": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): section"
+  },
+  "dashExportHelp": "يصدّر كل البيانات المحفوظة عن طفل واحد في ملف JSON، بناءً على طلب الأسرة. تُسجَّل كل عملية تصدير في سجل المراجعة.",
+  "@dashExportHelp": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): help"
+  },
+  "dashExportChild": "الطفل",
+  "@dashExportChild": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): field"
+  },
+  "dashExportAction": "تصدير البيانات",
+  "@dashExportAction": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button"
+  },
+  "dashExportReady": "التصدير جاهز. تنتهي صلاحية الملف في {date}.",
+  "@dashExportReady": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): result",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dashExportDownload": "تنزيل JSON",
+  "@dashExportDownload": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button"
+  },
+  "dashExportCopy": "نسخ JSON",
+  "@dashExportCopy": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button"
+  },
+  "dashExportCopied": "تم النسخ",
+  "@dashExportCopied": {
+    "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): snackbar"
+  },
+  "parentNotifTile": "الإشعارات",
+  "@parentNotifTile": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): P01 tile"
+  },
+  "parentNotifTileHint": "أخبار من المركز عن التدريب في المنزل",
+  "@parentNotifTileHint": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): P01 tile hint"
+  },
+  "parentNotifTitle": "الإشعارات",
+  "@parentNotifTitle": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): A08 title"
+  },
+  "parentNotifUnread": "{count, plural, =0{لا توجد إشعارات جديدة} =1{إشعار جديد واحد} =2{إشعاران جديدان} few{{count} إشعارات جديدة} many{{count} إشعارًا جديدًا} other{{count} إشعار جديد}}",
+  "@parentNotifUnread": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): unread count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "parentNotifHomeActivity": "تمت إضافة نشاط منزلي جديد إلى الخطة.",
+  "@parentNotifHomeActivity": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): kind text (no names, FR-NT-03)"
+  },
+  "parentNotifPlanChanged": "حدّث الأخصائي الخطة المنزلية.",
+  "@parentNotifPlanChanged": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): kind text"
+  },
+  "parentNotifNoteShared": "شارك الأخصائي ملاحظة أو نصيحة جديدة.",
+  "@parentNotifNoteShared": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): kind text"
+  },
+  "parentNotifProgressShared": "شارك الأخصائي ملخصًا عن المتابعة.",
+  "@parentNotifProgressShared": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): kind text"
+  },
+  "parentNotifNew": "جديد",
+  "@parentNotifNew": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): unread badge"
+  },
+  "parentNotifEmpty": "لا توجد إشعارات بعد. ستظهر هنا أخبار المركز.",
+  "@parentNotifEmpty": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): empty"
+  },
+  "parentNotifMarkAllRead": "تحديد الكل كمقروء",
+  "@parentNotifMarkAllRead": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): button"
+  },
+  "parentNotifSettings": "إعدادات الإشعارات",
+  "@parentNotifSettings": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): settings section"
+  },
+  "parentNotifPrefsTitle": "ما الذي تريد معرفة أخباره؟",
+  "@parentNotifPrefsTitle": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): preferences"
+  },
+  "parentNotifPrefHome": "أنشطة منزلية جديدة",
+  "@parentNotifPrefHome": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): preference"
+  },
+  "parentNotifPrefPlan": "تغييرات في الخطة",
+  "@parentNotifPrefPlan": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): preference"
+  },
+  "parentNotifPrefNotes": "ملاحظات ونصائح",
+  "@parentNotifPrefNotes": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): preference"
+  },
+  "parentNotifPrefProgress": "ملخصات المتابعة",
+  "@parentNotifPrefProgress": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): preference"
+  },
+  "parentNotifPushTitle": "تنبيهات الهاتف",
+  "@parentNotifPushTitle": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): push section"
+  },
+  "parentNotifPush": "نبّهني أيضًا على هذا الهاتف",
+  "@parentNotifPush": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): push switch"
+  },
+  "parentNotifPushPending": "تنبيهات الهاتف غير متاحة بعد. ستجد كل شيء هنا في التطبيق.",
+  "@parentNotifPushPending": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): push pending D30/D7"
+  },
+  "parentNotifQuietTitle": "ساعات الهدوء",
+  "@parentNotifQuietTitle": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): quiet hours section"
+  },
+  "parentNotifQuiet": "لا تنبيهات على الهاتف خلال ساعات الهدوء",
+  "@parentNotifQuiet": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): quiet switch"
+  },
+  "parentNotifQuietFrom": "من {time}",
+  "@parentNotifQuietFrom": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): quiet start",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentNotifQuietTo": "إلى {time}",
+  "@parentNotifQuietTo": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): quiet end",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentNotifQuietSame": "يجب أن يختلف وقت البداية عن وقت النهاية.",
+  "@parentNotifQuietSame": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): validation"
+  },
+  "parentNotifSaved": "تم الحفظ",
+  "@parentNotifSaved": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): snackbar"
+  },
+  "parentPushPreview": "هناك أخبار جديدة من المركز. افتح بناء لرؤيتها.",
+  "@parentPushPreview": {
+    "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): generic push preview, never names or results (FR-NT-03)"
+  },
+  "parentExportAction": "حفظ ملخص أو مشاركته",
+  "@parentExportAction": {
+    "description": "Wave C1 parent area (BK-088 FR-RP-03 parent export): P03 button"
+  },
+  "parentExportTitle": "ملخص للحفظ أو المشاركة",
+  "@parentExportTitle": {
+    "description": "Wave C1 parent area (BK-088 FR-RP-03 parent export): title"
+  },
+  "parentExportHelp": "يحتوي فقط على ما شاركه الأخصائي معك.",
+  "@parentExportHelp": {
+    "description": "Wave C1 parent area (BK-088 FR-RP-03 parent export): help"
+  },
+  "parentExportHeading": "ملخص عن {name}",
+  "@parentExportHeading": {
+    "description": "Wave C1 parent area (BK-088 FR-RP-03 parent export): heading",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parentExportMade": "أُعِدّ في {date}",
+  "@parentExportMade": {
+    "description": "Wave C1 parent area (BK-088 FR-RP-03 parent export): date line",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "parentExportCopy": "نسخ النص",
+  "@parentExportCopy": {
+    "description": "Wave C1 parent area (BK-088 FR-RP-03 parent export): button"
+  },
+  "parentExportCopied": "تم النسخ. يمكنك لصقه في رسالة أو ملاحظة.",
+  "@parentExportCopied": {
+    "description": "Wave C1 parent area (BK-088 FR-RP-03 parent export): snackbar"
+  },
+  "parentExportEmpty": "لم تتم مشاركة أي شيء معك بعد.",
+  "@parentExportEmpty": {
+    "description": "Wave C1 parent area (BK-088 FR-RP-03 parent export): empty"
+  },
+  "dashTagCenterSession": "جلسة في المركز",
+  "@dashTagCenterSession": {
+    "description": "W07 tag on a session played with the specialist at the center (context center_session, BK-078)"
+  },
+  "dashHelpAdult": "بمساعدة شخص بالغ",
+  "@dashHelpAdult": {
+    "description": "W07 trial help cell: the adult at the center helped with this answer (adultAssisted, BK-078)"
+  },
+  "dashSessionAdultHelped": "بمساعدة شخص بالغ: {count}",
+  "@dashSessionAdultHelped": {
+    "description": "W07 session line: number of answers the adult helped with in a center session",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }
