@@ -1376,7 +1376,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D1, D7
 
 ### BK-115 – Content validator: budgets, TTS flag, manifests, version bump
-- Phase: P3 · Batch: 2026-12-21 G3 block · Status: Done (PR #20, 2026-12-21) – budget value [Assumption – pending D79]
+- Phase: P3 · Batch: 2026-12-21 G3 block · Status: Done (PR #20, 2026-12-21; budget 2 MiB decided in D79 on 2026-12-22)
 - Visual: no
 - Labels: phase:3, type:feature, area:engine, scope:mvp
 - Story: As a content author, I want the validator to also check asset budgets, TTS use, manifests and version bumps, so that published content meets NFR-PERF-05, NFR-CONT-04 and docs/17 §9.1.
@@ -1386,7 +1386,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] TTS audio only with review.status = draft, once the audio manifest has the flag
   - [x] Manifest complete (origin, licence, aiGenerated, audioOrigin, sha256 matches)
   - [x] version incremented when an activity or content set changed compared with main
-- Progress (2026-12-21, PR #20): `content/manifest.json` (61 files; `tool/content/manifest.py` fills bytes, sha256 and picture size, keeps origin, licence, aiGenerated, audioOrigin; pictures Codex CLI AR-028 – AR-034, the 9 instruction mp3 Gemini TTS, D64). Validator: manifest complete and true, TTS only in draft, budget per activity (largest today 1,001,002 bytes: the eight activities with all 36 CS-OBJECTS-01 pictures; limit 2 MiB [Assumption – pending D79]), version bump with `--base` (CI: `origin/<base>` on pull requests, `HEAD~1` on main). 161 validator tests.
+- Progress (2026-12-21, PR #20): `content/manifest.json` (61 files; `tool/content/manifest.py` fills bytes, sha256 and picture size, keeps origin, licence, aiGenerated, audioOrigin; pictures Codex CLI AR-028 – AR-034, the 9 instruction mp3 Gemini TTS, D64). Validator: manifest complete and true, TTS only in draft, budget per activity (largest today 1,001,002 bytes: the eight activities with all 36 CS-OBJECTS-01 pictures; limit 2 MiB, D79), version bump with `--base` (CI: `origin/<base>` on pull requests, `HEAD~1` on main). 161 validator tests.
 - Depends on: BK-053, BK-061, D18
 
 ### BK-116 – Odd one out with different members of a kind (real objects)

@@ -1,5 +1,8 @@
 # Changelog
 
+## D79 decided (2026-12-22)
+- Budget per activity 2 MiB, user answer "2 MB (Recommended)"; the assumption markers in the validator, its README and BK-115 removed.
+
 ## Gate G3: publish pipeline, validator checks, engine contract suite (2026-12-21, PR #20 from binaa/bk-060-115-052-g3)
 - Block chosen by the user (interactive question, D65): "Chiudere G3 (Recommended)". Built on wave C3 (PR #19).
 - BK-060: bundle format `tool/content/BUNDLE_FORMAT.md`; `tool/content/publish.py` (validator first; refuses non-approved and TTS); migration `20261222100001_publish_bundle.sql` – activity IDs of the repository accepted, `import_content_bundle` (inserts `in_review`, immutable versions), `review_content_set`, approved content set versions frozen; SQL test 96. G3: the fictional ACT-ODD_OBJECT-0901 for ENG.ODD_ONE_OUT is validated, published, imported, approved, published and played from its bundle with no `.dart` change. Storage upload and the taxonomy in the database: new BK-120 (D7).
