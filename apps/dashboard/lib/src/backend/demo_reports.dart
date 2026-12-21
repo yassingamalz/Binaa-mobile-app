@@ -93,7 +93,9 @@ mixin _DemoReports on _DemoResults {
       childrenDeactivated: children
           .where((c) => c.status == ChildStatus.deactivated)
           .length,
-      childrenDeletionPending: children.where((c) => c.deletionRequested).length,
+      childrenDeletionPending: children
+          .where((c) => c.deletionRequested)
+          .length,
       childrenWithActivePlan: active
           .where((c) => c.planStatus == PlanStatus.active)
           .length,
@@ -110,14 +112,15 @@ mixin _DemoReports on _DemoResults {
           .length,
       assignmentsCreatedInPeriod: _planAssignments
           .where(
-            (a) => a.history.any(
-              (h) => h.change == 'created' && inPeriod(h.at),
-            ),
+            (a) =>
+                a.history.any((h) => h.change == 'created' && inPeriod(h.at)),
           )
           .length,
       sessionsHome:
           _sessions
-              .where((s) => s.context == PlayContext.home && inPeriod(s.startedAt))
+              .where(
+                (s) => s.context == PlayContext.home && inPeriod(s.startedAt),
+              )
               .length +
           _homeSessions.where((h) => inPeriod(h.at)).length,
       sessionsCenter: _sessions
@@ -176,7 +179,9 @@ mixin _DemoReports on _DemoResults {
               : [for (final r in _rolesOf(actor.id)) r.name],
           targetId: e.targetId,
           childId: e.childId,
-          childName: e.childId == null ? null : _childMap[e.childId]?.displayName,
+          childName: e.childId == null
+              ? null
+              : _childMap[e.childId]?.displayName,
           purpose: e.purpose,
           client: 'dashboard',
         ),
@@ -242,23 +247,18 @@ mixin _DemoReports on _DemoResults {
         if (c.status == ChildStatus.deactivated) c,
     ];
     int count(RetentionDataType t) => switch (t) {
-      RetentionDataType.results => deactivated
-          .where((c) => older(c.lastActivityAt, t))
-          .length,
-      RetentionDataType.clinical => deactivated
-          .where((c) => older(c.lastActivityAt, t))
-          .length,
-      RetentionDataType.auditLog => _auditEntries
-          .where((e) => older(e.at, t))
-          .length,
-      RetentionDataType.exportFiles => _exports
-          .where((e) => older(e.$2, t))
-          .length,
-      RetentionDataType.invitations => _invitationList
-          .where(
-            (i) => i.email != null && older(i.usedAt ?? i.expiresAt, t),
-          )
-          .length,
+      RetentionDataType.results =>
+        deactivated.where((c) => older(c.lastActivityAt, t)).length,
+      RetentionDataType.clinical =>
+        deactivated.where((c) => older(c.lastActivityAt, t)).length,
+      RetentionDataType.auditLog =>
+        _auditEntries.where((e) => older(e.at, t)).length,
+      RetentionDataType.exportFiles =>
+        _exports.where((e) => older(e.$2, t)).length,
+      RetentionDataType.invitations =>
+        _invitationList
+            .where((i) => i.email != null && older(i.usedAt ?? i.expiresAt, t))
+            .length,
       RetentionDataType.notifications => 0,
     };
     final items = [

@@ -82,7 +82,8 @@ mixin _SupabaseReports on _SupabaseSpecialist {
       for (final r in rows)
         AuditRow(
           id: _int(r['id']),
-          occurredAt: _SupabaseSpecialist._at(r['occurredAt']) ?? DateTime.now(),
+          occurredAt:
+              _SupabaseSpecialist._at(r['occurredAt']) ?? DateTime.now(),
           action: r['action'] as String? ?? '',
           system: r['actorKind'] == 'system',
           actorName: r['actorName'] as String?,
@@ -133,7 +134,9 @@ mixin _SupabaseReports on _SupabaseSpecialist {
           'admin_set_retention_policy',
           params: {
             'p_center': _center,
-            'p_policy': {for (final e in days.entries) e.key.policyKey: e.value},
+            'p_policy': {
+              for (final e in days.entries) e.key.policyKey: e.value,
+            },
           },
         ),
       ),

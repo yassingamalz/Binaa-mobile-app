@@ -110,6 +110,14 @@ class _ResultsScreenState extends State<ResultsScreen> {
               ),
               leading: back,
               actions: [
+                OutlinedButton.icon(
+                  key: const Key('resultsReport'),
+                  icon: const Icon(Icons.print_outlined),
+                  label: Text(l.dashReportAction),
+                  onPressed: () => context.go(
+                    DashRoutes.report(widget.childId, weeks: _weeks),
+                  ),
+                ),
                 FilledButton.tonalIcon(
                   key: const Key('resultsUpdatePlan'),
                   icon: const Icon(Icons.flag_outlined),

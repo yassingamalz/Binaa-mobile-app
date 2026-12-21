@@ -2882,10 +2882,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get dashReportAction => 'تقرير للطباعة';
+  String get dashReportAction => 'تقرير قابل للطباعة';
 
   @override
-  String get dashReportTitle => 'تقرير التقدم في التدريب';
+  String get dashReportTitle => 'تقرير متابعة التدريب';
 
   @override
   String dashReportChildLine(String name) {
@@ -2899,7 +2899,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashReportGeneratedLine(String date, String author) {
-    return 'أُعدّ في $date بواسطة $author';
+    return 'أُعِدّ في $date بواسطة $author';
   }
 
   @override
@@ -2907,16 +2907,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashReportPrintUnavailable =>
-      'الطباعة متاحة في لوحة التحكم على المتصفح. افتح هذه الصفحة من المتصفح.';
+      'الطباعة متاحة في لوحة التحكم على الويب. افتح هذه الصفحة في متصفح.';
 
   @override
-  String get dashReportSkills => 'التدريب لكل مهارة';
+  String get dashReportSkills => 'التدريب حسب المهارة';
 
   @override
   String get dashReportGoals => 'أهداف الخطة';
 
   @override
-  String get dashReportRecommendations => 'توصيات تمت مشاركتها مع الأسرة';
+  String get dashReportRecommendations =>
+      'التوصيات التي تمت مشاركتها مع الأسرة';
 
   @override
   String get dashReportNoRecommendations =>
@@ -2924,14 +2925,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashReportNoOverall =>
-      'لا توجد درجة كلية. كل مهارة معروضة وحدها، والإجابات الصحيحة بدون مساعدة وبمساعدة منفصلة.';
+      'لا يوجد ملخص واحد لجميع المهارات. تُعرض كل مهارة على حدة، مع فصل الإجابات الصحيحة دون مساعدة عن الإجابات الصحيحة بمساعدة.';
 
   @override
   String get dashReportFooter =>
       'مركز بناء · تقرير تدريب · ليس تشخيصًا وليس نتيجة اختبار';
 
   @override
-  String get dashReportOpenedPrint => 'تم فتح التقرير في نافذة جديدة للطباعة.';
+  String get dashReportOpenedPrint =>
+      'فُتح التقرير في علامة تبويب جديدة للطباعة.';
 
   @override
   String get dashMenuReports => 'التقارير';
@@ -2946,7 +2948,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashTabAudit => 'سجل المراجعة';
 
   @override
-  String get dashTabData => 'مدة الحفظ والتصدير';
+  String get dashTabData => 'الحفظ والتصدير';
 
   @override
   String dashLastDays(String days) {
@@ -2955,7 +2957,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashUsageNotice =>
-      'أرقام استخدام المركز فقط. هذا التقرير لا يحتوي على نتائج الأطفال ولا على ملاحظات علاجية.';
+      'أرقام استخدام المركز فقط. لا يتضمن هذا التقرير بيانات أداء الأطفال أو ملاحظات المتابعة.';
 
   @override
   String get dashUsageChildren => 'الأطفال';
@@ -2973,13 +2975,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashUsageWithPlan => 'لديهم خطة نشطة';
 
   @override
-  String get dashUsagePlayed => 'تدربوا خلال الفترة';
+  String get dashUsagePlayed => 'تدرّبوا خلال الفترة';
 
   @override
   String get dashUsageAssignments => 'الأنشطة المعيّنة';
 
   @override
-  String get dashUsageActiveHome => 'نشطة في البيت';
+  String get dashUsageActiveHome => 'نشطة في المنزل';
 
   @override
   String get dashUsageActiveCenter => 'نشطة في المركز';
@@ -2988,7 +2990,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashUsagePaused => 'متوقفة مؤقتًا';
 
   @override
-  String get dashUsageCreated => 'أضيفت خلال الفترة';
+  String get dashUsageCreated => 'أُضيفت خلال الفترة';
 
   @override
   String get dashUsageSessions => 'جلسات التدريب خلال الفترة';
@@ -3000,7 +3002,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashUsageDevicesActive => 'الأجهزة المسجلة';
 
   @override
-  String get dashUsageDevicesHome => 'هواتف وأجهزة الأسر';
+  String get dashUsageDevicesHome => 'هواتف وأجهزة الأسر اللوحية';
 
   @override
   String get dashUsageDevicesCenter => 'أجهزة المركز اللوحية';
@@ -3011,7 +3013,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get dashUsagePending => 'لديها بيانات في انتظار المزامنة';
+  String get dashUsagePending => 'لديها بيانات بانتظار المزامنة';
 
   @override
   String get dashUsageRejected => 'عمليات رفع رفضها الخادم';
@@ -3021,7 +3023,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashAuditHelp =>
-      'من فعل ماذا ومتى. لا يمكن تعديل السجلات، وهي تحتوي على رموز فقط وليس على نصوص علاجية.';
+      'من قام بماذا ومتى. لا يمكن تعديل السجلات، وهي تحتوي على رموز فقط، وليس على نصوص ملاحظات المتابعة.';
 
   @override
   String get dashAuditFilter => 'عرض';
@@ -3033,7 +3035,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashAuditSignIn => 'تسجيلات الدخول';
 
   @override
-  String get dashAuditClinicalRead => 'اطلاع الإدارة على البيانات العلاجية';
+  String get dashAuditClinicalRead => 'اطلاع الإدارة على بيانات المتابعة';
 
   @override
   String get dashAuditProfileOpened => 'فتح ملفات الأطفال';
@@ -3072,7 +3074,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashAuditData => 'تصدير البيانات وحذفها';
 
   @override
-  String get dashAuditRetention => 'مهمة مدة الحفظ';
+  String get dashAuditRetention => 'مهمة الحفظ';
 
   @override
   String get dashAuditColTime => 'الوقت';
@@ -3114,18 +3116,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashAuditChildRemoved => 'طفل مجهول الهوية';
 
   @override
-  String get dashRetentionTitle => 'مدة حفظ البيانات';
+  String get dashRetentionTitle => 'مدد حفظ البيانات';
 
   @override
   String get dashRetentionPending =>
-      'هذه المدد مقترحة إلى أن يتم الفحص القانوني لحماية البيانات (القرار D7). حتى ذلك الحين لا يُحذف أي شيء، والمهمة تقوم بالعد فقط.';
+      'هذه المدد مقترحة إلى أن تكتمل المراجعة القانونية لحماية البيانات (القرار D7). حتى ذلك الحين، لا يُحذف أي شيء؛ تقتصر المهمة على العد.';
 
   @override
-  String get dashRetentionResults => 'نتائج التدريب بعد إيقاف الطفل';
+  String get dashRetentionResults => 'بيانات التدريب بعد إيقاف الطفل';
 
   @override
-  String get dashRetentionClinical =>
-      'الخطط والملاحظات العلاجية بعد إيقاف الطفل';
+  String get dashRetentionClinical => 'الخطط وملاحظات المتابعة بعد إيقاف الطفل';
 
   @override
   String get dashRetentionAudit => 'سجل المراجعة';
@@ -3138,7 +3139,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'البريد الإلكتروني للدعوات المستخدمة أو المنتهية';
 
   @override
-  String get dashRetentionNotifications => 'إشعارات الأهل';
+  String get dashRetentionNotifications => 'إشعارات أولياء الأمور';
 
   @override
   String get dashRetentionDays => 'الأيام';
@@ -3149,7 +3150,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get dashRetentionCenterValue => 'حدده المركز';
+  String get dashRetentionCenterValue => 'يحددها المركز';
 
   @override
   String get dashRetentionSave => 'حفظ المدد';
@@ -3158,25 +3159,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashRetentionSaved => 'تم حفظ المدد';
 
   @override
-  String get dashRetentionInvalid => 'أدخل عدد أيام صحيحًا من 1 إلى 3650.';
+  String get dashRetentionInvalid => 'أدخل عددًا صحيحًا من الأيام بين 1 و3650.';
 
   @override
-  String get dashRetentionRunTitle => 'تجربة بدون حذف';
+  String get dashRetentionRunTitle => 'تشغيل تجريبي';
 
   @override
   String get dashRetentionRunHelp =>
-      'تعدّ ما كانت مهمة مدة الحفظ ستعالجه اليوم. التجربة لا تغيّر أي شيء وتُسجَّل في سجل المراجعة.';
+      'يحسب ما ستعالجه مهمة الحفظ اليوم. لا يغيّر التشغيل التجريبي شيئًا، ويُسجَّل في سجل المراجعة.';
 
   @override
-  String get dashRetentionRunAction => 'تشغيل تجربة بدون حذف';
+  String get dashRetentionRunAction => 'تشغيل تجريبي';
 
   @override
   String dashRetentionRunDone(String date) {
-    return 'تجربة $date: لم يُحذف أي شيء.';
+    return 'تشغيل تجريبي بتاريخ $date: لم يُحذف أي شيء.';
   }
 
   @override
-  String get dashRetentionCandidates => 'تجاوزت المدة';
+  String get dashRetentionCandidates => 'تجاوزت مدة الحفظ';
 
   @override
   String get dashRetentionDeletionOff => 'الحذف متوقف حتى القرار D7';
@@ -3186,7 +3187,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashExportHelp =>
-      'يصدّر كل ما هو محفوظ عن طفل واحد في ملف JSON، بناءً على طلب الأسرة. كل عملية تصدير تُسجَّل في سجل المراجعة.';
+      'يصدّر كل البيانات المحفوظة عن طفل واحد في ملف JSON، بناءً على طلب الأسرة. تُسجَّل كل عملية تصدير في سجل المراجعة.';
 
   @override
   String get dashExportChild => 'الطفل';
@@ -3196,7 +3197,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashExportReady(String date) {
-    return 'التصدير جاهز. ينتهي الملف في $date.';
+    return 'التصدير جاهز. تنتهي صلاحية الملف في $date.';
   }
 
   @override
@@ -3212,7 +3213,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parentNotifTile => 'الإشعارات';
 
   @override
-  String get parentNotifTileHint => 'أخبار من المركز عن التدريب في البيت';
+  String get parentNotifTileHint => 'أخبار من المركز عن التدريب في المنزل';
 
   @override
   String get parentNotifTitle => 'الإشعارات';
@@ -3236,7 +3237,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parentNotifHomeActivity => 'تمت إضافة نشاط منزلي جديد إلى الخطة.';
 
   @override
-  String get parentNotifPlanChanged => 'قام الأخصائي بتحديث خطة البيت.';
+  String get parentNotifPlanChanged => 'حدّث الأخصائي الخطة المنزلية.';
 
   @override
   String get parentNotifNoteShared => 'شارك الأخصائي ملاحظة أو نصيحة جديدة.';
@@ -3257,7 +3258,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parentNotifSettings => 'إعدادات الإشعارات';
 
   @override
-  String get parentNotifPrefsTitle => 'ما الذي تريد أن تعرفه';
+  String get parentNotifPrefsTitle => 'ما الذي تريد معرفة أخباره؟';
 
   @override
   String get parentNotifPrefHome => 'أنشطة منزلية جديدة';
@@ -3279,13 +3280,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get parentNotifPushPending =>
-      'تنبيهات الهاتف غير متاحة بعد. ستجد كل شيء هنا داخل التطبيق.';
+      'تنبيهات الهاتف غير متاحة بعد. ستجد كل شيء هنا في التطبيق.';
 
   @override
   String get parentNotifQuietTitle => 'ساعات الهدوء';
 
   @override
-  String get parentNotifQuiet => 'لا تنبيهات على الهاتف في ساعات الهدوء';
+  String get parentNotifQuiet => 'لا تنبيهات على الهاتف خلال ساعات الهدوء';
 
   @override
   String parentNotifQuietFrom(String time) {
@@ -3298,14 +3299,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get parentNotifQuietSame => 'يجب أن تختلف بداية الوقت عن نهايته.';
+  String get parentNotifQuietSame => 'يجب أن يختلف وقت البداية عن وقت النهاية.';
 
   @override
   String get parentNotifSaved => 'تم الحفظ';
 
   @override
   String get parentPushPreview =>
-      'فيه أخبار جديدة من المركز. افتح بناء علشان تشوفها.';
+      'هناك أخبار جديدة من المركز. افتح بناء لرؤيتها.';
 
   @override
   String get parentExportAction => 'حفظ ملخص أو مشاركته';
@@ -3323,7 +3324,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String parentExportMade(String date) {
-    return 'أُعدّ في $date';
+    return 'أُعِدّ في $date';
   }
 
   @override

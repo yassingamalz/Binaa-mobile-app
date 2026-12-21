@@ -3823,11 +3823,11 @@
       }
     }
   },
-  "dashReportAction": "تقرير للطباعة",
+  "dashReportAction": "تقرير قابل للطباعة",
   "@dashReportAction": {
     "description": "Wave C1 dashboard (BK-088 reports): W07 button"
   },
-  "dashReportTitle": "تقرير التقدم في التدريب",
+  "dashReportTitle": "تقرير متابعة التدريب",
   "@dashReportTitle": {
     "description": "Wave C1 dashboard (BK-088 reports): title"
   },
@@ -3852,7 +3852,7 @@
       }
     }
   },
-  "dashReportGeneratedLine": "أُعدّ في {date} بواسطة {author}",
+  "dashReportGeneratedLine": "أُعِدّ في {date} بواسطة {author}",
   "@dashReportGeneratedLine": {
     "description": "Wave C1 dashboard (BK-088 reports): generated date and author",
     "placeholders": {
@@ -3868,11 +3868,11 @@
   "@dashReportPrint": {
     "description": "Wave C1 dashboard (BK-088 reports): print button"
   },
-  "dashReportPrintUnavailable": "الطباعة متاحة في لوحة التحكم على المتصفح. افتح هذه الصفحة من المتصفح.",
+  "dashReportPrintUnavailable": "الطباعة متاحة في لوحة التحكم على الويب. افتح هذه الصفحة في متصفح.",
   "@dashReportPrintUnavailable": {
     "description": "Wave C1 dashboard (BK-088 reports): print not available here"
   },
-  "dashReportSkills": "التدريب لكل مهارة",
+  "dashReportSkills": "التدريب حسب المهارة",
   "@dashReportSkills": {
     "description": "Wave C1 dashboard (BK-088 reports): section"
   },
@@ -3880,7 +3880,7 @@
   "@dashReportGoals": {
     "description": "Wave C1 dashboard (BK-088 reports): section"
   },
-  "dashReportRecommendations": "توصيات تمت مشاركتها مع الأسرة",
+  "dashReportRecommendations": "التوصيات التي تمت مشاركتها مع الأسرة",
   "@dashReportRecommendations": {
     "description": "Wave C1 dashboard (BK-088 reports): section"
   },
@@ -3888,7 +3888,7 @@
   "@dashReportNoRecommendations": {
     "description": "Wave C1 dashboard (BK-088 reports): empty"
   },
-  "dashReportNoOverall": "لا توجد درجة كلية. كل مهارة معروضة وحدها، والإجابات الصحيحة بدون مساعدة وبمساعدة منفصلة.",
+  "dashReportNoOverall": "لا يوجد ملخص واحد لجميع المهارات. تُعرض كل مهارة على حدة، مع فصل الإجابات الصحيحة دون مساعدة عن الإجابات الصحيحة بمساعدة.",
   "@dashReportNoOverall": {
     "description": "Wave C1 dashboard (BK-088 reports): FR-RA-04 note"
   },
@@ -3896,7 +3896,7 @@
   "@dashReportFooter": {
     "description": "Wave C1 dashboard (BK-088 reports): footer"
   },
-  "dashReportOpenedPrint": "تم فتح التقرير في نافذة جديدة للطباعة.",
+  "dashReportOpenedPrint": "فُتح التقرير في علامة تبويب جديدة للطباعة.",
   "@dashReportOpenedPrint": {
     "description": "Wave C1 dashboard (BK-088 reports): snackbar"
   },
@@ -3916,7 +3916,7 @@
   "@dashTabAudit": {
     "description": "Wave C1 dashboard (BK-088 reports): tab"
   },
-  "dashTabData": "مدة الحفظ والتصدير",
+  "dashTabData": "الحفظ والتصدير",
   "@dashTabData": {
     "description": "Wave C1 dashboard (BK-088 reports): tab"
   },
@@ -3929,7 +3929,7 @@
       }
     }
   },
-  "dashUsageNotice": "أرقام استخدام المركز فقط. هذا التقرير لا يحتوي على نتائج الأطفال ولا على ملاحظات علاجية.",
+  "dashUsageNotice": "أرقام استخدام المركز فقط. لا يتضمن هذا التقرير بيانات أداء الأطفال أو ملاحظات المتابعة.",
   "@dashUsageNotice": {
     "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): notice"
   },
@@ -3953,7 +3953,7 @@
   "@dashUsageWithPlan": {
     "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
   },
-  "dashUsagePlayed": "تدربوا خلال الفترة",
+  "dashUsagePlayed": "تدرّبوا خلال الفترة",
   "@dashUsagePlayed": {
     "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
   },
@@ -3961,7 +3961,7 @@
   "@dashUsageAssignments": {
     "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): section"
   },
-  "dashUsageActiveHome": "نشطة في البيت",
+  "dashUsageActiveHome": "نشطة في المنزل",
   "@dashUsageActiveHome": {
     "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
   },
@@ -3973,7 +3973,7 @@
   "@dashUsagePaused": {
     "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
   },
-  "dashUsageCreated": "أضيفت خلال الفترة",
+  "dashUsageCreated": "أُضيفت خلال الفترة",
   "@dashUsageCreated": {
     "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
   },
@@ -3989,7 +3989,7 @@
   "@dashUsageDevicesActive": {
     "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
   },
-  "dashUsageDevicesHome": "هواتف وأجهزة الأسر",
+  "dashUsageDevicesHome": "هواتف وأجهزة الأسر اللوحية",
   "@dashUsageDevicesHome": {
     "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
   },
@@ -4006,7 +4006,7 @@
       }
     }
   },
-  "dashUsagePending": "لديها بيانات في انتظار المزامنة",
+  "dashUsagePending": "لديها بيانات بانتظار المزامنة",
   "@dashUsagePending": {
     "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure"
   },
@@ -4018,7 +4018,7 @@
   "@dashUsageStaff": {
     "description": "Wave C1 dashboard (BK-088 FR-RP-04 usage report): section"
   },
-  "dashAuditHelp": "من فعل ماذا ومتى. لا يمكن تعديل السجلات، وهي تحتوي على رموز فقط وليس على نصوص علاجية.",
+  "dashAuditHelp": "من قام بماذا ومتى. لا يمكن تعديل السجلات، وهي تحتوي على رموز فقط، وليس على نصوص ملاحظات المتابعة.",
   "@dashAuditHelp": {
     "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): help"
   },
@@ -4034,7 +4034,7 @@
   "@dashAuditSignIn": {
     "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
   },
-  "dashAuditClinicalRead": "اطلاع الإدارة على البيانات العلاجية",
+  "dashAuditClinicalRead": "اطلاع الإدارة على بيانات المتابعة",
   "@dashAuditClinicalRead": {
     "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
   },
@@ -4086,7 +4086,7 @@
   "@dashAuditData": {
     "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
   },
-  "dashAuditRetention": "مهمة مدة الحفظ",
+  "dashAuditRetention": "مهمة الحفظ",
   "@dashAuditRetention": {
     "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter"
   },
@@ -4142,19 +4142,19 @@
   "@dashAuditChildRemoved": {
     "description": "Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): child no longer named"
   },
-  "dashRetentionTitle": "مدة حفظ البيانات",
+  "dashRetentionTitle": "مدد حفظ البيانات",
   "@dashRetentionTitle": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): section"
   },
-  "dashRetentionPending": "هذه المدد مقترحة إلى أن يتم الفحص القانوني لحماية البيانات (القرار D7). حتى ذلك الحين لا يُحذف أي شيء، والمهمة تقوم بالعد فقط.",
+  "dashRetentionPending": "هذه المدد مقترحة إلى أن تكتمل المراجعة القانونية لحماية البيانات (القرار D7). حتى ذلك الحين، لا يُحذف أي شيء؛ تقتصر المهمة على العد.",
   "@dashRetentionPending": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): pending notice"
   },
-  "dashRetentionResults": "نتائج التدريب بعد إيقاف الطفل",
+  "dashRetentionResults": "بيانات التدريب بعد إيقاف الطفل",
   "@dashRetentionResults": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type"
   },
-  "dashRetentionClinical": "الخطط والملاحظات العلاجية بعد إيقاف الطفل",
+  "dashRetentionClinical": "الخطط وملاحظات المتابعة بعد إيقاف الطفل",
   "@dashRetentionClinical": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type"
   },
@@ -4170,7 +4170,7 @@
   "@dashRetentionInvitations": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type"
   },
-  "dashRetentionNotifications": "إشعارات الأهل",
+  "dashRetentionNotifications": "إشعارات أولياء الأمور",
   "@dashRetentionNotifications": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type"
   },
@@ -4187,7 +4187,7 @@
       }
     }
   },
-  "dashRetentionCenterValue": "حدده المركز",
+  "dashRetentionCenterValue": "يحددها المركز",
   "@dashRetentionCenterValue": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): chip"
   },
@@ -4199,23 +4199,23 @@
   "@dashRetentionSaved": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): snackbar"
   },
-  "dashRetentionInvalid": "أدخل عدد أيام صحيحًا من 1 إلى 3650.",
+  "dashRetentionInvalid": "أدخل عددًا صحيحًا من الأيام بين 1 و3650.",
   "@dashRetentionInvalid": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): validation"
   },
-  "dashRetentionRunTitle": "تجربة بدون حذف",
+  "dashRetentionRunTitle": "تشغيل تجريبي",
   "@dashRetentionRunTitle": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): section"
   },
-  "dashRetentionRunHelp": "تعدّ ما كانت مهمة مدة الحفظ ستعالجه اليوم. التجربة لا تغيّر أي شيء وتُسجَّل في سجل المراجعة.",
+  "dashRetentionRunHelp": "يحسب ما ستعالجه مهمة الحفظ اليوم. لا يغيّر التشغيل التجريبي شيئًا، ويُسجَّل في سجل المراجعة.",
   "@dashRetentionRunHelp": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): help"
   },
-  "dashRetentionRunAction": "تشغيل تجربة بدون حذف",
+  "dashRetentionRunAction": "تشغيل تجريبي",
   "@dashRetentionRunAction": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button"
   },
-  "dashRetentionRunDone": "تجربة {date}: لم يُحذف أي شيء.",
+  "dashRetentionRunDone": "تشغيل تجريبي بتاريخ {date}: لم يُحذف أي شيء.",
   "@dashRetentionRunDone": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): result line",
     "placeholders": {
@@ -4224,7 +4224,7 @@
       }
     }
   },
-  "dashRetentionCandidates": "تجاوزت المدة",
+  "dashRetentionCandidates": "تجاوزت مدة الحفظ",
   "@dashRetentionCandidates": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): column"
   },
@@ -4236,7 +4236,7 @@
   "@dashExportTitle": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): section"
   },
-  "dashExportHelp": "يصدّر كل ما هو محفوظ عن طفل واحد في ملف JSON، بناءً على طلب الأسرة. كل عملية تصدير تُسجَّل في سجل المراجعة.",
+  "dashExportHelp": "يصدّر كل البيانات المحفوظة عن طفل واحد في ملف JSON، بناءً على طلب الأسرة. تُسجَّل كل عملية تصدير في سجل المراجعة.",
   "@dashExportHelp": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): help"
   },
@@ -4248,7 +4248,7 @@
   "@dashExportAction": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button"
   },
-  "dashExportReady": "التصدير جاهز. ينتهي الملف في {date}.",
+  "dashExportReady": "التصدير جاهز. تنتهي صلاحية الملف في {date}.",
   "@dashExportReady": {
     "description": "Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): result",
     "placeholders": {
@@ -4273,7 +4273,7 @@
   "@parentNotifTile": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): P01 tile"
   },
-  "parentNotifTileHint": "أخبار من المركز عن التدريب في البيت",
+  "parentNotifTileHint": "أخبار من المركز عن التدريب في المنزل",
   "@parentNotifTileHint": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): P01 tile hint"
   },
@@ -4294,7 +4294,7 @@
   "@parentNotifHomeActivity": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): kind text (no names, FR-NT-03)"
   },
-  "parentNotifPlanChanged": "قام الأخصائي بتحديث خطة البيت.",
+  "parentNotifPlanChanged": "حدّث الأخصائي الخطة المنزلية.",
   "@parentNotifPlanChanged": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): kind text"
   },
@@ -4322,7 +4322,7 @@
   "@parentNotifSettings": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): settings section"
   },
-  "parentNotifPrefsTitle": "ما الذي تريد أن تعرفه",
+  "parentNotifPrefsTitle": "ما الذي تريد معرفة أخباره؟",
   "@parentNotifPrefsTitle": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): preferences"
   },
@@ -4350,7 +4350,7 @@
   "@parentNotifPush": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): push switch"
   },
-  "parentNotifPushPending": "تنبيهات الهاتف غير متاحة بعد. ستجد كل شيء هنا داخل التطبيق.",
+  "parentNotifPushPending": "تنبيهات الهاتف غير متاحة بعد. ستجد كل شيء هنا في التطبيق.",
   "@parentNotifPushPending": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): push pending D30/D7"
   },
@@ -4358,7 +4358,7 @@
   "@parentNotifQuietTitle": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): quiet hours section"
   },
-  "parentNotifQuiet": "لا تنبيهات على الهاتف في ساعات الهدوء",
+  "parentNotifQuiet": "لا تنبيهات على الهاتف خلال ساعات الهدوء",
   "@parentNotifQuiet": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): quiet switch"
   },
@@ -4380,7 +4380,7 @@
       }
     }
   },
-  "parentNotifQuietSame": "يجب أن تختلف بداية الوقت عن نهايته.",
+  "parentNotifQuietSame": "يجب أن يختلف وقت البداية عن وقت النهاية.",
   "@parentNotifQuietSame": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): validation"
   },
@@ -4388,7 +4388,7 @@
   "@parentNotifSaved": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): snackbar"
   },
-  "parentPushPreview": "فيه أخبار جديدة من المركز. افتح بناء علشان تشوفها.",
+  "parentPushPreview": "هناك أخبار جديدة من المركز. افتح بناء لرؤيتها.",
   "@parentPushPreview": {
     "description": "Wave C1 parent area (BK-087 A08 notifications, FR-NT-02 – FR-NT-04): generic push preview, never names or results (FR-NT-03)"
   },
@@ -4413,7 +4413,7 @@
       }
     }
   },
-  "parentExportMade": "أُعدّ في {date}",
+  "parentExportMade": "أُعِدّ في {date}",
   "@parentExportMade": {
     "description": "Wave C1 parent area (BK-088 FR-RP-03 parent export): date line",
     "placeholders": {
