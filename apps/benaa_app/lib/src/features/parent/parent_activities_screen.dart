@@ -4,8 +4,10 @@
 /// This week's home assignments of the chosen child: how often, how many
 /// times done, and "how to help" (what it practises, how you can help, how
 /// long, if the child gets upset). Off-screen tasks get "we did it today"
-/// / "not today". "Start child mode" opens C01 for this child. Nothing here
-/// changes the plan, the assignments or the difficulty (FR-PA-09).
+/// / "not today". General "how to help at home" tips per domain follow
+/// the list (BK-090, FR-PA-10). "Start child mode" opens C01 for this
+/// child. Nothing here changes the plan, the assignments or the
+/// difficulty (FR-PA-09).
 library;
 
 import 'package:benaa_design_system/benaa_design_system.dart';
@@ -18,6 +20,7 @@ import '../../common/secondary_button.dart';
 import '../../data/local_results.dart' show clockProvider;
 import '../auth/auth_models.dart';
 import '../common/adult_widgets.dart';
+import 'parent_general_guidance.dart';
 import 'parent_models.dart';
 import 'parent_providers.dart';
 import 'parent_widgets.dart';
@@ -62,6 +65,10 @@ class ParentActivitiesScreen extends ConsumerWidget {
             else
               for (final a in value.assignments)
                 _AssignmentCard(child: child, overview: value, assignment: a),
+            // General how-to-help tips per domain (BK-090, FR-PA-10).
+            GeneralGuidanceSection(
+              skillIds: [for (final a in value.assignments) a.skillId],
+            ),
           ],
           AsyncError() => [
             ParentLoadError(

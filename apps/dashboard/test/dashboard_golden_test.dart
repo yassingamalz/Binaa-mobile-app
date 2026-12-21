@@ -1,7 +1,7 @@
 // Golden screenshots of the dashboard (BK-045..048, CLAUDE.md section 6):
 // sign-in, W01, W02, W03 (Nour), W04 (Nour), W05 (for Nour), W07 (Nour),
-// W08, W09 (Nour), W10, W11 x Arabic (RTL) and English (LTR) x web wide
-// and tablet landscape = 44.
+// W08, W09 (Nour), W10, W11 and the activity builder (BK-092) x Arabic
+// (RTL) and English (LTR) x web wide and tablet landscape = 48.
 // Files in test/goldens/. Linux CI is the reference: the PNGs are made by
 // the "Update goldens" workflow, never on Windows. Regenerate with:
 //   flutter test --update-goldens test/dashboard_golden_test.dart
@@ -13,10 +13,18 @@ import 'helpers/pump.dart';
 import 'helpers/test_fonts.dart';
 
 class _Screen {
-  const _Screen(this.id, this.account, this.location);
+  const _Screen(
+    this.id,
+    this.account,
+    this.location, {
+    this.readsFiles = false,
+  });
   final String id;
   final String? account;
   final String? location;
+
+  /// The screen reads the bundled content with real file IO first.
+  final bool readsFiles;
 }
 
 const _screens = [
@@ -53,6 +61,13 @@ const _screens = [
     DemoAccounts.specialist,
     '/children/${DemoDashboardBackend.childNour}/results',
   ),
+  // Wave C2 (BK-092).
+  _Screen(
+    'w10_builder',
+    DemoAccounts.specialist,
+    '/content/builder',
+    readsFiles: true,
+  ),
 ];
 
 const _sizes = {'web': webWide, 'tablet': tabletLandscape};
@@ -72,6 +87,14 @@ void main() {
             locale: Locale(languageCode),
             size: size.value,
           );
+          if (screen.readsFiles) {
+            for (var i = 0; i < 20; i++) {
+              await tester.runAsync(
+                () => Future<void>.delayed(const Duration(milliseconds: 20)),
+              );
+              await tester.pump(const Duration(milliseconds: 100));
+            }
+          }
           await tester.runAsync(() async {
             for (final element in find.byType(Image).evaluate()) {
               final image = element.widget as Image;

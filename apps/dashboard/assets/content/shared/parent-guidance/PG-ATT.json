@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "guideId": "PG-ATT",
+  "version": 1,
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "ATT",
+  "skills": [
+    "ATT.VIS",
+    "ATT.SEL",
+    "ATT.SUS"
+  ],
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Demo draft of BK-090 [Assumption – pending D6]: wording and frequency are placeholders for the specialists; not a clinical setting."
+  }
+}

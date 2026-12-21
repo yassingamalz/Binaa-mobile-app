@@ -26,6 +26,10 @@ class _FakeVoice implements VoicePrompts {
   Future<void> playAsset(String assetPath) async => played.add(assetPath);
 
   @override
+  Future<void> playAssets(List<String> assetPaths) async =>
+      played.addAll(assetPaths);
+
+  @override
   Future<void> stop() async => stops++;
 
   @override

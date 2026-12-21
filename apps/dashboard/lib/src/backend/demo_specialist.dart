@@ -97,6 +97,11 @@ class _ContentState {
   DateTime? approvedAt;
   DateTime? publishedAt;
   final List<ContentReviewEntry> history = [];
+
+  /// Activity builder versions (BK-092): author and content files.
+  String? authorId;
+  DateTime? createdAt;
+  Map<String, String>? builderFiles;
 }
 
 /// Demo activities: the real drafts of `content/` (titles from the
@@ -338,6 +343,8 @@ mixin _DemoSpecialist {
       List<int> days = const [],
       AssignmentStatus status = AssignmentStatus.active,
       ParentGuidance guidance = const ParentGuidance(),
+      DifficultyMode mode = DifficultyMode.fixed,
+      String difficulty = 'D1',
     }) {
       final a =
           _PlanAssignment(
@@ -351,7 +358,8 @@ mixin _DemoSpecialist {
                 place: place,
                 frequencyPerWeek: freq,
                 days: days,
-                difficulty: 'D1',
+                difficultyMode: mode,
+                difficulty: difficulty,
                 guidance: guidance,
               ),
             )
@@ -395,6 +403,10 @@ mixin _DemoSpecialist {
       g2.id,
       AssignmentPlace.center,
       2,
+      // Open to suggestions in W07 (BK-089): COG.MEM goes less well, so
+      // the placeholder rules suggest D1.
+      mode: DifficultyMode.recommend,
+      difficulty: 'D2',
     );
     assign(
       'asg-nour-3',
@@ -581,6 +593,25 @@ mixin _DemoSpecialist {
 
   PlanAssignment _assignmentView(_PlanAssignment a) {
     final d = a.draft;
+    if (d.isTask) {
+      return PlanAssignment(
+        id: a.id,
+        kind: AssignmentKind.offscreenTask,
+        taskText: d.taskText,
+        activityId: '',
+        activityVersion: 0,
+        title: d.taskText,
+        engineId: '',
+        goalId: d.goalId,
+        skillId: d.skillId,
+        place: d.place,
+        frequencyPerWeek: d.frequencyPerWeek,
+        days: d.days,
+        guidance: d.guidance,
+        status: a.status,
+        homeDoneThisWeek: _doneThisWeek(a.id),
+      );
+    }
     final lib = _version(d.activityId, d.activityVersion);
     final latest = _latestPublished(d.activityId);
     return PlanAssignment(
@@ -594,6 +625,7 @@ mixin _DemoSpecialist {
       place: d.place,
       frequencyPerWeek: d.frequencyPerWeek,
       days: d.days,
+      difficultyMode: d.difficultyMode,
       difficulty: d.difficulty,
       difficultyLocked: d.difficultyLocked,
       overrides: d.overrides,
@@ -676,6 +708,25 @@ mixin _DemoSpecialist {
   }
 
   void _checkDraft(_Child child, AssignmentDraft d, {bool newVersion = true}) {
+    if (d.isTask) {
+      // Off-screen task (FR-AS-09): home only, a text in every language
+      // and a goal or a skill (assignments check, docs/11 §9).
+      if (d.taskText.ar.trim().isEmpty ||
+          d.taskText.en.trim().isEmpty ||
+          d.place != AssignmentPlace.home ||
+          (d.goalId == null && d.skillId == null) ||
+          d.frequencyPerWeek < 1 ||
+          d.frequencyPerWeek > 14 ||
+          d.days.any((x) => x < 1 || x > 7)) {
+        throw const BackendException(BackendErrorKind.invalidInput, 'task');
+      }
+      final plan = _openPlan(child.id);
+      if (d.goalId != null &&
+          (plan == null || !plan.goals.any((g) => g.id == d.goalId))) {
+        throw const BackendException(BackendErrorKind.invalidInput, 'goal');
+      }
+      return;
+    }
     final lib = _version(d.activityId, d.activityVersion);
     if (lib == null) throw const BackendException(BackendErrorKind.notFound);
     if (newVersion && !lib.assignable) {
@@ -1276,6 +1327,8 @@ mixin _DemoSpecialist {
     approvedByName: c.approvedBy == null ? null : _nameOf(c.approvedBy),
     approvedAt: c.approvedAt,
     publishedAt: c.publishedAt,
+    builderFiles: c.builderFiles,
+    authorId: c.builderFiles == null ? null : c.authorId,
   );
 
   Future<List<ContentVersion>> contentVersions() async {
@@ -1340,6 +1393,11 @@ mixin _DemoSpecialist {
       }
     } else {
       throw const BackendException(BackendErrorKind.invalidInput, 'move');
+    }
+    // The author of a builder version never approves it (docs/18 §2,
+    // NFR-CONT-01).
+    if (to == ReviewStatus.approved && c.authorId == me.id) {
+      throw const BackendException(BackendErrorKind.notAllowed, 'author');
     }
     final a = c.activity;
     if ((to == ReviewStatus.approved || to == ReviewStatus.published) &&

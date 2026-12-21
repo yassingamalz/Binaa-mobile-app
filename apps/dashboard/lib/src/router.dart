@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'backend/models.dart';
 import 'screens/accept_invitation_screen.dart';
 import 'screens/account_settings_screen.dart';
+import 'screens/admin_reports_screen.dart';
 import 'screens/child_profile_screen.dart';
+import 'screens/child_report_screen.dart';
 import 'screens/children_admin_screen.dart';
 import 'screens/children_screen.dart';
 import 'screens/content_review_screen.dart';
@@ -16,6 +18,7 @@ import 'screens/specialist_home_screen.dart';
 import 'screens/users_screen.dart';
 import 'session.dart';
 import 'shell.dart';
+import 'tools/builder_screen.dart';
 
 /// Routes of the dashboard (docs/07-sitemap.md, W01 – W11).
 abstract final class DashRoutes {
@@ -37,6 +40,16 @@ abstract final class DashRoutes {
   /// W07 progress and results (BK-072).
   static String results(String id) => '/children/$id/results';
 
+  /// Printable report of a child for the last [weeks] (BK-088, FR-RP-02).
+  static String report(String id, {int weeks = 8}) =>
+      '/children/$id/report?weeks=$weeks';
+
+  /// Admin reports (BK-088, BK-091): usage, audit log, retention and
+  /// export.
+  static const reports = '/admin/reports';
+  static const audit = '/admin/reports/audit';
+  static const dataRetention = '/admin/reports/data';
+
   /// W05 activity library (BK-069); for a child it offers W06.
   static const library = '/library';
   static String libraryFor(String childId, {String? replace}) => Uri(
@@ -46,6 +59,9 @@ abstract final class DashRoutes {
 
   /// W10 content review and publish (BK-062).
   static const content = '/content';
+
+  /// Activity builder (BK-092), reached from W10.
+  static const builder = '/content/builder';
 
   /// W08 users and invitations (admin).
   static const users = '/admin/users';
@@ -88,7 +104,8 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
           path == DashRoutes.children ||
           path == DashRoutes.specialistHome ||
           path.endsWith('/plan') ||
-          path.endsWith('/results');
+          path.endsWith('/results') ||
+          path.endsWith('/report');
       if (specialistOnly && !user.isSpecialist) {
         return DashRoutes.home(user);
       }
@@ -132,6 +149,12 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: ContentReviewScreen()),
           ),
+          // Its own page (not stacked over W10), so W10 reloads on return.
+          GoRoute(
+            path: DashRoutes.builder,
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: BuilderScreen()),
+          ),
           GoRoute(
             path: DashRoutes.children,
             pageBuilder: (context, state) =>
@@ -154,6 +177,22 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
                           'results_${state.pathParameters['childId']}',
                         ),
                         childId: state.pathParameters['childId']!,
+                      ),
+                    ),
+                  ),
+                  GoRoute(
+                    path: 'report',
+                    pageBuilder: (context, state) => NoTransitionPage(
+                      child: ChildReportScreen(
+                        key: ValueKey(
+                          'report_${state.pathParameters['childId']}',
+                        ),
+                        childId: state.pathParameters['childId']!,
+                        weeks:
+                            int.tryParse(
+                              state.uri.queryParameters['weeks'] ?? '',
+                            ) ??
+                            8,
                       ),
                     ),
                   ),
@@ -187,6 +226,32 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
                 pageBuilder: (context, state) => NoTransitionPage(
                   child: ChildrenAdminScreen(
                     selectedChildId: state.pathParameters['childId'],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: DashRoutes.reports,
+            pageBuilder: (context, state) => const NoTransitionPage(
+              child: AdminReportsScreen(key: ValueKey('reports_usage')),
+            ),
+            routes: [
+              GoRoute(
+                path: 'audit',
+                pageBuilder: (context, state) => const NoTransitionPage(
+                  child: AdminReportsScreen(
+                    key: ValueKey('reports_audit'),
+                    tab: ReportsTab.audit,
+                  ),
+                ),
+              ),
+              GoRoute(
+                path: 'data',
+                pageBuilder: (context, state) => const NoTransitionPage(
+                  child: AdminReportsScreen(
+                    key: ValueKey('reports_data'),
+                    tab: ReportsTab.data,
                   ),
                 ),
               ),

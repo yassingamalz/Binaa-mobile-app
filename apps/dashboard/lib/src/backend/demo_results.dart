@@ -66,7 +66,12 @@ mixin _DemoResults on _DemoSpecialist {
     final random = Random(7);
     var n = 0;
 
-    List<TrialDetail> trialsFor(int independent, int assisted, int total) {
+    List<TrialDetail> trialsFor(
+      int independent,
+      int assisted,
+      int total, {
+      bool center = false,
+    }) {
       final list = <TrialDetail>[];
       for (var i = 0; i < total; i++) {
         final kind = i < independent
@@ -83,6 +88,9 @@ mixin _DemoResults on _DemoSpecialist {
             responseMs: 1400 + random.nextInt(2200) + (kind == 0 ? 0 : 900),
             independent: kind == 0,
             assisted: kind == 1,
+            // In a center session the specialist helps with every other
+            // assisted answer (S02, BK-078).
+            adultAssisted: center && kind == 1 && i.isEven,
             errorType: kind == 2 ? 'wrong_choice' : null,
           ),
         );
@@ -99,6 +107,7 @@ mixin _DemoResults on _DemoSpecialist {
             responseMs: list[i].responseMs,
             independent: list[i].independent,
             assisted: list[i].assisted,
+            adultAssisted: list[i].adultAssisted,
             errorType: list[i].errorType,
           ),
       ];
@@ -123,7 +132,12 @@ mixin _DemoResults on _DemoSpecialist {
           secondarySkills: lib?.secondarySkills ?? const [],
           context: context,
           startedAt: at,
-          trials: trialsFor(independent, assisted, 6),
+          trials: trialsFor(
+            independent,
+            assisted,
+            6,
+            center: context == PlayContext.centerSession,
+          ),
         ),
       );
     }
@@ -446,6 +460,7 @@ mixin _DemoResults on _DemoSpecialist {
             trials: s.trials.length,
             correctIndependent: s.independent,
             correctAssisted: s.assisted,
+            adultAssisted: s.trials.where((t) => t.adultAssisted).length,
           ),
     ]..sort((a, b) => b.startedAt.compareTo(a.startedAt));
     return list;

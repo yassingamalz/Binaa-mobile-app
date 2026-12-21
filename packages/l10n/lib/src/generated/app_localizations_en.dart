@@ -3063,6 +3063,726 @@ class AppLocalizationsEn extends AppLocalizations {
   String get childDetailsLabel => 'Activity details';
 
   @override
+  String get dashReportAction => 'Printable report';
+
+  @override
+  String get dashReportTitle => 'Practice progress report';
+
+  @override
+  String dashReportChildLine(String name) {
+    return 'Child: $name';
+  }
+
+  @override
+  String dashReportPeriodLine(String from, String to) {
+    return 'Period: $from – $to';
+  }
+
+  @override
+  String dashReportGeneratedLine(String date, String author) {
+    return 'Prepared on $date by $author';
+  }
+
+  @override
+  String get dashReportPrint => 'Print or save as PDF';
+
+  @override
+  String get dashReportPrintUnavailable =>
+      'Printing works in the web dashboard. Open this page in a browser.';
+
+  @override
+  String get dashReportSkills => 'Practice per skill';
+
+  @override
+  String get dashReportGoals => 'Goals of the plan';
+
+  @override
+  String get dashReportRecommendations =>
+      'Recommendations shared with the family';
+
+  @override
+  String get dashReportNoRecommendations =>
+      'No recommendations have been shared with the family yet.';
+
+  @override
+  String get dashReportNoOverall =>
+      'There is no overall score. Each skill is shown on its own, with correct answers without help and with help kept apart.';
+
+  @override
+  String get dashReportFooter =>
+      'Benaa Center · practice report · not a diagnosis and not a test result';
+
+  @override
+  String get dashReportOpenedPrint =>
+      'The report opened in a new tab for printing.';
+
+  @override
+  String get dashMenuReports => 'Reports';
+
+  @override
+  String get dashReportsTitle => 'Reports and data';
+
+  @override
+  String get dashTabUsage => 'Usage';
+
+  @override
+  String get dashTabAudit => 'Audit log';
+
+  @override
+  String get dashTabData => 'Retention and export';
+
+  @override
+  String dashLastDays(String days) {
+    return 'Last $days days';
+  }
+
+  @override
+  String get dashUsageNotice =>
+      'Usage figures of the center only. This report contains no child results and no clinical notes.';
+
+  @override
+  String get dashUsageChildren => 'Children';
+
+  @override
+  String get dashUsageActive => 'Active';
+
+  @override
+  String get dashUsageDeactivated => 'Deactivated';
+
+  @override
+  String get dashUsageDeletionPending => 'Deletion requested';
+
+  @override
+  String get dashUsageWithPlan => 'With an active plan';
+
+  @override
+  String get dashUsagePlayed => 'Practised in the period';
+
+  @override
+  String get dashUsageAssignments => 'Assigned activities';
+
+  @override
+  String get dashUsageActiveHome => 'Active at home';
+
+  @override
+  String get dashUsageActiveCenter => 'Active at the center';
+
+  @override
+  String get dashUsagePaused => 'Paused';
+
+  @override
+  String get dashUsageCreated => 'Added in the period';
+
+  @override
+  String get dashUsageSessions => 'Practice sessions in the period';
+
+  @override
+  String get dashUsageDevices => 'Devices and sync';
+
+  @override
+  String get dashUsageDevicesActive => 'Registered devices';
+
+  @override
+  String get dashUsageDevicesHome => 'Family phones and tablets';
+
+  @override
+  String get dashUsageDevicesCenter => 'Center tablets';
+
+  @override
+  String dashUsageNotSynced(String hours) {
+    return 'Not synced for more than $hours hours';
+  }
+
+  @override
+  String get dashUsagePending => 'With data waiting to sync';
+
+  @override
+  String get dashUsageRejected => 'Uploads refused by the server';
+
+  @override
+  String get dashUsageStaff => 'Active accounts';
+
+  @override
+  String get dashAuditHelp =>
+      'Who did what and when. Entries cannot be changed and hold codes, never clinical text.';
+
+  @override
+  String get dashAuditFilter => 'Show';
+
+  @override
+  String get dashAuditAll => 'All actions';
+
+  @override
+  String get dashAuditSignIn => 'Sign-ins';
+
+  @override
+  String get dashAuditClinicalRead => 'Admin reads of clinical data';
+
+  @override
+  String get dashAuditProfileOpened => 'Child profiles opened';
+
+  @override
+  String get dashAuditAccounts => 'Accounts and roles';
+
+  @override
+  String get dashAuditInvitations => 'Invitations';
+
+  @override
+  String get dashAuditChildren => 'Child records';
+
+  @override
+  String get dashAuditGuardians => 'Guardians and specialists linked';
+
+  @override
+  String get dashAuditConsent => 'Consent';
+
+  @override
+  String get dashAuditPlans => 'Plans and goals';
+
+  @override
+  String get dashAuditAssignments => 'Assigned activities';
+
+  @override
+  String get dashAuditReleases => 'Shared with families';
+
+  @override
+  String get dashAuditContent => 'Content review';
+
+  @override
+  String get dashAuditSettings => 'Settings';
+
+  @override
+  String get dashAuditData => 'Data export and deletion';
+
+  @override
+  String get dashAuditRetention => 'Retention job';
+
+  @override
+  String get dashAuditColTime => 'Time';
+
+  @override
+  String get dashAuditColActor => 'Who';
+
+  @override
+  String get dashAuditColAction => 'Action';
+
+  @override
+  String get dashAuditColChild => 'Child';
+
+  @override
+  String get dashAuditColPurpose => 'Purpose';
+
+  @override
+  String get dashAuditColClient => 'From';
+
+  @override
+  String get dashAuditSystem => 'System';
+
+  @override
+  String get dashAuditClientApp => 'App';
+
+  @override
+  String get dashAuditClientDashboard => 'Dashboard';
+
+  @override
+  String get dashAuditClientServer => 'Server';
+
+  @override
+  String get dashAuditEmpty => 'No entries for this filter.';
+
+  @override
+  String get dashAuditLoadMore => 'Show older entries';
+
+  @override
+  String get dashAuditChildRemoved => 'Anonymised child';
+
+  @override
+  String get dashRetentionTitle => 'Retention periods';
+
+  @override
+  String get dashRetentionPending =>
+      'These periods are proposals until the legal check of data protection (decision D7). Until then nothing is deleted: the job only counts.';
+
+  @override
+  String get dashRetentionResults =>
+      'Practice results after a child is deactivated';
+
+  @override
+  String get dashRetentionClinical =>
+      'Plans and clinical notes after a child is deactivated';
+
+  @override
+  String get dashRetentionAudit => 'Audit log';
+
+  @override
+  String get dashRetentionExports => 'Export files';
+
+  @override
+  String get dashRetentionInvitations =>
+      'E-mail address of used or expired invitations';
+
+  @override
+  String get dashRetentionNotifications => 'Parent notifications';
+
+  @override
+  String get dashRetentionDays => 'Days';
+
+  @override
+  String dashRetentionProposal(String days) {
+    return 'Proposal: $days days';
+  }
+
+  @override
+  String get dashRetentionCenterValue => 'Set by the center';
+
+  @override
+  String get dashRetentionSave => 'Save periods';
+
+  @override
+  String get dashRetentionSaved => 'Periods saved';
+
+  @override
+  String get dashRetentionInvalid => 'Enter whole days from 1 to 3650.';
+
+  @override
+  String get dashRetentionRunTitle => 'Dry run';
+
+  @override
+  String get dashRetentionRunHelp =>
+      'Counts what the retention job would handle today. A dry run changes nothing and is recorded in the audit log.';
+
+  @override
+  String get dashRetentionRunAction => 'Run a dry run';
+
+  @override
+  String dashRetentionRunDone(String date) {
+    return 'Dry run of $date: nothing was deleted.';
+  }
+
+  @override
+  String get dashRetentionCandidates => 'Past the period';
+
+  @override
+  String get dashRetentionDeletionOff => 'Deletion is off until decision D7';
+
+  @override
+  String get dashExportTitle => 'Data export on request';
+
+  @override
+  String get dashExportHelp =>
+      'Exports everything stored about one child as a JSON file, for a family\'s request. Each export is recorded in the audit log.';
+
+  @override
+  String get dashExportChild => 'Child';
+
+  @override
+  String get dashExportAction => 'Export data';
+
+  @override
+  String dashExportReady(String date) {
+    return 'Export ready. The file expires on $date.';
+  }
+
+  @override
+  String get dashExportDownload => 'Download JSON';
+
+  @override
+  String get dashExportCopy => 'Copy JSON';
+
+  @override
+  String get dashExportCopied => 'Copied';
+
+  @override
+  String get parentNotifTile => 'Notifications';
+
+  @override
+  String get parentNotifTileHint => 'News from the center about home practice';
+
+  @override
+  String get parentNotifTitle => 'Notifications';
+
+  @override
+  String parentNotifUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new notifications',
+      one: 'One new notification',
+      zero: 'No new notifications',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get parentNotifHomeActivity =>
+      'A new home activity was added to the plan.';
+
+  @override
+  String get parentNotifPlanChanged => 'The specialist updated the home plan.';
+
+  @override
+  String get parentNotifNoteShared =>
+      'The specialist shared a new note or tip.';
+
+  @override
+  String get parentNotifProgressShared =>
+      'The specialist shared a progress summary.';
+
+  @override
+  String get parentNotifNew => 'New';
+
+  @override
+  String get parentNotifEmpty =>
+      'No notifications yet. News from the center will appear here.';
+
+  @override
+  String get parentNotifMarkAllRead => 'Mark all as read';
+
+  @override
+  String get parentNotifSettings => 'Notification settings';
+
+  @override
+  String get parentNotifPrefsTitle => 'What to hear about';
+
+  @override
+  String get parentNotifPrefHome => 'New home activities';
+
+  @override
+  String get parentNotifPrefPlan => 'Changes to the plan';
+
+  @override
+  String get parentNotifPrefNotes => 'Notes and tips';
+
+  @override
+  String get parentNotifPrefProgress => 'Progress summaries';
+
+  @override
+  String get parentNotifPushTitle => 'Phone notifications';
+
+  @override
+  String get parentNotifPush => 'Also alert me on this phone';
+
+  @override
+  String get parentNotifPushPending =>
+      'Phone alerts are not available yet. You will find everything here in the app.';
+
+  @override
+  String get parentNotifQuietTitle => 'Quiet hours';
+
+  @override
+  String get parentNotifQuiet => 'No phone alerts during quiet hours';
+
+  @override
+  String parentNotifQuietFrom(String time) {
+    return 'From $time';
+  }
+
+  @override
+  String parentNotifQuietTo(String time) {
+    return 'To $time';
+  }
+
+  @override
+  String get parentNotifQuietSame => 'Start and end must be different.';
+
+  @override
+  String get parentNotifSaved => 'Saved';
+
+  @override
+  String get parentPushPreview =>
+      'There is news from the center. Open Benaa to see it.';
+
+  @override
+  String get parentExportAction => 'Keep or share a summary';
+
+  @override
+  String get parentExportTitle => 'Summary to keep or share';
+
+  @override
+  String get parentExportHelp =>
+      'It holds only what the specialist shared with you.';
+
+  @override
+  String parentExportHeading(String name) {
+    return 'Summary for $name';
+  }
+
+  @override
+  String parentExportMade(String date) {
+    return 'Made on $date';
+  }
+
+  @override
+  String get parentExportCopy => 'Copy text';
+
+  @override
+  String get parentExportCopied =>
+      'Copied. You can paste it in a message or a note.';
+
+  @override
+  String get parentExportEmpty => 'Nothing has been shared with you yet.';
+
+  @override
+  String get dashTagCenterSession => 'Center session';
+
+  @override
+  String get dashHelpAdult => 'Adult helped';
+
+  @override
+  String dashSessionAdultHelped(int count) {
+    return 'Adult helped: $count';
+  }
+
+  @override
+  String get parentGeneralGuidanceTitle => 'How to help at home';
+
+  @override
+  String get parentGeneralGuidanceIntro =>
+      'General tips for the skills your child practises. Open a topic to read them.';
+
+  @override
+  String get parentGeneralGuidanceNote =>
+      'These are general tips from Benaa Center, not about your child\'s results.';
+
+  @override
+  String get dashOffscreenTask => 'Off-screen task';
+
+  @override
+  String get dashAddOffscreenTask => 'Add off-screen task';
+
+  @override
+  String get dashOffscreenEditTitle => 'Edit off-screen task';
+
+  @override
+  String get dashOffscreenNote =>
+      'A real-world task for home. The guardian marks it done or not done in the app; the marks appear in the results as parent reports, apart from game results.';
+
+  @override
+  String get dashOffscreenTemplate => 'Start from a task of the list';
+
+  @override
+  String get dashOffscreenTemplateNone => 'Write my own task';
+
+  @override
+  String get dashOffscreenDraftNote =>
+      'Tasks of the list are drafts until the clinical lead reviews them';
+
+  @override
+  String get dashOffscreenTaskText => 'What to do';
+
+  @override
+  String get dashOffscreenNoGoal =>
+      'No goal: choose a goal or a task from the list';
+
+  @override
+  String get dashOffscreenNeedText =>
+      'Write what to do in Arabic and in English.';
+
+  @override
+  String get dashOffscreenNeedSkill =>
+      'Choose a goal, or a task from the list so the skill is known.';
+
+  @override
+  String get dashModeRecommend => 'Suggest changes';
+
+  @override
+  String get dashModeRecommendHint =>
+      'The results page will suggest a difficulty change when the practice results meet the rules. Nothing changes until you save it.';
+
+  @override
+  String get dashModeRecommendLocked =>
+      'The difficulty is locked: no suggestions while the lock is on.';
+
+  @override
+  String get dashRecTitle => 'Suggestions to review';
+
+  @override
+  String get dashRecNotice =>
+      'Suggestions come from simple rules over the practice results of this period. They are not an assessment or a diagnosis. You decide: nothing changes until you save in the assignment panel.';
+
+  @override
+  String dashRecPendingD6(String trials, String raise, String lower) {
+    return 'Placeholder rules until the clinical lead sets them: at least $trials trials, raise at $raise% correct without help, more support below $lower%';
+  }
+
+  @override
+  String get dashRecNone =>
+      'No suggestions for this period. Only activities in \"suggest changes\" mode without a lock, and goals without an activity, get suggestions.';
+
+  @override
+  String dashRecRaise(String activity, String from, String to) {
+    return '$activity: consider moving from $from to $to';
+  }
+
+  @override
+  String dashRecLower(String activity, String from, String to) {
+    return '$activity: consider moving back from $from to $to';
+  }
+
+  @override
+  String dashRecHints(String activity) {
+    return '$activity: consider turning hints back on';
+  }
+
+  @override
+  String dashRecRelated(String activity, String other) {
+    return '$activity goes well at the highest level: consider also $other';
+  }
+
+  @override
+  String dashRecGoal(String goal, String other) {
+    return 'Goal $goal has no activity yet: consider $other';
+  }
+
+  @override
+  String dashRecEvidence(String trials, String independent, String assisted) {
+    return 'Based on $trials trials: $independent% correct without help, $assisted% correct with help';
+  }
+
+  @override
+  String get dashRecOpenW06 => 'Review in the assignment panel';
+
+  @override
+  String get dashRecOpenLibrary => 'Open the library';
+
+  @override
+  String get dashRecDismiss => 'Dismiss';
+
+  @override
+  String get dashAiTitle => 'AI support';
+
+  @override
+  String get dashAiRules =>
+      'AI can only draft texts for you. It never decides, diagnoses, approves, publishes or changes a plan, and it never writes to parents or children.';
+
+  @override
+  String get dashAiOff =>
+      'Off: needs the hosting and data protection decision first';
+
+  @override
+  String get dashAiPrivacy =>
+      'Only skill codes and counts are sent. No name, ID, birth date or notes.';
+
+  @override
+  String get dashAiDraftSummary => 'Draft a progress summary';
+
+  @override
+  String get dashAiDraftLabel => 'AI draft: check and edit';
+
+  @override
+  String get dashAiDraftNote =>
+      'Nothing is saved or shared automatically. Use the text only after you checked it.';
+
+  @override
+  String get dashAiDiscard => 'Discard draft';
+
+  @override
+  String get dashAiFailed => 'The AI draft could not be made. Try again later.';
+
+  @override
+  String get dashBuilderTitle => 'Activity builder';
+
+  @override
+  String get dashBuilderSubtitle =>
+      'Build a new activity for an existing game from the picture banks. It is saved as a draft and goes through review before children can play it.';
+
+  @override
+  String get dashBuilderFormTitle => 'New activity';
+
+  @override
+  String get dashBuilderNotice =>
+      'Start from a game the app already has. Every activity is checked with the same rules as the app, then a reviewer who did not build it approves it and an admin publishes it. Only published activities can be assigned.';
+
+  @override
+  String get dashBuilderEngine => 'Game';
+
+  @override
+  String get dashBuilderBank => 'Picture bank';
+
+  @override
+  String dashBuilderPictures(String count) {
+    return '$count pictures';
+  }
+
+  @override
+  String get dashBuilderTags => 'Which pictures';
+
+  @override
+  String get dashBuilderAllPictures => 'All pictures of the bank';
+
+  @override
+  String get dashBuilderSkill => 'Main skill';
+
+  @override
+  String get dashBuilderHome => 'Suitable for home';
+
+  @override
+  String get dashBuilderSettings => 'Game settings';
+
+  @override
+  String get dashBuilderTexts => 'Texts in Arabic and English';
+
+  @override
+  String get dashBuilderBoy => 'for a boy';
+
+  @override
+  String get dashBuilderGirl => 'for a girl';
+
+  @override
+  String get dashBuilderAiDraft => 'Draft the texts with AI';
+
+  @override
+  String get dashBuilderCheck => 'Check';
+
+  @override
+  String get dashBuilderValid => 'Ready: the activity follows the app\'s rules';
+
+  @override
+  String get dashBuilderInvalid => 'Fix these fields first:';
+
+  @override
+  String get dashBuilderFiles => 'Show files';
+
+  @override
+  String get dashBuilderFilesNote =>
+      'The same files as in the content folder of the repository. They can also be added there.';
+
+  @override
+  String get dashBuilderSave => 'Save as draft';
+
+  @override
+  String dashBuilderSaved(String id) {
+    return 'Saved as draft $id. Send it to review when it is ready.';
+  }
+
+  @override
+  String get dashBuilderSubmit => 'Send to review';
+
+  @override
+  String get dashBuilderSubmitted =>
+      'Sent to review. A reviewer will find it in content review.';
+
+  @override
+  String get dashBuilderVersions => 'Activities made with the builder';
+
+  @override
+  String get dashBuilderNoVersions =>
+      'No activities made with the builder yet.';
+
+  @override
+  String get dashBuilderOpenReview => 'Open content review';
+
+  @override
+  String get dashBuilderNoEngines => 'No game is available for the builder.';
+
+  @override
+  String get dashBuilderMade => 'Made with the builder';
+
+  @override
+  String get dashBuilderOwnNoApprove =>
+      'You built it: another reviewer approves it';
+
+  @override
   String playReadyAction(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'I\'m ready',

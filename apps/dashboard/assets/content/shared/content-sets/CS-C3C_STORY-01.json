@@ -6,7 +6,7 @@
       "itemId": "face_boy_happy",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/boy_happy.png"
+        "image": "shared/images/emotions/boy_happy.webp"
       },
       "label": "face_boy_happy",
       "tags": {
@@ -18,7 +18,7 @@
       "itemId": "face_boy_surprised",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/boy_surprised.png"
+        "image": "shared/images/emotions/boy_surprised.webp"
       },
       "label": "face_boy_surprised",
       "tags": {
@@ -30,7 +30,7 @@
       "itemId": "fruit_apple",
       "visual": {
         "kind": "image",
-        "image": "shared/images/fruit/apple_red.png"
+        "image": "shared/images/fruit/apple_red.webp"
       },
       "label": "fruit_apple",
       "tags": {
@@ -43,7 +43,7 @@
       "itemId": "fruit_banana",
       "visual": {
         "kind": "image",
-        "image": "shared/images/fruit/banana.png"
+        "image": "shared/images/fruit/banana.webp"
       },
       "label": "fruit_banana",
       "tags": {
@@ -56,7 +56,7 @@
       "itemId": "household_cup",
       "visual": {
         "kind": "image",
-        "image": "shared/images/household/cup.png"
+        "image": "shared/images/household/cup.webp"
       },
       "label": "household_cup",
       "tags": {
@@ -69,7 +69,7 @@
       "itemId": "animal_dog",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/dog.png"
+        "image": "shared/images/animals/dog.webp"
       },
       "label": "animal_dog",
       "tags": {
@@ -82,7 +82,7 @@
       "itemId": "animal_cat",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/cat.png"
+        "image": "shared/images/animals/cat.webp"
       },
       "label": "animal_cat",
       "tags": {
@@ -95,7 +95,7 @@
       "itemId": "animal_cow",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/cow.png"
+        "image": "shared/images/animals/cow.webp"
       },
       "label": "animal_cow",
       "tags": {

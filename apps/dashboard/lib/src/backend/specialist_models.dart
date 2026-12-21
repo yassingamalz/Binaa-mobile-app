@@ -491,11 +491,37 @@ class AssignmentDraft {
     this.goalId,
     this.skillId,
     this.days = const [],
+    this.difficultyMode = DifficultyMode.fixed,
     this.difficulty,
     this.difficultyLocked = false,
     this.overrides = const AssignmentOverrides(),
     this.guidance = const ParentGuidance(),
+    this.kind = AssignmentKind.activity,
+    this.taskText = const BiText(),
   });
+
+  /// An off-screen task (FR-AS-09, BK-090): [taskText] says what to do;
+  /// there is no activity ([activityId] empty, [activityVersion] 0).
+  const AssignmentDraft.offscreenTask({
+    required this.taskText,
+    required this.frequencyPerWeek,
+    this.goalId,
+    this.skillId,
+    this.days = const [],
+    this.guidance = const ParentGuidance(),
+  }) : kind = AssignmentKind.offscreenTask,
+       activityId = '',
+       activityVersion = 0,
+       place = AssignmentPlace.home,
+       difficultyMode = DifficultyMode.fixed,
+       difficulty = null,
+       difficultyLocked = false,
+       overrides = const AssignmentOverrides();
+
+  final AssignmentKind kind;
+
+  /// What to do, for the guardian (kind off-screen task).
+  final BiText taskText;
 
   final String activityId;
   final int activityVersion;
@@ -509,15 +535,40 @@ class AssignmentDraft {
   /// ISO weekdays 1 (Monday) – 7; empty = any day.
   final List<int> days;
 
-  /// Starting difficulty label (e.g. `D1`); mode is `fixed` in the MVP
-  /// (FR-AS-05).
+  /// `fixed` (MVP default) or `recommend`: W07 then shows difficulty
+  /// suggestions the specialist may apply (FR-AS-05, FR-AI-01, BK-089).
+  /// `auto_within_bounds` is not offered **[Assumption – pending D6]**.
+  final DifficultyMode difficultyMode;
+
+  /// Starting difficulty label (e.g. `D1`) (FR-AS-05).
   final String? difficulty;
   final bool difficultyLocked;
   final AssignmentOverrides overrides;
   final ParentGuidance guidance;
 
+  bool get isTask => kind == AssignmentKind.offscreenTask;
+
   bool get isHome =>
       place == AssignmentPlace.home || place == AssignmentPlace.both;
+
+  /// The same draft with another difficulty (a recommendation the
+  /// specialist applies in W06).
+  AssignmentDraft withDifficulty(String? value) => AssignmentDraft(
+    activityId: activityId,
+    activityVersion: activityVersion,
+    place: place,
+    frequencyPerWeek: frequencyPerWeek,
+    goalId: goalId,
+    skillId: skillId,
+    days: days,
+    difficultyMode: difficultyMode,
+    difficulty: value,
+    difficultyLocked: difficultyLocked,
+    overrides: overrides,
+    guidance: guidance,
+    kind: kind,
+    taskText: taskText,
+  );
 }
 
 /// One assignment as W04 lists it (FR-AS-10).
@@ -542,7 +593,14 @@ class PlanAssignment {
     this.guidance = const ParentGuidance(),
     this.newerVersion,
     this.homeDoneThisWeek = 0,
+    this.kind = AssignmentKind.activity,
+    this.taskText = const BiText(),
   });
+
+  final AssignmentKind kind;
+
+  /// What to do (kind off-screen task, FR-AS-09).
+  final BiText taskText;
 
   final String id;
   final String activityId;
@@ -573,19 +631,31 @@ class PlanAssignment {
   bool get isOpen =>
       status == AssignmentStatus.active || status == AssignmentStatus.paused;
 
-  AssignmentDraft toDraft() => AssignmentDraft(
-    activityId: activityId,
-    activityVersion: activityVersion,
-    goalId: goalId,
-    skillId: skillId,
-    place: place,
-    frequencyPerWeek: frequencyPerWeek,
-    days: days,
-    difficulty: difficulty,
-    difficultyLocked: difficultyLocked,
-    overrides: overrides,
-    guidance: guidance,
-  );
+  bool get isTask => kind == AssignmentKind.offscreenTask;
+
+  AssignmentDraft toDraft() => isTask
+      ? AssignmentDraft.offscreenTask(
+          taskText: taskText,
+          frequencyPerWeek: frequencyPerWeek,
+          goalId: goalId,
+          skillId: skillId,
+          days: days,
+          guidance: guidance,
+        )
+      : AssignmentDraft(
+          activityId: activityId,
+          activityVersion: activityVersion,
+          goalId: goalId,
+          skillId: skillId,
+          place: place,
+          frequencyPerWeek: frequencyPerWeek,
+          days: days,
+          difficultyMode: difficultyMode,
+          difficulty: difficulty,
+          difficultyLocked: difficultyLocked,
+          overrides: overrides,
+          guidance: guidance,
+        );
 }
 
 /// One row of an assignment's history (FR-AS-07: who and when).
@@ -879,9 +949,19 @@ class ContentVersion {
     this.approvedByName,
     this.approvedAt,
     this.publishedAt,
+    this.builderFiles,
+    this.authorId,
   });
 
   final LibraryActivity activity;
+
+  /// The user who built it with the activity builder (BK-092), when known.
+  /// That user never approves it (docs/18 §2 "Author ≠ clinical approver").
+  final String? authorId;
+
+  /// A version made with the activity builder (BK-092): its content files
+  /// (path relative to `content/` → JSON text), for the W10 preview.
+  final Map<String, String>? builderFiles;
   final String? approvedByName;
   final DateTime? approvedAt;
   final DateTime? publishedAt;

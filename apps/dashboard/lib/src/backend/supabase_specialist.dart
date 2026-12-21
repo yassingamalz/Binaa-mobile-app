@@ -145,6 +145,28 @@ mixin _SupabaseSpecialist {
     final l = lib['$id@$version'];
     final newest = latest[id];
     final overrides = a['overrides'] as Map<String, dynamic>? ?? const {};
+    if (a['kind'] == AssignmentKind.offscreenTask.wire) {
+      final task = BiText.fromJson(a['task_text']);
+      return PlanAssignment(
+        id: a['id'] as String,
+        kind: AssignmentKind.offscreenTask,
+        taskText: task,
+        activityId: '',
+        activityVersion: 0,
+        title: task,
+        engineId: '',
+        goalId: a['goal_id'] as String?,
+        skillId: a['skill_id'] as String?,
+        place: AssignmentPlace.fromWire(a['place']),
+        frequencyPerWeek: (a['frequency_per_week'] as num?)?.toInt() ?? 1,
+        days: [
+          for (final d in (a['days'] as List?) ?? const []) (d as num).toInt(),
+        ],
+        guidance: ParentGuidance.fromJson(a['parent_guidance']),
+        status: AssignmentStatus.fromWire(a['status']),
+        homeDoneThisWeek: doneThisWeek[a['id']] ?? 0,
+      );
+    }
     return PlanAssignment(
       id: a['id'] as String,
       activityId: id,
@@ -479,20 +501,36 @@ mixin _SupabaseSpecialist {
 
   // --- W06 -----------------------------------------------------------------
 
-  Map<String, Object?> _assignmentRow(AssignmentDraft d) => {
-    'goal_id': d.goalId,
-    'skill_id': d.skillId,
-    'activity_id': d.activityId,
-    'activity_version': d.activityVersion,
-    'place': d.place.wire,
-    'frequency_per_week': d.frequencyPerWeek,
-    'days': d.days.isEmpty ? null : d.days,
-    'difficulty_mode': DifficultyMode.fixed.wire,
-    'difficulty_bounds': d.difficulty == null ? null : {'start': d.difficulty},
-    'difficulty_locked': d.difficultyLocked,
-    'overrides': d.overrides.toJson(),
-    'parent_guidance': d.guidance.isEmpty ? null : d.guidance.toJson(),
-  };
+  Map<String, Object?> _assignmentRow(AssignmentDraft d) => d.isTask
+      ? {
+          // Off-screen task (FR-AS-09): no activity, the text for the
+          // guardian in task_text (docs/11 §9).
+          'goal_id': d.goalId,
+          'skill_id': d.skillId,
+          'activity_id': null,
+          'activity_version': null,
+          'task_text': d.taskText.toJson(),
+          'place': AssignmentPlace.home.wire,
+          'frequency_per_week': d.frequencyPerWeek,
+          'days': d.days.isEmpty ? null : d.days,
+          'parent_guidance': d.guidance.isEmpty ? null : d.guidance.toJson(),
+        }
+      : {
+          'goal_id': d.goalId,
+          'skill_id': d.skillId,
+          'activity_id': d.activityId,
+          'activity_version': d.activityVersion,
+          'place': d.place.wire,
+          'frequency_per_week': d.frequencyPerWeek,
+          'days': d.days.isEmpty ? null : d.days,
+          'difficulty_mode': d.difficultyMode.wire,
+          'difficulty_bounds': d.difficulty == null
+              ? null
+              : {'start': d.difficulty},
+          'difficulty_locked': d.difficultyLocked,
+          'overrides': d.overrides.toJson(),
+          'parent_guidance': d.guidance.isEmpty ? null : d.guidance.toJson(),
+        };
 
   Future<PlanAssignment> _assignmentById(String childId, String id) async {
     final row = await _db.from('assignments').select().eq('id', id).single();
@@ -516,7 +554,7 @@ mixin _SupabaseSpecialist {
           'center_id': child['center_id'],
           'child_id': childId,
           'plan_id': plan.planId,
-          'kind': 'activity',
+          'kind': draft.kind.wire,
           'created_by': _uid,
         })
         .select('id')
@@ -844,7 +882,8 @@ mixin _SupabaseSpecialist {
       await _db
           .from('activity_versions')
           .select(
-            'activity_id, version, approved_by, approved_at, published_at',
+            'activity_id, version, approved_by, approved_at, published_at, '
+            'authored_by_ref, config, activity_version_locales(locale, texts)',
           ),
     );
     final names = await _names({
@@ -854,6 +893,21 @@ mixin _SupabaseSpecialist {
     final meta = {
       for (final r in rows) '${r['activity_id']}@${r['version']}': r,
     };
+    const json = JsonEncoder.withIndent('  ');
+    // Builder versions (BK-092) carry their files for the W10 preview.
+    Map<String, String>? files(Map<String, dynamic>? r) {
+      if (r == null ||
+          !('${r['authored_by_ref'] ?? ''}').startsWith('builder:')) {
+        return null;
+      }
+      final id = r['activity_id'] as String;
+      return {
+        'shared/activities/$id.json': json.convert(r['config']),
+        for (final l in _list(r['activity_version_locales']))
+          '${l['locale']}/activities/$id.json': json.convert(l['texts']),
+      };
+    }
+
     return [
       for (final a in lib)
         ContentVersion(
@@ -861,6 +915,11 @@ mixin _SupabaseSpecialist {
           approvedByName: names[meta[a.key]?['approved_by']],
           approvedAt: _at(meta[a.key]?['approved_at']),
           publishedAt: _at(meta[a.key]?['published_at']),
+          builderFiles: files(meta[a.key]),
+          authorId: switch ('${meta[a.key]?['authored_by_ref'] ?? ''}') {
+            final ref when ref.startsWith('builder:') => ref.substring(8),
+            _ => null,
+          },
         ),
     ];
   });

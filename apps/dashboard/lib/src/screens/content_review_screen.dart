@@ -1,10 +1,13 @@
 import 'package:benaa_core_models/benaa_core_models.dart';
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/backend.dart';
+import '../router.dart';
 import '../scope.dart';
+import '../tools/offscreen_catalog.dart' show bundledContent;
 import '../widgets/common.dart';
 import '../widgets/labels.dart';
 import '../widgets/preview_player.dart';
@@ -51,7 +54,19 @@ class _ContentReviewScreenState extends State<ContentReviewScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        PageHeader(title: l.dashContentTitle, subtitle: l.dashContentSubtitle),
+        PageHeader(
+          title: l.dashContentTitle,
+          subtitle: l.dashContentSubtitle,
+          actions: [
+            // Activity builder (BK-092): its drafts come back here.
+            FilledButton.tonalIcon(
+              key: const Key('openBuilder'),
+              icon: const Icon(Icons.construction_outlined),
+              label: Text(l.dashBuilderTitle),
+              onPressed: () => context.go(DashRoutes.builder),
+            ),
+          ],
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(
             BenaaSpacing.lg,
@@ -263,7 +278,9 @@ class _ReviewDialogState extends State<_ReviewDialog> {
     final blocked = v.blockers.isNotEmpty;
     final reviewer = user?.isSpecialist ?? false;
     final admin = user?.isAdmin ?? false;
-    final canReview = reviewer && status == ReviewStatus.inReview;
+    // The builder of an activity never approves it (docs/18 §2).
+    final ownBuild = v.authorId != null && v.authorId == user?.userId;
+    final canReview = reviewer && status == ReviewStatus.inReview && !ownBuild;
     final sections = [
       for (final s in ChecklistSection.values)
         if (s != ChecklistSection.h || a.aiGenerated) s,
@@ -292,6 +309,19 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                   ),
                   if (a.aiGenerated)
                     StatusChip(l.dashAiGenerated, icon: Icons.auto_awesome),
+                  if (v.builderFiles != null)
+                    StatusChip(
+                      l.dashBuilderMade,
+                      key: const Key('reviewBuilderChip'),
+                      icon: Icons.construction_outlined,
+                    ),
+                  if (ownBuild && status == ReviewStatus.inReview)
+                    StatusChip(
+                      l.dashBuilderOwnNoApprove,
+                      key: const Key('reviewOwnBuild'),
+                      tone: ChipTone.attention,
+                      icon: Icons.person_outline,
+                    ),
                   if (v.approvedByName != null && v.approvedAt != null)
                     Text(
                       l.dashApprovedBy(
@@ -308,6 +338,12 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                       context,
                       activityId: a.activityId,
                       title: title,
+                      read: switch (v.builderFiles) {
+                        final files? => (
+                          p,
+                        ) async => files[p] ?? await bundledContent(p),
+                        null => null,
+                      },
                     ),
                   ),
                 ],

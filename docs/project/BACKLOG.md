@@ -643,14 +643,16 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-054, D6 [Assumption – pending D6: engine confirmed by specialists]
 
 ### BK-056 – "Match sounds with pictures" engine (Choice preset)
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-21 sound, odd, WebP (PR) · Status: In progress – engine done, awaiting visual approval (final test); playable activities wait for the voices (BK-119)
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want a sound-to-picture game, so that I can train auditory recognition and receptive vocabulary with Egyptian Arabic audio.
 - Acceptance criteria:
-  - [ ] Preset `ENG.SOUND_PICTURE` on F1 (catalog #6): audio prompt, replay, picture options
-  - [ ] Works with sound off only through a visible notice to the adult, never as a failure for the child [Suggestion]
-  - [ ] Contract suite and goldens as in BK-055
+  - [x] Preset `ENG.SOUND_PICTURE` on F1 (catalog #6): audio prompt, replay, picture options
+  - [x] Works with sound off only through a visible notice to the adult, never as a failure for the child [Suggestion]
+  - [x] Contract suite and goldens as in BK-055
+  - [ ] Demo activities on CS-OBJECTS-01 with the recorded words (BK-119)
+- Progress (PR binaa/bk-056-116-117-sound-odd-webp, 2026-12-21): user answers (interactive questions) block "BK-056 + BK-116 + BK-117 (Recommended)", sound "Parola parlata (Recommended)". Mode `soundType: "spoken_word"` with `optionsCount` 2–4, `showTextLabel`, `distractors` (`any` | `same_group`); error codes `semantic_lure` (same group) and `unrelated`, chosen item in `errorDetail`; `acoustic_lure`, `replayLimit` and `autoplay` not yet. Content items get per-locale `audio` (already in the content-set schema); presets get `promptAudio`; the player plays instruction + word on the first trial, the word on each next trial, instruction + word on replay and hint 1; the round «listen» button replays the word; with sound off it shows a muted speaker and the word for the adult. On a short phone play area the button sits beside the cards, on tablets above them [Suggestion]. Validator mirrors the preset (`ENGINES`). Egyptian Arabic words and the instruction written with Codex CLI (`design/explorations/2026-12-21_bk056_words/words.json`), with the Gemini TTS script; the voices come later (user: "in una chat futura faremo tutte le voci"), so no sound activity is bundled yet. Goldens BK-056_sound_word_* (8, Linux CI) from a demo activity served in the test.
 - Depends on: BK-055, D6, D18
 
 ### BK-057 – Pairing family and "Match identical objects" engine
@@ -711,6 +713,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Arabic audio recorded Egyptian Arabic for released versions; TTS only in drafts (D18); English per docs/14-mvp-scope.md section 5
   - [ ] Levels and criteria filled by the clinical owner; every activity `approved` by a specialist before publishing [Assumption – pending D6]
 - Progress (2026-12-19, PR binaa/bk-083-followups-bk-061-content): user answers (interactive questions) images "Vestiti (Recommended),Oggetti di casa (Recommended),Verdure e cibo,Veicoli", activities "≥2 per motore, oggetti veri (Recommended)". Shared picture bank CS-OBJECTS-01: 36 pictures in six groups (fruit and home animals from AR-028; clothes, home things, vegetables and food, vehicles from AR-031 – AR-034, generated with Codex CLI, D73), tags `group`, `kind`, `name`. Six new demo activities: ACT-ODD_OBJECT-0001 (COG.CLS, basis `kind`), ACT-MATCH_OBJECT-0001 (VIS.MAS), ACT-SORT_FRUIT_ANIMAL-0001 and ACT-SORT_CLOTHES_HOME-0001 (COG.CLS), ACT-MEMORY_FRUIT-0001 (COG.MEM), ACT-EMOTION_FACE-0002 (SOC.EMR, four faces, D2). With the earlier ones: 13 activities, every MVP engine but ENG.SOUND_PICTURE (not built, BK-056) has at least two; 12 in the demo list. [Assumption – pending D6] groups, item names, levels and values are placeholders; every activity stays `draft`. Not done: audio (voices "later"), environmental sounds, specialist review, item names spoken. Follow-up found in the screenshots: ENG.ODD_ONE_OUT repeats one member item (three identical buses + cheese); with real objects three different members of the kind would train classification better → BK-116.
+- Progress (PR binaa/bk-056-116-117-sound-odd-webp, 2026-12-21): ACT-ODD_OBJECT-0001 now uses different members of one kind (BK-116, version 2); new ACT-ODD_OBJECT-0002 (three fruits and one other food, D2); content pictures bundled as 512 px WebP (BK-117).
 - Depends on: BK-053, BK-026, BK-027, D6, D18, D25
 
 ### BK-062 – Content review and publish screen (W10)
@@ -900,7 +903,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E12 – Center session
 
 ### BK-078 – Center session overlay and adult-assisted tag (S02)
-- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #15 (2026-12-21); the center-session tag in W07 is still to do (dashboard)
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – app side PR #15, W07 center-session tag and adult-helped marks PR #16 (2026-12-21)
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a specialist in a session, I want results tagged as center session and to mark a trial as adult-assisted with one tap, so that center and home data stay apart and assisted answers are not counted as independent.
@@ -997,7 +1000,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-082, D29, D6
 
 ### BK-087 – Guardian notifications (A08)
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #16 (2026-12-21); in-app only, push delivery (app and server sender) waits for D30/D7
 - Visual: yes
 - Labels: phase:5, type:feature, area:parent, lang:ar, lang:en, scope:later
 - Story: As a parent, I want to be told when new home activities or recommendations arrive, so that I do not miss them.
@@ -1006,7 +1009,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-077, D30
 
 ### BK-088 – Reports: printable, parent export, admin usage and audit viewer
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #16 (2026-12-21)
 - Visual: yes
 - Labels: phase:5, type:feature, area:dashboard, lang:ar, lang:en, scope:later
 - Story: As a specialist or admin, I want printable reports and an audit viewer, so that I can share progress offline and check access.
@@ -1015,7 +1018,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-072, BK-082
 
 ### BK-089 – Difficulty recommendations and AI support for specialists
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #17 (2026-12-21); thresholds are placeholders [pending D6], AI support off until D7
 - Visual: yes
 - Labels: phase:5, type:feature, area:dashboard, lang:ar, lang:en, needs-specialist-review, scope:later
 - Story: As a specialist, I want recommendations for difficulty and activities, so that I save time while I keep every decision.
@@ -1024,7 +1027,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-082, D6, D7
 
 ### BK-090 – Off-screen tasks and parent guidance content
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #17 (2026-12-21); task and guide catalogue in draft, clinical review pending D6
 - Visual: yes
 - Labels: phase:5, type:feature, area:parent, area:dashboard, lang:ar, lang:en, scope:later
 - Story: As a specialist, I want to assign real-world tasks and give parents general how-to-help guidance, so that practice also happens away from the screen.
@@ -1034,7 +1037,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-070, BK-076
 
 ### BK-091 – Automated retention and data export
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #16 (2026-12-21); real deletion stays off until D7 (`private.retention_deletion_enabled()`), retention periods are assumptions
 - Visual: no
 - Labels: phase:5, type:feature, area:backend, scope:later
 - Story: As the center, I want retention periods applied automatically and data exports on request, so that we keep children's data no longer than allowed.
@@ -1043,7 +1046,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-047, D7
 
 ### BK-092 – Activity builder in the dashboard
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #17 (2026-12-21)
 - Visual: yes
 - Labels: phase:5, type:feature, area:dashboard, lang:ar, lang:en, scope:later
 - Story: As a content author without git, I want to build activities in the dashboard, so that the center can create content without JSON files.
@@ -1384,25 +1387,27 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-053, BK-061, D18
 
 ### BK-116 – Odd one out with different members of a kind (real objects)
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-21 sound, odd, WebP (PR) · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: phase:3, type:feature, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a specialist, I want the members of an odd-one-out trial to be different items of the same kind (three vehicles + one food), so that the game trains classification and not only visual sameness.
 - Origin: BK-061 screenshots (2026-12-19): ACT-ODD_OBJECT-0001 shows three identical buses and a cheese, because ENG.ODD_ONE_OUT repeats one member item (right for the shapes).
 - Acceptance criteria:
-  - [ ] New engine parameter (e.g. `members: "same" | "distinct"`), default as today; in the validator's `ENGINES` in the same PR
-  - [ ] ACT-ODD_OBJECT-0001 uses distinct members; contract tests and goldens
+  - [x] New engine parameter (e.g. `members: "same" | "distinct"`), default as today; in the validator's `ENGINES` in the same PR
+  - [x] ACT-ODD_OBJECT-0001 uses distinct members; contract tests and goldens
+- Done (PR binaa/bk-056-116-117-sound-odd-webp, 2026-12-21): user answer "Esistente + 1 nuova (Recommended)". `members: "distinct"` picks different items of one basis value (no value twice in a row, no odd item twice in a row); ACT-ODD_OBJECT-0001 (three of a kind + one of another kind) and the new ACT-ODD_OBJECT-0002 (basis `group` within food: fruits vs other food, D2) in the demo list; shapes keep `same`. Dart and validator tests; goldens regenerated on Linux.
 - Depends on: BK-055, BK-061, D6
 
 ### BK-117 – Smaller content pictures in the app
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: 2026-12-21 sound, odd, WebP (PR) · Status: Done
 - Visual: no
 - Labels: phase:3, type:chore, area:engine, scope:mvp
 - Story: As a family with a small phone, I want a smaller app, so that it installs and updates quickly.
 - Origin: BK-061 (2026-12-19): 60 content pictures at 1024 px PNG are about 50 MB; the cards show them at most about 300 px.
 - Acceptance criteria:
-  - [ ] Bundle pictures at 512 px (WebP or PNG), originals kept outside the app; asset budget of BK-115
-  - [ ] Goldens unchanged or regenerated on Linux
+  - [x] Bundle pictures at 512 px (WebP or PNG), originals kept outside the app; asset budget of BK-115 (the budget check itself stays in BK-115)
+  - [x] Goldens unchanged or regenerated on Linux
+- Done (PR binaa/bk-056-116-117-sound-odd-webp, 2026-12-21): user answer "WebP 512 px (Recommended)". 52 pictures converted with ffmpeg (lanczos, quality 90, alpha kept): `content/shared/images` 45 MB → 1.7 MB (same in the app and dashboard copies); 1024 px originals moved to `design/originals/content-images/` (not bundled).
 - Depends on: BK-061, BK-115
 
 ### BK-118 – "New home results" window configurable per center (D78)
@@ -1416,3 +1421,15 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Change audited
 - Depends on: BK-073, D78
 
+### BK-119 – Voices of the content: sound–picture words and the missing instructions
+- Phase: P3 · Batch: TBD (a later chat, user: "in una chat futura faremo tutte le voci") · Status: To do
+- Visual: no
+- Labels: phase:3, type:content, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a child who cannot read, I want to hear every word and instruction, so that I can play the games on my own.
+- Origin: BK-056 (2026-12-21): the engine is ready but has no recorded words; memory, emotions and the BK-061 activities have no instruction voice either.
+- Acceptance criteria:
+  - [ ] Draft TTS (D18) with GEMINI_API_KEY from the environment, never in a file: the 36 CS-OBJECTS-01 words in Egyptian Arabic and English and the ENG.SOUND_PICTURE instruction (boy, girl, English) from `design/explorations/2026-12-21_bk056_words/` (`generate.py`, `check.py`, text by Codex CLI)
+  - [ ] Every clip checked with the phonetic transcription (L23) and its duration; `audio` paths in CS-OBJECTS-01; demo activities ACT-SOUND_WORD-0001/0002 in the app
+  - [ ] Instruction voices for the activities that have none yet (memory, emotions, BK-061 slice, ACT-ODD_OBJECT-0002)
+  - [ ] Recorded voice before release (D18)
+- Depends on: BK-056, BK-061, D6, D18

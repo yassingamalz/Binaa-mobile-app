@@ -34,6 +34,8 @@ const List<String> demoActivityIds = [
   'ACT-MEMORY_FRUIT-0001',
   'ACT-SORT_CLOTHES_HOME-0001',
   'ACT-EMOTION_FACE-0002',
+  // BK-116: different members of one kind.
+  'ACT-ODD_OBJECT-0002',
 ];
 
 /// The demo activity after [activityId] (round robin).

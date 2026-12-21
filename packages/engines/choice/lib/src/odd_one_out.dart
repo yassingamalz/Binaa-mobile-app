@@ -11,8 +11,10 @@ class ChoiceOption {
   final String itemId;
 }
 
-/// One trial of "Find the odd one out": the same item several times and
-/// one item that differs in the activity's basis tag.
+/// One trial of "Find the odd one out": cards that share the activity's
+/// basis tag (the same item several times, or different items of the same
+/// kind with `members: "distinct"`, BK-116) and one item that differs in
+/// that tag.
 class OddOneOutTrial extends Trial {
   const OddOneOutTrial({
     required this.memberItemId,
@@ -21,6 +23,7 @@ class OddOneOutTrial extends Trial {
     required this.oddOptionId,
   });
 
+  /// The first member item (with `members: "same"` every member).
   final String memberItemId;
   final String oddItemId;
   final List<ChoiceOption> options;
@@ -58,12 +61,26 @@ class OddOneOutPreset extends EnginePreset<OddOneOutTrial> {
     SkillId('VIS.DSC'),
   };
 
-  /// `engineParams` read from the activity.
-  static ({int itemsPerTrial, String basis}) params(ActivityConfig config) {
+  /// Values of `members`: the same item on every member card (shapes,
+  /// colours), or different items that share the basis value (three
+  /// vehicles and one food, BK-116).
+  static const String membersSame = 'same';
+  static const String membersDistinct = 'distinct';
+
+  /// `engineParams` read from the activity. `members` is optional
+  /// (default [membersSame]).
+  static ({int itemsPerTrial, String basis, String members}) params(
+    ActivityConfig config,
+  ) {
     final r = JsonFields(config.engineParams, 'engineParams');
+    final members = r.optString('members') ?? membersSame;
+    if (members != membersSame && members != membersDistinct) {
+      throw r.error('members', 'expected "$membersSame" or "$membersDistinct"');
+    }
     return (
       itemsPerTrial: r.integer('itemsPerTrial', min: 3, max: 6),
       basis: r.string('basis'),
+      members: members,
     );
   }
 
@@ -89,6 +106,31 @@ class OddOneOutPreset extends EnginePreset<OddOneOutTrial> {
         'needs items with at least two values of tag "${p.basis}"',
       );
     }
+    if (p.members == membersDistinct &&
+        _distinctGroups(pool, p.basis, p.itemsPerTrial).isEmpty) {
+      throw ActivityDataException(
+        'contentRef',
+        'members "distinct" needs a value of tag "${p.basis}" with at least '
+            '${p.itemsPerTrial - 1} items',
+      );
+    }
+  }
+
+  /// Basis values with enough items for the member cards of a distinct
+  /// trial, sorted (so a seed plans the same trials).
+  static List<String> _distinctGroups(
+    List<ContentItem> pool,
+    String basis,
+    int itemsPerTrial,
+  ) {
+    final counts = <String, int>{};
+    for (final i in pool) {
+      counts.update(i.tags[basis]!, (c) => c + 1, ifAbsent: () => 1);
+    }
+    return [
+      for (final e in counts.entries)
+        if (e.value >= itemsPerTrial - 1) e.key,
+    ]..sort();
   }
 
   @override
@@ -99,6 +141,9 @@ class OddOneOutPreset extends EnginePreset<OddOneOutTrial> {
   ) {
     final p = params(config);
     final pool = _pool(config, content, p.basis);
+    if (p.members == membersDistinct) {
+      return _planDistinct(config, pool, p.basis, p.itemsPerTrial, random);
+    }
     final trials = <OddOneOutTrial>[];
     String? lastMember;
     int? lastOddIndex;
@@ -141,6 +186,70 @@ class OddOneOutPreset extends EnginePreset<OddOneOutTrial> {
         ),
       );
       lastMember = member.itemId;
+      lastOddIndex = oddIndex;
+    }
+    return trials;
+  }
+
+  /// Trials with different member items of one basis value (BK-116): no
+  /// basis value twice in a row when another fits, no odd item twice in a
+  /// row, odd card not at the same place twice in a row.
+  List<OddOneOutTrial> _planDistinct(
+    ActivityConfig config,
+    List<ContentItem> pool,
+    String basis,
+    int itemsPerTrial,
+    Random random,
+  ) {
+    final groups = _distinctGroups(pool, basis, itemsPerTrial);
+    final trials = <OddOneOutTrial>[];
+    String? lastGroup;
+    String? lastOdd;
+    int? lastOddIndex;
+    for (var t = 0; t < config.questionCount; t++) {
+      final fresh = [
+        for (final g in groups)
+          if (g != lastGroup) g,
+      ];
+      final from = fresh.isNotEmpty ? fresh : groups;
+      final group = from[random.nextInt(from.length)];
+      final members = [
+        for (final i in pool)
+          if (i.tags[basis] == group) i,
+      ]..shuffle(random);
+      final chosen = members.take(itemsPerTrial - 1).toList();
+      final odds = [
+        for (final i in pool)
+          if (i.tags[basis] != group && i.itemId != lastOdd) i,
+      ];
+      final oddFrom = odds.isNotEmpty
+          ? odds
+          : [
+              for (final i in pool)
+                if (i.tags[basis] != group) i,
+            ];
+      final odd = oddFrom[random.nextInt(oddFrom.length)];
+      var oddIndex = random.nextInt(itemsPerTrial);
+      if (oddIndex == lastOddIndex) {
+        oddIndex =
+            (oddIndex + 1 + random.nextInt(itemsPerTrial - 1)) % itemsPerTrial;
+      }
+      final cards = [for (final m in chosen) m.itemId]
+        ..insert(oddIndex, odd.itemId);
+      final options = [
+        for (var i = 0; i < cards.length; i++)
+          ChoiceOption('t${t}_o$i', cards[i]),
+      ];
+      trials.add(
+        OddOneOutTrial(
+          memberItemId: chosen.first.itemId,
+          oddItemId: odd.itemId,
+          options: List.unmodifiable(options),
+          oddOptionId: options[oddIndex].optionId,
+        ),
+      );
+      lastGroup = group;
+      lastOdd = odd.itemId;
       lastOddIndex = oddIndex;
     }
     return trials;

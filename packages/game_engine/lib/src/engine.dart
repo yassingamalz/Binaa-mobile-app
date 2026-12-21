@@ -59,6 +59,8 @@ class PlayAreaProps {
     required this.targetSize,
     this.assetRoot = '',
     this.easternNumerals = false,
+    this.onReplayPrompt,
+    this.soundOn = true,
   });
 
   /// The trial (the preset's own trial type).
@@ -88,6 +90,16 @@ class PlayAreaProps {
   /// Numbers drawn by the engine use Eastern Arabic digits (٠–٩): the
   /// child's numeral accommodation (D16, FR-CM-19) in Arabic.
   final bool easternNumerals;
+
+  /// Plays the trial's prompt sound again ([EnginePreset.promptAudio]),
+  /// e.g. from the "listen" button of ENG.SOUND_PICTURE; null when the
+  /// player has no sound to replay.
+  final VoidCallback? onReplayPrompt;
+
+  /// The app's sound switch (A06). When off, an engine that relies on a
+  /// sound shows a visible notice for the adult instead (never a failure
+  /// for the child).
+  final bool soundOn;
 
   /// The child's addressee as the `gender` argument of the ARB selects
   /// (`female` or `other`, D70).
@@ -134,6 +146,14 @@ abstract class EnginePreset<T extends Trial> {
 
   /// Option the engine shows when it models the answer (hint level 4).
   String answerOf(T trial);
+
+  /// Sound the player plays at the start of [trial] (after the
+  /// instruction on the first one), on hint level 1 and on replay: the
+  /// file of [locale], relative to the content bundle
+  /// ([ContentItem.audio]), or null when the trial has no sound of its
+  /// own (or none in [locale]).
+  String? promptAudio(T trial, ContentSet content, ContentLocale locale) =>
+      null;
 
   /// Draws the play area.
   Widget buildPlayArea(BuildContext context, PlayAreaProps props);

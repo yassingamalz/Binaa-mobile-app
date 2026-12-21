@@ -6,7 +6,7 @@
       "itemId": "household_bed",
       "visual": {
         "kind": "image",
-        "image": "shared/images/household/bed.png"
+        "image": "shared/images/household/bed.webp"
       },
       "label": "household_bed",
       "tags": {
@@ -17,7 +17,7 @@
       "itemId": "fruit_strawberry",
       "visual": {
         "kind": "image",
-        "image": "shared/images/fruit/strawberry.png"
+        "image": "shared/images/fruit/strawberry.webp"
       },
       "label": "fruit_strawberry",
       "tags": {
@@ -28,7 +28,7 @@
       "itemId": "animal_dog",
       "visual": {
         "kind": "image",
-        "image": "shared/images/animals/dog.png"
+        "image": "shared/images/animals/dog.webp"
       },
       "label": "animal_dog",
       "tags": {
@@ -39,7 +39,7 @@
       "itemId": "vehicle_airplane",
       "visual": {
         "kind": "image",
-        "image": "shared/images/vehicles/airplane.png"
+        "image": "shared/images/vehicles/airplane.webp"
       },
       "label": "vehicle_airplane",
       "tags": {
@@ -50,7 +50,7 @@
       "itemId": "face_boy_calm",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/boy_calm.png"
+        "image": "shared/images/emotions/boy_calm.webp"
       },
       "label": "face_boy_calm",
       "tags": {
@@ -63,7 +63,7 @@
       "itemId": "face_girl_happy",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/girl_happy.png"
+        "image": "shared/images/emotions/girl_happy.webp"
       },
       "label": "face_girl_happy",
       "tags": {
@@ -76,7 +76,7 @@
       "itemId": "face_boy_scared",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/boy_scared.png"
+        "image": "shared/images/emotions/boy_scared.webp"
       },
       "label": "face_boy_scared",
       "tags": {
@@ -89,7 +89,7 @@
       "itemId": "face_girl_surprised",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/girl_surprised.png"
+        "image": "shared/images/emotions/girl_surprised.webp"
       },
       "label": "face_girl_surprised",
       "tags": {

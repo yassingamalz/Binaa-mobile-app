@@ -6,7 +6,7 @@
       "itemId": "face_boy_sad",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/boy_sad.png"
+        "image": "shared/images/emotions/boy_sad.webp"
       },
       "label": "face_boy_sad",
       "tags": {
@@ -18,7 +18,7 @@
       "itemId": "face_girl_scared",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/girl_scared.png"
+        "image": "shared/images/emotions/girl_scared.webp"
       },
       "label": "face_girl_scared",
       "tags": {
@@ -30,7 +30,7 @@
       "itemId": "face_girl_happy",
       "visual": {
         "kind": "image",
-        "image": "shared/images/emotions/girl_happy.png"
+        "image": "shared/images/emotions/girl_happy.webp"
       },
       "label": "face_girl_happy",
       "tags": {

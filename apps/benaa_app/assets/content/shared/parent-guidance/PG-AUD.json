@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "guideId": "PG-AUD",
+  "version": 1,
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "AUD",
+  "skills": [
+    "AUD.REC",
+    "AUD.INS",
+    "AUD.ENV"
+  ],
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Demo draft of BK-090 [Assumption – pending D6]: wording and frequency are placeholders for the specialists; not a clinical setting."
+  }
+}
