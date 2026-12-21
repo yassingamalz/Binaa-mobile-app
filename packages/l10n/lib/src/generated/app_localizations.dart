@@ -4976,415 +4976,415 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card title (FR-PA-10), parent-facing
   ///
   /// In ar, this message translates to:
-  /// **'How to help at home'**
+  /// **'إزاي تساعدوا طفلك في البيت'**
   String get parentGeneralGuidanceTitle;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card intro, parent-facing
   ///
   /// In ar, this message translates to:
-  /// **'General tips for the skills your child practises. Open a topic to read them.'**
+  /// **'نصايح عامة للمهارات اللي طفلك بيتمرن عليها. افتحوا أي موضوع واقروه.'**
   String get parentGeneralGuidanceIntro;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance footnote: not about the child's results, never a diagnosis
   ///
   /// In ar, this message translates to:
-  /// **'These are general tips from Benaa Center, not about your child\'s results.'**
+  /// **'دي نصايح عامة من مركز بناء، ومش عن نتائج طفلك.'**
   String get parentGeneralGuidanceNote;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W04 chip and label of an off-screen task (FR-AS-09)
   ///
   /// In ar, this message translates to:
-  /// **'Off-screen task'**
+  /// **'نشاط بعيد عن الشاشة'**
   String get dashOffscreenTask;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W04 button and W06 title: assign an off-screen task
   ///
   /// In ar, this message translates to:
-  /// **'Add off-screen task'**
+  /// **'إضافة نشاط بعيد عن الشاشة'**
   String get dashAddOffscreenTask;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 title when editing an off-screen task
   ///
   /// In ar, this message translates to:
-  /// **'Edit off-screen task'**
+  /// **'تعديل نشاط بعيد عن الشاشة'**
   String get dashOffscreenEditTitle;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task explanation (FR-PA-07, FR-RA-06)
   ///
   /// In ar, this message translates to:
-  /// **'A real-world task for home. The guardian marks it done or not done in the app; the marks appear in the results as parent reports, apart from game results.'**
+  /// **'نشاط واقعي يُنفذ في المنزل. يحدد ولي الأمر في التطبيق إن كان قد تم أو لم يتم؛ وتظهر هذه العلامات في النتائج كتقارير من ولي الأمر، بشكل منفصل عن نتائج الألعاب.'**
   String get dashOffscreenNote;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: catalogue dropdown label
   ///
   /// In ar, this message translates to:
-  /// **'Start from a task of the list'**
+  /// **'البدء بمهمة من القائمة'**
   String get dashOffscreenTemplate;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: no catalogue task
   ///
   /// In ar, this message translates to:
-  /// **'Write my own task'**
+  /// **'كتابة مهمة خاصة'**
   String get dashOffscreenTemplateNone;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06: catalogue tasks are drafts (pending D6)
   ///
   /// In ar, this message translates to:
-  /// **'Tasks of the list are drafts until the clinical lead reviews them'**
+  /// **'مهام القائمة تكون مسودات حتى يراجعها المسؤول الإكلينيكي'**
   String get dashOffscreenDraftNote;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: text for the guardian
   ///
   /// In ar, this message translates to:
-  /// **'What to do'**
+  /// **'ما الذي يجب فعله'**
   String get dashOffscreenTaskText;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: goal dropdown when no skill is set
   ///
   /// In ar, this message translates to:
-  /// **'No goal: choose a goal or a task from the list'**
+  /// **'لا يوجد هدف: اختر هدفا أو مهمة من القائمة'**
   String get dashOffscreenNoGoal;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: validation error
   ///
   /// In ar, this message translates to:
-  /// **'Write what to do in Arabic and in English.'**
+  /// **'اكتب ما يجب فعله بالعربية والإنجليزية.'**
   String get dashOffscreenNeedText;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: validation error
   ///
   /// In ar, this message translates to:
-  /// **'Choose a goal, or a task from the list so the skill is known.'**
+  /// **'اختر هدفا أو مهمة من القائمة لتحديد المهارة.'**
   String get dashOffscreenNeedSkill;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 difficulty mode recommend (FR-AS-05)
   ///
   /// In ar, this message translates to:
-  /// **'Suggest changes'**
+  /// **'اقتراح تغييرات'**
   String get dashModeRecommend;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 hint for mode recommend
   ///
   /// In ar, this message translates to:
-  /// **'The results page will suggest a difficulty change when the practice results meet the rules. Nothing changes until you save it.'**
+  /// **'ستعرض صفحة النتائج اقتراحا لتغيير مستوى الصعوبة عندما تستوفي نتائج التدريب القواعد. لا يتغير شيء حتى تحفظه.'**
   String get dashModeRecommendHint;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 hint: locked assignment gets no suggestion
   ///
   /// In ar, this message translates to:
-  /// **'The difficulty is locked: no suggestions while the lock is on.'**
+  /// **'مستوى الصعوبة مقفل: لا تظهر اقتراحات ما دام القفل مفعلا.'**
   String get dashModeRecommendLocked;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 card title: rule-based suggestions (BK-089)
   ///
   /// In ar, this message translates to:
-  /// **'Suggestions to review'**
+  /// **'اقتراحات للمراجعة'**
   String get dashRecTitle;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestions notice (NFR-SAFE-05)
   ///
   /// In ar, this message translates to:
-  /// **'Suggestions come from simple rules over the practice results of this period. They are not an assessment or a diagnosis. You decide: nothing changes until you save in the assignment panel.'**
+  /// **'تأتي الاقتراحات من قواعد بسيطة تطبق على نتائج التدريب في هذه الفترة. وهي ليست تقييما أو تشخيصا. القرار لك: لا يتغير شيء حتى تحفظه في لوحة التكليف.'**
   String get dashRecNotice;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 thresholds chip (pending D6)
   ///
   /// In ar, this message translates to:
-  /// **'Placeholder rules until the clinical lead sets them: at least {trials} trials, raise at {raise}% correct without help, more support below {lower}%'**
+  /// **'قواعد مؤقتة حتى يحددها المسؤول الإكلينيكي: {trials} محاولات على الأقل، زيادة عند {raise}% إجابات صحيحة دون مساعدة، ومزيد من الدعم أقل من {lower}%'**
   String dashRecPendingD6(String trials, String raise, String lower);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 no suggestions
   ///
   /// In ar, this message translates to:
-  /// **'No suggestions for this period. Only activities in \"suggest changes\" mode without a lock, and goals without an activity, get suggestions.'**
+  /// **'لا توجد اقتراحات لهذه الفترة. تظهر الاقتراحات فقط للأنشطة في وضع «اقتراح تغييرات» دون قفل، وللأهداف التي بلا نشاط.'**
   String get dashRecNone;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: raise difficulty
   ///
   /// In ar, this message translates to:
-  /// **'{activity}: consider moving from {from} to {to}'**
+  /// **'{activity}: يُقترح الانتقال من {from} إلى {to}'**
   String dashRecRaise(String activity, String from, String to);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: lower difficulty
   ///
   /// In ar, this message translates to:
-  /// **'{activity}: consider moving back from {from} to {to}'**
+  /// **'{activity}: يُقترح الرجوع من {from} إلى {to}'**
   String dashRecLower(String activity, String from, String to);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: hints on
   ///
   /// In ar, this message translates to:
-  /// **'{activity}: consider turning hints back on'**
+  /// **'{activity}: يُقترح تفعيل التلميحات مرة أخرى'**
   String dashRecHints(String activity);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: related activity (FR-AI-02)
   ///
   /// In ar, this message translates to:
-  /// **'{activity} goes well at the highest level: consider also {other}'**
+  /// **'{activity} يسير بشكل جيد في أعلى مستوى: يُقترح أيضا {other}'**
   String dashRecRelated(String activity, String other);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: activity for a goal (FR-AI-02)
   ///
   /// In ar, this message translates to:
-  /// **'Goal {goal} has no activity yet: consider {other}'**
+  /// **'الهدف {goal} ليس له نشاط بعد: يُقترح {other}'**
   String dashRecGoal(String goal, String other);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion evidence
   ///
   /// In ar, this message translates to:
-  /// **'Based on {trials} trials: {independent}% correct without help, {assisted}% correct with help'**
+  /// **'استنادا إلى {trials} محاولة: {independent}% إجابات صحيحة دون مساعدة، و{assisted}% إجابات صحيحة مع المساعدة'**
   String dashRecEvidence(String trials, String independent, String assisted);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: open W06 prefilled
   ///
   /// In ar, this message translates to:
-  /// **'Review in the assignment panel'**
+  /// **'المراجعة في لوحة التكليف'**
   String get dashRecOpenW06;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: open W05
   ///
   /// In ar, this message translates to:
-  /// **'Open the library'**
+  /// **'فتح المكتبة'**
   String get dashRecOpenLibrary;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: dismiss
   ///
   /// In ar, this message translates to:
-  /// **'Dismiss'**
+  /// **'تجاهل'**
   String get dashRecDismiss;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI support card title (FR-AI-06)
   ///
   /// In ar, this message translates to:
-  /// **'AI support'**
+  /// **'دعم الذكاء الاصطناعي'**
   String get dashAiTitle;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: what AI may and may not do
   ///
   /// In ar, this message translates to:
-  /// **'AI can only draft texts for you. It never decides, diagnoses, approves, publishes or changes a plan, and it never writes to parents or children.'**
+  /// **'يمكن للذكاء الاصطناعي إعداد مسودات نصوص لك فقط. لا يقرر أو يشخص أو يعتمد أو ينشر أو يغير خطة، ولا يكتب لولي الأمر أو الطفل.'**
   String get dashAiRules;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: disabled default (pending D7)
   ///
   /// In ar, this message translates to:
-  /// **'Off: needs the hosting and data protection decision first'**
+  /// **'متوقف: يلزم أولا اتخاذ قرار الاستضافة وحماية البيانات'**
   String get dashAiOff;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: de-identified input (NFR-PRIV-12)
   ///
   /// In ar, this message translates to:
-  /// **'Only skill codes and counts are sent. No name, ID, birth date or notes.'**
+  /// **'تُرسل رموز المهارات والأعداد فقط. لا يُرسل اسم أو معرّف أو تاريخ ميلاد أو ملاحظات.'**
   String get dashAiPrivacy;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card button
   ///
   /// In ar, this message translates to:
-  /// **'Draft a progress summary'**
+  /// **'إعداد مسودة ملخص التقدم'**
   String get dashAiDraftSummary;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft label (NFR-SAFE-08)
   ///
   /// In ar, this message translates to:
-  /// **'AI draft: check and edit'**
+  /// **'مسودة من الذكاء الاصطناعي: راجع وعدّل'**
   String get dashAiDraftLabel;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft note (FR-AI-06)
   ///
   /// In ar, this message translates to:
-  /// **'Nothing is saved or shared automatically. Use the text only after you checked it.'**
+  /// **'لا يُحفظ أو يُشارك أي شيء تلقائيا. استخدم النص بعد مراجعته فقط.'**
   String get dashAiDraftNote;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft discard
   ///
   /// In ar, this message translates to:
-  /// **'Discard draft'**
+  /// **'حذف المسودة'**
   String get dashAiDiscard;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI error
   ///
   /// In ar, this message translates to:
-  /// **'The AI draft could not be made. Try again later.'**
+  /// **'تعذر إعداد مسودة الذكاء الاصطناعي. حاول لاحقا.'**
   String get dashAiFailed;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder page title and W10 button (BK-092)
   ///
   /// In ar, this message translates to:
-  /// **'Activity builder'**
+  /// **'منشئ الأنشطة'**
   String get dashBuilderTitle;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder page subtitle
   ///
   /// In ar, this message translates to:
-  /// **'Build a new activity for an existing game from the picture banks. It is saved as a draft and goes through review before children can play it.'**
+  /// **'أنشئ نشاطا جديدا للعبة موجودة من بنك الصور. يُحفظ كمسودة ويمر بالمراجعة قبل أن يتمكن الأطفال من استخدامه.'**
   String get dashBuilderSubtitle;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder form card title
   ///
   /// In ar, this message translates to:
-  /// **'New activity'**
+  /// **'نشاط جديد'**
   String get dashBuilderFormTitle;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder notice: validator and W10 review (D28, D48)
   ///
   /// In ar, this message translates to:
-  /// **'Start from a game the app already has. Every activity is checked with the same rules as the app, then a reviewer who did not build it approves it and an admin publishes it. Only published activities can be assigned.'**
+  /// **'ابدأ بلعبة موجودة في التطبيق. يُفحص كل نشاط وفقا لقواعد التطبيق نفسها، ثم يعتمده مراجع لم ينشئه، وينشره مسؤول. لا يمكن تكليف الأطفال إلا بالأنشطة المنشورة.'**
   String get dashBuilderNotice;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: engine dropdown
   ///
   /// In ar, this message translates to:
-  /// **'Game'**
+  /// **'اللعبة'**
   String get dashBuilderEngine;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: content set dropdown
   ///
   /// In ar, this message translates to:
-  /// **'Picture bank'**
+  /// **'بنك الصور'**
   String get dashBuilderBank;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: number of items of a picture bank
   ///
   /// In ar, this message translates to:
-  /// **'{count} pictures'**
+  /// **'{count} صورة'**
   String dashBuilderPictures(String count);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: item tag filter
   ///
   /// In ar, this message translates to:
-  /// **'Which pictures'**
+  /// **'الصور المطلوبة'**
   String get dashBuilderTags;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: no tag filter
   ///
   /// In ar, this message translates to:
-  /// **'All pictures of the bank'**
+  /// **'كل صور البنك'**
   String get dashBuilderAllPictures;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: primary skill
   ///
   /// In ar, this message translates to:
-  /// **'Main skill'**
+  /// **'المهارة الرئيسية'**
   String get dashBuilderSkill;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: suitable for home switch
   ///
   /// In ar, this message translates to:
-  /// **'Suitable for home'**
+  /// **'مناسب للمنزل'**
   String get dashBuilderHome;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: engine parameters heading
   ///
   /// In ar, this message translates to:
-  /// **'Game settings'**
+  /// **'إعدادات اللعبة'**
   String get dashBuilderSettings;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: texts heading
   ///
   /// In ar, this message translates to:
-  /// **'Texts in Arabic and English'**
+  /// **'النصوص بالعربية والإنجليزية'**
   String get dashBuilderTexts;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: text variant for a boy (D70)
   ///
   /// In ar, this message translates to:
-  /// **'for a boy'**
+  /// **'للولد'**
   String get dashBuilderBoy;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: text variant for a girl (D70)
   ///
   /// In ar, this message translates to:
-  /// **'for a girl'**
+  /// **'للبنت'**
   String get dashBuilderGirl;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: AI draft button (FR-AI-04)
   ///
   /// In ar, this message translates to:
-  /// **'Draft the texts with AI'**
+  /// **'إعداد مسودة النصوص بالذكاء الاصطناعي'**
   String get dashBuilderAiDraft;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: run the validator
   ///
   /// In ar, this message translates to:
-  /// **'Check'**
+  /// **'فحص'**
   String get dashBuilderCheck;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: validation passed
   ///
   /// In ar, this message translates to:
-  /// **'Ready: the activity follows the app\'s rules'**
+  /// **'جاهز: النشاط يلتزم بقواعد التطبيق'**
   String get dashBuilderValid;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: validation failed
   ///
   /// In ar, this message translates to:
-  /// **'Fix these fields first:'**
+  /// **'أصلح هذه الحقول أولا:'**
   String get dashBuilderInvalid;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: show the generated JSON files
   ///
   /// In ar, this message translates to:
-  /// **'Show files'**
+  /// **'عرض الملفات'**
   String get dashBuilderFiles;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder files dialog note
   ///
   /// In ar, this message translates to:
-  /// **'The same files as in the content folder of the repository. They can also be added there.'**
+  /// **'هي نفس الملفات الموجودة في مجلد المحتوى في المستودع. ويمكن إضافتها هناك أيضا.'**
   String get dashBuilderFilesNote;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: save draft
   ///
   /// In ar, this message translates to:
-  /// **'Save as draft'**
+  /// **'حفظ كمسودة'**
   String get dashBuilderSave;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: saved message
   ///
   /// In ar, this message translates to:
-  /// **'Saved as draft {id}. Send it to review when it is ready.'**
+  /// **'حُفظت كمسودة {id}. أرسلها إلى المراجعة عندما تكون جاهزة.'**
   String dashBuilderSaved(String id);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: draft to in review
   ///
   /// In ar, this message translates to:
-  /// **'Send to review'**
+  /// **'إرسال إلى المراجعة'**
   String get dashBuilderSubmit;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: submitted message
   ///
   /// In ar, this message translates to:
-  /// **'Sent to review. A reviewer will find it in content review.'**
+  /// **'أُرسلت إلى المراجعة. سيجدها مراجع في مراجعة المحتوى.'**
   String get dashBuilderSubmitted;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: versions card title
   ///
   /// In ar, this message translates to:
-  /// **'Activities made with the builder'**
+  /// **'الأنشطة المنشأة بالمنشئ'**
   String get dashBuilderVersions;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: empty list
   ///
   /// In ar, this message translates to:
-  /// **'No activities made with the builder yet.'**
+  /// **'لا توجد أنشطة منشأة بالمنشئ حتى الآن.'**
   String get dashBuilderNoVersions;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: go to W10
   ///
   /// In ar, this message translates to:
-  /// **'Open content review'**
+  /// **'فتح مراجعة المحتوى'**
   String get dashBuilderOpenReview;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: no template
   ///
   /// In ar, this message translates to:
-  /// **'No game is available for the builder.'**
+  /// **'لا توجد لعبة متاحة للمنشئ.'**
   String get dashBuilderNoEngines;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W10 chip of a builder version
   ///
   /// In ar, this message translates to:
-  /// **'Made with the builder'**
+  /// **'أُنشئ بالمنشئ'**
   String get dashBuilderMade;
 }
 
