@@ -1015,7 +1015,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-072, BK-082
 
 ### BK-089 – Difficulty recommendations and AI support for specialists
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #17 (2026-12-21); thresholds are placeholders [pending D6], AI support off until D7
 - Visual: yes
 - Labels: phase:5, type:feature, area:dashboard, lang:ar, lang:en, needs-specialist-review, scope:later
 - Story: As a specialist, I want recommendations for difficulty and activities, so that I save time while I keep every decision.
@@ -1024,7 +1024,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-082, D6, D7
 
 ### BK-090 – Off-screen tasks and parent guidance content
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #17 (2026-12-21); task and guide catalogue in draft, clinical review pending D6
 - Visual: yes
 - Labels: phase:5, type:feature, area:parent, area:dashboard, lang:ar, lang:en, scope:later
 - Story: As a specialist, I want to assign real-world tasks and give parents general how-to-help guidance, so that practice also happens away from the screen.
@@ -1043,7 +1043,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-047, D7
 
 ### BK-092 – Activity builder in the dashboard
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #17 (2026-12-21)
 - Visual: yes
 - Labels: phase:5, type:feature, area:dashboard, lang:ar, lang:en, scope:later
 - Story: As a content author without git, I want to build activities in the dashboard, so that the center can create content without JSON files.

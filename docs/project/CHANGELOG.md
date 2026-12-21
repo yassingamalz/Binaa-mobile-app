@@ -1,5 +1,11 @@
 # Changelog
 
+## Specialist tools (2026-12-21, PR #17 from binaa/wave-c2-specialist-tools, Wave C track C2)
+- BK-089: rule-based difficulty suggestions in W07 for assignments in the new W06 mode "recommend" (evidence and thresholds shown, not an assessment, "Apply" opens W06 prefilled; thresholds [pending D6]); AI support interface, off by default, de-identified input [pending D7].
+- BK-090: 8 off-screen tasks and 9 parent guides under `content/` (Egyptian Arabic with Codex CLI, draft), schemas and validator rules; W04 "Add off-screen task"; P02 "How to help at home".
+- BK-092: activity builder `/content/builder` from W10 (engine templates, picture banks, check with the app loader, live preview, draft, send to review); migration `20261221900001` (`builder_save_draft`, `builder_submit_for_review`, author cannot approve own activity), SQL test 90.
+- Tests: dashboard 118 tests, validator 61, parent P02; goldens on Linux; CI green.
+
 ## Reports, retention and parent notifications (2026-12-21, PR #16 from binaa/wave-c1-reports, Wave C track C1)
 - BK-088: printable specialist report from W07 (`/children/:id/report`, print or save as PDF, no overall score, independent and assisted apart, non-diagnostic notice); parent summary export from P03 (released items only); admin Reports with usage counts (`admin_usage_report`) and audit-log viewer (`admin_audit_log`).
 - BK-091 [Assumption – pending D7]: retention periods per center and data type, audited; `run_retention` dry run only, real deletion refused until D7; per-child JSON export for data-rights requests, audited, expiring.
