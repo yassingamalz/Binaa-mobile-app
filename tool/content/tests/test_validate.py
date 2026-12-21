@@ -26,6 +26,7 @@ TOOL = os.path.dirname(HERE)
 REPO = os.path.dirname(os.path.dirname(TOOL))
 sys.path.insert(0, TOOL)
 
+import manifest  # noqa: E402
 import validate as v  # noqa: E402
 
 ODD = "ACT-ODD_SHAPE-0001"
@@ -84,6 +85,8 @@ class Fixture(unittest.TestCase):
                     if n.endswith(v.IMAGE_KINDS) and not os.path.exists(dst):
                         with open(dst, "wb") as f:
                             f.write(STUB_IMAGES[os.path.splitext(n)[1]])
+        # The stubs change bytes and sha256: rebuild the manifest (BK-115), keeping its human fields.
+        manifest.write(os.path.join(self.root, "content"))
         shutil.copy(os.path.join(REPO, v.APP_PUBSPEC), os.path.join(self.root, v.APP_PUBSPEC))
         os.makedirs(os.path.join(self.root, "docs"))
         for doc in (v.TAXONOMY_DOC, v.CATALOG_DOC):
@@ -109,6 +112,8 @@ class Fixture(unittest.TestCase):
     def remove(self, rel: str):
         for copy in (False, True):
             os.remove(self.path(rel, copy))
+        if manifest.is_asset(rel):
+            manifest.write(os.path.join(self.root, "content"))  # only the intended rule fails
 
     def edit(self, rel: str, change):
         data = self.read(rel)

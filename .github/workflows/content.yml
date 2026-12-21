@@ -1,11 +1,19 @@
-# BK-053 – content job (docs/12 §8.4): validates content/ against the
-# activity and content-set schemas, the engine rules of the app, the text
-# keys per locale, the referenced files and the app's bundled copy.
-# Fails with the file and the exact field of each error. Missing audio is
-# a warning while voices are postponed (BK-061, D18).
+# BK-053 / BK-115 / BK-060 – content job (docs/12 §8.4): validates content/
+# against the activity and content-set schemas, the engine rules of the app,
+# the text keys per locale, the referenced files, the app's bundled copy, the
+# asset manifest (content/manifest.json), TTS only in drafts, the asset budget
+# per activity and the version bump. Fails with the file and the exact field
+# of each error. Missing audio is a warning while voices are postponed
+# (BK-061, D18). The tests include the Gate G3 publish test (BK-060).
 # Same commands locally, from the repository root:
-#   python3 tool/content/validate.py
+#   python3 tool/content/validate.py --base origin/main
 #   python3 -m unittest discover -s tool/content/tests -v
+#
+# Version bump base: on a pull request, the target branch (origin/main): every
+# activity or content set the pull request changes needs a greater version.
+# On a push to main, HEAD~1 (the first parent: main before the merge or the
+# direct push), so a direct push to main is checked too and a merge is
+# compared with the main it was merged into. fetch-depth 0 gives both refs.
 name: Content
 on:
   pull_request:
@@ -21,6 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -29,5 +39,12 @@ jobs:
       - name: Validator tests
         run: python -m unittest discover -s tool/content/tests -v
 
-      - name: Validate content
-        run: python tool/content/validate.py
+      - name: Validate content (pull request, version bump against the target branch)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python tool/content/validate.py --base "origin/$BASE_REF"
+
+      - name: Validate content (push to main, version bump against the previous main)
+        if: github.event_name == 'push'
+        run: python tool/content/validate.py --base HEAD~1

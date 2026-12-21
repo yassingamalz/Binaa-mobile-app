@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-ODD_OBJECT-0901",
+  "version": 1,
+  "engineId": "ENG.ODD_ONE_OUT",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.CLS",
+    "secondary": [
+      "VIS.DSC",
+      "ATT.SEL"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction"
+    },
+    "en": {
+      "text": "instruction"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 3,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "itemsPerTrial": 3,
+    "basis": "group",
+    "members": "distinct"
+  },
+  "contentRef": {
+    "contentSetId": "CS-OBJECTS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "approved",
+    "approvedBy": "G3-FIXTURE-REVIEWER (fictional)",
+    "date": "2026-12-21",
+    "note": "Fictional Gate G3 fixture (BK-060, docs/12 §8.5): a new activity for the existing ENG.ODD_ONE_OUT preset, shipped as JSON only. Not real content: it lives in tool/content/fixtures/g3/, never in content/, and the approval is invented for the test."
+  }
+}

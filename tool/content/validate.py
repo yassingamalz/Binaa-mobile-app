@@ -27,7 +27,14 @@ What it checks (docs/12 §8.4, docs/17 §9.1):
     (tool/content/bundle.py) and pubspec.yaml lists every folder it needs;
   - off-screen tasks and general parent guidance (BK-090): schema, file
     name = ID, domain and skills in the taxonomy, texts for every declared
-    locale with the same keys (and the same number of tips) in ar and en.
+    locale with the same keys (and the same number of tips) in ar and en;
+  - BK-115: content/manifest.json (tool/content/manifest.py) lists every
+    asset file with origin, licence, aiGenerated, audioOrigin, and bytes,
+    sha256 and picture size match the file; TTS audio only in "draft"
+    activities (NFR-CONT-04); the assets of each activity fit
+    BUDGET_BYTES_PER_ACTIVITY (NFR-PERF-05); with --base <git ref>, an
+    activity or content set whose JSON or texts changed has a greater
+    version than in that ref.
 
 The engine rules below are a copy of the Dart presets. When a preset in
 packages/engines changes, change ENGINES here too (the tests name the
@@ -39,6 +46,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from typing import Any, Callable
@@ -58,6 +66,15 @@ APP_COPY = os.path.join("apps", "benaa_app", "assets", "content")
 APP_PUBSPEC = os.path.join("apps", "benaa_app", "pubspec.yaml")
 TAXONOMY_DOC = os.path.join("docs", "03-skill-taxonomy.md")
 CATALOG_DOC = os.path.join("docs", "04-game-engine-catalog.md")
+# BK-115 / NFR-PERF-05: largest download of one activity (the files of
+# activity_assets()). [Assumption – pending user choice] 2 MiB: the largest
+# activities measured on 2026-12-21 use all 36 pictures of CS-OBJECTS-01,
+# 1,001,002 bytes (e.g. ACT-MATCH_OBJECT-0001), so 2 MB leaves room for the recorded voices (BK-061) and still
+# fails a picture that slips in at the 1024 px master size. docs/17 §6.2.
+BUDGET_BYTES_PER_ACTIVITY = 2 * 1024 * 1024
+# BK-115: the asset manifest lives next to the content, outside the folders
+# bundle.py copies into the app (so the app copy check ignores it).
+MANIFEST_FILE = "manifest.json"
 # BK-090: home content that is not a game. kind -> (shared schema, texts schema, ID field).
 HOME_KINDS = {
     "offscreen-tasks": ("offscreen-task.v1.schema.json", "offscreen-task-texts.v1.schema.json", "taskId"),
@@ -84,6 +101,7 @@ class Finding:
 @dataclass
 class Report:
     findings: list[Finding] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)  # information, never a failure
 
     def error(self, file: str, fld: str, message: str) -> None:
         self.findings.append(Finding("error", file, fld, message))
@@ -256,6 +274,7 @@ def load_schema(name: str) -> dict:
 # Engine presets (copy of packages/engines/*/lib/src/*.dart)
 
 
+import manifest as manifest_mod  # noqa: E402
 from rules_base import (  # noqa: E402,F401  (re-exported for the tests)
     Engine,
     ParamError,
@@ -515,13 +534,25 @@ def read_catalog_engines(root: str, report: Report) -> set[str]:
 
 
 def rel(root: str, path: str) -> str:
-    return os.path.relpath(path, root).replace(os.sep, "/")
+    try:
+        return os.path.relpath(path, root).replace(os.sep, "/")
+    except ValueError:  # another drive (publish.py validating a copy)
+        return path.replace(os.sep, "/")
 
 
 class Validator:
-    def __init__(self, root: str):
+    """[root]: repository root (docs and the app copy are read there).
+    [content]: content folder, default <root>/content (publish.py validates a
+    copy). [app_copy]: compare the app's bundled copy with the content.
+    [base]: git ref for the version check (None: skipped)."""
+
+    def __init__(self, root: str, content: str | None = None, app_copy: bool = True, base: str | None = None):
         self.root = os.path.abspath(root)
-        self.content = os.path.join(self.root, "content")
+        self.content = os.path.abspath(content) if content else os.path.join(self.root, "content")
+        self.app_copy = app_copy
+        self.base = base
+        self.manifest: dict[str, dict] = {}  # file -> entry (valid entries only)
+        self.activity_bytes: dict[str, int] = {}  # activityId -> bytes of its assets
         self.report = Report()
         self.activity_schema = {v: load_schema(f"activity.v{v}.schema.json") for v in ACTIVITY_SCHEMA_VERSIONS}
         self.set_schema = load_schema("content-set.v1.schema.json")
@@ -580,7 +611,15 @@ class Validator:
         self.check_orphan_texts()
         for kind in HOME_KINDS:
             self.check_home_content(kind)
-        self.check_app_copy()
+        self.check_manifest()
+        for act_id in sorted(self.valid_activities):
+            self.check_activity_assets(act_id)
+        if self.base is not None:
+            self.check_versions()
+        else:
+            self.report.notes.append("version check skipped: no --base <git ref> given")
+        if self.app_copy:
+            self.check_app_copy()
         return self.report
 
     def check_all_json_parses(self) -> None:
@@ -926,6 +965,123 @@ class Validator:
                         and len(ar[1]["tips"]) != len(en[1]["tips"]):
                     self.report.error(ar[0], "tips", f"{len(ar[1]['tips'])} tips, {en[0]} has {len(en[1]['tips'])}")
 
+    # -- manifest, TTS, budget (BK-115) ------------------------------------------
+
+    def check_manifest(self) -> None:
+        path = os.path.join(self.content, MANIFEST_FILE)
+        r = rel(self.root, path)
+        fix = "run python3 tool/content/manifest.py"
+        if not os.path.isfile(path):
+            self.report.error(r, "", f"missing ({fix}, then fill in origin, licence, aiGenerated, audioOrigin)")
+            return
+        data = self._load_json(path)
+        if data is _INVALID:
+            return
+        if not isinstance(data, dict) or data.get("manifestFormat") != 1 or not isinstance(data.get("assets"), list):
+            self.report.error(r, "", 'expected {"manifestFormat": 1, "assets": [...]}')
+            return
+        files = set(manifest_mod.asset_files(self.content))
+        seen: dict[str, int] = {}
+        for i, e in enumerate(data["assets"]):
+            p = f"assets[{i}]"
+            if not isinstance(e, dict) or not isinstance(e.get("file"), str):
+                self.report.error(r, p, "expected an object with a file")
+                continue
+            f = e["file"]
+            if f in seen:
+                self.report.error(r, f"{p}.file", f"duplicate entry for {f} (also assets[{seen[f]}])")
+                continue
+            seen[f] = i
+            if f not in files:
+                self.report.error(r, f"{p}.file", f"no file content/{f} ({fix})")
+                continue
+            ok = True
+            actual = manifest_mod.computed_fields(self.content, f)
+            for k in manifest_mod.SCRIPT_FIELDS[1:]:
+                if e.get(k) != actual[k]:
+                    self.report.error(r, f"{p}.{k}", f"{json.dumps(e.get(k))} does not match content/{f} ({json.dumps(actual[k])}; {fix})")
+                    ok = False
+            for k in ("origin", "licence"):
+                if not isinstance(e.get(k), str) or not e[k].strip():
+                    self.report.error(r, f"{p}.{k}", f"required for content/{f}: written by hand (docs/17 §5.2)")
+                    ok = False
+            if not isinstance(e.get("aiGenerated"), bool):
+                self.report.error(r, f"{p}.aiGenerated", f"expected true or false for content/{f}")
+                ok = False
+            if actual["kind"] == "audio":
+                if e.get("audioOrigin") not in manifest_mod.AUDIO_ORIGINS:
+                    self.report.error(r, f"{p}.audioOrigin", f'expected "recorded" or "tts" for content/{f}')
+                    ok = False
+            elif e.get("audioOrigin") is not None:
+                self.report.error(r, f"{p}.audioOrigin", "must be null for a picture")
+                ok = False
+            for k in sorted(set(e) - set(manifest_mod.SCRIPT_FIELDS) - set(manifest_mod.HUMAN_FIELDS)):
+                self.report.error(r, f"{p}.{k}", "unknown field")
+                ok = False
+            if ok:
+                self.manifest[f] = e
+        for f in sorted(files - set(seen)):
+            self.report.error(r, "assets", f"no entry for content/{f} ({fix})")
+
+    def check_activity_assets(self, act_id: str) -> None:
+        r, a = self.activities[act_id]
+        set_id = a["contentRef"]["contentSetId"]
+        content_set = self.sets[set_id][1] if set_id in self.valid_sets else None
+        total = 0
+        status = (a.get("review") or {}).get("status")
+        for f in activity_assets(a, content_set):
+            path = os.path.join(self.content, *f.split("/"))
+            if not os.path.isfile(path):
+                continue  # reported by check_file_ref
+            entry = self.manifest.get(f)
+            total += entry["bytes"] if entry else os.path.getsize(path)
+            if entry and entry["audioOrigin"] == "tts" and status != "draft":
+                self.report.error(
+                    r, "review.status",
+                    f'uses TTS audio content/{f}: only "draft" is allowed until a recorded voice replaces it (NFR-CONT-04, D18)',
+                )
+        self.activity_bytes[act_id] = total
+        if total > BUDGET_BYTES_PER_ACTIVITY:
+            self.report.error(
+                r, "", f"its assets need {total} bytes, more than the budget of {BUDGET_BYTES_PER_ACTIVITY} bytes per activity "
+                "(NFR-PERF-05, BUDGET_BYTES_PER_ACTIVITY in tool/content/validate.py)",
+            )
+
+    # -- version bump vs a git ref (BK-115) ----------------------------------------
+
+    def check_versions(self) -> None:
+        base = self.base
+        git = _Git(self.content)
+        if git.error:
+            self.report.notes.append(f"version check skipped: {git.error}")
+            return
+        if not git.has_commit(base):
+            self.report.error("content", "", f"--base {base}: no such git commit (CI fetches the history with fetch-depth 0)")
+            return
+        units: list[tuple[str, str, str, dict]] = [("activities", i, f, d) for i, (f, d) in self.activities.items()]
+        units += [("content-sets", i, f, d) for i, (f, d) in self.sets.items()]
+        paths = [f"{top}/{kind}/{i}.json" for kind, i, _, _ in units for top in TOPS]
+        old = git.read_many(base, paths)
+        compared = 0
+        for kind, i, file, data in sorted(units, key=lambda u: (u[0], u[1])):
+            base_shared = _parse_json_or_none(old.get(f"shared/{kind}/{i}.json"))
+            if base_shared is None:
+                continue  # new in this change
+            compared += 1
+            changed = []
+            for top in TOPS:
+                p = f"{top}/{kind}/{i}.json"
+                if _read_json_or_none(os.path.join(self.content, *p.split("/"))) != _parse_json_or_none(old.get(p)):
+                    changed.append(p)
+            base_v, cur_v = base_shared.get("version") if isinstance(base_shared, dict) else None, data.get("version")
+            if changed and isinstance(base_v, int) and isinstance(cur_v, int) and cur_v <= base_v:
+                self.report.error(
+                    file, "version",
+                    f"{', '.join(changed)} changed compared with {base}: version must be greater than {base_v} "
+                    "(a published version never changes, D28)",
+                )
+        self.report.notes.append(f"version check against {base}: {compared} existing activities and content sets compared")
+
     # -- app copy -----------------------------------------------------------------
 
     def check_app_copy(self) -> None:
@@ -960,6 +1116,106 @@ class Validator:
 _INVALID = object()
 
 
+def activity_assets(a: dict, content_set: dict | None) -> list[str]:
+    """The asset files one activity uses, relative to content/, sorted: the
+    pictures and item audio (declared locales) of the content-set items it
+    selects (contentRef.itemTags, plus items named in engineParams) and the
+    instruction audio of each declared locale. Same selection for the bundle
+    of tool/content/publish.py (BUNDLE_FORMAT.md) and the budget check."""
+    locales = [l for l in a.get("locales") or [] if isinstance(l, str)]
+    files: set[str] = set()
+    if content_set:
+        tags = (a.get("contentRef") or {}).get("itemTags") or {}
+        refs: set[str] = set()
+        engine = ENGINES.get(a.get("engineId"))
+        if engine is not None and engine.item_refs is not None:
+            try:
+                refs = {i for _, i in engine.item_refs(a.get("engineParams") or {})}
+            except Exception:  # invalid params are reported by check_activity
+                refs = set()
+        for item in content_set.get("items") or []:
+            item_tags = item.get("tags") or {}
+            if not (all(item_tags.get(k) == v for k, v in tags.items()) or item.get("itemId") in refs):
+                continue
+            visual = item.get("visual") or {}
+            if visual.get("kind") == "image" and isinstance(visual.get("image"), str):
+                files.add(visual["image"])
+            for loc in locales:
+                audio = (item.get("audio") or {}).get(loc)
+                if isinstance(audio, str) and audio:
+                    files.add(audio)
+    for loc in locales:
+        ins = (a.get("instructions") or {}).get(loc) or {}
+        for key in ("audio", "audioGirl", "demoAnimation"):
+            v = ins.get(key)
+            if isinstance(v, str) and manifest_mod.is_asset(v):
+                files.add(v)
+    return sorted(files)
+
+
+def _read_json_or_none(path: str) -> Any:
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
+
+
+def _parse_json_or_none(data: bytes | None) -> Any:
+    if data is None:
+        return None
+    try:
+        return json.loads(data.decode("utf-8"))
+    except ValueError:
+        return None
+
+
+class _Git:
+    """Reads files of another commit (git cat-file --batch); paths relative to content/."""
+
+    def __init__(self, content: str):
+        self.top = ""
+        self.prefix = ""
+        self.error: str | None = None
+        try:
+            out = subprocess.run(["git", "-C", content, "rev-parse", "--show-toplevel"], capture_output=True, text=True, check=False)
+        except OSError:
+            self.error = "git is not available"
+            return
+        if out.returncode != 0:
+            self.error = "the content folder is not in a git checkout"
+            return
+        self.top = out.stdout.strip()
+        self.prefix = os.path.relpath(os.path.realpath(content), os.path.realpath(self.top)).replace(os.sep, "/")
+        if self.prefix.startswith(".."):
+            self.error = "the content folder is not in the git checkout"
+
+    def has_commit(self, ref: str) -> bool:
+        out = subprocess.run(
+            ["git", "-C", self.top, "rev-parse", "--verify", "--quiet", ref + "^{commit}"],
+            capture_output=True, text=True, check=False,
+        )
+        return out.returncode == 0
+
+    def read_many(self, ref: str, paths: list[str]) -> dict[str, bytes]:
+        """path -> bytes at [ref]; paths missing there are left out."""
+        if not paths:
+            return {}
+        query = "".join(f"{ref}:{self.prefix}/{p}\n" for p in paths).encode("utf-8")
+        out = subprocess.run(["git", "-C", self.top, "cat-file", "--batch"], input=query, capture_output=True, check=True).stdout
+        result: dict[str, bytes] = {}
+        pos = 0
+        for p in paths:
+            end = out.index(b"\n", pos)
+            header = out[pos:end].split()
+            pos = end + 1
+            if len(header) == 3 and header[1] == b"blob":
+                size = int(header[2])
+                result[p] = out[pos:pos + size]
+                pos += size + 1
+        return result
+
+
 def _bundled_files(base: str) -> dict[str, str]:
     out = {}
     for top in TOPS:
@@ -990,9 +1246,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--root", default=DEFAULT_ROOT, help="repository root (default: this checkout)")
     ap.add_argument("--warnings-as-errors", action="store_true", help="fail on warnings too")
     ap.add_argument("--quiet-warnings", action="store_true", help="print only errors")
+    ap.add_argument(
+        "--base", default=None,
+        help="git ref to compare with (CI: origin/main): a changed activity or content set needs a greater version",
+    )
     args = ap.parse_args(argv)
 
-    report = Validator(args.root).run()
+    validator = Validator(args.root, base=args.base)
+    report = validator.run()
     gh = os.environ.get("GITHUB_ACTIONS") == "true"
     for f in report.findings:
         if f.level == "warning" and args.quiet_warnings:
@@ -1002,6 +1263,11 @@ def main(argv: list[str] | None = None) -> int:
             field_txt = f"{f.field}: " if f.field else ""
             msg = (field_txt + f.message).replace("%", "%25").replace("\n", "%0A")
             print(f"::{f.level} file={f.file},title=content::{msg}")
+    for note in report.notes:
+        print(f"NOTE {note}")
+    if validator.activity_bytes:
+        act, size = max(sorted(validator.activity_bytes.items()), key=lambda kv: kv[1])
+        print(f"NOTE largest activity download: {act}, {size} bytes (budget {BUDGET_BYTES_PER_ACTIVITY})")
     n_err, n_warn = len(report.errors), len(report.warnings)
     print(f"Content validator: {n_err} error(s), {n_warn} warning(s).")
     return 1 if n_err or (args.warnings_as_errors and n_warn) else 0
