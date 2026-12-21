@@ -254,8 +254,11 @@ void main() {
           (path) async => File('$contentAssetRoot$path').readAsStringSync(),
         ),
       ],
+      // A refused activity (gap drafts, below) must fail at once, not retry.
+      retry: (_, _) => null,
     );
     addTearDown(container.dispose);
+    final registered = container.read(engineRegistryProvider).engineIds.toSet();
     final ids = [
       for (final f in Directory(
         '${contentAssetRoot}shared/activities',
@@ -265,6 +268,24 @@ void main() {
     ]..sort();
     expect(ids, containsAll(demoActivityIds));
     for (final id in ids) {
+      final engine = EngineId(
+        (jsonDecode(
+              File('${contentAssetRoot}shared/activities/$id.json')
+                  .readAsStringSync(),
+            ) as Map<String, Object?>)['engineId']!
+            as String,
+      );
+      if (!registered.contains(engine)) {
+        // Gap engine drafts (BK-086) are not in the child app until D29/D6:
+        // their activities are refused, never offered.
+        expect(gapEngineDraftsInChildApp, isFalse, reason: id);
+        await expectLater(
+          container.read(activityProvider(id).future),
+          throwsA(isA<UnsupportedActivityException>()),
+          reason: id,
+        );
+        continue;
+      }
       final loaded = await container.read(activityProvider(id).future);
       expect(loaded.config.activityId.value, id);
       expect(loaded.preset.engineId, loaded.config.engineId, reason: id);
