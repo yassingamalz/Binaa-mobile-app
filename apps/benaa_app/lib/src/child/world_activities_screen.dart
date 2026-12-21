@@ -392,7 +392,7 @@ class _ActivityCard extends ConsumerWidget {
                 ),
                 child: Padding(
                   padding: EdgeInsets.all(m.cardPadding),
-                  child: _CardPicture(activity: activity),
+                  child: ActivityCardPicture(activity: activity),
                 ),
               ),
             ),
@@ -474,8 +474,8 @@ class _PlayedTodayBadge extends StatelessWidget {
 
 /// Items of the activity's content set in a row, drawn by the engines'
 /// [ItemPicture] (no new image assets).
-class _CardPicture extends StatelessWidget {
-  const _CardPicture({required this.activity});
+class ActivityCardPicture extends StatelessWidget {
+  const ActivityCardPicture({super.key, required this.activity});
 
   final LoadedActivity activity;
 
