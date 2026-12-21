@@ -38,7 +38,8 @@ select tests.is((select count(*) from pg_class c join pg_namespace n on n.oid = 
                         or has_table_privilege('anon', c.oid, 'delete') or has_table_privilege('anon', c.oid, 'truncate'))),
   0::bigint, 'anon cannot insert, update, delete or truncate any public relation');
 select tests.is((select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
-                 where n.nspname = 'public' and c.relkind = 'S' and has_sequence_privilege('anon', c.oid, 'usage')),
+                 where n.nspname = 'public' and c.relkind = 'S'
+                   and case when c.relkind = 'S' then has_sequence_privilege('anon', c.oid, 'usage') else false end),
   0::bigint, 'anon cannot use any public sequence');
 select tests.is((select string_agg(p.proname, ', ') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
                  where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute')), null,

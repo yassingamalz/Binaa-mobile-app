@@ -59,9 +59,15 @@ Guardian, specialist, center admin, unauthenticated internet user (holder of the
 
 - every table in schema `public` has row level security **enabled** and **at least one policy**, or is on an explicit allow-list in the test with a written reason;
 - the role `anon` holds **no** `insert`, `update`, `delete` or `truncate` privilege on any table in `public`;
-- `anon` has **no** `execute` privilege on functions in `public`, except an explicit, commented list.
+- `anon` has **no** `execute` privilege on functions in `public` (the allow-list is empty), no column privilege and no sequence usage;
+- every `insert`/`update` grant to `authenticated` has a policy for the same command;
+- every view readable by `authenticated` is `security_invoker`, and no storage bucket is public.
 
 A new table, policy gap or grant regression therefore fails CI (NFR-SEC-02).
+
+**Finding F1 (fixed in this PR):** the first run found ten write grants to `authenticated` without a matching policy (insert on `center_settings`, `centers`, `child_accommodations`, `child_avatars`, `child_comfort_settings`, `free_practice_settings`, `profiles`; update on `consent_texts`, `parent_reports`, `review_marks`). RLS already refused those writes; `20261219700003_tighten_grants.sql` revokes them so the surface matches the policies.
+
+**Finding F2 (fixed in this PR):** goal criteria saved by W04 (`{metric, threshold, sessions, contexts}`) were never evaluated by `goal_criteria_eval` (it read only `{minTrials, minIndependentPct}`), so "criteria met" could not appear for those goals. `20261219700001_new_results_window.sql` evaluates both shapes; `tests/sql/70` covers it.
 
 ## 7. Gaps and actions
 
