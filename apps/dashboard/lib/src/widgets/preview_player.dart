@@ -4,7 +4,11 @@ import 'dart:math' as math;
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_engine_choice/benaa_engine_choice.dart';
 import 'package:benaa_engine_pairing/benaa_engine_pairing.dart';
+import 'package:benaa_engine_path/benaa_engine_path.dart';
+import 'package:benaa_engine_recall/benaa_engine_recall.dart';
+import 'package:benaa_engine_scene/benaa_engine_scene.dart';
 import 'package:benaa_engine_slots/benaa_engine_slots.dart';
+import 'package:benaa_engine_story/benaa_engine_story.dart';
 import 'package:benaa_game_engine/benaa_game_engine.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:flutter/services.dart';
@@ -41,12 +45,18 @@ class PreviewActivity {
   final EnginePreset<Trial> preset;
 }
 
-/// Engines the dashboard can preview (the same families as the app).
+/// Engines the dashboard can preview: the same families as the app, plus
+/// the gap-engine drafts #26–#28 (BK-086), so the clinical owner can try
+/// them before deciding (D29). The child app does not register them.
 EngineRegistry previewRegistry() {
   final registry = EngineRegistry();
-  registerChoiceFamily(registry);
+  registerChoiceFamily(registry, gapDrafts: true);
   registerPairingFamily(registry);
-  registerSlotsFamily(registry);
+  registerSlotsFamily(registry, gapDrafts: true);
+  registerRecallFamily(registry);
+  registerSceneFamily(registry);
+  registerStoryFamily(registry);
+  registerPathFamily(registry);
   return registry;
 }
 

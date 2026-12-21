@@ -376,39 +376,83 @@ final class PlanComfortSettings {
 
 /// Accommodations (D33: set by the specialist; read-only in the app for
 /// guardians). [numeralStyle] is `western` or `eastern_arabic` (D16).
+///
+/// Motor access (BK-094, NFR-A11Y-10, NFR-A11Y-14), all off by default:
+/// [ignoreRepeatMs] drops repeated taps within that interval,
+/// [wholeHandTaps] lets only the first finger of a hand count,
+/// [switchScan] is `off`, `auto` (one switch, moving highlight) or `step`
+/// (two switches), [scanIntervalMs] is the pace of the moving highlight
+/// (null = the app's default [Assumption – pending D6]).
 final class PlanAccommodations {
   const PlanAccommodations({
     this.tapToPlace = false,
     this.numeralStyle = 'western',
+    this.ignoreRepeatMs = 0,
+    this.wholeHandTaps = false,
+    this.switchScan = 'off',
+    this.scanIntervalMs,
   });
 
   factory PlanAccommodations.fromJson(Object? json) {
     final m = _map(json);
     final style = m['numeralStyle'];
+    final scan = m['switchScan'];
+    final repeat = _int(m['ignoreRepeatMs']);
+    final interval = _int(m['scanIntervalMs']);
     return PlanAccommodations(
       tapToPlace: _bool(m['tapToPlace'], false),
       numeralStyle: style is String ? style : 'western',
+      ignoreRepeatMs: repeat != null && repeat > 0 ? repeat : 0,
+      wholeHandTaps: _bool(m['wholeHandTaps'], false),
+      switchScan: switchScanModes.contains(scan) ? scan! as String : 'off',
+      scanIntervalMs: interval != null && interval > 0 ? interval : null,
     );
   }
 
+  /// Values of [switchScan].
+  static const List<String> switchScanModes = ['off', 'auto', 'step'];
+
   final bool tapToPlace;
   final String numeralStyle;
+  final int ignoreRepeatMs;
+  final bool wholeHandTaps;
+  final String switchScan;
+  final int? scanIntervalMs;
 
   bool get easternArabicNumerals => numeralStyle == 'eastern_arabic';
+
+  /// True when any motor-access accommodation is on.
+  bool get motorAccessOn =>
+      ignoreRepeatMs > 0 || wholeHandTaps || switchScan != 'off';
 
   Map<String, Object?> toJson() => {
     'tapToPlace': tapToPlace,
     'numeralStyle': numeralStyle,
+    'ignoreRepeatMs': ignoreRepeatMs,
+    'wholeHandTaps': wholeHandTaps,
+    'switchScan': switchScan,
+    'scanIntervalMs': scanIntervalMs,
   };
 
   @override
   bool operator ==(Object other) =>
       other is PlanAccommodations &&
       other.tapToPlace == tapToPlace &&
-      other.numeralStyle == numeralStyle;
+      other.numeralStyle == numeralStyle &&
+      other.ignoreRepeatMs == ignoreRepeatMs &&
+      other.wholeHandTaps == wholeHandTaps &&
+      other.switchScan == switchScan &&
+      other.scanIntervalMs == scanIntervalMs;
 
   @override
-  int get hashCode => Object.hash(tapToPlace, numeralStyle);
+  int get hashCode => Object.hash(
+    tapToPlace,
+    numeralStyle,
+    ignoreRepeatMs,
+    wholeHandTaps,
+    switchScan,
+    scanIntervalMs,
+  );
 }
 
 /// Free practice (D27, off by default): allowed domain codes.

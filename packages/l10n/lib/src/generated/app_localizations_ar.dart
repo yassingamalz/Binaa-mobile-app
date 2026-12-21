@@ -3090,4 +3090,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get childDetailsLabel => 'تفاصيل النشاط';
+
+  @override
+  String playReadyAction(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'أنا جاهزة',
+      'other': 'أنا جاهز',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playWatchLabel(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'بصي',
+      'other': 'بص',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get playYourTurnLabel => 'دورك';
+
+  @override
+  String get playShowAgain => 'وريني تاني';
+
+  @override
+  String get playNextPage => 'الصفحة الجاية';
+
+  @override
+  String get playPreviousPage => 'الصفحة اللي فاتت';
+
+  @override
+  String get playNotThisOne => 'مش دي';
+
+  @override
+  String get playMoveUp => 'فوق';
+
+  @override
+  String get playMoveDown => 'تحت';
+
+  @override
+  String get playMoveLeft => 'شمال';
+
+  @override
+  String get playMoveRight => 'يمين';
+
+  @override
+  String playTraceStep(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'ارسمي',
+      'other': 'ارسم',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get playStartHere => 'ابدأ هنا';
+
+  @override
+  String playFindItem(String item) {
+    return 'دور على $item';
+  }
+
+  @override
+  String get playScenePicture => 'الصورة';
 }

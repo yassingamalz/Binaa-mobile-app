@@ -58,6 +58,7 @@ class PlayAreaProps {
     required this.onChoose,
     required this.targetSize,
     this.assetRoot = '',
+    this.easternNumerals = false,
   });
 
   /// The trial (the preset's own trial type).
@@ -83,6 +84,25 @@ class PlayAreaProps {
 
   /// Folder of the content bundle in the app assets (pictures).
   final String assetRoot;
+
+  /// Numbers drawn by the engine use Eastern Arabic digits (٠–٩): the
+  /// child's numeral accommodation (D16, FR-CM-19) in Arabic.
+  final bool easternNumerals;
+
+  /// The child's addressee as the `gender` argument of the ARB selects
+  /// (`female` or `other`, D70).
+  String get genderArg => addressee == Addressee.girl ? 'female' : 'other';
+}
+
+/// [value] with Western (0–9) or Eastern Arabic (٠–٩) digits (D16).
+String formatNumeral(int value, {required bool eastern}) {
+  final text = '$value';
+  if (!eastern) return text;
+  const digits = '٠١٢٣٤٥٦٧٨٩';
+  return text.replaceAllMapped(
+    RegExp('[0-9]'),
+    (m) => digits[int.parse(m[0]!)],
+  );
 }
 
 /// One engine preset (catalog §4): a family mechanic with its own

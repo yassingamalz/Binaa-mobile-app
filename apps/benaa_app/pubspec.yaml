@@ -21,7 +21,11 @@ dependencies:
   benaa_data: any
   benaa_engine_choice: any
   benaa_engine_pairing: any
+  benaa_engine_path: any
+  benaa_engine_recall: any
+  benaa_engine_scene: any
   benaa_engine_slots: any
+  benaa_engine_story: any
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.5
   just_audio: ^0.10.6

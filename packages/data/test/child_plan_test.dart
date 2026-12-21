@@ -48,6 +48,33 @@ void main() {
       expect((j['comfort']! as Map)['rowVersion'], 1);
     });
 
+    test('motor-access accommodations (BK-094): parsed, off by default', () {
+      expect(const PlanAccommodations().motorAccessOn, isFalse);
+      final a = PlanAccommodations.fromJson({
+        'tapToPlace': false,
+        'numeralStyle': 'western',
+        'ignoreRepeatMs': 900,
+        'wholeHandTaps': true,
+        'switchScan': 'auto',
+        'scanIntervalMs': 2500,
+      });
+      expect(a.ignoreRepeatMs, 900);
+      expect(a.wholeHandTaps, isTrue);
+      expect(a.switchScan, 'auto');
+      expect(a.scanIntervalMs, 2500);
+      expect(a.motorAccessOn, isTrue);
+      expect(PlanAccommodations.fromJson(a.toJson()), a);
+      final bad = PlanAccommodations.fromJson({
+        'ignoreRepeatMs': -5,
+        'switchScan': 'joystick',
+        'scanIntervalMs': 0,
+      });
+      expect(bad.ignoreRepeatMs, 0);
+      expect(bad.switchScan, 'off');
+      expect(bad.scanIntervalMs, isNull);
+      expect(bad.motorAccessOn, isFalse);
+    });
+
     test('missing optional parts get defaults', () {
       final s = ChildPlanSnapshot.fromJson({'childId': planChild});
       expect(s.plan, isNull);

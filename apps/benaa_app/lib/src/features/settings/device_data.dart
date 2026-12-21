@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/local_results.dart';
 import '../../data/sync.dart';
+import '../child/child_data.dart';
 
 /// The child data on this device: the encrypted result outbox of
 /// packages/data (BK-050) with its unsent and sent events.
@@ -20,15 +21,19 @@ abstract interface class DeviceChildData {
 
 /// [DeviceChildData] on the encrypted outbox of packages/data (SQLCipher,
 /// D72) through the sync service (BK-050): the purge also stops the
-/// pending uploads first.
+/// pending uploads first, then empties the local cache of the same
+/// database: cached child plans, comfort and avatar edits, progress and
+/// stars of every child (`plan:`, `comfort_pending:`, `avatar_pending:`,
+/// `progress:` keys; FR-ID-10, NFR-OFF-10).
 ///
 /// A database that cannot be opened (no cipher, no key storage) holds
 /// nothing: then there is nothing to count or purge.
 class SyncDeviceChildData implements DeviceChildData {
-  const SyncDeviceChildData(this._sync, this._outbox);
+  const SyncDeviceChildData(this._sync, this._outbox, this._cache);
 
   final SyncService _sync;
   final Outbox _outbox;
+  final LocalCache _cache;
 
   @override
   Future<int> unsentCount() async {
@@ -49,6 +54,11 @@ class SyncDeviceChildData implements DeviceChildData {
     } on Object {
       // No readable database: no stored child data.
     }
+    try {
+      await _cache.clear();
+    } on Object {
+      // No readable database: nothing cached.
+    }
   }
 }
 
@@ -56,6 +66,7 @@ final deviceChildDataProvider = Provider<DeviceChildData>(
   (ref) => SyncDeviceChildData(
     ref.watch(syncServiceProvider),
     ref.watch(outboxProvider),
+    ref.watch(localCacheProvider),
   ),
 );
 

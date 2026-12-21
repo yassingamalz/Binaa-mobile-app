@@ -5164,6 +5164,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تفاصيل النشاط'**
   String get childDetailsLabel;
+
+  /// BK-085 Recall: button the child taps after looking at the pictures (no time pressure). gender: female or other (D70). Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{أنا جاهزة} other{أنا جاهز}}'**
+  String playReadyAction(String gender);
+
+  /// BK-085 Recall: chip while the game shows the sequence. gender: female or other (D70). Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{بصي} other{بص}}'**
+  String playWatchLabel(String gender);
+
+  /// BK-085 Recall: chip when the child repeats the sequence. Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'دورك'**
+  String get playYourTurnLabel;
+
+  /// BK-085 Recall: button that shows the sequence again. Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'وريني تاني'**
+  String get playShowAgain;
+
+  /// BK-085 Story: page button (screen-reader name). Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة الجاية'**
+  String get playNextPage;
+
+  /// BK-085 Story: page button (screen-reader name). Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة اللي فاتت'**
+  String get playPreviousPage;
+
+  /// BK-086 gap draft #27: card the child taps when the picture is not the one asked for. Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'مش دي'**
+  String get playNotThisOne;
+
+  /// BK-085 Maze: arrow button (screen-reader name). Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'فوق'**
+  String get playMoveUp;
+
+  /// BK-085 Maze: arrow button (screen-reader name). Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحت'**
+  String get playMoveDown;
+
+  /// BK-085 Maze: arrow button; the child's real left, never mirrored (catalog 2.8). Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'شمال'**
+  String get playMoveLeft;
+
+  /// BK-085 Maze: arrow button; the child's real right, never mirrored (catalog 2.8). Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمين'**
+  String get playMoveRight;
+
+  /// BK-085/BK-094 Trace with switch access: button that draws the next part of the line. gender: female or other (D70). Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ارسمي} other{ارسم}}'**
+  String playTraceStep(String gender);
+
+  /// BK-085 Trace: screen-reader name of the start dot. Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ هنا'**
+  String get playStartHere;
+
+  /// BK-085 Scene: screen-reader name of a picture to find. item: the thing's name. Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'دور على {item}'**
+  String playFindItem(String item);
+
+  /// BK-085 Scene: screen-reader name of the big scene picture. Arabic: Egyptian, Codex CLI.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصورة'**
+  String get playScenePicture;
 }
 
 class _AppLocalizationsDelegate

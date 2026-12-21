@@ -10,6 +10,14 @@ import 'src/category_sort.dart';
 export 'src/category_sort.dart';
 
 /// Registers the presets of the Slots family.
-void registerSlotsFamily(EngineRegistry registry) {
+///
+/// [gapDrafts] also registers the gap engine #26 (BK-086). D29: it comes
+/// after the pilot, with clinical-owner approval; until then only
+/// previews for the specialists register it, never the child app
+/// [pending D6].
+void registerSlotsFamily(EngineRegistry registry, {bool gapDrafts = false}) {
   registry.register(const CategorySortPreset());
+  if (gapDrafts) {
+    // BK-086 gap draft goes here.
+  }
 }
