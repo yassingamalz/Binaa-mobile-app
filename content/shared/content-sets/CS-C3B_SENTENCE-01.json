@@ -1,0 +1,39 @@
+{
+  "contentSetId": "CS-C3B_SENTENCE-01",
+  "version": 1,
+  "items": [
+    {
+      "itemId": "sentence_girl",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/girl_happy.png"
+      },
+      "label": "sentence_girl",
+      "tags": {
+        "name": "girl"
+      }
+    },
+    {
+      "itemId": "sentence_milk",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/milk.png"
+      },
+      "label": "sentence_milk",
+      "tags": {
+        "name": "milk"
+      }
+    },
+    {
+      "itemId": "sentence_bread",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/bread.png"
+      },
+      "label": "sentence_bread",
+      "tags": {
+        "name": "bread"
+      }
+    }
+  ]
+}

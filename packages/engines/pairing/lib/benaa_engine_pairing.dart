@@ -18,6 +18,6 @@ export 'src/memory_cards.dart';
 void registerPairingFamily(EngineRegistry registry) {
   registry
     ..register(const MatchIdenticalPreset())
-    ..register(const MatchRelatedPreset())
-    ..register(const MemoryCardsPreset());
+    ..register(const MemoryCardsPreset())
+    ..register(const MatchRelatedPreset());
 }

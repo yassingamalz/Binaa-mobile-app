@@ -1,0 +1,28 @@
+{
+  "title": "اعمل ايه؟",
+  "instruction": {
+    "boy": "اختار اللي ينفع",
+    "girl": "اختاري اللي ينفع"
+  },
+  "social_sad_prompt": {
+    "boy": "صاحبك زعلان. هتعمل ايه؟",
+    "girl": "صاحبك زعلان. هتعملي ايه؟"
+  },
+  "social_sad_ask": "بسأله: مالك؟",
+  "social_sad_laugh": "بضحك عليه",
+  "social_sad_leave": "بمشي وبسيبه",
+  "social_scared_prompt": {
+    "boy": "صاحبك خايف من الضلمة. هتعمل ايه؟",
+    "girl": "صاحبك خايف من الضلمة. هتعملي ايه؟"
+  },
+  "social_scared_stay": "بقعد معاها وانور النور",
+  "social_scared_tease": "بتريق عليها",
+  "social_scared_dark": "بطفي النور",
+  "social_drawing_prompt": {
+    "boy": "صاحبتك بتوريك رسمة جديدة. هتقول ايه؟",
+    "girl": "صاحبتك بتوريكي رسمة جديدة. هتقولي ايه؟"
+  },
+  "social_drawing_nice": "حلوة اوي!",
+  "social_drawing_ugly": "وحشة",
+  "social_drawing_ignore": "مابقولش حاجة وببص الناحية التانية"
+}

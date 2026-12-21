@@ -1,0 +1,258 @@
+{
+  "contentSetId": "CS-C3A_OBJECTS-01",
+  "version": 1,
+  "items": [
+    {
+      "itemId": "fruit_apple",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/apple_red.png"
+      },
+      "label": "fruit_apple",
+      "tags": {
+        "category": "fruit"
+      }
+    },
+    {
+      "itemId": "fruit_banana",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/banana.png"
+      },
+      "label": "fruit_banana",
+      "tags": {
+        "category": "fruit"
+      }
+    },
+    {
+      "itemId": "fruit_orange",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/orange.png"
+      },
+      "label": "fruit_orange",
+      "tags": {
+        "category": "fruit"
+      }
+    },
+    {
+      "itemId": "fruit_strawberry",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/strawberry.png"
+      },
+      "label": "fruit_strawberry",
+      "tags": {
+        "category": "fruit"
+      }
+    },
+    {
+      "itemId": "food_milk",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/milk.png"
+      },
+      "label": "food_milk",
+      "tags": {
+        "category": "food"
+      }
+    },
+    {
+      "itemId": "food_bread",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/bread.png"
+      },
+      "label": "food_bread",
+      "tags": {
+        "category": "food"
+      }
+    },
+    {
+      "itemId": "food_cheese",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/cheese.png"
+      },
+      "label": "food_cheese",
+      "tags": {
+        "category": "food"
+      }
+    },
+    {
+      "itemId": "food_carrot",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/carrot.png"
+      },
+      "label": "food_carrot",
+      "tags": {
+        "category": "food"
+      }
+    },
+    {
+      "itemId": "household_cup",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/cup.png"
+      },
+      "label": "household_cup",
+      "tags": {
+        "category": "household",
+        "function": "drink",
+        "group": "kitchen"
+      }
+    },
+    {
+      "itemId": "household_spoon",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/spoon.png"
+      },
+      "label": "household_spoon",
+      "tags": {
+        "category": "household",
+        "function": "eat",
+        "group": "kitchen"
+      }
+    },
+    {
+      "itemId": "household_bed",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/bed.png"
+      },
+      "label": "household_bed",
+      "tags": {
+        "category": "household",
+        "function": "sleep",
+        "group": "bedroom"
+      }
+    },
+    {
+      "itemId": "household_chair",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/chair.png"
+      },
+      "label": "household_chair",
+      "tags": {
+        "category": "household",
+        "function": "sit",
+        "group": "living_room"
+      }
+    },
+    {
+      "itemId": "household_toothbrush",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/toothbrush.png"
+      },
+      "label": "household_toothbrush",
+      "tags": {
+        "category": "household",
+        "function": "brush_teeth",
+        "group": "bathroom"
+      }
+    },
+    {
+      "itemId": "clothes_socks",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/socks.png"
+      },
+      "label": "clothes_socks",
+      "tags": {
+        "category": "clothes"
+      }
+    },
+    {
+      "itemId": "clothes_shoes",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/shoes.png"
+      },
+      "label": "clothes_shoes",
+      "tags": {
+        "category": "clothes"
+      }
+    },
+    {
+      "itemId": "vehicle_car",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/car.png"
+      },
+      "label": "vehicle_car",
+      "tags": {
+        "category": "vehicle"
+      }
+    },
+    {
+      "itemId": "vehicle_bus",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/bus.png"
+      },
+      "label": "vehicle_bus",
+      "tags": {
+        "category": "vehicle"
+      }
+    },
+    {
+      "itemId": "vehicle_airplane",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/airplane.png"
+      },
+      "label": "vehicle_airplane",
+      "tags": {
+        "category": "vehicle"
+      }
+    },
+    {
+      "itemId": "animal_cat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cat.png"
+      },
+      "label": "animal_cat",
+      "tags": {
+        "category": "animal"
+      }
+    },
+    {
+      "itemId": "animal_dog",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/dog.png"
+      },
+      "label": "animal_dog",
+      "tags": {
+        "category": "animal"
+      }
+    },
+    {
+      "itemId": "animal_rabbit",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/rabbit.png"
+      },
+      "label": "animal_rabbit",
+      "tags": {
+        "category": "animal"
+      }
+    },
+    {
+      "itemId": "animal_fish",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/fish.png"
+      },
+      "label": "animal_fish",
+      "tags": {
+        "category": "animal"
+      }
+    }
+  ]
+}

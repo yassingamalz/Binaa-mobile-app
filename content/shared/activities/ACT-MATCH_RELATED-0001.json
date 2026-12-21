@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-MATCH_RELATED-0001",
+  "version": 1,
+  "engineId": "ENG.MATCH_RELATED",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.REL",
+    "secondary": []
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction"
+    },
+    "en": {
+      "text": "instruction"
+    }
+  },
+  "questionCount": 4,
+  "distractorCount": 2,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "relation": "goes_with",
+    "itemsPerTrial": 3,
+    "pairs": [
+      {
+        "item": "household_cup",
+        "related": "food_milk"
+      },
+      {
+        "item": "clothes_socks",
+        "related": "clothes_shoes"
+      },
+      {
+        "item": "animal_rabbit",
+        "related": "food_carrot"
+      },
+      {
+        "item": "food_bread",
+        "related": "food_cheese"
+      }
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-C3A_OBJECTS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting [pending D6]. No instruction audio yet (voices postponed by the user)."
+  }
+}

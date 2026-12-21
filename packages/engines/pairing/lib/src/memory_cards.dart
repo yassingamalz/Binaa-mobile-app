@@ -834,10 +834,14 @@ class MemoryCardBack extends StatelessWidget {
       excludeSemantics: true,
       child: Opacity(
         opacity: dimmed ? palette.dimmedOpacity : 1,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: card,
+        // Switch access (BK-094): the card is one stop of the scan.
+        child: ScanTarget(
+          onActivate: enabled ? onTap : null,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: card,
+          ),
         ),
       ),
     );

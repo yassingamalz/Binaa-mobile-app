@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-MAZE-0001",
+  "version": 1,
+  "engineId": "ENG.MAZE",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.PLN",
+    "secondary": [
+      "VIS.SPA"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction"
+    },
+    "en": {
+      "text": "instruction"
+    }
+  },
+  "questionCount": 3,
+  "distractorCount": 0,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": null,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": null,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "cols": 4,
+    "rows": 4,
+    "startCorner": "top_right",
+    "input": "tap",
+    "character": "animal_rabbit",
+    "goal": "food_carrot"
+  },
+  "contentRef": {
+    "contentSetId": "CS-OBJECTS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Demo activity of BK-085 (C3 Path family, Flame per D3; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting [pending D6]. No instruction audio yet (voices postponed by the user)."
+  }
+}

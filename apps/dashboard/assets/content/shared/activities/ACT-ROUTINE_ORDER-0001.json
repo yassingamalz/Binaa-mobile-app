@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-ROUTINE_ORDER-0001",
+  "version": 1,
+  "engineId": "ENG.ROUTINE_ORDER",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "DLS",
+  "targetSkills": {
+    "primary": "DLS.RTN",
+    "secondary": [
+      "COG.SEQ"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction"
+    },
+    "en": {
+      "text": "instruction"
+    }
+  },
+  "questionCount": 2,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "steps": [
+      "household_bed",
+      "household_toothbrush",
+      "clothes_tshirt",
+      "food_bread",
+      "vehicle_bus"
+    ],
+    "prefilledSteps": 1,
+    "layout": "row",
+    "tapToPlace": true
+  },
+  "contentRef": {
+    "contentSetId": "CS-OBJECTS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "demo placeholder pending D6: first Routine order activity (BK-084). Parameters, hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting [pending D6]."
+  }
+}

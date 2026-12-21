@@ -1,0 +1,108 @@
+{
+  "contentSetId": "CS-C3C_STORY-01",
+  "version": 1,
+  "items": [
+    {
+      "itemId": "face_boy_happy",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_happy.png"
+      },
+      "label": "face_boy_happy",
+      "tags": {
+        "emotion": "happy",
+        "character": "boy"
+      }
+    },
+    {
+      "itemId": "face_boy_surprised",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_surprised.png"
+      },
+      "label": "face_boy_surprised",
+      "tags": {
+        "emotion": "surprised",
+        "character": "boy"
+      }
+    },
+    {
+      "itemId": "fruit_apple",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/apple_red.png"
+      },
+      "label": "fruit_apple",
+      "tags": {
+        "group": "fruit",
+        "kind": "food",
+        "name": "apple"
+      }
+    },
+    {
+      "itemId": "fruit_banana",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/banana.png"
+      },
+      "label": "fruit_banana",
+      "tags": {
+        "group": "fruit",
+        "kind": "food",
+        "name": "banana"
+      }
+    },
+    {
+      "itemId": "household_cup",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/cup.png"
+      },
+      "label": "household_cup",
+      "tags": {
+        "group": "household",
+        "kind": "household",
+        "name": "cup"
+      }
+    },
+    {
+      "itemId": "animal_dog",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/dog.png"
+      },
+      "label": "animal_dog",
+      "tags": {
+        "group": "animal",
+        "kind": "animal",
+        "name": "dog"
+      }
+    },
+    {
+      "itemId": "animal_cat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cat.png"
+      },
+      "label": "animal_cat",
+      "tags": {
+        "group": "animal",
+        "kind": "animal",
+        "name": "cat"
+      }
+    },
+    {
+      "itemId": "animal_cow",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cow.png"
+      },
+      "label": "animal_cow",
+      "tags": {
+        "group": "animal",
+        "kind": "animal",
+        "name": "cow"
+      }
+    }
+  ]
+}

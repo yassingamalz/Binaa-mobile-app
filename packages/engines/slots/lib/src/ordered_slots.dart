@@ -452,7 +452,7 @@ class SlotCardFace extends StatelessWidget {
         children: [
           ItemPicture(
             item: props.content.item(item),
-            size: size * 0.68,
+            size: size * 0.62,
             assetRoot: props.assetRoot,
           ),
           word(size * 0.3),

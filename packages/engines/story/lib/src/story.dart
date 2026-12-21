@@ -319,8 +319,13 @@ class _StoryPlayAreaState extends State<StoryPlayArea> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final area = constraints.biggest;
-        final button = max(ChoiceBoard.minCard, props.targetSize * 0.7);
-        final gap = max(6.0, props.targetSize * 0.12);
+        final gap = min(max(6.0, props.targetSize * 0.12), area.height * 0.05);
+        // The page buttons never take more than 45% of a very short area
+        // (no overflow on the smallest phones).
+        final button = min(
+          max(ChoiceBoard.minCard, props.targetSize * 0.7),
+          max(0.0, (area.height - gap) * 0.45),
+        );
         final body = max(0.0, area.height - button - gap);
         final l10n = AppLocalizations.of(context);
         final canPrevious = page == null ? trial.afterPage > 0 : page > 0;
@@ -423,11 +428,37 @@ class _PageView extends StatelessWidget {
     final text = props.strings.has(page.textKey)
         ? props.strings.text(page.textKey, addressee: props.addressee)
         : page.textKey;
-    final picture = min(size.height * 0.62, size.width * 0.8);
+    final style = Theme.of(context).textTheme.titleLarge
+        ?.copyWith(color: tokens.ink);
+    final narration = Text(
+      text,
+      key: const Key('storyNarration'),
+      textAlign: TextAlign.center,
+      maxLines: 3,
+      overflow: TextOverflow.ellipsis,
+      style: style,
+    );
+    final border = highlighted ? max(3.0, size.shortestSide * 0.012) : 1.5;
+    // A short, wide area (phones in landscape): the narration sits beside
+    // the picture (start edge first), so its lines are never cut.
+    final wide = size.width > size.height * 1.5;
+    final pad = max(8.0, size.shortestSide * 0.04);
+    final picture = wide
+        ? max(0.0, min(size.height - 2 * (pad + border), size.width * 0.4))
+        : min(size.height * 0.62, size.width * 0.8);
+    final image = ExcludeSemantics(
+      child: ItemPicture(
+        item: item,
+        size: wide ? picture : picture * 0.84,
+        assetRoot: props.assetRoot,
+      ),
+    );
     return Center(
       child: Container(
-        width: min(size.width, max(picture * 1.6, picture + 32)),
-        padding: EdgeInsets.all(max(8.0, picture * 0.06)),
+        width: wide
+            ? size.width
+            : min(size.width, max(picture * 1.6, picture + 32)),
+        padding: EdgeInsets.all(pad),
         decoration: BoxDecoration(
           color: palette.cardFill,
           borderRadius: BorderRadius.circular(max(12.0, picture * 0.08)),
@@ -435,33 +466,25 @@ class _PageView extends StatelessWidget {
             color: highlighted
                 ? palette.hintGlow
                 : palette.outline ?? palette.cardBorder,
-            width: highlighted ? max(3.0, picture * 0.02) : 1.5,
+            width: border,
           ),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ExcludeSemantics(
-              child: ItemPicture(
-                item: item,
-                size: picture * 0.84,
-                assetRoot: props.assetRoot,
+        child: wide
+            ? Row(
+                children: [
+                  image,
+                  SizedBox(width: pad),
+                  Expanded(child: narration),
+                ],
+              )
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  image,
+                  SizedBox(height: picture * 0.04),
+                  Flexible(child: narration),
+                ],
               ),
-            ),
-            SizedBox(height: picture * 0.04),
-            Flexible(
-              child: Text(
-                text,
-                key: const Key('storyNarration'),
-                textAlign: TextAlign.center,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleLarge
-                    ?.copyWith(color: tokens.ink),
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }

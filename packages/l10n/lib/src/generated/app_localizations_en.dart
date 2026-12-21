@@ -3065,8 +3065,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String playReadyAction(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'أنا جاهزة',
-      'other': 'أنا جاهز',
+      'female': 'I\'m ready',
+      'other': 'I\'m ready',
     });
     return '$_temp0';
   }
@@ -3074,56 +3074,56 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String playWatchLabel(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'بصي',
-      'other': 'بص',
+      'female': 'Watch',
+      'other': 'Watch',
     });
     return '$_temp0';
   }
 
   @override
-  String get playYourTurnLabel => 'دورك';
+  String get playYourTurnLabel => 'Your turn';
 
   @override
-  String get playShowAgain => 'وريني تاني';
+  String get playShowAgain => 'Show me again';
 
   @override
-  String get playNextPage => 'الصفحة الجاية';
+  String get playNextPage => 'Next page';
 
   @override
-  String get playPreviousPage => 'الصفحة اللي فاتت';
+  String get playPreviousPage => 'Previous page';
 
   @override
-  String get playNotThisOne => 'مش دي';
+  String get playNotThisOne => 'Not this one';
 
   @override
-  String get playMoveUp => 'فوق';
+  String get playMoveUp => 'Up';
 
   @override
-  String get playMoveDown => 'تحت';
+  String get playMoveDown => 'Down';
 
   @override
-  String get playMoveLeft => 'شمال';
+  String get playMoveLeft => 'Left';
 
   @override
-  String get playMoveRight => 'يمين';
+  String get playMoveRight => 'Right';
 
   @override
   String playTraceStep(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'ارسمي',
-      'other': 'ارسم',
+      'female': 'Draw',
+      'other': 'Draw',
     });
     return '$_temp0';
   }
 
   @override
-  String get playStartHere => 'ابدأ هنا';
+  String get playStartHere => 'Start here';
 
   @override
   String playFindItem(String item) {
-    return 'دور على $item';
+    return 'Find: $item';
   }
 
   @override
-  String get playScenePicture => 'الصورة';
+  String get playScenePicture => 'The picture';
 }

@@ -1,0 +1,102 @@
+{
+  "contentSetId": "CS-C3A_CAUSE-01",
+  "version": 1,
+  "items": [
+    {
+      "itemId": "household_bed",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/bed.png"
+      },
+      "label": "household_bed",
+      "tags": {
+        "role": "cause"
+      }
+    },
+    {
+      "itemId": "fruit_strawberry",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/strawberry.png"
+      },
+      "label": "fruit_strawberry",
+      "tags": {
+        "role": "cause"
+      }
+    },
+    {
+      "itemId": "animal_dog",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/dog.png"
+      },
+      "label": "animal_dog",
+      "tags": {
+        "role": "cause"
+      }
+    },
+    {
+      "itemId": "vehicle_airplane",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/airplane.png"
+      },
+      "label": "vehicle_airplane",
+      "tags": {
+        "role": "cause"
+      }
+    },
+    {
+      "itemId": "face_boy_calm",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_calm.png"
+      },
+      "label": "face_boy_calm",
+      "tags": {
+        "role": "effect",
+        "emotion": "calm",
+        "character": "boy"
+      }
+    },
+    {
+      "itemId": "face_girl_happy",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/girl_happy.png"
+      },
+      "label": "face_girl_happy",
+      "tags": {
+        "role": "effect",
+        "emotion": "happy",
+        "character": "girl"
+      }
+    },
+    {
+      "itemId": "face_boy_scared",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_scared.png"
+      },
+      "label": "face_boy_scared",
+      "tags": {
+        "role": "effect",
+        "emotion": "scared",
+        "character": "boy"
+      }
+    },
+    {
+      "itemId": "face_girl_surprised",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/girl_surprised.png"
+      },
+      "label": "face_girl_surprised",
+      "tags": {
+        "role": "effect",
+        "emotion": "surprised",
+        "character": "girl"
+      }
+    }
+  ]
+}

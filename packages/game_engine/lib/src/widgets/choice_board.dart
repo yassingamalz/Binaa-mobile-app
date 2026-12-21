@@ -544,11 +544,14 @@ class StimulusPanel extends StatelessWidget {
     final tokens = BenaaTokens.of(context);
     final palette = BenaaPlayPalette.of(tokens);
     final pad = height * 0.08;
-    final inner = height - 2 * pad;
+    // The border sits inside the box too, next to the padding.
+    final border = palette.outline == null ? 1.5 : 2.0;
+    final inset = pad + border;
+    final inner = height - 2 * inset;
     final gap = inner * 0.12;
     final face = min(
       inner,
-      (maxWidth - 2 * pad - (faces.length - 1) * gap) / faces.length,
+      (maxWidth - 2 * inset - (faces.length - 1) * gap) / faces.length,
     );
     return Semantics(
       label: [for (final f in faces) faceLabel(props, f)].join(', '),
@@ -561,7 +564,7 @@ class StimulusPanel extends StatelessWidget {
           borderRadius: BorderRadius.circular(height * 0.16),
           border: Border.all(
             color: palette.outline ?? palette.cardBorder,
-            width: palette.outline == null ? 1.5 : 2,
+            width: border,
           ),
         ),
         child: Row(
