@@ -183,3 +183,20 @@ Written into: AR-031 – AR-034.
 Interpretation: the dashboard preview stays silent until the backend exists (D7), then streams audio from storage; the "new home results" window becomes a center setting (BK-118).
 Written into: D77, D78, BK-118.
 
+## 2026-12-21 – Next block: BK-056, BK-116, BK-117 (interactive questions, D65)
+> Answers: block "BK-056 + BK-116 + BK-117 (Recommended)" · BK-056 sound "Parola parlata (Recommended)" · BK-117 format "WebP 512 px (Recommended)" · BK-116 "Esistente + 1 nuova (Recommended)"
+
+Interpretation: one PR from main on `binaa/bk-056-116-117-sound-odd-webp` (worktree Binaa-next3): the sound–picture engine with spoken words (Egyptian Arabic and English), odd one out with different members of a kind on ACT-ODD_OBJECT-0001 plus one new activity, content pictures as 512 px WebP with the originals kept outside the app.
+Written into: BK-056, BK-116, BK-117, CHANGELOG.
+
+## 2026-12-21 – Continue without the PC
+> I don't have the PC connected. Could you continue until we connect the PC or not?
+
+Interpretation: the PC still answered the session's commands, so the work went on there.
+Written into: no tracking change.
+
+## 2026-12-21 – GEMINI_API_KEY for the BK-056 voices (interactive question, D65)
+> Answer: "in una chat futura faremo tutte le voci"
+
+Interpretation: no voices in this PR; BK-056 ships the engine, tests and goldens without a bundled activity; all voices (sound–picture words and the missing instructions) go to a later chat, new item BK-119, with the Codex text and the TTS script ready.
+Written into: BK-056, BK-119, CHANGELOG.

@@ -58,6 +58,8 @@ class PlayAreaProps {
     required this.onChoose,
     required this.targetSize,
     this.assetRoot = '',
+    this.onReplayPrompt,
+    this.soundOn = true,
   });
 
   /// The trial (the preset's own trial type).
@@ -83,6 +85,16 @@ class PlayAreaProps {
 
   /// Folder of the content bundle in the app assets (pictures).
   final String assetRoot;
+
+  /// Plays the trial's prompt sound again ([EnginePreset.promptAudio]),
+  /// e.g. from the "listen" button of ENG.SOUND_PICTURE; null when the
+  /// player has no sound to replay.
+  final VoidCallback? onReplayPrompt;
+
+  /// The app's sound switch (A06). When off, an engine that relies on a
+  /// sound shows a visible notice for the adult instead (never a failure
+  /// for the child).
+  final bool soundOn;
 }
 
 /// One engine preset (catalog §4): a family mechanic with its own
@@ -114,6 +126,14 @@ abstract class EnginePreset<T extends Trial> {
 
   /// Option the engine shows when it models the answer (hint level 4).
   String answerOf(T trial);
+
+  /// Sound the player plays at the start of [trial] (after the
+  /// instruction on the first one), on hint level 1 and on replay: the
+  /// file of [locale], relative to the content bundle
+  /// ([ContentItem.audio]), or null when the trial has no sound of its
+  /// own (or none in [locale]).
+  String? promptAudio(T trial, ContentSet content, ContentLocale locale) =>
+      null;
 
   /// Draws the play area.
   Widget buildPlayArea(BuildContext context, PlayAreaProps props);

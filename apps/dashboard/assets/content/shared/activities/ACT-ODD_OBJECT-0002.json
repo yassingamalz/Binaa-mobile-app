@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-ODD_OBJECT-0002",
+  "version": 1,
+  "engineId": "ENG.ODD_ONE_OUT",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.CLS",
+    "secondary": [
+      "VIS.DSC",
+      "ATT.SEL"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction"
+    },
+    "en": {
+      "text": "instruction"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 3,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "itemsPerTrial": 4,
+    "basis": "group",
+    "members": "distinct"
+  },
+  "contentRef": {
+    "contentSetId": "CS-OBJECTS-01",
+    "selection": "random",
+    "itemTags": {
+      "kind": "food"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Demo activity of BK-116 (pictures of CS-OBJECTS-01, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. Three fruits and one other food (or the other way round): a closer category than ACT-ODD_OBJECT-0001. No instruction audio yet."
+  }
+}

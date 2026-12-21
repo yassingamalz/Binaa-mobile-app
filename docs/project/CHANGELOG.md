@@ -6,6 +6,13 @@
 - BK-092: activity builder `/content/builder` from W10 (engine templates, picture banks, check with the app loader, live preview, draft, send to review); migration `20261221900001` (`builder_save_draft`, `builder_submit_for_review`, author cannot approve own activity), SQL test 90.
 - Tests: dashboard 118 tests, validator 61, parent P02; goldens on Linux; CI green.
 
+## Sound–picture engine, odd one out with real kinds, smaller pictures (2026-12-21, PR from binaa/bk-056-116-117-sound-odd-webp)
+- Block chosen by the user with interactive questions (D65): "BK-056 + BK-116 + BK-117 (Recommended)", "Parola parlata (Recommended)", "WebP 512 px (Recommended)", "Esistente + 1 nuova (Recommended)". PR #12 merged into main first (CHANGELOG conflict solved keeping both parts).
+- BK-056: `ENG.SOUND_PICTURE` (spoken word) on the Choice family; per-locale item `audio`, `promptAudio` hook, `VoicePrompts.playAssets`; «listen» button, muted speaker plus the word when the sound is off. In the validator's `ENGINES`. No bundled activity until the voices exist (BK-119, a later chat); words and instruction in Egyptian Arabic written with Codex CLI.
+- BK-116: `ENG.ODD_ONE_OUT` `members: "distinct"`; ACT-ODD_OBJECT-0001 (version 2) and new ACT-ODD_OBJECT-0002.
+- BK-117: content pictures as 512 px WebP (45 MB → 1.7 MB per copy); originals in `design/originals/content-images/`.
+- Tests: non-golden tests of the touched packages, the app and the dashboard on Windows; content validator 0 errors, 60 validator tests; goldens changed by the pictures, the new demo activity and BK-056 regenerated on Linux CI.
+
 ## Reports, retention and parent notifications (2026-12-21, PR #16 from binaa/wave-c1-reports, Wave C track C1)
 - BK-088: printable specialist report from W07 (`/children/:id/report`, print or save as PDF, no overall score, independent and assisted apart, non-diagnostic notice); parent summary export from P03 (released items only); admin Reports with usage counts (`admin_usage_report`) and audit-log viewer (`admin_audit_log`).
 - BK-091 [Assumption – pending D7]: retention periods per center and data type, audited; `run_retention` dry run only, real deletion refused until D7; per-child JSON export for data-rights requests, audited, expiring.

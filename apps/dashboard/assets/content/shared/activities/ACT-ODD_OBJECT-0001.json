@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-ODD_OBJECT-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.ODD_ONE_OUT",
   "locales": [
     "ar",
@@ -59,7 +59,8 @@
   },
   "engineParams": {
     "itemsPerTrial": 4,
-    "basis": "kind"
+    "basis": "kind",
+    "members": "distinct"
   },
   "contentRef": {
     "contentSetId": "CS-OBJECTS-01",
@@ -70,6 +71,6 @@
     "status": "draft",
     "approvedBy": null,
     "date": null,
-    "note": "Demo activity of BK-061 (first MVP content slice, pictures generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user)."
+    "note": "Demo activity of BK-061 (first MVP content slice, pictures generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. BK-116: different members of one kind (three vehicles and one food). No instruction audio yet (voices postponed by the user)."
   }
 }
