@@ -278,6 +278,13 @@ class _ProfileViewState extends State<_ProfileView> {
                 icon: Icons.visibility_outlined,
               ),
             if (!profile.readOnly)
+              OutlinedButton.icon(
+                key: const Key('openResults'),
+                icon: const Icon(Icons.insights_outlined),
+                label: Text(l.dashOpenResults),
+                onPressed: () => context.go(DashRoutes.results(c.id)),
+              ),
+            if (!profile.readOnly)
               FilledButton.tonalIcon(
                 key: const Key('openPlan'),
                 icon: const Icon(Icons.flag_outlined),

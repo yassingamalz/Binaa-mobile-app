@@ -1356,11 +1356,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get consentTitle => 'الموافقة على استخدام البيانات';
 
   @override
-  String get consentPlaceholderNotice => 'نص مؤقت – بانتظار المراجعة القانونية';
+  String get consentPlaceholderNotice => 'مسودة – تحتاج مراجعة قانونية';
 
   @override
   String get consentBody =>
-      'يستخدم مركز بناء نتائج لعب طفلك لمتابعة تقدّمه والتخطيط لجلساته. لا تُشارك هذه البيانات مع أي جهة خارج المركز. يمكنك سحب موافقتك في أي وقت من الإعدادات.';
+      'يحتفظ بناء بالاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته ونتائج الأنشطة، حتى يتابع الأخصائيون تقدمه ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا. لا صور ولا صوت ولا فيديو ولا موقع. يرى الأخصائيون وإدارة المركز البيانات، ويُسجَّل كل اطلاع لمسؤولي المركز عليها. يمكنك سحب الموافقة في أي وقت من الإعدادات.';
 
   @override
   String consentForChild(String name) {
@@ -2641,5 +2641,243 @@ class AppLocalizationsAr extends AppLocalizations {
       'other': 'يوم',
     });
     return '$_temp0';
+  }
+
+  @override
+  String get dashResultsTitle => 'التقدم والنتائج';
+
+  @override
+  String dashResultsSubtitle(String name, String from, String to) {
+    return '$name · $from – $to';
+  }
+
+  @override
+  String get dashOpenResults => 'التقدم والنتائج';
+
+  @override
+  String get dashResultsNotice =>
+      'هذه نتائج تدريب ومؤشرات من الأنشطة في البيت وفي المركز. ليست اختبارًا ولا تشخيصًا، ولا تُقارن بأطفال آخرين.';
+
+  @override
+  String get dashPeriodLabel => 'الفترة';
+
+  @override
+  String dashPeriodWeeks(String count) {
+    return '$count أسابيع';
+  }
+
+  @override
+  String get dashContextAll => 'البيت والمركز';
+
+  @override
+  String get dashSkillsSection => 'حسب المهارة';
+
+  @override
+  String get dashSkillsHelp =>
+      'كل مهارة وحدها: لا يوجد مجموع لكل المهارات. الإجابات الصحيحة دون مساعدة وبمساعدة تُعرض منفصلة.';
+
+  @override
+  String get dashColSkill => 'المهارة';
+
+  @override
+  String get dashColRole => 'الدور';
+
+  @override
+  String get dashColContext => 'المكان';
+
+  @override
+  String get dashColSource => 'المصدر';
+
+  @override
+  String get dashColDays => 'الأيام';
+
+  @override
+  String get dashColTrials => 'المحاولات';
+
+  @override
+  String get dashColIndependent => 'صحيح دون مساعدة';
+
+  @override
+  String get dashColAssisted => 'صحيح بمساعدة';
+
+  @override
+  String get dashColHints => 'التلميحات';
+
+  @override
+  String get dashColCompleted => 'أنشطة مكتملة';
+
+  @override
+  String get dashRolePrimary => 'رئيسية';
+
+  @override
+  String get dashRoleSecondary => 'تُمارَس أيضًا';
+
+  @override
+  String get dashSourceGame => 'النشاط';
+
+  @override
+  String get dashSourceParentReport => 'تقرير ولي الأمر';
+
+  @override
+  String get dashSourceObservation => 'ملاحظة الأخصائي';
+
+  @override
+  String get dashFreePracticeTag => 'تدريب حر';
+
+  @override
+  String dashCountPct(String count, String pct) {
+    return '$count ($pct٪)';
+  }
+
+  @override
+  String get dashResultsEmpty => 'لا توجد نتائج في هذه الفترة.';
+
+  @override
+  String get dashTrendSection => 'مع الوقت';
+
+  @override
+  String get dashTrendHelp =>
+      'نسبة المحاولات في كل أسبوع. العلامات تُظهر نسخ الخطة وتغييرات الصعوبة.';
+
+  @override
+  String get dashTrendIndependentShort => 'د';
+
+  @override
+  String get dashTrendAssistedShort => 'م';
+
+  @override
+  String get dashTrendLegendIndependent => 'د = صحيح دون مساعدة';
+
+  @override
+  String get dashTrendLegendAssisted => 'م = صحيح بمساعدة';
+
+  @override
+  String dashTrendTrials(String count) {
+    return '$count محاولات';
+  }
+
+  @override
+  String dashMarkerPlan(String version) {
+    return 'نسخة الخطة $version';
+  }
+
+  @override
+  String get dashMarkerDifficulty => 'تغيّرت الصعوبة';
+
+  @override
+  String dashMarkerOn(String label, String date) {
+    return '$label · $date';
+  }
+
+  @override
+  String get dashGoalCriteriaMet => 'تحققت المعايير – جاهز للمراجعة';
+
+  @override
+  String get dashGoalCriteriaNotYet => 'لم تتحقق المعايير بعد';
+
+  @override
+  String dashGoalFigures(String trials, String pct) {
+    return 'آخر الجلسات: $trials محاولات، $pct٪ صحيح دون مساعدة';
+  }
+
+  @override
+  String get dashGoalFeeds => 'أنشطة هذا الهدف';
+
+  @override
+  String get dashUpdatePlan => 'تحديث الخطة';
+
+  @override
+  String get dashAdherenceSection => 'التدريب في البيت';
+
+  @override
+  String get dashAdherenceHelp =>
+      'الجلسات المنجزة في كل أسبوع مقارنة بالخطة. تقارير أولياء الأمور تُحسب منفصلة.';
+
+  @override
+  String dashAdherenceParent(String count) {
+    return 'ولي الأمر: $count منجز';
+  }
+
+  @override
+  String get dashObservationsPeriod => 'الملاحظات في هذه الفترة';
+
+  @override
+  String get dashSessionsAction => 'الجلسات';
+
+  @override
+  String dashSessionsTitle(String skill) {
+    return 'الجلسات · $skill';
+  }
+
+  @override
+  String get dashSessionsEmpty => 'لا توجد جلسات لهذه المهارة في الفترة.';
+
+  @override
+  String dashSessionLine(String date, String place, String version) {
+    return '$date · $place · v$version';
+  }
+
+  @override
+  String dashTrialsTitle(String activity) {
+    return 'المحاولات · $activity';
+  }
+
+  @override
+  String get dashColOutcome => 'الإجابة';
+
+  @override
+  String get dashColAttempts => 'عدد المحاولات';
+
+  @override
+  String get dashColResponse => 'زمن الاستجابة';
+
+  @override
+  String get dashColHelp => 'المساعدة';
+
+  @override
+  String get dashColErrorType => 'نوع الخطأ';
+
+  @override
+  String get dashOutcomeCorrect => 'صحيح';
+
+  @override
+  String get dashOutcomeIncorrect => 'غير صحيح';
+
+  @override
+  String get dashOutcomeTimedOut => 'لم يُجب في الوقت';
+
+  @override
+  String get dashOutcomeModelled => 'عرضه الشخص البالغ';
+
+  @override
+  String get dashHelpNone => 'دون مساعدة';
+
+  @override
+  String get dashHelpGiven => 'بمساعدة';
+
+  @override
+  String dashSecondsValue(String value) {
+    return '$value ث';
+  }
+
+  @override
+  String get dashSessionCompleted => 'مكتمل';
+
+  @override
+  String get dashSessionStopped => 'توقف مبكرًا';
+
+  @override
+  String get dashNewResultsWindow =>
+      '\"نتائج جديدة من البيت\" في صفحة الأخصائي';
+
+  @override
+  String get dashWindowSinceReview => 'منذ آخر مراجعة';
+
+  @override
+  String get dashWindowLast7Days => 'آخر 7 أيام';
+
+  @override
+  String dashItemNewResults7Days(String count) {
+    return '$count جلسات في آخر 7 أيام';
   }
 }

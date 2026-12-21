@@ -20,10 +20,7 @@ void main() {
     final h = await pumpIdentityApp(tester);
     await signInAs(tester, 'guardian@example.test');
     expect(find.byKey(const Key('consentScreen')), findsOneWidget);
-    expect(
-      find.text('Placeholder text – pending legal review'),
-      findsOneWidget,
-    );
+    expect(find.text('Draft – needs legal review'), findsOneWidget);
     // Only the child without consent is asked.
     expect(find.byKey(const Key('consentCard_c-demo-0002')), findsOneWidget);
     expect(find.byKey(const Key('consentCard_c-demo-0001')), findsNothing);

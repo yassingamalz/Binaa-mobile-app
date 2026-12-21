@@ -1329,12 +1329,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentTitle => 'Consent to data use';
 
   @override
-  String get consentPlaceholderNotice =>
-      'Placeholder text – pending legal review';
+  String get consentPlaceholderNotice => 'Draft – needs legal review';
 
   @override
   String get consentBody =>
-      'Benaa Center uses your child\'s play results to follow progress and plan sessions. This data is not shared with anyone outside the center. You can withdraw your consent at any time in the settings.';
+      'Binaa keeps your child\'s nickname, birth year and month, settings and activity results so specialists can follow progress and plan practice. Results show practice, not a diagnosis. No photos, voice, video or location. Specialists and center administrators see the data; administrator access is logged. You can withdraw consent at any time in settings.';
 
   @override
   String consentForChild(String name) {
@@ -2619,5 +2618,243 @@ class AppLocalizationsEn extends AppLocalizations {
       'other': 'Day',
     });
     return '$_temp0';
+  }
+
+  @override
+  String get dashResultsTitle => 'Progress and results';
+
+  @override
+  String dashResultsSubtitle(String name, String from, String to) {
+    return '$name · $from – $to';
+  }
+
+  @override
+  String get dashOpenResults => 'Progress and results';
+
+  @override
+  String get dashResultsNotice =>
+      'Practice results and indicators from activities at home and at the center. They are not a test or a diagnosis, and they are not compared with other children.';
+
+  @override
+  String get dashPeriodLabel => 'Period';
+
+  @override
+  String dashPeriodWeeks(String count) {
+    return '$count weeks';
+  }
+
+  @override
+  String get dashContextAll => 'Home and center';
+
+  @override
+  String get dashSkillsSection => 'Per skill';
+
+  @override
+  String get dashSkillsHelp =>
+      'Each skill on its own: there is no total across skills. Correct answers without help and with help are shown apart.';
+
+  @override
+  String get dashColSkill => 'Skill';
+
+  @override
+  String get dashColRole => 'Role';
+
+  @override
+  String get dashColContext => 'Place';
+
+  @override
+  String get dashColSource => 'Source';
+
+  @override
+  String get dashColDays => 'Days';
+
+  @override
+  String get dashColTrials => 'Trials';
+
+  @override
+  String get dashColIndependent => 'Correct without help';
+
+  @override
+  String get dashColAssisted => 'Correct with help';
+
+  @override
+  String get dashColHints => 'Hints';
+
+  @override
+  String get dashColCompleted => 'Activities completed';
+
+  @override
+  String get dashRolePrimary => 'Main';
+
+  @override
+  String get dashRoleSecondary => 'Also practised';
+
+  @override
+  String get dashSourceGame => 'Activity';
+
+  @override
+  String get dashSourceParentReport => 'Parent report';
+
+  @override
+  String get dashSourceObservation => 'Specialist observation';
+
+  @override
+  String get dashFreePracticeTag => 'Free practice';
+
+  @override
+  String dashCountPct(String count, String pct) {
+    return '$count ($pct%)';
+  }
+
+  @override
+  String get dashResultsEmpty => 'No results in this period.';
+
+  @override
+  String get dashTrendSection => 'Over time';
+
+  @override
+  String get dashTrendHelp =>
+      'Share of trials per week. Marks show plan versions and difficulty changes.';
+
+  @override
+  String get dashTrendIndependentShort => 'W';
+
+  @override
+  String get dashTrendAssistedShort => 'H';
+
+  @override
+  String get dashTrendLegendIndependent => 'W = correct without help';
+
+  @override
+  String get dashTrendLegendAssisted => 'H = correct with help';
+
+  @override
+  String dashTrendTrials(String count) {
+    return '$count trials';
+  }
+
+  @override
+  String dashMarkerPlan(String version) {
+    return 'Plan version $version';
+  }
+
+  @override
+  String get dashMarkerDifficulty => 'Difficulty changed';
+
+  @override
+  String dashMarkerOn(String label, String date) {
+    return '$label · $date';
+  }
+
+  @override
+  String get dashGoalCriteriaMet => 'Criteria met – ready for review';
+
+  @override
+  String get dashGoalCriteriaNotYet => 'Criteria not met yet';
+
+  @override
+  String dashGoalFigures(String trials, String pct) {
+    return 'Last sessions: $trials trials, $pct% correct without help';
+  }
+
+  @override
+  String get dashGoalFeeds => 'Activities for this goal';
+
+  @override
+  String get dashUpdatePlan => 'Update the plan';
+
+  @override
+  String get dashAdherenceSection => 'Home practice';
+
+  @override
+  String get dashAdherenceHelp =>
+      'Sessions done per week compared with the plan. Parent reports are counted apart.';
+
+  @override
+  String dashAdherenceParent(String count) {
+    return 'Parent: $count done';
+  }
+
+  @override
+  String get dashObservationsPeriod => 'Observations in this period';
+
+  @override
+  String get dashSessionsAction => 'Sessions';
+
+  @override
+  String dashSessionsTitle(String skill) {
+    return 'Sessions · $skill';
+  }
+
+  @override
+  String get dashSessionsEmpty => 'No sessions for this skill in the period.';
+
+  @override
+  String dashSessionLine(String date, String place, String version) {
+    return '$date · $place · v$version';
+  }
+
+  @override
+  String dashTrialsTitle(String activity) {
+    return 'Trials · $activity';
+  }
+
+  @override
+  String get dashColOutcome => 'Answer';
+
+  @override
+  String get dashColAttempts => 'Attempts';
+
+  @override
+  String get dashColResponse => 'Response time';
+
+  @override
+  String get dashColHelp => 'Help';
+
+  @override
+  String get dashColErrorType => 'Error type';
+
+  @override
+  String get dashOutcomeCorrect => 'Correct';
+
+  @override
+  String get dashOutcomeIncorrect => 'Not correct';
+
+  @override
+  String get dashOutcomeTimedOut => 'No answer in time';
+
+  @override
+  String get dashOutcomeModelled => 'Shown by the adult';
+
+  @override
+  String get dashHelpNone => 'Without help';
+
+  @override
+  String get dashHelpGiven => 'With help';
+
+  @override
+  String dashSecondsValue(String value) {
+    return '$value s';
+  }
+
+  @override
+  String get dashSessionCompleted => 'Completed';
+
+  @override
+  String get dashSessionStopped => 'Stopped early';
+
+  @override
+  String get dashNewResultsWindow =>
+      '\"New home results\" in the specialist home';
+
+  @override
+  String get dashWindowSinceReview => 'Since the last review';
+
+  @override
+  String get dashWindowLast7Days => 'Last 7 days';
+
+  @override
+  String dashItemNewResults7Days(String count) {
+    return '$count sessions in the last 7 days';
   }
 }

@@ -834,7 +834,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-036, BK-050, BK-052
 
 ### BK-072 – Progress and results view (W07)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #14
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want to see a child's progress per skill and per goal with drill-down to sessions and trials, so that I can decide how to update the plan.
@@ -912,7 +912,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E13 – Pilot readiness
 
 ### BK-079 – Privacy policy and consent texts in Arabic and English
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #14; texts are DRAFT, legal review and publication wait for D7
 - Visual: yes
 - Labels: phase:4, type:feature, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian, I want to read the privacy policy and consent text in my language inside the app, so that I understand what the center does with my child's data.
@@ -922,7 +922,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-041, D7
 
 ### BK-080 – Pilot hardening: security review, backups and error reporting
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #14
 - Visual: no
 - Labels: phase:4, type:feature, area:backend, scope:mvp
 - Story: As the center, I want a security and RLS review, tested backups and privacy-safe error reporting before real children use Benaa, so that the pilot is safe.
@@ -1406,7 +1406,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-061, BK-115
 
 ### BK-118 – "New home results" window configurable per center (D78)
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #14
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a center admin, I want to choose whether the specialist home counts new home results since the last review or over the last 7 days, so that the ready-for-review list fits how our center works.

@@ -89,6 +89,7 @@ mixin _SupabaseSpecialist {
             skillId: i['skillId'] as String?,
             count: (i['count'] as num?)?.toInt() ?? 0,
             since: _at(i['since']),
+            lastSevenDays: i['window'] == 'last_7_days',
           ),
       ],
     );
