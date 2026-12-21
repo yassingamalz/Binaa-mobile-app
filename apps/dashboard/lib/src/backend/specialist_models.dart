@@ -665,6 +665,7 @@ class ReviewItem {
     this.skillId,
     this.count = 0,
     this.since,
+    this.lastSevenDays = false,
   });
 
   final ReviewItemKind kind;
@@ -678,6 +679,10 @@ class ReviewItem {
 
   /// Last sync (unsynced) or first new result (new results).
   final DateTime? since;
+
+  /// New results counted over the last 7 days instead of since the last
+  /// review mark (center setting, D78).
+  final bool lastSevenDays;
 
   String get key => '${kind.name}_${childId}_${goalId ?? ''}';
 }

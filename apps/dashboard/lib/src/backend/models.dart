@@ -238,6 +238,21 @@ class ChildAdminDetail {
       !consent.any((c) => c.action == ConsentAction.given);
 }
 
+/// What W01 counts as "new home results" (D78, BK-118).
+enum NewResultsWindow {
+  /// Since the specialist's last "mark reviewed" (default).
+  sinceLastReview('since_last_review'),
+
+  /// Home sessions of the last 7 days.
+  last7Days('last_7_days');
+
+  const NewResultsWindow(this.wire);
+  final String wire;
+
+  static NewResultsWindow fromWire(Object? value) =>
+      value == last7Days.wire ? last7Days : sinceLastReview;
+}
+
 /// Center defaults (FR-AD-05, D16).
 @immutable
 class CenterSettings {
@@ -246,6 +261,7 @@ class CenterSettings {
     required this.defaultLocale,
     required this.defaultNumeralStyle,
     required this.unsyncedThresholdHours,
+    this.newResultsWindow = NewResultsWindow.sinceLastReview,
   });
 
   final String centerName;
@@ -253,17 +269,22 @@ class CenterSettings {
   final NumeralStyle defaultNumeralStyle;
   final int unsyncedThresholdHours;
 
+  /// D78: how W01 counts new home results.
+  final NewResultsWindow newResultsWindow;
+
   CenterSettings copyWith({
     String? centerName,
     ContentLocale? defaultLocale,
     NumeralStyle? defaultNumeralStyle,
     int? unsyncedThresholdHours,
+    NewResultsWindow? newResultsWindow,
   }) => CenterSettings(
     centerName: centerName ?? this.centerName,
     defaultLocale: defaultLocale ?? this.defaultLocale,
     defaultNumeralStyle: defaultNumeralStyle ?? this.defaultNumeralStyle,
     unsyncedThresholdHours:
         unsyncedThresholdHours ?? this.unsyncedThresholdHours,
+    newResultsWindow: newResultsWindow ?? this.newResultsWindow,
   );
 }
 

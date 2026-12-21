@@ -17,10 +17,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'backend.dart';
 import 'models.dart';
 
+part 'supabase_results.dart';
 part 'supabase_specialist.dart';
 
 class SupabaseDashboardBackend
-    with _SupabaseSpecialist
+    with _SupabaseSpecialist, _SupabaseResults
     implements DashboardBackend {
   SupabaseDashboardBackend(this._client, {this.passwordResetRedirect});
 
@@ -615,7 +616,8 @@ class SupabaseDashboardBackend
     final s = await _client
         .from('center_settings')
         .select(
-          'default_ui_locale, default_numeral_style, unsynced_threshold_hours',
+          'default_ui_locale, default_numeral_style, unsynced_threshold_hours, '
+          'new_results_window',
         )
         .eq('center_id', _center)
         .single();
@@ -629,6 +631,7 @@ class SupabaseDashboardBackend
       defaultLocale: ContentLocale.fromWire(s['default_ui_locale']),
       defaultNumeralStyle: NumeralStyle.fromWire(s['default_numeral_style']),
       unsyncedThresholdHours: s['unsynced_threshold_hours'] as int,
+      newResultsWindow: NewResultsWindow.fromWire(s['new_results_window']),
     );
   });
 
@@ -641,6 +644,7 @@ class SupabaseDashboardBackend
               'default_ui_locale': settings.defaultLocale.wire,
               'default_numeral_style': settings.defaultNumeralStyle.wire,
               'unsynced_threshold_hours': settings.unsyncedThresholdHours,
+              'new_results_window': settings.newResultsWindow.wire,
             })
             .eq('center_id', _center);
         await _client
