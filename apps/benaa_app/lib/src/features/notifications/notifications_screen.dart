@@ -179,13 +179,23 @@ class _NotificationCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         if (!n.read)
-                          Text(
-                            '● ${l10n.parentNotifNew}',
+                          Row(
                             key: Key('notifNew_${n.id}'),
-                            style: text.labelMedium?.copyWith(
-                              color: tokens.primaryDark,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            children: [
+                              Icon(
+                                Icons.circle,
+                                size: BenaaSpacing.sm,
+                                color: tokens.primaryDark,
+                              ),
+                              const SizedBox(width: BenaaSpacing.xs),
+                              Text(
+                                l10n.parentNotifNew,
+                                style: text.labelMedium?.copyWith(
+                                  color: tokens.primaryDark,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
                           ),
                         Text(
                           notificationText(l10n, n.kind),

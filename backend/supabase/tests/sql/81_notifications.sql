@@ -34,7 +34,7 @@ select tests.ok((select bool_and(not (e->>'read')::boolean) from jsonb_array_ele
   'new notifications are unread');
 select tests.ok(public.guardian_notifications()::text !~ 'Fictional Child',
   'the list carries no child name');
-select tests.is(tests.affected($$update public.guardian_notifications set read_at = now()$$), 0::bigint,
+select tests.throws($$update public.guardian_notifications set read_at = now()$$, '42501',
   'no direct update: only the RPC marks read');
 select tests.ok(public.guardian_mark_notifications_read(null) >= 2, 'mark all as read');
 select tests.ok((select bool_and((e->>'read')::boolean) from jsonb_array_elements(public.guardian_notifications()) e),
