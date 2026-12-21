@@ -1,4 +1,7 @@
 import 'package:benaa_design_system/benaa_design_system.dart';
+
+import 'features/child/child_data.dart' show effectiveSoundOnProvider;
+
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -121,7 +124,8 @@ class BenaaApp extends StatelessWidget {
           voicePromptsProvider.overrideWith(
             (ref) => SwitchableVoicePrompts(
               voicePrompts!,
-              isOn: () => ref.read(appPreferencesProvider).soundOn,
+              // BK-066: the child's own sound setting also applies.
+              isOn: () => ref.read(effectiveSoundOnProvider),
             ),
           ),
         if (childGenderStore != null)

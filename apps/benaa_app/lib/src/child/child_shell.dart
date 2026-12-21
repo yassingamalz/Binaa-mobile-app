@@ -104,6 +104,14 @@ enum ChildScene {
 
   /// Generic coming-soon page (BK-101).
   comingSoon,
+
+  /// Today's activities C03 (BK-063); Home is highlighted and goes back
+  /// to C01.
+  today,
+
+  /// A page of its own rail item: achievements C07, rewards C08 or my
+  /// progress C09 (BK-067).
+  page,
 }
 
 class _ChildShellScope extends InheritedWidget {
@@ -176,12 +184,10 @@ class _ChildShellState extends State<ChildShell>
       case ChildDestination.progress:
       case ChildDestination.achievements:
       case ChildDestination.rewards:
-        final open = widget.onComingSoon;
-        if (open == null) {
-          showComingSoon(context);
-        } else if (destination != widget.destination ||
-            widget.scene != ChildScene.comingSoon) {
-          open(destination);
+        // BK-067: their own pages C07–C09.
+        if (destination != widget.destination ||
+            widget.scene != ChildScene.page) {
+          widget.onNavigate(destination);
         }
     }
   }
