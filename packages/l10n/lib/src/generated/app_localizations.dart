@@ -4973,6 +4973,198 @@ abstract class AppLocalizations {
   /// **'{count} جلسات في آخر 7 أيام'**
   String dashItemNewResults7Days(String count);
 
+  /// C03 (BK-063): title when every activity of today is done (NFR-SAFE-04). Egyptian Arabic via Codex CLI. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{خلّصتي!} other{خلّصت!}}'**
+  String childTodayDoneTitle(String gender);
+
+  /// C03: calm line under the done title; does not push the child to keep playing. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{برافو عليكي! نشوفك تاني.} other{برافو عليك! نشوفك تاني.}}'**
+  String childTodayDoneBody(String gender);
+
+  /// C03: no activity planned today. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{مفيش لعب النهارده. ارتاحي شوية!} other{مفيش لعب النهارده. ارتاح شوية!}}'**
+  String childTodayEmpty(String gender);
+
+  /// C03 / C06: button back to the child home C01.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلا نرجع'**
+  String get childTodayGoHome;
+
+  /// C04 (BK-065): big start button of the activity details.
+  ///
+  /// In ar, this message translates to:
+  /// **'يلا نبدأ'**
+  String get childDetailsStart;
+
+  /// C04: button that plays the activity goal again. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اسمعي} other{اسمع}}'**
+  String childDetailsListen(String gender);
+
+  /// C06 day-completed variant (FR-CM-02): ribbon after the last activity of today. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{خلّصتي لعب النهارده كله!} other{خلّصت لعب النهارده كله!}}'**
+  String childDayCompletedPraise(String gender);
+
+  /// C07 (BK-067): label of a badge not reached yet; no pressure. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{العبي وخليها بتاعتك} other{العب وخليها بتاعتك}}'**
+  String childBadgeNotYet(String gender);
+
+  /// C07: label of a reached badge. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{خَدتيها!} other{خَدتها!}}'**
+  String childBadgeGot(String gender);
+
+  /// C07: badge name under the badge picture. badge: the badge id.
+  ///
+  /// In ar, this message translates to:
+  /// **'{badge, select, firstStar{أول نجمة} thinking{تفكير} focus{تركيز} puzzle{ألغاز} explorer{مستكشف} listening{سَمّيع} builder{بنّاء} challenge{تحدّي} other{وسام}}'**
+  String childBadgeName(String badge);
+
+  /// C08 (BK-067, D24): label of a reward not unlocked yet; the number is a milestone, never a price.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{بتتفتح عند نجمة واحدة} =2{بتتفتح عند نجمتين} few{بتتفتح عند {count} نجوم} many{بتتفتح عند {count} نجمة} other{بتتفتح عند {count} نجمة}}'**
+  String childRewardOpensAt(int count);
+
+  /// C08: label of an unlocked reward.
+  ///
+  /// In ar, this message translates to:
+  /// **'بقت بتاعتك!'**
+  String get childRewardYours;
+
+  /// C08: section where the child picks the avatar and its frame.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورتي'**
+  String get childAvatarTitle;
+
+  /// C08: label of an avatar character choice. character: boy or girl.
+  ///
+  /// In ar, this message translates to:
+  /// **'{character, select, girl{بنت} other{ولد}}'**
+  String childAvatarCharacter(String character);
+
+  /// C08: label of an avatar frame colour. frame: lilac, orange, mint or sky.
+  ///
+  /// In ar, this message translates to:
+  /// **'{frame, select, lilac{إطار بنفسجي} orange{إطار برتقالي} mint{إطار أخضر} sky{إطار أزرق} other{إطار}}'**
+  String childAvatarFrame(String frame);
+
+  /// C09 (BK-067): label of a world the child visited; no numbers (D23). gender, world.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{{world}: إنتي لعبتي هنا} other{{world}: إنت لعبت هنا}}'**
+  String childProgressPlayed(String gender, String world);
+
+  /// C09: world not visited yet. gender, world.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{{world}: هتروحي له في رحلتك} other{{world}: هتروحه في رحلتك}}'**
+  String childProgressNotYet(String gender, String world);
+
+  /// C09: label of the child on the journey path. gender.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{إنتي هنا!} other{إنت هنا!}}'**
+  String childProgressYouAreHere(String gender);
+
+  /// S02 (BK-078): tag shown to the specialist over the player in a center session.
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة في المركز'**
+  String get childCenterSession;
+
+  /// S02 (BK-078, FR-CS-03): one-tap button that marks the current question as adult-assisted.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعده الأخصائي'**
+  String get childAdultAssist;
+
+  /// S02: state of the button after the current question was marked as adult-assisted.
+  ///
+  /// In ar, this message translates to:
+  /// **'سُجّلت المساعدة'**
+  String get childAdultAssistMarked;
+
+  /// P05 (BK-066): title of the child's comfort settings, edited by the guardian.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الراحة'**
+  String get childComfortTitle;
+
+  /// P05: intro line. name: the child's nickname.
+  ///
+  /// In ar, this message translates to:
+  /// **'تُطبَّق هذه الإعدادات على كل شاشات {name} وألعابه، على كل أجهزته.'**
+  String childComfortIntro(String name);
+
+  /// P05: sound volume slider.
+  ///
+  /// In ar, this message translates to:
+  /// **'مستوى الصوت'**
+  String get childComfortVolume;
+
+  /// P05: read-only section of the specialist's accommodations (D33).
+  ///
+  /// In ar, this message translates to:
+  /// **'يحددها الأخصائي'**
+  String get childComfortSpecialistSection;
+
+  /// P05: read-only accommodation (FR-CM-12).
+  ///
+  /// In ar, this message translates to:
+  /// **'اللمس بدل السحب'**
+  String get childComfortTapToPlace;
+
+  /// P05: read-only numeral setting of the activities (D16).
+  ///
+  /// In ar, this message translates to:
+  /// **'الأرقام في الأنشطة'**
+  String get childComfortNumerals;
+
+  /// P05: value of the numeral setting. style: eastern or western.
+  ///
+  /// In ar, this message translates to:
+  /// **'{style, select, eastern{١ ٢ ٣} other{1 2 3}}'**
+  String childComfortNumeralsValue(String style);
+
+  /// P05: value of a read-only switch. on: yes or no.
+  ///
+  /// In ar, this message translates to:
+  /// **'{on, select, yes{مفعّل} other{غير مفعّل}}'**
+  String childComfortOnOff(String on);
+
+  /// P05: confirmation after a change.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ. تصل الإعدادات إلى أجهزة الطفل الأخرى عند المزامنة.'**
+  String get childComfortSaved;
+
+  /// Parent home P01: entry to P05.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات الراحة للطفل'**
+  String get childComfortOpen;
+
+  /// C04: screen-reader label of the activity details screen.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل النشاط'**
+  String get childDetailsLabel;
+
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card title (FR-PA-10), parent-facing
   ///
   /// In ar, this message translates to:

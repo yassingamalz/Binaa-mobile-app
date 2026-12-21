@@ -2859,6 +2859,210 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String childTodayDoneTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'All done for today!',
+      'other': 'All done for today!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childTodayDoneBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Great effort! See you next time.',
+      'other': 'Great effort! See you next time.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childTodayEmpty(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Nothing to play today. Rest a little!',
+      'other': 'Nothing to play today. Rest a little!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get childTodayGoHome => 'Back home';
+
+  @override
+  String get childDetailsStart => 'Let\'s start';
+
+  @override
+  String childDetailsListen(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Listen',
+      'other': 'Listen',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childDayCompletedPraise(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You finished today\'s training!',
+      'other': 'You finished today\'s training!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childBadgeNotYet(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Not yet – keep playing to get it',
+      'other': 'Not yet – keep playing to get it',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childBadgeGot(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You got it!',
+      'other': 'You got it!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childBadgeName(String badge) {
+    String _temp0 = intl.Intl.selectLogic(badge, {
+      'firstStar': 'First star',
+      'thinking': 'Thinking',
+      'focus': 'Focus',
+      'puzzle': 'Puzzles',
+      'explorer': 'Explorer',
+      'listening': 'Listening',
+      'builder': 'Builder',
+      'challenge': 'Challenge',
+      'other': 'Badge',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childRewardOpensAt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Opens at $count stars',
+      one: 'Opens at 1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get childRewardYours => 'It\'s yours!';
+
+  @override
+  String get childAvatarTitle => 'My picture';
+
+  @override
+  String childAvatarCharacter(String character) {
+    String _temp0 = intl.Intl.selectLogic(character, {
+      'girl': 'Girl',
+      'other': 'Boy',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childAvatarFrame(String frame) {
+    String _temp0 = intl.Intl.selectLogic(frame, {
+      'lilac': 'Lilac frame',
+      'orange': 'Orange frame',
+      'mint': 'Mint frame',
+      'sky': 'Sky frame',
+      'other': 'Frame',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childProgressPlayed(String gender, String world) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': '$world: you played here',
+      'other': '$world: you played here',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childProgressNotYet(String gender, String world) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': '$world: coming on your journey',
+      'other': '$world: coming on your journey',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childProgressYouAreHere(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'You are here!',
+      'other': 'You are here!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get childCenterSession => 'Center session';
+
+  @override
+  String get childAdultAssist => 'Adult helped';
+
+  @override
+  String get childAdultAssistMarked => 'Marked as helped';
+
+  @override
+  String get childComfortTitle => 'Comfort settings';
+
+  @override
+  String childComfortIntro(String name) {
+    return 'These settings apply to every screen and game of $name, on every device.';
+  }
+
+  @override
+  String get childComfortVolume => 'Volume';
+
+  @override
+  String get childComfortSpecialistSection => 'Set by the specialist';
+
+  @override
+  String get childComfortTapToPlace => 'Tap instead of drag';
+
+  @override
+  String get childComfortNumerals => 'Numbers in activities';
+
+  @override
+  String childComfortNumeralsValue(String style) {
+    String _temp0 = intl.Intl.selectLogic(style, {
+      'eastern': '١ ٢ ٣',
+      'other': '1 2 3',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childComfortOnOff(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {'yes': 'On', 'other': 'Off'});
+    return '$_temp0';
+  }
+
+  @override
+  String get childComfortSaved =>
+      'Saved. The child\'s other devices get them at the next sync.';
+
+  @override
+  String get childComfortOpen => 'Child comfort settings';
+
+  @override
+  String get childDetailsLabel => 'Activity details';
+
+  @override
   String get parentGeneralGuidanceTitle => 'How to help at home';
 
   @override

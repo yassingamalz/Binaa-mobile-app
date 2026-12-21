@@ -2882,6 +2882,216 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String childTodayDoneTitle(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'خلّصتي!',
+      'other': 'خلّصت!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childTodayDoneBody(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'برافو عليكي! نشوفك تاني.',
+      'other': 'برافو عليك! نشوفك تاني.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childTodayEmpty(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'مفيش لعب النهارده. ارتاحي شوية!',
+      'other': 'مفيش لعب النهارده. ارتاح شوية!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get childTodayGoHome => 'يلا نرجع';
+
+  @override
+  String get childDetailsStart => 'يلا نبدأ';
+
+  @override
+  String childDetailsListen(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'اسمعي',
+      'other': 'اسمع',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childDayCompletedPraise(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'خلّصتي لعب النهارده كله!',
+      'other': 'خلّصت لعب النهارده كله!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childBadgeNotYet(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'العبي وخليها بتاعتك',
+      'other': 'العب وخليها بتاعتك',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childBadgeGot(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'خَدتيها!',
+      'other': 'خَدتها!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childBadgeName(String badge) {
+    String _temp0 = intl.Intl.selectLogic(badge, {
+      'firstStar': 'أول نجمة',
+      'thinking': 'تفكير',
+      'focus': 'تركيز',
+      'puzzle': 'ألغاز',
+      'explorer': 'مستكشف',
+      'listening': 'سَمّيع',
+      'builder': 'بنّاء',
+      'challenge': 'تحدّي',
+      'other': 'وسام',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childRewardOpensAt(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بتتفتح عند $count نجمة',
+      many: 'بتتفتح عند $count نجمة',
+      few: 'بتتفتح عند $count نجوم',
+      two: 'بتتفتح عند نجمتين',
+      one: 'بتتفتح عند نجمة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get childRewardYours => 'بقت بتاعتك!';
+
+  @override
+  String get childAvatarTitle => 'صورتي';
+
+  @override
+  String childAvatarCharacter(String character) {
+    String _temp0 = intl.Intl.selectLogic(character, {
+      'girl': 'بنت',
+      'other': 'ولد',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childAvatarFrame(String frame) {
+    String _temp0 = intl.Intl.selectLogic(frame, {
+      'lilac': 'إطار بنفسجي',
+      'orange': 'إطار برتقالي',
+      'mint': 'إطار أخضر',
+      'sky': 'إطار أزرق',
+      'other': 'إطار',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childProgressPlayed(String gender, String world) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': '$world: إنتي لعبتي هنا',
+      'other': '$world: إنت لعبت هنا',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childProgressNotYet(String gender, String world) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': '$world: هتروحي له في رحلتك',
+      'other': '$world: هتروحه في رحلتك',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childProgressYouAreHere(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'إنتي هنا!',
+      'other': 'إنت هنا!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get childCenterSession => 'جلسة في المركز';
+
+  @override
+  String get childAdultAssist => 'ساعده الأخصائي';
+
+  @override
+  String get childAdultAssistMarked => 'سُجّلت المساعدة';
+
+  @override
+  String get childComfortTitle => 'إعدادات الراحة';
+
+  @override
+  String childComfortIntro(String name) {
+    return 'تُطبَّق هذه الإعدادات على كل شاشات $name وألعابه، على كل أجهزته.';
+  }
+
+  @override
+  String get childComfortVolume => 'مستوى الصوت';
+
+  @override
+  String get childComfortSpecialistSection => 'يحددها الأخصائي';
+
+  @override
+  String get childComfortTapToPlace => 'اللمس بدل السحب';
+
+  @override
+  String get childComfortNumerals => 'الأرقام في الأنشطة';
+
+  @override
+  String childComfortNumeralsValue(String style) {
+    String _temp0 = intl.Intl.selectLogic(style, {
+      'eastern': '١ ٢ ٣',
+      'other': '1 2 3',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String childComfortOnOff(String on) {
+    String _temp0 = intl.Intl.selectLogic(on, {
+      'yes': 'مفعّل',
+      'other': 'غير مفعّل',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get childComfortSaved =>
+      'تم الحفظ. تصل الإعدادات إلى أجهزة الطفل الأخرى عند المزامنة.';
+
+  @override
+  String get childComfortOpen => 'إعدادات الراحة للطفل';
+
+  @override
+  String get childDetailsLabel => 'تفاصيل النشاط';
+
+  @override
   String get parentGeneralGuidanceTitle => 'إزاي تساعدوا طفلك في البيت';
 
   @override

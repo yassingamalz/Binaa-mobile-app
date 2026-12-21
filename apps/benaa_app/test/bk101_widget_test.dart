@@ -42,7 +42,8 @@ String _location(WidgetTester tester) {
 
 void main() {
   for (final from in ['progress', 'achievements', 'rewards']) {
-    testWidgets('rail: $from opens the coming-soon page with $from '
+    // BK-067: the three items now open their own pages C07–C09.
+    testWidgets('rail: $from opens its own page with $from '
         'highlighted', (tester) async {
       setDevice(tester, _tablet, Orientation.landscape);
       final handle = tester.ensureSemantics();
@@ -53,30 +54,30 @@ void main() {
       );
       await tester.tap(find.byKey(Key('nav_$from')));
       await settle(tester);
-      expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
+      expect(find.byKey(Key('${from}Screen')), findsOneWidget);
+      expect(find.byKey(const Key('comingSoonScreen')), findsNothing);
       expect(find.byKey(const Key('childHomeScreen')), findsNothing);
       // The rail stays visible; only the tapped item is selected.
       expect(find.byKey(const Key('childNavRail')), findsOneWidget);
       for (final d in _destinations) {
         expect(_selected(tester, d), d == from, reason: d);
       }
-      expect(_location(tester), contains('coming-soon'));
-      expect(_location(tester), contains('from=$from'));
+      expect(_location(tester), endsWith('/$from'));
       // No snackbar any more.
       expect(find.byType(SnackBar), findsNothing);
       handle.dispose();
     });
   }
 
-  testWidgets('switching between placeholder destinations moves the '
-      'highlight', (tester) async {
+  testWidgets('from the coming-soon page a rail item opens its page and '
+      'moves the highlight', (tester) async {
     setDevice(tester, _tablet, Orientation.landscape);
     final handle = tester.ensureSemantics();
     await pumpComingSoon(tester, const Locale('ar'));
     expect(_selected(tester, 'progress'), isTrue);
     await tester.tap(find.byKey(const Key('nav_rewards')));
     await settle(tester);
-    expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
+    expect(find.byKey(const Key('rewardsScreen')), findsOneWidget);
     expect(_selected(tester, 'rewards'), isTrue);
     expect(_selected(tester, 'progress'), isFalse);
     handle.dispose();
@@ -198,8 +199,8 @@ void main() {
     expect(find.byKey(const Key('comingSoonScreen')), findsOneWidget);
   });
 
-  testWidgets('start training opens the first game (D71), not the '
-      'coming-soon page', (tester) async {
+  testWidgets("start training opens today's activities C03 (BK-063), not "
+      'the coming-soon page', (tester) async {
     setDevice(tester, _tablet, Orientation.landscape);
     await pumpBenaaApp(
       tester,
@@ -209,7 +210,7 @@ void main() {
     await tester.tap(find.byKey(const Key('startTrainingButton')));
     await tester.pump();
     await tester.pump();
-    expect(find.byKey(const Key('playerScreen')), findsOneWidget);
+    expect(find.byKey(const Key('todayActivitiesScreen')), findsOneWidget);
     expect(find.byKey(const Key('comingSoonScreen')), findsNothing);
     expect(find.byType(SnackBar), findsNothing);
   });
