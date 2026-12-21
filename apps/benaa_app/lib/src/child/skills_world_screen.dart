@@ -251,7 +251,12 @@ class _WorldTile extends StatelessWidget {
 /// Three short golden rays beside the title (reference BK-099_02), pointing
 /// away from it; [start] = on the start side of the title.
 class TitleRays extends StatelessWidget {
-  const TitleRays({required this.size, required this.color, required this.start});
+  const TitleRays({
+    super.key,
+    required this.size,
+    required this.color,
+    required this.start,
+  });
 
   final double size;
   final Color color;

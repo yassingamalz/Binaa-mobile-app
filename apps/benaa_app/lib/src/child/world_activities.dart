@@ -21,9 +21,12 @@ final assignedActivityIdsProvider = Provider<List<String>>((ref) {
   if (plan == null) return demoActivityIds;
   final context = ref.watch(playContextProvider).wire;
   final ids = <String>[];
-  for (final a in [...plan.assignments]
-    ..sort((a, b) => a.orderIndex.compareTo(b.orderIndex))) {
-    if (a.status == 'active' && a.playableIn(context) && !ids.contains(a.activityId)) {
+  for (final a in [
+    ...plan.assignments,
+  ]..sort((a, b) => a.orderIndex.compareTo(b.orderIndex))) {
+    if (a.status == 'active' &&
+        a.playableIn(context) &&
+        !ids.contains(a.activityId)) {
       ids.add(a.activityId);
     }
   }

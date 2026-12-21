@@ -475,7 +475,7 @@ class _PlayedTodayBadge extends StatelessWidget {
 /// Items of the activity's content set in a row, drawn by the engines'
 /// [ItemPicture] (no new image assets).
 class ActivityCardPicture extends StatelessWidget {
-  const ActivityCardPicture({required this.activity});
+  const ActivityCardPicture({super.key, required this.activity});
 
   final LoadedActivity activity;
 

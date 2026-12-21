@@ -62,9 +62,8 @@ class ProgressScreen extends ConsumerWidget {
                 child: CustomPaint(
                   painter: _PathPainter(
                     points: [for (var i = 0; i < n; i++) centre(i)],
-                    color: BenaaTokens.of(context).primary.withValues(
-                      alpha: 0.25,
-                    ),
+                    color: BenaaTokens.of(context).primary
+                        .withValues(alpha: 0.25),
                     width: 6 * f,
                   ),
                 ),
@@ -183,7 +182,11 @@ class _Station extends StatelessWidget {
 }
 
 class _PathPainter extends CustomPainter {
-  _PathPainter({required this.points, required this.color, required this.width});
+  _PathPainter({
+    required this.points,
+    required this.color,
+    required this.width,
+  });
 
   final List<Offset> points;
   final Color color;

@@ -163,7 +163,9 @@ class ChildPlanController extends AsyncNotifier<ChildPlanSnapshot> {
     state = AsyncData(_current.copyWith(avatar: config));
     if (!isAccountChild(childRef)) return;
     try {
-      final saved = await ref.read(planSyncProvider).setAvatar(childRef, config);
+      final saved = await ref
+          .read(planSyncProvider)
+          .setAvatar(childRef, config);
       if (_childRef == childRef) state = AsyncData(saved);
     } on Object {
       // Kept in memory for the session.
@@ -217,7 +219,8 @@ class TodayItem {
 }
 
 /// How many demo activities are "today" (the demo profile's number).
-int _demoTodayCount(Ref ref) => ref.read(currentChildProvider).todayActivityCount;
+int _demoTodayCount(Ref ref) =>
+    ref.read(currentChildProvider).todayActivityCount;
 
 /// Today's assigned activities (FR-CM-02): due today on the device's local
 /// date, playable in this context (home or center), in the specialist's
