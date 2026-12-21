@@ -18,6 +18,7 @@ import 'package:flutter/foundation.dart';
 import 'backend.dart';
 import 'models.dart';
 
+part 'demo_reports.dart';
 part 'demo_results.dart';
 part 'demo_builder.dart';
 part 'demo_specialist.dart';
@@ -136,7 +137,7 @@ class _Consent {
 
 /// In-memory [DashboardBackend].
 class DemoDashboardBackend
-    with _DemoSpecialist, _DemoResults, _DemoBuilder
+    with _DemoSpecialist, _DemoResults, _DemoBuilder, _DemoReports
     implements DashboardBackend {
   /// Creates the backend with the fictional seed. [now] is the clock (tests
   /// move it to check invitation expiry); [latency] delays every call.
@@ -345,6 +346,21 @@ class DemoDashboardBackend
 
   @override
   NewResultsWindow get _newResultsWindow => _resultsWindow;
+
+  @override
+  List<AuditEntry> get _auditEntries => _audit;
+
+  @override
+  List<_Membership> get _membershipList => _memberships;
+
+  @override
+  List<_Invitation> get _invitationList => _invitations;
+
+  @override
+  List<_Link> get _guardianLinkList => _guardianLinks;
+
+  @override
+  void _requireAdminRole() => _requireAdmin();
 
   /// Makes [userId] the signed-in account without a password: tests of the
   /// authorization rules (e.g. a guardian account calling staff-only
