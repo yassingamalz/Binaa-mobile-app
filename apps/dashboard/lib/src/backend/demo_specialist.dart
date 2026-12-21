@@ -343,6 +343,8 @@ mixin _DemoSpecialist {
       List<int> days = const [],
       AssignmentStatus status = AssignmentStatus.active,
       ParentGuidance guidance = const ParentGuidance(),
+      DifficultyMode mode = DifficultyMode.fixed,
+      String difficulty = 'D1',
     }) {
       final a =
           _PlanAssignment(
@@ -356,7 +358,8 @@ mixin _DemoSpecialist {
                 place: place,
                 frequencyPerWeek: freq,
                 days: days,
-                difficulty: 'D1',
+                difficultyMode: mode,
+                difficulty: difficulty,
                 guidance: guidance,
               ),
             )
@@ -400,6 +403,10 @@ mixin _DemoSpecialist {
       g2.id,
       AssignmentPlace.center,
       2,
+      // Open to suggestions in W07 (BK-089): COG.MEM goes less well, so
+      // the placeholder rules suggest D1.
+      mode: DifficultyMode.recommend,
+      difficulty: 'D2',
     );
     assign(
       'asg-nour-3',
@@ -1321,6 +1328,7 @@ mixin _DemoSpecialist {
     approvedAt: c.approvedAt,
     publishedAt: c.publishedAt,
     builderFiles: c.builderFiles,
+    authorId: c.builderFiles == null ? null : c.authorId,
   );
 
   Future<List<ContentVersion>> contentVersions() async {

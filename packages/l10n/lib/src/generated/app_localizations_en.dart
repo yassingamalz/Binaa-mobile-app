@@ -3102,4 +3102,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashBuilderMade => 'Made with the builder';
+
+  @override
+  String get dashBuilderOwnNoApprove =>
+      'You built it: another reviewer approves it';
 }

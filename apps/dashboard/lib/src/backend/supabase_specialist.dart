@@ -916,6 +916,10 @@ mixin _SupabaseSpecialist {
           approvedAt: _at(meta[a.key]?['approved_at']),
           publishedAt: _at(meta[a.key]?['published_at']),
           builderFiles: files(meta[a.key]),
+          authorId: switch ('${meta[a.key]?['authored_by_ref'] ?? ''}') {
+            final ref when ref.startsWith('builder:') => ref.substring(8),
+            _ => null,
+          },
         ),
     ];
   });

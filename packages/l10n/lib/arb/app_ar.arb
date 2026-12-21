@@ -4173,5 +4173,9 @@
   "dashBuilderMade": "أُنشئ بالمنشئ",
   "@dashBuilderMade": {
     "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W10 chip of a builder version"
+  },
+  "dashBuilderOwnNoApprove": "أنشأته أنت؛ يوافق عليه مراجع آخر",
+  "@dashBuilderOwnNoApprove": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W10 chip: the author of a builder activity cannot approve it (docs/18)"
   }
 }

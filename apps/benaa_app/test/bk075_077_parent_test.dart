@@ -250,6 +250,51 @@ void main() {
       expect(find.byIcon(Icons.edit_rounded), findsNothing);
     });
 
+    testWidgets('general tips for the skills of the plan (BK-090, FR-PA-10)', (
+      tester,
+    ) async {
+      setDevice(tester, _device('iphone'), Orientation.portrait);
+      await pumpParent(tester, location: '/parent/activities');
+      // Content files are read with real IO.
+      for (var i = 0; i < 50; i++) {
+        if (find
+            .byKey(const Key('parentGuide_PG-COG'), skipOffstage: false)
+            .evaluate()
+            .isNotEmpty) {
+          break;
+        }
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      await settle(tester);
+      expect(
+        find.byKey(const Key('parentGeneralGuidance'), skipOffstage: false),
+        findsOneWidget,
+      );
+      // Domains of this child's skills (COG, VIS), nothing else.
+      for (final id in ['PG-COG', 'PG-VIS']) {
+        expect(
+          find.byKey(Key('parentGuide_$id'), skipOffstage: false),
+          findsOneWidget,
+          reason: id,
+        );
+      }
+      expect(
+        find.byKey(const Key('parentGuide_PG-LNG'), skipOffstage: false),
+        findsNothing,
+      );
+      await tapVisible(tester, find.byKey(const Key('parentGuide_PG-COG')));
+      expect(
+        find.textContaining('Sort things at home together'),
+        findsOneWidget,
+      );
+      // Still nothing that changes the plan, and no scores.
+      expect(find.byType(TextField), findsNothing);
+      expect(_texts(tester).where((t) => t.contains('%')), isEmpty);
+    });
+
     testWidgets('an off-screen task is marked "we did it today" (FR-PA-07)', (
       tester,
     ) async {

@@ -278,7 +278,9 @@ class _ReviewDialogState extends State<_ReviewDialog> {
     final blocked = v.blockers.isNotEmpty;
     final reviewer = user?.isSpecialist ?? false;
     final admin = user?.isAdmin ?? false;
-    final canReview = reviewer && status == ReviewStatus.inReview;
+    // The builder of an activity never approves it (docs/18 §2).
+    final ownBuild = v.authorId != null && v.authorId == user?.userId;
+    final canReview = reviewer && status == ReviewStatus.inReview && !ownBuild;
     final sections = [
       for (final s in ChecklistSection.values)
         if (s != ChecklistSection.h || a.aiGenerated) s,
@@ -312,6 +314,13 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                       l.dashBuilderMade,
                       key: const Key('reviewBuilderChip'),
                       icon: Icons.construction_outlined,
+                    ),
+                  if (ownBuild && status == ReviewStatus.inReview)
+                    StatusChip(
+                      l.dashBuilderOwnNoApprove,
+                      key: const Key('reviewOwnBuild'),
+                      tone: ChipTone.attention,
+                      icon: Icons.person_outline,
                     ),
                   if (v.approvedByName != null && v.approvedAt != null)
                     Text(

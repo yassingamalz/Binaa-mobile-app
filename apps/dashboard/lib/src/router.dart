@@ -135,13 +135,12 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
             path: DashRoutes.content,
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: ContentReviewScreen()),
-            routes: [
-              GoRoute(
-                path: 'builder',
-                pageBuilder: (context, state) =>
-                    const NoTransitionPage(child: BuilderScreen()),
-              ),
-            ],
+          ),
+          // Its own page (not stacked over W10), so W10 reloads on return.
+          GoRoute(
+            path: DashRoutes.builder,
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: BuilderScreen()),
           ),
           GoRoute(
             path: DashRoutes.children,

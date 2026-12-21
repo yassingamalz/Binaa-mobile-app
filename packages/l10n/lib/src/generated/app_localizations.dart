@@ -5386,6 +5386,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أُنشئ بالمنشئ'**
   String get dashBuilderMade;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W10 chip: the author of a builder activity cannot approve it (docs/18)
+  ///
+  /// In ar, this message translates to:
+  /// **'أنشأته أنت؛ يوافق عليه مراجع آخر'**
+  String get dashBuilderOwnNoApprove;
 }
 
 class _AppLocalizationsDelegate

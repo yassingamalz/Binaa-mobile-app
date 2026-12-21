@@ -879,5 +879,6 @@
   "dashBuilderNoVersions": "No activities made with the builder yet.",
   "dashBuilderOpenReview": "Open content review",
   "dashBuilderNoEngines": "No game is available for the builder.",
-  "dashBuilderMade": "Made with the builder"
+  "dashBuilderMade": "Made with the builder",
+  "dashBuilderOwnNoApprove": "You built it: another reviewer approves it"
 }

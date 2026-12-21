@@ -950,9 +950,14 @@ class ContentVersion {
     this.approvedAt,
     this.publishedAt,
     this.builderFiles,
+    this.authorId,
   });
 
   final LibraryActivity activity;
+
+  /// The user who built it with the activity builder (BK-092), when known.
+  /// That user never approves it (docs/18 §2 "Author ≠ clinical approver").
+  final String? authorId;
 
   /// A version made with the activity builder (BK-092): its content files
   /// (path relative to `content/` → JSON text), for the W10 preview.

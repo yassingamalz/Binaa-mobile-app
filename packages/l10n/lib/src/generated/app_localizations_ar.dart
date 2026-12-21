@@ -3122,4 +3122,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashBuilderMade => 'أُنشئ بالمنشئ';
+
+  @override
+  String get dashBuilderOwnNoApprove => 'أنشأته أنت؛ يوافق عليه مراجع آخر';
 }
