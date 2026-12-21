@@ -4972,6 +4972,240 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{count} جلسات في آخر 7 أيام'**
   String dashItemNewResults7Days(String count);
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card title (FR-PA-10), parent-facing
+  ///
+  /// In ar, this message translates to:
+  /// **'How to help at home'**
+  String get parentGeneralGuidanceTitle;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card intro, parent-facing
+  ///
+  /// In ar, this message translates to:
+  /// **'General tips for the skills your child practises. Open a topic to read them.'**
+  String get parentGeneralGuidanceIntro;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance footnote: not about the child's results, never a diagnosis
+  ///
+  /// In ar, this message translates to:
+  /// **'These are general tips from Benaa Center, not about your child\'s results.'**
+  String get parentGeneralGuidanceNote;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W04 chip and label of an off-screen task (FR-AS-09)
+  ///
+  /// In ar, this message translates to:
+  /// **'Off-screen task'**
+  String get dashOffscreenTask;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W04 button and W06 title: assign an off-screen task
+  ///
+  /// In ar, this message translates to:
+  /// **'Add off-screen task'**
+  String get dashAddOffscreenTask;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 title when editing an off-screen task
+  ///
+  /// In ar, this message translates to:
+  /// **'Edit off-screen task'**
+  String get dashOffscreenEditTitle;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task explanation (FR-PA-07, FR-RA-06)
+  ///
+  /// In ar, this message translates to:
+  /// **'A real-world task for home. The guardian marks it done or not done in the app; the marks appear in the results as parent reports, apart from game results.'**
+  String get dashOffscreenNote;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: catalogue dropdown label
+  ///
+  /// In ar, this message translates to:
+  /// **'Start from a task of the list'**
+  String get dashOffscreenTemplate;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: no catalogue task
+  ///
+  /// In ar, this message translates to:
+  /// **'Write my own task'**
+  String get dashOffscreenTemplateNone;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06: catalogue tasks are drafts (pending D6)
+  ///
+  /// In ar, this message translates to:
+  /// **'Tasks of the list are drafts until the clinical lead reviews them'**
+  String get dashOffscreenDraftNote;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: text for the guardian
+  ///
+  /// In ar, this message translates to:
+  /// **'What to do'**
+  String get dashOffscreenTaskText;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: goal dropdown when no skill is set
+  ///
+  /// In ar, this message translates to:
+  /// **'No goal: choose a goal or a task from the list'**
+  String get dashOffscreenNoGoal;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: validation error
+  ///
+  /// In ar, this message translates to:
+  /// **'Write what to do in Arabic and in English.'**
+  String get dashOffscreenNeedText;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: validation error
+  ///
+  /// In ar, this message translates to:
+  /// **'Choose a goal, or a task from the list so the skill is known.'**
+  String get dashOffscreenNeedSkill;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 difficulty mode recommend (FR-AS-05)
+  ///
+  /// In ar, this message translates to:
+  /// **'Suggest changes'**
+  String get dashModeRecommend;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 hint for mode recommend
+  ///
+  /// In ar, this message translates to:
+  /// **'The results page will suggest a difficulty change when the practice results meet the rules. Nothing changes until you save it.'**
+  String get dashModeRecommendHint;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 hint: locked assignment gets no suggestion
+  ///
+  /// In ar, this message translates to:
+  /// **'The difficulty is locked: no suggestions while the lock is on.'**
+  String get dashModeRecommendLocked;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 card title: rule-based suggestions (BK-089)
+  ///
+  /// In ar, this message translates to:
+  /// **'Suggestions to review'**
+  String get dashRecTitle;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestions notice (NFR-SAFE-05)
+  ///
+  /// In ar, this message translates to:
+  /// **'Suggestions come from simple rules over the practice results of this period. They are not an assessment or a diagnosis. You decide: nothing changes until you save in the assignment panel.'**
+  String get dashRecNotice;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 thresholds chip (pending D6)
+  ///
+  /// In ar, this message translates to:
+  /// **'Placeholder rules until the clinical lead sets them: at least {trials} trials, raise at {raise}% correct without help, more support below {lower}%'**
+  String dashRecPendingD6(String trials, String raise, String lower);
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 no suggestions
+  ///
+  /// In ar, this message translates to:
+  /// **'No suggestions for this period. Only activities in \"suggest changes\" mode without a lock, and goals without an activity, get suggestions.'**
+  String get dashRecNone;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: raise difficulty
+  ///
+  /// In ar, this message translates to:
+  /// **'{activity}: consider moving from {from} to {to}'**
+  String dashRecRaise(String activity, String from, String to);
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: lower difficulty
+  ///
+  /// In ar, this message translates to:
+  /// **'{activity}: consider moving back from {from} to {to}'**
+  String dashRecLower(String activity, String from, String to);
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: hints on
+  ///
+  /// In ar, this message translates to:
+  /// **'{activity}: consider turning hints back on'**
+  String dashRecHints(String activity);
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: related activity (FR-AI-02)
+  ///
+  /// In ar, this message translates to:
+  /// **'{activity} goes well at the highest level: consider also {other}'**
+  String dashRecRelated(String activity, String other);
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: activity for a goal (FR-AI-02)
+  ///
+  /// In ar, this message translates to:
+  /// **'Goal {goal} has no activity yet: consider {other}'**
+  String dashRecGoal(String goal, String other);
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion evidence
+  ///
+  /// In ar, this message translates to:
+  /// **'Based on {trials} trials: {independent}% correct without help, {assisted}% correct with help'**
+  String dashRecEvidence(String trials, String independent, String assisted);
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: open W06 prefilled
+  ///
+  /// In ar, this message translates to:
+  /// **'Review in the assignment panel'**
+  String get dashRecOpenW06;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: open W05
+  ///
+  /// In ar, this message translates to:
+  /// **'Open the library'**
+  String get dashRecOpenLibrary;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: dismiss
+  ///
+  /// In ar, this message translates to:
+  /// **'Dismiss'**
+  String get dashRecDismiss;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI support card title (FR-AI-06)
+  ///
+  /// In ar, this message translates to:
+  /// **'AI support'**
+  String get dashAiTitle;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: what AI may and may not do
+  ///
+  /// In ar, this message translates to:
+  /// **'AI can only draft texts for you. It never decides, diagnoses, approves, publishes or changes a plan, and it never writes to parents or children.'**
+  String get dashAiRules;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: disabled default (pending D7)
+  ///
+  /// In ar, this message translates to:
+  /// **'Off: needs the hosting and data protection decision first'**
+  String get dashAiOff;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: de-identified input (NFR-PRIV-12)
+  ///
+  /// In ar, this message translates to:
+  /// **'Only skill codes and counts are sent. No name, ID, birth date or notes.'**
+  String get dashAiPrivacy;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card button
+  ///
+  /// In ar, this message translates to:
+  /// **'Draft a progress summary'**
+  String get dashAiDraftSummary;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft label (NFR-SAFE-08)
+  ///
+  /// In ar, this message translates to:
+  /// **'AI draft: check and edit'**
+  String get dashAiDraftLabel;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft note (FR-AI-06)
+  ///
+  /// In ar, this message translates to:
+  /// **'Nothing is saved or shared automatically. Use the text only after you checked it.'**
+  String get dashAiDraftNote;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft discard
+  ///
+  /// In ar, this message translates to:
+  /// **'Discard draft'**
+  String get dashAiDiscard;
+
+  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI error
+  ///
+  /// In ar, this message translates to:
+  /// **'The AI draft could not be made. Try again later.'**
+  String get dashAiFailed;
 }
 
 class _AppLocalizationsDelegate

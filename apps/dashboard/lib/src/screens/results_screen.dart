@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../backend/backend.dart';
 import '../router.dart';
 import '../scope.dart';
+import '../tools/specialist_support.dart';
 import '../widgets/common.dart';
 import '../widgets/labels.dart';
 
@@ -143,6 +144,13 @@ class _ResultsScreenState extends State<ResultsScreen> {
                   _AdherenceCard(adherence: r.adherence),
                   const SizedBox(height: BenaaSpacing.md),
                   _ObservationsCard(observations: data.observations),
+                  const SizedBox(height: BenaaSpacing.md),
+                  // BK-089: suggestions and AI support, staff-only.
+                  SpecialistSupportSection(
+                    childId: widget.childId,
+                    results: r,
+                    onChanged: _reload,
+                  ),
                 ],
               ),
             ),

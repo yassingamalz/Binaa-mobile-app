@@ -516,19 +516,21 @@ mixin _SupabaseSpecialist {
           'parent_guidance': d.guidance.isEmpty ? null : d.guidance.toJson(),
         }
       : {
-    'goal_id': d.goalId,
-    'skill_id': d.skillId,
-    'activity_id': d.activityId,
-    'activity_version': d.activityVersion,
-    'place': d.place.wire,
-    'frequency_per_week': d.frequencyPerWeek,
-    'days': d.days.isEmpty ? null : d.days,
-    'difficulty_mode': d.difficultyMode.wire,
-    'difficulty_bounds': d.difficulty == null ? null : {'start': d.difficulty},
-    'difficulty_locked': d.difficultyLocked,
-    'overrides': d.overrides.toJson(),
-    'parent_guidance': d.guidance.isEmpty ? null : d.guidance.toJson(),
-  };
+          'goal_id': d.goalId,
+          'skill_id': d.skillId,
+          'activity_id': d.activityId,
+          'activity_version': d.activityVersion,
+          'place': d.place.wire,
+          'frequency_per_week': d.frequencyPerWeek,
+          'days': d.days.isEmpty ? null : d.days,
+          'difficulty_mode': d.difficultyMode.wire,
+          'difficulty_bounds': d.difficulty == null
+              ? null
+              : {'start': d.difficulty},
+          'difficulty_locked': d.difficultyLocked,
+          'overrides': d.overrides.toJson(),
+          'parent_guidance': d.guidance.isEmpty ? null : d.guidance.toJson(),
+        };
 
   Future<PlanAssignment> _assignmentById(String childId, String id) async {
     final row = await _db.from('assignments').select().eq('id', id).single();

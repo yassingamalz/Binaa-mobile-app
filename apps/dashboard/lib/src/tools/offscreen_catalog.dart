@@ -67,9 +67,9 @@ Future<List<OffscreenTaskTemplate>> loadOffscreenCatalog({
   final out = <OffscreenTaskTemplate>[];
   for (final id in await bundledIds('offscreen-tasks', list: list)) {
     try {
-      final shared =
-          jsonDecode(await reader('shared/offscreen-tasks/$id.json'))
-              as Map<String, Object?>;
+      final shared = jsonDecode(
+        await reader('shared/offscreen-tasks/$id.json'),
+      ) as Map<String, Object?>;
       Future<Map<String, Object?>> texts(String locale) async =>
           jsonDecode(await reader('$locale/offscreen-tasks/$id.json'))
               as Map<String, Object?>;

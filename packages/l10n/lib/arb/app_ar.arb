@@ -3822,5 +3822,226 @@
         "type": "String"
       }
     }
+  },
+  "parentGeneralGuidanceTitle": "How to help at home",
+  "@parentGeneralGuidanceTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card title (FR-PA-10), parent-facing"
+  },
+  "parentGeneralGuidanceIntro": "General tips for the skills your child practises. Open a topic to read them.",
+  "@parentGeneralGuidanceIntro": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card intro, parent-facing"
+  },
+  "parentGeneralGuidanceNote": "These are general tips from Benaa Center, not about your child's results.",
+  "@parentGeneralGuidanceNote": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance footnote: not about the child's results, never a diagnosis"
+  },
+  "dashOffscreenTask": "Off-screen task",
+  "@dashOffscreenTask": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W04 chip and label of an off-screen task (FR-AS-09)"
+  },
+  "dashAddOffscreenTask": "Add off-screen task",
+  "@dashAddOffscreenTask": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W04 button and W06 title: assign an off-screen task"
+  },
+  "dashOffscreenEditTitle": "Edit off-screen task",
+  "@dashOffscreenEditTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 title when editing an off-screen task"
+  },
+  "dashOffscreenNote": "A real-world task for home. The guardian marks it done or not done in the app; the marks appear in the results as parent reports, apart from game results.",
+  "@dashOffscreenNote": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task explanation (FR-PA-07, FR-RA-06)"
+  },
+  "dashOffscreenTemplate": "Start from a task of the list",
+  "@dashOffscreenTemplate": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: catalogue dropdown label"
+  },
+  "dashOffscreenTemplateNone": "Write my own task",
+  "@dashOffscreenTemplateNone": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: no catalogue task"
+  },
+  "dashOffscreenDraftNote": "Tasks of the list are drafts until the clinical lead reviews them",
+  "@dashOffscreenDraftNote": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06: catalogue tasks are drafts (pending D6)"
+  },
+  "dashOffscreenTaskText": "What to do",
+  "@dashOffscreenTaskText": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: text for the guardian"
+  },
+  "dashOffscreenNoGoal": "No goal: choose a goal or a task from the list",
+  "@dashOffscreenNoGoal": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: goal dropdown when no skill is set"
+  },
+  "dashOffscreenNeedText": "Write what to do in Arabic and in English.",
+  "@dashOffscreenNeedText": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: validation error"
+  },
+  "dashOffscreenNeedSkill": "Choose a goal, or a task from the list so the skill is known.",
+  "@dashOffscreenNeedSkill": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: validation error"
+  },
+  "dashModeRecommend": "Suggest changes",
+  "@dashModeRecommend": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 difficulty mode recommend (FR-AS-05)"
+  },
+  "dashModeRecommendHint": "The results page will suggest a difficulty change when the practice results meet the rules. Nothing changes until you save it.",
+  "@dashModeRecommendHint": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 hint for mode recommend"
+  },
+  "dashModeRecommendLocked": "The difficulty is locked: no suggestions while the lock is on.",
+  "@dashModeRecommendLocked": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 hint: locked assignment gets no suggestion"
+  },
+  "dashRecTitle": "Suggestions to review",
+  "@dashRecTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 card title: rule-based suggestions (BK-089)"
+  },
+  "dashRecNotice": "Suggestions come from simple rules over the practice results of this period. They are not an assessment or a diagnosis. You decide: nothing changes until you save in the assignment panel.",
+  "@dashRecNotice": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestions notice (NFR-SAFE-05)"
+  },
+  "dashRecPendingD6": "Placeholder rules until the clinical lead sets them: at least {trials} trials, raise at {raise}% correct without help, more support below {lower}%",
+  "@dashRecPendingD6": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 thresholds chip (pending D6)",
+    "placeholders": {
+      "trials": {
+        "type": "String"
+      },
+      "raise": {
+        "type": "String"
+      },
+      "lower": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecNone": "No suggestions for this period. Only activities in \"suggest changes\" mode without a lock, and goals without an activity, get suggestions.",
+  "@dashRecNone": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 no suggestions"
+  },
+  "dashRecRaise": "{activity}: consider moving from {from} to {to}",
+  "@dashRecRaise": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: raise difficulty",
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecLower": "{activity}: consider moving back from {from} to {to}",
+  "@dashRecLower": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: lower difficulty",
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecHints": "{activity}: consider turning hints back on",
+  "@dashRecHints": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: hints on",
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecRelated": "{activity} goes well at the highest level: consider also {other}",
+  "@dashRecRelated": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: related activity (FR-AI-02)",
+    "placeholders": {
+      "activity": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecGoal": "Goal {goal} has no activity yet: consider {other}",
+  "@dashRecGoal": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: activity for a goal (FR-AI-02)",
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecEvidence": "Based on {trials} trials: {independent}% correct without help, {assisted}% correct with help",
+  "@dashRecEvidence": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion evidence",
+    "placeholders": {
+      "trials": {
+        "type": "String"
+      },
+      "independent": {
+        "type": "String"
+      },
+      "assisted": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRecOpenW06": "Review in the assignment panel",
+  "@dashRecOpenW06": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: open W06 prefilled"
+  },
+  "dashRecOpenLibrary": "Open the library",
+  "@dashRecOpenLibrary": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: open W05"
+  },
+  "dashRecDismiss": "Dismiss",
+  "@dashRecDismiss": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: dismiss"
+  },
+  "dashAiTitle": "AI support",
+  "@dashAiTitle": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI support card title (FR-AI-06)"
+  },
+  "dashAiRules": "AI can only draft texts for you. It never decides, diagnoses, approves, publishes or changes a plan, and it never writes to parents or children.",
+  "@dashAiRules": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: what AI may and may not do"
+  },
+  "dashAiOff": "Off: needs the hosting and data protection decision first",
+  "@dashAiOff": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: disabled default (pending D7)"
+  },
+  "dashAiPrivacy": "Only skill codes and counts are sent. No name, ID, birth date or notes.",
+  "@dashAiPrivacy": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: de-identified input (NFR-PRIV-12)"
+  },
+  "dashAiDraftSummary": "Draft a progress summary",
+  "@dashAiDraftSummary": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card button"
+  },
+  "dashAiDraftLabel": "AI draft: check and edit",
+  "@dashAiDraftLabel": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft label (NFR-SAFE-08)"
+  },
+  "dashAiDraftNote": "Nothing is saved or shared automatically. Use the text only after you checked it.",
+  "@dashAiDraftNote": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft note (FR-AI-06)"
+  },
+  "dashAiDiscard": "Discard draft",
+  "@dashAiDiscard": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft discard"
+  },
+  "dashAiFailed": "The AI draft could not be made. Try again later.",
+  "@dashAiFailed": {
+    "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI error"
   }
 }

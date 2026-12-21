@@ -55,18 +55,18 @@ final generalGuidanceProvider =
         if (domain.isEmpty) continue;
         final id = 'PG-$domain';
         try {
-          final shared =
-              jsonDecode(await read('shared/parent-guidance/$id.json'))
-                  as Map<String, Object?>;
+          final shared = jsonDecode(
+            await read('shared/parent-guidance/$id.json'),
+          ) as Map<String, Object?>;
           final locales = [
             for (final l in (shared['locales'] as List?) ?? const []) '$l',
           ];
           final code = locales.contains(request.languageCode)
               ? request.languageCode
               : 'ar';
-          final texts =
-              jsonDecode(await read('$code/parent-guidance/$id.json'))
-                  as Map<String, Object?>;
+          final texts = jsonDecode(
+            await read('$code/parent-guidance/$id.json'),
+          ) as Map<String, Object?>;
           out.add(
             GeneralGuide(
               guideId: id,
@@ -134,13 +134,12 @@ class GeneralGuidanceSection extends ConsumerWidget {
           ),
           for (final g in list)
             Theme(
-              data: Theme.of(context).copyWith(dividerColor: tokens.surfaceCard),
+              data: Theme.of(context)
+                  .copyWith(dividerColor: tokens.surfaceCard),
               child: ExpansionTile(
                 key: Key('parentGuide_${g.guideId}'),
                 tilePadding: EdgeInsets.zero,
-                childrenPadding: const EdgeInsets.only(
-                  bottom: BenaaSpacing.sm,
-                ),
+                childrenPadding: const EdgeInsets.only(bottom: BenaaSpacing.sm),
                 leading: Icon(
                   Icons.tips_and_updates_outlined,
                   color: tokens.primaryDark,

@@ -643,19 +643,19 @@ class PlanAssignment {
           guidance: guidance,
         )
       : AssignmentDraft(
-    activityId: activityId,
-    activityVersion: activityVersion,
-    goalId: goalId,
-    skillId: skillId,
-    place: place,
-    frequencyPerWeek: frequencyPerWeek,
-    days: days,
-    difficultyMode: difficultyMode,
-    difficulty: difficulty,
-    difficultyLocked: difficultyLocked,
-    overrides: overrides,
-    guidance: guidance,
-  );
+          activityId: activityId,
+          activityVersion: activityVersion,
+          goalId: goalId,
+          skillId: skillId,
+          place: place,
+          frequencyPerWeek: frequencyPerWeek,
+          days: days,
+          difficultyMode: difficultyMode,
+          difficulty: difficulty,
+          difficultyLocked: difficultyLocked,
+          overrides: overrides,
+          guidance: guidance,
+        );
 }
 
 /// One row of an assignment's history (FR-AS-07: who and when).
