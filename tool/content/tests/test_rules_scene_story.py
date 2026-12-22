@@ -147,7 +147,10 @@ class DemoContent(Fixture):
     def test_demo_activities_are_drafts_without_errors(self):
         report = run(self.root)
         for act in (HIDDEN, AUDIO, SPOT, STORY):
-            self.assertFalse([f for f in report.findings if act in f.file], act)
+            # Words still to be recorded (U01) are listed as warnings.
+            self.assertFalse(
+                [f for f in report.findings if act in f.file and " recording" not in f.message and "audio not found" not in f.message], act)
+            self.assertFalse([f for f in report.errors if act in f.file], act)
             data = self.read(f"shared/activities/{act}.json")
             self.assertEqual(data["review"]["status"], "draft")
             self.assertIn("[pending D6]", data["review"]["note"])
