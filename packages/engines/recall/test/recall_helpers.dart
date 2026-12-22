@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_game_engine/binaa_game_engine.dart';
@@ -78,6 +79,10 @@ Future<void> pumpArea(
   Size size = const Size(640, 360),
   bool rtl = false,
 }) async {
+  // Wide play areas need a screen at least as wide.
+  tester.view.physicalSize = Size(max(800, size.width), 600);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
       theme: BinaaTheme.light(),

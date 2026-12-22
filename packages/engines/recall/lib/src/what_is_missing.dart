@@ -264,35 +264,22 @@ class _WhatIsMissingPlayAreaState extends State<WhatIsMissingPlayArea> {
     final l10n = AppLocalizations.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
-        final area = constraints.biggest;
-        final gap = max(6.0, props.targetSize * 0.14);
-        final button = WhatIsMissingPlayArea.buttonHeight;
-        final panel = max(
-          ChoiceBoard.minCard,
-          min(props.targetSize * 1.6, area.height - button - gap),
-        );
-        return Center(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                StimulusPanel(
-                  key: const Key('recallStudy'),
-                  props: props,
-                  faces: [for (final id in trial.shown) ItemFace(id)],
-                  height: panel,
-                  maxWidth: area.width,
-                ),
-                SizedBox(height: gap),
-                RecallActionButton(
-                  key: const Key('recallReady'),
-                  label: l10n.playReadyAction(props.genderArg),
-                  icon: Icons.check_rounded,
-                  height: button,
-                  onTap: _active ? _ready : null,
-                ),
-              ],
-            ),
+        final room = RecallLayout(constraints.biggest, props.targetSize);
+        final pictures = room.pictures();
+        return room.build(
+          pictures: StimulusPanel(
+            key: const Key('recallStudy'),
+            props: props,
+            faces: [for (final id in trial.shown) ItemFace(id)],
+            height: min(props.targetSize * 1.6, pictures.height),
+            maxWidth: pictures.width,
+          ),
+          button: RecallActionButton(
+            key: const Key('recallReady'),
+            label: l10n.playReadyAction(props.genderArg),
+            icon: Icons.check_rounded,
+            height: WhatIsMissingPlayArea.buttonHeight,
+            onTap: _active ? _ready : null,
           ),
         );
       },

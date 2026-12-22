@@ -211,7 +211,7 @@ class RepeatSequencePlayArea extends StatefulWidget {
   static const double minCard = 64;
 
   /// Gap between pads, as a share of a pad.
-  static const double gapShare = 0.14;
+  static const double gapShare = ChoiceBoard.gapShare;
 
   /// How long a pad stays lit, as a share of the interval.
   static const double lightShare = 0.7;
@@ -377,16 +377,12 @@ class _RepeatSequencePlayAreaState extends State<RepeatSequencePlayArea> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final area = constraints.biggest;
-        final chip = min(area.height * 0.16, props.targetSize * 0.42);
-        final button = RepeatSequencePlayArea.minCard;
-        final gap = max(6.0, props.targetSize * 0.12);
-        final padArea = Size(
-          area.width,
-          max(
-            RepeatSequencePlayArea.minCard,
-            area.height - chip - button - 2 * gap,
-          ),
+        final room = RecallLayout(area, props.targetSize);
+        final chip = min(
+          area.height * (room.low ? 0.26 : 0.16),
+          props.targetSize * 0.42,
         );
+        final padArea = room.pictures(above: chip + room.gap);
         final layout = RepeatSequencePlayArea.padLayout(
           padArea,
           trial.padItems.length,
@@ -434,31 +430,20 @@ class _RepeatSequencePlayAreaState extends State<RepeatSequencePlayArea> {
         final label = _watching
             ? l10n.playWatchLabel(props.genderArg)
             : l10n.playYourTurnLabel;
-        return Center(
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (chip > 0) ...[
-                  PromptChip(
-                    key: Key(_watching ? 'recallWatch' : 'recallYourTurn'),
-                    text: label,
-                    height: chip,
-                    maxWidth: area.width,
-                  ),
-                  SizedBox(height: gap),
-                ],
-                ...rows,
-                SizedBox(height: gap),
-                RecallActionButton(
-                  key: const Key('recallReplay'),
-                  label: l10n.playShowAgain,
-                  icon: Icons.replay_rounded,
-                  height: button,
-                  onTap: !_watching && !_submitted && _active ? _replay : null,
-                ),
-              ],
-            ),
+        return room.build(
+          status: PromptChip(
+            key: Key(_watching ? 'recallWatch' : 'recallYourTurn'),
+            text: label,
+            height: chip,
+            maxWidth: room.side,
+          ),
+          pictures: Column(mainAxisSize: MainAxisSize.min, children: rows),
+          button: RecallActionButton(
+            key: const Key('recallReplay'),
+            label: l10n.playShowAgain,
+            icon: Icons.replay_rounded,
+            height: RecallLayout.minButton,
+            onTap: !_watching && !_submitted && _active ? _replay : null,
           ),
         );
       },
