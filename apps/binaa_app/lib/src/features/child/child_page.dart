@@ -20,6 +20,8 @@ class ChildPage extends ConsumerWidget {
     required this.builder,
     this.pose = ChildPose.cheer,
     this.showCharacter = true,
+    this.action,
+    this.titleEndShare = 0,
   });
 
   final String title;
@@ -29,6 +31,14 @@ class ChildPage extends ConsumerWidget {
 
   final ChildPose pose;
   final bool showCharacter;
+
+  /// A button in the title's row, placed with a directional [Align]; [box]
+  /// is the size of the row.
+  final Widget Function(BuildContext context, Size box, double f)? action;
+
+  /// Share of the width the title leaves free on the end side (for
+  /// [action]).
+  final double titleEndShare;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,6 +56,13 @@ class ChildPage extends ConsumerWidget {
         final titleFont = 30 * f;
         final titleHeight =
             MediaQuery.textScalerOf(context).scale(titleFont) * 1.45;
+        final gap = math.max(
+          8 * f,
+          // Room for a child-sized button beside the title.
+          action == null
+              ? 0.0
+              : BinaaSizes.childTouchTarget - pad - titleHeight,
+        );
         final characterWidth = showCharacter ? size.width * 0.22 : 0.0;
         final spec = switch ((girl, pose)) {
           (true, ChildPose.cheer) => BinaaIllustrations.girlCheer,
@@ -55,7 +72,7 @@ class ChildPage extends ConsumerWidget {
         };
         final contentSize = Size(
           math.max(0, size.width - characterWidth - 2 * pad),
-          math.max(0, size.height - titleHeight - 2 * pad - 8 * f),
+          math.max(0, size.height - titleHeight - 2 * pad - gap),
         );
         return Stack(
           children: [
@@ -83,8 +100,11 @@ class ChildPage extends ConsumerWidget {
               ),
               child: Column(
                 children: [
-                  SizedBox(
+                  Container(
                     height: titleHeight,
+                    padding: EdgeInsetsDirectional.only(
+                      end: contentSize.width * titleEndShare,
+                    ),
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Row(
@@ -122,11 +142,23 @@ class ChildPage extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: 8 * f),
+                  SizedBox(height: gap),
                   Expanded(child: builder(context, contentSize, f)),
                 ],
               ),
             ),
+            if (action case final action?)
+              PositionedDirectional(
+                top: 0,
+                start: pad,
+                width: contentSize.width,
+                height: pad + titleHeight + gap,
+                child: action(
+                  context,
+                  Size(contentSize.width, pad + titleHeight + gap),
+                  f,
+                ),
+              ),
           ],
         );
       },
@@ -135,6 +167,63 @@ class ChildPage extends ConsumerWidget {
 }
 
 enum ChildPose { cheer, point }
+
+/// A round white button of the child pages with a picture sign; the touch
+/// target is never below 64 dp. Faded and still when [onTap] is null.
+class RoundChildButton extends StatelessWidget {
+  const RoundChildButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.size,
+    required this.onTap,
+  });
+
+  final IconData icon;
+
+  /// For screen readers.
+  final String label;
+  final double size;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BinaaTokens.of(context);
+    final standard = tokens.mode == BinaaThemeMode.standard;
+    return Semantics(
+      button: true,
+      enabled: onTap != null,
+      label: label,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox.square(
+          dimension: math.max(size, BinaaSizes.childTouchTarget),
+          child: Center(
+            child: Opacity(
+              opacity: onTap == null ? 0.35 : 1,
+              child: Container(
+                width: size,
+                height: size,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: tokens.surfaceCard,
+                  border: Border.all(
+                    color: standard ? tokens.primary : tokens.outlineStrong,
+                    width: 2,
+                  ),
+                ),
+                child: Icon(icon, size: size * 0.6, color: tokens.primary),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// A white rounded card of the child pages (token card decoration).
 class ChildCard extends StatelessWidget {

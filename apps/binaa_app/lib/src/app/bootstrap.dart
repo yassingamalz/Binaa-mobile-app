@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../choice/child_gender.dart';
+import '../common/game_sounds.dart';
 import '../common/voice_prompts.dart';
 import 'config/app_config.dart';
 import 'errors/crash_reporter.dart';
@@ -32,6 +33,7 @@ void bootstrap({AppConfig? config}) {
       logger: logger,
       crashReporter: reporter,
       voicePrompts: JustAudioVoicePrompts(),
+      gameSounds: JustAudioGameSounds(),
       childGenderStore: DeviceChildGenderStore(),
     ),
   );

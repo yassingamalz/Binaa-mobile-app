@@ -10,11 +10,13 @@ import 'app/providers.dart';
 import 'app/routing/app_router.dart';
 import 'choice/child_gender.dart';
 import 'common/full_screen.dart';
+import 'common/game_sounds.dart';
 import 'common/voice_prompts.dart';
 import 'data/sync.dart';
 import 'demo/demo_child_profile.dart';
 import 'features/auth/session.dart';
 import 'features/child/child_data.dart' show effectiveSoundOnProvider;
+import 'features/child/game_sound_setting.dart';
 import 'features/common/adult_text_scale.dart';
 
 /// First screen of the app: the splash (A01, BK-102) in the real app;
@@ -47,6 +49,7 @@ class BinaaApp extends StatelessWidget {
     this.logger,
     this.crashReporter,
     this.voicePrompts,
+    this.gameSounds,
     this.childGenderStore,
     this.initialLocale = binaaDefaultLocale,
     this.startScreen = BinaaStartScreen.splash,
@@ -59,6 +62,9 @@ class BinaaApp extends StatelessWidget {
 
   /// Spoken guidance (BK-109); silent when null (tests).
   final VoicePrompts? voicePrompts;
+
+  /// Soft game sounds (BK-132); silent when null (tests).
+  final GameSounds? gameSounds;
 
   /// Where the boy / girl choice is kept (BK-110); in memory when null
   /// (tests).
@@ -107,6 +113,7 @@ class BinaaApp extends StatelessWidget {
         logger,
         crashReporter,
         voicePrompts,
+        gameSounds,
         childGenderStore,
         initialLocale,
         startScreen,
@@ -125,6 +132,14 @@ class BinaaApp extends StatelessWidget {
               voicePrompts!,
               // BK-066: the child's own sound setting also applies.
               isOn: () => ref.read(effectiveSoundOnProvider),
+            ),
+          ),
+        if (gameSounds != null)
+          gameSoundsProvider.overrideWith(
+            (ref) => SwitchableGameSounds(
+              gameSounds!,
+              isOn: () => ref.read(gameSoundsOnProvider),
+              volume: () => ref.read(gameSoundsVolumeProvider),
             ),
           ),
         if (childGenderStore != null)

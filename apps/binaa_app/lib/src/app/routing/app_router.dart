@@ -40,6 +40,7 @@ import '../../features/child/child_comfort.dart';
 import '../../features/child/child_data.dart';
 import '../../features/child/progress_screen.dart';
 import '../../features/child/rewards_screens.dart';
+import '../../features/child/sticker_garden_screen.dart';
 import '../../features/child/today_activities_screen.dart';
 import '../../features/notifications/notification_models.dart';
 import '../../features/notifications/notifications_screen.dart';
@@ -167,6 +168,10 @@ enum AppRoute {
   /// C08 – Rewards and avatar (BK-067, D24).
   rewards('C08', '/child/:childRef/rewards'),
 
+  /// C-GARDEN – The child's sticker garden (BK-133, D24), opened from C08
+  /// and from the end screen of a game.
+  stickers('C-GARDEN', '/child/:childRef/stickers'),
+
   /// C09 – My progress (BK-067, D23).
   progress('C09', '/child/:childRef/progress'),
 
@@ -240,7 +245,9 @@ ChildDestination _railDestination(GoRouterState state) {
     return ChildDestination.skills;
   }
   if (name == AppRoute.achievements.id) return ChildDestination.achievements;
-  if (name == AppRoute.rewards.id) return ChildDestination.rewards;
+  if (name == AppRoute.rewards.id || name == AppRoute.stickers.id) {
+    return ChildDestination.rewards;
+  }
   if (name == AppRoute.progress.id) return ChildDestination.progress;
   if (name == AppRoute.comingSoon.id) {
     final from = state.uri.queryParameters[comingSoonFromParameter];
@@ -898,6 +905,10 @@ GoRouter createAppRouter({
               AppRoute.todayActivities.id,
               pathParameters: {'childRef': ref},
             );
+            void toStickers() => context.goNamed(
+              AppRoute.stickers.id,
+              pathParameters: {'childRef': ref},
+            );
             if (fromToday) {
               final items = todayItems();
               final done = {...doneToday(), activityId};
@@ -918,6 +929,7 @@ GoRouter createAppRouter({
                             total: items.length,
                           ),
                     onExit: toToday,
+                    onStickers: toStickers,
                     onNewActivity: () {
                       final next = nextOfToday();
                       if (next == null) return toToday();
@@ -945,6 +957,7 @@ GoRouter createAppRouter({
               child: ChildComfortScope(
                 child: ActivityPlayerScreen(
                   activityId: activityId,
+                  onStickers: toStickers,
                   onExit: () => world == null
                       ? context.goNamed(
                           AppRoute.childHome.id,
@@ -998,6 +1011,8 @@ GoRouter createAppRouter({
                     ? ChildScene.comingSoon
                     : top == AppRoute.todayActivities.id
                     ? ChildScene.today
+                    : top == AppRoute.stickers.id
+                    ? ChildScene.stickers
                     : top == AppRoute.achievements.id ||
                           top == AppRoute.rewards.id ||
                           top == AppRoute.progress.id
@@ -1082,7 +1097,31 @@ GoRouter createAppRouter({
               path: AppRoute.rewards.path,
               pageBuilder: (context, state) => NoTransitionPage<void>(
                 key: state.pageKey,
-                child: const RewardsScreen(),
+                child: RewardsScreen(
+                  onOpenGarden: () => context.goNamed(
+                    AppRoute.stickers.id,
+                    pathParameters: {
+                      'childRef':
+                          state.pathParameters['childRef'] ?? childRef(),
+                    },
+                  ),
+                ),
+              ),
+            ),
+            GoRoute(
+              name: AppRoute.stickers.id,
+              path: AppRoute.stickers.path,
+              pageBuilder: (context, state) => NoTransitionPage<void>(
+                key: state.pageKey,
+                child: StickerGardenScreen(
+                  onBack: () => context.goNamed(
+                    AppRoute.rewards.id,
+                    pathParameters: {
+                      'childRef':
+                          state.pathParameters['childRef'] ?? childRef(),
+                    },
+                  ),
+                ),
               ),
             ),
             GoRoute(

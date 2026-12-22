@@ -286,16 +286,19 @@ final todayActivitiesProvider = FutureProvider<List<TodayItem>>((ref) async {
   return [for (final a in session) TodayItem(activity: a)];
 });
 
-/// Progress of the current child, on the device (BK-067).
-final childProgressStoreProvider = Provider<ChildProgressStore>((ref) {
-  LocalCache? cache;
+/// The encrypted cache, or null when this device cannot open one.
+final optionalCacheProvider = Provider<LocalCache?>((ref) {
   try {
-    cache = ref.watch(localCacheProvider);
+    return ref.watch(localCacheProvider);
   } on Object {
-    cache = null;
+    return null;
   }
-  return ChildProgressStore(cache);
 });
+
+/// Progress of the current child, on the device (BK-067).
+final childProgressStoreProvider = Provider<ChildProgressStore>(
+  (ref) => ChildProgressStore(ref.watch(optionalCacheProvider)),
+);
 
 final childProgressProvider =
     AsyncNotifierProvider<ChildProgressController, ChildProgress>(

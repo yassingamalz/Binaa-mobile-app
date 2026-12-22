@@ -48,6 +48,8 @@ flutter:
     # Spoken guidance per language (BK-109, D49, D64).
     - assets/audio/ar/
     - assets/audio/en/
+    # Soft game sounds (BK-132, design/explorations/2026-12-22_game_sounds/).
+    - assets/audio/sfx/
     # Bundled copy of content/ (D17, D71): activities, content sets, texts
     # and audio per locale. Made by tool/content/bundle.py; never edit here.
     - assets/content/ar/activities/

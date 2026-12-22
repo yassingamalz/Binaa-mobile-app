@@ -10,6 +10,7 @@ import '../../app/providers.dart';
 import '../auth/auth_models.dart';
 import '../common/adult_widgets.dart';
 import 'child_data.dart';
+import 'game_sound_setting.dart';
 
 /// The comfort settings and accommodations of one child for P05, read
 /// from the cached plan of that child and pulled from the server.
@@ -136,6 +137,9 @@ class ChildComfortScreen extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final provider = childComfortSettingsProvider(child.childRef);
     final value = ref.watch(provider).value;
+    final soundsProvider = childGameSoundsProvider(child.childRef);
+    final gameSounds =
+        ref.watch(soundsProvider).value ?? const GameSoundChoice();
 
     Widget toggle(
       String key,
@@ -219,6 +223,34 @@ class ChildComfortScreen extends ConsumerWidget {
                               )
                         : null,
                   ),
+                ),
+                // BK-132: kept on this device.
+                SwitchListTile(
+                  key: const Key('comfortGameSounds'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    l10n.settingsGameSounds,
+                    style: text.titleMedium?.copyWith(color: tokens.ink),
+                  ),
+                  subtitle: Text(
+                    l10n.settingsGameSoundsHint,
+                    style: text.bodyMedium?.copyWith(color: tokens.inkMuted),
+                  ),
+                  value:
+                      value.comfort.soundOn &&
+                      gameSounds.isOn(
+                        lowStimulation: value.comfort.lowStimulation,
+                      ),
+                  onChanged: value.comfort.soundOn
+                      ? (v) => ref
+                            .read(soundsProvider.notifier)
+                            .change(
+                              gameSounds.withSwitch(
+                                on: v,
+                                lowStimulation: value.comfort.lowStimulation,
+                              ),
+                            )
+                      : null,
                 ),
                 toggle(
                   'comfortAnimation',

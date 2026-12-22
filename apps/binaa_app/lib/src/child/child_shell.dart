@@ -105,6 +105,10 @@ enum ChildScene {
   /// to C01.
   today,
 
+  /// The sticker garden (BK-133); Rewards is highlighted and goes back to
+  /// C08.
+  stickers,
+
   /// A page of its own rail item: achievements C07, rewards C08 or my
   /// progress C09 (BK-067).
   page,

@@ -73,7 +73,8 @@ void main() {
       expect(none.towardsNextReward, 0);
       expect(const ChildProgress(stars: 45).nextReward, ChildReward.values[1]);
       expect(const ChildProgress(stars: 45).towardsNextReward, 0.5);
-      const all = ChildProgress(stars: 400);
+      // BK-133: more stickers after the first six.
+      final all = ChildProgress(stars: ChildReward.values.last.stars);
       expect(all.nextReward, isNull);
       expect(all.towardsNextReward, 1);
     });
@@ -187,7 +188,8 @@ void main() {
           childRef: demoChildProfile.childRef,
         ),
       );
-      for (final r in ChildReward.values) {
+      // The page of the next sticker (BK-133: six on a page).
+      for (final r in ChildReward.values.take(6)) {
         final open = demoChildProgress.stars >= r.stars;
         expect(
           _key('reward_${r.name}_${open ? 'unlocked' : 'locked'}'),
