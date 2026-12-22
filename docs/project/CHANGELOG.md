@@ -1,5 +1,15 @@
 # Changelog
 
+## BK-123: adult pages of the app after the UI/UX review (2026-12-22, PR from binaa/ux-adult)
+- Sign-out: the main button sends the waiting results and signs out only when all arrived; "sign out and delete N results" is set apart.
+- Consent: short points instead of one paragraph. Builds for real families refuse consent while the legal text is a draft. When the text is signed off, `consentSummaryVersion` and the consent texts change together (D7).
+- Adult pages follow the phone's text size up to 200% (D58, D80); 19 pages and dialogs tested at 200% on 360 x 800 in both languages.
+- Parent home: news on top, "Start playing" and the whole menu on the first screen; "results saved" is one line unless something waits.
+- One style for adult pages: top wave, app back button, small logo, one existing picture; two columns on wide tablets.
+- Picker: all choices on one page, "I work at the center" on the specialist card. The seven days share one line.
+- Deleted: the four `BK-103_picker_page2_*` reference pictures (the page no longer exists).
+- Not verified: real devices, screen readers.
+
 ## BK-122: draft games fixed after the UI/UX review (2026-12-22, PR from binaa/ux-games)
 - Trace and maze: the board was empty in the real app too, because a paused game never drew its first frame. It is drawn at once; tests fail on an empty board.
 - Puzzle and missing part: every piece shows its own part. Wrong parts come first from the same category.

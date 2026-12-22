@@ -269,13 +269,28 @@ Rect? _illustrationRect(Element element) {
 }
 
 /// Problems of the current layout (empty when the layout is clean).
-List<String> layoutProblems(WidgetTester tester) {
+///
+/// With [dialog], only the texts inside it are checked: the page behind a
+/// dialog is covered, not overlapped.
+List<String> layoutProblems(WidgetTester tester, {Finder? dialog}) {
   final problems = <String>[];
   final view = tester.view;
   final screen = Offset.zero & (view.physicalSize / view.devicePixelRatio);
 
   // Texts: inside the screen and not cut.
-  final texts = _texts(tester);
+  final inDialog = dialog?.evaluate().single.renderObject;
+  bool counts(RenderObject text) {
+    if (inDialog == null) return true;
+    for (RenderObject? o = text; o != null; o = o.parent) {
+      if (o == inDialog) return true;
+    }
+    return false;
+  }
+
+  final texts = [
+    for (final text in _texts(tester))
+      if (counts(text.$2)) text,
+  ];
   // No text loses lines or words to maxLines (BK-096).
   for (final (text, paragraph) in texts) {
     if (paragraph.didExceedMaxLines) {
@@ -396,6 +411,10 @@ List<String> layoutProblems(WidgetTester tester) {
       mirror: painter.mirror,
       set: painter.set,
     )) {
+      // Adult pages paint only the top corner (UX U20).
+      if (!painter.band && layer.index > WelcomeWaveLayer.cornerPurple.index) {
+        continue;
+      }
       obstacles.add(
         _Obstacle(
           'wave ${layer.name}',
@@ -439,6 +458,7 @@ List<String> layoutProblems(WidgetTester tester) {
     }
   }
   for (final f in front) {
+    if (inDialog != null) break;
     // Only the part left visible by clips and scroll views counts.
     final shown = _visible(f.object, f.rect).$1;
     if (shown.width <= _tolerance || shown.height <= _tolerance) continue;
@@ -460,9 +480,13 @@ List<String> layoutProblems(WidgetTester tester) {
   // Texts do not overlap each other.
   for (var i = 0; i < texts.length; i++) {
     for (var j = i + 1; j < texts.length; j++) {
-      final a = texts[i].$1.rect.deflate(_tolerance);
-      final b = texts[j].$1.rect.deflate(_tolerance);
-      if (_overlaps(a, b)) {
+      final (textA, paragraphA) = texts[i];
+      final (textB, paragraphB) = texts[j];
+      final a = textA.rect.deflate(_tolerance);
+      final b = textB.rect.deflate(_tolerance);
+      // Text scrolled away under a fixed header does not count.
+      if (_overlaps(a, b) &&
+          _overlaps(_visible(paragraphA, a).$1, _visible(paragraphB, b).$1)) {
         problems.add('${texts[i].$1} overlaps ${texts[j].$1}');
       }
     }

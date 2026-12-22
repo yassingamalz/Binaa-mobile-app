@@ -188,28 +188,9 @@ Future<void> chooseChild(WidgetTester tester, {String gender = 'boy'}) async {
   await tester.tap(find.byKey(Key('choiceCard_$gender')));
 }
 
-/// Swipes the pages of cards of the picker A04 (BK-103, two cards per
-/// page) until the page with the [area] card is shown (a tap on it then
-/// opens its area). In tablet landscape all cards are in view: nothing to
-/// do.
+/// Brings the [area] card of the picker A04 into view (all cards are on one
+/// page, UX U24; it only scrolls with large text on small phones).
 Future<void> showPickerCard(WidgetTester tester, String area) async {
-  final card = find.byKey(Key('pickerCard_$area'), skipOffstage: false);
-  final carousel = find.byKey(const Key('pickerCarousel'));
-  if (carousel.evaluate().isEmpty) return;
-  for (var i = 0; i < 6; i++) {
-    final view = tester.getRect(carousel);
-    final x = card.evaluate().isEmpty
-        ? double.infinity
-        : tester.getCenter(card).dx;
-    if (x > view.left && x < view.right) return;
-    // A page on the right comes into view when the row moves left. A page
-    // not built yet is further on in the reading direction.
-    final rtl =
-        Directionality.of(tester.element(carousel)) == TextDirection.rtl;
-    final right = x.isFinite ? x > view.right : !rtl;
-    final page = view.width;
-    await tester.drag(carousel, Offset(right ? -page * 0.6 : page * 0.6, 0));
-    await settle(tester);
-  }
-  throw StateError('card $area did not come into view');
+  await tester.ensureVisible(find.byKey(Key('pickerCard_$area')));
+  await settle(tester);
 }

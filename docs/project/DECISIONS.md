@@ -591,6 +591,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision (2026-12-08, original message): "devi mantenere le dimensioni dell'applicativo a seconda anche del cambiamento di schermo, cambiamento di fonte delle varie schermate."
 - Date decided: 2026-12-08
 - Impact: BK-105; replaces the "text scale 1.5" layout rule of the earlier batches (layout checks now run at system 2.0 and must equal 1.15). The limit 1.15 is Claude's proposal and can be changed.
+- Changed 2026-12-22 by D80: the 1.15 limit stays for the child area, welcome, picker, splash and adult gate; adult pages follow the phone up to 200% and scroll (BK-123).
 
 ### D59 – No status bar in the app
 - Status: Decided

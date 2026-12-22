@@ -45,18 +45,18 @@ class ParentActivitiesScreen extends ConsumerWidget {
       return AdultPage(
         title: l10n.parentActivitiesTitle,
         onBack: onBack,
-        showLogo: false,
+        picture: AdultPicture.boy,
         children: [AdultMessage(l10n.parentNoChildren)],
       );
     }
     final overview = ref.watch(parentOverviewProvider(child.childRef));
-    return AdultPage(
+    return AdultPage.twoColumns(
       key: const Key('parentActivitiesScreen'),
       title: l10n.parentActivitiesTitle,
       subtitle: '${child.displayName} · ${l10n.parentActivitiesSubtitle}',
       onBack: onBack,
-      showLogo: false,
-      children: [
+      picture: AdultPicture.boy,
+      first: [
         ...switch (overview) {
           AsyncData(:final value) => [
             ParentFreshness(overview: value),
@@ -65,10 +65,6 @@ class ParentActivitiesScreen extends ConsumerWidget {
             else
               for (final a in value.assignments)
                 _AssignmentCard(child: child, overview: value, assignment: a),
-            // General how-to-help tips per domain (BK-090, FR-PA-10).
-            GeneralGuidanceSection(
-              skillIds: [for (final a in value.assignments) a.skillId],
-            ),
           ],
           AsyncError() => [
             ParentLoadError(
@@ -78,6 +74,13 @@ class ParentActivitiesScreen extends ConsumerWidget {
           ],
           _ => [const ParentLoading()],
         },
+      ],
+      second: [
+        // General how-to-help tips per domain (BK-090, FR-PA-10).
+        if (overview case AsyncData(:final value))
+          GeneralGuidanceSection(
+            skillIds: [for (final a in value.assignments) a.skillId],
+          ),
         AdultMessage(l10n.parentPlanReadOnly),
         if (child.consentGiven != false) ...[
           Text(

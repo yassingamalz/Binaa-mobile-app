@@ -619,6 +619,12 @@ abstract class AppLocalizations {
   /// **'الأخصائي'**
   String get pickerSpecialist;
 
+  /// UX U24: small second line on the Specialist card of the picker A04, so a parent does not open it by mistake.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعمل في المركز'**
+  String get pickerSpecialistHint;
+
   /// BK-040: picker card of the admin role for a person with several roles (FR-ID-04); opens 'use the web dashboard'. Keep it short: it is a card title.
   ///
   /// In ar, this message translates to:
@@ -2382,11 +2388,77 @@ abstract class AppLocalizations {
   /// **'مسودة – تحتاج مراجعة قانونية'**
   String get consentPlaceholderNotice;
 
-  /// BK-041 A05: PLACEHOLDER consent text until the legal check [Assumption – pending D7]. Must be replaced by the approved text.
+  /// UX U18: NOT shown. Version of docs/legal/processing_play_data whose summary the points consentKeep… – consentWithdraw… below give (docs/legal/in_app_summary.md). Change it together with those texts, only after the legal sign-off: in the prod flavor consent opens only when the version published on the server is this one and is not a draft.
   ///
   /// In ar, this message translates to:
-  /// **'يحتفظ بناء بالاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته ونتائج الأنشطة، حتى يتابع الأخصائيون تقدمه ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا. لا صور ولا صوت ولا فيديو ولا موقع. يرى الأخصائيون وإدارة المركز البيانات، ويُسجَّل كل اطلاع لمسؤولي المركز عليها. يمكنك سحب الموافقة في أي وقت من الإعدادات.'**
-  String get consentBody;
+  /// **'2027-01-draft-1'**
+  String get consentSummaryVersion;
+
+  /// UX U18: A05 and A06 while the legal text is not signed off (prod flavor). Calm, no promise of a date.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن إعطاء الموافقة في التطبيق بعد، لأن نصها ما زال قيد الإعداد. لم يُسجَّل أي شيء. إذا كان لديك سؤال، تواصل مع مركز بناء.'**
+  String get consentNotOpen;
+
+  /// UX U18: first point of A05.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي نحتفظ به'**
+  String get consentKeepTitle;
+
+  /// UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته، ونتائج الأنشطة.'**
+  String get consentKeepBody;
+
+  /// UX U18: point of A05.
+  ///
+  /// In ar, this message translates to:
+  /// **'لماذا'**
+  String get consentWhyTitle;
+
+  /// UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى يتابع الأخصائيون تقدم طفلك ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا.'**
+  String get consentWhyBody;
+
+  /// UX U18: point of A05.
+  ///
+  /// In ar, this message translates to:
+  /// **'من يراها'**
+  String get consentWhoTitle;
+
+  /// UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'الأخصائيون وإدارة المركز. ويُسجَّل كل اطلاع لمسؤولي المركز عليها.'**
+  String get consentWhoBody;
+
+  /// UX U18: point of A05.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي لا نسجله أبدًا'**
+  String get consentNeverTitle;
+
+  /// UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'لا صور ولا صوت ولا فيديو ولا موقع.'**
+  String get consentNeverBody;
+
+  /// UX U18: last point of A05.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تسحب موافقتك'**
+  String get consentWithdrawPointTitle;
+
+  /// UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك سحب الموافقة في أي وقت من الإعدادات.'**
+  String get consentWithdrawPointBody;
 
   /// BK-041 A05/A06: heading of one child's consent. name = the child's nickname.
   ///
@@ -2742,11 +2814,35 @@ abstract class AppLocalizations {
   /// **'ستُحذف بيانات الأطفال المحفوظة على هذا الجهاز.'**
   String get signOutBody;
 
-  /// BK-044 A06: warning about unsent results before sign-out (FR-ID-10).
+  /// BK-044, UX U09: sign-out dialog while results wait on this device. count: number of results.
   ///
   /// In ar, this message translates to:
-  /// **'هناك نتائج لم تُرسل بعد ({count}). إذا خرجت الآن فستُحذف من هذا الجهاز.'**
+  /// **'{count, plural, =1{نتيجة واحدة لم تصل إلى المركز بعد.} =2{نتيجتان لم تصلا إلى المركز بعد.} few{{count} نتائج لم تصل إلى المركز بعد.} many{{count} نتيجة لم تصل إلى المركز بعد.} other{{count} نتيجة لم تصل إلى المركز بعد.}}'**
   String signOutUnsentWarning(int count);
+
+  /// UX U09: main button of the sign-out dialog while results wait: sends them and signs out only when all have arrived.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال النتائج ثم تسجيل الخروج'**
+  String get signOutSendFirstAction;
+
+  /// UX U09: second button of the sign-out dialog: closes it, nothing changes.
+  ///
+  /// In ar, this message translates to:
+  /// **'البقاء في الحساب'**
+  String get signOutStayAction;
+
+  /// UX U09: the risky choice of the sign-out dialog, set apart. count: results not sent yet that are deleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{تسجيل الخروج وحذف نتيجة واحدة} =2{تسجيل الخروج وحذف نتيجتين} few{تسجيل الخروج وحذف {count} نتائج} many{تسجيل الخروج وحذف {count} نتيجة} other{تسجيل الخروج وحذف {count} نتيجة}}'**
+  String signOutDeleteAction(int count);
+
+  /// UX U09: after a try to send that did not send everything.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما زلت داخل حسابك ولم يُحذف أي شيء.'**
+  String get signOutKeptNote;
 
   /// BK-044 A06: outcome of 'send now' in the sign-out dialog when some results could not be sent (calm). count: results still on the device.
   ///
@@ -4462,6 +4558,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أعط الهاتف لطفلك ليلعب بأنشطة الخطة.'**
   String get parentStartChildModeHint;
+
+  /// P01 parent home (UX U15): button that opens the child area for the selected child.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ اللعب'**
+  String get parentStartPlaying;
 
   /// BK-075 – BK-077 parent area (P01 – P04): Only the specialist can change the plan.
   ///

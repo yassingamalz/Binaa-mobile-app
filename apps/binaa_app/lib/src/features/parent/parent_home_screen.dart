@@ -1,8 +1,11 @@
 /// P01 – Parent home / الرئيسية (BK-075; FR-PA-01, FR-SY-04, D8, D53).
 ///
-/// The child switcher (siblings), a short summary of this week in plain
-/// words (activities done, times planned; no score), "last updated", the
-/// device's sync status (BK-051) and the ways into P02 – P04 and A06.
+/// What parents came for first (UX U15): news from the center, the child
+/// switcher (siblings), "start playing" and the ways into P02 – P06, A06
+/// and A08, all on the first screen of a phone. Then a short summary of
+/// this week in plain words (activities done, times planned; no score),
+/// "last updated" and the device's sync status (BK-051) in one line. Wide
+/// tablets show the menu beside the rest.
 /// Portrait on phones (the adult page holds it), both orientations on
 /// tablets.
 library;
@@ -17,6 +20,7 @@ import '../../data/sync_status_card.dart';
 import '../auth/auth_models.dart';
 import '../common/adult_widgets.dart';
 import '../notifications/notifications_providers.dart';
+import '../notifications/notifications_screen.dart' show notificationText;
 import 'parent_providers.dart';
 import 'parent_widgets.dart';
 
@@ -24,6 +28,7 @@ class ParentHomeScreen extends ConsumerWidget {
   const ParentHomeScreen({
     super.key,
     required this.onBack,
+    required this.onStartChildMode,
     required this.onOpenActivities,
     required this.onOpenProgress,
     required this.onOpenNotes,
@@ -35,6 +40,9 @@ class ParentHomeScreen extends ConsumerWidget {
   });
 
   final VoidCallback onBack;
+
+  /// Child mode for [LinkedChild] (C01 through the boy / girl choice).
+  final ValueChanged<LinkedChild> onStartChildMode;
   final VoidCallback onOpenActivities;
   final VoidCallback onOpenProgress;
   final VoidCallback onOpenNotes;
@@ -58,11 +66,71 @@ class ParentHomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final children = ref.watch(parentChildrenProvider);
     final child = ref.watch(parentChildProvider);
-    return AdultPage(
+    final wide = AdultPage.isWide(context);
+    final menu = _Menu([
+      if (child != null) ...[
+        ParentNavTile(
+          key: const Key('parentNavActivities'),
+          icon: Icons.home_rounded,
+          title: l10n.parentActivitiesTile,
+          hint: l10n.parentActivitiesTileHint,
+          onTap: onOpenActivities,
+        ),
+        ParentNavTile(
+          key: const Key('parentNavProgress'),
+          icon: Icons.insights_rounded,
+          title: l10n.parentProgressTile,
+          hint: l10n.parentProgressTileHint,
+          onTap: onOpenProgress,
+        ),
+        ParentNavTile(
+          key: const Key('parentNavNotes'),
+          icon: Icons.chat_bubble_outline_rounded,
+          title: l10n.parentNotesTile,
+          hint: l10n.parentNotesTileHint,
+          onTap: onOpenNotes,
+        ),
+      ],
+      if (onOpenNotifications case final open?)
+        ParentNavTile(
+          key: const Key('parentNavNotifications'),
+          icon: Icons.notifications_none_rounded,
+          title: l10n.parentNotifTile,
+          hint: l10n.parentNotifTileHint,
+          onTap: open,
+        ),
+      if (child != null)
+        if (onOpenChildComfort case final open?)
+          ParentNavTile(
+            key: const Key('parentNavChildComfort'),
+            icon: Icons.tune_rounded,
+            title: l10n.childComfortOpen,
+            hint: l10n.childComfortTitle,
+            onTap: open,
+          ),
+      if (onOpenCommunication case final open?)
+        ParentNavTile(
+          key: const Key('parentNavCommunication'),
+          icon: Icons.forum_outlined,
+          title: l10n.parentCommunicationTile,
+          hint: l10n.parentCommunicationTileHint,
+          onTap: open,
+        ),
+      ParentNavTile(
+        key: const Key('parentNavSettings'),
+        icon: Icons.settings_rounded,
+        title: l10n.parentSettingsTile,
+        hint: l10n.parentSettingsTileHint,
+        onTap: onOpenSettings,
+      ),
+    ]);
+    return AdultPage.twoColumns(
       key: const Key('parentHomeScreen'),
       title: l10n.parentHomeTitle,
       onBack: onBack,
-      children: [
+      picture: AdultPicture.family,
+      first: [
+        if (onOpenNotifications case final open?) _NewsBanner(onOpen: open),
         if (child == null)
           AdultMessage(l10n.parentNoChildren)
         else ...[
@@ -83,68 +151,101 @@ class ParentHomeScreen extends ConsumerWidget {
                   ),
                 ],
               ),
-            ),
-          _WeekSummary(child: child),
-          const SyncStatusCard(),
-          const SizedBox(height: BinaaSpacing.md),
-          ParentNavTile(
-            key: const Key('parentNavActivities'),
-            icon: Icons.home_rounded,
-            title: l10n.parentActivitiesTile,
-            hint: l10n.parentActivitiesTileHint,
-            onTap: onOpenActivities,
-          ),
-          ParentNavTile(
-            key: const Key('parentNavProgress'),
-            icon: Icons.insights_rounded,
-            title: l10n.parentProgressTile,
-            hint: l10n.parentProgressTileHint,
-            onTap: onOpenProgress,
-          ),
-          ParentNavTile(
-            key: const Key('parentNavNotes'),
-            icon: Icons.chat_bubble_outline_rounded,
-            title: l10n.parentNotesTile,
-            hint: l10n.parentNotesTileHint,
-            onTap: onOpenNotes,
-          ),
-          if (onOpenChildComfort case final open?)
-            ParentNavTile(
-              key: const Key('parentNavChildComfort'),
-              icon: Icons.tune_rounded,
-              title: l10n.childComfortOpen,
-              hint: l10n.childComfortTitle,
-              onTap: open,
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.only(bottom: BinaaSpacing.md),
+              child: GradientButton(
+                key: const Key('parentStartPlaying'),
+                label: l10n.parentStartPlaying,
+                icon: Icons.play_arrow_rounded,
+                centerLabel: true,
+                onPressed: () => onStartChildMode(child),
+              ),
             ),
         ],
-        if (onOpenCommunication case final open?)
-          ParentNavTile(
-            key: const Key('parentNavCommunication'),
-            icon: Icons.forum_outlined,
-            title: l10n.parentCommunicationTile,
-            hint: l10n.parentCommunicationTileHint,
-            onTap: open,
-          ),
-        if (onOpenNotifications case final open?)
-          ParentNavTile(
-            key: const Key('parentNavNotifications'),
-            icon: Icons.notifications_none_rounded,
-            title: l10n.parentNotifTile,
-            hint: switch (ref.watch(guardianNotificationsProvider)) {
-              AsyncData(:final value) when value.any((n) => !n.read) =>
-                l10n.parentNotifUnread(value.where((n) => !n.read).length),
-              _ => l10n.parentNotifTileHint,
-            },
-            onTap: open,
-          ),
-        ParentNavTile(
-          key: const Key('parentNavSettings'),
-          icon: Icons.settings_rounded,
-          title: l10n.parentSettingsTile,
-          hint: l10n.parentSettingsTileHint,
-          onTap: onOpenSettings,
-        ),
+        if (!wide) menu,
+        if (child != null) ...[
+          _WeekSummary(child: child),
+          const SyncStatusCard(quiet: true),
+        ],
       ],
+      second: [if (wide) menu],
+    );
+  }
+}
+
+/// New notifications (A08) on top of P01: how many and the newest one, so
+/// that nobody misses a message of the specialist. Nothing when all is
+/// read, loading or not available.
+class _NewsBanner extends ConsumerWidget {
+  const _NewsBanner({required this.onOpen});
+
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unread = [
+      ...?ref.watch(guardianNotificationsProvider).value?.where((n) => !n.read),
+    ];
+    if (unread.isEmpty) return const SizedBox.shrink();
+    final newest = unread.reduce(
+      (a, b) => b.createdAt.isAfter(a.createdAt) ? b : a,
+    );
+    final l10n = AppLocalizations.of(context);
+    return ParentNavTile(
+      key: const Key('parentNews'),
+      icon: Icons.notifications_active_rounded,
+      title: l10n.parentNotifUnread(unread.length),
+      hint: notificationText(l10n, newest.kind),
+      highlighted: true,
+      onTap: onOpen,
+    );
+  }
+}
+
+/// The ways into the other pages: two small tiles per line, so that a phone
+/// shows all of them at once; full tiles with a hint beside the content on
+/// wide screens and when the text is large.
+class _Menu extends StatelessWidget {
+  const _Menu(this.tiles);
+
+  final List<ParentNavTile> tiles;
+
+  /// Two tiles per line fit up to this text size.
+  static const double _compactUpToScale = 1.2;
+
+  @override
+  Widget build(BuildContext context) {
+    if (AdultPage.isWide(context) ||
+        MediaQuery.textScalerOf(context).scale(1) > _compactUpToScale) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: tiles,
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.only(bottom: BinaaSpacing.md),
+      child: Column(
+        children: [
+          for (var i = 0; i < tiles.length; i += 2)
+            Padding(
+              padding: EdgeInsets.only(top: i == 0 ? 0 : BinaaSpacing.sm),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: tiles[i].compact()),
+                    if (i + 1 < tiles.length) ...[
+                      const SizedBox(width: BinaaSpacing.sm),
+                      Expanded(child: tiles[i + 1].compact()),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

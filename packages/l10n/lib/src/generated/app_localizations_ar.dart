@@ -337,6 +337,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pickerSpecialist => 'الأخصائي';
 
   @override
+  String get pickerSpecialistHint => 'أعمل في المركز';
+
+  @override
   String get pickerAdmin => 'الإدارة';
 
   @override
@@ -1366,8 +1369,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String get consentPlaceholderNotice => 'مسودة – تحتاج مراجعة قانونية';
 
   @override
-  String get consentBody =>
-      'يحتفظ بناء بالاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته ونتائج الأنشطة، حتى يتابع الأخصائيون تقدمه ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا. لا صور ولا صوت ولا فيديو ولا موقع. يرى الأخصائيون وإدارة المركز البيانات، ويُسجَّل كل اطلاع لمسؤولي المركز عليها. يمكنك سحب الموافقة في أي وقت من الإعدادات.';
+  String get consentSummaryVersion => '2027-01-draft-1';
+
+  @override
+  String get consentNotOpen =>
+      'لا يمكن إعطاء الموافقة في التطبيق بعد، لأن نصها ما زال قيد الإعداد. لم يُسجَّل أي شيء. إذا كان لديك سؤال، تواصل مع مركز بناء.';
+
+  @override
+  String get consentKeepTitle => 'ما الذي نحتفظ به';
+
+  @override
+  String get consentKeepBody =>
+      'الاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته، ونتائج الأنشطة.';
+
+  @override
+  String get consentWhyTitle => 'لماذا';
+
+  @override
+  String get consentWhyBody =>
+      'حتى يتابع الأخصائيون تقدم طفلك ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا.';
+
+  @override
+  String get consentWhoTitle => 'من يراها';
+
+  @override
+  String get consentWhoBody =>
+      'الأخصائيون وإدارة المركز. ويُسجَّل كل اطلاع لمسؤولي المركز عليها.';
+
+  @override
+  String get consentNeverTitle => 'ما الذي لا نسجله أبدًا';
+
+  @override
+  String get consentNeverBody => 'لا صور ولا صوت ولا فيديو ولا موقع.';
+
+  @override
+  String get consentWithdrawPointTitle => 'كيف تسحب موافقتك';
+
+  @override
+  String get consentWithdrawPointBody =>
+      'يمكنك سحب الموافقة في أي وقت من الإعدادات.';
 
   @override
   String consentForChild(String name) {
@@ -1562,8 +1602,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String signOutUnsentWarning(int count) {
-    return 'هناك نتائج لم تُرسل بعد ($count). إذا خرجت الآن فستُحذف من هذا الجهاز.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة لم تصل إلى المركز بعد.',
+      many: '$count نتيجة لم تصل إلى المركز بعد.',
+      few: '$count نتائج لم تصل إلى المركز بعد.',
+      two: 'نتيجتان لم تصلا إلى المركز بعد.',
+      one: 'نتيجة واحدة لم تصل إلى المركز بعد.',
+    );
+    return '$_temp0';
   }
+
+  @override
+  String get signOutSendFirstAction => 'إرسال النتائج ثم تسجيل الخروج';
+
+  @override
+  String get signOutStayAction => 'البقاء في الحساب';
+
+  @override
+  String signOutDeleteAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تسجيل الخروج وحذف $count نتيجة',
+      many: 'تسجيل الخروج وحذف $count نتيجة',
+      few: 'تسجيل الخروج وحذف $count نتائج',
+      two: 'تسجيل الخروج وحذف نتيجتين',
+      one: 'تسجيل الخروج وحذف نتيجة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutKeptNote => 'ما زلت داخل حسابك ولم يُحذف أي شيء.';
 
   @override
   String signOutSendWaiting(int count) {
@@ -2570,6 +2642,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get parentStartChildModeHint => 'أعط الهاتف لطفلك ليلعب بأنشطة الخطة.';
+
+  @override
+  String get parentStartPlaying => 'ابدأ اللعب';
 
   @override
   String get parentPlanReadOnly => 'الأخصائي وحده يمكنه تغيير الخطة.';

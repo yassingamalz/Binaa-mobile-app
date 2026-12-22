@@ -22,6 +22,7 @@ String authFailureMessage(AppLocalizations l10n, AuthFailure failure) =>
       AuthFailure.invitationEmailMismatch => l10n.invitationErrorEmail,
       AuthFailure.weakPassword => l10n.passwordTooShort(minPasswordLength),
       AuthFailure.network => l10n.authErrorNetwork,
+      AuthFailure.consentNotOpen => l10n.consentNotOpen,
       AuthFailure.notAllowed || AuthFailure.unknown => l10n.authErrorGeneric,
     };
 
@@ -158,8 +159,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       onBack: _mode == SignInMode.signIn
           ? widget.onBack
           : () => _switch(SignInMode.signIn),
+      picture: AdultPicture.family,
+      largePicture: true,
       children: [
-        const Center(child: LanguageSwitch()),
+        const Center(
+          child: FittedBox(fit: BoxFit.scaleDown, child: LanguageSwitch()),
+        ),
         const SizedBox(height: BinaaSpacing.lg),
         if (_error != null)
           AdultMessage(_error!, key: const Key('signInError'), error: true),
@@ -303,7 +308,8 @@ class _Field extends StatelessWidget {
         enableSuggestions: !obscure,
         validator: validator,
         decoration: InputDecoration(
-          labelText: label,
+          // Smaller instead of cut when the text of the phone is large.
+          label: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
           filled: true,
           fillColor: tokens.surfaceCard,
           border: border,

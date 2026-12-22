@@ -74,7 +74,7 @@ class ParentExportScreen extends ConsumerWidget {
       title: l10n.parentExportTitle,
       subtitle: child?.displayName,
       onBack: onBack,
-      showLogo: false,
+      picture: AdultPicture.family,
       children: [
         if (child == null)
           AdultMessage(l10n.parentNoChildren)

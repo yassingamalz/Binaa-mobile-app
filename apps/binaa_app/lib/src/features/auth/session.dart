@@ -8,6 +8,7 @@ library;
 import 'dart:async';
 
 import 'package:binaa_data/binaa_data.dart' show SessionTokens;
+import 'package:binaa_l10n/binaa_l10n.dart' show lookupAppLocalizations;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -203,11 +204,17 @@ class SessionController extends Notifier<SessionState> {
   /// Records consent given or withdrawn for [child] (A05, A06) and
   /// updates the account. Withdrawing consent for the child in child mode
   /// ends child mode.
+  ///
+  /// Giving consent is refused ([AuthFailure.consentNotOpen]) while the
+  /// legal text is not signed off, wherever it is asked from (UX U18);
+  /// withdrawing always works.
   Future<void> recordConsent(LinkedChild child, {required bool given}) async {
     final account = state.account;
     if (account == null) return;
     final locale = ref.read(localeProvider).languageCode;
-    final text = await _repo.consentText(locale);
+    final text = given
+        ? await openConsentText()
+        : await _repo.consentText(locale);
     await _repo.recordConsent(
       childRef: child.childRef,
       text: text,
@@ -224,6 +231,21 @@ class SessionController extends Notifier<SessionState> {
     state = state.copyWith(account: updated, clearChild: endChildMode);
     if (endChildMode) await clearChildState();
     _log(given ? 'consent_given' : 'consent_withdrawn');
+  }
+
+  /// The consent text a guardian may agree to now, in the app language;
+  /// throws [AuthFailure.consentNotOpen] while there is none
+  /// ([ConsentText.isOpenIn]).
+  Future<ConsentText> openConsentText() async {
+    final locale = ref.read(localeProvider);
+    final text = await _repo.consentText(locale.languageCode);
+    if (!text.isOpenIn(
+      ref.read(appConfigProvider).flavor,
+      shownVersion: lookupAppLocalizations(locale).consentSummaryVersion,
+    )) {
+      throw const AuthException(AuthFailure.consentNotOpen);
+    }
+    return text;
   }
 
   /// Starts child mode for [child] (FR-ID-06). A guardian's child needs
