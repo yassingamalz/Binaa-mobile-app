@@ -24,7 +24,7 @@ import 'helpers/pump_app.dart';
 import 'helpers/pump_player.dart';
 import 'helpers/test_fonts.dart';
 
-const newGames = [
+const bk131Games = [
   'ACT-AUDIO_INSTRUCTIONS-0002',
   'ACT-AUDIO_INSTRUCTIONS-0003',
   'ACT-AUDIO_INSTRUCTIONS-0004',
@@ -94,10 +94,10 @@ void main() {
         );
       }
     }
-    expect(demoActivityIds, containsAll(newGames));
+    expect(demoActivityIds, containsAll(bk131Games));
   });
 
-  for (final id in newGames) {
+  for (final id in bk131Games) {
     for (final (code, device) in [
       ('ar', 'phone_small'),
       ('en', 'phone_small'),

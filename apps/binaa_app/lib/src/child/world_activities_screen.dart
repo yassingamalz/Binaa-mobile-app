@@ -138,8 +138,9 @@ class _WorldSizes {
     final width = content.width - 2 * padSide;
     final height = content.height - 2 * padVertical - headerHeight - gapHeader;
     // Many games on a tablet: two rows, so the child sees more of them at
-    // once (BK-131). A phone keeps one row of large cards.
-    final half = (height - gap) / 2;
+    // once (BK-131). A phone keeps one row of large cards. The rows leave
+    // some height free, so the centred title stays below the corner waves.
+    final half = (height - gap - 2 * 16 * f) / 2;
     rows = cards > 4 && half >= minHalfCard * f ? 2 : 1;
     final rowHeight = rows == 2 ? half : height;
     final columns = (cards / rows).ceil();
@@ -160,7 +161,9 @@ class _WorldSizes {
       // the row goes on.
       const edge = 0.35;
       var full = math.max(1, ((width + gap) / (widest + gap)).floor());
-      if ((width - full * gap) / (full + edge) > widest) full++;
+      // In two rows the cards may be wider than [widest] instead: the
+      // titles need the width.
+      if (rows == 1 && (width - full * gap) / (full + edge) > widest) full++;
       cardWidth = math.max(0, (width - full * gap) / (full + edge));
     }
     cardHeight = math.max(0, math.min(rowHeight, cardWidth / 0.75));
