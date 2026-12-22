@@ -49,16 +49,17 @@ class RecallActionButton extends StatelessWidget {
                 children: [
                   Icon(icon, color: tokens.primary, size: height * 0.42),
                   SizedBox(width: height * 0.15),
-                  // Two lines when the button stands in a narrow column.
+                  // Smaller in a narrow column, never cut off.
                   Flexible(
-                    child: Text(
-                      label,
-                      maxLines: 2,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: BinaaFonts.extraBold,
-                        height: 1.2,
-                        color: palette.promptText,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: BinaaFonts.extraBold,
+                          color: palette.promptText,
+                        ),
                       ),
                     ),
                   ),
