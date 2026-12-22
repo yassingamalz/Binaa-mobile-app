@@ -240,3 +240,8 @@ Written into: DECISIONS D81, D82, BACKLOG BK-030, BK-124, BK-129 – BK-136.
 
 Interpretation: content topics to add to the backlog, not a request to build them now ("أساء الأشياء" read as "أسماء الأشياء", names of things).
 Written into: BACKLOG BK-138 – BK-142.
+
+## 2026-12-22 – Start of the new topics
+> ابدأ في البنود دي بعد ما تخلص الشغل الحالي
+
+Written into: BACKLOG BK-138 – BK-142 (start after the current wave).
