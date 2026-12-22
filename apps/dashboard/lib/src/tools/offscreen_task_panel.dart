@@ -259,7 +259,21 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
                     DropdownMenuItem<String?>(
                       child: Text(l.dashOffscreenTemplateNone),
                     ),
-                    for (final t in list)
+                    for (final (i, t) in list.indexed) ...[
+                      // The catalogue is sorted by world: its name heads
+                      // each group (BK-135).
+                      if (i == 0 || _domainOf(list[i - 1]) != _domainOf(t))
+                        DropdownMenuItem<String?>(
+                          key: Key('templateWorld_${_domainOf(t)}'),
+                          value: 'world:${_domainOf(t)}',
+                          enabled: false,
+                          child: Text(
+                            domainName(l, _domainOf(t)),
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: tokens.primaryDark,
+                            ),
+                          ),
+                        ),
                       DropdownMenuItem<String?>(
                         key: Key('template_${t.taskId}'),
                         value: t.taskId,
@@ -268,6 +282,7 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
+                    ],
                   ],
                   onChanged: (v) => _useTemplate(
                     list.where((t) => t.taskId == v).firstOrNull,
@@ -394,3 +409,6 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
     );
   }
 }
+
+/// World of a task: the first part of its skill (`DLS.HYG`).
+String _domainOf(OffscreenTaskTemplate t) => t.primarySkill.split('.').first;

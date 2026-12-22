@@ -11,6 +11,7 @@ import '../scope.dart';
 import '../tools/specialist_support.dart';
 import '../widgets/common.dart';
 import '../widgets/labels.dart';
+import '../widgets/parent_said.dart';
 
 /// W07 – progress and results (BK-072; FR-MON-02 – FR-MON-05, FR-RA-03 –
 /// FR-RA-07, FR-RA-09, FR-RP-01, FR-RP-05).
@@ -759,6 +760,7 @@ class _AdherenceCard extends StatelessWidget {
                         ),
                     ],
                   ),
+                  if (a.feedback.isNotEmpty) ParentSaid(adherence: a),
                   const SizedBox(height: BinaaSpacing.sm),
                 ],
               ],
