@@ -306,7 +306,7 @@ mixin _SupabaseResults on _SupabaseSpecialist {
           id: e.key,
           activityId: id,
           activityVersion: version,
-          title: lib['$id@$version']?.title ?? BiText(ar: id, en: id),
+          title: lib['$id@$version']?.title ?? const BiText(),
           context: PlayContext.fromWire(e.value.first['context']),
           freePractice: e.value.first['is_free_practice'] as bool? ?? false,
           startedAt:

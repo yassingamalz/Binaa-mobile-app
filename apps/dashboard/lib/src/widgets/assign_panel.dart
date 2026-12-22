@@ -1,6 +1,7 @@
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/backend.dart';
@@ -271,14 +272,14 @@ class _AssignPanelState extends State<AssignPanel> {
             children: [
               Expanded(
                 child: Text(
-                  activityTitle(context, a.title, a.activityId),
+                  activityTitle(context, a.title, engineId: a.engineId),
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: tokens.ink,
                     fontWeight: BinaaFonts.bold,
                   ),
                 ),
               ),
-              CodeChip('${a.activityId} v${a.version}', tone: ChipTone.neutral),
+              StatusChip(l.dashVersionTitle('${a.version}')),
             ],
           ),
           if (localeMissing)
@@ -299,15 +300,13 @@ class _AssignPanelState extends State<AssignPanel> {
             decoration: InputDecoration(labelText: l.dashAssignGoal),
             items: [
               DropdownMenuItem<String?>(
-                child: Text(l.dashSkillOnly(a.primarySkill)),
+                child: Text(l.dashSkillOnly(skillName(l, a.primarySkill))),
               ),
               for (final g in goals)
                 DropdownMenuItem<String?>(
                   value: g.id,
                   child: Text(
-                    g.clinicalText.isEmpty
-                        ? g.skillId
-                        : '${g.skillId} – ${g.clinicalText}',
+                    goalLabel(l, g.skillId, g.clinicalText),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -342,7 +341,7 @@ class _AssignPanelState extends State<AssignPanel> {
                     : null,
               ),
               Text(
-                l.dashPerWeek('$_frequency'),
+                l.dashPerWeek(_frequency),
                 key: const Key('assignFrequency'),
               ),
               IconButton(
@@ -383,7 +382,7 @@ class _AssignPanelState extends State<AssignPanel> {
                   initialValue: _difficulty,
                   items: [
                     for (final d in difficultyLabels)
-                      DropdownMenuItem(value: d, child: Text(d)),
+                      DropdownMenuItem(value: d, child: Text(levelName(l, d))),
                   ],
                   onChanged: (v) =>
                       setState(() => _difficulty = v ?? _difficulty),

@@ -453,7 +453,7 @@ mixin _DemoResults on _DemoSpecialist {
             activityVersion: s.activityVersion,
             title:
                 _version(s.activityId, s.activityVersion)?.title ??
-                BiText(ar: s.activityId, en: s.activityId),
+                const BiText(),
             context: s.context,
             startedAt: s.startedAt,
             completed: s.completed,

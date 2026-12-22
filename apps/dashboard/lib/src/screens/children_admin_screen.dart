@@ -662,16 +662,19 @@ class _ConsentRow extends StatelessWidget {
           StatusChip(label, tone: tone),
           const SizedBox(width: BinaaSpacing.sm),
           if (entry.recordedAt != null)
-            Text(
-              [
-                l.dashConsentDetail(
-                  entry.version ?? '',
-                  formatDay(context, entry.recordedAt!),
-                ),
-                if (entry.onPaper) l.dashConsentOnPaper,
-              ].join(' · '),
-              style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(color: tokens.inkMuted),
+            Flexible(
+              flex: 3,
+              child: Text(
+                [
+                  l.dashConsentDetail(
+                    entry.version ?? '',
+                    formatDay(context, entry.recordedAt!),
+                  ),
+                  if (entry.onPaper) l.dashConsentOnPaper,
+                ].join(' · '),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: tokens.inkMuted),
+              ),
             ),
         ],
       ),

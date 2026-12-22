@@ -1,6 +1,7 @@
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/backend.dart';
@@ -263,7 +264,7 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
                         key: Key('template_${t.taskId}'),
                         value: t.taskId,
                         child: Text(
-                          '${t.title.of(lang)} · ${t.primarySkill}',
+                          '${t.title.of(lang)} · ${skillName(l, t.primarySkill)}',
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -296,16 +297,14 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
                 child: Text(
                   _skillId == null
                       ? l.dashOffscreenNoGoal
-                      : l.dashSkillOnly(_skillId!),
+                      : l.dashSkillOnly(skillName(l, _skillId!)),
                 ),
               ),
               for (final g in goals)
                 DropdownMenuItem<String?>(
                   value: g.id,
                   child: Text(
-                    g.clinicalText.isEmpty
-                        ? g.skillId
-                        : '${g.skillId} – ${g.clinicalText}',
+                    goalLabel(l, g.skillId, g.clinicalText),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -325,7 +324,7 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
                     : null,
               ),
               Text(
-                l.dashPerWeek('$_frequency'),
+                l.dashPerWeek(_frequency),
                 key: const Key('offscreenFrequency'),
               ),
               IconButton(

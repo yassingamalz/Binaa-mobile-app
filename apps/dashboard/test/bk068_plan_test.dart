@@ -72,7 +72,11 @@ void main() {
     expect(sessions.controller!.text, isEmpty);
     expect(find.byKey(const Key('goalIncomplete')), findsOneWidget);
 
-    await _pickDropdown(tester, const Key('goalSkill'), 'LNG.VOC');
+    await _pickDropdown(
+      tester,
+      const Key('goalSkill'),
+      'Vocabulary development',
+    );
     await tester.enterText(find.byKey(const Key('goalLevel')), 'D2');
     await tester.enterText(
       find.byKey(const Key('goalClinical')),
@@ -130,7 +134,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('addGoal')));
     await tester.pumpAndSettle();
-    await _pickDropdown(tester, const Key('goalSkill'), 'SOC.EMR');
+    await _pickDropdown(tester, const Key('goalSkill'), 'Emotion recognition');
     await tester.tap(find.byKey(const Key('criteriaNotSet')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('goalSave')));

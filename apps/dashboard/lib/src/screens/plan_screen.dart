@@ -1,6 +1,7 @@
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -493,7 +494,7 @@ class _GoalsCard extends StatelessWidget {
                                   spacing: BinaaSpacing.sm,
                                   runSpacing: BinaaSpacing.xxs,
                                   children: [
-                                    CodeChip(goals[i].skillId),
+                                    SkillChip(goals[i].skillId),
                                     StatusChip(
                                       goalStatusLabel(l, goals[i].status),
                                       tone:
@@ -506,7 +507,7 @@ class _GoalsCard extends StatelessWidget {
                                     if (goals[i].targetLevel != null)
                                       StatusChip(
                                         l.dashTargetLevelValue(
-                                          goals[i].targetLevel!,
+                                          levelName(l, goals[i].targetLevel!),
                                         ),
                                       ),
                                   ],
@@ -618,7 +619,11 @@ class GoalDialog extends StatefulWidget {
 
 class _GoalDialogState extends State<GoalDialog> {
   late String? _skill = widget.initial?.skillId;
-  late final _level = TextEditingController(text: widget.initial?.targetLevel);
+  final _level = TextEditingController();
+
+  /// The stored level (`D2`) is shown as "Level 2" and kept when the field
+  /// does not change.
+  String? _levelShown;
   late final _clinical = TextEditingController(
     text: widget.initial?.clinicalText,
   );
@@ -637,6 +642,21 @@ class _GoalDialogState extends State<GoalDialog> {
     text: widget.initial?.criteria?.sessions.toString(),
   );
   late Set<PlayContext> _contexts = {...?widget.initial?.criteria?.contexts};
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final stored = widget.initial?.targetLevel;
+    if (_levelShown != null || stored == null) return;
+    _levelShown = levelName(AppLocalizations.of(context), stored);
+    _level.text = _levelShown!;
+  }
+
+  String? get _targetLevel {
+    final text = _level.text.trim();
+    if (text == _levelShown) return widget.initial?.targetLevel;
+    return text.isEmpty ? null : text;
+  }
 
   @override
   void dispose() {
@@ -668,7 +688,7 @@ class _GoalDialogState extends State<GoalDialog> {
     return GoalDraft(
       id: widget.initial?.id,
       skillId: skill,
-      targetLevel: _level.text.trim().isEmpty ? null : _level.text.trim(),
+      targetLevel: _targetLevel,
       clinicalText: _clinical.text.trim(),
       parentText: BiText(ar: _parentAr.text, en: _parentEn.text).trimmed(),
       criteria: criteria,
@@ -701,11 +721,8 @@ class _GoalDialogState extends State<GoalDialog> {
                 initialValue: _skill,
                 decoration: InputDecoration(labelText: l.dashEntrySkill),
                 items: [
-                  for (final s in widget.skills)
-                    DropdownMenuItem(
-                      value: s,
-                      child: Text(s, textDirection: TextDirection.ltr),
-                    ),
+                  for (final s in skillsByName(l, widget.skills))
+                    DropdownMenuItem(value: s, child: Text(skillName(l, s))),
                 ],
                 onChanged: (v) => setState(() => _skill = v),
               ),
@@ -1080,7 +1097,7 @@ class _AssignmentsCard extends StatelessWidget {
                                     activityTitle(
                                       context,
                                       a.title,
-                                      a.activityId,
+                                      engineId: a.engineId,
                                     ),
                                     style: theme.textTheme.titleSmall?.copyWith(
                                       color: tokens.ink,
@@ -1100,9 +1117,10 @@ class _AssignmentsCard extends StatelessWidget {
                                       icon: Icons.directions_run_outlined,
                                     )
                                   else
-                                    CodeChip(
-                                      'v${a.activityVersion}',
-                                      tone: ChipTone.neutral,
+                                    StatusChip(
+                                      l.dashVersionTitle(
+                                        '${a.activityVersion}',
+                                      ),
                                     ),
                                   if (a.newerVersion != null)
                                     StatusChip(
@@ -1116,14 +1134,16 @@ class _AssignmentsCard extends StatelessWidget {
                               Text(
                                 [
                                   placeLabel(l, a.place),
-                                  l.dashPerWeek('${a.frequencyPerWeek}'),
+                                  l.dashPerWeek(a.frequencyPerWeek),
                                   if (a.days.isNotEmpty)
                                     a.days
                                         .map((d) => weekdayLabel(l, d))
                                         .join('، '),
                                   if (!a.isTask)
                                     l.dashDifficultyValue(
-                                      a.difficulty ?? l.dashNotSet,
+                                      a.difficulty == null
+                                          ? l.dashNotSet
+                                          : levelName(l, a.difficulty!),
                                     ),
                                   if (a.difficultyLocked) l.dashLocked,
                                   if (a.difficultyMode ==
@@ -1247,7 +1267,6 @@ class _FreePracticeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BinaaTokens.of(context);
     return SectionCard(
       key: const Key('freePracticeCard'),
       title: l.dashFreePractice,
@@ -1281,7 +1300,7 @@ class _FreePracticeCard extends StatelessWidget {
                 for (final d in _domains)
                   FilterChip(
                     key: Key('fpDomain_$d'),
-                    label: Text(d, textDirection: TextDirection.ltr),
+                    label: Text(domainName(l, d)),
                     selected: value.domains.contains(d),
                     onSelected: readOnly
                         ? null
@@ -1297,14 +1316,6 @@ class _FreePracticeCard extends StatelessWidget {
                   ),
               ],
             ),
-          Padding(
-            padding: const EdgeInsets.only(top: BinaaSpacing.xs),
-            child: Text(
-              l.dashPendingDecision('D27'),
-              style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(color: tokens.inkMuted),
-            ),
-          ),
         ],
       ),
     );
@@ -1360,9 +1371,11 @@ class _VersionsCard extends StatelessWidget {
                     for (final g in s.goals)
                       ListTile(
                         dense: true,
-                        leading: CodeChip(g.skillId),
+                        leading: SkillChip(g.skillId),
                         title: Text(
-                          g.clinicalText.isEmpty ? g.skillId : g.clinicalText,
+                          g.clinicalText.isEmpty
+                              ? skillName(l, g.skillId)
+                              : g.clinicalText,
                         ),
                         subtitle: Text(goalStatusLabel(l, g.status)),
                       ),

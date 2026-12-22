@@ -311,10 +311,17 @@ class StatusChip extends StatelessWidget {
           Flexible(
             child: Text(
               label,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
+              // Green, orange and grey on their tint miss 4.5:1 (docs/10):
+              // the icon and border carry the colour, the words are ink.
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: tone == ChipTone.attention ? tokens.ink : color,
+                color: switch (tone) {
+                  ChipTone.attention ||
+                  ChipTone.positive ||
+                  ChipTone.neutral => tokens.ink,
+                  _ => color,
+                },
                 fontWeight: BinaaFonts.semiBold,
               ),
             ),

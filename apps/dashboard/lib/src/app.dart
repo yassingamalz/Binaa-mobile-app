@@ -115,7 +115,7 @@ class _DashboardAppState extends State<DashboardApp> {
               onGenerateTitle: (context) =>
                   AppLocalizations.of(context).dashAppTitle,
               debugShowCheckedModeBanner: false,
-              theme: BinaaTheme.light(),
+              theme: dashboardTheme(),
               locale: locale,
               supportedLocales: binaaSupportedLocales,
               localizationsDelegates: binaaLocalizationsDelegates,
@@ -126,4 +126,19 @@ class _DashboardAppState extends State<DashboardApp> {
       ),
     );
   }
+}
+
+/// The light theme with the smallest text sizes raised for long reading at
+/// a desk (docs/10: adult text at least 14, labels at least 12).
+ThemeData dashboardTheme() {
+  final base = BinaaTheme.light();
+  final text = base.textTheme;
+  return base.copyWith(
+    textTheme: text.copyWith(
+      bodySmall: text.bodySmall?.copyWith(fontSize: BinaaTypeScale.bodyMedium),
+      labelSmall: text.labelSmall?.copyWith(
+        fontSize: BinaaTypeScale.labelMedium,
+      ),
+    ),
+  );
 }
