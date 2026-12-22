@@ -146,6 +146,10 @@ class SupabaseParentRepository implements ParentRepository {
 
 /// A store for the last overview of each child (JSON text).
 abstract interface class ParentCacheStore {
+  /// How often [clear] ran: an answer asked for before a sign-out is not
+  /// stored after it (FR-ID-10).
+  int get clears;
+
   Future<String?> read(String key);
   Future<void> write(String key, String value);
   Future<void> clear();
@@ -156,21 +160,30 @@ class MemoryParentCacheStore implements ParentCacheStore {
   final Map<String, String> values = {};
 
   @override
+  int clears = 0;
+
+  @override
   Future<String?> read(String key) async => values[key];
 
   @override
   Future<void> write(String key, String value) async => values[key] = value;
 
   @override
-  Future<void> clear() async => values.clear();
+  Future<void> clear() async {
+    clears++;
+    values.clear();
+  }
 }
 
 /// The platform's secure storage: child data stays encrypted at rest
 /// (NFR-PRIV); removed at sign-out with the other child data.
 class SecureParentCacheStore implements ParentCacheStore {
-  const SecureParentCacheStore(this._storage);
+  SecureParentCacheStore(this._storage);
 
   final FlutterSecureStorage _storage;
+
+  @override
+  int clears = 0;
 
   static const String prefix = 'binaa.parent.overview.v1.';
 
@@ -194,6 +207,7 @@ class SecureParentCacheStore implements ParentCacheStore {
 
   @override
   Future<void> clear() async {
+    clears++;
     try {
       final all = await _storage.readAll();
       for (final key in all.keys) {
@@ -222,15 +236,19 @@ class CachedParentRepository implements ParentRepository {
     required DateTime from,
     required DateTime to,
   }) async {
+    final clears = store.clears;
     try {
       final fresh = await inner.overview(childRef, from: from, to: to);
-      await store.write(
-        _key(childRef, from),
-        jsonEncode({
-          'fetchedAt': fresh.fetchedAt.toUtc().toIso8601String(),
-          'overview': fresh.toJson(),
-        }),
-      );
+      // Signed out while the answer was on its way: do not keep it.
+      if (store.clears == clears) {
+        await store.write(
+          _key(childRef, from),
+          jsonEncode({
+            'fetchedAt': fresh.fetchedAt.toUtc().toIso8601String(),
+            'overview': fresh.toJson(),
+          }),
+        );
+      }
       return fresh;
     } on ParentDataException catch (e) {
       if (e.failure == ParentDataFailure.notAllowed) rethrow;

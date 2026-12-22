@@ -188,9 +188,7 @@ class _WaveBuilder {
   final bool front;
 
   /// Mode tokens. Waves are painted in standard mode only
-  /// ([BinaaTokens.decorativeWaves]); the light brand tints and the lilac
-  /// wash have no mode token yet and come from the design-system brand
-  /// constants (standard values).
+  /// ([BinaaTokens.decorativeWaves]).
   final BinaaTokens tokens;
   final List<SceneWaveShape> shapes = [];
 
@@ -203,19 +201,19 @@ class _WaveBuilder {
   LinearGradient get _purpleMagenta => LinearGradient(
     begin: Alignment.bottomLeft,
     end: Alignment.topRight,
-    colors: [tokens.primaryDark, BinaaColors.primaryLight],
+    colors: [tokens.primaryDark, tokens.primaryLight],
   );
 
   LinearGradient get _orange => LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: [BinaaColors.tertiaryLight, tokens.tertiary],
+    colors: [tokens.tertiaryLight, tokens.tertiary],
   );
 
   LinearGradient get _orangeSoft => LinearGradient(
     begin: Alignment.bottomLeft,
     end: Alignment.topRight,
-    colors: [tokens.tertiary, BinaaColors.tertiaryLight],
+    colors: [tokens.tertiary, tokens.tertiaryLight],
   );
 
   void _fill(Path path, Gradient gradient, [double? alpha]) =>
@@ -242,7 +240,7 @@ class _WaveBuilder {
         ..quadraticBezierTo(w * 0.32, h * 0.20, w * 0.52, h * 0.12)
         ..quadraticBezierTo(w * 0.62, h * 0.08, w * 0.70, 0)
         ..close(),
-      BinaaGradients.waveLilac,
+      tokens.waveLilac,
     );
     // Bottom left: lilac band and purple wave.
     _fill(

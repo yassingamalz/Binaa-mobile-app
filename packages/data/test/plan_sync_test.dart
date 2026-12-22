@@ -216,6 +216,16 @@ void main() {
     );
   });
 
+  test('dropRunningWrites: earlier calls no longer write, later ones do '
+      '(sign-out)', () async {
+    final before = sync.refresh(planChild);
+    sync.dropRunningWrites();
+    expect((await before).snapshot, isNull);
+    expect(await sync.cached(planChild), isNull);
+    await sync.refresh(planChild);
+    expect(await sync.cached(planChild), planSnapshot());
+  });
+
   test('an unreadable cache entry is treated as missing', () async {
     await LocalCache(db).write(ChildPlanStore.planKey(planChild), 'not json');
     expect(await sync.cached(planChild), isNull);

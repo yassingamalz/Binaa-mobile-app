@@ -122,7 +122,7 @@ select tests.is((select policy_late from public.result_events where event_id = '
   'free practice while off is flagged policy_late (D27)');
 select tests.is((select (engine_id, primary_skill_id, secondary_skill_ids)::text from public.result_events
                  where event_id = '00000000-0000-4000-6000-000000000002'),
-  ('ENG.MEMORY_CARDS', 'COG.MEM', array['COG.ATT'])::text, 'engine and skills come from the activity version, not the device');
+  ('ENG.MEMORY_CARDS', 'COG.MEM', array['ATT.VIS'])::text, 'engine and skills come from the activity version, not the device');
 select tests.is((select count(*) from public.trial_facts), 4::bigint, 'trial_facts filled for every trial_result');
 select tests.is((select (outcome, response_ms_first, independent)::text from public.trial_facts
                  where event_id = '00000000-0000-4000-6000-000000000002'), ('correct', 900, true)::text, 'trial facts typed from payload');

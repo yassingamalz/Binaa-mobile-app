@@ -39,9 +39,11 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
     required this.primary,
     required this.onPrimary,
     required this.primaryDark,
+    required this.primaryLight,
     required this.secondary,
     required this.secondaryDeep,
     required this.tertiary,
+    required this.tertiaryLight,
     required this.onTertiary,
     required this.surface,
     required this.surfaceCard,
@@ -65,6 +67,10 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
     required this.cardShadow,
     required this.buttonShadow,
     required this.primaryButtonGradient,
+    required this.wavePurple,
+    required this.waveOrange,
+    required this.waveLilac,
+    required this.paintedSky,
     required this.decorativeWaves,
     required this.idleAnimations,
     required this.celebrationEffects,
@@ -79,9 +85,11 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
     primary: BinaaColors.primary,
     onPrimary: BinaaColors.white,
     primaryDark: BinaaColors.primaryDark,
+    primaryLight: BinaaColors.primaryLight,
     secondary: BinaaColors.secondary,
     secondaryDeep: BinaaColors.secondaryDeep,
     tertiary: BinaaColors.tertiary,
+    tertiaryLight: BinaaColors.tertiaryLight,
     onTertiary: BinaaColors.ink,
     surface: BinaaColors.surfaceBlush,
     surfaceCard: BinaaColors.white,
@@ -105,6 +113,10 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
     cardShadow: BinaaShadows.soft,
     buttonShadow: BinaaShadows.button,
     primaryButtonGradient: BinaaGradients.primaryButton,
+    wavePurple: BinaaGradients.wavePurple,
+    waveOrange: BinaaGradients.waveOrange,
+    waveLilac: BinaaGradients.waveLilac,
+    paintedSky: BinaaGradients.paintedSky,
     decorativeWaves: true,
     idleAnimations: true,
     celebrationEffects: true,
@@ -120,9 +132,11 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
     primary: Color(0xFF6D3A7E),
     onPrimary: Color(0xFFFFFFFF),
     primaryDark: Color(0xFF57305F),
+    primaryLight: Color(0xFF85559A),
     secondary: Color(0xFFB8689A),
     secondaryDeep: Color(0xFFA04A7C),
     tertiary: Color(0xFFD9A35B),
+    tertiaryLight: Color(0xFFEBCFA4),
     onTertiary: Color(0xFF3B2A45),
     surface: Color(0xFFF8F5F3),
     surfaceCard: Color(0xFFFFFFFF),
@@ -146,6 +160,10 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
     cardShadow: BinaaShadows.none,
     buttonShadow: BinaaShadows.none,
     primaryButtonGradient: null,
+    wavePurple: _flatWarm,
+    waveOrange: _flatWarm,
+    waveLilac: _flatWarm,
+    paintedSky: _flatWhite,
     decorativeWaves: false,
     idleAnimations: false,
     celebrationEffects: false,
@@ -161,9 +179,11 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
     primary: Color(0xFF4A0060),
     onPrimary: Color(0xFFFFFFFF),
     primaryDark: Color(0xFF2E003C),
+    primaryLight: Color(0xFF6A0088),
     secondary: Color(0xFF8A0052),
     secondaryDeep: Color(0xFF8A0052),
     tertiary: Color(0xFF7A3E00),
+    tertiaryLight: Color(0xFF7A3E00),
     onTertiary: Color(0xFFFFFFFF),
     surface: Color(0xFFFFFFFF),
     surfaceCard: Color(0xFFFFFFFF),
@@ -187,11 +207,25 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
     cardShadow: BinaaShadows.none,
     buttonShadow: BinaaShadows.none,
     primaryButtonGradient: null,
+    wavePurple: _flatWhite,
+    waveOrange: _flatWhite,
+    waveLilac: _flatWhite,
+    paintedSky: _flatWhite,
     decorativeWaves: false,
     idleAnimations: true,
     celebrationEffects: true,
     durationShort: BinaaMotion.short,
     durationMedium: BinaaMotion.medium,
+  );
+
+  /// The flat "gradients" of the two calm modes: one colour, the same as
+  /// what is behind them (waves: the background, sky: the card), so a wave
+  /// or sky painted in these modes adds nothing to the picture.
+  static const LinearGradient _flatWarm = LinearGradient(
+    colors: [Color(0xFFF8F5F3), Color(0xFFF8F5F3)],
+  );
+  static const LinearGradient _flatWhite = LinearGradient(
+    colors: [Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
   );
 
   /// Token set of one [mode].
@@ -236,6 +270,9 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
   /// Headlines and pressed states.
   final Color primaryDark;
 
+  /// Bright purple highlight (decoration, gradients).
+  final Color primaryLight;
+
   /// Magenta for decoration and large shapes.
   final Color secondary;
 
@@ -244,6 +281,9 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
 
   /// Orange accent (icons, decoration).
   final Color tertiary;
+
+  /// Light orange highlight (decorative waves).
+  final Color tertiaryLight;
 
   /// Text and icons on [tertiary].
   final Color onTertiary;
@@ -297,6 +337,17 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
   /// Gradient of the primary button; `null` means a flat [primary] fill.
   final Gradient? primaryButtonGradient;
 
+  /// Decorative waves: main purple, orange, and the faint lilac wash behind
+  /// content. Painted only when [decorativeWaves] is on; in the other modes
+  /// they are flat in the background colour.
+  final LinearGradient wavePurple;
+  final LinearGradient waveOrange;
+  final LinearGradient waveLilac;
+
+  /// Painted sky behind a card picture; flat in the card colour in
+  /// low-stimulation and high-contrast mode.
+  final LinearGradient paintedSky;
+
   /// Whether the decorative waves are painted (`BinaaWaveBackground`).
   final bool decorativeWaves;
 
@@ -345,9 +396,11 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
     Color? primary,
     Color? onPrimary,
     Color? primaryDark,
+    Color? primaryLight,
     Color? secondary,
     Color? secondaryDeep,
     Color? tertiary,
+    Color? tertiaryLight,
     Color? onTertiary,
     Color? surface,
     Color? surfaceCard,
@@ -372,6 +425,10 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
     List<BoxShadow>? buttonShadow,
     Gradient? primaryButtonGradient,
     bool clearPrimaryButtonGradient = false,
+    LinearGradient? wavePurple,
+    LinearGradient? waveOrange,
+    LinearGradient? waveLilac,
+    LinearGradient? paintedSky,
     bool? decorativeWaves,
     bool? idleAnimations,
     bool? celebrationEffects,
@@ -383,9 +440,11 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
       primary: primary ?? this.primary,
       onPrimary: onPrimary ?? this.onPrimary,
       primaryDark: primaryDark ?? this.primaryDark,
+      primaryLight: primaryLight ?? this.primaryLight,
       secondary: secondary ?? this.secondary,
       secondaryDeep: secondaryDeep ?? this.secondaryDeep,
       tertiary: tertiary ?? this.tertiary,
+      tertiaryLight: tertiaryLight ?? this.tertiaryLight,
       onTertiary: onTertiary ?? this.onTertiary,
       surface: surface ?? this.surface,
       surfaceCard: surfaceCard ?? this.surfaceCard,
@@ -411,6 +470,10 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
       primaryButtonGradient: clearPrimaryButtonGradient
           ? null
           : primaryButtonGradient ?? this.primaryButtonGradient,
+      wavePurple: wavePurple ?? this.wavePurple,
+      waveOrange: waveOrange ?? this.waveOrange,
+      waveLilac: waveLilac ?? this.waveLilac,
+      paintedSky: paintedSky ?? this.paintedSky,
       decorativeWaves: decorativeWaves ?? this.decorativeWaves,
       idleAnimations: idleAnimations ?? this.idleAnimations,
       celebrationEffects: celebrationEffects ?? this.celebrationEffects,
@@ -429,9 +492,11 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
       primary: c(primary, other.primary),
       onPrimary: c(onPrimary, other.onPrimary),
       primaryDark: c(primaryDark, other.primaryDark),
+      primaryLight: c(primaryLight, other.primaryLight),
       secondary: c(secondary, other.secondary),
       secondaryDeep: c(secondaryDeep, other.secondaryDeep),
       tertiary: c(tertiary, other.tertiary),
+      tertiaryLight: c(tertiaryLight, other.tertiaryLight),
       onTertiary: c(onTertiary, other.onTertiary),
       surface: c(surface, other.surface),
       surfaceCard: c(surfaceCard, other.surfaceCard),
@@ -455,6 +520,10 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
       cardShadow: step.cardShadow,
       buttonShadow: step.buttonShadow,
       primaryButtonGradient: step.primaryButtonGradient,
+      wavePurple: step.wavePurple,
+      waveOrange: step.waveOrange,
+      waveLilac: step.waveLilac,
+      paintedSky: step.paintedSky,
       decorativeWaves: step.decorativeWaves,
       idleAnimations: step.idleAnimations,
       celebrationEffects: step.celebrationEffects,

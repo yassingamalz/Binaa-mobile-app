@@ -12,11 +12,21 @@ import 'session.dart';
 import 'sign_in_screen.dart';
 
 /// A04 for an admin-only account (BK-040, FR-ID-05): "use the web
-/// dashboard" and sign out. Never reaches P, S or C routes.
+/// dashboard" and sign out. Never reaches P, S or C routes. A person with
+/// other roles too opens it from the Admin card of the picker (FR-ID-04):
+/// with [onBack] instead of sign out; it gives no further access.
 class AdminOnlyScreen extends StatelessWidget {
-  const AdminOnlyScreen({super.key, required this.onSignOut});
+  const AdminOnlyScreen({super.key, required VoidCallback this.onSignOut})
+    : onBack = null;
 
-  final VoidCallback onSignOut;
+  /// Opened from the Admin card of the picker.
+  const AdminOnlyScreen.fromPicker({
+    super.key,
+    required VoidCallback this.onBack,
+  }) : onSignOut = null;
+
+  final VoidCallback? onSignOut;
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -25,17 +35,20 @@ class AdminOnlyScreen extends StatelessWidget {
     return AdultPage(
       key: const Key('adminOnlyScreen'),
       title: l10n.adminOnlyTitle,
-      subtitle: l10n.adminOnlyBody,
+      subtitle: onBack == null ? l10n.adminOnlyBody : l10n.adminAreaBody,
+      onBack: onBack,
       children: [
         Icon(Icons.computer_rounded, size: 64, color: tokens.primary),
-        const SizedBox(height: BinaaSpacing.xl),
-        SecondaryButton(
-          key: const Key('signOutButton'),
-          label: l10n.signOutAction,
-          icon: Icons.logout_rounded,
-          centerLabel: true,
-          onPressed: onSignOut,
-        ),
+        if (onSignOut case final signOut?) ...[
+          const SizedBox(height: BinaaSpacing.xl),
+          SecondaryButton(
+            key: const Key('signOutButton'),
+            label: l10n.signOutAction,
+            icon: Icons.logout_rounded,
+            centerLabel: true,
+            onPressed: signOut,
+          ),
+        ],
       ],
     );
   }

@@ -120,16 +120,6 @@ void main() {
   });
 
   group('design tokens in app code (CLAUDE.md section 10)', () {
-    // Standard-mode-only decorations that use design-system brand values
-    // without a mode token yet (reported as missing tokens, BK-039).
-    const allowed = {
-      'scene_waves.dart': {
-        'BinaaColors.primaryLight',
-        'BinaaColors.tertiaryLight',
-        'BinaaGradients.waveLilac',
-      },
-      'painted_decor.dart': {'BinaaGradients.paintedSky'},
-    };
     final forbidden = [
       RegExp(r'Color\(0x'),
       RegExp(r'Color\.from(ARGB|RGBO)'),
@@ -147,7 +137,6 @@ void main() {
           .where((f) => f.path.endsWith('.dart'));
       final problems = <String>[];
       for (final file in files) {
-        final name = file.uri.pathSegments.last;
         final lines = file.readAsLinesSync();
         for (var i = 0; i < lines.length; i++) {
           final line = lines[i];
@@ -158,9 +147,7 @@ void main() {
             }
           }
           for (final match in staticTokens.allMatches(line)) {
-            if (!(allowed[name]?.contains(match[0]) ?? false)) {
-              problems.add('${file.path}:${i + 1}: ${match[0]}');
-            }
+            problems.add('${file.path}:${i + 1}: ${match[0]}');
           }
         }
       }

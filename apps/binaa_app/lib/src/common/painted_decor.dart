@@ -115,18 +115,14 @@ class PaintedSky extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = BinaaTokens.of(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return IgnorePointer(
       child: ExcludeSemantics(
         child: DecoratedBox(
-          // Standard mode only (the card is flat in the other modes); the
-          // sky has no mode token yet.
-          decoration: const BoxDecoration(gradient: BinaaGradients.paintedSky),
+          decoration: BoxDecoration(gradient: tokens.paintedSky),
           child: CustomPaint(
-            painter: _CloudsPainter(
-              mirror: rtl,
-              color: BinaaTokens.of(context).surfaceCard,
-            ),
+            painter: _CloudsPainter(mirror: rtl, color: tokens.surfaceCard),
             size: Size.infinite,
           ),
         ),

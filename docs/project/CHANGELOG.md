@@ -1,5 +1,26 @@
 # Changelog
 
+## BK-040, BK-044, BK-050: admin card, "Send now" at sign-out, complete purge (2026-12-22, PR from binaa/bk-040-044-050-account)
+- BK-040: people with several roles including admin see an "Admin" card in the picker. It explains that administration is done in the web dashboard and gives no further access. Specialist + admin accounts now start at the picker (FR-ID-04).
+- BK-044: the sign-out dialog has "Send now" for unsent results, with progress and a clear outcome (all sent, N still waiting, refused, not possible). The warning stays until everything is sent; signing out stays possible.
+- BK-050: sign-out also clears the saved parent overviews and the child data held in memory; server answers that arrive after sign-out are no longer stored.
+- Known limits: the warning counts results only, not comfort or avatar edits made offline; with an expired session "Send now" cannot send; the Admin card has an icon, no illustration.
+
+## Specialist review list, ready for D6 (2026-12-22, PR from binaa/d6-review-list)
+- `docs/review/specialist-review-list.md`, generated from `content/` by `tool/content/review_list.py`: 36 activities, 8 off-screen tasks and 9 parent guidance pages with empty decision fields.
+- `docs/review/README.md`: review steps, the open clinical questions with today's placeholders, and 10 mismatches found (for example a girl's picture with a question about a male friend in ACT-SOCIAL_CHOICE-0001). Nothing was corrected and no approval status changed.
+- A test fails when the list is out of date: run the script after any change in `content/`, docs/03 skill names or docs/04 engine names.
+
+## BK-097: design tokens of the child screens (2026-12-22, PR from binaa/bk-097-tokens)
+- Light brand tints, wave and painted-sky gradients are mode tokens (standard, low-stimulation, high-contrast). The D61 scale, a child type scale and child layout metrics moved into the design system; the main child screens use them.
+- The colour audit has no exceptions left. No visible change: 478 goldens identical before and after.
+- Still local: sizes in `lib/src/features/child` and `lib/src/play`, and the screens fitted to their reference pictures. Several decoration widgets have no users since BK-099 (kept, not deleted).
+
+## BK-120: taxonomy and engines in the database, content upload (2026-12-22, PR from binaa/bk-120-taxonomy-upload)
+- The database gets all 9 domains, 64 skills and 28 engines with their eligible skills from a generated migration (`tool/content/taxonomy_sync.py`); tests keep it in step with docs/03 and the validator. The three gap engines stay `planned` until D6.
+- `import_content_bundle` refuses a primary skill that the engine does not accept.
+- `tool/content/upload.py` and the manual workflow "Content upload" send bundle files to `content-media` and import them. Tested against a fake server only; no Supabase project yet.
+
 ## BK-112: code names and application ID are now «binaa» (2026-12-22, PR from binaa/bk-112-rename-binaa)
 - `apps/benaa_app` → `apps/binaa_app`; packages, libraries, classes, build defines and storage keys `benaa` / `Benaa` / `BENAA` → `binaa` / `Binaa` / `BINAA`. Android applicationId, namespace and iOS bundle ID: `com.binaacenter.mobile` (D21).
 - English texts that still said "Benaa" (sign-in, settings, parent area, dashboard) now say "Binaa" (D60).

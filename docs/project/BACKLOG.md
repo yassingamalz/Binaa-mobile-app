@@ -450,7 +450,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E02 – Identity, access and consent
 
 ### BK-040 – Sign-in by invitation and role-based profile picker
-- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); invitation links `binaa://invite` and acceptance with the dashboard token in the connections PR (2026-12-22); open: admin role card in mixed-role accounts
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); invitation links `binaa://invite` and acceptance with the dashboard token in PR #22, admin card for people with several roles in the PR from binaa/bk-040-044-050-account (2026-12-22)
 - Visual: yes
 - Labels: phase:2, type:feature, area:child, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian or specialist invited by the center, I want to sign in and see only my own roles and linked children, so that I reach the right area without choosing a role I do not have.
@@ -495,7 +495,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-040, BK-036, D11, D40, D42
 
 ### BK-044 – Settings, language and sign-out data purge
-- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); open: "send now" button in the sign-out dialog
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); "Send now" in the sign-out dialog in the PR from binaa/bk-040-044-050-account (2026-12-22)
 - Visual: yes
 - Labels: phase:2, type:feature, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian or specialist, I want to change language and app settings and to sign out safely, so that the app fits me and no child data stays on a device I leave.
@@ -566,7 +566,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E04 – Offline cache and sync
 
 ### BK-050 – Encrypted local cache, outbox and sync worker
-- Phase: P2 · Batch: 2026-12-14 engines · Status: Awaiting visual approval (final test) – remote side PR #8, server pull of the plan and comfort settings PR #15 (2026-12-21); real backend after D7; sign-out does not yet clear the cached plan, progress and avatar
+- Phase: P2 · Batch: 2026-12-14 engines · Status: Awaiting visual approval (final test) – remote side PR #8, server pull of the plan and comfort settings PR #15 (2026-12-21); real backend after D7; sign-out clears every copy of child data, also answers still on their way (2026-12-22)
 - Visual: no
 - Labels: phase:2, type:feature, area:backend, scope:mvp
 - Story: As a child playing at home without internet, I want my assigned activities to work offline and my results to reach the center later, so that home practice is never lost.
@@ -1102,16 +1102,16 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-095
 
 ### BK-097 – Missing design-system tokens for the child screens
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Done – no visible change (2026-12-22, PR from binaa/bk-097-tokens); open: `lib/src/features/child` and `lib/src/play` keep their own sizes
 - Visual: yes
 - Labels: phase:2, type:feature, area:design
 - Story: As the developer, I want all colours, gradients and child type sizes as mode-aware tokens, so that no screen needs per-screen numbers or exceptions in the colour audit.
 - Origin: BK-039 report (Batch 07).
 - Acceptance criteria:
-  - [ ] `primaryLight`, `tertiaryLight` in BenaaTokens; wave and painted-sky gradients as mode tokens (low-stimulation / high-contrast variants)
+  - [x] `primaryLight`, `tertiaryLight` in BenaaTokens; wave and painted-sky gradients as mode tokens (low-stimulation / high-contrast variants)
   - [ ] Child type scale and layout metrics as tokens; app per-screen metrics replaced
-  - [ ] The 4 allowed exceptions in the BK-039 audit test removed
-  - [ ] Goldens updated
+  - [x] The 4 allowed exceptions in the BK-039 audit test removed
+  - [x] Goldens: no update needed, 478 images identical before and after
 - Depends on: BK-019, BK-039
 
 ### BK-098 – Full screen (hide system bars) in child mode
@@ -1439,14 +1439,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-056, BK-061, D6, D18
 
 ### BK-120 – Taxonomy and engines in the database; upload of published bundles
-- Phase: P3 · Batch: TBD · Status: To do – unblocked by D7 (2026-12-22: Supabase Free, fictional data); needs the project created by the user
+- Phase: P3 · Batch: TBD · Status: In progress – built and tested in CI without a project (2026-12-22, PR from binaa/bk-120-taxonomy-upload); open: the real upload, which needs the Supabase project, its secrets and an approved activity
 - Visual: no
 - Labels: phase:3, type:feature, area:backend, scope:mvp
 - Story: As the product owner, I want the backend to know every domain, skill and engine of the repository and to store the bundle files, so that an approved activity can be published to the real project.
 - Origin: BK-060 (PR #20, 2026-12-21): the seed has only domains COG and LAN, three skills and two engines, so `import_content_bundle` refuses most repository activities; the bundle files are written by hash but not uploaded.
 - Acceptance criteria:
-  - [ ] Domains and skills from `docs/03-skill-taxonomy.md`, engines and eligible skills from `ENGINES` in `tool/content/validate.py`, in a migration or a sync script, with a test that they match
+  - [x] Domains and skills from `docs/03-skill-taxonomy.md`, engines and eligible skills from `ENGINES` in `tool/content/validate.py`, in a migration or a sync script, with a test that they match
   - [ ] `publish.py` (or a CI job / Edge Function) uploads `storage/global/<sha256>.<ext>` to the `content-media` bucket and calls `import_content_bundle`
-  - [ ] `import_content_bundle` also checks that the engine accepts the primary skill (`engine_skills`)
+  - [x] `import_content_bundle` also checks that the engine accepts the primary skill (`engine_skills`)
 - Depends on: BK-060, D7
 

@@ -56,7 +56,7 @@ select tests.is((select row_version from public.child_accommodations where child
   'row_version increments on update');
 select tests.is((select updated_by from public.child_accommodations where child_id = tests.u('nour')), tests.u('spec_one'),
   'updated_by is set from the session');
-select tests.is(tests.affected($$update public.free_practice_settings set enabled = true, allowed_domains = '{LAN}'
+select tests.is(tests.affected($$update public.free_practice_settings set enabled = true, allowed_domains = '{LNG}'
                                 where child_id = '00000000-0000-4000-b000-000000000001'$$), 1::bigint,
   'specialist switches free practice on (D27)');
 

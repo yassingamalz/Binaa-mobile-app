@@ -13,6 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import 'helpers/devices.dart';
 import 'helpers/pump_app.dart';
 import 'helpers/pump_identity.dart';
+import 'helpers/test_fonts.dart';
 
 final _phone = testDevices.firstWhere((d) => d.id == 'iphone');
 
@@ -34,7 +35,8 @@ Future<void> _invite(
 }
 
 void main() {
-  setUp(() {});
+  // Real fonts: the layout checks on small phones need their widths.
+  setUpAll(loadTestFonts);
 
   group('auth mode per build', () {
     test('no backend and no request: demo flow without accounts', () {
@@ -266,6 +268,116 @@ void main() {
       await settle(tester);
       expect(h.container.read(sessionProvider).signedIn, isFalse);
       expect(find.byKey(const Key('welcomeScreen')), findsOneWidget);
+    });
+
+    for (final (device, orientation) in [
+      ('phone_small', Orientation.portrait),
+      ('iphone', Orientation.portrait),
+      ('ipad11', Orientation.portrait),
+      ('ipad11', Orientation.landscape),
+    ]) {
+      for (final code in ['ar', 'en']) {
+        testWidgets('specialist and admin: picker with an Admin card that only '
+            'explains the web dashboard ($device ${orientation.name} $code)', (
+          tester,
+        ) async {
+          setDevice(
+            tester,
+            testDevices.firstWhere((d) => d.id == device),
+            orientation,
+          );
+          final h = await pumpIdentityApp(tester, locale: Locale(code));
+          await signInAs(tester, 'lead@example.test');
+          expect(find.byKey(const Key('pickerScreen')), findsOneWidget);
+          expect(
+            find.byKey(const Key('pickerCard_specialist')),
+            findsOneWidget,
+          );
+          expect(
+            find.byKey(
+              const Key('pickerCard_skillBuilding'),
+              skipOffstage: false,
+            ),
+            findsNothing,
+          );
+          // The icon keeps clear of the title.
+          expect(
+            tester
+                .getRect(find.byKey(const Key('pickerIcon_admin')))
+                .overlaps(
+                  tester.getRect(
+                    find.byKey(const Key('pickerCardTitle_admin')),
+                  ),
+                ),
+            isFalse,
+          );
+
+          await tester.tap(find.byKey(const Key('pickerCard_admin')));
+          await settle(tester);
+          expect(find.byKey(const Key('adminOnlyScreen')), findsOneWidget);
+          expect(find.byKey(const Key('signOutButton')), findsNothing);
+          expect(h.container.read(sessionProvider).activeChild, isNull);
+          expect(tester.takeException(), isNull);
+
+          await tester.tap(find.byKey(const Key('adultBackButton')));
+          await settle(tester);
+          expect(find.byKey(const Key('pickerScreen')), findsOneWidget);
+        });
+      }
+    }
+
+    testWidgets('the admin role opens no child or parent route', (
+      tester,
+    ) async {
+      setDevice(tester, _phone, Orientation.portrait);
+      final h = await pumpIdentityApp(tester);
+      await signInAs(tester, 'lead@example.test');
+      for (final path in [
+        '/children',
+        '/parent',
+        '/choose',
+        '/child/c-demo-0001/home',
+      ]) {
+        h.container.read(routerProvider).go(path);
+        await settle(tester);
+        expect(location(tester), '/picker', reason: path);
+      }
+    });
+
+    test('Admin card only for accounts with the admin role', () {
+      AuthAccount account(Set<AdultRole> roles) =>
+          AuthAccount(userId: 'u', displayName: '', email: '', roles: roles);
+      List<String> cards(Set<AdultRole> roles) => [
+        for (final e in pickerEntriesFor(account(roles))) e.area.name,
+      ];
+      expect(cards({AdultRole.guardian, AdultRole.specialist}), [
+        'skillBuilding',
+        'parent',
+        'specialist',
+      ]);
+      expect(cards({AdultRole.guardian, AdultRole.admin}), [
+        'skillBuilding',
+        'parent',
+        'admin',
+      ]);
+      expect(cards(AdultRole.values.toSet()), [
+        'skillBuilding',
+        'parent',
+        'specialist',
+        'admin',
+      ]);
+    });
+
+    testWidgets('without the admin role the dashboard page is closed', (
+      tester,
+    ) async {
+      setDevice(tester, _phone, Orientation.portrait);
+      final h = await pumpIdentityApp(tester);
+      await signInAs(tester, 'both@example.test');
+      h.container.read(routerProvider).go('/dashboard-only');
+      await settle(tester);
+      expect(find.byKey(const Key('adminOnlyScreen')), findsNothing);
+      expect(find.byKey(const Key('pickerScreen')), findsOneWidget);
     });
 
     testWidgets('session restore at start skips sign-in (FR-ID-11)', (

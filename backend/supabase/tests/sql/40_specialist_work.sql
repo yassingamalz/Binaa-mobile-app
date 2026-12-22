@@ -51,19 +51,19 @@ select set_config('tests.rv', (select row_version::text from public.plans where 
 select tests.is(public.save_plan_with_goals(tests.u('plan_nour'), current_setting('tests.rv')::int, 'Fictional reason',
   jsonb_build_array(
     jsonb_build_object('id', tests.u('goal_nour'), 'skillId', 'COG.MEM', 'criteria', null, 'status', 'active'),
-    jsonb_build_object('skillId', 'LAN.VOC', 'targetLevel', 'D2', 'clinicalText', 'Fictional goal two',
+    jsonb_build_object('skillId', 'LNG.VOC', 'targetLevel', 'D2', 'clinicalText', 'Fictional goal two',
                        'parentText', jsonb_build_object('ar', 'نص تجريبي', 'en', 'Fictional parent text'),
                        'criteria', jsonb_build_object('metric', 'independent_accuracy', 'threshold', 80,
                                                       'sessions', 3, 'contexts', jsonb_build_array('home')),
                        'status', 'active'))), 1, 'first save creates plan version 1');
 select tests.is((select count(*) from public.goals where plan_id = tests.u('plan_nour')), 2::bigint, 'the new goal is stored');
-select tests.is((select criteria_state from public.goals where plan_id = tests.u('plan_nour') and skill_id = 'LAN.VOC'), 'set',
+select tests.is((select criteria_state from public.goals where plan_id = tests.u('plan_nour') and skill_id = 'LNG.VOC'), 'set',
   'criteria filled by the specialist are marked set');
 select tests.is((select criteria_state from public.goals where id = tests.u('goal_nour')), 'not_set',
   'criteria left empty stay not_set (NFR-CONT-06)');
 select tests.is((select status from public.goals where id = tests.u('goal_nour')), 'active',
   'the specialist confirmed the goal after review (FR-PL-05)');
-select tests.is((select target_level_label from public.goals where skill_id = 'LAN.VOC' and plan_id = tests.u('plan_nour')), 'D2',
+select tests.is((select target_level_label from public.goals where skill_id = 'LNG.VOC' and plan_id = tests.u('plan_nour')), 'D2',
   'target level label stored [Assumption – pending D6]');
 select tests.ok(exists (select 1 from public.plan_versions where plan_id = tests.u('plan_nour') and version_no = 1
                         and reason = 'Fictional reason' and author_id = tests.u('spec_one')
@@ -78,9 +78,9 @@ select tests.ok(exists (select 1 from public.audit_log where action = 'goal.crea
 select tests.login(tests.u('spec_one'));
 
 -- Concurrent edit (FR-PL-07): the stale row version writes nothing.
-select tests.throws(format($$select public.save_plan_with_goals(%L, %s, 'Stale', '[{"skillId":"COG.ATT","criteria":null}]')$$,
+select tests.throws(format($$select public.save_plan_with_goals(%L, %s, 'Stale', '[{"skillId":"ATT.VIS","criteria":null}]')$$,
                            tests.u('plan_nour'), current_setting('tests.rv')), '40001', 'stale save is refused');
-select tests.is((select count(*) from public.goals where plan_id = tests.u('plan_nour') and skill_id = 'COG.ATT'), 0::bigint,
+select tests.is((select count(*) from public.goals where plan_id = tests.u('plan_nour') and skill_id = 'ATT.VIS'), 0::bigint,
   'the stale save added no goal');
 select set_config('tests.rv', (select row_version::text from public.plans where id = tests.u('plan_nour')), true);
 select tests.throws(format($$select public.save_plan_with_goals(%L, %s, 'x',
@@ -94,7 +94,7 @@ select tests.throws(format($$select public.save_plan_with_goals(%L, %s, '   ', '
 select tests.is(public.save_plan_with_goals(tests.u('plan_nour'), current_setting('tests.rv')::int, 'Close goal two',
   jsonb_build_array(jsonb_build_object('id', tests.u('goal_nour'), 'skillId', 'COG.MEM', 'status', 'active'))), 2,
   'second save creates version 2');
-select tests.is((select status from public.goals where plan_id = tests.u('plan_nour') and skill_id = 'LAN.VOC'), 'closed',
+select tests.is((select status from public.goals where plan_id = tests.u('plan_nour') and skill_id = 'LNG.VOC'), 'closed',
   'a goal left out is closed, history kept');
 select tests.is((select jsonb_array_length(snapshot->'goals') from public.plan_versions
                  where plan_id = tests.u('plan_nour') and version_no = 1), 2, 'version 1 is unchanged (read-only)');

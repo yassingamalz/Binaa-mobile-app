@@ -111,6 +111,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Claude recommendation [Suggestion]: name one owner with a fixed weekly review slot (project plan, Risks).
 - User comment (2026-12-06): "Te lo dico più avanti"
 - User answer (2026-12-22, interactive question): "Build now, name later (Recommended)" – features are finished meanwhile, activities stay drafts until the specialist is named
+- Review list ready (2026-12-22): `docs/review/README.md` and `docs/review/specialist-review-list.md`
 - User decision:
 - Date decided:
 - Impact: Gate G1 (specialist approves the skill taxonomy), BK-012, BK-027

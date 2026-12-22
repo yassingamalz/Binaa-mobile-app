@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/providers.dart';
-import '../common/entry_header.dart';
 import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
 import '../demo/demo_child_profile.dart';
@@ -23,7 +22,7 @@ import 'child_shell.dart';
 ///
 /// D61: text, buttons, the avatar and the counters have the size of the
 /// 393-dp phone on every phone (a little less on narrower phones) and
-/// ×1.5 on tablets ([FixedSizes]); the card picture and the gaps follow
+/// ×1.5 on tablets ([BinaaFixedSizes]); the card picture and the gaps follow
 /// the screen. Everything fits without scrolling on every device of the
 /// matrix; extra height on tablets is split above and below.
 ///
@@ -124,8 +123,7 @@ class HomeSizes {
   }
 
   /// Scale of text, buttons, avatar and counters on a screen of [size].
-  static double factor(Size size) =>
-      FixedSizes.scale(FixedSizes.phoneWidth, size);
+  static double factor(Size size) => BinaaFixedSizes.factor(size);
 
   final double f;
   final bool compact;
@@ -139,30 +137,32 @@ class HomeSizes {
   late final double cardHeight;
   late final double cardWidth;
 
-  double get padSide => compact ? BinaaSpacing.md : BinaaSpacing.xl;
-  double get padVertical => compact ? BinaaSpacing.sm : BinaaSpacing.lg;
+  double get padSide => BinaaChildSizes.pageSide(compact: compact);
+  double get padVertical => BinaaChildSizes.pageVertical(compact: compact);
 
-  double get avatar => 72 * f;
-  double get greetingFont => 30 * f;
+  double get avatar => BinaaChildSizes.avatar * f;
+  double get greetingFont => BinaaChildTypeScale.pageTitle * f;
   double get gapHeader => 6 * f;
   double get gapCounters => 12 * f;
 
-  double get cardRadius => 28 * f;
+  double get cardRadius => BinaaChildSizes.cardRadius * f;
   double get cardBorder => 6 * f;
   double get cardPadding => 16 * f;
 
-  double get titleFont => 38 * f;
+  double get titleFont => BinaaChildTypeScale.heroTitle * f;
   double get underlineWidth => 120 * f;
-  double get subtitleFont => 19 * f;
-  double get buttonHeight => math.max(50 * f, BinaaSizes.minTouchTarget);
+  double get subtitleFont => BinaaChildTypeScale.lead * f;
+  double get buttonHeight =>
+      math.max(BinaaChildSizes.buttonHeight * f, BinaaSizes.minTouchTarget);
   double get buttonWidth => 200 * f;
-  double get buttonFont => 24 * f;
+  double get buttonFont => BinaaChildTypeScale.buttonLarge * f;
 
-  double get counterHeight => math.max(44 * f, BinaaSizes.minTouchTarget);
-  double get counterWidth => 132 * f;
-  double get counterFont => 22 * f;
-  double get counterIcon => 30 * f;
-  double get counterGap => 16 * f;
+  double get counterHeight =>
+      math.max(BinaaChildSizes.counterHeight * f, BinaaSizes.minTouchTarget);
+  double get counterWidth => BinaaChildSizes.counterWidth * f;
+  double get counterFont => BinaaChildTypeScale.counter * f;
+  double get counterIcon => BinaaChildSizes.counterIcon * f;
+  double get counterGap => BinaaChildSizes.cardGap * f;
 }
 
 /// Avatar with the lilac ring and «أهلًا يا بطل» (C01, reference

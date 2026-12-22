@@ -112,6 +112,16 @@ class FakeAuthRepository implements AuthRepository {
         LinkedChild(childRef: 'c-demo-0003', displayName: 'ليلى'),
       ],
     ),
+    FakeAccount(
+      userId: 'u-lead-1',
+      email: 'lead@example.test',
+      password: demoPassword,
+      displayName: 'حساب أخصائي ومدير',
+      roles: {AdultRole.specialist, AdultRole.admin},
+      specialistChildren: const [
+        LinkedChild(childRef: 'c-demo-0004', displayName: 'آدم'),
+      ],
+    ),
   ];
 
   /// Test password of every fictional account (a test value, never a real
