@@ -1538,8 +1538,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String signOutUnsentWarning(int count) {
-    return 'Some results have not been sent yet ($count). If you sign out now, they will be removed from this device.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results have not reached the center yet.',
+      one: '1 result has not reached the center yet.',
+    );
+    return '$_temp0';
   }
+
+  @override
+  String get signOutSendFirstAction => 'Send now, then sign out';
+
+  @override
+  String get signOutStayAction => 'Stay signed in';
+
+  @override
+  String signOutDeleteAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sign out and delete $count results',
+      one: 'Sign out and delete 1 result',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutKeptNote =>
+      'You are still signed in and nothing was deleted.';
 
   @override
   String signOutSendWaiting(int count) {

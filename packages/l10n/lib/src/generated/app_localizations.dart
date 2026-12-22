@@ -2742,11 +2742,35 @@ abstract class AppLocalizations {
   /// **'ستُحذف بيانات الأطفال المحفوظة على هذا الجهاز.'**
   String get signOutBody;
 
-  /// BK-044 A06: warning about unsent results before sign-out (FR-ID-10).
+  /// BK-044, UX U09: sign-out dialog while results wait on this device. count: number of results.
   ///
   /// In ar, this message translates to:
-  /// **'هناك نتائج لم تُرسل بعد ({count}). إذا خرجت الآن فستُحذف من هذا الجهاز.'**
+  /// **'{count, plural, =1{نتيجة واحدة لم تصل إلى المركز بعد.} =2{نتيجتان لم تصلا إلى المركز بعد.} few{{count} نتائج لم تصل إلى المركز بعد.} many{{count} نتيجة لم تصل إلى المركز بعد.} other{{count} نتيجة لم تصل إلى المركز بعد.}}'**
   String signOutUnsentWarning(int count);
+
+  /// UX U09: main button of the sign-out dialog while results wait: sends them and signs out only when all have arrived.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال النتائج ثم تسجيل الخروج'**
+  String get signOutSendFirstAction;
+
+  /// UX U09: second button of the sign-out dialog: closes it, nothing changes.
+  ///
+  /// In ar, this message translates to:
+  /// **'البقاء في الحساب'**
+  String get signOutStayAction;
+
+  /// UX U09: the risky choice of the sign-out dialog, set apart. count: results not sent yet that are deleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{تسجيل الخروج وحذف نتيجة واحدة} =2{تسجيل الخروج وحذف نتيجتين} few{تسجيل الخروج وحذف {count} نتائج} many{تسجيل الخروج وحذف {count} نتيجة} other{تسجيل الخروج وحذف {count} نتيجة}}'**
+  String signOutDeleteAction(int count);
+
+  /// UX U09: after a try to send that did not send everything.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما زلت داخل حسابك ولم يُحذف أي شيء.'**
+  String get signOutKeptNote;
 
   /// BK-044 A06: outcome of 'send now' in the sign-out dialog when some results could not be sent (calm). count: results still on the device.
   ///

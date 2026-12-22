@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../common/gradient_button.dart';
 import '../../common/language_switch.dart';
 import '../../common/secondary_button.dart';
 import '../../data/sync_status_card.dart';
@@ -294,9 +295,11 @@ Future<void> signOutWithPurge(
   onSignedOut();
 }
 
-/// "Sign out?" with, while results wait on this device, the warning and
-/// "send now" (BK-044, FR-ID-10). Signing out and cancelling stay possible
-/// at any time; the warning stays until every result is sent.
+/// "Sign out?" (BK-044, FR-ID-10, UX U09). While results wait on this
+/// device the main button sends them first and signs out only when every
+/// result arrived; if some remain, it says so and keeps everything.
+/// Signing out without sending stays possible, set apart and named after
+/// what it deletes.
 class _SignOutDialog extends StatefulWidget {
   const _SignOutDialog({required this.data, required this.unsent});
 
@@ -304,6 +307,9 @@ class _SignOutDialog extends StatefulWidget {
 
   /// Results not yet sent when the dialog opened.
   final int unsent;
+
+  /// Width of the dialog's column where the screen allows it.
+  static const double width = 360;
 
   @override
   State<_SignOutDialog> createState() => _SignOutDialogState();
@@ -314,7 +320,7 @@ class _SignOutDialogState extends State<_SignOutDialog> {
   bool _sending = false;
   SendUnsentResult? _result;
 
-  Future<void> _send() async {
+  Future<void> _sendThenSignOut() async {
     setState(() {
       _sending = true;
       _result = null;
@@ -326,7 +332,12 @@ class _SignOutDialogState extends State<_SignOutDialog> {
       // Not known to be sent: the results still count as waiting.
       result = SendUnsentResult(waiting: _unsent);
     }
+    // Closed with "stay signed in" while sending: nothing more to do.
     if (!mounted) return;
+    if (result.possible && result.waiting == 0 && result.rejected == 0) {
+      Navigator.of(context).pop(true);
+      return;
+    }
     setState(() {
       _sending = false;
       _result = result;
@@ -334,14 +345,16 @@ class _SignOutDialogState extends State<_SignOutDialog> {
     });
   }
 
-  /// What the last try did, in calm words.
+  /// Why the last try did not sign out, in calm words.
   String? _outcome(AppLocalizations l10n) {
     final result = _result;
     if (result == null) return null;
-    if (!result.possible) return l10n.signOutSendNotPossible;
-    if (result.waiting > 0) return l10n.signOutSendWaiting(result.waiting);
-    if (result.rejected > 0) return l10n.syncStatusRejected(result.rejected);
-    return l10n.syncStatusAllSent;
+    final reason = !result.possible
+        ? l10n.signOutSendNotPossible
+        : result.waiting > 0
+        ? l10n.signOutSendWaiting(result.waiting)
+        : l10n.syncStatusRejected(result.rejected);
+    return '$reason\n${l10n.signOutKeptNote}';
   }
 
   @override
@@ -349,40 +362,30 @@ class _SignOutDialogState extends State<_SignOutDialog> {
     final l10n = AppLocalizations.of(context);
     final tokens = BinaaTokens.of(context);
     final outcome = _outcome(l10n);
+    final waiting = _unsent > 0;
+    final canSend = waiting && (_result?.possible ?? true);
+    void stay() => Navigator.of(context).pop(false);
+    void leave() => Navigator.of(context).pop(true);
     return AlertDialog(
       key: const Key('signOutDialog'),
       scrollable: true,
+      insetPadding: const EdgeInsets.all(BinaaSpacing.md),
       title: Text(l10n.signOutTitle),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l10n.signOutBody),
-          if (_unsent > 0) ...[
-            const SizedBox(height: BinaaSpacing.sm),
-            Text(
-              l10n.signOutUnsentWarning(_unsent),
-              key: const Key('signOutUnsentWarning'),
-              style: TextStyle(color: tokens.error),
-            ),
-          ],
-          if (_sending) ...[
-            const SizedBox(height: BinaaSpacing.md),
-            Semantics(
-              liveRegion: true,
-              child: Row(
-                key: const Key('signOutSending'),
-                children: [
-                  const SizedBox.square(
-                    dimension: BinaaSpacing.lg,
-                    child: CircularProgressIndicator(),
-                  ),
-                  const SizedBox(width: BinaaSpacing.sm),
-                  Expanded(child: Text(l10n.syncStatusSending)),
-                ],
-              ),
-            ),
-          ] else ...[
+      content: SizedBox(
+        width: _SignOutDialog.width,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (waiting)
+              Text(
+                l10n.signOutUnsentWarning(_unsent),
+                key: const Key('signOutUnsentWarning'),
+                style: Theme.of(context).textTheme.titleMedium
+                    ?.copyWith(color: tokens.ink, fontWeight: FontWeight.w700),
+              )
+            else
+              Text(l10n.signOutBody),
             if (outcome != null) ...[
               const SizedBox(height: BinaaSpacing.sm),
               Semantics(
@@ -390,36 +393,69 @@ class _SignOutDialogState extends State<_SignOutDialog> {
                 child: Text(outcome, key: const Key('signOutSendOutcome')),
               ),
             ],
-            if (_unsent > 0 && (_result?.possible ?? true)) ...[
-              const SizedBox(height: BinaaSpacing.sm),
-              TextButton.icon(
+            const SizedBox(height: BinaaSpacing.lg),
+            if (_sending)
+              Semantics(
+                liveRegion: true,
+                child: Row(
+                  key: const Key('signOutSending'),
+                  children: [
+                    const SizedBox.square(
+                      dimension: BinaaSpacing.lg,
+                      child: CircularProgressIndicator(),
+                    ),
+                    const SizedBox(width: BinaaSpacing.sm),
+                    Expanded(child: Text(l10n.syncStatusSending)),
+                  ],
+                ),
+              )
+            else if (canSend)
+              GradientButton(
                 key: const Key('signOutSendNow'),
+                label: l10n.signOutSendFirstAction,
+                centerLabel: true,
+                horizontalPadding: BinaaSpacing.md,
+                onPressed: _sendThenSignOut,
+              )
+            else if (!waiting)
+              GradientButton(
+                key: const Key('signOutConfirm'),
+                label: l10n.signOutAction,
+                centerLabel: true,
+                onPressed: leave,
+              ),
+            if (_sending || canSend || !waiting)
+              const SizedBox(height: BinaaSpacing.sm + BinaaSpacing.xs),
+            SecondaryButton(
+              key: const Key('signOutCancel'),
+              label: l10n.signOutStayAction,
+              centerLabel: true,
+              onPressed: stay,
+            ),
+            // Set apart from the two safe choices.
+            if (waiting && !_sending) ...[
+              const SizedBox(height: BinaaSpacing.lg),
+              Divider(height: 1, color: tokens.outline),
+              const SizedBox(height: BinaaSpacing.sm),
+              TextButton(
+                key: const Key('signOutConfirm'),
                 style: TextButton.styleFrom(
+                  foregroundColor: tokens.error,
                   minimumSize: const Size(
                     BinaaSizes.minTouchTarget,
                     BinaaSizes.minTouchTarget,
                   ),
                 ),
-                onPressed: _send,
-                icon: const Icon(Icons.cloud_upload_rounded),
-                label: Text(l10n.syncNowAction),
+                onPressed: leave,
+                child: Text(
+                  l10n.signOutDeleteAction(_unsent),
+                  textAlign: TextAlign.center,
+                ),
               ),
             ],
           ],
-        ],
+        ),
       ),
-      actions: [
-        TextButton(
-          key: const Key('signOutCancel'),
-          onPressed: () => Navigator.of(context).pop(false),
-          child: Text(l10n.cancelAction),
-        ),
-        TextButton(
-          key: const Key('signOutConfirm'),
-          onPressed: () => Navigator.of(context).pop(true),
-          child: Text(l10n.signOutAction),
-        ),
-      ],
     );
   }
 }

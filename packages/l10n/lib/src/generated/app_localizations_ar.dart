@@ -1562,8 +1562,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String signOutUnsentWarning(int count) {
-    return 'هناك نتائج لم تُرسل بعد ($count). إذا خرجت الآن فستُحذف من هذا الجهاز.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة لم تصل إلى المركز بعد.',
+      many: '$count نتيجة لم تصل إلى المركز بعد.',
+      few: '$count نتائج لم تصل إلى المركز بعد.',
+      two: 'نتيجتان لم تصلا إلى المركز بعد.',
+      one: 'نتيجة واحدة لم تصل إلى المركز بعد.',
+    );
+    return '$_temp0';
   }
+
+  @override
+  String get signOutSendFirstAction => 'إرسال النتائج ثم تسجيل الخروج';
+
+  @override
+  String get signOutStayAction => 'البقاء في الحساب';
+
+  @override
+  String signOutDeleteAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تسجيل الخروج وحذف $count نتيجة',
+      many: 'تسجيل الخروج وحذف $count نتيجة',
+      few: 'تسجيل الخروج وحذف $count نتائج',
+      two: 'تسجيل الخروج وحذف نتيجتين',
+      one: 'تسجيل الخروج وحذف نتيجة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutKeptNote => 'ما زلت داخل حسابك ولم يُحذف أي شيء.';
 
   @override
   String signOutSendWaiting(int count) {
