@@ -1,5 +1,10 @@
 # Changelog
 
+## BK-097: design tokens of the child screens (2026-12-22, PR from binaa/bk-097-tokens)
+- Light brand tints, wave and painted-sky gradients are mode tokens (standard, low-stimulation, high-contrast). The D61 scale, a child type scale and child layout metrics moved into the design system; the main child screens use them.
+- The colour audit has no exceptions left. No visible change: 478 goldens identical before and after.
+- Still local: sizes in `lib/src/features/child` and `lib/src/play`, and the screens fitted to their reference pictures. Several decoration widgets have no users since BK-099 (kept, not deleted).
+
 ## BK-112: code names and application ID are now «binaa» (2026-12-22, PR from binaa/bk-112-rename-binaa)
 - `apps/benaa_app` → `apps/binaa_app`; packages, libraries, classes, build defines and storage keys `benaa` / `Benaa` / `BENAA` → `binaa` / `Binaa` / `BINAA`. Android applicationId, namespace and iOS bundle ID: `com.binaacenter.mobile` (D21).
 - English texts that still said "Benaa" (sign-in, settings, parent area, dashboard) now say "Binaa" (D60).
