@@ -1,0 +1,7 @@
+{
+  "title": "Which room?",
+  "instruction": "Put each picture in its basket",
+  "bin_kitchen": "Kitchen",
+  "bin_bathroom": "Bathroom",
+  "bin_bedroom": "Bedroom"
+}

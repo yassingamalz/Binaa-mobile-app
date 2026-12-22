@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-OBJECT_FUNCTION-0202",
+  "version": 1,
+  "engineId": "ENG.OBJECT_FUNCTION",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "LNG",
+  "targetSkills": {
+    "primary": "LNG.VOC",
+    "secondary": [
+      "COG.REL"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D3",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_object_function.mp3",
+      "audioGirl": "ar/audio/instr/instr_object_function_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_object_function.mp3"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "function_keep_cold": {
+        "audio": "ar/audio/words/function_keep_cold.mp3"
+      },
+      "function_cook": {
+        "audio": "ar/audio/words/function_cook.mp3"
+      },
+      "function_wash_clothes": {
+        "audio": "ar/audio/words/function_wash_clothes.mp3"
+      },
+      "function_iron_clothes": {
+        "audio": "ar/audio/words/function_iron_clothes.mp3"
+      },
+      "function_fan_air": {
+        "audio": "ar/audio/words/function_fan_air.mp3"
+      },
+      "function_watch": {
+        "audio": "ar/audio/words/function_watch.mp3"
+      },
+      "function_light": {
+        "audio": "ar/audio/words/function_light.mp3"
+      },
+      "function_sweep": {
+        "audio": "ar/audio/words/function_sweep.mp3"
+      }
+    },
+    "en": {
+      "function_keep_cold": {
+        "audio": "en/audio/words/function_keep_cold.mp3"
+      },
+      "function_cook": {
+        "audio": "en/audio/words/function_cook.mp3"
+      },
+      "function_wash_clothes": {
+        "audio": "en/audio/words/function_wash_clothes.mp3"
+      },
+      "function_iron_clothes": {
+        "audio": "en/audio/words/function_iron_clothes.mp3"
+      },
+      "function_fan_air": {
+        "audio": "en/audio/words/function_fan_air.mp3"
+      },
+      "function_watch": {
+        "audio": "en/audio/words/function_watch.mp3"
+      },
+      "function_light": {
+        "audio": "en/audio/words/function_light.mp3"
+      },
+      "function_sweep": {
+        "audio": "en/audio/words/function_sweep.mp3"
+      }
+    }
+  },
+  "questionCount": 8,
+  "distractorCount": 3,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "questionMode": "function_to_object",
+    "optionsCount": 4,
+    "functions": [
+      "keep_cold",
+      "cook",
+      "wash_clothes",
+      "iron_clothes",
+      "fan_air",
+      "watch",
+      "light",
+      "sweep"
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-HOME-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "A question about a thing of the home. Offered to a child alone only when all its questions are recorded. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
+  }
+}

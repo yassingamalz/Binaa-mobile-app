@@ -1,0 +1,6 @@
+{
+  "title": "Electric or not?",
+  "instruction": "Put each picture in its basket",
+  "bin_electric": "With electricity",
+  "bin_none": "Without electricity"
+}

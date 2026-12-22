@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-SORT_ELECTRIC-0201",
+  "version": 1,
+  "engineId": "ENG.CATEGORY_SORT",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.CLS",
+    "secondary": [
+      "VIS.MAS"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_sort_basket.mp3",
+      "audioGirl": "ar/audio/instr/instr_sort_basket_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_sort_basket.mp3"
+    }
+  },
+  "questionCount": 8,
+  "distractorCount": 1,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "sortBy": "power",
+    "bins": [
+      "electric",
+      "none"
+    ],
+    "binLabels": {
+      "electric": "bin_electric",
+      "none": "bin_none"
+    },
+    "binSamples": {
+      "electric": "sign_electric",
+      "none": "sign_not_electric"
+    }
+  },
+  "contentRef": {
+    "contentSetId": "CS-HOME-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Electrical devices and things that are not. For the adult: talk about the pictures, the child does not touch plugs, sockets or devices to play this game; safety wording to be reviewed by the specialist. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
+  }
+}
