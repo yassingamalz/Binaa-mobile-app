@@ -18,7 +18,7 @@ select tests.is((public.admin_usage_report(tests.u('center_a'), current_date - 3
 select tests.is((public.admin_usage_report(tests.u('center_a'), current_date - 30, current_date)
                  ->'staff'->>'specialists')::int, 3, 'three active specialists in center A');
 select tests.ok(public.admin_usage_report(tests.u('center_a'), current_date - 30, current_date)::text
-                  !~ '(COG|LAN)\.|accuracy|independent|observation',
+                  !~ '(COG|ATT|LNG)\.|accuracy|independent|observation',
   'the usage report holds no per-skill result or clinical data (FR-RP-04)');
 select tests.throws($$select public.admin_usage_report('00000000-0000-4000-c000-00000000000a', current_date, current_date - 1)$$,
   '22023', 'a period that ends before it starts is refused');
