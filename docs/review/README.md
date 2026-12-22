@@ -113,7 +113,7 @@ Collected from every "pending D6" mark and every question for the clinical owner
 | Are the rules of each game right (number of cards, wrong answers, how long cards stay open)? | For example 4 pairs, open for 1.2 seconds | `packages/engines/*/README.md` |
 | May the three gap games be shown to children: rule change (#26), tap only (#27), cause and effect (#28)? | Hidden from children | DECISIONS D29; `activity_catalog.dart:75`; BK-086 |
 | What about turn-taking and expressive language, which have no game? | None | docs/04 Q17; docs/03 Q9 |
-| Are the six feelings and the social situations right for the culture? | Happy, sad, angry, scared, surprised, calm; answers as text, not pictures | docs/04 Q20; `social_choice.dart:42` |
+| Are the six feelings and the social situations right for the culture? | Happy, sad, angry, scared, surprised, calm; each answer is a picture with a short sentence | docs/04 Q20; `social_choice.dart:42` |
 | How are colour tasks handled for children with colour-vision differences? | No special handling | docs/04 Q12 |
 | Which source gives the stroke order for tracing Arabic letters? | Letters not built | docs/04 Q19; `packages/engines/path/README.md:15` |
 
@@ -137,9 +137,9 @@ Collected from every "pending D6" mark and every question for the clinical owner
 
 ## 5. Things that do not match
 
-Found while making the list. Nothing was corrected: each needs a decision.
+Found while making the list. Only number 1 was corrected: each of the others needs a decision.
 
-1. **"What do I do?", situation 2** (`ACT-SOCIAL_CHOICE-0001`): the picture is a girl and the answers say "her" (معاها, عليها), but the Arabic question says صاحبك خايف, a male friend.
+1. **"What do I do?", situation 2** (`ACT-SOCIAL_CHOICE-0001`): corrected 2026-12-22 (UX U08). The picture is a girl, and the question now says صديقتك too.
 2. **Two activities have the same name** in both languages, "Memory game" / لعبة الذاكرة: `ACT-MEMORY_ANIMAL-0001` and `ACT-MEMORY_SHAPE-0001`.
 3. **Different Arabic words for the same thing:** حليب and لبن, خبز and عيش, كوب and الكوباية, سيارة and العربية. The planned voice list (`design/explorations/2026-12-21_bk056_words/words.json`) has برتقانة where the picture is named برتقالة.
 4. **Different spellings:** ايه and إيه; اخضر, ازرق and أخضر, أزرق.

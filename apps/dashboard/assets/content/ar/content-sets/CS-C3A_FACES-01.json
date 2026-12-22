@@ -1,5 +1,14 @@
 {
   "face_boy_sad": "ولد حزين",
   "face_girl_scared": "بنت خائفة",
-  "face_girl_happy": "بنت سعيدة"
+  "face_girl_happy": "بنت سعيدة",
+  "answer_sad_ask": "طفل يضع يده على كتف صديقه الحزين",
+  "answer_sad_laugh": "طفل يضحك على صديقه الحزين",
+  "answer_sad_leave": "طفل يترك صديقه الحزين ويمشي",
+  "answer_scared_stay": "طفل يبقى مع صديقته الخائفة والمصباح مضاء",
+  "answer_scared_tease": "طفل يسخر من صديقته الخائفة",
+  "answer_scared_dark": "طفل يطفئ المصباح وصديقته خائفة",
+  "answer_drawing_nice": "طفل تعجبه رسمة صديقته",
+  "answer_drawing_ugly": "طفل لا تعجبه رسمة صديقته",
+  "answer_drawing_ignore": "طفل لا ينظر إلى رسمة صديقته"
 }
