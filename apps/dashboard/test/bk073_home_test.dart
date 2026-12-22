@@ -1,7 +1,7 @@
 // BK-073: W01 specialist home and the "ready for review" list
 // (FR-MON-01, FR-MON-10, FR-MON-11, FR-PL-05, FR-NT-01).
-import 'package:benaa_dashboard/src/backend/backend.dart';
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_dashboard/src/backend/backend.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

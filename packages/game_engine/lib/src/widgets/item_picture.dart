@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../content_set.dart';
@@ -33,10 +33,10 @@ class ItemPicture extends StatelessWidget {
         ShapeVisual() => CustomPaint(
           painter: ShapePainter(
             shape: visual.shape,
-            color: BenaaPlayPalette.of(BenaaTokens.of(context))
+            color: BinaaPlayPalette.of(BinaaTokens.of(context))
                 .itemColor(visual.color.name),
-            palette: BenaaPlayPalette.of(BenaaTokens.of(context)),
-            glossy: BenaaTokens.of(context).mode == BenaaThemeMode.standard,
+            palette: BinaaPlayPalette.of(BinaaTokens.of(context)),
+            glossy: BinaaTokens.of(context).mode == BinaaThemeMode.standard,
           ),
         ),
         ImageVisual() => Image.asset(
@@ -56,7 +56,7 @@ class _Placeholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return Container(
       key: const Key('itemPlaceholder'),
       color: tokens.placeholder,
@@ -84,7 +84,7 @@ class ShapePainter extends CustomPainter {
 
   final DrawnShape shape;
   final Color color;
-  final BenaaPlayPalette palette;
+  final BinaaPlayPalette palette;
   final bool glossy;
 
   @override

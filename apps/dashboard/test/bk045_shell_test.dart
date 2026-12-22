@@ -1,8 +1,8 @@
 // BK-045: sign-in, role-based menu (FR-ID-04), role guards, session expiry
 // (NFR-SEC-11), language switch (FR-LC-05), W11 account settings.
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
-import 'package:benaa_dashboard/src/config.dart';
-import 'package:benaa_dashboard/src/scope.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_dashboard/src/config.dart';
+import 'package:binaa_dashboard/src/scope.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -41,7 +41,7 @@ void main() {
     await signInWithForm(tester, DemoAccounts.admin, 'wrong-password');
     expect(find.text('The e-mail or password is not correct.'), findsOneWidget);
     await signInWithForm(tester, DemoAccounts.guardian);
-    expect(find.textContaining('Parents use the Benaa app'), findsOneWidget);
+    expect(find.textContaining('Parents use the Binaa app'), findsOneWidget);
     expect(currentPath(tester), '/sign-in');
   });
 

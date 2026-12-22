@@ -5,7 +5,7 @@
 // Files in test/goldens/. Linux CI is the reference: the PNGs are made by
 // the "Update goldens" workflow, never on Windows. Regenerate with:
 //   flutter test --update-goldens test/dashboard_golden_test.dart
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

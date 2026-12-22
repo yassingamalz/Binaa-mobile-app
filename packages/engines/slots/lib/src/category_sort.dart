@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One bin (basket) of a trial: the option the child can choose.
@@ -413,7 +413,7 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
     );
     return AnimatedOpacity(
       opacity: placed ? 0 : 1,
-      duration: BenaaMotion.fade,
+      duration: BinaaMotion.fade,
       child: Semantics(
         label: props.strings.text(item.labelKey),
         selected: _selected,
@@ -455,8 +455,8 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
     double size,
     double labelHeight,
   ) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     final state = CategorySortPreset.binState(props, bin);
     final landed =
         props.phase == RunnerPhase.feedbackCorrect &&
@@ -477,8 +477,8 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
                   Directionality.of(context),
                 )
               : Alignment.center,
-          duration: BenaaMotion.medium,
-          curve: BenaaMotion.standard,
+          duration: BinaaMotion.medium,
+          curve: BinaaMotion.standard,
           child: CategorySortPreset.samplePulses(props, bin)
               ? PulsingSample(
                   key: Key('binSamplePulse_${bin.optionId}'),
@@ -487,7 +487,7 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
               : samplePicture,
         ),
         AnimatedSwitcher(
-          duration: BenaaMotion.medium,
+          duration: BinaaMotion.medium,
           switchInCurve: Curves.easeOutBack,
           transitionBuilder: (child, animation) =>
               ScaleTransition(scale: animation, child: child),
@@ -514,8 +514,8 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
                 // The theme's family, so Arabic and English both render
                 // in Cairo like the rest of the player.
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  fontWeight: BenaaFonts.extraBold,
-                  fontSize: max(BenaaTypeScale.bodyMedium, size * 0.13),
+                  fontWeight: BinaaFonts.extraBold,
+                  fontSize: max(BinaaTypeScale.bodyMedium, size * 0.13),
                   color: palette.promptText,
                 ),
               ),
@@ -524,7 +524,7 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
         : SizedBox(height: labelHeight);
     return AnimatedOpacity(
       opacity: state == AnswerCardState.hidden ? 0 : 1,
-      duration: BenaaMotion.medium,
+      duration: BinaaMotion.medium,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -534,7 +534,7 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
             onAcceptWithDetails: (_) => _choose(bin),
             builder: (context, candidates, rejected) => AnimatedScale(
               scale: candidates.isNotEmpty ? 1.06 : 1,
-              duration: BenaaMotion.short,
+              duration: BinaaMotion.short,
               child: AnswerCard(
                 key: Key('answerCard_${bin.optionId}'),
                 size: size,
@@ -573,8 +573,8 @@ class SortItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     final s = size;
     final hc = palette.outline != null;
     return Container(
@@ -630,7 +630,7 @@ class _PulsingSampleState extends State<PulsingSample>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (BenaaTokens.of(context).idleAnimations) {
+    if (BinaaTokens.of(context).idleAnimations) {
       if (!_pulse.isAnimating) _pulse.repeat(reverse: true);
     } else {
       _pulse.stop();

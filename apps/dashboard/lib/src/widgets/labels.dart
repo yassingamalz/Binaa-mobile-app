@@ -3,8 +3,8 @@
 /// checked against [bannedTerms] by test/bk049_clinical_test.dart.
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/specialist_models.dart';

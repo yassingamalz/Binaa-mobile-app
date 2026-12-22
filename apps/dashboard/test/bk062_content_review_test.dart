@@ -1,9 +1,9 @@
 // BK-062: W10 content review and publish (FR-AD-04, FR-LIB-07, FR-LIB-09,
 // docs/18 §2 – §4). Approval is a specialist act, publishing an admin act;
 // TTS audio or incomplete asset notes block both.
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_dashboard/src/backend/backend.dart';
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_dashboard/src/backend/backend.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

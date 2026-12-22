@@ -25,7 +25,7 @@ class DatabaseKeyProvider {
     : _random = random ?? Random.secure();
 
   /// Name of the key in the [KeyStore].
-  static const keyName = 'benaa.local_db.key.v1';
+  static const keyName = 'binaa.local_db.key.v1';
 
   final KeyStore _store;
   final Random _random;

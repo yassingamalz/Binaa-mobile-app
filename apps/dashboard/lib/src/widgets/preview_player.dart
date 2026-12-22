@@ -1,16 +1,16 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_engine_choice/benaa_engine_choice.dart';
-import 'package:benaa_engine_pairing/benaa_engine_pairing.dart';
-import 'package:benaa_engine_path/benaa_engine_path.dart';
-import 'package:benaa_engine_recall/benaa_engine_recall.dart';
-import 'package:benaa_engine_scene/benaa_engine_scene.dart';
-import 'package:benaa_engine_slots/benaa_engine_slots.dart';
-import 'package:benaa_engine_story/benaa_engine_story.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_engine_choice/binaa_engine_choice.dart';
+import 'package:binaa_engine_pairing/binaa_engine_pairing.dart';
+import 'package:binaa_engine_path/binaa_engine_path.dart';
+import 'package:binaa_engine_recall/binaa_engine_recall.dart';
+import 'package:binaa_engine_scene/binaa_engine_scene.dart';
+import 'package:binaa_engine_slots/binaa_engine_slots.dart';
+import 'package:binaa_engine_story/binaa_engine_story.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -116,7 +116,7 @@ Future<void> showPreview(
     context: context,
     builder: (context) => Dialog(
       key: const Key('previewDialog'),
-      insetPadding: const EdgeInsets.all(BenaaSpacing.lg),
+      insetPadding: const EdgeInsets.all(BinaaSpacing.lg),
       child: SizedBox(
         width: 1000,
         height: 680,
@@ -205,7 +205,7 @@ class _PreviewPlayerState extends State<PreviewPlayer> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return FutureBuilder<PreviewActivity>(
       future: _load,
@@ -288,7 +288,7 @@ class _PreviewPlayerState extends State<PreviewPlayer> {
                         color: tokens.inkMuted,
                       ),
                     ),
-                    const SizedBox(height: BenaaSpacing.xs),
+                    const SizedBox(height: BinaaSpacing.xs),
                     Directionality(
                       textDirection: _locale == ContentLocale.en
                           ? TextDirection.ltr
@@ -299,11 +299,11 @@ class _PreviewPlayerState extends State<PreviewPlayer> {
                         textAlign: TextAlign.center,
                         style: theme.textTheme.titleLarge?.copyWith(
                           color: tokens.ink,
-                          fontWeight: BenaaFonts.bold,
+                          fontWeight: BinaaFonts.bold,
                         ),
                       ),
                     ),
-                    const SizedBox(height: BenaaSpacing.sm),
+                    const SizedBox(height: BinaaSpacing.sm),
                     Expanded(
                       child: a.preset.buildPlayArea(
                         context,
@@ -361,9 +361,9 @@ class _Frame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return Padding(
-      padding: const EdgeInsets.all(BenaaSpacing.md),
+      padding: const EdgeInsets.all(BinaaSpacing.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -374,7 +374,7 @@ class _Frame extends StatelessWidget {
                   l.dashPreviewTitle(title),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: tokens.ink,
-                    fontWeight: BenaaFonts.bold,
+                    fontWeight: BinaaFonts.bold,
                   ),
                 ),
               ),
@@ -389,7 +389,7 @@ class _Frame extends StatelessWidget {
           ),
           if (banner != null)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.xs),
+              padding: const EdgeInsets.symmetric(vertical: BinaaSpacing.xs),
               child: StatusChip(
                 banner!,
                 key: const Key('previewBanner'),

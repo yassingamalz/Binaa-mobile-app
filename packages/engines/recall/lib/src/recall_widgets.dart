@@ -1,5 +1,5 @@
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A rounded action button of the recall play areas (≥ 64 dp, a switch
@@ -20,8 +20,8 @@ class RecallActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     final enabled = onTap != null;
     final radius = BorderRadius.circular(height / 2);
     final button = Opacity(
@@ -50,7 +50,7 @@ class RecallActionButton extends StatelessWidget {
                   Text(
                     label,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: BenaaFonts.extraBold,
+                      fontWeight: BinaaFonts.extraBold,
                       color: palette.promptText,
                     ),
                   ),

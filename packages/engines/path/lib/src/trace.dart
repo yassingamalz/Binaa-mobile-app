@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
@@ -196,8 +196,8 @@ class PathColors {
   });
 
   factory PathColors.of(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     return PathColors(
       board: palette.cardFill,
       guide: tokens.inkMuted,
@@ -448,7 +448,7 @@ class _TracePlayAreaState extends State<TracePlayArea> {
     final props = widget.props;
     final access = MotorAccessScope.of(context);
     final l10n = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final level = props.hintLevel;
     // Hint 3 and the model widen the line the finger may stay on.
     _progress.tolerance = TracePreset.toleranceOf(

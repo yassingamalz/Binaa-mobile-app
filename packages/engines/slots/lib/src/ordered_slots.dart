@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One card the child puts into an ordered slot: a picture, a word, or a
@@ -358,8 +358,8 @@ class _OrderedSlotsPlayAreaState extends State<OrderedSlotsPlayArea> {
   }
 
   Widget _slot(int index, double size) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     final cardId = _placed[index];
     final phase = props.phase;
     if (cardId != null) {
@@ -423,7 +423,7 @@ class SlotCardFace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = BenaaPlayPalette.of(BenaaTokens.of(context));
+    final palette = BinaaPlayPalette.of(BinaaTokens.of(context));
     final item = card.itemId;
     final textKey = card.textKey;
     final text = textKey != null && props.strings.has(textKey)
@@ -438,8 +438,8 @@ class SlotCardFace extends StatelessWidget {
           text!,
           maxLines: 1,
           style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: BenaaFonts.extraBold,
-            fontSize: max(BenaaTypeScale.bodyMedium, size * 0.24),
+            fontWeight: BinaaFonts.extraBold,
+            fontSize: max(BinaaTypeScale.bodyMedium, size * 0.24),
             color: palette.promptText,
           ),
         ),

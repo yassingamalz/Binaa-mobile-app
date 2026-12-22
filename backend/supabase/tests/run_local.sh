@@ -5,18 +5,18 @@
 #
 # Connection: standard libpq variables (PGHOST, PGPORT, PGUSER, PGPASSWORD). The user must
 # be allowed to create databases and roles (a superuser locally or in the CI service container).
-# Usage:  backend/supabase/tests/run_local.sh            # default DB name benaa_test
-#         BENAA_TEST_DB=other_name backend/supabase/tests/run_local.sh
+# Usage:  backend/supabase/tests/run_local.sh            # default DB name binaa_test
+#         BINAA_TEST_DB=other_name backend/supabase/tests/run_local.sh
 #         KEEP_DB=1 ...                                   # keep the database after the run
-#         BENAA_TEST_EXISTING=1 PGDATABASE=postgres ...   # run only the tests against a database where
+#         BINAA_TEST_EXISTING=1 PGDATABASE=postgres ...   # run only the tests against a database where
 #                                                         # migrations + seed are already applied
 #                                                         # (e.g. `supabase db reset`); no stubs loaded
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$(cd "$here/.." && pwd)"
-existing="${BENAA_TEST_EXISTING:-}"
-if [[ -n "$existing" ]]; then db="${PGDATABASE:-postgres}"; KEEP_DB=1; else db="${BENAA_TEST_DB:-benaa_test}"; fi
+existing="${BINAA_TEST_EXISTING:-}"
+if [[ -n "$existing" ]]; then db="${PGDATABASE:-postgres}"; KEEP_DB=1; else db="${BINAA_TEST_DB:-binaa_test}"; fi
 psql_base=(psql -X -q -v ON_ERROR_STOP=1 --no-psqlrc)
 
 log="$(mktemp)"

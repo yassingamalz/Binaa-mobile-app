@@ -4,13 +4,13 @@ One sub-package per engine family (catalog docs/04-game-engine-catalog.md §5.1,
 
 | Family | Package | Presets |
 | --- | --- | --- |
-| F1 Choice | `choice/` (`benaa_engine_choice`) | `ENG.ODD_ONE_OUT`, `ENG.EMOTION_FACES`, `ENG.MISSING_PART`, `ENG.COMPARE`, `ENG.SOCIAL_CHOICE`, `ENG.OBJECT_FUNCTION`, `ENG.COLORS_SHAPES`, `ENG.COUNTING`; gap drafts `ENG.TAP_ONLY`, `ENG.CAUSE_EFFECT` |
-| F2 Pairing | `pairing/` (`benaa_engine_pairing`) | `ENG.MATCH_IDENTICAL`, `ENG.MEMORY_CARDS`, `ENG.MATCH_RELATED` |
-| F3 Slots | `slots/` (`benaa_engine_slots`) | `ENG.CATEGORY_SORT`, `ENG.SEQUENCE_COMPLETE`, `ENG.DRAG_PUZZLE`, `ENG.ROUTINE_ORDER`, `ENG.SENTENCE_BUILDER`; gap draft `ENG.RULE_SWITCH` |
-| F4 Scene | `scene/` (`benaa_engine_scene`) | `ENG.HIDDEN_OBJECTS`, `ENG.AUDIO_INSTRUCTIONS`, `ENG.SPOT_DIFFERENCE` |
-| F5 Path | `path/` (`benaa_engine_path`, Flame per D3) | `ENG.TRACE`, `ENG.MAZE` |
-| F6 Recall | `recall/` (`benaa_engine_recall`) | `ENG.REPEAT_SEQUENCE`, `ENG.WHAT_IS_MISSING` |
-| F7 Story | `story/` (`benaa_engine_story`) | `ENG.STORY` |
+| F1 Choice | `choice/` (`binaa_engine_choice`) | `ENG.ODD_ONE_OUT`, `ENG.EMOTION_FACES`, `ENG.MISSING_PART`, `ENG.COMPARE`, `ENG.SOCIAL_CHOICE`, `ENG.OBJECT_FUNCTION`, `ENG.COLORS_SHAPES`, `ENG.COUNTING`; gap drafts `ENG.TAP_ONLY`, `ENG.CAUSE_EFFECT` |
+| F2 Pairing | `pairing/` (`binaa_engine_pairing`) | `ENG.MATCH_IDENTICAL`, `ENG.MEMORY_CARDS`, `ENG.MATCH_RELATED` |
+| F3 Slots | `slots/` (`binaa_engine_slots`) | `ENG.CATEGORY_SORT`, `ENG.SEQUENCE_COMPLETE`, `ENG.DRAG_PUZZLE`, `ENG.ROUTINE_ORDER`, `ENG.SENTENCE_BUILDER`; gap draft `ENG.RULE_SWITCH` |
+| F4 Scene | `scene/` (`binaa_engine_scene`) | `ENG.HIDDEN_OBJECTS`, `ENG.AUDIO_INSTRUCTIONS`, `ENG.SPOT_DIFFERENCE` |
+| F5 Path | `path/` (`binaa_engine_path`, Flame per D3) | `ENG.TRACE`, `ENG.MAZE` |
+| F6 Recall | `recall/` (`binaa_engine_recall`) | `ENG.REPEAT_SEQUENCE`, `ENG.WHAT_IS_MISSING` |
+| F7 Story | `story/` (`binaa_engine_story`) | `ENG.STORY` |
 
 ## Gap drafts (BK-086)
 

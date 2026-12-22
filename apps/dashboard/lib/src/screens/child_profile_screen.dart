@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -150,10 +150,10 @@ class _PurposeFormState extends State<_PurposeForm> {
         p != null && (!p.requiresNote || _note.text.trim().isNotEmpty);
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(
-        BenaaSpacing.lg,
+        BinaaSpacing.lg,
         0,
-        BenaaSpacing.lg,
-        BenaaSpacing.lg,
+        BinaaSpacing.lg,
+        BinaaSpacing.lg,
       ),
       child: Align(
         alignment: AlignmentDirectional.topStart,
@@ -178,7 +178,7 @@ class _PurposeFormState extends State<_PurposeForm> {
                   if (p?.requiresNote ?? false)
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: BenaaSpacing.md,
+                        horizontal: BinaaSpacing.md,
                       ),
                       child: TextField(
                         key: const Key('purposeNote'),
@@ -190,7 +190,7 @@ class _PurposeFormState extends State<_PurposeForm> {
                         ),
                       ),
                     ),
-                  const SizedBox(height: BenaaSpacing.md),
+                  const SizedBox(height: BinaaSpacing.md),
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: FilledButton(
@@ -295,14 +295,14 @@ class _ProfileViewState extends State<_ProfileView> {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(
-            BenaaSpacing.lg,
+            BinaaSpacing.lg,
             0,
-            BenaaSpacing.lg,
-            BenaaSpacing.md,
+            BinaaSpacing.lg,
+            BinaaSpacing.md,
           ),
           child: Wrap(
-            spacing: BenaaSpacing.xs,
-            runSpacing: BenaaSpacing.xs,
+            spacing: BinaaSpacing.xs,
+            runSpacing: BinaaSpacing.xs,
             children: [
               for (final t in tabs)
                 ChoiceChip(
@@ -350,21 +350,21 @@ class _ProfileViewState extends State<_ProfileView> {
     final acc = _AccommodationsCard(profile: profile, onChanged: onChanged);
     return LayoutBuilder(
       builder: (context, constraints) {
-        const gap = SizedBox(height: BenaaSpacing.md);
+        const gap = SizedBox(height: BinaaSpacing.md);
         final padding = const EdgeInsets.fromLTRB(
-          BenaaSpacing.lg,
+          BinaaSpacing.lg,
           0,
-          BenaaSpacing.lg,
-          BenaaSpacing.lg,
+          BinaaSpacing.lg,
+          BinaaSpacing.lg,
         );
         final notice = profile.readOnly
             ? Padding(
-                padding: const EdgeInsets.only(bottom: BenaaSpacing.md),
+                padding: const EdgeInsets.only(bottom: BinaaSpacing.md),
                 child: Text(
                   l.dashReadOnlyAdmin,
                   key: const Key('readOnlyNotice'),
                   style: Theme.of(context).textTheme.bodyMedium
-                      ?.copyWith(color: BenaaTokens.of(context).inkMuted),
+                      ?.copyWith(color: BinaaTokens.of(context).inkMuted),
                 ),
               )
             : const SizedBox.shrink();
@@ -388,7 +388,7 @@ class _ProfileViewState extends State<_ProfileView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(flex: 3, child: dev),
-                  const SizedBox(width: BenaaSpacing.md),
+                  const SizedBox(width: BinaaSpacing.md),
                   Expanded(
                     flex: 2,
                     child: Column(
@@ -455,10 +455,10 @@ class _AtAGlance extends StatelessWidget {
         builder: (context, constraints) {
           final perRow = constraints.maxWidth >= 700 ? 4 : 2;
           final width =
-              (constraints.maxWidth - BenaaSpacing.md * (perRow - 1)) / perRow;
+              (constraints.maxWidth - BinaaSpacing.md * (perRow - 1)) / perRow;
           return Wrap(
-            spacing: BenaaSpacing.md,
-            runSpacing: BenaaSpacing.md,
+            spacing: BinaaSpacing.md,
+            runSpacing: BinaaSpacing.md,
             children: [
               for (final (icon, label, value, key) in tiles)
                 SizedBox(
@@ -492,18 +492,18 @@ class _GlanceTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(BenaaSpacing.md),
+      padding: const EdgeInsets.all(BinaaSpacing.md),
       decoration: BoxDecoration(
         color: tokens.surfaceTint,
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.sm)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.sm)),
       ),
       child: Row(
         children: [
           Icon(icon, color: tokens.primary),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -518,7 +518,7 @@ class _GlanceTile extends StatelessWidget {
                   value,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: tokens.ink,
-                    fontWeight: BenaaFonts.semiBold,
+                    fontWeight: BinaaFonts.semiBold,
                   ),
                 ),
               ],
@@ -577,7 +577,7 @@ class _DevelopmentalProfile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     Widget group(
       String title,
       ProfileEntryKind kind,
@@ -594,7 +594,7 @@ class _DevelopmentalProfile extends StatelessWidget {
           Row(
             children: [
               Icon(icon, size: 18, color: color),
-              const SizedBox(width: BenaaSpacing.xs),
+              const SizedBox(width: BinaaSpacing.xs),
               Text(
                 title,
                 style: Theme.of(context).textTheme.titleSmall
@@ -602,7 +602,7 @@ class _DevelopmentalProfile extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: BenaaSpacing.xs),
+          const SizedBox(height: BinaaSpacing.xs),
           for (final e in entries)
             _EntryRow(
               entry: e,
@@ -626,11 +626,11 @@ class _DevelopmentalProfile extends StatelessWidget {
             ),
       child: profile.entries.isEmpty
           ? Padding(
-              padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.md),
+              padding: const EdgeInsets.symmetric(vertical: BinaaSpacing.md),
               child: Row(
                 children: [
                   Icon(Icons.spa_outlined, color: tokens.outlineStrong),
-                  const SizedBox(width: BenaaSpacing.sm),
+                  const SizedBox(width: BinaaSpacing.sm),
                   Expanded(
                     child: Text(
                       l.dashProfileEmpty,
@@ -651,7 +651,7 @@ class _DevelopmentalProfile extends StatelessWidget {
                   Icons.star_outline,
                   tokens.success,
                 ),
-                const SizedBox(height: BenaaSpacing.md),
+                const SizedBox(height: BinaaSpacing.md),
                 group(
                   l.dashDifficulties,
                   ProfileEntryKind.difficulty,
@@ -673,11 +673,11 @@ class _EntryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return Padding(
       key: Key('entry_${entry.id}'),
-      padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.xs),
+      padding: const EdgeInsets.symmetric(vertical: BinaaSpacing.xs),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -685,7 +685,7 @@ class _EntryRow extends StatelessWidget {
             textDirection: TextDirection.ltr,
             child: StatusChip(entry.skillId, tone: ChipTone.brand),
           ),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -780,7 +780,7 @@ class _AddEntryDialogState extends State<_AddEntryDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return AlertDialog(
       key: const Key('addEntryDialog'),
       title: Text(l.dashAddEntry),
@@ -794,7 +794,7 @@ class _AddEntryDialogState extends State<_AddEntryDialog> {
               l.dashEntryKind,
               style: Theme.of(context).textTheme.labelLarge,
             ),
-            const SizedBox(height: BenaaSpacing.xs),
+            const SizedBox(height: BinaaSpacing.xs),
             SegmentedButton<ProfileEntryKind>(
               segments: [
                 ButtonSegment(
@@ -809,7 +809,7 @@ class _AddEntryDialogState extends State<_AddEntryDialog> {
               selected: {_kind},
               onSelectionChanged: (s) => setState(() => _kind = s.first),
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             Loader<List<String>>(
               future: _skills,
               onRetry: () => setState(() {
@@ -830,7 +830,7 @@ class _AddEntryDialogState extends State<_AddEntryDialog> {
                 onChanged: (v) => setState(() => _skill = v),
               ),
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             TextField(
               key: const Key('entryNote'),
               controller: _note,
@@ -1012,11 +1012,11 @@ class _AccommodationsCard extends StatelessWidget {
                   }
                 : null,
           ),
-          const SizedBox(height: BenaaSpacing.sm),
+          const SizedBox(height: BinaaSpacing.sm),
           Text(
             '${l.dashReinforcement}: ${a.reinforcementDensity ?? l.dashPendingClinicalOwner}',
             style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: BenaaTokens.of(context).inkMuted),
+                ?.copyWith(color: BinaaTokens.of(context).inkMuted),
           ),
           _SyncNote(text: l.dashSettingsSyncNote),
         ],
@@ -1032,13 +1032,13 @@ class _SyncNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return Padding(
-      padding: const EdgeInsets.only(top: BenaaSpacing.sm),
+      padding: const EdgeInsets.only(top: BinaaSpacing.sm),
       child: Row(
         children: [
           Icon(Icons.sync, size: 16, color: tokens.inkMuted),
-          const SizedBox(width: BenaaSpacing.xs),
+          const SizedBox(width: BinaaSpacing.xs),
           Expanded(
             child: Text(
               text,

@@ -1,8 +1,8 @@
 // BK-118: "new home results" window per center (D78): since the last
 // review mark (default) or the last 7 days; set by an admin in W11.
-import 'package:benaa_dashboard/src/backend/backend.dart';
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
-import 'package:benaa_dashboard/src/backend/models.dart';
+import 'package:binaa_dashboard/src/backend/backend.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_dashboard/src/backend/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

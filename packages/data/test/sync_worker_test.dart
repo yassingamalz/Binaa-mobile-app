@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import 'package:benaa_data/benaa_data.dart';
-import 'package:benaa_data/testing.dart';
+import 'package:binaa_data/binaa_data.dart';
+import 'package:binaa_data/testing.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:test/test.dart';
@@ -167,7 +167,7 @@ void main() {
     addTearDown(
       () => driftRuntimeOptions.dontWarnAboutMultipleDatabases = false,
     );
-    final dir = await Directory.systemTemp.createTemp('benaa_outbox_');
+    final dir = await Directory.systemTemp.createTemp('binaa_outbox_');
     addTearDown(() => dir.delete(recursive: true));
     final file = File('${dir.path}/local.sqlite');
 

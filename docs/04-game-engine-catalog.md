@@ -282,7 +282,7 @@ Result event (one trial):
 This answers the second part of the user's input: a child plays assigned games on a phone at home, and the center sees and manages the statistics and the plan.
 
 ```
-Specialist (dashboard)                Backend (D1 BaaS; D14 open)               Child device (Benaa app, Skill Building)
+Specialist (dashboard)                Backend (D1 BaaS; D14 open)               Child device (Binaa app, Skill Building)
 ──────────────────────                ───────────────────────────               ────────────────────────────────────────
 assigns activity in the plan  ──────► assignment stored ──────────────────────► assignment + content cached on device
 sets difficulty / overrides                                                      child plays (offline possible)

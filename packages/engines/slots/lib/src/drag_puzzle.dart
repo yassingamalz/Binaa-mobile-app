@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One trial of ENG.DRAG_PUZZLE: a picture cut into a 2×2 grid. Part and
@@ -367,8 +367,8 @@ class _DragPuzzlePlayAreaState extends State<DragPuzzlePlayArea> {
   }
 
   Widget _boardView(double size, double gap) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     final next = _next;
     final level = props.hintLevel;
     final ghost = level >= 2 || _modelling
@@ -458,7 +458,7 @@ class _SelectableCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final card = AnswerCard(
       size: size,
       state: state,

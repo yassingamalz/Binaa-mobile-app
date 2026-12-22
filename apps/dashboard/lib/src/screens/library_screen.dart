@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -134,14 +134,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(
-                BenaaSpacing.lg,
+                BinaaSpacing.lg,
                 0,
-                BenaaSpacing.lg,
-                BenaaSpacing.md,
+                BinaaSpacing.lg,
+                BinaaSpacing.md,
               ),
               child: Wrap(
-                spacing: BenaaSpacing.sm,
-                runSpacing: BenaaSpacing.sm,
+                spacing: BinaaSpacing.sm,
+                runSpacing: BinaaSpacing.sm,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   SizedBox(
@@ -233,14 +233,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         return GridView.count(
                           key: const Key('libraryGrid'),
                           padding: const EdgeInsets.fromLTRB(
-                            BenaaSpacing.lg,
+                            BinaaSpacing.lg,
                             0,
-                            BenaaSpacing.lg,
-                            BenaaSpacing.lg,
+                            BinaaSpacing.lg,
+                            BinaaSpacing.lg,
                           ),
                           crossAxisCount: columns,
-                          mainAxisSpacing: BenaaSpacing.md,
-                          crossAxisSpacing: BenaaSpacing.md,
+                          mainAxisSpacing: BinaaSpacing.md,
+                          crossAxisSpacing: BinaaSpacing.md,
                           childAspectRatio: 1.9,
                           children: [
                             for (final a in shown)
@@ -314,7 +314,7 @@ class _ActivityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final a = activity;
     final title = activityTitle(context, a.title, a.activityId);
@@ -325,11 +325,11 @@ class _ActivityCard extends StatelessWidget {
       key: Key('activity_${a.activityId}'),
       color: tokens.surfaceCard,
       shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.md)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.md)),
         side: BorderSide(color: tokens.outline),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(BenaaSpacing.md),
+        padding: const EdgeInsets.all(BinaaSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -341,17 +341,17 @@ class _ActivityCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: tokens.ink,
-                      fontWeight: BenaaFonts.bold,
+                      fontWeight: BinaaFonts.bold,
                     ),
                   ),
                 ),
                 CodeChip('v${a.version}', tone: ChipTone.neutral),
               ],
             ),
-            const SizedBox(height: BenaaSpacing.xs),
+            const SizedBox(height: BinaaSpacing.xs),
             Wrap(
-              spacing: BenaaSpacing.xs,
-              runSpacing: BenaaSpacing.xxs,
+              spacing: BinaaSpacing.xs,
+              runSpacing: BinaaSpacing.xxs,
               children: [
                 CodeChip(a.primarySkill),
                 for (final s in a.secondarySkills)
@@ -375,7 +375,7 @@ class _ActivityCard extends StatelessWidget {
                   ),
               ],
             ),
-            const SizedBox(height: BenaaSpacing.xs),
+            const SizedBox(height: BinaaSpacing.xs),
             Expanded(
               child: Text(
                 [

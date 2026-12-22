@@ -2,7 +2,7 @@
 /// locale-neutral JSON of one exercise (D17, D28). No Flutter imports.
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 
 import 'json_reader.dart';
 

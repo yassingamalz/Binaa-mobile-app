@@ -498,10 +498,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityNameDefault => 'Game';
 
   @override
-  String get dashAppTitle => 'Benaa – Dashboard';
+  String get dashAppTitle => 'Binaa – Dashboard';
 
   @override
-  String get dashBrandName => 'Benaa';
+  String get dashBrandName => 'Binaa';
 
   @override
   String get dashBrandSubtitle => 'Dashboard';
@@ -591,7 +591,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashErrorNotStaff =>
-      'This account has no dashboard access. Parents use the Benaa app.';
+      'This account has no dashboard access. Parents use the Binaa app.';
 
   @override
   String get dashErrorDeactivated =>
@@ -670,7 +670,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashInviteIntro =>
-      'Create your Benaa account with the e-mail address that received the invitation.';
+      'Create your Binaa account with the e-mail address that received the invitation.';
 
   @override
   String get dashNameLabel => 'Display name';
@@ -686,7 +686,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashInviteGuardianDone =>
-      'Your account is ready. Parents use the Benaa app on a phone or tablet.';
+      'Your account is ready. Parents use the Binaa app on a phone or tablet.';
 
   @override
   String get dashRoleAdmin => 'Admin';
@@ -744,7 +744,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose at least one role. To remove all roles, deactivate the account.';
 
   @override
-  String get dashInviteDialogTitle => 'Invite to Benaa';
+  String get dashInviteDialogTitle => 'Invite to Binaa';
 
   @override
   String get dashInviteRoleLabel => 'Role';
@@ -1206,7 +1206,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInSubtitle =>
-      'Your account comes with an invitation from Benaa Center.';
+      'Your account comes with an invitation from Binaa Center.';
 
   @override
   String get emailLabel => 'Email';
@@ -1506,14 +1506,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsHelpBody =>
-      'For help with your account or the children linked to it, please contact Benaa Center.';
+      'For help with your account or the children linked to it, please contact Binaa Center.';
 
   @override
   String get settingsAbout => 'About';
 
   @override
   String settingsAboutBody(String version) {
-    return 'Benaa – the Benaa Center app. Version $version';
+    return 'Binaa – the Binaa Center app. Version $version';
   }
 
   @override
@@ -2447,7 +2447,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parentNoChildren =>
-      'No child is linked to your account yet. Please contact Benaa Center.';
+      'No child is linked to your account yet. Please contact Binaa Center.';
 
   @override
   String get parentActivitiesTitle => 'Home activities';
@@ -3110,7 +3110,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashReportFooter =>
-      'Benaa Center · practice report · not a diagnosis and not a test result';
+      'Binaa Center · practice report · not a diagnosis and not a test result';
 
   @override
   String get dashReportOpenedPrint =>
@@ -3490,7 +3490,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parentPushPreview =>
-      'There is news from the center. Open Benaa to see it.';
+      'There is news from the center. Open Binaa to see it.';
 
   @override
   String get parentExportAction => 'Keep or share a summary';
@@ -3542,7 +3542,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parentGeneralGuidanceNote =>
-      'These are general tips from Benaa Center, not about your child\'s results.';
+      'These are general tips from Binaa Center, not about your child\'s results.';
 
   @override
   String get dashOffscreenTask => 'Off-screen task';

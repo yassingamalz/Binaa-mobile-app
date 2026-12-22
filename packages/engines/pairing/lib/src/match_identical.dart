@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One option card of a pairing trial.
@@ -417,7 +417,7 @@ class _MatchIdenticalPlayAreaState extends State<MatchIdenticalPlayArea> {
       onAcceptWithDetails: (_) => _choose(option.optionId),
       builder: (context, candidates, rejected) => AnimatedScale(
         scale: candidates.isNotEmpty ? 1.06 : 1,
-        duration: BenaaMotion.short,
+        duration: BinaaMotion.short,
         child: AnswerCard(
           key: Key('answerCard_${option.optionId}'),
           size: size,
@@ -456,12 +456,12 @@ class MatchTargetCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     final s = size;
     return AnimatedScale(
       scale: selected && !lifted ? 1.05 : 1,
-      duration: BenaaMotion.short,
+      duration: BinaaMotion.short,
       child: Container(
         key: selected ? const Key('matchTargetSelected') : null,
         width: s,

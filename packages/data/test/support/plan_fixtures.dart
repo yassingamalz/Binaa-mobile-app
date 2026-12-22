@@ -1,4 +1,4 @@
-import 'package:benaa_data/benaa_data.dart';
+import 'package:binaa_data/binaa_data.dart';
 
 /// Fictional test data only (CLAUDE.md section 2): random UUIDs, no names.
 const planChild = '44444444-4444-4444-8444-444444444444';

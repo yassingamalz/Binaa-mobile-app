@@ -11,14 +11,14 @@ enum WindowSizeClass {
 
   /// Size class for a given logical [width].
   static WindowSizeClass fromWidth(double width) {
-    if (width < BenaaBreakpoints.medium) return WindowSizeClass.compact;
-    if (width < BenaaBreakpoints.expanded) return WindowSizeClass.medium;
+    if (width < BinaaBreakpoints.medium) return WindowSizeClass.compact;
+    if (width < BinaaBreakpoints.expanded) return WindowSizeClass.medium;
     return WindowSizeClass.expanded;
   }
 }
 
 /// Breakpoint widths in logical pixels.
-abstract final class BenaaBreakpoints {
+abstract final class BinaaBreakpoints {
   /// Smallest width of the medium class.
   static const double medium = 600;
 

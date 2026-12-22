@@ -5,7 +5,7 @@
 /// in every seed and test (NFR-PRIV-11) and are never logged.
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:flutter/foundation.dart';
 
 /// The signed-in staff member and the center they work in.

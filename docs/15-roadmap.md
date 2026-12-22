@@ -60,7 +60,7 @@ Engine order follows catalog 5.3: shared components + F1 (odd one out, then soun
 
 ### Phase 4 – MVP → Gate G4
 
-Goal: Benaa app (Skill Building + parent area) and specialist dashboard closing the loop.
+Goal: Binaa app (Skill Building + parent area) and specialist dashboard closing the loop.
 
 | Milestone [Suggestion] | Stories | Epic |
 | --- | --- | --- |

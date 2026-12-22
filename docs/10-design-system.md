@@ -1,9 +1,9 @@
 # 10 – UX/UI design system
 
 - Backlog: BK-019 · Phase 1 · Batch 04 · Visual: yes (screenshots in `packages/design_system/test/goldens/`)
-- Product: **Benaa – بناء** (D9), one modular app (D10); the child module **تنمية المهارات / Skill Building** is landscape on phone and tablet (D8)
-- Sources: `docs/brief-center.md` section 12, `docs/09-non-functional-requirements.md` section 3 (NFR-A11Y), `CLAUDE.md` sections 6, 7, 9, 10, `docs/project/DECISIONS.md` (D8, D23, D24, D25, D33, D34 → D46, D35, D36), the user's references `design/references/BK-032/`, the raster logo `assets/brand/logo.jpg` and the delivered illustrations in `apps/benaa_app/assets/illustrations/`
-- Code: `packages/design_system` (`benaa_design_system`) – the single source of every value in this document
+- Product: **Binaa – بناء** (D9), one modular app (D10); the child module **تنمية المهارات / Skill Building** is landscape on phone and tablet (D8)
+- Sources: `docs/brief-center.md` section 12, `docs/09-non-functional-requirements.md` section 3 (NFR-A11Y), `CLAUDE.md` sections 6, 7, 9, 10, `docs/project/DECISIONS.md` (D8, D23, D24, D25, D33, D34 → D46, D35, D36), the user's references `design/references/BK-032/`, the raster logo `assets/brand/logo.jpg` and the delivered illustrations in `apps/binaa_app/assets/illustrations/`
+- Code: `packages/design_system` (`binaa_design_system`) – the single source of every value in this document
 - Status: **Draft for user review – awaiting visual approval**
 
 Labels (CLAUDE.md section 10): **[Suggestion]** = Claude's proposal, not from the brief or a user decision. **[Unverified]** = a fact that could not be confirmed. **[Assumption – pending ARxxx/Dx]** = proceeds on an open item.
@@ -16,7 +16,7 @@ Labels (CLAUDE.md section 10): **[Suggestion]** = Claude's proposal, not from th
 2. **The logo palette is the brand**: purple, magenta, orange, blush (CLAUDE.md section 10). Saturated brand colours are used for small, meaningful areas (buttons, the selected rail item, icons); large areas are white or very light tints.
 3. **Accessible by construction**: every text pair in the token tables meets WCAG 2.2 AA (high-contrast mode: AAA), every interactive boundary 3:1, targets ≥ 48 dp (child game elements ≥ 64 dp). The contrast numbers below are computed, and the same checks run as unit tests (`packages/design_system/test/bk019_golden_test.dart`, group `tokens`).
 4. **Three token sets, one component set**: standard, low-stimulation and high-contrast modes swap tokens, never components or layouts, so the item count and difficulty never change with the mode (NFR-A11Y-06).
-5. **No hex values in app code**: apps read `BenaaColors`, `BenaaSpacing`, `BenaaRadius`, `BenaaSizes`, `BenaaTypeScale`, `BenaaMotion` or – for mode-aware widgets – `BenaaTokens.of(context)`.
+5. **No hex values in app code**: apps read `BinaaColors`, `BinaaSpacing`, `BinaaRadius`, `BinaaSizes`, `BinaaTypeScale`, `BinaaMotion` or – for mode-aware widgets – `BinaaTokens.of(context)`.
 
 ## 2. Colour
 
@@ -47,7 +47,7 @@ Contrast ratio = (L1 + 0.05) / (L2 + 0.05) with the WCAG 2.x relative luminance 
 
 Each token is listed with the text or adjacent colour it is used with. Numbers computed by script from the hex values (same formula as the unit tests).
 
-#### Standard mode (`BenaaColors`, `BenaaTokens.standard`)
+#### Standard mode (`BinaaColors`, `BinaaTokens.standard`)
 
 | Token | Hex | Role | Paired with | Pair hex | Contrast | WCAG 2.2 check |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ Each token is listed with the text or adjacent colour it is used with. Numbers c
 | `focus` | `#1D5FBF` | Focus ring (3 dp) | `surfaceCard` | `#FFFFFF` | 6.10:1 | UI/graphic ≥ 3:1: pass |
 | `placeholder` | `#DCD8E0` | Asset placeholder box | `onPlaceholder` | `#55505C` | 5.56:1 | AA pass (≥ 4.5:1) |
 
-#### Low-stimulation mode (`BenaaTokens.lowStimulation`) [Suggestion]
+#### Low-stimulation mode (`BinaaTokens.lowStimulation`) [Suggestion]
 
 | Token | Hex | Role | Paired with | Pair hex | Contrast | WCAG 2.2 check |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ Each token is listed with the text or adjacent colour it is used with. Numbers c
 | `error` | `#A2423A` | Adult form errors | `surfaceCard` | `#FFFFFF` | 6.22:1 | AA pass (≥ 4.5:1) |
 | `focus` | `#1D5FBF` | Focus ring | `surfaceCard` | `#FFFFFF` | 6.10:1 | UI/graphic ≥ 3:1: pass |
 
-#### High-contrast mode (`BenaaTokens.highContrast`) [Suggestion]
+#### High-contrast mode (`BinaaTokens.highContrast`) [Suggestion]
 
 | Token | Hex | Role | Paired with | Pair hex | Contrast | WCAG 2.2 check |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -138,9 +138,9 @@ One pastel per world tile, as in references BK-032_03/_05 (user choice "Colori p
 | Learning (sand) | `#F6E6C6` / 12.0 | `#9A6A1C` / 4.72 / 3.83 | `#EDE6DB` / 10.6 | `#7E6338` / 5.63 | `#5C4011` / 9.6 |
 | Independence (rose) | `#FCD0DC` / 10.7 | `#CC3A62` / 4.83 / 3.49 | `#F2E2E6` / 10.5 | `#AB5B71` / 4.70 | `#7A233B` / 9.9 |
 
-In low-stimulation mode tiles use the calm pair (`calmBackground`, `calmAccent`). In high-contrast mode the tile background is white with black ink (21:1) and a 2 dp black outline (`BenaaWorldColor.adaptTo(tokens)`); the illustration keeps its colours. Colour is never the only way to tell worlds apart: each has an illustration and a spoken name. Unit tests: `packages/design_system/test/bk034_world_tiles_test.dart`.
+In low-stimulation mode tiles use the calm pair (`calmBackground`, `calmAccent`). In high-contrast mode the tile background is white with black ink (21:1) and a 2 dp black outline (`BinaaWorldColor.adaptTo(tokens)`); the illustration keeps its colours. Colour is never the only way to tell worlds apart: each has an illustration and a spoken name. Unit tests: `packages/design_system/test/bk034_world_tiles_test.dart`.
 
-New gradient `BenaaGradients.paintedSky` (`#8FCBF4` → `#CDE8FA` → `#EAF5E2`) for the training card, standard mode only [Suggestion].
+New gradient `BinaaGradients.paintedSky` (`#8FCBF4` → `#CDE8FA` → `#EAF5E2`) for the training card, standard mode only [Suggestion].
 
 ## 3. Typography
 
@@ -148,12 +148,12 @@ New gradient `BenaaGradients.paintedSky` (`#8FCBF4` → `#CDE8FA` → `#EAF5E2`)
 | --- | --- |
 | Family | **Cairo** for Arabic and English (one family, consistent mixed text) [Suggestion] |
 | Licence | SIL Open Font License 1.1 (`packages/design_system/fonts/cairo/OFL.txt`); source `ofl/cairo/Cairo[slnt,wght].ttf` in github.com/google/fonts; bundled as static instances (no network font loading) |
-| Bundled weights | Regular 400, SemiBold 600, Bold 700 (`BenaaFonts.regular/semiBold/bold`). Other weights are not used – Material's default 500 for labels is mapped to 600 in the theme |
+| Bundled weights | Regular 400, SemiBold 600, Bold 700 (`BinaaFonts.regular/semiBold/bold`). Other weights are not used – Material's default 500 for labels is mapped to 600 in the theme |
 | Digits | Arabic UI may show Arabic-Indic (١٢٣) or Western (123) digits; Cairo renders both. Which one the child screens use is an open question (section 14) |
 | Line height | From the font (no fixed `height`): Cairo's tall Arabic ascenders/descenders keep diacritics (ـًـّـ) unclipped (NFR-L10N-08) |
 | Text scaling | Respected in adult screens up to 200 % (NFR-A11Y-03); child screens keep layout stable, text is secondary to audio (NFR-A11Y-08) |
 
-### 3.1 Type scale (`BenaaTypeScale`, sizes in logical px) [Suggestion]
+### 3.1 Type scale (`BinaaTypeScale`, sizes in logical px) [Suggestion]
 
 Sizes are the Material 3 defaults, so existing screens keep their metrics; colours come from the mode tokens.
 
@@ -178,7 +178,7 @@ Specimen: `BK-019_typography_<ar|en>_<device>_landscape.png`.
 
 ## 4. Spacing, radii, sizes
 
-### 4.1 Spacing (`BenaaSpacing`, 4 dp grid) [Suggestion]
+### 4.1 Spacing (`BinaaSpacing`, 4 dp grid) [Suggestion]
 
 | Token | dp | Typical use |
 | --- | --- | --- |
@@ -191,7 +191,7 @@ Specimen: `BK-019_typography_<ar|en>_<device>_landscape.png`.
 | xxl | 48 | Hero spacing |
 | xxxl | 64 | Welcome / reward screens |
 
-### 4.2 Radii (`BenaaRadius`) [Suggestion]
+### 4.2 Radii (`BinaaRadius`) [Suggestion]
 
 | Token | dp | Use |
 | --- | --- | --- |
@@ -201,7 +201,7 @@ Specimen: `BK-019_typography_<ar|en>_<device>_landscape.png`.
 | lg | 24 | Cards, world tiles, game targets |
 | xl | 32 | Hero cards, dialogs; pill buttons use `StadiumBorder` |
 
-### 4.3 Sizes (`BenaaSizes`)
+### 4.3 Sizes (`BinaaSizes`)
 
 | Token | dp | Rule |
 | --- | --- | --- |
@@ -215,7 +215,7 @@ Specimen: `BK-019_typography_<ar|en>_<device>_landscape.png`.
 | progressBarHeight | 8 | Progress bars |
 | maxContentWidth | 960 | Readable width of text blocks on wide screens |
 
-## 5. Elevation and shadows (`BenaaShadows`) [Suggestion]
+## 5. Elevation and shadows (`BinaaShadows`) [Suggestion]
 
 | Level | Token | Value | Use |
 | --- | --- | --- | --- |
@@ -228,14 +228,14 @@ Shadows are tinted purple, never black. No other elevation levels; dialogs use M
 ## 6. Iconography and illustrations
 
 - **UI icons**: Material Icons, *rounded* variant (`Icons.*_rounded`), filled, 24 dp (adult) / 32 dp (child). Colour from tokens (`tertiary` unselected rail icons, `onPrimary` on fills). Directional icons (arrows, play) use `matchTextDirection` where the meaning follows reading direction; media "play" stays pointing right in both languages.
-- **World icons**: PNG illustrations in `apps/benaa_app/assets/illustrations/worlds/` (`world_<id>.png`, 512 × 512, transparent, delivered as AR-005). Style: **soft 3D glossy** objects (rounded, shiny highlights, gentle shadows, saturated but soft colours), one object per world, no text.
+- **World icons**: PNG illustrations in `apps/binaa_app/assets/illustrations/worlds/` (`world_<id>.png`, 512 × 512, transparent, delivered as AR-005). Style: **soft 3D glossy** objects (rounded, shiny highlights, gentle shadows, saturated but soft colours), one object per world, no text.
 - **Characters and scenes**: **2D soft illustration** (AR-003, AR-004, AR-006: `characters/`, `scenes/`, `decor/`), same family as the references; style block and fixed characters in `design/asset-style.md`.
 - Illustrations are never placed as a picture of a screen; missing art uses the labelled grey placeholder (`placeholder` / `onPlaceholder`, D25) and never ships.
 - High-contrast mode keeps the illustrations; low-stimulation mode uses them static (no idle animation) and – later – low-clutter variants where the request specifies them (NFR-A11Y-06) [Suggestion].
 
 ## 7. Components
 
-All components come from the Material 3 theme built by `BenaaTheme.fromTokens` or are small custom widgets reading `BenaaTokens.of(context)`. Specimens: `BK-019_components*` and `BK-019_child_elements*`.
+All components come from the Material 3 theme built by `BinaaTheme.fromTokens` or are small custom widgets reading `BinaaTokens.of(context)`. Specimens: `BK-019_components*` and `BK-019_child_elements*`.
 
 | Component | Spec [Suggestion] | Modes |
 | --- | --- | --- |
@@ -256,7 +256,7 @@ All components come from the Material 3 theme built by `BenaaTheme.fromTokens` o
 
 Touch targets: every control ≥ 48 × 48 dp (`MaterialTapTargetSize.padded`); child game elements ≥ 64 dp; verified by widget tests in the app (`touch targets meet 48 dp`, `child world tiles are at least 64 dp`).
 
-## 8. Motion (`BenaaMotion`) [Suggestion]
+## 8. Motion (`BinaaMotion`) [Suggestion]
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -271,7 +271,7 @@ Rules: animations are optional and short (brief section 12); nothing flashes; no
 
 ## 9. Modes
 
-Three token sets (`BenaaTokens.standard`, `.lowStimulation`, `.highContrast`), attached to the theme as a `ThemeExtension` (`BenaaTheme.light()`, `.lowStimulation()`, `.highContrast()`, `.forMode(mode)`). The two comfort settings are independent toggles that guardians may change (D33); `BenaaTheme.resolve(lowStimulation:, highContrast:)` combines them: **high contrast decides colours and outlines, low stimulation decides decoration and motion**.
+Three token sets (`BinaaTokens.standard`, `.lowStimulation`, `.highContrast`), attached to the theme as a `ThemeExtension` (`BinaaTheme.light()`, `.lowStimulation()`, `.highContrast()`, `.forMode(mode)`). The two comfort settings are independent toggles that guardians may change (D33); `BinaaTheme.resolve(lowStimulation:, highContrast:)` combines them: **high contrast decides colours and outlines, low stimulation decides decoration and motion**.
 
 | Aspect | Standard | Low-stimulation [Suggestion] | High-contrast [Suggestion] |
 | --- | --- | --- | --- |
@@ -292,7 +292,7 @@ Screenshots: `BK-019_<colours|components|child_elements>_low_stimulation_*` and 
 - Arabic (default) is RTL, English LTR; text alignment, reading order, padding (`EdgeInsetsDirectional`), progress fill direction and the order of content inside cards follow the text direction.
 - **Child screens follow full RTL mirroring (D46, supersedes D34, 2026-12-06)**: in Arabic the navigation rail is on the **right**, world tiles start from the **right**, arrows point left, the current page dot is on the right and the pointing mascot is mirrored. English is the exact mirror. (Specimen `BK-019_child_elements_ar_*` shows this order.)
 - Icons with a direction (back, forward arrows) mirror with the text direction; media play, clocks and checkmarks do not mirror.
-- Mixed text (English words or Western digits inside Arabic) is isolated correctly (NFR-L10N-07); specimen line "بناء Benaa ١٢٣ 123".
+- Mixed text (English words or Western digits inside Arabic) is isolated correctly (NFR-L10N-07); specimen line "بناء Binaa ١٢٣ 123".
 - No letter-spacing and no italics for Arabic; Arabic text is never truncated mid-word in child screens – layouts give it room instead.
 
 ## 11. Responsive layout
@@ -303,7 +303,7 @@ Screenshots: `BK-019_<colours|components|child_elements>_low_stimulation_*` and 
 | medium | 600–839 | Phones in landscape (e.g. `phone_small` 800 × 360): rail 76 dp, compact type (headlineSmall, bodyMedium), 2 rows of tiles may scroll | Small tablets portrait: one column, wider margins |
 | expanded | ≥ 840 | Tablets in landscape (e.g. `ipad11` 1194 × 834): rail 96 dp, full type scale | Two panes where useful |
 
-`WindowSizeClass.fromWidth(width)` and `BenaaBreakpoints` implement the classes. No layout depends on a device model; layouts also check the available **height** (landscape phones have only ~312–336 dp after insets). Safe areas are always respected. Device matrix and golden sizes: CLAUDE.md section 9 (verify against current device specs before freezing) [Unverified].
+`WindowSizeClass.fromWidth(width)` and `BinaaBreakpoints` implement the classes. No layout depends on a device model; layouts also check the available **height** (landscape phones have only ~312–336 dp after insets). Safe areas are always respected. Device matrix and golden sizes: CLAUDE.md section 9 (verify against current device specs before freezing) [Unverified].
 
 ## 12. Golden specimen sheets (screenshots)
 
@@ -322,16 +322,16 @@ Screenshots: `BK-019_<colours|components|child_elements>_low_stimulation_*` and 
 
 | File | Content |
 | --- | --- |
-| `colors.dart` | `BenaaColors` – standard-mode values (all previous names kept; new: `primaryLight`, `secondaryDeep`, `tertiaryLight`, `brandBlush`, `outlineStrong`, `error`, `focus`) |
-| `tokens.dart` | `BenaaThemeMode`, `BenaaTokens` (`ThemeExtension`, three const sets, `resolve`, `of`, `cardDecoration`, `primaryButtonDecoration`) |
-| `theme.dart` | `BenaaTheme.light()` (unchanged entry point), `lowStimulation()`, `highContrast()`, `forMode()`, `resolve()`, `fromTokens()` |
-| `typography.dart` | `BenaaFonts`, `BenaaTypeScale` |
-| `spacing.dart`, `sizes.dart`, `breakpoints.dart` | `BenaaSpacing`, `BenaaRadius`, `BenaaSizes`, `WindowSizeClass`, `BenaaBreakpoints` |
-| `effects.dart`, `motion.dart` | `BenaaShadows` (+ `none`), `BenaaGradients`, `BenaaMotion` |
-| `world_colors.dart` | `BenaaWorldColors` (+ `all`), `BenaaWorldColor.adaptTo` |
-| `waves.dart` | `BenaaWaveBackground` – paints only the flat background when `decorativeWaves` is off |
+| `colors.dart` | `BinaaColors` – standard-mode values (all previous names kept; new: `primaryLight`, `secondaryDeep`, `tertiaryLight`, `brandBlush`, `outlineStrong`, `error`, `focus`) |
+| `tokens.dart` | `BinaaThemeMode`, `BinaaTokens` (`ThemeExtension`, three const sets, `resolve`, `of`, `cardDecoration`, `primaryButtonDecoration`) |
+| `theme.dart` | `BinaaTheme.light()` (unchanged entry point), `lowStimulation()`, `highContrast()`, `forMode()`, `resolve()`, `fromTokens()` |
+| `typography.dart` | `BinaaFonts`, `BinaaTypeScale` |
+| `spacing.dart`, `sizes.dart`, `breakpoints.dart` | `BinaaSpacing`, `BinaaRadius`, `BinaaSizes`, `WindowSizeClass`, `BinaaBreakpoints` |
+| `effects.dart`, `motion.dart` | `BinaaShadows` (+ `none`), `BinaaGradients`, `BinaaMotion` |
+| `world_colors.dart` | `BinaaWorldColors` (+ `all`), `BinaaWorldColor.adaptTo` |
+| `waves.dart` | `BinaaWaveBackground` – paints only the flat background when `decorativeWaves` is off |
 
-Existing app widgets that use `BenaaColors` / `BenaaShadows` / `BenaaGradients` directly show the standard look in every mode; switching them to `BenaaTokens.of(context)` is app work (BK-033 or a follow-up item) [Suggestion].
+Existing app widgets that use `BinaaColors` / `BinaaShadows` / `BinaaGradients` directly show the standard look in every mode; switching them to `BinaaTokens.of(context)` is app work (BK-033 or a follow-up item) [Suggestion].
 
 ## 14. Open questions
 

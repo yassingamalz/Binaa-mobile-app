@@ -19,19 +19,19 @@ To be checked on the provider's documentation and the chosen plan before the pil
 
 **What:** `pg_dump` of the schemas `public`, `private` and `auth`, plus a copy of the storage buckets `consent-texts` and `exports` (and `content-media`/`content-drafts`, which can also be rebuilt from the repo).
 
-**Credentials:** the service connection string comes from a secret store (password manager or CI secret, e.g. environment variable `BENAA_BACKUP_DB_URL`); it is **never** written into the repo, scripts or logs.
+**Credentials:** the service connection string comes from a secret store (password manager or CI secret, e.g. environment variable `BINAA_BACKUP_DB_URL`); it is **never** written into the repo, scripts or logs.
 
 **Commands (outline):**
 
 ```bash
 # Database (custom format, compressed)
-pg_dump "$BENAA_BACKUP_DB_URL" --format=custom --no-owner \
+pg_dump "$BINAA_BACKUP_DB_URL" --format=custom --no-owner \
   --schema=public --schema=private --schema=auth \
-  --file="benaa-$(date -u +%Y%m%dT%H%MZ).dump"
+  --file="binaa-$(date -u +%Y%m%dT%H%MZ).dump"
 
 # Encrypt before it leaves the machine (age or gpg with the backup public key)
-age -r "$BENAA_BACKUP_AGE_RECIPIENT" -o "benaa-<timestamp>.dump.age" "benaa-<timestamp>.dump"
-shred -u "benaa-<timestamp>.dump"
+age -r "$BINAA_BACKUP_AGE_RECIPIENT" -o "binaa-<timestamp>.dump.age" "binaa-<timestamp>.dump"
+shred -u "binaa-<timestamp>.dump"
 
 # Storage: copy bucket objects with the provider's S3-compatible API or CLI [Unverified – tool],
 # then encrypt the archive the same way.
@@ -50,9 +50,9 @@ Run before the pilot and then every [3 months – Suggestion], and after any cha
 1. Pick the backup to test (provider backup or own dump); note its timestamp (this sets the measured RPO).
 2. Start the clock (RTO measurement).
 3. Create a **fresh target**: a new empty Supabase project in the allowed region, or a local Postgres with the Supabase stubs (`backend/supabase/tests/stubs/`). Never restore over production for a test.
-4. Restore: provider restore into the new project, or decrypt and run `pg_restore --no-owner --dbname "$TARGET_DB_URL" benaa-<timestamp>.dump`. Copy storage objects back into the buckets.
+4. Restore: provider restore into the new project, or decrypt and run `pg_restore --no-owner --dbname "$TARGET_DB_URL" binaa-<timestamp>.dump`. Copy storage objects back into the buckets.
 5. Run the SQL test suite against the restored database:
-   `BENAA_TEST_EXISTING=1 PGDATABASE=<db> bash backend/supabase/tests/run_local.sh`
+   `BINAA_TEST_EXISTING=1 PGDATABASE=<db> bash backend/supabase/tests/run_local.sh`
    (the tests use fictional fixtures; on a copy with real data run only the structural/RLS tests that do not insert, or use a copy of the fictional staging dataset [Suggestion]).
 6. Spot checks: row counts of `children`, `result_events`, `consent_records`, `audit_log` match the source at backup time; latest `audit_log` row time; one `consent_texts` file hash matches `body_sha256`; sign in as a fictional test admin on the restored project and open a fictional child.
 7. Stop the clock; record RTO and RPO in the log below.

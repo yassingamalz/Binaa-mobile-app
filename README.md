@@ -1,6 +1,6 @@
-# Benaa – بناء
+# Binaa – بناء
 
-Bilingual (Arabic RTL default + English LTR) Flutter platform for Benaa Center: children, specialists and parents around individual development plans.
+Bilingual (Arabic RTL default + English LTR) Flutter platform for Binaa Center: children, specialists and parents around individual development plans.
 
 - Rules for Claude Code: [`CLAUDE.md`](CLAUDE.md)
 - Center brief: [`docs/brief-center.md`](docs/brief-center.md) · Project plan: [`docs/brief.md`](docs/brief.md)
@@ -10,7 +10,7 @@ Bilingual (Arabic RTL default + English LTR) Flutter platform for Benaa Center: 
 
 | Path | Content |
 | --- | --- |
-| `apps/benaa_app/` | The single Benaa mobile/tablet app (D10), modular; first module: تنمية المهارات / Skill Building (D9) |
+| `apps/binaa_app/` | The single Binaa mobile/tablet app (D10), modular; first module: تنمية المهارات / Skill Building (D9) |
 | `apps/dashboard/` | Specialist and admin dashboard (web, per D2) |
 | `packages/` | Shared Dart packages: design system, l10n, models, game engine, engines, data |
 | `backend/` | Backend (per D1, open) |

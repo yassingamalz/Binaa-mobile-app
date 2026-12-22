@@ -1,6 +1,6 @@
-# core_models (`benaa_core_models`)
+# core_models (`binaa_core_models`)
 
-Shared pure-Dart domain models for the Benaa app, the dashboard, the game
+Shared pure-Dart domain models for the Binaa app, the dashboard, the game
 engines and the content tools (BK-035). No Flutter import, no runtime
 dependency, no dependency on other repository packages
 (docs/12-architecture.md 5.2).

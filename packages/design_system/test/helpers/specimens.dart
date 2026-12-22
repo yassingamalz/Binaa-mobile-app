@@ -4,7 +4,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Specimen sheets.
@@ -17,10 +17,10 @@ String sheetId(Sheet s) => switch (s) {
   Sheet.childElements => 'child_elements',
 };
 
-String modeId(BenaaThemeMode m) => switch (m) {
-  BenaaThemeMode.standard => '',
-  BenaaThemeMode.lowStimulation => '_low_stimulation',
-  BenaaThemeMode.highContrast => '_high_contrast',
+String modeId(BinaaThemeMode m) => switch (m) {
+  BinaaThemeMode.standard => '',
+  BinaaThemeMode.lowStimulation => '_low_stimulation',
+  BinaaThemeMode.highContrast => '_high_contrast',
 };
 
 /// Bilingual specimen captions.
@@ -37,13 +37,13 @@ class Captions {
     Sheet.childElements => t('Child elements', 'عناصر الطفل'),
   };
 
-  String mode(BenaaThemeMode m) => switch (m) {
-    BenaaThemeMode.standard => t('Standard mode', 'الوضع العادي'),
-    BenaaThemeMode.lowStimulation => t(
+  String mode(BinaaThemeMode m) => switch (m) {
+    BinaaThemeMode.standard => t('Standard mode', 'الوضع العادي'),
+    BinaaThemeMode.lowStimulation => t(
       'Low-stimulation mode',
       'وضع التحفيز المنخفض',
     ),
-    BenaaThemeMode.highContrast => t(
+    BinaaThemeMode.highContrast => t(
       'High-contrast mode',
       'وضع التباين العالي',
     ),
@@ -67,7 +67,7 @@ class SpecimenPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = BenaaTokens.of(context);
+    final t = BinaaTokens.of(context);
     final c = Captions(ar);
     final text = Theme.of(context).textTheme;
     return Directionality(
@@ -77,8 +77,8 @@ class SpecimenPage extends StatelessWidget {
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: BenaaSpacing.md,
-              vertical: BenaaSpacing.sm,
+              horizontal: BinaaSpacing.md,
+              vertical: BinaaSpacing.sm,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -86,11 +86,11 @@ class SpecimenPage extends StatelessWidget {
                 Row(
                   children: [
                     Text(c.sheet(sheet), style: text.titleLarge),
-                    const SizedBox(width: BenaaSpacing.md),
+                    const SizedBox(width: BinaaSpacing.md),
                     Text('${c.mode(t.mode)} · BK-019', style: text.bodySmall),
                   ],
                 ),
-                const SizedBox(height: BenaaSpacing.sm),
+                const SizedBox(height: BinaaSpacing.sm),
                 Expanded(
                   child: switch (sheet) {
                     Sheet.colours => _ColourSheet(c: c),
@@ -147,22 +147,22 @@ class _ColourSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = BenaaTokens.of(context);
-    final standard = t.mode == BenaaThemeMode.standard;
+    final t = BinaaTokens.of(context);
+    final standard = t.mode == BinaaThemeMode.standard;
     final swatches = [
       _Swatch('primary', t.primary, t.onPrimary),
       _Swatch('primaryDark', t.primaryDark, t.onPrimary),
       if (standard)
         const _Swatch(
           'primaryLight',
-          BenaaColors.primaryLight,
-          BenaaColors.white,
+          BinaaColors.primaryLight,
+          BinaaColors.white,
         ),
       _Swatch('secondary', t.secondary, t.onPrimary),
       _Swatch('secondaryDeep', t.secondaryDeep, t.onPrimary),
       _Swatch('tertiary', t.tertiary, t.onTertiary),
       if (standard)
-        const _Swatch('brandBlush', BenaaColors.brandBlush, BenaaColors.ink),
+        const _Swatch('brandBlush', BinaaColors.brandBlush, BinaaColors.ink),
       _Swatch('surface', t.surface, t.ink),
       _Swatch('surfaceCard', t.surfaceCard, t.ink),
       _Swatch('surfaceTint', t.surfaceTint, t.ink),
@@ -183,7 +183,7 @@ class _ColourSheet extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         const columns = 9;
-        const gap = BenaaSpacing.sm;
+        const gap = BinaaSpacing.sm;
         final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
         final rows = (swatches.length / columns).ceil();
         final height = ((constraints.maxHeight - gap * (rows - 1)) / rows)
@@ -212,7 +212,7 @@ class _SwatchTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = BenaaTokens.of(context);
+    final t = BinaaTokens.of(context);
     final text = Theme.of(context).textTheme;
     final ratio = contrast(s.fill, s.fg);
     final token = s.textSwatch ? s.fg : s.fill;
@@ -224,9 +224,9 @@ class _SwatchTile extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               color: s.fill,
-              borderRadius: BorderRadius.circular(BenaaRadius.md),
+              borderRadius: BorderRadius.circular(BinaaRadius.md),
               border: Border.all(
-                color: t.mode == BenaaThemeMode.highContrast
+                color: t.mode == BinaaThemeMode.highContrast
                     ? t.ink
                     : t.outline,
                 width: t.outlineWidth,
@@ -235,25 +235,25 @@ class _SwatchTile extends StatelessWidget {
             alignment: Alignment.center,
             child: FittedBox(
               child: Padding(
-                padding: const EdgeInsets.all(BenaaSpacing.xs),
+                padding: const EdgeInsets.all(BinaaSpacing.xs),
                 child: Text(
                   ar ? 'بناء Aa' : 'Aa بناء',
                   style: text.titleMedium?.copyWith(
                     color: s.fg,
-                    fontWeight: BenaaFonts.bold,
+                    fontWeight: BinaaFonts.bold,
                   ),
                 ),
               ),
             ),
           ),
         ),
-        const SizedBox(height: BenaaSpacing.xxs),
+        const SizedBox(height: BinaaSpacing.xxs),
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: AlignmentDirectional.centerStart,
           child: Text(
             s.name,
-            style: caption?.copyWith(fontWeight: BenaaFonts.bold),
+            style: caption?.copyWith(fontWeight: BinaaFonts.bold),
           ),
         ),
         Text(hex(token), style: caption, textDirection: TextDirection.ltr),
@@ -272,7 +272,7 @@ class _TypographySheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final t = BenaaTokens.of(context);
+    final t = BinaaTokens.of(context);
     final sample = c.t('Building skills together', 'احنا بنبني مع بعض');
     final short = c.t('Skill Building', 'تنمية المهارات');
     final rows = <(String, TextStyle?, String)>[
@@ -290,7 +290,7 @@ class _TypographySheet extends StatelessWidget {
       (
         c.t('Mixed text and digits', 'نص مختلط وأرقام'),
         text.titleMedium,
-        c.t('Benaa بناء 123 ١٢٣', 'بناء Benaa ١٢٣ 123'),
+        c.t('Binaa بناء 123 ١٢٣', 'بناء Binaa ١٢٣ 123'),
       ),
     ];
     Widget row((String, TextStyle?, String) r) {
@@ -298,7 +298,7 @@ class _TypographySheet extends StatelessWidget {
       final size = style?.fontSize?.round();
       final weight = style?.fontWeight?.value;
       return Padding(
-        padding: const EdgeInsets.only(bottom: BenaaSpacing.xxs),
+        padding: const EdgeInsets.only(bottom: BinaaSpacing.xxs),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -336,7 +336,7 @@ class _TypographySheet extends StatelessWidget {
             Expanded(
               child: Column(children: [for (final r in rows.take(5)) row(r)]),
             ),
-            const SizedBox(width: BenaaSpacing.md),
+            const SizedBox(width: BinaaSpacing.md),
             Expanded(
               child: Column(children: [for (final r in rows.skip(5)) row(r)]),
             ),
@@ -355,38 +355,38 @@ class _ComponentSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = BenaaTokens.of(context);
+    final t = BinaaTokens.of(context);
     final text = Theme.of(context).textTheme;
     final buttons = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _PrimaryButton(label: c.t('Start now', 'ابدأ الآن')),
-        const SizedBox(height: BenaaSpacing.sm),
+        const SizedBox(height: BinaaSpacing.sm),
         FilledButton(onPressed: () {}, child: Text(c.t('Continue', 'متابعة'))),
-        const SizedBox(height: BenaaSpacing.sm),
+        const SizedBox(height: BinaaSpacing.sm),
         OutlinedButton(
           onPressed: () {},
           child: Text(c.t('I am a parent', 'أنا وليّ أمر')),
         ),
-        const SizedBox(height: BenaaSpacing.xs),
+        const SizedBox(height: BinaaSpacing.xs),
         TextButton(onPressed: () {}, child: Text(c.t('Skip', 'تخطٍّ'))),
       ],
     );
     final card = Card(
       child: Padding(
-        padding: const EdgeInsets.all(BenaaSpacing.md),
+        padding: const EdgeInsets.all(BinaaSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(c.t('My journey', 'رحلتي في بناء'), style: text.titleLarge),
             Text(c.t('Stage two', 'المرحلة الثانية'), style: text.bodyMedium),
-            const SizedBox(height: BenaaSpacing.sm),
+            const SizedBox(height: BinaaSpacing.sm),
             const LinearProgressIndicator(value: 0.65),
-            const SizedBox(height: BenaaSpacing.sm),
+            const SizedBox(height: BinaaSpacing.sm),
             Wrap(
-              spacing: BenaaSpacing.sm,
-              runSpacing: BenaaSpacing.xs,
+              spacing: BinaaSpacing.sm,
+              runSpacing: BinaaSpacing.xs,
               children: [
                 FilterChip(
                   selected: true,
@@ -407,14 +407,14 @@ class _ComponentSheet extends StatelessWidget {
     final dialog = DecoratedBox(
       decoration: BoxDecoration(
         color: t.surfaceCard,
-        borderRadius: BorderRadius.circular(BenaaRadius.xl),
-        border: t.mode == BenaaThemeMode.highContrast
+        borderRadius: BorderRadius.circular(BinaaRadius.xl),
+        border: t.mode == BinaaThemeMode.highContrast
             ? Border.all(color: t.ink, width: t.outlineWidth)
             : Border.all(color: t.outline, width: t.outlineWidth),
         boxShadow: t.cardShadow,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(BenaaSpacing.md),
+        padding: const EdgeInsets.all(BinaaSpacing.md),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -425,7 +425,7 @@ class _ComponentSheet extends StatelessWidget {
               c.t('Hold the button for 3 seconds.', 'اضغط مطوّلًا ٣ ثوانٍ.'),
               style: text.bodyMedium,
             ),
-            const SizedBox(height: BenaaSpacing.sm),
+            const SizedBox(height: BinaaSpacing.sm),
             Align(
               alignment: AlignmentDirectional.centerEnd,
               child: TextButton(
@@ -446,9 +446,9 @@ class _ComponentSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(child: buttons),
-            const SizedBox(width: BenaaSpacing.md),
+            const SizedBox(width: BinaaSpacing.md),
             Expanded(child: card),
-            const SizedBox(width: BenaaSpacing.md),
+            const SizedBox(width: BinaaSpacing.md),
             Expanded(child: dialog),
           ],
         ),
@@ -465,11 +465,11 @@ class _PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = BenaaTokens.of(context);
+    final t = BinaaTokens.of(context);
     return DecoratedBox(
       decoration: t.primaryButtonDecoration(),
       child: SizedBox(
-        height: BenaaSizes.buttonHeight,
+        height: BinaaSizes.buttonHeight,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -478,7 +478,7 @@ class _PrimaryButton extends StatelessWidget {
               style: Theme.of(context).textTheme.titleMedium
                   ?.copyWith(color: t.onPrimary),
             ),
-            const SizedBox(width: BenaaSpacing.sm),
+            const SizedBox(width: BinaaSpacing.sm),
             Icon(
               Icons.play_arrow_rounded,
               color: t.onPrimary,
@@ -500,16 +500,16 @@ class _ChildSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = BenaaTokens.of(context);
+    final t = BinaaTokens.of(context);
     final text = Theme.of(context).textTheme;
-    final hc = t.mode == BenaaThemeMode.highContrast;
+    final hc = t.mode == BinaaThemeMode.highContrast;
 
     Widget railItem(IconData icon, String label, bool selected) => Container(
-      width: BenaaSizes.railWidth - 2 * BenaaSpacing.sm,
+      width: BinaaSizes.railWidth - 2 * BinaaSpacing.sm,
       height: 72,
       decoration: BoxDecoration(
         color: selected ? t.primary : null,
-        borderRadius: BorderRadius.circular(BenaaRadius.md),
+        borderRadius: BorderRadius.circular(BinaaRadius.md),
         border: hc && selected
             ? Border.all(color: t.ink, width: t.outlineWidth)
             : null,
@@ -519,14 +519,14 @@ class _ChildSheet extends StatelessWidget {
         children: [
           Icon(
             icon,
-            size: BenaaSizes.iconChild,
+            size: BinaaSizes.iconChild,
             color: selected ? t.onPrimary : t.tertiary,
           ),
           Text(
             label,
             style: text.labelMedium?.copyWith(
               color: selected ? t.onPrimary : t.ink,
-              fontWeight: BenaaFonts.bold,
+              fontWeight: BinaaFonts.bold,
             ),
           ),
         ],
@@ -534,7 +534,7 @@ class _ChildSheet extends StatelessWidget {
     );
 
     final rail = Container(
-      padding: const EdgeInsets.all(BenaaSpacing.sm),
+      padding: const EdgeInsets.all(BinaaSpacing.sm),
       decoration: t.cardDecoration(),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -560,20 +560,20 @@ class _ChildSheet extends StatelessWidget {
       c.t('Shapes & colours', 'الأشكال والألوان'),
     ];
     Widget tile(int i) {
-      final w = BenaaWorldColors.all[i].adaptTo(t);
+      final w = BinaaWorldColors.all[i].adaptTo(t);
       return Container(
         width: 150,
         height: 132,
         decoration: BoxDecoration(
           color: w.background,
-          borderRadius: BorderRadius.circular(BenaaRadius.lg),
+          borderRadius: BorderRadius.circular(BinaaRadius.lg),
           border: Border.all(
             color: hc ? t.ink : t.surfaceCard,
             width: hc ? t.outlineWidth : 2,
           ),
           boxShadow: t.cardShadow,
         ),
-        padding: const EdgeInsets.all(BenaaSpacing.sm),
+        padding: const EdgeInsets.all(BinaaSpacing.sm),
         child: Column(
           children: [
             Expanded(
@@ -613,11 +613,11 @@ class _ChildSheet extends StatelessWidget {
 
     // Game targets: 64 dp minimum, 16 dp gap (NFR-A11Y-01, -02).
     Widget target(Color colour, IconData icon) => Container(
-      width: BenaaSizes.childTouchTarget + 16,
-      height: BenaaSizes.childTouchTarget + 16,
+      width: BinaaSizes.childTouchTarget + 16,
+      height: BinaaSizes.childTouchTarget + 16,
       decoration: BoxDecoration(
         color: t.surfaceCard,
-        borderRadius: BorderRadius.circular(BenaaRadius.lg),
+        borderRadius: BorderRadius.circular(BinaaRadius.lg),
         border: Border.all(
           color: hc ? t.ink : t.outline,
           width: hc ? t.outlineWidth : 2,
@@ -628,8 +628,8 @@ class _ChildSheet extends StatelessWidget {
     );
 
     final replay = Container(
-      width: BenaaSizes.replayButton,
-      height: BenaaSizes.replayButton,
+      width: BinaaSizes.replayButton,
+      height: BinaaSizes.replayButton,
       decoration: BoxDecoration(
         color: t.primary,
         shape: BoxShape.circle,
@@ -642,16 +642,16 @@ class _ChildSheet extends StatelessWidget {
     final stars = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.star_rounded, color: t.star, size: BenaaSizes.iconChild),
-        const SizedBox(width: BenaaSpacing.xs),
+        Icon(Icons.star_rounded, color: t.star, size: BinaaSizes.iconChild),
+        const SizedBox(width: BinaaSpacing.xs),
         Text('320', style: text.titleLarge?.copyWith(color: t.ink)),
-        const SizedBox(width: BenaaSpacing.md),
+        const SizedBox(width: BinaaSpacing.md),
         Icon(
           Icons.check_circle_rounded,
           color: t.success,
-          size: BenaaSizes.iconChild,
+          size: BinaaSizes.iconChild,
         ),
-        const SizedBox(width: BenaaSpacing.xs),
+        const SizedBox(width: BinaaSpacing.xs),
         Text('12', style: text.titleLarge?.copyWith(color: t.ink)),
       ],
     );
@@ -666,31 +666,31 @@ class _ChildSheet extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           rail,
-          const SizedBox(width: BenaaSpacing.lg),
+          const SizedBox(width: BinaaSpacing.lg),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
                   for (var i = 0; i < 3; i++) ...[
-                    if (i > 0) const SizedBox(width: BenaaSizes.childTargetGap),
+                    if (i > 0) const SizedBox(width: BinaaSizes.childTargetGap),
                     tile(i),
                   ],
                 ],
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               Row(
                 children: [
                   target(t.secondaryDeep, Icons.circle),
-                  const SizedBox(width: BenaaSizes.childTargetGap),
+                  const SizedBox(width: BinaaSizes.childTargetGap),
                   target(t.primary, Icons.square_rounded),
-                  const SizedBox(width: BenaaSizes.childTargetGap),
+                  const SizedBox(width: BinaaSizes.childTargetGap),
                   target(t.tertiary, Icons.change_history_rounded),
-                  const SizedBox(width: BenaaSpacing.lg),
+                  const SizedBox(width: BinaaSpacing.lg),
                   replay,
                 ],
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               stars,
             ],
           ),
@@ -707,7 +707,7 @@ List<Uint8List> readWorldIcons() {
   final result = <Uint8List>[];
   for (final name in names) {
     final file = File(
-      '../../apps/benaa_app/assets/illustrations/worlds/$name.png',
+      '../../apps/binaa_app/assets/illustrations/worlds/$name.png',
     );
     if (!file.existsSync()) return result;
     result.add(file.readAsBytesSync());

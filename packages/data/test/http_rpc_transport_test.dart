@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:benaa_data/benaa_data.dart';
+import 'package:binaa_data/binaa_data.dart';
 import 'package:test/test.dart';
 
 /// HttpRpcTransport against a loopback HTTP server (no network needed).

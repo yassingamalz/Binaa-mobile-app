@@ -1,15 +1,15 @@
-# Root workspace for the Benaa monorepo, managed with Melos (pub workspaces).
+# Root workspace for the Binaa monorepo, managed with Melos (pub workspaces).
 # Melos 8: configuration lives under the `melos:` key of this file.
 # New packages: add them to `workspace:` and add `resolution: workspace`
 # to the package's pubspec.yaml.
-name: benaa_workspace
+name: binaa_workspace
 publish_to: none
 
 environment:
   sdk: ^3.14.0
 
 workspace:
-  - apps/benaa_app
+  - apps/binaa_app
   - apps/dashboard
   - packages/core_models
   - packages/data
@@ -49,5 +49,5 @@ melos:
       run: melos exec --dir-exists=test -- flutter test --update-goldens
       description: Regenerate golden files (screenshots, CLAUDE.md section 6).
     l10n:generate:
-      run: melos exec --scope=benaa_l10n -- flutter gen-l10n
+      run: melos exec --scope=binaa_l10n -- flutter gen-l10n
       description: Regenerate the localization code after editing the ARB files in packages/l10n.

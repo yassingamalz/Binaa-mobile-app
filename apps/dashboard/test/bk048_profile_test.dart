@@ -1,8 +1,8 @@
 // BK-048: W02 my children and W03 child profile (FR-CP-03, FR-CP-06,
 // FR-AC-01/02/03, D19, D32, D41).
-import 'package:benaa_dashboard/src/backend/backend.dart';
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
-import 'package:benaa_dashboard/src/backend/models.dart';
+import 'package:binaa_dashboard/src/backend/backend.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_dashboard/src/backend/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

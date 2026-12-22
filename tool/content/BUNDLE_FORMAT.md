@@ -80,7 +80,7 @@ existing preset (no `.dart` change). The G3 test copies `content/`, adds the ove
 publishes, and writes:
 
 - `tool/content/fixtures/g3/bundles/<activityId>@<version>.json` – played by the Dart G3 test
-  (`apps/benaa_app/test/g3_json_only_test.dart`), which plays **every** bundle in that folder;
+  (`apps/binaa_app/test/g3_json_only_test.dart`), which plays **every** bundle in that folder;
 - `backend/supabase/tests/fixtures/g3_bundle.sql` – a `--` comment line, then
   `\set g3_bundle '<bundle json>'`, read by the SQL test with `\ir`. The JSON is on one line
   (keys sorted, separators `,` `:`, UTF-8); inside the quotes every `'` is written `''` and every

@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'odd_one_out.dart';
@@ -487,7 +487,7 @@ class _SoundChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = BenaaPlayPalette.of(BenaaTokens.of(context));
+    final palette = BinaaPlayPalette.of(BinaaTokens.of(context));
     final outline = palette.outline;
     final shadow = [
       if (palette.promptShadow.a > 0)
@@ -527,7 +527,7 @@ class _SoundChip extends StatelessWidget {
       body = speaker(height);
     } else {
       final style = Theme.of(context).textTheme.headlineSmall!.copyWith(
-        fontWeight: BenaaFonts.extraBold,
+        fontWeight: BinaaFonts.extraBold,
         fontSize: height * 0.42,
         color: palette.promptText,
       );

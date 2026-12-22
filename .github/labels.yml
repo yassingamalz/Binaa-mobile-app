@@ -1,4 +1,4 @@
-# Labels for the benaa repository (brief.md: GitHub configuration).
+# Labels for the binaa repository (brief.md: GitHub configuration).
 # Format: crazy-max/ghaction-github-labeler. Applied by .github/workflows/labels.yml (manual run).
 - { name: "phase:0", color: "c5def5", description: "Phase 0 – Repo and tooling setup" }
 - { name: "phase:1", color: "c5def5", description: "Phase 1 – Discovery docs" }
@@ -11,7 +11,7 @@
 - { name: "type:bug", color: "d73a4a", description: "Something is not working" }
 - { name: "type:content", color: "fbca04", description: "Activity content, images, audio" }
 - { name: "area:child", color: "8e24aa", description: "Skill Building module (child)" }
-- { name: "area:parent", color: "8e24aa", description: "Parent area of the Benaa app" }
+- { name: "area:parent", color: "8e24aa", description: "Parent area of the Binaa app" }
 - { name: "area:dashboard", color: "8e24aa", description: "Specialist and admin dashboard" }
 - { name: "area:engine", color: "8e24aa", description: "Game engine framework and engines" }
 - { name: "area:backend", color: "8e24aa", description: "Backend and data" }

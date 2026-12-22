@@ -1,8 +1,8 @@
 // BK-046: W08 accounts and invitations (FR-ID-01, FR-ID-04, FR-ID-05,
 // D22): single-use expiring invitations, role editing, deactivation.
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_dashboard/src/backend/backend.dart';
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_dashboard/src/backend/backend.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

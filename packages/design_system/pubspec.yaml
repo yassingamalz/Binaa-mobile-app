@@ -1,5 +1,5 @@
-name: benaa_design_system
-description: Benaa design tokens (colour, spacing, sizes, breakpoints), bundled font and Material 3 theme.
+name: binaa_design_system
+description: Binaa design tokens (colour, spacing, sizes, breakpoints), bundled font and Material 3 theme.
 publish_to: none
 version: 0.1.0
 resolution: workspace

@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -71,10 +71,10 @@ Future<void> pumpArea(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
-      theme: BenaaTheme.light(),
+      theme: BinaaTheme.light(),
       locale: Locale(locale),
-      localizationsDelegates: benaaLocalizationsDelegates,
-      supportedLocales: benaaSupportedLocales,
+      localizationsDelegates: binaaLocalizationsDelegates,
+      supportedLocales: binaaSupportedLocales,
       home: MotorAccessScope(
         access: access,
         child: Center(

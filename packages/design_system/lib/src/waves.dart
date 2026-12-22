@@ -9,10 +9,10 @@ import 'tokens.dart';
 /// The waves follow the text direction: [AlignmentDirectional] start / end
 /// corners swap in RTL. Purely decorative: excluded from semantics.
 ///
-/// Follows [BenaaTokens]: in low-stimulation and high-contrast mode
+/// Follows [BinaaTokens]: in low-stimulation and high-contrast mode
 /// (`decorativeWaves == false`) only the flat background is painted.
-class BenaaWaveBackground extends StatelessWidget {
-  const BenaaWaveBackground({super.key, this.child, this.strong = true});
+class BinaaWaveBackground extends StatelessWidget {
+  const BinaaWaveBackground({super.key, this.child, this.strong = true});
 
   /// Content painted above the waves.
   final Widget? child;
@@ -23,7 +23,7 @@ class BenaaWaveBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     if (!tokens.decorativeWaves) {
       return DecoratedBox(
         decoration: BoxDecoration(gradient: tokens.backgroundGradient),
@@ -32,7 +32,7 @@ class BenaaWaveBackground extends StatelessWidget {
     }
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return DecoratedBox(
-      decoration: const BoxDecoration(gradient: BenaaGradients.background),
+      decoration: const BoxDecoration(gradient: BinaaGradients.background),
       child: CustomPaint(
         painter: _WavePainter(mirror: rtl, strong: strong),
         child: child,
@@ -70,7 +70,7 @@ class _WavePainter extends CustomPainter {
     canvas.drawPath(
       lilac,
       Paint()
-        ..shader = BenaaGradients.waveLilac.createShader(lilac.getBounds()),
+        ..shader = BinaaGradients.waveLilac.createShader(lilac.getBounds()),
     );
 
     final reach = strong ? 1.0 : 0.6;
@@ -89,7 +89,7 @@ class _WavePainter extends CustomPainter {
     canvas.drawPath(
       topOrange,
       Paint()
-        ..shader = BenaaGradients.waveOrange.createShader(
+        ..shader = BinaaGradients.waveOrange.createShader(
           topOrange.getBounds(),
         ),
     );
@@ -106,7 +106,7 @@ class _WavePainter extends CustomPainter {
     canvas.drawPath(
       topPurple,
       Paint()
-        ..shader = BenaaGradients.wavePurple.createShader(
+        ..shader = BinaaGradients.wavePurple.createShader(
           topPurple.getBounds(),
         ),
     );
@@ -125,7 +125,7 @@ class _WavePainter extends CustomPainter {
     canvas.drawPath(
       bottomPurple,
       Paint()
-        ..shader = BenaaGradients.wavePurple.createShader(
+        ..shader = BinaaGradients.wavePurple.createShader(
           bottomPurple.getBounds(),
         ),
     );
@@ -144,7 +144,7 @@ class _WavePainter extends CustomPainter {
     canvas.drawPath(
       bottomOrange,
       Paint()
-        ..shader = BenaaGradients.waveOrange.createShader(
+        ..shader = BinaaGradients.waveOrange.createShader(
           bottomOrange.getBounds(),
         ),
     );

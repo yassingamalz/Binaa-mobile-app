@@ -20,7 +20,7 @@ The parent sees home activities and what the specialist releases (D26). The loop
 ```mermaid
 flowchart LR
     A["Specialist - dashboard<br/>W04 plan, W05 library, W06 assign"] --> B[("Backend<br/>Supabase, D14")]
-    B -->|next sync, D4| C["Child device - Benaa app<br/>C01 home, C03 today, C05 play"]
+    B -->|next sync, D4| C["Child device - Binaa app<br/>C01 home, C03 today, C05 play"]
     C -->|result events queued, sent on reconnect| B
     B --> D["Specialist - W01 review list<br/>W07 per skill and per goal"]
     D -->|change plan, reassign, override difficulty| A
@@ -133,7 +133,7 @@ Who records the voice and who reviews is the main content risk (D5, D6, D18; `do
 
 ## 6. Platforms and environment
 
-- Benaa app: Android and iOS/iPadOS phones and tablets; minimum OS versions fixed in BK-081 (NFR-DEV-06).
+- Binaa app: Android and iOS/iPadOS phones and tablets; minimum OS versions fixed in BK-081 (NFR-DEV-06).
 - Dashboard: Flutter Web on current browsers and tablet landscape (D2).
 - Backend: Supabase (D14); region and hosting only after the legal check (D7).
 - Pilot distribution: private/unlisted [Assumption – pending D30, recommended option C].

@@ -4,7 +4,7 @@ Tools for the activity content in `content/` (D17).
 
 | File | What it does |
 | --- | --- |
-| `bundle.py` | Copies `content/` into the app (`apps/benaa_app/assets/content/`) and prints the asset folders `pubspec.yaml` must list. |
+| `bundle.py` | Copies `content/` into the app (`apps/binaa_app/assets/content/`) and prints the asset folders `pubspec.yaml` must list. |
 | `validate.py` | BK-053 / BK-115 content validator. Run it before every content commit. CI job `content` (`.github/workflows/content.yml`) runs it on every pull request and push to `main`. |
 | `manifest.py` | BK-115: writes `content/manifest.json`, one entry per picture and audio file (size, `sha256`, picture size, origin, licence, `aiGenerated`, `audioOrigin`). Run it after adding, changing or removing an asset; then fill in the human fields of new files. |
 | `publish.py` | BK-060: builds the content bundle of one **approved** activity (`BUNDLE_FORMAT.md`), refuses drafts and TTS audio, optionally writes it as a psql `\set` file. `--regenerate-g3` rebuilds the Gate G3 fixture. |
@@ -40,7 +40,7 @@ Exit code 1 when there is an error. `--warnings-as-errors` also fails on warning
 - `contentRef.contentSetId` points to an existing content set; `itemTags` select at least one item.
 - Texts: each declared locale has its `activities` and `content-sets` files; every key used (instruction, objective, specialist notes, bin labels, item labels) exists; `ar` and `en` have the same keys; locale files without a shared config are errors.
 - Referenced files exist inside `content/`, under the right locale, with a type `bundle.py` copies. A missing picture is an **error**; missing audio is a **warning** (voices postponed, BK-061 / D18). PNG and WebP files must be real PNG / WebP.
-- The app copy `apps/benaa_app/assets/content/` is identical to `content/` (`content/shared`, `ar`, `en`; `content/manifest.json` stays in the repository and is not copied), and `pubspec.yaml` lists every folder of it.
+- The app copy `apps/binaa_app/assets/content/` is identical to `content/` (`content/shared`, `ar`, `en`; `content/manifest.json` stays in the repository and is not copied), and `pubspec.yaml` lists every folder of it.
 - Manifest (BK-115, docs/17 §5.2, §9.1): `content/manifest.json` has exactly one entry per picture (`.png`, `.webp`) and audio file (`.mp3`, `.m4a`) under `content/shared`, `ar`, `en`; `kind`, `locale`, `bytes`, `sha256`, `widthPx`, `heightPx` match the file; `origin` and `licence` are filled, `aiGenerated` is true or false, `audioOrigin` is `recorded` or `tts` for audio and null for pictures.
 - TTS only in `draft` (NFR-CONT-04, D18): an activity that uses an audio file with `audioOrigin: "tts"` (instruction audio of a declared locale, or item audio of the items it selects) must have `review.status: "draft"`.
 - Asset budget (NFR-PERF-05, docs/17 §6.2): the files an activity uses (the same selection as the bundle: pictures and audio of the selected items, items named in `engineParams`, instruction audio) are at most `BUDGET_BYTES_PER_ACTIVITY` (2 MiB, (D79, user 2026-12-22)). The run prints the largest activity.

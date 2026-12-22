@@ -17,7 +17,7 @@ library;
 
 import 'dart:convert';
 
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 
 import '../backend/backend.dart';
 import '../widgets/preview_player.dart' show PreviewReader, previewRegistry;

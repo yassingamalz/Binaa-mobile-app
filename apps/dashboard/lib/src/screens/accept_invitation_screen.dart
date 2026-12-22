@@ -1,5 +1,5 @@
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -91,7 +91,7 @@ class _AcceptInvitationScreenState extends State<AcceptInvitationScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return AuthFrame(
       child: Form(
@@ -100,17 +100,17 @@ class _AcceptInvitationScreenState extends State<AcceptInvitationScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Center(child: BenaaMark(size: 56)),
-            const SizedBox(height: BenaaSpacing.lg),
+            const Center(child: BinaaMark(size: 56)),
+            const SizedBox(height: BinaaSpacing.lg),
             Text(
               l.dashInviteTitle,
               textAlign: TextAlign.center,
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: tokens.ink,
-                fontWeight: BenaaFonts.bold,
+                fontWeight: BinaaFonts.bold,
               ),
             ),
-            const SizedBox(height: BenaaSpacing.sm),
+            const SizedBox(height: BinaaSpacing.sm),
             if (_guardianDone)
               AuthNotice(
                 key: const Key('inviteGuardianDone'),
@@ -124,14 +124,14 @@ class _AcceptInvitationScreenState extends State<AcceptInvitationScreen> {
                   color: tokens.inkMuted,
                 ),
               ),
-              const SizedBox(height: BenaaSpacing.lg),
+              const SizedBox(height: BinaaSpacing.lg),
               if (_error != null) ...[
                 AuthNotice(
                   key: const Key('inviteError'),
                   text: _error!,
                   error: true,
                 ),
-                const SizedBox(height: BenaaSpacing.md),
+                const SizedBox(height: BinaaSpacing.md),
               ],
               TextFormField(
                 key: const Key('inviteName'),
@@ -140,7 +140,7 @@ class _AcceptInvitationScreenState extends State<AcceptInvitationScreen> {
                 validator: (v) =>
                     (v ?? '').trim().isEmpty ? l.dashFieldRequired : null,
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               TextFormField(
                 key: const Key('inviteEmail'),
                 controller: _email,
@@ -153,7 +153,7 @@ class _AcceptInvitationScreenState extends State<AcceptInvitationScreen> {
                     ? null
                     : l.dashEmailInvalid,
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               TextFormField(
                 key: const Key('invitePassword'),
                 controller: _password,
@@ -163,16 +163,16 @@ class _AcceptInvitationScreenState extends State<AcceptInvitationScreen> {
                 validator: (v) =>
                     (v ?? '').length < 8 ? l.dashPasswordTooShort : null,
               ),
-              const SizedBox(height: BenaaSpacing.lg),
+              const SizedBox(height: BinaaSpacing.lg),
               SizedBox(
-                height: BenaaSizes.buttonHeight,
+                height: BinaaSizes.buttonHeight,
                 child: FilledButton(
                   key: const Key('inviteAccept'),
                   onPressed: _busy ? null : _accept,
                   child: Text(l.dashInviteAccept),
                 ),
               ),
-              const SizedBox(height: BenaaSpacing.lg),
+              const SizedBox(height: BinaaSpacing.lg),
               Text(
                 l.dashInviteOpenAppHint,
                 textAlign: TextAlign.center,
@@ -180,7 +180,7 @@ class _AcceptInvitationScreenState extends State<AcceptInvitationScreen> {
                   color: tokens.inkMuted,
                 ),
               ),
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               OutlinedButton.icon(
                 key: const Key('inviteOpenApp'),
                 icon: const Icon(Icons.phone_iphone_rounded),

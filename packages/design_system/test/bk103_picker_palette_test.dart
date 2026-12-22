@@ -2,7 +2,7 @@
 // the waves shared with the welcome palette of the same mode, readable
 // titles in every mode, muted in low-stimulation mode, outlines and a
 // text panel in high contrast.
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,12 +15,12 @@ double _contrast(Color a, Color b) {
 }
 
 const _all = [
-  BenaaPickerPalette.standard,
-  BenaaPickerPalette.lowStimulation,
-  BenaaPickerPalette.highContrast,
+  BinaaPickerPalette.standard,
+  BinaaPickerPalette.lowStimulation,
+  BinaaPickerPalette.highContrast,
 ];
 
-List<Color> _tints(BenaaPickerPalette p) => [
+List<Color> _tints(BinaaPickerPalette p) => [
   p.bandMagenta,
   p.bandMagentaDeep,
   p.bandGold,
@@ -33,28 +33,28 @@ void main() {
   group('BK-103 picker palette', () {
     test('one palette per mode; waves shared with the welcome palette', () {
       expect(
-        BenaaPickerPalette.forMode(BenaaThemeMode.standard),
-        same(BenaaPickerPalette.standard),
+        BinaaPickerPalette.forMode(BinaaThemeMode.standard),
+        same(BinaaPickerPalette.standard),
       );
       expect(
-        BenaaPickerPalette.of(BenaaTokens.lowStimulation),
-        same(BenaaPickerPalette.lowStimulation),
+        BinaaPickerPalette.of(BinaaTokens.lowStimulation),
+        same(BinaaPickerPalette.lowStimulation),
       );
       expect(
-        BenaaPickerPalette.of(BenaaTokens.highContrast),
-        same(BenaaPickerPalette.highContrast),
+        BinaaPickerPalette.of(BinaaTokens.highContrast),
+        same(BinaaPickerPalette.highContrast),
       );
       expect(
-        BenaaPickerPalette.standard.waves,
-        same(BenaaWelcomePalette.standard),
+        BinaaPickerPalette.standard.waves,
+        same(BinaaWelcomePalette.standard),
       );
       expect(
-        BenaaPickerPalette.lowStimulation.waves,
-        same(BenaaWelcomePalette.lowStimulation),
+        BinaaPickerPalette.lowStimulation.waves,
+        same(BinaaWelcomePalette.lowStimulation),
       );
       expect(
-        BenaaPickerPalette.highContrast.waves,
-        same(BenaaWelcomePalette.highContrast),
+        BinaaPickerPalette.highContrast.waves,
+        same(BinaaWelcomePalette.highContrast),
       );
     });
 
@@ -74,13 +74,13 @@ void main() {
           greaterThanOrEqualTo(4.5),
         );
       }
-      const hc = BenaaPickerPalette.highContrast;
+      const hc = BinaaPickerPalette.highContrast;
       expect(_contrast(hc.title, hc.backgroundCenter), greaterThanOrEqualTo(7));
     });
 
     test('low stimulation is less saturated than standard', () {
-      final standard = _tints(BenaaPickerPalette.standard);
-      final calm = _tints(BenaaPickerPalette.lowStimulation);
+      final standard = _tints(BinaaPickerPalette.standard);
+      final calm = _tints(BinaaPickerPalette.lowStimulation);
       for (var i = 0; i < standard.length; i++) {
         expect(
           HSLColor.fromColor(calm[i]).saturation,
@@ -92,13 +92,13 @@ void main() {
 
     test('high contrast: outlines and a panel behind the card titles; '
         'none in the other modes', () {
-      const hc = BenaaPickerPalette.highContrast;
+      const hc = BinaaPickerPalette.highContrast;
       expect(hc.cardOutline, const Color(0xFF000000));
       expect(hc.cardTextScrim, isNotNull);
       expect(_contrast(hc.title, hc.cardTextScrim!), greaterThanOrEqualTo(7));
       for (final p in [
-        BenaaPickerPalette.standard,
-        BenaaPickerPalette.lowStimulation,
+        BinaaPickerPalette.standard,
+        BinaaPickerPalette.lowStimulation,
       ]) {
         expect(p.cardOutline, isNull);
         expect(p.cardTextScrim, isNull);

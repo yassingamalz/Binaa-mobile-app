@@ -2,13 +2,13 @@
 // (FR-RP-04) and audit log viewer (FR-AD-06). BK-091: retention periods
 // [Assumption – pending D7], dry run by default, deletion off until D7,
 // export on request (NFR-PRIV-07).
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_dashboard/src/backend/backend.dart';
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
-import 'package:benaa_dashboard/src/backend/models.dart';
-import 'package:benaa_dashboard/src/reports/child_report.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_dashboard/src/backend/backend.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_dashboard/src/backend/models.dart';
+import 'package:binaa_dashboard/src/reports/child_report.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
@@ -153,7 +153,7 @@ void main() {
           data,
           l,
           languageCode: code,
-          tokens: BenaaTokens.standard,
+          tokens: BinaaTokens.standard,
         );
         expect(html, contains('dir="${code == 'ar' ? 'rtl' : 'ltr'}"'));
         expect(html, contains(l.dashResultsNotice));

@@ -9,7 +9,7 @@ library;
 
 import 'dart:math';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../content_set.dart';
@@ -372,8 +372,8 @@ class FaceView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     Widget picture(String id, double s) => ItemPicture(
       item: props.content.item(id),
       size: s,
@@ -394,7 +394,7 @@ class FaceView extends StatelessWidget {
         child: Text(
           formatNumeral(f.value, eastern: props.easternNumerals),
           style: Theme.of(context).textTheme.displayMedium?.copyWith(
-            fontWeight: BenaaFonts.extraBold,
+            fontWeight: BinaaFonts.extraBold,
             color: palette.promptText,
           ),
         ),
@@ -409,8 +409,8 @@ class FaceView extends StatelessWidget {
             maxLines: 2,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
-              fontWeight: BenaaFonts.extraBold,
-              fontSize: max(BenaaTypeScale.bodyMedium, size * 0.2),
+              fontWeight: BinaaFonts.extraBold,
+              fontSize: max(BinaaTypeScale.bodyMedium, size * 0.2),
               color: palette.promptText,
             ),
           ),
@@ -541,8 +541,8 @@ class StimulusPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     final pad = height * 0.08;
     // The border sits inside the box too, next to the padding.
     final border = palette.outline == null ? 1.5 : 2.0;
@@ -596,10 +596,10 @@ class PromptChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = BenaaPlayPalette.of(BenaaTokens.of(context));
+    final palette = BinaaPlayPalette.of(BinaaTokens.of(context));
     final outline = palette.outline;
     final style = Theme.of(context).textTheme.headlineSmall!.copyWith(
-      fontWeight: BenaaFonts.extraBold,
+      fontWeight: BinaaFonts.extraBold,
       fontSize: height * 0.48,
       color: palette.promptText,
     );

@@ -1,9 +1,9 @@
 // BK-074: control actions and release to parents (FR-MON-06 – FR-MON-09,
 // FR-PA-05, D26). "Parents" here is the demo stand-in of what the parent
 // app reads after its next sync (`guardianReleases`); P03/P04 are BK-077.
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_dashboard/src/backend/backend.dart';
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_dashboard/src/backend/backend.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

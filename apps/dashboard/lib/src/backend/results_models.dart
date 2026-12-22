@@ -8,7 +8,7 @@
 /// practice results, never a diagnosis (D19, NFR-SAFE-05).
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:flutter/foundation.dart';
 
 import 'specialist_models.dart';

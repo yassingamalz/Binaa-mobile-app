@@ -1,8 +1,8 @@
-/// Test doubles for `benaa_data` (tests and previews only; never wired in
+/// Test doubles for `binaa_data` (tests and previews only; never wired in
 /// a release build).
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:drift/native.dart';
 
 import 'src/db/local_database.dart';

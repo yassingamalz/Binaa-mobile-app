@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -152,7 +152,7 @@ class _ChildList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final query = search.text.trim();
     final children = [
       for (final c in data.children)
@@ -163,10 +163,10 @@ class _ChildList extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(
-            BenaaSpacing.lg,
+            BinaaSpacing.lg,
             0,
-            BenaaSpacing.lg,
-            BenaaSpacing.sm,
+            BinaaSpacing.lg,
+            BinaaSpacing.sm,
           ),
           child: TextField(
             key: const Key('childrenAdminSearch'),
@@ -189,22 +189,22 @@ class _ChildList extends StatelessWidget {
               ? EmptyState(icon: Icons.search_off, message: l.dashNoMatch)
               : ListView(
                   padding: const EdgeInsets.fromLTRB(
-                    BenaaSpacing.lg,
+                    BinaaSpacing.lg,
                     0,
-                    BenaaSpacing.lg,
-                    BenaaSpacing.lg,
+                    BinaaSpacing.lg,
+                    BinaaSpacing.lg,
                   ),
                   children: [
                     for (final c in children)
                       Padding(
-                        padding: const EdgeInsets.only(bottom: BenaaSpacing.sm),
+                        padding: const EdgeInsets.only(bottom: BinaaSpacing.sm),
                         child: Material(
                           color: c.id == selectedId
                               ? tokens.surfaceTint
                               : tokens.surfaceCard,
                           shape: RoundedRectangleBorder(
                             borderRadius: const BorderRadius.all(
-                              Radius.circular(BenaaRadius.md),
+                              Radius.circular(BinaaRadius.md),
                             ),
                             side: BorderSide(
                               color: c.id == selectedId
@@ -216,14 +216,14 @@ class _ChildList extends StatelessWidget {
                             key: Key('adminChild_${c.id}'),
                             shape: const RoundedRectangleBorder(
                               borderRadius: BorderRadius.all(
-                                Radius.circular(BenaaRadius.md),
+                                Radius.circular(BinaaRadius.md),
                               ),
                             ),
                             leading: InitialsAvatar(c.displayName),
                             title: Text(c.displayName),
                             subtitle: Wrap(
-                              spacing: BenaaSpacing.xs,
-                              runSpacing: BenaaSpacing.xs,
+                              spacing: BinaaSpacing.xs,
+                              runSpacing: BinaaSpacing.xs,
                               children: [
                                 _ChildStatusChip(c.status),
                                 if (data.noConsent.contains(c.id))
@@ -412,10 +412,10 @@ class _ChildDetailState extends State<_ChildDetail> {
         return ListView(
           key: const Key('childAdminDetail'),
           padding: const EdgeInsetsDirectional.fromSTEB(
-            BenaaSpacing.md,
+            BinaaSpacing.md,
             0,
-            BenaaSpacing.lg,
-            BenaaSpacing.lg,
+            BinaaSpacing.lg,
+            BinaaSpacing.lg,
           ),
           children: [
             SectionCard(
@@ -432,8 +432,8 @@ class _ChildDetailState extends State<_ChildDetail> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Wrap(
-                    spacing: BenaaSpacing.sm,
-                    runSpacing: BenaaSpacing.xs,
+                    spacing: BinaaSpacing.sm,
+                    runSpacing: BinaaSpacing.xs,
                     children: [
                       _ChildStatusChip(c.status),
                       if (d.missingConsent)
@@ -444,7 +444,7 @@ class _ChildDetailState extends State<_ChildDetail> {
                         ),
                     ],
                   ),
-                  const SizedBox(height: BenaaSpacing.sm),
+                  const SizedBox(height: BinaaSpacing.sm),
                   _Fact(label: l.dashBirthLabel, value: born ?? l.dashNotSet),
                   _Fact(
                     label: l.dashContentLocaleLabel,
@@ -456,10 +456,10 @@ class _ChildDetailState extends State<_ChildDetail> {
                   ),
                   if (d.adminNote != null)
                     _Fact(label: l.dashAdminNote, value: d.adminNote!),
-                  const SizedBox(height: BenaaSpacing.md),
+                  const SizedBox(height: BinaaSpacing.md),
                   Wrap(
-                    spacing: BenaaSpacing.sm,
-                    runSpacing: BenaaSpacing.sm,
+                    spacing: BinaaSpacing.sm,
+                    runSpacing: BinaaSpacing.sm,
                     children: [
                       FilledButton.tonalIcon(
                         key: const Key('openProfile'),
@@ -493,7 +493,7 @@ class _ChildDetailState extends State<_ChildDetail> {
                 ],
               ),
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             SectionCard(
               title: l.dashGuardiansSection,
               icon: Icons.family_restroom_outlined,
@@ -518,7 +518,7 @@ class _ChildDetailState extends State<_ChildDetail> {
                       ],
                     ),
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             SectionCard(
               title: l.dashSpecialistsSection,
               icon: Icons.medical_services_outlined,
@@ -543,7 +543,7 @@ class _ChildDetailState extends State<_ChildDetail> {
                       ],
                     ),
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             SectionCard(
               title: l.dashConsentSection,
               icon: Icons.verified_user_outlined,
@@ -570,10 +570,10 @@ class _Fact extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.xxs),
+      padding: const EdgeInsets.symmetric(vertical: BinaaSpacing.xxs),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -615,13 +615,13 @@ class _PersonRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.xxs),
+      padding: const EdgeInsets.symmetric(vertical: BinaaSpacing.xxs),
       child: Row(
         children: [
           InitialsAvatar(person.displayName, radius: 16),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           Expanded(child: Text(person.displayName)),
           Text(
             l.dashSince(formatDay(context, person.since)),
@@ -647,7 +647,7 @@ class _ConsentRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final (label, tone) = switch (entry.action) {
       ConsentAction.given => (l.dashConsentGiven, ChipTone.positive),
       ConsentAction.withdrawn => (l.dashConsentWithdrawn, ChipTone.negative),
@@ -655,12 +655,12 @@ class _ConsentRow extends StatelessWidget {
     };
     return Padding(
       key: Key('consent_${entry.guardianUserId}'),
-      padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.xxs),
+      padding: const EdgeInsets.symmetric(vertical: BinaaSpacing.xxs),
       child: Row(
         children: [
           Expanded(child: Text(entry.guardianName)),
           StatusChip(label, tone: tone),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           if (entry.recordedAt != null)
             Text(
               [
@@ -825,7 +825,7 @@ class _AddChildDialogState extends State<_AddChildDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final thisYear = nowOf(context).year;
     return AlertDialog(
       key: const Key('addChildDialog'),
@@ -864,7 +864,7 @@ class _AddChildDialogState extends State<_AddChildDialog> {
                       onChanged: (v) => setState(() => _year = v),
                     ),
                   ),
-                  const SizedBox(width: BenaaSpacing.md),
+                  const SizedBox(width: BinaaSpacing.md),
                   Expanded(
                     child: DropdownButtonFormField<int>(
                       isExpanded: true,
@@ -882,7 +882,7 @@ class _AddChildDialogState extends State<_AddChildDialog> {
                   ),
                 ],
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               DropdownButtonFormField<ContentLocale>(
                 isExpanded: true,
                 key: const Key('childLocaleField'),
@@ -896,7 +896,7 @@ class _AddChildDialogState extends State<_AddChildDialog> {
                 ],
                 onChanged: (v) => setState(() => _locale = v),
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               DropdownButtonFormField<NumeralStyle>(
                 isExpanded: true,
                 key: const Key('childNumeralsField'),
@@ -908,14 +908,14 @@ class _AddChildDialogState extends State<_AddChildDialog> {
                 ],
                 onChanged: (v) => setState(() => _numerals = v),
               ),
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               Text(
                 l.dashMinimalFieldsNote,
                 style: Theme.of(context).textTheme.bodySmall
                     ?.copyWith(color: tokens.inkMuted),
               ),
               if (_error != null) ...[
-                const SizedBox(height: BenaaSpacing.sm),
+                const SizedBox(height: BinaaSpacing.sm),
                 Text(_error!, style: TextStyle(color: tokens.error)),
               ],
             ],

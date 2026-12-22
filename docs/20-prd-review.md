@@ -1,7 +1,7 @@
 # 20 – Critical review of the ChatGPT PRD
 
 - Backlog: BK-031 · Phase 1 · Batch 03
-- Reviewed document: `docs/source/Benaa_Unified_Platform_PRD_v0.1.md` ("PRD"). It says of itself: "proposal for critical review", "Not approved for implementation". It came from ChatGPT through the user (`docs/project/USER_INPUT.md`, 2026-12-06: "potrebbe essere una buona o brutta cosa, vedi tu"). **It is input, not a user decision.**
+- Reviewed document: `docs/source/Binaa_Unified_Platform_PRD_v0.1.md` ("PRD"). It says of itself: "proposal for critical review", "Not approved for implementation". It came from ChatGPT through the user (`docs/project/USER_INPUT.md`, 2026-12-06: "potrebbe essere una buona o brutta cosa, vedi tu"). **It is input, not a user decision.**
 - Compared with: `docs/brief-center.md` (center brief), `docs/project/DECISIONS.md` (D1–D25), `docs/project/USER_INPUT.md`, `docs/00-vision-scope.md`, `docs/02-curriculum.md`, `docs/03-skill-taxonomy.md`, `docs/04-game-engine-catalog.md`, `docs/project/PLAN.md`, `docs/project/BACKLOG.md`, references in `design/references/BK-032/`.
 - Status: Draft for user review
 
@@ -28,7 +28,7 @@ Markers (CLAUDE.md, section 10): **[Suggestion]** = Claude's proposal. **[Unveri
 | # | PRD statement (section) | Our decision / doc | Resolution |
 | --- | --- | --- | --- |
 | C1 | Java Spring Boot modular monolith, REST + OpenAPI (10) | D1 "Supabase/Firebase (BaaS)"; D14 "Supabase" | Decision wins. Keep the PRD's *principles* (resource-level authorization, idempotency, versioning, audit) and implement them with Supabase: Row Level Security, database functions/Edge Functions, storage with signed URLs (BK-021). |
-| C2 | One product incl. admin in a responsive sidebar; "one authentication boundary" (1, 3) | D10 one modular app; D2 separate Flutter Web dashboard | Compatible in spirit: one product, one Supabase auth, shared packages (models, design system, l10n). Two deliverables: Benaa app (phone/tablet) and Flutter Web dashboard (specialist/admin). |
+| C2 | One product incl. admin in a responsive sidebar; "one authentication boundary" (1, 3) | D10 one modular app; D2 separate Flutter Web dashboard | Compatible in spirit: one product, one Supabase auth, shared packages (models, design system, l10n). Two deliverables: Binaa app (phone/tablet) and Flutter Web dashboard (specialist/admin). |
 | C3 | Center operations and finance as modules; many CM/PA screens P0 (3, 4.5) | D20 "Dopo il pilota" (option A) | Decision wins. Reception, appointments, rooms, staff, packages, invoices, payments are after the pilot. The minimum needed for the loop (register a child, link guardians, assign a specialist) moves into the admin area of the dashboard (section 4). |
 | C4 | 7 roles incl. receptionist, center manager, content author/reviewer (2) | Brief section 7 and 00-vision-scope: child, parent, specialist, admin; D20 defers reception/manager | MVP roles: child, parent, specialist, admin. Content author/reviewer is handled as a *permission* in the review workflow (BK-027), not a separate role [Suggestion]. |
 | C5 | Profile selection: "choose authorized role or child" (SH06) | D22 "Ruoli dall'account"; reference BK-032_02 shows 6 freely selectable roles | D22 wins, and it matches the PRD wording. The reference is adapted: only roles the account holds; child mode starts from an adult account (D11). |
@@ -45,7 +45,7 @@ Markers (CLAUDE.md, section 10): **[Suggestion]** = Claude's proposal. **[Unveri
 | C16 | Content authoring UI (activity builder AD07) as P0 | Core principle: new exercises from JSON config (CLAUDE.md, USER_INPUT); D17 content layout; D5 | Not decided anywhere whether the MVP needs a builder UI → proposed decision P-D3. |
 | C17 | Parents see "only explicitly released summaries" (2, 8.8) | Catalog Q5 and 3 ("Parent sees progress summaries and the specialist's notes") – open question, no decision | Genuinely new rule → proposed decision P-D1. |
 | C18 | Free practice of specialist-approved activities (SK18), domain browsing (SK04/SK05) | Our docs: the child plays assigned activities; reference BK-032_05 (skills world, in BK-032 scope) lets the child pick a world | Not decided → proposed decision P-D2. Affects BK-032 now. |
-| C19 | Multi-branch scope (CM24, branch in data model) | Brief: multi-center later; 00-vision-scope 6.3 keeps a center boundary | Keep a center (tenant) boundary in the data model; no branch concept in the MVP. Whether Benaa Center has several branches is an open question for the user (section 6, questions). |
+| C19 | Multi-branch scope (CM24, branch in data model) | Brief: multi-center later; 00-vision-scope 6.3 keeps a center boundary | Keep a center (tenant) boundary in the data model; no branch concept in the MVP. Whether Binaa Center has several branches is an open question for the user (section 6, questions). |
 
 No conflict: age range 3–12 as a hypothesis, functional level over age (brief section 3); no diagnosis (brief section 9, D19); no leaderboards or streaks (brief section 11, D23); Egyptian Arabic audio (D18); Flame vs Flutter evaluation (D3 decided option C); offline cache + queued events (D4 option C); hosting region and legal check (D7 open).
 
@@ -131,7 +131,7 @@ Useful PRD addition: the per-engine "measurement" column (e.g. omissions and com
 
 Scope: MVP under D10 (one app), D2 (Flutter Web dashboard), D11 (gate/PIN), D20 (no center operations), D22 (roles from account), D23 (gamification limits). Route IDs (`A`, `C`, `P`, `S`, `W`) are **[Suggestion]** working IDs for BK-016. "Merges" lists PRD screens that become tabs, sections, dialogs or states of one route.
 
-### 4.1 Benaa app – shared
+### 4.1 Binaa app – shared
 
 | ID | Route | Merges (PRD) | Notes |
 | --- | --- | --- | --- |
@@ -144,7 +144,7 @@ Scope: MVP under D10 (one app), D2 (Flutter Web dashboard), D11 (gate/PIN), D20 
 | A07 | Adult gate / specialist PIN (dialog) | SK20, part of PA19 | D11; used for every exit from child mode and entry to adult areas |
 | A08 | Notifications | SH07 | **Candidate** – brief lists notifications for parents; include or defer in BK-023 |
 
-### 4.2 Benaa app – child mode (Skill Building, landscape, D8)
+### 4.2 Binaa app – child mode (Skill Building, landscape, D8)
 
 | ID | Route | Merges (PRD) | Reference | Notes |
 | --- | --- | --- | --- | --- |
@@ -157,7 +157,7 @@ Scope: MVP under D10 (one app), D2 (Flutter Web dashboard), D11 (gate/PIN), D20 
 | C07 | Achievements | SK14, SK15 (badges tab), SK06 (journey tab) | BK-032_08 | no consecutive-days element (D23) |
 | C08 | Rewards and avatar | SK16, SK17, SK02 (first-run avatar pick) | BK-032_09 | spending model pending D24 |
 
-### 4.3 Benaa app – parent area (portrait on phone, D8)
+### 4.3 Binaa app – parent area (portrait on phone, D8)
 
 | ID | Route | Merges (PRD) | Notes |
 | --- | --- | --- | --- |
@@ -167,7 +167,7 @@ Scope: MVP under D10 (one app), D2 (Flutter Web dashboard), D11 (gate/PIN), D20 
 | P04 | Recommendations and notes | PA13 | specialist's releasable notes; PA18 resources later |
 | P05 | Child settings | PA19 | child-mode access, sound/animation/low-stimulation; specialist-set accommodations read-only [Suggestion] |
 
-### 4.4 Benaa app – specialist features (center tablet, D11)
+### 4.4 Binaa app – specialist features (center tablet, D11)
 
 | ID | Route | Merges (PRD) | Notes |
 | --- | --- | --- | --- |
@@ -303,5 +303,5 @@ Numbers P-D1 – P-D4 are provisional; the orchestrator assigns D-numbers. None 
 - Impact: 04-game-engine-catalog.md, BK-023, BK-024
 
 ### Questions for the user (not decisions)
-- Does Benaa Center have, or plan, more than one branch? (PRD CM24; affects the data model in BK-020.)
+- Does Binaa Center have, or plan, more than one branch? (PRD CM24; affects the data model in BK-020.)
 - Are parent notifications (A08) needed in the MVP, or after the pilot?

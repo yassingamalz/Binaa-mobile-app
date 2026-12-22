@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Copies the repository's content/ folder (D17) into the app as its
-bundled content (apps/benaa_app/assets/content/), until content is
+bundled content (apps/binaa_app/assets/content/), until content is
 published and synced from the backend (docs/12 §8.5).
 
 Run from the repository root after changing anything in content/:
@@ -12,7 +12,7 @@ import os, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, "content")
-DST = os.path.join(ROOT, "apps", "benaa_app", "assets", "content")
+DST = os.path.join(ROOT, "apps", "binaa_app", "assets", "content")
 KINDS = (".json", ".mp3", ".png", ".webp", ".m4a")
 
 if os.path.isdir(DST):

@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/backend.dart';
@@ -205,15 +205,15 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final goals = [
       for (final g in widget.plan?.goals ?? const <PlanGoal>[])
         if (g.status != GoalStatus.closed) g,
     ];
-    const gap = SizedBox(height: BenaaSpacing.md);
+    const gap = SizedBox(height: BinaaSpacing.md);
     Widget label(String text) => Padding(
-      padding: const EdgeInsets.only(bottom: BenaaSpacing.xs),
+      padding: const EdgeInsets.only(bottom: BinaaSpacing.xs),
       child: Text(text, style: theme.textTheme.titleSmall),
     );
     return Scaffold(
@@ -234,7 +234,7 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(BenaaSpacing.lg),
+        padding: const EdgeInsets.all(BinaaSpacing.lg),
         children: [
           Text(
             l.dashOffscreenNote,
@@ -275,7 +275,7 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
               },
             ),
             Padding(
-              padding: const EdgeInsets.only(top: BenaaSpacing.xs),
+              padding: const EdgeInsets.only(top: BinaaSpacing.xs),
               child: StatusChip(
                 l.dashOffscreenDraftNote,
                 tone: ChipTone.attention,
@@ -339,8 +339,8 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
             ],
           ),
           Wrap(
-            spacing: BenaaSpacing.xs,
-            runSpacing: BenaaSpacing.xs,
+            spacing: BinaaSpacing.xs,
+            runSpacing: BinaaSpacing.xs,
             children: [
               for (final d in const [6, 7, 1, 2, 3, 4, 5])
                 FilterChip(
@@ -367,7 +367,7 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
           ],
           if (_error != null)
             Padding(
-              padding: const EdgeInsets.only(top: BenaaSpacing.sm),
+              padding: const EdgeInsets.only(top: BinaaSpacing.sm),
               child: Text(
                 _error!,
                 key: const Key('offscreenError'),
@@ -383,7 +383,7 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(BenaaSpacing.md),
+          padding: const EdgeInsets.all(BinaaSpacing.md),
           child: FilledButton.icon(
             key: const Key('offscreenSave'),
             icon: const Icon(Icons.check),

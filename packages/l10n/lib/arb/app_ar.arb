@@ -6,7 +6,7 @@
   },
   "logoSemanticLabel": "شعار مركز بناء",
   "@logoSemanticLabel": {
-    "description": "Screen-reader label for the Benaa Center logo."
+    "description": "Screen-reader label for the Binaa Center logo."
   },
   "skillBuildingTitle": "تنمية المهارات",
   "@skillBuildingTitle": {
@@ -286,75 +286,75 @@
   },
   "stateLoadingTitle": "جارٍ التحميل…",
   "@stateLoadingTitle": {
-    "description": "Adult loading state (BK-039, SITE §1). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Adult loading state (BK-039, SITE §1). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "stateEmptyTitle": "لا يوجد شيء هنا بعد",
   "@stateEmptyTitle": {
-    "description": "Adult empty state title (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Adult empty state title (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "stateEmptyBody": "ستظهر العناصر الجديدة هنا.",
   "@stateEmptyBody": {
-    "description": "Adult empty state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Adult empty state text (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "stateErrorTitle": "حدث خطأ ما",
   "@stateErrorTitle": {
-    "description": "Adult error state title; never technical details (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Adult error state title; never technical details (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "stateErrorBody": "يرجى المحاولة مرة أخرى.",
   "@stateErrorBody": {
-    "description": "Adult error state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Adult error state text (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "stateOfflineTitle": "لا يوجد اتصال بالإنترنت",
   "@stateOfflineTitle": {
-    "description": "Adult offline state title (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Adult offline state title (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "stateOfflineBody": "يمكنك متابعة استخدام التطبيق، وستتم المزامنة لاحقًا.",
   "@stateOfflineBody": {
-    "description": "Adult offline state text: will sync later (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Adult offline state text: will sync later (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "statePermissionTitle": "لا تملك صلاحية الوصول",
   "@statePermissionTitle": {
-    "description": "Adult permission-denied state title (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Adult permission-denied state title (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "statePermissionBody": "هذه الصفحة غير متاحة لحسابك.",
   "@statePermissionBody": {
-    "description": "Adult permission-denied state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Adult permission-denied state text (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "stateNotFoundTitle": "الصفحة غير موجودة",
   "@stateNotFoundTitle": {
-    "description": "Error screen for an unknown route (BK-037). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Error screen for an unknown route (BK-037). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "retryAction": "حاول مرة أخرى",
   "@retryAction": {
-    "description": "Retry button of the error states (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Retry button of the error states (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "backToStartAction": "العودة إلى البداية",
   "@backToStartAction": {
-    "description": "Button of the error screen that returns to the first screen (BK-037). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Button of the error screen that returns to the first screen (BK-037). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "childStateLoading": "نستعد…",
   "@childStateLoading": {
-    "description": "Child loading state: short, calm (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Child loading state: short, calm (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "childStateEmpty": "لا يوجد شيء هنا الآن",
   "@childStateEmpty": {
-    "description": "Child empty state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Child empty state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "childStateError": "لنحاول مرة أخرى",
   "@childStateError": {
-    "description": "Child error state: calm, no technical text (BK-039, SITE §1). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Child error state: calm, no technical text (BK-039, SITE §1). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "childStateOffline": "نكمل اللعب، ونحفظ لاحقًا",
   "@childStateOffline": {
-    "description": "Child offline state: play continues, results sync later (BK-039, D4). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Child offline state: play continues, results sync later (BK-039, D4). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "childStatePermission": "نحتاج مساعدة شخص كبير",
   "@childStatePermission": {
-    "description": "Child permission-denied state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "Child permission-denied state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "comingSoonBody": "نعمل الآن على إضافة أنشطة وميزات جديدة لك",
   "@comingSoonBody": {
-    "description": "BK-101: short explanation on the generic coming-soon page (C-COMING), under the title comingSoon. Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "BK-101: short explanation on the generic coming-soon page (C-COMING), under the title comingSoon. Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "comingSoonBackHome": "العودة للرئيسية",
   "@comingSoonBackHome": {
@@ -362,19 +362,19 @@
   },
   "comingSoonExplore": "استكشف الأنشطة الحالية",
   "@comingSoonExplore": {
-    "description": "BK-101: secondary button of the coming-soon page; opens the skills world (C02). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "BK-101: secondary button of the coming-soon page; opens the skills world (C02). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "comingSoonUpdateBadge": "تحديث جديد قريباً",
   "@comingSoonUpdateBadge": {
-    "description": "BK-101: small pill with a bell above the title of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "BK-101: small pill with a bell above the title of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "comingSoonLookForward": "ترقب تحديثات ممتعة قريباً",
   "@comingSoonLookForward": {
-    "description": "BK-101: soft pill with sparkles under the explanation of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "BK-101: soft pill with sparkles under the explanation of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "splashSemanticLabel": "بناء، جارٍ التحميل",
   "@splashSemanticLabel": {
-    "description": "BK-102: screen-reader label of the splash screen (A01) while the app loads. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "BK-102: screen-reader label of the splash screen (A01) while the app loads. [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "backAction": "رجوع",
   "@backAction": {
@@ -427,7 +427,7 @@
   },
   "rotatePhoneMessage": "أدِر الهاتف لنبدأ اللعب",
   "@rotatePhoneMessage": {
-    "description": "BK-109: short sentence of the rotate-phone screen (A-ROTATE) shown on phones in portrait before Skill Building opens in landscape (D8, D53). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "BK-109: short sentence of the rotate-phone screen (A-ROTATE) shown on phones in portrait before Skill Building opens in landscape (D8, D53). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "rotatePhoneContinue": "متابعة",
   "@rotatePhoneContinue": {
@@ -491,7 +491,7 @@
   },
   "choiceTitle": "من سيلعب اليوم؟",
   "@choiceTitle": {
-    "description": "BK-110 (D66, D70): title of the boy / girl choice screen A-GENDER, shown after «تنمية المهارات» on the picker. From reference BK-110_01. [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "BK-110 (D66, D70): title of the boy / girl choice screen A-GENDER, shown after «تنمية المهارات» on the picker. From reference BK-110_01. [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "choiceBoy": "ولد",
   "@choiceBoy": {
@@ -507,7 +507,7 @@
   },
   "rotatePhoneMessageGirl": "أديري الهاتف لنبدأ اللعب",
   "@rotatePhoneMessageGirl": {
-    "description": "BK-110 (D70 \"Text and voice\"): the rotate-phone sentence when «بنت» was chosen (feminine imperative). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "BK-110 (D70 \"Text and voice\"): the rotate-phone sentence when «بنت» was chosen (feminine imperative). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "playReplayInstruction": "اسمع التعليمات مرة أخرى",
   "@playReplayInstruction": {
@@ -527,7 +527,7 @@
   },
   "playPraise": "{gender, select, female{أحسنتِ!} other{أحسنت!}}",
   "@playPraise": {
-    "description": "C05/C06 (references C05_01b, C06_01): praise after a right answer and on the end screen. gender: female or other (boy/girl choice, D70). [Suggestion] Arabic copy to be reviewed by Benaa Center.",
+    "description": "C05/C06 (references C05_01b, C06_01): praise after a right answer and on the end screen. gender: female or other (boy/girl choice, D70). [Suggestion] Arabic copy to be reviewed by Binaa Center.",
     "placeholders": {
       "gender": {
         "type": "String"
@@ -536,7 +536,7 @@
   },
   "playTryAgain": "{gender, select, female{حاولي مرة أخرى} other{حاول مرة أخرى}}",
   "@playTryAgain": {
-    "description": "C05: calm cue after a wrong answer; no penalty (catalog 2.4). gender: female or other. [Suggestion] Arabic copy to be reviewed by Benaa Center.",
+    "description": "C05: calm cue after a wrong answer; no penalty (catalog 2.4). gender: female or other. [Suggestion] Arabic copy to be reviewed by Binaa Center.",
     "placeholders": {
       "gender": {
         "type": "String"
@@ -1504,7 +1504,7 @@
   },
   "syncStatusTitle": "النتائج",
   "@syncStatusTitle": {
-    "description": "BK-051: small heading of the sync status card (P01, S01, A06; never in child mode, FR-CM-18). [Suggestion] Arabic copy to be reviewed by Benaa Center."
+    "description": "BK-051: small heading of the sync status card (P01, S01, A06; never in child mode, FR-CM-18). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
   "syncStatusAllSent": "وصلت كل النتائج إلى المركز",
   "@syncStatusAllSent": {
@@ -3260,7 +3260,7 @@
   },
   "parentNoChildren": "لا يوجد طفل مرتبط بحسابك بعد. يرجى التواصل مع مركز بناء.",
   "@parentNoChildren": {
-    "description": "BK-075 – BK-077 parent area (P01 – P04): No child is linked to your account yet. Please contact Benaa Center."
+    "description": "BK-075 – BK-077 parent area (P01 – P04): No child is linked to your account yet. Please contact Binaa Center."
   },
   "parentActivitiesTitle": "أنشطة منزلية",
   "@parentActivitiesTitle": {

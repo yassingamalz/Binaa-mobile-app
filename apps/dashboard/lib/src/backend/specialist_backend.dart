@@ -9,7 +9,7 @@
 /// (FR-MON-12, NFR-SEC-09).
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 
 import 'results_models.dart';
 import 'specialist_models.dart';

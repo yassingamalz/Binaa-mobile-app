@@ -1,4 +1,4 @@
-name: benaa_engine_path
+name: binaa_engine_path
 description: Engine family F5 Path (catalog §5.1, D3 Flame) - presets ENG.TRACE and ENG.MAZE (BK-085).
 publish_to: none
 version: 0.1.0
@@ -12,9 +12,9 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.12.0
-  benaa_design_system: any
-  benaa_game_engine: any
-  benaa_l10n: any
+  binaa_design_system: any
+  binaa_game_engine: any
+  binaa_l10n: any
   flame: ^1.38.2
 
 dev_dependencies:

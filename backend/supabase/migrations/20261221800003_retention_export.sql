@@ -195,9 +195,9 @@ begin
             or (i.used_at is null and i.expires_at < v_now - v_invites));
     delete from public.guardian_notifications n
      where n.center_id = p_center and n.created_at < v_now - v_notes;
-    perform set_config('benaa.maintenance', 'on', true);
+    perform set_config('binaa.maintenance', 'on', true);
     delete from public.audit_log l where l.center_id = p_center and l.occurred_at < v_now - v_audit;
-    perform set_config('benaa.maintenance', '', true);
+    perform set_config('binaa.maintenance', '', true);
   end if;
 
   select jsonb_agg(jsonb_build_object(
@@ -289,7 +289,7 @@ begin
 
   return jsonb_build_object(
     'exportId', v_id,
-    'format', 'benaa-child-export-1',
+    'format', 'binaa-child-export-1',
     'exportedAt', now(),
     'expiresAt', now() + make_interval(days => v_days),
     'notice', 'practice data, not a diagnosis',

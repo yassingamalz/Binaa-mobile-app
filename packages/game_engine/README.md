@@ -1,6 +1,6 @@
 # game_engine
 
-Engine framework of the Benaa app (docs/04-game-engine-catalog.md §2 and §5.2, docs/12-architecture.md §8).
+Engine framework of the Binaa app (docs/04-game-engine-catalog.md §2 and §5.2, docs/12-architecture.md §8).
 
 | Part | File |
 | --- | --- |

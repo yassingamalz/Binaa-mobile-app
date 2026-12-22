@@ -1,7 +1,7 @@
 // Unit tests of the welcome palette (BK-103): one palette per mode, muted
 // in low-stimulation mode, white background, black texts and outlined
 // waves in high contrast, readable texts in every mode.
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,7 +13,7 @@ double _contrast(Color a, Color b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-List<Color> _tints(BenaaWelcomePalette p) => [
+List<Color> _tints(BinaaWelcomePalette p) => [
   p.cornerPurple,
   p.cornerMagenta,
   p.cornerOrange,
@@ -27,31 +27,31 @@ List<Color> _tints(BenaaWelcomePalette p) => [
 ];
 
 const _all = [
-  BenaaWelcomePalette.standard,
-  BenaaWelcomePalette.lowStimulation,
-  BenaaWelcomePalette.highContrast,
+  BinaaWelcomePalette.standard,
+  BinaaWelcomePalette.lowStimulation,
+  BinaaWelcomePalette.highContrast,
 ];
 
 void main() {
   group('BK-103 welcome palette', () {
     test('one palette per mode, resolved from the tokens', () {
       expect(
-        BenaaWelcomePalette.forMode(BenaaThemeMode.standard),
-        same(BenaaWelcomePalette.standard),
+        BinaaWelcomePalette.forMode(BinaaThemeMode.standard),
+        same(BinaaWelcomePalette.standard),
       );
       expect(
-        BenaaWelcomePalette.of(BenaaTokens.lowStimulation),
-        same(BenaaWelcomePalette.lowStimulation),
+        BinaaWelcomePalette.of(BinaaTokens.lowStimulation),
+        same(BinaaWelcomePalette.lowStimulation),
       );
       expect(
-        BenaaWelcomePalette.of(BenaaTokens.highContrast),
-        same(BenaaWelcomePalette.highContrast),
+        BinaaWelcomePalette.of(BinaaTokens.highContrast),
+        same(BinaaWelcomePalette.highContrast),
       );
       expect(
-        BenaaWelcomePalette.of(
-          BenaaTokens.resolve(lowStimulation: true, highContrast: true),
+        BinaaWelcomePalette.of(
+          BinaaTokens.resolve(lowStimulation: true, highContrast: true),
         ),
-        same(BenaaWelcomePalette.highContrast),
+        same(BinaaWelcomePalette.highContrast),
       );
     });
 
@@ -67,7 +67,7 @@ void main() {
           expect(_contrast(p.body, bg), greaterThanOrEqualTo(4.5));
         }
       }
-      const hc = BenaaWelcomePalette.highContrast;
+      const hc = BinaaWelcomePalette.highContrast;
       expect(
         _contrast(hc.heading, hc.backgroundCenter),
         greaterThanOrEqualTo(7),
@@ -85,8 +85,8 @@ void main() {
     });
 
     test('low stimulation is less saturated than standard', () {
-      final standard = _tints(BenaaWelcomePalette.standard);
-      final calm = _tints(BenaaWelcomePalette.lowStimulation);
+      final standard = _tints(BinaaWelcomePalette.standard);
+      final calm = _tints(BinaaWelcomePalette.lowStimulation);
       for (var i = 0; i < standard.length; i++) {
         expect(
           HSLColor.fromColor(calm[i]).saturation,
@@ -98,15 +98,15 @@ void main() {
 
     test('high contrast: white background, outlined waves and dots, flat '
         'token button; standard: glossy button, no outlines', () {
-      const hc = BenaaWelcomePalette.highContrast;
+      const hc = BinaaWelcomePalette.highContrast;
       expect(hc.backgroundCenter, const Color(0xFFFFFFFF));
       expect(hc.waveOutline, const Color(0xFF000000));
       expect(hc.secondaryButtonOutline, const Color(0xFF000000));
       expect(hc.primaryButtonGradient, isNull);
-      expect(BenaaWelcomePalette.lowStimulation.primaryButtonGradient, isNull);
-      expect(BenaaWelcomePalette.lowStimulation.waveOutline, isNull);
-      expect(BenaaWelcomePalette.standard.waveOutline, isNull);
-      expect(BenaaWelcomePalette.standard.primaryButtonGradient, isNotNull);
+      expect(BinaaWelcomePalette.lowStimulation.primaryButtonGradient, isNull);
+      expect(BinaaWelcomePalette.lowStimulation.waveOutline, isNull);
+      expect(BinaaWelcomePalette.standard.waveOutline, isNull);
+      expect(BinaaWelcomePalette.standard.primaryButtonGradient, isNotNull);
     });
   });
 }

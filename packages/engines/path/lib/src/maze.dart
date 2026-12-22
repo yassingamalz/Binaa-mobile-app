@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
@@ -394,7 +394,7 @@ class _MazePlayAreaState extends State<MazePlayArea> {
           key: key,
           duration: MediaQuery.disableAnimationsOf(context)
               ? Duration.zero
-              : BenaaMotion.short,
+              : BinaaMotion.short,
           left: at.col * cell + cell * 0.12,
           top: at.row * cell + cell * 0.12,
           width: cell * 0.76,
@@ -494,8 +494,8 @@ class _DirectionPad extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     Widget arrow(MazeMove m, IconData icon, String label) {
       final lit = hint == m;
       return ScanTarget(

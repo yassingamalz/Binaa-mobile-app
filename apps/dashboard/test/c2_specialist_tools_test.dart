@@ -1,14 +1,14 @@
 // Wave C2: BK-089 suggestions and AI support (W07), BK-090 off-screen tasks
 // in W04 / W06, BK-092 activity builder and its W10 review. Fictional data
 // only (demo backend).
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_dashboard/src/app.dart';
-import 'package:benaa_dashboard/src/backend/backend.dart';
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
-import 'package:benaa_dashboard/src/tools/activity_builder.dart';
-import 'package:benaa_dashboard/src/tools/ai_support.dart';
-import 'package:benaa_dashboard/src/tools/offscreen_catalog.dart';
-import 'package:benaa_dashboard/src/tools/recommendations.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_dashboard/src/app.dart';
+import 'package:binaa_dashboard/src/backend/backend.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_dashboard/src/tools/activity_builder.dart';
+import 'package:binaa_dashboard/src/tools/ai_support.dart';
+import 'package:binaa_dashboard/src/tools/offscreen_catalog.dart';
+import 'package:binaa_dashboard/src/tools/recommendations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

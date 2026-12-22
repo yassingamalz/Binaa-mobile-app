@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// **'بناء'**
   String get appTitle;
 
-  /// Screen-reader label for the Benaa Center logo.
+  /// Screen-reader label for the Binaa Center logo.
   ///
   /// In ar, this message translates to:
   /// **'شعار مركز بناء'**
@@ -451,109 +451,109 @@ abstract class AppLocalizations {
   /// **'مهارات الحياة اليومية'**
   String get worldIndependenceDescription;
 
-  /// Adult loading state (BK-039, SITE §1). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Adult loading state (BK-039, SITE §1). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'جارٍ التحميل…'**
   String get stateLoadingTitle;
 
-  /// Adult empty state title (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Adult empty state title (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'لا يوجد شيء هنا بعد'**
   String get stateEmptyTitle;
 
-  /// Adult empty state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Adult empty state text (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'ستظهر العناصر الجديدة هنا.'**
   String get stateEmptyBody;
 
-  /// Adult error state title; never technical details (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Adult error state title; never technical details (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'حدث خطأ ما'**
   String get stateErrorTitle;
 
-  /// Adult error state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Adult error state text (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'يرجى المحاولة مرة أخرى.'**
   String get stateErrorBody;
 
-  /// Adult offline state title (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Adult offline state title (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'لا يوجد اتصال بالإنترنت'**
   String get stateOfflineTitle;
 
-  /// Adult offline state text: will sync later (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Adult offline state text: will sync later (BK-039, D4). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'يمكنك متابعة استخدام التطبيق، وستتم المزامنة لاحقًا.'**
   String get stateOfflineBody;
 
-  /// Adult permission-denied state title (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Adult permission-denied state title (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'لا تملك صلاحية الوصول'**
   String get statePermissionTitle;
 
-  /// Adult permission-denied state text (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Adult permission-denied state text (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'هذه الصفحة غير متاحة لحسابك.'**
   String get statePermissionBody;
 
-  /// Error screen for an unknown route (BK-037). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Error screen for an unknown route (BK-037). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'الصفحة غير موجودة'**
   String get stateNotFoundTitle;
 
-  /// Retry button of the error states (BK-039). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Retry button of the error states (BK-039). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'حاول مرة أخرى'**
   String get retryAction;
 
-  /// Button of the error screen that returns to the first screen (BK-037). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Button of the error screen that returns to the first screen (BK-037). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'العودة إلى البداية'**
   String get backToStartAction;
 
-  /// Child loading state: short, calm (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Child loading state: short, calm (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'نستعد…'**
   String get childStateLoading;
 
-  /// Child empty state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Child empty state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'لا يوجد شيء هنا الآن'**
   String get childStateEmpty;
 
-  /// Child error state: calm, no technical text (BK-039, SITE §1). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Child error state: calm, no technical text (BK-039, SITE §1). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'لنحاول مرة أخرى'**
   String get childStateError;
 
-  /// Child offline state: play continues, results sync later (BK-039, D4). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Child offline state: play continues, results sync later (BK-039, D4). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'نكمل اللعب، ونحفظ لاحقًا'**
   String get childStateOffline;
 
-  /// Child permission-denied state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// Child permission-denied state (BK-039). Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'نحتاج مساعدة شخص كبير'**
   String get childStatePermission;
 
-  /// BK-101: short explanation on the generic coming-soon page (C-COMING), under the title comingSoon. Gender-neutral. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// BK-101: short explanation on the generic coming-soon page (C-COMING), under the title comingSoon. Gender-neutral. [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'نعمل الآن على إضافة أنشطة وميزات جديدة لك'**
@@ -565,25 +565,25 @@ abstract class AppLocalizations {
   /// **'العودة للرئيسية'**
   String get comingSoonBackHome;
 
-  /// BK-101: secondary button of the coming-soon page; opens the skills world (C02). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// BK-101: secondary button of the coming-soon page; opens the skills world (C02). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'استكشف الأنشطة الحالية'**
   String get comingSoonExplore;
 
-  /// BK-101: small pill with a bell above the title of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// BK-101: small pill with a bell above the title of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'تحديث جديد قريباً'**
   String get comingSoonUpdateBadge;
 
-  /// BK-101: soft pill with sparkles under the explanation of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// BK-101: soft pill with sparkles under the explanation of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'ترقب تحديثات ممتعة قريباً'**
   String get comingSoonLookForward;
 
-  /// BK-102: screen-reader label of the splash screen (A01) while the app loads. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// BK-102: screen-reader label of the splash screen (A01) while the app loads. [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'بناء، جارٍ التحميل'**
@@ -643,7 +643,7 @@ abstract class AppLocalizations {
   /// **'اعرض البطاقة {number}'**
   String pickerShowCard(int number);
 
-  /// BK-109: short sentence of the rotate-phone screen (A-ROTATE) shown on phones in portrait before Skill Building opens in landscape (D8, D53). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// BK-109: short sentence of the rotate-phone screen (A-ROTATE) shown on phones in portrait before Skill Building opens in landscape (D8, D53). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'أدِر الهاتف لنبدأ اللعب'**
@@ -709,7 +709,7 @@ abstract class AppLocalizations {
   /// **'قريبًا'**
   String get comingSoonSign;
 
-  /// BK-110 (D66, D70): title of the boy / girl choice screen A-GENDER, shown after «تنمية المهارات» on the picker. From reference BK-110_01. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// BK-110 (D66, D70): title of the boy / girl choice screen A-GENDER, shown after «تنمية المهارات» on the picker. From reference BK-110_01. [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'من سيلعب اليوم؟'**
@@ -733,7 +733,7 @@ abstract class AppLocalizations {
   /// **'آخر اختيار'**
   String get choiceLastHint;
 
-  /// BK-110 (D70 "Text and voice"): the rotate-phone sentence when «بنت» was chosen (feminine imperative). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// BK-110 (D70 "Text and voice"): the rotate-phone sentence when «بنت» was chosen (feminine imperative). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'أديري الهاتف لنبدأ اللعب'**
@@ -751,13 +751,13 @@ abstract class AppLocalizations {
   /// **'السؤال {current} من {total}'**
   String playProgressLabel(int current, int total);
 
-  /// C05/C06 (references C05_01b, C06_01): praise after a right answer and on the end screen. gender: female or other (boy/girl choice, D70). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// C05/C06 (references C05_01b, C06_01): praise after a right answer and on the end screen. gender: female or other (boy/girl choice, D70). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'{gender, select, female{أحسنتِ!} other{أحسنت!}}'**
   String playPraise(String gender);
 
-  /// C05: calm cue after a wrong answer; no penalty (catalog 2.4). gender: female or other. [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// C05: calm cue after a wrong answer; no penalty (catalog 2.4). gender: female or other. [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'{gender, select, female{حاولي مرة أخرى} other{حاول مرة أخرى}}'**
@@ -2070,7 +2070,7 @@ abstract class AppLocalizations {
   /// **'لاحقاً'**
   String get dashMfaLater;
 
-  /// BK-051: small heading of the sync status card (P01, S01, A06; never in child mode, FR-CM-18). [Suggestion] Arabic copy to be reviewed by Benaa Center.
+  /// BK-051: small heading of the sync status card (P01, S01, A06; never in child mode, FR-CM-18). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'النتائج'**
@@ -4331,7 +4331,7 @@ abstract class AppLocalizations {
   /// **'اللغة والصوت والحساب'**
   String get parentSettingsTileHint;
 
-  /// BK-075 – BK-077 parent area (P01 – P04): No child is linked to your account yet. Please contact Benaa Center.
+  /// BK-075 – BK-077 parent area (P01 – P04): No child is linked to your account yet. Please contact Binaa Center.
   ///
   /// In ar, this message translates to:
   /// **'لا يوجد طفل مرتبط بحسابك بعد. يرجى التواصل مع مركز بناء.'**

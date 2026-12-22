@@ -12,9 +12,9 @@ import 'package:material_ui/material_ui.dart';
 /// logo (AR-001).
 ///
 /// Mode-aware code (low-stimulation, high-contrast) reads the same roles
-/// from [BenaaTokens] instead (`BenaaTokens.of(context)`); the constants
+/// from [BinaaTokens] instead (`BinaaTokens.of(context)`); the constants
 /// here are the standard-mode values.
-abstract final class BenaaColors {
+abstract final class BinaaColors {
   // --- Brand (logo) -------------------------------------------------------
 
   /// Purple of the leaf and the word mark (logo median). White text 9.3:1.

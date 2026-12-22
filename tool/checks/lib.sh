@@ -1,8 +1,8 @@
 # Shared helpers for the CI guard checks (BK-038). Sourced, not executed.
 # shellcheck shell=bash
 
-_BENAA_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-repo_root() { echo "$_BENAA_ROOT"; }
+_BINAA_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+repo_root() { echo "$_BINAA_ROOT"; }
 
 # Text files of the repository: tracked files when git is available, else a find
 # that skips build output, tool caches, batch packages and the git folder.

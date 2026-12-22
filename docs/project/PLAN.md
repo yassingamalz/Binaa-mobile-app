@@ -44,17 +44,17 @@ Each track is one branch and one PR; tracks of a wave run in parallel when their
 | C2 Reports and data | BK-088 reports and audit viewer, BK-091 retention and export, BK-087 notifications |
 | C3 Specialist tools | BK-089 recommendations and AI support, BK-092 activity builder, BK-090 off-screen tasks |
 | C4 Platform | BK-093 multi-center and subscriptions, BK-030 parent communication module |
-| C5 Release | BK-112 rename to `binaa` (D21), BK-081 pilot builds, store setup (D30), BK-097 missing tokens |
+| C5 Release | BK-112 rename to `binaa` (done 2026-12-22), BK-081 pilot builds, store setup (D30), BK-097 missing tokens |
 
 ### Last – Pilot
-BK-082, pilot at Benaa Center. Needs D6, D7, real accounts and the privacy texts checked.
+BK-082, pilot at Binaa Center. Needs D6, D7, real accounts and the privacy texts checked.
 
 ## Decisions that block (only the user decides)
 | Decision | Blocks | Meanwhile |
 | --- | --- | --- |
 | D6 Clinical owner | G1-clinical, engine confirmation, content approval (BK-061), BK-086 | Build on [Assumption – pending D6]; content stays draft |
 | D7 Hosting and data protection | Production backend, real data, final consent texts, pilot | Development Supabase project or local only |
-| D21 App bundle identifier | BK-112, store builds | Keep the `benaa` code names |
+| D21 App bundle identifier | BK-112, store builds | Decided 2026-12-22: `com.binaacenter.mobile` |
 | D30 Store category | Store listing | – |
 | D31 Crash reporting tool | Error reporting in BK-080 | PII-free local logging (BK-037) |
 
@@ -103,4 +103,4 @@ After batch 07 the work went by blocks and pull requests: see `TIMELINE.md` and 
 | 20 | Scalability and commercialization strategy | docs/19-scalability-commercialization.md | BK-028 |
 
 ## Inputs
-- ChatGPT PRD v0.1 (`docs/source/Benaa_Unified_Platform_PRD_v0.1.md`): input only; reviewed in BK-031; scope depends on D20.
+- ChatGPT PRD v0.1 (`docs/source/Binaa_Unified_Platform_PRD_v0.1.md`): input only; reviewed in BK-031; scope depends on D20.

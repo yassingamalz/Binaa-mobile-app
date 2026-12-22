@@ -22,13 +22,13 @@ class DashboardConfig {
 
   /// Reads the compile-time defines.
   factory DashboardConfig.fromEnvironment() => DashboardConfig(
-    flavor: const String.fromEnvironment('BENAA_FLAVOR', defaultValue: 'dev'),
-    backendUrl: const String.fromEnvironment('BENAA_BACKEND_URL'),
-    backendAnonKey: const String.fromEnvironment('BENAA_BACKEND_ANON_KEY'),
-    publicUrl: const String.fromEnvironment('BENAA_DASHBOARD_URL'),
+    flavor: const String.fromEnvironment('BINAA_FLAVOR', defaultValue: 'dev'),
+    backendUrl: const String.fromEnvironment('BINAA_BACKEND_URL'),
+    backendAnonKey: const String.fromEnvironment('BINAA_BACKEND_ANON_KEY'),
+    publicUrl: const String.fromEnvironment('BINAA_DASHBOARD_URL'),
     idleTimeout: Duration(
       minutes: const int.fromEnvironment(
-        'BENAA_IDLE_MINUTES',
+        'BINAA_IDLE_MINUTES',
         defaultValue: 30,
       ),
     ),

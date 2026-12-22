@@ -17,7 +17,7 @@
 .EXAMPLE
   powershell -File tool/assets/codex_generate.ps1 -RequestId AR-028 -FileName banana.png `
       -Subject "a single ripe yellow banana." `
-      -Refs apps/benaa_app/assets/illustrations/worlds/world_learning.png, apps/benaa_app/assets/illustrations/worlds/world_emotions.png
+      -Refs apps/binaa_app/assets/illustrations/worlds/world_learning.png, apps/binaa_app/assets/illustrations/worlds/world_emotions.png
 #>
 param(
   [Parameter(Mandatory)] [string] $RequestId,          # e.g. AR-028

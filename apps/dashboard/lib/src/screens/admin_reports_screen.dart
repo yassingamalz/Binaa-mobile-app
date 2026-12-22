@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,7 +31,7 @@ class AdminReportsScreen extends StatelessWidget {
       children: [
         PageHeader(title: l.dashReportsTitle),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: BenaaSpacing.lg),
+          padding: const EdgeInsets.symmetric(horizontal: BinaaSpacing.lg),
           child: Align(
             alignment: AlignmentDirectional.centerStart,
             child: SegmentedButton<ReportsTab>(
@@ -63,7 +63,7 @@ class AdminReportsScreen extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: BenaaSpacing.md),
+        const SizedBox(height: BinaaSpacing.md),
         Expanded(
           child: switch (tab) {
             ReportsTab.usage => const _UsageTab(),
@@ -105,17 +105,17 @@ class _Notice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return Container(
-      padding: const EdgeInsets.all(BenaaSpacing.sm),
+      padding: const EdgeInsets.all(BinaaSpacing.sm),
       decoration: BoxDecoration(
         color: tokens.surfaceTint,
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.sm)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.sm)),
       ),
       child: Row(
         children: [
           Icon(icon, color: tokens.primary),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           Expanded(
             child: Text(
               text,
@@ -170,17 +170,17 @@ class _UsageTabState extends State<_UsageTab> {
         return ListView(
           key: const Key('usageReport'),
           padding: const EdgeInsets.fromLTRB(
-            BenaaSpacing.lg,
+            BinaaSpacing.lg,
             0,
-            BenaaSpacing.lg,
-            BenaaSpacing.lg,
+            BinaaSpacing.lg,
+            BinaaSpacing.lg,
           ),
           children: [
             _Notice(l.dashUsageNotice, key: const Key('usageNotice')),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             Wrap(
-              spacing: BenaaSpacing.md,
-              runSpacing: BenaaSpacing.sm,
+              spacing: BinaaSpacing.md,
+              runSpacing: BinaaSpacing.sm,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 _periodPicker(context, _days, (d) {
@@ -195,7 +195,7 @@ class _UsageTabState extends State<_UsageTab> {
                 ),
               ],
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             _FigureCard(
               title: l.dashUsageChildren,
               icon: Icons.child_care_outlined,
@@ -223,7 +223,7 @@ class _UsageTabState extends State<_UsageTab> {
                 ),
               ],
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             _FigureCard(
               title: l.dashUsageAssignments,
               icon: Icons.assignment_outlined,
@@ -250,7 +250,7 @@ class _UsageTabState extends State<_UsageTab> {
                 ),
               ],
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             _FigureCard(
               title: l.dashUsageSessions,
               icon: Icons.play_circle_outline,
@@ -259,7 +259,7 @@ class _UsageTabState extends State<_UsageTab> {
                 figure('sessionsCenter', l.dashPlaceCenter, r.sessionsCenter),
               ],
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             _FigureCard(
               title: l.dashUsageDevices,
               icon: Icons.devices_outlined,
@@ -288,7 +288,7 @@ class _UsageTabState extends State<_UsageTab> {
                 figure('rejected', l.dashUsageRejected, r.rejectedBatches),
               ],
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             _FigureCard(
               title: l.dashUsageStaff,
               icon: Icons.badge_outlined,
@@ -329,8 +329,8 @@ class _FigureCard extends StatelessWidget {
     title: title,
     icon: icon,
     child: Wrap(
-      spacing: BenaaSpacing.md,
-      runSpacing: BenaaSpacing.md,
+      spacing: BinaaSpacing.md,
+      runSpacing: BinaaSpacing.md,
       children: figures,
     ),
   );
@@ -345,14 +345,14 @@ class _Figure extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return Container(
       width: 200,
-      padding: const EdgeInsets.all(BenaaSpacing.sm),
+      padding: const EdgeInsets.all(BinaaSpacing.sm),
       decoration: BoxDecoration(
         border: Border.all(color: tokens.outline),
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.sm)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.sm)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -361,7 +361,7 @@ class _Figure extends StatelessWidget {
             '$value',
             style: theme.textTheme.headlineSmall?.copyWith(
               color: tokens.ink,
-              fontWeight: BenaaFonts.bold,
+              fontWeight: BinaaFonts.bold,
             ),
           ),
           Text(
@@ -479,7 +479,7 @@ class _AuditTabState extends State<_AuditTab> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final filters = auditFilters(l);
     if (_error != null && _rows.isEmpty) {
@@ -488,17 +488,17 @@ class _AuditTabState extends State<_AuditTab> {
     return ListView(
       key: const Key('auditLog'),
       padding: const EdgeInsets.fromLTRB(
-        BenaaSpacing.lg,
+        BinaaSpacing.lg,
         0,
-        BenaaSpacing.lg,
-        BenaaSpacing.lg,
+        BinaaSpacing.lg,
+        BinaaSpacing.lg,
       ),
       children: [
         _Notice(l.dashAuditHelp, icon: Icons.lock_outline),
-        const SizedBox(height: BenaaSpacing.md),
+        const SizedBox(height: BinaaSpacing.md),
         Wrap(
-          spacing: BenaaSpacing.md,
-          runSpacing: BenaaSpacing.sm,
+          spacing: BinaaSpacing.md,
+          runSpacing: BinaaSpacing.sm,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(l.dashAuditFilter, style: theme.textTheme.labelLarge),
@@ -525,7 +525,7 @@ class _AuditTabState extends State<_AuditTab> {
             }, key: const Key('auditPeriod')),
           ],
         ),
-        const SizedBox(height: BenaaSpacing.md),
+        const SizedBox(height: BinaaSpacing.md),
         SectionCard(
           title: l.dashTabAudit,
           icon: Icons.history_outlined,
@@ -540,7 +540,7 @@ class _AuditTabState extends State<_AuditTab> {
                   scrollDirection: Axis.horizontal,
                   child: DataTable(
                     key: const Key('auditTable'),
-                    columnSpacing: BenaaSpacing.md,
+                    columnSpacing: BinaaSpacing.md,
                     headingRowHeight: 40,
                     dataRowMinHeight: 40,
                     dataRowMaxHeight: 56,
@@ -573,7 +573,7 @@ class _AuditTabState extends State<_AuditTab> {
                                 textDirection: TextDirection.ltr,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: tokens.ink,
-                                  fontWeight: BenaaFonts.semiBold,
+                                  fontWeight: BinaaFonts.semiBold,
                                 ),
                               ),
                             ),
@@ -599,7 +599,7 @@ class _AuditTabState extends State<_AuditTab> {
                 ),
         ),
         if (_more) ...[
-          const SizedBox(height: BenaaSpacing.sm),
+          const SizedBox(height: BinaaSpacing.sm),
           Align(
             child: OutlinedButton(
               key: const Key('auditMore'),
@@ -724,7 +724,7 @@ class _DataTabState extends State<_DataTab> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: tokens.inkMuted);
     return Loader<(RetentionPolicy, List<ChildSummary>)>(
@@ -735,10 +735,10 @@ class _DataTabState extends State<_DataTab> {
         return ListView(
           key: const Key('dataRetention'),
           padding: const EdgeInsets.fromLTRB(
-            BenaaSpacing.lg,
+            BinaaSpacing.lg,
             0,
-            BenaaSpacing.lg,
-            BenaaSpacing.lg,
+            BinaaSpacing.lg,
+            BinaaSpacing.lg,
           ),
           children: [
             _Notice(
@@ -746,7 +746,7 @@ class _DataTabState extends State<_DataTab> {
               key: const Key('retentionPending'),
               icon: Icons.gavel_outlined,
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             SectionCard(
               key: const Key('retentionPolicy'),
               title: l.dashRetentionTitle,
@@ -763,7 +763,7 @@ class _DataTabState extends State<_DataTab> {
                 children: [
                   for (final t in RetentionDataType.values)
                     Padding(
-                      padding: const EdgeInsets.only(bottom: BenaaSpacing.sm),
+                      padding: const EdgeInsets.only(bottom: BinaaSpacing.sm),
                       child: Row(
                         children: [
                           Expanded(
@@ -790,7 +790,7 @@ class _DataTabState extends State<_DataTab> {
                               l.dashRetentionCenterValue,
                               tone: ChipTone.brand,
                             ),
-                            const SizedBox(width: BenaaSpacing.sm),
+                            const SizedBox(width: BinaaSpacing.sm),
                           ],
                           SizedBox(
                             width: 140,
@@ -827,7 +827,7 @@ class _DataTabState extends State<_DataTab> {
                 ],
               ),
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             SectionCard(
               key: const Key('retentionRun'),
               title: l.dashRetentionRunTitle,
@@ -836,7 +836,7 @@ class _DataTabState extends State<_DataTab> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(l.dashRetentionRunHelp, style: muted),
-                  const SizedBox(height: BenaaSpacing.sm),
+                  const SizedBox(height: BinaaSpacing.sm),
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: OutlinedButton.icon(
@@ -847,7 +847,7 @@ class _DataTabState extends State<_DataTab> {
                     ),
                   ),
                   if (_run case final run?) ...[
-                    const SizedBox(height: BenaaSpacing.sm),
+                    const SizedBox(height: BinaaSpacing.sm),
                     Text(
                       l.dashRetentionRunDone(formatDayTime(context, run.ranAt)),
                       key: const Key('retentionRunDone'),
@@ -887,7 +887,7 @@ class _DataTabState extends State<_DataTab> {
                 ],
               ),
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             SectionCard(
               key: const Key('exportCard'),
               title: l.dashExportTitle,
@@ -896,10 +896,10 @@ class _DataTabState extends State<_DataTab> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(l.dashExportHelp, style: muted),
-                  const SizedBox(height: BenaaSpacing.sm),
+                  const SizedBox(height: BinaaSpacing.sm),
                   Wrap(
-                    spacing: BenaaSpacing.md,
-                    runSpacing: BenaaSpacing.sm,
+                    spacing: BinaaSpacing.md,
+                    runSpacing: BinaaSpacing.sm,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
@@ -932,7 +932,7 @@ class _DataTabState extends State<_DataTab> {
                     ],
                   ),
                   if (_export case final e?) ...[
-                    const SizedBox(height: BenaaSpacing.sm),
+                    const SizedBox(height: BinaaSpacing.sm),
                     Text(
                       l.dashExportReady(formatDay(context, e.expiresAt)),
                       key: const Key('exportReady'),
@@ -940,9 +940,9 @@ class _DataTabState extends State<_DataTab> {
                         color: tokens.ink,
                       ),
                     ),
-                    const SizedBox(height: BenaaSpacing.xs),
+                    const SizedBox(height: BinaaSpacing.xs),
                     Wrap(
-                      spacing: BenaaSpacing.sm,
+                      spacing: BinaaSpacing.sm,
                       children: [
                         FilledButton.icon(
                           key: const Key('exportDownload'),

@@ -5,9 +5,9 @@
 /// dismisses. Suggestions are never a diagnosis (NFR-SAFE-05).
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -44,7 +44,7 @@ class SpecialistSupportSection extends StatelessWidget {
         results: results,
         onChanged: onChanged,
       ),
-      const SizedBox(height: BenaaSpacing.md),
+      const SizedBox(height: BinaaSpacing.md),
       AiSupportCard(results: results),
     ],
   );
@@ -163,7 +163,7 @@ class _RecommendationsCardState extends State<RecommendationsCard> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return SectionCard(
       key: const Key('recommendationsCard'),
@@ -198,7 +198,7 @@ class _RecommendationsCardState extends State<RecommendationsCard> {
                   color: tokens.inkMuted,
                 ),
               ),
-              const SizedBox(height: BenaaSpacing.xs),
+              const SizedBox(height: BinaaSpacing.xs),
               Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: StatusChip(
@@ -212,7 +212,7 @@ class _RecommendationsCardState extends State<RecommendationsCard> {
                   icon: Icons.rule_outlined,
                 ),
               ),
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               if (list.isEmpty)
                 Text(
                   l.dashRecNone,
@@ -224,12 +224,12 @@ class _RecommendationsCardState extends State<RecommendationsCard> {
               for (final r in list)
                 Container(
                   key: Key('rec_${r.key}'),
-                  margin: const EdgeInsets.only(bottom: BenaaSpacing.sm),
-                  padding: const EdgeInsets.all(BenaaSpacing.sm),
+                  margin: const EdgeInsets.only(bottom: BinaaSpacing.sm),
+                  padding: const EdgeInsets.all(BinaaSpacing.sm),
                   decoration: BoxDecoration(
                     color: tokens.surfaceTint,
                     borderRadius: const BorderRadius.all(
-                      Radius.circular(BenaaRadius.sm),
+                      Radius.circular(BinaaRadius.sm),
                     ),
                   ),
                   child: Column(
@@ -239,7 +239,7 @@ class _RecommendationsCardState extends State<RecommendationsCard> {
                         _text(l, r),
                         style: theme.textTheme.titleSmall?.copyWith(
                           color: tokens.ink,
-                          fontWeight: BenaaFonts.bold,
+                          fontWeight: BinaaFonts.bold,
                         ),
                       ),
                       if (r.evidence case final e?)
@@ -254,10 +254,10 @@ class _RecommendationsCardState extends State<RecommendationsCard> {
                             color: tokens.inkMuted,
                           ),
                         ),
-                      const SizedBox(height: BenaaSpacing.xs),
+                      const SizedBox(height: BinaaSpacing.xs),
                       Wrap(
-                        spacing: BenaaSpacing.sm,
-                        runSpacing: BenaaSpacing.xs,
+                        spacing: BinaaSpacing.sm,
+                        runSpacing: BinaaSpacing.xs,
                         children: [
                           FilledButton.tonalIcon(
                             key: Key('recApply_${r.key}'),
@@ -338,7 +338,7 @@ class _AiSupportCardState extends State<AiSupportCard> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final ai = AiSupportScope.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: tokens.inkMuted);
@@ -350,7 +350,7 @@ class _AiSupportCardState extends State<AiSupportCard> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(l.dashAiRules, style: muted),
-          const SizedBox(height: BenaaSpacing.sm),
+          const SizedBox(height: BinaaSpacing.sm),
           if (!ai.available)
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -363,7 +363,7 @@ class _AiSupportCardState extends State<AiSupportCard> {
             )
           else ...[
             Text(l.dashAiPrivacy, key: const Key('aiPrivacy'), style: muted),
-            const SizedBox(height: BenaaSpacing.sm),
+            const SizedBox(height: BinaaSpacing.sm),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: FilledButton.tonalIcon(
@@ -376,11 +376,11 @@ class _AiSupportCardState extends State<AiSupportCard> {
           ],
           if (_error != null)
             Padding(
-              padding: const EdgeInsets.only(top: BenaaSpacing.sm),
+              padding: const EdgeInsets.only(top: BinaaSpacing.sm),
               child: Text(_error!, style: TextStyle(color: tokens.error)),
             ),
           if (_hasDraft) ...[
-            const SizedBox(height: BenaaSpacing.sm),
+            const SizedBox(height: BinaaSpacing.sm),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: StatusChip(
@@ -390,14 +390,14 @@ class _AiSupportCardState extends State<AiSupportCard> {
                 icon: Icons.auto_awesome_outlined,
               ),
             ),
-            const SizedBox(height: BenaaSpacing.xs),
+            const SizedBox(height: BinaaSpacing.xs),
             TextField(
               key: const Key('aiDraftText'),
               controller: _draft,
               minLines: 3,
               maxLines: 8,
             ),
-            const SizedBox(height: BenaaSpacing.xs),
+            const SizedBox(height: BinaaSpacing.xs),
             Text(l.dashAiDraftNote, style: muted),
             Align(
               alignment: AlignmentDirectional.centerEnd,

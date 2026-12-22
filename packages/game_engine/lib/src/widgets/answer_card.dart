@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'motor_access.dart';
@@ -81,7 +81,7 @@ class _AnswerCardState extends State<AnswerCard> with TickerProviderStateMixin {
   }
 
   void _sync(AnswerCardState? previous) {
-    final motion = BenaaTokens.of(context).idleAnimations;
+    final motion = BinaaTokens.of(context).idleAnimations;
     if (widget.state == AnswerCardState.tryAgain &&
         previous != AnswerCardState.tryAgain &&
         motion) {
@@ -104,8 +104,8 @@ class _AnswerCardState extends State<AnswerCard> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     final s = widget.size;
     final state = widget.state;
     final radius = s * 0.17;
@@ -248,7 +248,7 @@ class _AnswerCardState extends State<AnswerCard> with TickerProviderStateMixin {
       excludeSemantics: true,
       child: AnimatedOpacity(
         opacity: opacity,
-        duration: BenaaMotion.medium,
+        duration: BinaaMotion.medium,
         child: IgnorePointer(
           ignoring: !enabled,
           child: GestureDetector(

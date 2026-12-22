@@ -1,5 +1,5 @@
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/demo_backend.dart';
@@ -27,7 +27,7 @@ class AuthFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return Scaffold(
       body: DecoratedBox(
         decoration: BoxDecoration(gradient: tokens.backgroundGradient),
@@ -35,19 +35,19 @@ class AuthFrame extends StatelessWidget {
           child: Stack(
             children: [
               const PositionedDirectional(
-                top: BenaaSpacing.md,
-                end: BenaaSpacing.md,
+                top: BinaaSpacing.md,
+                end: BinaaSpacing.md,
                 child: LanguageSwitch(),
               ),
               Center(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.all(BenaaSpacing.lg),
+                  padding: const EdgeInsets.all(BinaaSpacing.lg),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 440),
                     child: DecoratedBox(
                       decoration: tokens.cardDecoration(),
                       child: Padding(
-                        padding: const EdgeInsets.all(BenaaSpacing.xl),
+                        padding: const EdgeInsets.all(BinaaSpacing.xl),
                         child: child,
                       ),
                     ),
@@ -118,7 +118,7 @@ class _SignInScreenState extends State<SignInScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final scope = DashboardScope.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final expired = scope.session.lastEnd == SessionEndReason.expired;
     return AuthFrame(
@@ -129,14 +129,14 @@ class _SignInScreenState extends State<SignInScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Center(child: BenaaMark(size: 56)),
-              const SizedBox(height: BenaaSpacing.lg),
+              const Center(child: BinaaMark(size: 56)),
+              const SizedBox(height: BinaaSpacing.lg),
               Text(
                 l.dashSignInTitle,
                 textAlign: TextAlign.center,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   color: tokens.ink,
-                  fontWeight: BenaaFonts.bold,
+                  fontWeight: BinaaFonts.bold,
                 ),
               ),
               Text(
@@ -146,13 +146,13 @@ class _SignInScreenState extends State<SignInScreen> {
                   color: tokens.inkMuted,
                 ),
               ),
-              const SizedBox(height: BenaaSpacing.lg),
+              const SizedBox(height: BinaaSpacing.lg),
               if (expired && _error == null) ...[
                 _Notice(
                   key: const Key('sessionExpired'),
                   text: l.dashSessionExpired,
                 ),
-                const SizedBox(height: BenaaSpacing.md),
+                const SizedBox(height: BinaaSpacing.md),
               ],
               if (_error != null) ...[
                 _Notice(
@@ -160,11 +160,11 @@ class _SignInScreenState extends State<SignInScreen> {
                   text: _error!,
                   error: true,
                 ),
-                const SizedBox(height: BenaaSpacing.md),
+                const SizedBox(height: BinaaSpacing.md),
               ],
               if (_info != null) ...[
                 _Notice(key: const Key('signInInfo'), text: _info!),
-                const SizedBox(height: BenaaSpacing.md),
+                const SizedBox(height: BinaaSpacing.md),
               ],
               TextFormField(
                 key: const Key('emailField'),
@@ -178,7 +178,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 ),
                 validator: (v) => _emailOk(v ?? '') ? null : l.dashEmailInvalid,
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               TextFormField(
                 key: const Key('passwordField'),
                 controller: _password,
@@ -193,9 +193,9 @@ class _SignInScreenState extends State<SignInScreen> {
                     (v ?? '').isEmpty ? l.dashFieldRequired : null,
                 onFieldSubmitted: (_) => _signIn(),
               ),
-              const SizedBox(height: BenaaSpacing.lg),
+              const SizedBox(height: BinaaSpacing.lg),
               SizedBox(
-                height: BenaaSizes.buttonHeight,
+                height: BinaaSizes.buttonHeight,
                 child: FilledButton(
                   key: const Key('signInButton'),
                   onPressed: _busy ? null : _signIn,
@@ -207,14 +207,14 @@ class _SignInScreenState extends State<SignInScreen> {
                       : Text(l.dashSignInButton),
                 ),
               ),
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               TextButton(
                 key: const Key('forgotPassword'),
                 onPressed: _busy ? null : _forgot,
                 child: Text(l.dashForgotPassword),
               ),
               if (scope.config.demoMode) ...[
-                const SizedBox(height: BenaaSpacing.md),
+                const SizedBox(height: BinaaSpacing.md),
                 _Notice(
                   key: const Key('demoAccounts'),
                   text: l.dashDemoAccounts(
@@ -241,13 +241,13 @@ class _Notice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final color = error ? tokens.error : tokens.primary;
     return Container(
-      padding: const EdgeInsets.all(BenaaSpacing.md),
+      padding: const EdgeInsets.all(BinaaSpacing.md),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.07),
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.sm)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.sm)),
         border: Border.all(color: color.withValues(alpha: 0.4)),
       ),
       child: Row(
@@ -258,7 +258,7 @@ class _Notice extends StatelessWidget {
             color: color,
             size: 20,
           ),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           Expanded(
             child: Text(
               text,

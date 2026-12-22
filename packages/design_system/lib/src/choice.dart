@@ -10,8 +10,8 @@ import 'tokens.dart';
 /// cards use the same colours (no blue for boys / pink for girls).
 /// [Suggestion – pending BK-110 approval]
 @immutable
-class BenaaChoicePalette {
-  const BenaaChoicePalette({
+class BinaaChoicePalette {
+  const BinaaChoicePalette({
     required this.skyTop,
     required this.skyMiddle,
     required this.skyLow,
@@ -30,7 +30,7 @@ class BenaaChoicePalette {
   });
 
   /// Standard mode: the colours of the reference.
-  static const BenaaChoicePalette standard = BenaaChoicePalette(
+  static const BinaaChoicePalette standard = BinaaChoicePalette(
     skyTop: Color(0xFFE2E1FC),
     skyMiddle: Color(0xFFF4E9FD),
     skyLow: Color(0xFFFEEEEE),
@@ -49,7 +49,7 @@ class BenaaChoicePalette {
   );
 
   /// Low-stimulation mode: muted tints of the same scene.
-  static const BenaaChoicePalette lowStimulation = BenaaChoicePalette(
+  static const BinaaChoicePalette lowStimulation = BinaaChoicePalette(
     skyTop: Color(0xFFEEECF3),
     skyMiddle: Color(0xFFF5F1F6),
     skyLow: Color(0xFFF7F3F2),
@@ -68,7 +68,7 @@ class BenaaChoicePalette {
   );
 
   /// High-contrast mode: a white scene with black outlines.
-  static const BenaaChoicePalette highContrast = BenaaChoicePalette(
+  static const BinaaChoicePalette highContrast = BinaaChoicePalette(
     skyTop: Color(0xFFFFFFFF),
     skyMiddle: Color(0xFFFFFFFF),
     skyLow: Color(0xFFFFFFFF),
@@ -87,14 +87,14 @@ class BenaaChoicePalette {
   );
 
   /// Palette of one [mode].
-  static BenaaChoicePalette forMode(BenaaThemeMode mode) => switch (mode) {
-    BenaaThemeMode.standard => standard,
-    BenaaThemeMode.lowStimulation => lowStimulation,
-    BenaaThemeMode.highContrast => highContrast,
+  static BinaaChoicePalette forMode(BinaaThemeMode mode) => switch (mode) {
+    BinaaThemeMode.standard => standard,
+    BinaaThemeMode.lowStimulation => lowStimulation,
+    BinaaThemeMode.highContrast => highContrast,
   };
 
   /// Palette that matches the mode of [tokens].
-  static BenaaChoicePalette of(BenaaTokens tokens) => forMode(tokens.mode);
+  static BinaaChoicePalette of(BinaaTokens tokens) => forMode(tokens.mode);
 
   /// Sky of the card scene, top to bottom.
   final Color skyTop;

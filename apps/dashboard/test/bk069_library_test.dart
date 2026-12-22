@@ -1,8 +1,8 @@
 // BK-069: W05 activity library and preview (FR-LIB-04, FR-LIB-05).
 import 'dart:io';
 
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
-import 'package:benaa_dashboard/src/widgets/preview_player.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_dashboard/src/widgets/preview_player.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

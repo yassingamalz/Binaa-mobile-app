@@ -3,7 +3,7 @@
 > **Update 2026-12-06 (BK-036, Batch 07):** the runnable schema is in `backend/supabase/migrations/` and wins where it differs from this document: review states `draft, in_review, changes_requested, approved, published, retired` (assignable only when `published`, D48); `result_events.recorded_by` (D40, not null, falls back to the uploader); `admin_note` moved to the admin-only table `child_admin_notes`; `latest_approved_version` renamed `latest_published_version`; staff PIN hashes in `private.staff_pins` (D42); admin clinical reads with a purpose list (D41).
 
 - Backlog: BK-020 · Phase 1 · Batch 04 · Visual: no
-- Product: **Benaa – بناء** (D9). One modular Flutter app (D10) plus a Flutter Web dashboard (D2). Backend is Supabase (D1, D14).
+- Product: **Binaa – بناء** (D9). One modular Flutter app (D10) plus a Flutter Web dashboard (D2). Backend is Supabase (D1, D14).
 - Sources: `docs/project/DECISIONS.md` (D1, D4, D7, D11, D14, D16–D19, D22, D24, D26–D28, D32, D33), `docs/project/USER_INPUT.md` (the center sees and controls home-play statistics and plans), `docs/03-skill-taxonomy.md` (TAX), `docs/04-game-engine-catalog.md` (CAT, engine contract §2, result events §2.5, home monitoring §3), `docs/08-functional-requirements.md` (FR), `docs/09-non-functional-requirements.md` (NFR).
 - Related: `docs/12-architecture.md` (BK-021) covers the sync client, Edge Functions and deployment. This document covers data, access rules and storage.
 
@@ -257,7 +257,7 @@ Core tables have full DDL in section 11. This section lists the fields of every 
 
 | Entity | Fields (name: type) | Notes |
 | --- | --- | --- |
-| `centers` | `id: uuid` · `name: text` · `status: text` (`active`, `suspended`) · `created_at` | Tenant root. One row in the MVP (Benaa Center) |
+| `centers` | `id: uuid` · `name: text` · `status: text` (`active`, `suspended`) · `created_at` | Tenant root. One row in the MVP (Binaa Center) |
 | `center_settings` | `center_id → centers` (PK) · `default_ui_locale: text` (`ar`) · `default_numeral_style: text` (`western`, `eastern_arabic`, D16) · `unsynced_threshold_hours: int` (FR-SY-07) · `retention: jsonb` (periods per data type, section 17 [Assumption – pending D7]) · `updated_by`, `updated_at` | FR-AD-05 |
 | `profiles` | `id: uuid` (= `auth.users.id`) · `display_name: text` · `ui_locale: text` · `status: text` (`active`, `deactivated`) · `created_at` | Email and password stay in Supabase Auth only. No phone number, address or national ID |
 | `memberships` | `id: uuid` · `center_id` · `user_id → profiles` · `role: app_role` (`admin`, `specialist`, `guardian`) · `granted_by`, `granted_at` · `revoked_by`, `revoked_at` | Unique active (`center_id`, `user_id`, `role`). Revoking keeps the row |

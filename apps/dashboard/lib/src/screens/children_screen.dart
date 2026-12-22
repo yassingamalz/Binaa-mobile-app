@@ -1,5 +1,5 @@
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -70,10 +70,10 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(
-            BenaaSpacing.lg,
+            BinaaSpacing.lg,
             0,
-            BenaaSpacing.lg,
-            BenaaSpacing.md,
+            BinaaSpacing.lg,
+            BinaaSpacing.md,
           ),
           child: Align(
             alignment: AlignmentDirectional.centerStart,
@@ -122,14 +122,14 @@ class _ChildrenScreenState extends State<ChildrenScreen> {
                   );
                   return GridView.count(
                     padding: const EdgeInsets.fromLTRB(
-                      BenaaSpacing.lg,
+                      BinaaSpacing.lg,
                       0,
-                      BenaaSpacing.lg,
-                      BenaaSpacing.lg,
+                      BinaaSpacing.lg,
+                      BinaaSpacing.lg,
                     ),
                     crossAxisCount: columns,
-                    mainAxisSpacing: BenaaSpacing.md,
-                    crossAxisSpacing: BenaaSpacing.md,
+                    mainAxisSpacing: BinaaSpacing.md,
+                    crossAxisSpacing: BinaaSpacing.md,
                     childAspectRatio: 2.6,
                     children: [
                       for (final c in children)
@@ -155,7 +155,7 @@ class _ChildCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final born = child.birthYear == null
         ? l.dashNotSet
@@ -165,19 +165,19 @@ class _ChildCard extends StatelessWidget {
     return Material(
       color: tokens.surfaceCard,
       shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.md)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.md)),
         side: BorderSide(color: tokens.outline),
       ),
       child: InkWell(
         key: Key('child_${child.id}'),
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.md)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.md)),
         onTap: () => context.go(DashRoutes.child(child.id)),
         child: Padding(
-          padding: const EdgeInsets.all(BenaaSpacing.md),
+          padding: const EdgeInsets.all(BinaaSpacing.md),
           child: Row(
             children: [
               InitialsAvatar(child.displayName, radius: 24),
-              const SizedBox(width: BenaaSpacing.md),
+              const SizedBox(width: BinaaSpacing.md),
               Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -188,7 +188,7 @@ class _ChildCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: tokens.ink,
-                        fontWeight: BenaaFonts.bold,
+                        fontWeight: BinaaFonts.bold,
                       ),
                     ),
                     Text(

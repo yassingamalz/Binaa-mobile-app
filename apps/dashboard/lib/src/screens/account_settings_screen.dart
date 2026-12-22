@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/models.dart';
@@ -28,28 +28,28 @@ class AccountSettingsScreen extends StatelessWidget {
             builder: (context, constraints) {
               final left = [
                 _ProfileCard(user: user),
-                const SizedBox(height: BenaaSpacing.md),
+                const SizedBox(height: BinaaSpacing.md),
                 const _PasswordCard(),
               ];
               final right = [
                 _SecurityCard(minutes: scope.config.idleTimeout.inMinutes),
                 if (user.isAdmin) ...[
-                  const SizedBox(height: BenaaSpacing.md),
+                  const SizedBox(height: BinaaSpacing.md),
                   const _CenterCard(),
                 ],
               ];
               const padding = EdgeInsets.fromLTRB(
-                BenaaSpacing.lg,
+                BinaaSpacing.lg,
                 0,
-                BenaaSpacing.lg,
-                BenaaSpacing.lg,
+                BinaaSpacing.lg,
+                BinaaSpacing.lg,
               );
               if (constraints.maxWidth < 900) {
                 return ListView(
                   padding: padding,
                   children: [
                     ...left,
-                    const SizedBox(height: BenaaSpacing.md),
+                    const SizedBox(height: BinaaSpacing.md),
                     ...right,
                   ],
                 );
@@ -65,7 +65,7 @@ class AccountSettingsScreen extends StatelessWidget {
                         children: left,
                       ),
                     ),
-                    const SizedBox(width: BenaaSpacing.md),
+                    const SizedBox(width: BinaaSpacing.md),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -143,12 +143,12 @@ class _ProfileCardState extends State<_ProfileCard> {
             decoration: InputDecoration(labelText: l.dashEmailLabel),
             child: Text(user.email, textDirection: TextDirection.ltr),
           ),
-          const SizedBox(height: BenaaSpacing.md),
+          const SizedBox(height: BinaaSpacing.md),
           Text(
             l.dashLanguageLabel,
             style: Theme.of(context).textTheme.labelLarge,
           ),
-          const SizedBox(height: BenaaSpacing.xs),
+          const SizedBox(height: BinaaSpacing.xs),
           SegmentedButton<String>(
             key: const Key('settingsLanguage'),
             segments: [
@@ -158,18 +158,18 @@ class _ProfileCardState extends State<_ProfileCard> {
             selected: {_locale},
             onSelectionChanged: (s) => setState(() => _locale = s.first),
           ),
-          const SizedBox(height: BenaaSpacing.md),
+          const SizedBox(height: BinaaSpacing.md),
           Text(l.dashYourRoles, style: Theme.of(context).textTheme.labelLarge),
-          const SizedBox(height: BenaaSpacing.xs),
+          const SizedBox(height: BinaaSpacing.xs),
           Wrap(
-            spacing: BenaaSpacing.xs,
+            spacing: BinaaSpacing.xs,
             children: [
               for (final r in AppRole.values)
                 if (user.roles.contains(r))
                   StatusChip(roleLabel(l, r), tone: ChipTone.brand),
             ],
           ),
-          const SizedBox(height: BenaaSpacing.md),
+          const SizedBox(height: BinaaSpacing.md),
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: FilledButton(
@@ -234,7 +234,7 @@ class _PasswordCardState extends State<_PasswordCard> {
             textDirection: TextDirection.ltr,
             decoration: InputDecoration(labelText: l.dashNewPasswordLabel),
           ),
-          const SizedBox(height: BenaaSpacing.md),
+          const SizedBox(height: BinaaSpacing.md),
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: OutlinedButton(
@@ -257,7 +257,7 @@ class _SecurityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final style = Theme.of(context).textTheme.bodyMedium
         ?.copyWith(color: tokens.ink);
     return SectionCard(
@@ -271,7 +271,7 @@ class _SecurityCard extends StatelessWidget {
             key: const Key('sessionNote'),
             style: style,
           ),
-          const SizedBox(height: BenaaSpacing.sm),
+          const SizedBox(height: BinaaSpacing.sm),
           Row(
             children: [
               Expanded(child: Text(l.dashMfaSection, style: style)),
@@ -370,7 +370,7 @@ class _CenterCardState extends State<_CenterCard> {
                 controller: _name,
                 decoration: InputDecoration(labelText: l.dashCenterName),
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               DropdownButtonFormField<ContentLocale>(
                 isExpanded: true,
                 key: const Key('centerLocale'),
@@ -383,7 +383,7 @@ class _CenterCardState extends State<_CenterCard> {
                 onChanged: (v) =>
                     setState(() => _edit = s.copyWith(defaultLocale: v)),
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               DropdownButtonFormField<NumeralStyle>(
                 isExpanded: true,
                 key: const Key('centerNumerals'),
@@ -396,7 +396,7 @@ class _CenterCardState extends State<_CenterCard> {
                 onChanged: (v) =>
                     setState(() => _edit = s.copyWith(defaultNumeralStyle: v)),
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               DropdownButtonFormField<NewResultsWindow>(
                 isExpanded: true,
                 key: const Key('centerResultsWindow'),
@@ -415,14 +415,14 @@ class _CenterCardState extends State<_CenterCard> {
                 onChanged: (v) =>
                     setState(() => _edit = s.copyWith(newResultsWindow: v)),
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               TextField(
                 key: const Key('centerHours'),
                 controller: _hours,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(labelText: l.dashUnsyncedThreshold),
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               Align(
                 alignment: AlignmentDirectional.centerEnd,
                 child: FilledButton(

@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:benaa_engine_slots/benaa_engine_slots.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_engine_slots/binaa_engine_slots.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

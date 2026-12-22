@@ -1,5 +1,5 @@
 /// Minimum sizes (CLAUDE.md section 9).
-abstract final class BenaaSizes {
+abstract final class BinaaSizes {
   /// Minimum touch target for every interactive element (Material: 48 dp;
   /// Apple: 44 pt).
   static const double minTouchTarget = 48;

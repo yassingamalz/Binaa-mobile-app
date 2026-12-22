@@ -4,11 +4,11 @@
 -- Source: docs/11 §8.2, §9.3, §10.2, §11, §12.4, §18; docs/18 §2.
 
 -- Escape hatch for the server-side deletion/retention workflow only (service role,
--- docs/11 §17): `set local benaa.maintenance = 'on'`. API roles have no update/delete
+-- docs/11 §17): `set local binaa.maintenance = 'on'`. API roles have no update/delete
 -- grants on these tables anyway; the triggers are defence in depth.
 create function private.maintenance_on() returns boolean
 language sql stable set search_path = '' as $$
-  select coalesce(current_setting('benaa.maintenance', true), '') = 'on';
+  select coalesce(current_setting('binaa.maintenance', true), '') = 'on';
 $$;
 
 ------------------------------------------------------------------------------

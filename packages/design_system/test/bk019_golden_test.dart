@@ -3,7 +3,7 @@
 // and colours, components, child_elements in low-stimulation and
 // high-contrast mode; ar + en; ipad11 and phone_small, landscape (D8).
 // Files in test/goldens/. Regenerate with: flutter test --update-goldens
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,9 +19,9 @@ void main() {
       .toList();
   final worldIcons = readWorldIcons();
 
-  for (final mode in BenaaThemeMode.values) {
+  for (final mode in BinaaThemeMode.values) {
     for (final sheet in Sheet.values) {
-      if (mode != BenaaThemeMode.standard && sheet == Sheet.typography) {
+      if (mode != BinaaThemeMode.standard && sheet == Sheet.typography) {
         continue;
       }
       for (final languageCode in ['ar', 'en']) {
@@ -35,7 +35,7 @@ void main() {
             await tester.pumpWidget(
               MaterialApp(
                 debugShowCheckedModeBanner: false,
-                theme: BenaaTheme.forMode(mode),
+                theme: BinaaTheme.forMode(mode),
                 home: SpecimenPage(
                   sheet: sheet,
                   ar: languageCode == 'ar',
@@ -63,16 +63,16 @@ void main() {
 
   group('tokens', () {
     test('every mode attaches its tokens to the theme', () {
-      for (final mode in BenaaThemeMode.values) {
-        final tokens = BenaaTheme.forMode(mode).extension<BenaaTokens>();
+      for (final mode in BinaaThemeMode.values) {
+        final tokens = BinaaTheme.forMode(mode).extension<BinaaTokens>();
         expect(tokens?.mode, mode);
       }
     });
 
     test('text colours meet WCAG AA (high contrast: AAA)', () {
-      for (final mode in BenaaThemeMode.values) {
-        final t = BenaaTokens.forMode(mode);
-        final min = mode == BenaaThemeMode.highContrast ? 7.0 : 4.5;
+      for (final mode in BinaaThemeMode.values) {
+        final t = BinaaTokens.forMode(mode);
+        final min = mode == BinaaThemeMode.highContrast ? 7.0 : 4.5;
         final pairs = {
           'onPrimary/primary': (t.onPrimary, t.primary),
           'onPrimary/primaryDark': (t.onPrimary, t.primaryDark),
@@ -97,8 +97,8 @@ void main() {
     });
 
     test('UI components and marks reach 3:1', () {
-      for (final mode in BenaaThemeMode.values) {
-        final t = BenaaTokens.forMode(mode);
+      for (final mode in BinaaThemeMode.values) {
+        final t = BinaaTokens.forMode(mode);
         final pairs = {
           'outlineStrong/surfaceCard': (t.outlineStrong, t.surfaceCard),
           'outlineStrong/surface': (t.outlineStrong, t.surface),
@@ -117,9 +117,9 @@ void main() {
     });
 
     test('white icons on world accents reach 3:1 in every mode', () {
-      for (final mode in BenaaThemeMode.values) {
-        final t = BenaaTokens.forMode(mode);
-        for (final world in BenaaWorldColors.all) {
+      for (final mode in BinaaThemeMode.values) {
+        final t = BinaaTokens.forMode(mode);
+        for (final world in BinaaWorldColors.all) {
           final accent = world.adaptTo(t).accent;
           expect(
             contrast(t.onPrimary, accent),
@@ -131,16 +131,16 @@ void main() {
     });
 
     test('resolve combines the comfort settings', () {
-      final both = BenaaTokens.resolve(
+      final both = BinaaTokens.resolve(
         lowStimulation: true,
         highContrast: true,
       );
-      expect(both.mode, BenaaThemeMode.highContrast);
+      expect(both.mode, BinaaThemeMode.highContrast);
       expect(both.idleAnimations, isFalse);
       expect(both.celebrationEffects, isFalse);
       expect(
-        BenaaTokens.resolve(lowStimulation: false, highContrast: false),
-        same(BenaaTokens.standard),
+        BinaaTokens.resolve(lowStimulation: false, highContrast: false),
+        same(BinaaTokens.standard),
       );
     });
   });

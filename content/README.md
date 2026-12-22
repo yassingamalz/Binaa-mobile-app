@@ -19,5 +19,5 @@ content/
 
 First content (D71, 2026-12-09): `ACT-ODD_SHAPE-0001` and `ACT-ODD_COLOR-0001` (engine `ENG.ODD_ONE_OUT`) on `CS-SHAPES-01` (shapes drawn in code). Both are **demo drafts**: hint levels, attempts and trial counts are placeholders for the specialists (D6), not clinical settings.
 
-The app plays a copy of this folder bundled in `apps/benaa_app/assets/content/` (`tool/content/bundle.py`); a test fails when the copy differs from this folder.
+The app plays a copy of this folder bundled in `apps/binaa_app/assets/content/` (`tool/content/bundle.py`); a test fails when the copy differs from this folder.
 

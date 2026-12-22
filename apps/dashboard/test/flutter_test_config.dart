@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Allowed share of differing pixels in golden comparisons (0.05 %), as in
-/// apps/benaa_app: absorbs anti-aliasing differences between machines.
+/// apps/binaa_app: absorbs anti-aliasing differences between machines.
 const double _goldenTolerance = 0.0005;
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {

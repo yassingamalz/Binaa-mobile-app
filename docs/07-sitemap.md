@@ -11,7 +11,7 @@
 ## 1. Structure overview
 
 ```
-Benaa – بناء  (one Flutter app, D10; Arabic RTL default + English LTR)
+Binaa – بناء  (one Flutter app, D10; Arabic RTL default + English LTR)
 ├── Shared / auth            A01–A08   splash, welcome, sign in, profile picker, consent, settings, adult gate
 ├── Module: تنمية المهارات / Skill Building  (child mode, landscape, D8)   C01–C09
 ├── Parent area               P01–P05   (portrait on phone, both on tablet, D8)
@@ -34,7 +34,7 @@ Notes
 
 ```mermaid
 flowchart TB
-    subgraph APP["Benaa app - one Flutter app, D10"]
+    subgraph APP["Binaa app - one Flutter app, D10"]
         SH["Shared and auth A01-A08"]
         CM["Skill Building - child mode C01-C09"]
         PA["Parent area P01-P05"]
@@ -71,7 +71,7 @@ Orientation (D8): child mode is **landscape** on phone and tablet; parent screen
 
 Roles: **G** guardian/parent, **Sp** specialist, **Ad** admin, **Ch** child (no account; a child profile opened from G or Sp).
 
-### 2.1 Benaa app – shared / auth
+### 2.1 Binaa app – shared / auth
 
 | ID | Screen (en / ar) | Roles | Module | Orientation | Entry → exit | Scope | Reference | Decision notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Roles: **G** guardian/parent, **Sp** specialist, **Ad** admin, **Ch** child (no 
 | A07 | Adult gate or specialist PIN (dialog) / بوابة الكبار أو رمز الأخصائي | G, Sp | Shared | Follows host screen | Every exit from child mode and every entry to an adult area → target screen or back to child mode | MVP | – | **D11**: parental gate for guardians, PIN for specialists |
 | A08 | Notifications / الإشعارات | G | Shared | Free | P01 bell → item target | **Candidate** (MVP or later, BK-023) | – | No personal data in previews; content follows D26 |
 
-### 2.2 Benaa app – child mode (Skill Building / تنمية المهارات)
+### 2.2 Binaa app – child mode (Skill Building / تنمية المهارات)
 
 All child routes: role Ch, landscape (D8), nav rail visible on C01, C02, C07, C08, C09; hidden in C04–C06 (focus mode) [Suggestion].
 
@@ -101,7 +101,7 @@ All child routes: role Ch, landscape (D8), nav rail visible on C01, C02, C07, C0
 | C09 | My progress / تطوري | My progress / تطوري | Rail → back | MVP (**new ID**, refinement of 20-prd-review) | rail item in BK-032_03; no own reference | Journey map in pictures (worlds visited, activities done); no percentages, no scores, no comparison (D23, D19). In 20-prd-review this was the "journey" tab of C07; the reference rail gives it its own item |
 | – | Settings (rail item) / الإعدادات | Settings / الإعدادات | Rail → A07 → P05 (guardian) or S01 (specialist) | MVP | rail item in BK-032_03 | Not a child screen: the rail item opens the adult gate (D11) |
 
-### 2.3 Benaa app – parent area
+### 2.3 Binaa app – parent area
 
 All parent routes: role G; portrait on phone, both on tablet (D8); entered from A04 or from child mode through A07.
 
@@ -115,7 +115,7 @@ All parent routes: role G; portrait on phone, both on tablet (D8); entered from 
 | P06 | Contact with the center / التواصل مع المركز | P01 → back | Later | Coming-soon page until the communication module BK-030 is built (user, 2026-12-22) |
 | – | Messages, appointments, invoices, reports | – | Later | BK-030 (communication), D20 (operations), reports after pilot |
 
-### 2.4 Benaa app – specialist tablet tools
+### 2.4 Binaa app – specialist tablet tools
 
 Role Sp; center tablet; [Suggestion] landscape (child mode runs in landscape, D8).
 

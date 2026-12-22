@@ -1,4 +1,4 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 
 /// Server side of the result upload (docs/12 9.2): in production the
 /// Supabase RPC `ingest_events(p_device_id, p_events, p_pending_after)`

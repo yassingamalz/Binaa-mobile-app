@@ -1,5 +1,5 @@
-name: benaa_l10n
-description: Arabic (default, RTL) and English (LTR) strings for the Benaa apps. Every UI string lives here.
+name: binaa_l10n
+description: Arabic (default, RTL) and English (LTR) strings for the Binaa apps. Every UI string lives here.
 publish_to: none
 version: 0.1.0
 resolution: workspace
