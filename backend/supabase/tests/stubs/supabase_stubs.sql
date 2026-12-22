@@ -54,6 +54,8 @@ create table if not exists storage.buckets (
   id          text primary key,
   name        text not null,
   public      boolean not null default false,
+  file_size_limit     bigint,
+  allowed_mime_types  text[],
   created_at  timestamptz not null default now()
 );
 
@@ -67,6 +69,7 @@ create table if not exists storage.objects (
 );
 alter table storage.objects enable row level security;
 grant select on storage.objects, storage.buckets to anon, authenticated;   -- Supabase grants both; RLS decides
+grant insert, update, delete on storage.objects to authenticated;                  -- as Supabase; RLS decides (BK-030)
 grant all on storage.objects, storage.buckets to service_role;
 
 -- Folders of an object path without the file name ('a/b/c.png' -> {a,b}).
