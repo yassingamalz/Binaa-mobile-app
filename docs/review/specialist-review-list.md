@@ -2878,7 +2878,7 @@ Item names are read by the screen reader; some games also show them as text.
 | drawn by the app from parts: الشمس / sun: yellow; أعلى السيارة / top of the car: green; الجسم / body: orange; العجلات / wheels: purple | <span dir="rtl">سيارة</span> | car | use: coloring, level: medium | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts: الشراع الكبير / big sail: magenta; الشراع الصغير / small sail: yellow; جسم المركب / hull: orange | <span dir="rtl">مركب</span> | boat | use: coloring, level: medium | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts: الجناحان الصغيران / small wings: blue; الجناحان الكبيران / big wings: magenta | <span dir="rtl">فراشة</span> | butterfly | use: more\_coloring, level: medium | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts: النار / flame: yellow; جناحا الصاروخ / fins: purple; جسم الصاروخ / rocket body: blue; مقدمة الصاروخ / nose of the rocket: orange | <span dir="rtl">صاروخ</span> | rocket | use: more\_coloring, level: medium | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: جناحا الصاروخ / fins: purple; جسم الصاروخ / rocket body: blue; مقدمة الصاروخ / nose of the rocket: orange | <span dir="rtl">صاروخ</span> | rocket | use: more\_coloring, level: medium | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts: البسكويت / cone: orange; الكرة الكبيرة / big scoop: magenta; الكرة الصغيرة / small scoop: yellow | <span dir="rtl">آيس كريم</span> | ice cream | use: more\_coloring, level: medium | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-coloring-0001"></a>
