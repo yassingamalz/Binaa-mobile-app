@@ -261,6 +261,15 @@ class TraceGame extends FlameGame {
     await add(_TraceSurface(this));
   }
 
+  /// A paused game is never updated, and Flame only puts an added
+  /// component in the tree on an update: without this one the board stays
+  /// empty and takes no touch until something rebuilds the play area.
+  @override
+  void onMount() {
+    super.onMount();
+    update(0);
+  }
+
   /// Draws one new frame.
   void redraw() => stepEngine();
 }
