@@ -148,7 +148,7 @@
    "file": "ar/audio/words/animal_cat.mp3",
    "locale": "ar",
    "kind": "word",
-   "text": "قُطَّة"
+   "text": "قطة"
   },
   {
    "file": "en/audio/words/animal_cat.mp3",
@@ -400,7 +400,7 @@
    "file": "ar/audio/words/vehicle_train.mp3",
    "locale": "ar",
    "kind": "word",
-   "text": "قَطْر"
+   "text": "قطر"
   },
   {
    "file": "en/audio/words/vehicle_train.mp3",
@@ -412,7 +412,7 @@
    "file": "ar/audio/words/vehicle_airplane.mp3",
    "locale": "ar",
    "kind": "word",
-   "text": "طَيَّارة"
+   "text": "طيارة"
   },
   {
    "file": "en/audio/words/vehicle_airplane.mp3",

@@ -20,7 +20,7 @@ This list is made by a script from the content files of the app. It shows what i
 | Instruction voices needed | 114 |
 | … missing | 0 |
 | … filled with a computer test voice, for drafts only (D18) | 114 |
-| Picture sets | 11 (184 items, 61 different picture files) |
+| Picture sets | 11 (187 items, 61 different picture files) |
 | … items without a spoken name | 151 |
 | Off-screen tasks | 8 |
 | Parent guidance pages | 9 |
@@ -1896,7 +1896,7 @@ Notes:
 
 ---
 
-### Picture set `CS-WORDS-01` (version 1, 33 items, 2 activities)
+### Picture set `CS-WORDS-01` (version 1, 36 items, 2 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -1914,6 +1914,7 @@ Item names are read by the screen reader; some games also show them as text.
 | <img src="../../content/shared/images/food/milk.webp" width="64" alt=""> | <span dir="rtl">حليب</span> | milk | group: food, kind: food, name: milk | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/food/egg.webp" width="64" alt=""> | <span dir="rtl">بيضة</span> | egg | group: food, kind: food, name: egg | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/food/cheese.webp" width="64" alt=""> | <span dir="rtl">جبنة</span> | cheese | group: food, kind: food, name: cheese | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/cat.webp" width="64" alt=""> | <span dir="rtl">قطة</span> | cat | group: animal, kind: animal, name: cat | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/dog.webp" width="64" alt=""> | <span dir="rtl">كلب</span> | dog | group: animal, kind: animal, name: dog | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/fish.webp" width="64" alt=""> | <span dir="rtl">سمكة</span> | fish | group: animal, kind: animal, name: fish | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/bird.webp" width="64" alt=""> | <span dir="rtl">عصفور</span> | bird | group: animal, kind: animal, name: bird | yes | ☐ | ☐ | ☐ |   |
@@ -1934,6 +1935,8 @@ Item names are read by the screen reader; some games also show them as text.
 | <img src="../../content/shared/images/vehicles/car.webp" width="64" alt=""> | <span dir="rtl">سيارة</span> | car | group: vehicle, kind: vehicle, name: car | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/bus.webp" width="64" alt=""> | <span dir="rtl">حافلة</span> | bus | group: vehicle, kind: vehicle, name: bus | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/bicycle.webp" width="64" alt=""> | <span dir="rtl">دراجة</span> | bicycle | group: vehicle, kind: vehicle, name: bicycle | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/train.webp" width="64" alt=""> | <span dir="rtl">قطار</span> | train | group: vehicle, kind: vehicle, name: train | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/airplane.webp" width="64" alt=""> | <span dir="rtl">طائرة</span> | aeroplane | group: vehicle, kind: vehicle, name: airplane | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/boat.webp" width="64" alt=""> | <span dir="rtl">قارب</span> | boat | group: vehicle, kind: vehicle, name: boat | yes | ☐ | ☐ | ☐ |   |
 
 <a id="act-sound_word-0001"></a>
@@ -1959,7 +1962,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Reward | type: stars, animation: gentle, sound: soft |
 | Setting: Kind of sound | spoken word |
 | Setting: Answers to choose from | 3 |
-| Pictures | the game picks from all 33 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, boat |
+| Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-119 (spoken words of CS-WORDS-01, text-to-speech drafts, D18), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. |
@@ -2001,7 +2004,7 @@ Notes:
 | Setting: Kind of sound | spoken word |
 | Setting: Answers to choose from | 4 |
 | Setting: Wrong answers come from | same group |
-| Pictures | the game picks from all 33 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, boat |
+| Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-119 (spoken words of CS-WORDS-01, text-to-speech drafts, D18), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. |

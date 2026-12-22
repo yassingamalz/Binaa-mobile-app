@@ -796,6 +796,19 @@
     {
       "aiGenerated": true,
       "audioOrigin": "tts",
+      "bytes": 7821,
+      "file": "ar/audio/words/animal_cat.mp3",
+      "heightPx": null,
+      "kind": "audio",
+      "licence": "generated under the user's Gemini API account terms; shipping terms unverified (D64)",
+      "locale": "ar",
+      "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)",
+      "sha256": "2138fe9ffa35091b59c7f054bf8dc3297a73b925f7a3a48d9d50b648799d446b",
+      "widthPx": null
+    },
+    {
+      "aiGenerated": true,
+      "audioOrigin": "tts",
       "bytes": 6093,
       "file": "ar/audio/words/animal_cow.mp3",
       "heightPx": null,
@@ -1758,6 +1771,19 @@
     {
       "aiGenerated": true,
       "audioOrigin": "tts",
+      "bytes": 10701,
+      "file": "ar/audio/words/vehicle_airplane.mp3",
+      "heightPx": null,
+      "kind": "audio",
+      "licence": "generated under the user's Gemini API account terms; shipping terms unverified (D64)",
+      "locale": "ar",
+      "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)",
+      "sha256": "de31bf22d2b7de792189496670202febf8ce67dfa08bde139169dfdc786fd334",
+      "widthPx": null
+    },
+    {
+      "aiGenerated": true,
+      "audioOrigin": "tts",
       "bytes": 10989,
       "file": "ar/audio/words/vehicle_bicycle.mp3",
       "heightPx": null,
@@ -1805,6 +1831,19 @@
       "locale": "ar",
       "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)",
       "sha256": "0b7e9a98fcc123d53d0ef342432fae2b1456351a8ea9637e6d6aa2f7469df729",
+      "widthPx": null
+    },
+    {
+      "aiGenerated": true,
+      "audioOrigin": "tts",
+      "bytes": 10701,
+      "file": "ar/audio/words/vehicle_train.mp3",
+      "heightPx": null,
+      "kind": "audio",
+      "licence": "generated under the user's Gemini API account terms; shipping terms unverified (D64)",
+      "locale": "ar",
+      "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)",
+      "sha256": "707e55956c346277469e3855e30e02b35bd8b57ba4c0794f9c77efc9ae18fc79",
       "widthPx": null
     },
     {
@@ -2208,6 +2247,19 @@
       "locale": "en",
       "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)",
       "sha256": "1f8d70ab71488bb87ac2f866a61b3db57fe768ae4fb17c89ae7204efc821d354",
+      "widthPx": null
+    },
+    {
+      "aiGenerated": true,
+      "audioOrigin": "tts",
+      "bytes": 10413,
+      "file": "en/audio/words/animal_cat.mp3",
+      "heightPx": null,
+      "kind": "audio",
+      "licence": "generated under the user's Gemini API account terms; shipping terms unverified (D64)",
+      "locale": "en",
+      "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)",
+      "sha256": "11a1d8115ee43f1e93e9546bce7ec175aec9bf4abf2c33a1f97b79348fa9c971",
       "widthPx": null
     },
     {
@@ -3020,6 +3072,19 @@
       "aiGenerated": true,
       "audioOrigin": "tts",
       "bytes": 11565,
+      "file": "en/audio/words/vehicle_airplane.mp3",
+      "heightPx": null,
+      "kind": "audio",
+      "licence": "generated under the user's Gemini API account terms; shipping terms unverified (D64)",
+      "locale": "en",
+      "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)",
+      "sha256": "ad5b0369ee147e9e270ab1978829582fc4bcceba0fb30ab986cea68d07427608",
+      "widthPx": null
+    },
+    {
+      "aiGenerated": true,
+      "audioOrigin": "tts",
+      "bytes": 11565,
       "file": "en/audio/words/vehicle_bicycle.mp3",
       "heightPx": null,
       "kind": "audio",
@@ -3066,6 +3131,19 @@
       "locale": "en",
       "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)",
       "sha256": "b01b01ead8e0eeaadfd33a55a72c92c094d057371d10071916448db7571280fd",
+      "widthPx": null
+    },
+    {
+      "aiGenerated": true,
+      "audioOrigin": "tts",
+      "bytes": 10125,
+      "file": "en/audio/words/vehicle_train.mp3",
+      "heightPx": null,
+      "kind": "audio",
+      "licence": "generated under the user's Gemini API account terms; shipping terms unverified (D64)",
+      "locale": "en",
+      "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)",
+      "sha256": "8b65b3eb192bc037c0b5da5f9b1c9f93663dd49077000db29d331ad2d370e009",
       "widthPx": null
     },
     {

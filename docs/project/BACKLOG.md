@@ -1426,7 +1426,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-073, D78
 
 ### BK-119 – Voices of the content: sound–picture words and the missing instructions
-- Phase: P3 · Batch: TBD (a later chat, user: "in una chat futura faremo tutte le voci") · Status: In progress – 158 clips (PR #33) and 33 of the 36 picture words with their game (PR binaa/bk-119-picture-words), 2026-12-22; open: Arabic voices of cat, train and airplane, the story, recorded voices, listening by a person
+- Phase: P3 · Batch: TBD (a later chat, user: "in una chat futura faremo tutte le voci") · Status: In progress – 158 clips (PR #33) and the 36 picture words with their game (PR binaa/bk-119-picture-words), 2026-12-22; open: the story, recorded voices, listening by a person
 - Visual: no
 - Labels: phase:3, type:content, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a child who cannot read, I want to hear every word and instruction, so that I can play the games on my own.

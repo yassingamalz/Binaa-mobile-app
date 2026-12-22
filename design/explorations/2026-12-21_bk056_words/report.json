@@ -703,9 +703,22 @@
     "latin": "khaṭar",
     "match": 0.67,
     "result": "DIFF"
+   },
+   {
+    "take": "vehicle_train.take4.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.86,
+    "words": [
+     "atre",
+     "autre"
+    ],
+    "latin": "ʿaṭr",
+    "match": 0.0,
+    "result": "DIFF"
    }
   ],
-  "redo": "3 of 3 attempts: sounds like Qatar or khatar (danger)"
+  "accepted": "vehicle_train.take4.mp3",
+  "note": "extra attempt asked for by the user, with the approved voice model; Cairene pronunciation (the qaf is a glottal stop)"
  },
  "ar/audio/words/vehicle_car.mp3": {
   "text": "عربية",
@@ -907,9 +920,22 @@
     "latin": "qiṭṭa",
     "match": 0.67,
     "result": "DIFF"
+   },
+   {
+    "take": "animal_cat.take4.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.62,
+    "words": [
+     "otto",
+     "otto"
+    ],
+    "latin": "ʾuttā",
+    "match": 0.0,
+    "result": "DIFF"
    }
   ],
-  "redo": "3 of 3 attempts: sounds like sitta (six) or qitta"
+  "accepted": "animal_cat.take4.mp3",
+  "note": "extra attempt asked for by the user, with the approved voice model; Cairene pronunciation (the qaf is a glottal stop)"
  },
  "en/audio/words/clothes_shoes.mp3": {
   "text": "shoes",
@@ -1297,9 +1323,22 @@
     "latin": "ṭayyāra",
     "match": 0.4,
     "result": "DIFF"
+   },
+   {
+    "take": "vehicle_airplane.take4.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.86,
+    "words": [
+     "طيارة",
+     "طيارة"
+    ],
+    "latin": "ṭayyāra",
+    "match": 1.0,
+    "result": "same"
    }
   ],
-  "redo": "3 of 3 attempts: not clear; one take sounds like sayyara (car)"
+  "accepted": "vehicle_airplane.take4.mp3",
+  "note": "extra attempt asked for by the user, with the approved voice model"
  },
  "en/audio/words/vehicle_bicycle.mp3": {
   "text": "bicycle",

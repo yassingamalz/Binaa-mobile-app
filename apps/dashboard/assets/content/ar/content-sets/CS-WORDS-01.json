@@ -11,6 +11,7 @@
   "food_milk": "حليب",
   "food_egg": "بيضة",
   "food_cheese": "جبنة",
+  "animal_cat": "قطة",
   "animal_dog": "كلب",
   "animal_fish": "سمكة",
   "animal_bird": "عصفور",
@@ -31,5 +32,7 @@
   "vehicle_car": "سيارة",
   "vehicle_bus": "حافلة",
   "vehicle_bicycle": "دراجة",
+  "vehicle_train": "قطار",
+  "vehicle_airplane": "طائرة",
   "vehicle_boat": "قارب"
 }

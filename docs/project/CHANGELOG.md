@@ -2,8 +2,7 @@
 
 ## BK-119: picture words and the listening game (2026-12-22, PR from binaa/bk-119-picture-words)
 - Two activities of "Match sounds with pictures" (draft): `ACT-SOUND_WORD-0001`, `0002`. The world "Speech" now has games for a child playing alone.
-- New content set `CS-WORDS-01`: 33 words with draft voices (D18) in Egyptian Arabic and English, and the spoken instruction.
-- Left out: cat, train and airplane; their Arabic word was not clear after 3 attempts.
+- New content set `CS-WORDS-01`: 36 words with draft voices (D18) in Egyptian Arabic and English, and the spoken instruction.
 - Not verified: listening by a person, sound on a device.
 
 ## BK-119: draft voices of the questions and instructions (2026-12-22, PR from binaa/bk-119-voices)

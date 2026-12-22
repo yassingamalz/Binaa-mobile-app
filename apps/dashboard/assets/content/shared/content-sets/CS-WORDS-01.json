@@ -207,6 +207,23 @@
       }
     },
     {
+      "itemId": "animal_cat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cat.webp"
+      },
+      "label": "animal_cat",
+      "tags": {
+        "group": "animal",
+        "kind": "animal",
+        "name": "cat"
+      },
+      "audio": {
+        "ar": "ar/audio/words/animal_cat.mp3",
+        "en": "en/audio/words/animal_cat.mp3"
+      }
+    },
+    {
       "itemId": "animal_dog",
       "visual": {
         "kind": "image",
@@ -544,6 +561,40 @@
       "audio": {
         "ar": "ar/audio/words/vehicle_bicycle.mp3",
         "en": "en/audio/words/vehicle_bicycle.mp3"
+      }
+    },
+    {
+      "itemId": "vehicle_train",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/train.webp"
+      },
+      "label": "vehicle_train",
+      "tags": {
+        "group": "vehicle",
+        "kind": "vehicle",
+        "name": "train"
+      },
+      "audio": {
+        "ar": "ar/audio/words/vehicle_train.mp3",
+        "en": "en/audio/words/vehicle_train.mp3"
+      }
+    },
+    {
+      "itemId": "vehicle_airplane",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/airplane.webp"
+      },
+      "label": "vehicle_airplane",
+      "tags": {
+        "group": "vehicle",
+        "kind": "vehicle",
+        "name": "airplane"
+      },
+      "audio": {
+        "ar": "ar/audio/words/vehicle_airplane.mp3",
+        "en": "en/audio/words/vehicle_airplane.mp3"
       }
     },
     {

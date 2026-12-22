@@ -11,6 +11,7 @@
   "food_milk": "milk",
   "food_egg": "egg",
   "food_cheese": "cheese",
+  "animal_cat": "cat",
   "animal_dog": "dog",
   "animal_fish": "fish",
   "animal_bird": "bird",
@@ -31,5 +32,7 @@
   "vehicle_car": "car",
   "vehicle_bus": "bus",
   "vehicle_bicycle": "bicycle",
+  "vehicle_train": "train",
+  "vehicle_airplane": "aeroplane",
   "vehicle_boat": "boat"
 }
