@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'effects.dart';
 import 'tokens.dart';
 
 /// Decorative soft waves drawn from the gradient tokens (references
@@ -32,9 +31,9 @@ class BinaaWaveBackground extends StatelessWidget {
     }
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return DecoratedBox(
-      decoration: const BoxDecoration(gradient: BinaaGradients.background),
+      decoration: BoxDecoration(gradient: tokens.backgroundGradient),
       child: CustomPaint(
-        painter: _WavePainter(mirror: rtl, strong: strong),
+        painter: _WavePainter(mirror: rtl, strong: strong, tokens: tokens),
         child: child,
       ),
     );
@@ -42,11 +41,18 @@ class BinaaWaveBackground extends StatelessWidget {
 }
 
 class _WavePainter extends CustomPainter {
-  _WavePainter({required this.mirror, required this.strong});
+  _WavePainter({
+    required this.mirror,
+    required this.strong,
+    required this.tokens,
+  });
 
   /// When true (RTL), the "end" corner is on the left.
   final bool mirror;
   final bool strong;
+
+  /// Wave gradients of the mode.
+  final BinaaTokens tokens;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -69,8 +75,7 @@ class _WavePainter extends CustomPainter {
       ..close();
     canvas.drawPath(
       lilac,
-      Paint()
-        ..shader = BinaaGradients.waveLilac.createShader(lilac.getBounds()),
+      Paint()..shader = tokens.waveLilac.createShader(lilac.getBounds()),
     );
 
     final reach = strong ? 1.0 : 0.6;
@@ -88,10 +93,7 @@ class _WavePainter extends CustomPainter {
       ..close();
     canvas.drawPath(
       topOrange,
-      Paint()
-        ..shader = BinaaGradients.waveOrange.createShader(
-          topOrange.getBounds(),
-        ),
+      Paint()..shader = tokens.waveOrange.createShader(topOrange.getBounds()),
     );
     final topPurple = Path()
       ..moveTo(w - unit * 0.48 * reach, 0)
@@ -105,10 +107,7 @@ class _WavePainter extends CustomPainter {
       ..close();
     canvas.drawPath(
       topPurple,
-      Paint()
-        ..shader = BinaaGradients.wavePurple.createShader(
-          topPurple.getBounds(),
-        ),
+      Paint()..shader = tokens.wavePurple.createShader(topPurple.getBounds()),
     );
 
     // Bottom end corner: purple wave.
@@ -125,9 +124,7 @@ class _WavePainter extends CustomPainter {
     canvas.drawPath(
       bottomPurple,
       Paint()
-        ..shader = BinaaGradients.wavePurple.createShader(
-          bottomPurple.getBounds(),
-        ),
+        ..shader = tokens.wavePurple.createShader(bottomPurple.getBounds()),
     );
 
     // Bottom start corner: orange wave.
@@ -144,14 +141,14 @@ class _WavePainter extends CustomPainter {
     canvas.drawPath(
       bottomOrange,
       Paint()
-        ..shader = BinaaGradients.waveOrange.createShader(
-          bottomOrange.getBounds(),
-        ),
+        ..shader = tokens.waveOrange.createShader(bottomOrange.getBounds()),
     );
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(_WavePainter oldDelegate) =>
-      oldDelegate.mirror != mirror || oldDelegate.strong != strong;
+      oldDelegate.mirror != mirror ||
+      oldDelegate.strong != strong ||
+      oldDelegate.tokens != tokens;
 }

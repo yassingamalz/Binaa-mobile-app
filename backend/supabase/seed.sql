@@ -76,11 +76,8 @@ insert into public.consent_records (center_id, child_id, guardian_user_id, conse
    '00000000-0000-4000-d000-000000000001', 'given', '00000000-0000-4000-a000-000000000004');
 
 -- Content (global library) --------------------------------------------------
-insert into public.domains (code, display_order) values ('COG', 1), ('LAN', 2);
-insert into public.skills (id, domain_code, display_order) values ('COG.MEM', 'COG', 1), ('COG.ATT', 'COG', 2), ('LAN.VOC', 'LAN', 1);
-insert into public.engines (id, family, config_schema_version, status) values
-  ('ENG.MEMORY_CARDS', 'F2', 1, 'available'), ('ENG.PICTURE_CHOICE', 'F1', 1, 'available');
-insert into public.engine_skills values ('ENG.MEMORY_CARDS', 'COG.MEM'), ('ENG.PICTURE_CHOICE', 'LAN.VOC');
+-- Domains, skills, engines and engine_skills come from the taxonomy migration
+-- (tool/content/taxonomy_sync.py, BK-120), not from this seed.
 insert into public.media_assets (id, bucket, path, kind, locale, audio_origin, origin_note, licence_note, sha256) values
   ('00000000-0000-4000-e000-000000000001', 'content-media', 'global/instr-mem-ar.m4a', 'audio', 'ar', 'recorded',
    'Fictional recording session', 'Owned by the center (fictional)', repeat('c', 64)),
@@ -95,12 +92,12 @@ insert into public.activity_versions (activity_id, version, schema_version, engi
   ('ACT-MEM-0001', 1, 1, 'ENG.MEMORY_CARDS',   'COG', array['ar','en'], true, '{"engineParams":{"pairs":3}}', repeat('1', 64), 'in_review'),
   ('ACT-MEM-0001', 2, 1, 'ENG.MEMORY_CARDS',   'COG', array['ar','en'], true, '{"engineParams":{"pairs":4}}', repeat('2', 64), 'in_review'),
   ('ACT-MEM-0002', 1, 1, 'ENG.MEMORY_CARDS',   'COG', array['ar'],      true, '{"engineParams":{"pairs":2}}', repeat('3', 64), 'in_review'),
-  ('ACT-LAN-0001', 1, 1, 'ENG.PICTURE_CHOICE', 'LAN', array['ar','en'], true, '{"engineParams":{"options":3}}', repeat('4', 64), 'in_review');
+  ('ACT-LAN-0001', 1, 1, 'ENG.SOUND_PICTURE',  'LNG', array['ar','en'], true, '{"engineParams":{"options":3}}', repeat('4', 64), 'in_review');
 insert into public.activity_version_skills values
-  ('ACT-MEM-0001', 1, 'COG.MEM', 'primary'), ('ACT-MEM-0001', 1, 'COG.ATT', 'secondary'),
+  ('ACT-MEM-0001', 1, 'COG.MEM', 'primary'), ('ACT-MEM-0001', 1, 'ATT.VIS', 'secondary'),
   ('ACT-MEM-0001', 2, 'COG.MEM', 'primary'),
   ('ACT-MEM-0002', 1, 'COG.MEM', 'primary'),
-  ('ACT-LAN-0001', 1, 'LAN.VOC', 'primary');
+  ('ACT-LAN-0001', 1, 'LNG.VOC', 'primary');
 insert into public.activity_version_locales (activity_id, version, locale, texts, instruction_audio_id) values
   ('ACT-MEM-0001', 1, 'ar', '{"objective":"key.mem.objective"}', '00000000-0000-4000-e000-000000000001'),
   ('ACT-MEM-0001', 1, 'en', '{"objective":"key.mem.objective"}', null),

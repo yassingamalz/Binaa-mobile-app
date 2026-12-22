@@ -122,6 +122,17 @@ Rules that follow from the tables:
 - `star` (`#FFC23D`, 1.61:1 on white) is decorative: a star always comes with a number or label, never alone.
 - `outlineSoft` is decorative; any component recognised only by its outline (outlined button, unselected chip) uses `outlineStrong`.
 
+#### Light tints, waves and sky as mode tokens (BK-097)
+
+| `BinaaTokens` | Standard | Low-stimulation [Suggestion] | High-contrast [Suggestion] |
+| --- | --- | --- | --- |
+| `primaryLight` | `#9403A8` | `#85559A` | `#6A0088` |
+| `tertiaryLight` | `#FFC46B` | `#EBCFA4` | `#7A3E00` (same as `tertiary`) |
+| `wavePurple`, `waveOrange`, `waveLilac` | `BinaaGradients` | flat `#F8F5F3` (the background) | flat `#FFFFFF` (the background) |
+| `paintedSky` | `BinaaGradients.paintedSky` | flat `#FFFFFF` (the card) | flat `#FFFFFF` (the card) |
+
+The waves are painted only when `decorativeWaves` is on (standard mode). The flat values make a wave or sky painted by mistake in the other modes invisible. App code reads these tokens, never `BinaaColors` / `BinaaGradients` / `BinaaShadows` (checked by `bk039_states_test.dart`, no exceptions).
+
 ### 2.4 Skill-world colours (updated in BK-034)
 
 One pastel per world tile, as in references BK-032_03/_05 (user choice "Colori pastello delle tessere", 2026-12-06) [Suggestion for the exact hex values]. Contrast is WCAG; ink is `#3E1450` (standard) and `#3B2A45` (low stimulation). White arrow icons on the accent must reach 3:1 (graphic).
@@ -176,6 +187,23 @@ Rules: adult body text ≥ 14 px [Suggestion]; no text in images (all text from 
 
 Specimen: `BK-019_typography_<ar|en>_<device>_landscape.png`.
 
+### 3.2 Child type scale (`BinaaChildTypeScale`, BK-097)
+
+Font sizes of the child screens on the 393-dp phone. The screens multiply them by `BinaaFixedSizes.factor(size)` (D61: 1 on phones, a little less on phones narrower than 393 dp, 1.5 on tablets).
+
+| Token | Size | Use |
+| --- | --- | --- |
+| splashWord | 48 | «قريبًا» on the coming-soon page (phones) |
+| heroTitle | 38 | Title of the training card (C01) |
+| pageTitle | 30 | Page titles, greeting |
+| messageTitle | 26 | Title of a calm empty state |
+| buttonLarge / button / buttonSmall | 24 / 22 / 18 | Main button / buttons on cards / two buttons side by side |
+| counter | 22 | Stars and badges |
+| cardTitle | 20 | Activity card |
+| lead / body / hint / subtitle | 19 / 18 / 17 / 16 | Supporting lines |
+| tileLabel | 15 | World tile names, small pills |
+| railLabelPhone / railLabelTablet | 14 / 15 | Rail labels |
+
 ## 4. Spacing, radii, sizes
 
 ### 4.1 Spacing (`BinaaSpacing`, 4 dp grid) [Suggestion]
@@ -214,6 +242,25 @@ Specimen: `BK-019_typography_<ar|en>_<device>_landscape.png`.
 | railWidthCompact / railWidth | 76 / 96 | Child navigation rail on phones / tablets |
 | progressBarHeight | 8 | Progress bars |
 | maxContentWidth | 960 | Readable width of text blocks on wide screens |
+
+### 4.4 Child layout metrics (`BinaaChildSizes`, BK-097)
+
+Dp on the 393-dp phone, multiplied by the same factor; the rail widths and page margins are final values.
+
+| Token | dp | Use |
+| --- | --- | --- |
+| avatar | 72 | Greeting |
+| cardRadius / tileRadius | 28 / 24 | Big cards / world tiles |
+| tileMaxWidth / activityCardMaxWidth | 136 / 240 | Upper limits; the room left decides |
+| cardGap / tileGap | 16 / 12 | Between cards and counters / between tiles |
+| buttonHeight / backButton | 50 / 52 | Never below the touch targets of 4.3 |
+| counterHeight / counterWidth / counterIcon | 44 / 132 / 30 | Counter pills |
+| titleIcon / titleRays / titleRaysGap | 44 / 26 / 12 | Beside a page title |
+| railIcon | 34 | Rail items |
+| railWidthPhone / railWidthTablet | 84 / 126 | Child rail (D68 B); `BinaaSizes.railWidth*` is the Material rail of the theme |
+| pageSide / pageVertical | 16 / 8 phone, 32 / 24 tablet | Page margins |
+
+Portrait entry screens (splash, welcome, picker, choice, rotate) keep sizes in pixels of their reference picture, scaled by `BinaaFixedSizes.scale(referenceWidth, size)`, by height on the splash, or by the card width in the choice cards.
 
 ## 5. Elevation and shadows (`BinaaShadows`) [Suggestion]
 
@@ -326,12 +373,13 @@ Screenshots: `BK-019_<colours|components|child_elements>_low_stimulation_*` and 
 | `tokens.dart` | `BinaaThemeMode`, `BinaaTokens` (`ThemeExtension`, three const sets, `resolve`, `of`, `cardDecoration`, `primaryButtonDecoration`) |
 | `theme.dart` | `BinaaTheme.light()` (unchanged entry point), `lowStimulation()`, `highContrast()`, `forMode()`, `resolve()`, `fromTokens()` |
 | `typography.dart` | `BinaaFonts`, `BinaaTypeScale` |
+| `child.dart` | `BinaaFixedSizes` (D61 scale), `BinaaChildTypeScale`, `BinaaChildSizes` |
 | `spacing.dart`, `sizes.dart`, `breakpoints.dart` | `BinaaSpacing`, `BinaaRadius`, `BinaaSizes`, `WindowSizeClass`, `BinaaBreakpoints` |
 | `effects.dart`, `motion.dart` | `BinaaShadows` (+ `none`), `BinaaGradients`, `BinaaMotion` |
 | `world_colors.dart` | `BinaaWorldColors` (+ `all`), `BinaaWorldColor.adaptTo` |
-| `waves.dart` | `BinaaWaveBackground` – paints only the flat background when `decorativeWaves` is off |
+| `waves.dart` | `BinaaWaveBackground` – wave gradients from the mode tokens; paints only the flat background when `decorativeWaves` is off |
 
-Existing app widgets that use `BinaaColors` / `BinaaShadows` / `BinaaGradients` directly show the standard look in every mode; switching them to `BinaaTokens.of(context)` is app work (BK-033 or a follow-up item) [Suggestion].
+No app widget uses `BinaaColors` / `BinaaShadows` / `BinaaGradients` directly (BK-039, BK-097).
 
 ## 14. Open questions
 

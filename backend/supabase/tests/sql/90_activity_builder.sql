@@ -12,7 +12,7 @@ grant select on builder_args to authenticated;
 -- Roles
 select tests.login(tests.u('guardian_one'));
 select tests.throws($$select public.builder_save_draft(tests.u('center_a'), 'ENG.MEMORY_CARDS', 'COG', 'COG.MEM',
-                     array['COG.ATT'], (select config from builder_args), (select texts from builder_args), 'CS-X-01')$$,
+                     array['ATT.VIS'], (select config from builder_args), (select texts from builder_args), 'CS-X-01')$$,
   '42501', 'a guardian cannot use the builder');
 select tests.logout();
 select tests.login(tests.u('spec_b'));
@@ -23,7 +23,7 @@ select tests.logout();
 
 -- Checks of the input
 select tests.login(tests.u('spec_one'));
-select tests.throws($$select public.builder_save_draft(tests.u('center_a'), 'ENG.MEMORY_CARDS', 'LAN', 'LAN.VOC',
+select tests.throws($$select public.builder_save_draft(tests.u('center_a'), 'ENG.MEMORY_CARDS', 'LNG', 'LNG.VOC',
                      array[]::text[], (select config from builder_args), (select texts from builder_args), 'CS-X-01')$$,
   '22023', 'the primary skill must be eligible for the engine');
 select tests.throws($$select public.builder_save_draft(tests.u('center_a'), 'ENG.MEMORY_CARDS', 'COG', 'COG.MEM',
@@ -33,7 +33,7 @@ select tests.throws($$select public.builder_save_draft(tests.u('center_a'), 'ENG
 
 -- Save: version 1 in draft, builder ID range, marked as AI-generated when asked
 select tests.is((select public.builder_save_draft(tests.u('center_a'), 'ENG.MEMORY_CARDS', 'COG', 'COG.MEM',
-                   array['COG.ATT', 'COG.MEM'], (select config from builder_args), (select texts from builder_args),
+                   array['ATT.VIS', 'COG.MEM'], (select config from builder_args), (select texts from builder_args),
                    'CS-X-01', 'D1', true, true)),
   '{"activityId":"ACT-COG-5001","version":1}'::jsonb, 'the builder gives the next free builder ID');
 select tests.is((select (review_status, ai_generated, config ->> 'activityId', config -> 'review' ->> 'status',
