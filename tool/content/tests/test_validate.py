@@ -207,11 +207,11 @@ class IdsAndReferences(Fixture):
         self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "engineParams.taskMode", "not supported yet"))
 
     def test_emotion_faces_set_smaller_than_options(self):
-        self.edit(f"shared/activities/{EMOTION}.json", lambda a: a["engineParams"].update(optionsCount=3, emotionSet=["happy", "sad"]))
+        self.edit(f"shared/activities/{EMOTION}.json", lambda a: (a.pop("promptAudio"), a["engineParams"].update(optionsCount=3, emotionSet=["happy", "sad"])))
         self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "engineParams.emotionSet", "at least optionsCount"))
 
     def test_emotion_faces_duplicate_emotion(self):
-        self.edit(f"shared/activities/{EMOTION}.json", lambda a: a["engineParams"].update(emotionSet=["happy", "sad", "happy"]))
+        self.edit(f"shared/activities/{EMOTION}.json", lambda a: (a.pop("promptAudio"), a["engineParams"].update(emotionSet=["happy", "sad", "happy"])))
         self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "engineParams.emotionSet[2]", "duplicate"))
 
     def test_emotion_faces_character_without_enough_faces(self):
