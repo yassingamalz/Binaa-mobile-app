@@ -20,11 +20,15 @@ class AudioInstructionTrial extends Trial {
     required this.command,
     required this.placements,
     required this.targetPlacementId,
+    required this.roundTargetIds,
   });
 
   final SceneCommand command;
   final List<ScenePlacement> placements;
   final String targetPlacementId;
+
+  /// Places of all the commands played on this scene.
+  final Set<String> roundTargetIds;
 
   ScenePlacement placement(String id) =>
       placements.firstWhere((p) => p.placementId == id);
@@ -150,6 +154,10 @@ class AudioInstructionsPreset extends EnginePreset<AudioInstructionTrial> {
             size: places[i].size,
           ),
       ];
+      final roundTargets = {
+        for (final pl in placements)
+          if (targets.contains(pl.itemId)) pl.placementId,
+      };
       final order = p.commands.toList()..shuffle(random);
       for (final command in order) {
         trials.add(
@@ -159,6 +167,7 @@ class AudioInstructionsPreset extends EnginePreset<AudioInstructionTrial> {
             targetPlacementId: placements
                 .firstWhere((pl) => pl.itemId == command.targetItemId)
                 .placementId,
+            roundTargetIds: roundTargets,
           ),
         );
       }
@@ -186,7 +195,8 @@ class AudioInstructionsPreset extends EnginePreset<AudioInstructionTrial> {
       AudioInstructionsPlayArea(props: props);
 }
 
-/// The command in a prompt chip above the scene.
+/// The command in a prompt chip above the scene, or at its start edge when
+/// the area is low (a phone in landscape).
 class AudioInstructionsPlayArea extends StatelessWidget {
   const AudioInstructionsPlayArea({super.key, required this.props});
 
@@ -200,37 +210,49 @@ class AudioInstructionsPlayArea extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final area = constraints.biggest;
-        final chip = min(area.height * 0.18, props.targetSize * 0.42);
+        final low = sceneIsLow(area);
+        final chip = low
+            ? min(area.height * 0.4, 56.0)
+            : min(area.height * 0.18, props.targetSize * 0.42);
         final gap = max(6.0, props.targetSize * 0.12);
-        final panelHeight = max(0.0, area.height - chip - gap);
-        final width = min(area.width, panelHeight * sceneAspect);
-        return Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              PromptChip(
+        final side = low ? area.width * 0.24 : area.width;
+        final panel = low
+            ? Size(max(0, area.width - side - gap), area.height)
+            : Size(area.width, max(0, area.height - chip - gap));
+        final fit = fitScene(
+          trial.placements,
+          panel: panel,
+          keep: trial.roundTargetIds,
+        );
+        final children = [
+          SizedBox(
+            width: side,
+            height: chip,
+            child: Center(
+              child: PromptChip(
                 key: const Key('audioCommand'),
                 text: props.strings.has(key)
                     ? props.strings.text(key, addressee: props.addressee)
                     : key,
                 height: chip,
-                maxWidth: area.width,
+                maxWidth: side,
               ),
-              SizedBox(height: gap),
-              ScenePanel(
-                key: const Key('audioScene'),
-                props: props,
-                placements: trial.placements,
-                width: width,
-                markOf: (p) => ladderMark(props, p, trial.targetPlacementId),
-                onTap: (p) => open ? () => props.onChoose(p.placementId) : null,
-                spotlightQuadrant: props.hintLevel >= 2 && open
-                    ? trial.placement(trial.targetPlacementId).quadrant
-                    : null,
-              ),
-            ],
+            ),
           ),
-        );
+          SizedBox(width: gap, height: gap),
+          ScenePanel(
+            key: const Key('audioScene'),
+            props: props,
+            fit: fit,
+            size: panel,
+            markOf: (p) => ladderMark(props, p, trial.targetPlacementId),
+            onTap: (p) => open ? () => props.onChoose(p.placementId) : null,
+            spotlightQuadrant: props.hintLevel >= 2 && open
+                ? fit.placement(trial.targetPlacementId).quadrant
+                : null,
+          ),
+        ];
+        return low ? Row(children: children) : Column(children: children);
       },
     );
   }
