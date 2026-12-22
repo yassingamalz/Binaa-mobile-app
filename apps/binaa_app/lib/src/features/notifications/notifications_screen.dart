@@ -78,15 +78,16 @@ class NotificationsScreen extends ConsumerWidget {
       first: [
         ...switch (ref.watch(guardianNotificationsProvider)) {
           AsyncData(:final value) => [
-            Row(
+            // Below each other when the text is large.
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Expanded(
-                  child: Text(
-                    l10n.parentNotifUnread(value.where((n) => !n.read).length),
-                    key: const Key('notifUnreadCount'),
-                    style: Theme.of(context).textTheme.titleMedium
-                        ?.copyWith(color: BinaaTokens.of(context).ink),
-                  ),
+                Text(
+                  l10n.parentNotifUnread(value.where((n) => !n.read).length),
+                  key: const Key('notifUnreadCount'),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(color: BinaaTokens.of(context).ink),
                 ),
                 if (value.any((n) => !n.read))
                   TextButton(

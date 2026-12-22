@@ -412,10 +412,12 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
                     children: [
                       Icon(Icons.check_circle_rounded, color: tokens.success),
                       const SizedBox(width: BinaaSpacing.sm),
-                      Text(
-                        l10n.consentGivenStatus,
-                        key: Key('consentGiven_${asked.childRef}'),
-                        style: text.bodyLarge?.copyWith(color: tokens.ink),
+                      Expanded(
+                        child: Text(
+                          l10n.consentGivenStatus,
+                          key: Key('consentGiven_${asked.childRef}'),
+                          style: text.bodyLarge?.copyWith(color: tokens.ink),
+                        ),
                       ),
                     ],
                   )

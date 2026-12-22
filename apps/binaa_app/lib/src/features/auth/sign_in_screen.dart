@@ -308,7 +308,8 @@ class _Field extends StatelessWidget {
         enableSuggestions: !obscure,
         validator: validator,
         decoration: InputDecoration(
-          labelText: label,
+          // Smaller instead of cut when the text of the phone is large.
+          label: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
           filled: true,
           fillColor: tokens.surfaceCard,
           border: border,

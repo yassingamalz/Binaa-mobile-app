@@ -22,6 +22,7 @@ import '../../common/portrait_backdrop.dart';
 import '../../picker/picker_screen.dart' show pickerCardAspect;
 import '../../welcome/welcome_background.dart';
 import '../../welcome/welcome_waves.dart';
+import 'adult_text_scale.dart';
 
 /// The small existing picture beside the title of an adult page (UX U20).
 /// Decorative: no meaning is lost without it.
@@ -117,7 +118,10 @@ class AdultPage extends StatelessWidget {
       MediaQuery.sizeOf(context).width >= wideFrom;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      AdultTextScale(child: Builder(builder: _page));
+
+  Widget _page(BuildContext context) {
     final back = onBack;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     final wide = isWide(context);
@@ -622,7 +626,14 @@ class DigitKeypad extends StatelessWidget {
                 child: SizedBox(
                   width: keySize,
                   height: BinaaSizes.minTouchTarget,
-                  child: Center(child: child),
+                  // Large text: the digit fills the key, never cut.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Padding(
+                      padding: const EdgeInsets.all(BinaaSpacing.xxs),
+                      child: child,
+                    ),
+                  ),
                 ),
               ),
             ),

@@ -12,6 +12,7 @@ import '../../play/activity_catalog.dart';
 import '../auth/auth_models.dart';
 import '../auth/session.dart';
 import '../auth/sign_in_screen.dart';
+import '../common/adult_text_scale.dart';
 import '../common/adult_widgets.dart';
 import '../specialist/specialist_screen.dart';
 import 'device_data.dart';
@@ -269,7 +270,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   Future<void> _changePin(BuildContext context, WidgetRef ref) =>
-      showDialog<void>(
+      showAdultDialog<void>(
         context: context,
         builder: (context) => const _ChangePinDialog(),
       );
@@ -286,7 +287,7 @@ Future<void> signOutWithPurge(
   final container = ProviderScope.containerOf(context, listen: false);
   final unsent = await data.unsentCount();
   if (!context.mounted) return;
-  final confirmed = await showDialog<bool>(
+  final confirmed = await showAdultDialog<bool>(
     context: context,
     builder: (context) => _SignOutDialog(data: data, unsent: unsent),
   );
@@ -483,7 +484,7 @@ class _ConsentRowState extends ConsumerState<_ConsentRow> {
   Future<void> _set(bool given) async {
     final l10n = AppLocalizations.of(context);
     if (!given) {
-      final confirmed = await showDialog<bool>(
+      final confirmed = await showAdultDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           key: const Key('withdrawConsentDialog'),
@@ -553,10 +554,12 @@ class _ConsentRowState extends ConsumerState<_ConsentRow> {
                 size: BinaaSizes.icon,
               ),
               const SizedBox(width: BinaaSpacing.xs),
-              Text(
-                given ? l10n.consentGivenStatus : l10n.consentMissingStatus,
-                key: Key('consentStatus_${widget.child.childRef}'),
-                style: text.bodyLarge?.copyWith(color: tokens.ink),
+              Expanded(
+                child: Text(
+                  given ? l10n.consentGivenStatus : l10n.consentMissingStatus,
+                  key: Key('consentStatus_${widget.child.childRef}'),
+                  style: text.bodyLarge?.copyWith(color: tokens.ink),
+                ),
               ),
             ],
           ),
