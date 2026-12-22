@@ -1,8 +1,16 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Sign-in, result sync and plans (BK-040, BK-050). The debug and
          profile manifests of the template have it already; release builds
          need it here. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- BK-136: the parent's reminder, a message of the device itself. Android
+         asks the parent for POST_NOTIFICATIONS only when the reminder is
+         turned on; RECEIVE_BOOT_COMPLETED sets it again after a restart. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- The plugin would add it; the reminder does not vibrate. -->
+    <uses-permission android:name="android.permission.VIBRATE" tools:node="remove"/>
     <!-- No backup and no copy to a new phone (BK-081, NFR-PRIV): the local
          results and the sign-in stay on this device. allowBackup covers
          Android 11 and older, dataExtractionRules Android 12 and newer.
@@ -43,6 +51,18 @@
                 <data android:scheme="binaa" android:host="invite"/>
             </intent-filter>
         </activity>
+        <!-- BK-136: shows the reminder and sets it again after a restart. -->
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver"
+            android:exported="false" />
+        <receiver
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

@@ -20,7 +20,9 @@ import '../../common/secondary_button.dart';
 import '../../data/local_results.dart' show clockProvider;
 import '../auth/auth_models.dart';
 import '../common/adult_widgets.dart';
+import 'parent_feedback.dart';
 import 'parent_general_guidance.dart';
+import 'parent_ideas.dart' show ParentGamesTile;
 import 'parent_models.dart';
 import 'parent_providers.dart';
 import 'parent_widgets.dart';
@@ -30,9 +32,13 @@ class ParentActivitiesScreen extends ConsumerWidget {
     super.key,
     required this.onBack,
     required this.onStartChildMode,
+    this.onOpenGames,
   });
 
   final VoidCallback onBack;
+
+  /// P08, what each game is for (BK-136); no tile when null.
+  final VoidCallback? onOpenGames;
 
   /// Child mode for [LinkedChild] (C01 through the boy / girl choice).
   final ValueChanged<LinkedChild> onStartChildMode;
@@ -76,6 +82,7 @@ class ParentActivitiesScreen extends ConsumerWidget {
         },
       ],
       second: [
+        if (onOpenGames case final open?) ParentGamesTile(onTap: open),
         // General how-to-help tips per domain (BK-090, FR-PA-10).
         if (overview case AsyncData(:final value))
           GeneralGuidanceSection(
@@ -158,6 +165,8 @@ class _AssignmentCard extends ConsumerWidget {
           ParentWeekMarks(overview: overview, assignmentId: assignment.id),
           if (offscreen)
             TaskMarks(child: child, overview: overview, assignment: assignment),
+          // BK-136 (D82): ready answers after an activity done today.
+          HowItWent(child: child, overview: overview, assignment: assignment),
           if (assignment.guidance case final guidance?)
             _Guidance(assignment: assignment, guidance: guidance),
         ],

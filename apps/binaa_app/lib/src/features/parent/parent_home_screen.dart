@@ -24,6 +24,7 @@ import '../notifications/notifications_providers.dart';
 import '../notifications/notifications_screen.dart' show notificationText;
 import 'parent_ideas.dart' show IdeaOfTheDayCard;
 import 'parent_providers.dart';
+import 'parent_reminder.dart';
 import 'parent_today.dart';
 import 'parent_widgets.dart';
 
@@ -73,6 +74,8 @@ class ParentHomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final children = ref.watch(parentChildrenProvider);
     final child = ref.watch(parentChildProvider);
+    // BK-136: a reminder that is on is set again when the area opens.
+    ref.listen(parentReminderProvider, (_, _) {});
     final wide = AdultPage.isWide(context);
     final menu = _Menu([
       if (child != null) ...[

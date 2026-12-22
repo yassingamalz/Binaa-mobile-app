@@ -28,6 +28,7 @@ class GeneralGuide {
     required this.title,
     required this.intro,
     required this.tips,
+    this.games = const {},
   });
 
   final String guideId;
@@ -35,7 +36,24 @@ class GeneralGuide {
   final String title;
   final String intro;
   final List<String> tips;
+
+  /// Per skill ID (`COG.MEM`): what its games train and how to help
+  /// (BK-136, P08).
+  final Map<String, GameHelp> games;
 }
+
+/// What a game trains and how to help, in one language.
+typedef GameHelp = ({String whatItTrains, String howToHelp});
+
+Map<String, GameHelp> _games(Object? json) => {
+  if (json is Map)
+    for (final e in json.entries)
+      if (e.value case {
+        'whatItTrains': final String trains,
+        'howToHelp': final String help,
+      })
+        '${e.key}': (whatItTrains: trains, howToHelp: help),
+};
 
 /// The guides for a set of domains in one language.
 typedef GuideRequest = ({String domains, String languageCode});
@@ -74,6 +92,7 @@ final generalGuidanceProvider =
               title: texts['title']! as String,
               intro: texts['intro']! as String,
               tips: [for (final t in texts['tips']! as List) '$t'],
+              games: _games(texts['games']),
             ),
           );
         } on Object {

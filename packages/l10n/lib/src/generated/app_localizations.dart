@@ -5603,6 +5603,54 @@ abstract class AppLocalizations {
   /// **'ولي الأمر: {count} منجز'**
   String dashAdherenceParent(String count);
 
+  /// BK-136 W07 (D82): above the ready answers of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قاله ولي الأمر عن النشاط'**
+  String get dashFeedbackTitle;
+
+  /// BK-136 W07: what the answers are.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابات جاهزة اختارها ولي الأمر بعد النشاط. هذا رأي الأسرة وليس قياسًا.'**
+  String get dashFeedbackHelp;
+
+  /// BK-136 W07: ready answer of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعجب الطفل'**
+  String get dashFeedbackLiked;
+
+  /// BK-136 W07: ready answer of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان الطفل متعبًا'**
+  String get dashFeedbackTired;
+
+  /// BK-136 W07: ready answer of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'سهل جدًا'**
+  String get dashFeedbackTooEasy;
+
+  /// BK-136 W07: ready answer of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'صعب جدًا'**
+  String get dashFeedbackTooDifficult;
+
+  /// BK-136 W07: ready answer of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'احتاج الطفل إلى مساعدة'**
+  String get dashFeedbackNeededHelp;
+
+  /// BK-136 W07: shows the older answers too.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض كل الإجابات'**
+  String get dashFeedbackAll;
+
   /// Wave B4 dashboard (BK-072 W07, BK-118): section
   ///
   /// In ar, this message translates to:
@@ -8764,6 +8812,168 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هذه أفكار عامة، وليست جزءًا من خطة طفلك.'**
   String get parentIdeasNote;
+
+  /// BK-135 P07 and P08: read out before the row of worlds.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر عالمًا'**
+  String get parentIdeasFilterLabel;
+
+  /// BK-135 P07 and P08: every world.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get parentIdeasAll;
+
+  /// BK-135 P07: only the ideas kept as favourites.
+  ///
+  /// In ar, this message translates to:
+  /// **'المفضلة'**
+  String get parentIdeasFavourites;
+
+  /// BK-135 P07: empty list of favourites.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أفكار مفضلة بعد. المس القلب بجانب أي فكرة لتجدها هنا.'**
+  String get parentIdeasNoFavourites;
+
+  /// BK-135 P07: heart button, not chosen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة إلى المفضلة: {title}'**
+  String parentIdeaKeep(String title);
+
+  /// BK-135 P07: heart button, chosen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة من المفضلة: {title}'**
+  String parentIdeaUnkeep(String title);
+
+  /// BK-135 P07: shows the next ideas of the list.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفكار أخرى'**
+  String get parentIdeasShowMore;
+
+  /// BK-136: way from P02 and P07 to P08.
+  ///
+  /// In ar, this message translates to:
+  /// **'فائدة كل لعبة'**
+  String get parentGamesTile;
+
+  /// BK-136: hint of the way to P08.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا تدرّب الألعاب وكيف تساعد طفلك'**
+  String get parentGamesTileHint;
+
+  /// BK-136 P08: page title.
+  ///
+  /// In ar, this message translates to:
+  /// **'فائدة كل لعبة'**
+  String get parentGamesTitle;
+
+  /// BK-136 P08: subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا تدرّب، وكيف تساعد طفلك'**
+  String get parentGamesSubtitle;
+
+  /// BK-136 P08: note under the list.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه نصائح عامة للعب معًا. خطة طفلك يضعها الأخصائي.'**
+  String get parentGamesNote;
+
+  /// BK-136 (D82): above the ready answers after a home activity.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف كان النشاط؟'**
+  String get parentFeedbackTitle;
+
+  /// BK-136: who sees the answers.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك اختيار إجابة أو أكثر. تصل إلى أخصائي طفلك، ويمكنك تغييرها اليوم.'**
+  String get parentFeedbackHint;
+
+  /// BK-136: ready answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعجب طفلي'**
+  String get parentFeedbackLiked;
+
+  /// BK-136: ready answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان طفلي متعبًا'**
+  String get parentFeedbackTired;
+
+  /// BK-136: ready answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان سهلًا جدًا'**
+  String get parentFeedbackTooEasy;
+
+  /// BK-136: ready answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان صعبًا جدًا'**
+  String get parentFeedbackTooDifficult;
+
+  /// BK-136: ready answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'احتاج طفلي إلى مساعدة'**
+  String get parentFeedbackNeededHelp;
+
+  /// BK-136: saving an answer failed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُحفظ الإجابة. تحقق من الاتصال وحاول مرة أخرى.'**
+  String get parentFeedbackFailed;
+
+  /// BK-136 A06: heading of the reminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'التذكير'**
+  String get parentReminderSection;
+
+  /// BK-136 A06: switch, off at first.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير بوقت للعب معًا'**
+  String get parentReminderSwitch;
+
+  /// BK-136 A06: hint of the reminder switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسالة واحدة على هذا الجهاز في الوقت الذي تختاره. يمكنك إيقافها في أي وقت.'**
+  String get parentReminderHint;
+
+  /// BK-136 A06: button that changes the time.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت: {time}'**
+  String parentReminderTime(String time);
+
+  /// BK-136 A06: permission refused.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجهاز لا يسمح بالتذكير. يمكنك السماح به من إعدادات الجهاز.'**
+  String get parentReminderNotAllowed;
+
+  /// BK-136: title of the reminder on the device. Never a name.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت للعب معًا'**
+  String get parentReminderMessageTitle;
+
+  /// BK-136: text of the reminder. No name, no pressure.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا كان الوقت مناسبًا، ستجد في التطبيق ألعابًا وأفكارًا قصيرة.'**
+  String get parentReminderMessageBody;
 }
 
 class _AppLocalizationsDelegate

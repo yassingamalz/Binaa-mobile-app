@@ -71,10 +71,13 @@ val hasReleaseKey = missingSigningValues.isEmpty()
 
 android {
     namespace = "com.binaacenter.mobile"
-    compileSdk = flutter.compileSdkVersion
+    // BK-136: flutter_local_notifications needs 37 (Flutter's default is 36).
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // BK-136: flutter_local_notifications uses newer Java time classes.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -136,6 +139,10 @@ kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 
 flutter {

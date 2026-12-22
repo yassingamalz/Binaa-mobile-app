@@ -18,6 +18,8 @@ import 'features/auth/session.dart';
 import 'features/child/child_data.dart' show effectiveSoundOnProvider;
 import 'features/child/game_sound_setting.dart';
 import 'features/common/adult_text_scale.dart';
+import 'features/parent/parent_device_store.dart';
+import 'features/parent/parent_reminder.dart';
 
 /// First screen of the app: the splash (A01, BK-102) in the real app;
 /// tests may start directly on the welcome or a child screen.
@@ -51,6 +53,8 @@ class BinaaApp extends StatelessWidget {
     this.voicePrompts,
     this.gameSounds,
     this.childGenderStore,
+    this.parentDeviceStore,
+    this.reminderScheduler,
     this.initialLocale = binaaDefaultLocale,
     this.startScreen = BinaaStartScreen.splash,
     this.themeMode = BinaaThemeMode.standard,
@@ -69,6 +73,13 @@ class BinaaApp extends StatelessWidget {
   /// Where the boy / girl choice is kept (BK-110); in memory when null
   /// (tests).
   final ChildGenderStore? childGenderStore;
+
+  /// Where favourite ideas and the reminder are kept (BK-135, BK-136); in
+  /// memory when null (tests).
+  final ParentDeviceStore? parentDeviceStore;
+
+  /// Shows the parent's reminder (BK-136); none when null (tests).
+  final ReminderScheduler? reminderScheduler;
 
   /// PII-free logger; silent when null (tests).
   final BinaaLogger? logger;
@@ -115,6 +126,8 @@ class BinaaApp extends StatelessWidget {
         voicePrompts,
         gameSounds,
         childGenderStore,
+        parentDeviceStore,
+        reminderScheduler,
         initialLocale,
         startScreen,
         themeMode,
@@ -144,6 +157,10 @@ class BinaaApp extends StatelessWidget {
           ),
         if (childGenderStore != null)
           childGenderStoreProvider.overrideWithValue(childGenderStore!),
+        if (parentDeviceStore != null)
+          parentDeviceStoreProvider.overrideWithValue(parentDeviceStore!),
+        if (reminderScheduler != null)
+          reminderSchedulerProvider.overrideWithValue(reminderScheduler!),
         // Result sync (BK-050) uses the session of the sign-in (BK-040).
         authSessionTokensOverride,
         initialLocaleProvider.overrideWithValue(initialLocale),

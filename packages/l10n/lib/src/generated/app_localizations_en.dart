@@ -3206,6 +3206,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get dashFeedbackTitle => 'What the parent said about it';
+
+  @override
+  String get dashFeedbackHelp =>
+      'Ready answers the parent chose after the activity. It is the family\'s view, not a measurement.';
+
+  @override
+  String get dashFeedbackLiked => 'The child liked it';
+
+  @override
+  String get dashFeedbackTired => 'The child was tired';
+
+  @override
+  String get dashFeedbackTooEasy => 'Too easy';
+
+  @override
+  String get dashFeedbackTooDifficult => 'Too difficult';
+
+  @override
+  String get dashFeedbackNeededHelp => 'The child needed help';
+
+  @override
+  String get dashFeedbackAll => 'Show all answers';
+
+  @override
   String get dashObservationsPeriod => 'Observations in this period';
 
   @override
@@ -5189,4 +5214,98 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get parentIdeasNote =>
       'These are general ideas, not part of your child\'s plan.';
+
+  @override
+  String get parentIdeasFilterLabel => 'Choose a world';
+
+  @override
+  String get parentIdeasAll => 'All';
+
+  @override
+  String get parentIdeasFavourites => 'Favourites';
+
+  @override
+  String get parentIdeasNoFavourites =>
+      'No favourites yet. Tap the heart beside an idea to find it here.';
+
+  @override
+  String parentIdeaKeep(String title) {
+    return 'Add to favourites: $title';
+  }
+
+  @override
+  String parentIdeaUnkeep(String title) {
+    return 'Remove from favourites: $title';
+  }
+
+  @override
+  String get parentIdeasShowMore => 'More ideas';
+
+  @override
+  String get parentGamesTile => 'What each game is for';
+
+  @override
+  String get parentGamesTileHint => 'What the games train and how to help';
+
+  @override
+  String get parentGamesTitle => 'What each game is for';
+
+  @override
+  String get parentGamesSubtitle => 'What it trains and how you can help';
+
+  @override
+  String get parentGamesNote =>
+      'These are general tips for playing together. The specialist makes your child\'s plan.';
+
+  @override
+  String get parentFeedbackTitle => 'How did it go?';
+
+  @override
+  String get parentFeedbackHint =>
+      'Optional: choose one or more answers. Your child\'s specialist sees them, and you can change them today.';
+
+  @override
+  String get parentFeedbackLiked => 'My child liked it';
+
+  @override
+  String get parentFeedbackTired => 'My child was tired';
+
+  @override
+  String get parentFeedbackTooEasy => 'Too easy';
+
+  @override
+  String get parentFeedbackTooDifficult => 'Too difficult';
+
+  @override
+  String get parentFeedbackNeededHelp => 'My child needed help';
+
+  @override
+  String get parentFeedbackFailed =>
+      'The answer was not saved. Check the connection and try again.';
+
+  @override
+  String get parentReminderSection => 'Reminder';
+
+  @override
+  String get parentReminderSwitch => 'Reminder to play together';
+
+  @override
+  String get parentReminderHint =>
+      'One message on this device at the time you choose. You can turn it off at any time.';
+
+  @override
+  String parentReminderTime(String time) {
+    return 'Time: $time';
+  }
+
+  @override
+  String get parentReminderNotAllowed =>
+      'This device does not allow reminders. You can allow them in the device settings.';
+
+  @override
+  String get parentReminderMessageTitle => 'Time to play together';
+
+  @override
+  String get parentReminderMessageBody =>
+      'If it is a good moment, there are short games and ideas in the app.';
 }
