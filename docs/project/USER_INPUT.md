@@ -227,3 +227,10 @@ Written into: DECISIONS D6, D7, D21, D30, BACKLOG BK-030, BK-040, BK-051, BK-093
 
 Interpretation: replace every clip that says the instruction and prevent it from coming back; more and more varied games that follow each other; a richer parent area ("parenti" read as parents); a critique kept in the repository. ChatGPT is on the user's PC, so its critique needs the user (prompt ready).
 Written into: BACKLOG BK-126 – BK-136, docs/23-critica-app.md, docs/07, docs/08, CHANGELOG, TIMELINE, PLAN, LESSONS_LEARNED L43 – L44.
+
+## 2026-12-22 – Complete everything with agents
+> Le voci sono molto buoni lanci n agenti e gesticali x completare il tutto
+> Answers (interactive questions): communication "Tutto il modulo" · how it went "Sì, risposte pronte (Recommended)" · delivery "PR e merge con CI verde (Recommended)"
+
+Interpretation: the user heard the new voices and approves them. The open backlog items are built by subagents, at most three at a time, managed by the orchestrator. One PR to `main` (it includes #33 and #34), merged by Claude when CI is green.
+Written into: DECISIONS D81, D82, BACKLOG BK-030, BK-124, BK-129 – BK-136.

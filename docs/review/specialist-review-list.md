@@ -2342,7 +2342,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">لوّن كما تحب</span> | same | Colour as you like |
-| Instruction | <span dir="rtl">لوّن كما تحب، ثم اضغط على علامة الصح</span> | <span dir="rtl">لوّني كما تحبين، ثم اضغطي على علامة الصح</span> | Colour as you like, then tap the tick |
+| Instruction | <span dir="rtl">لوّن كما تحب، ثم المس علامة الصح</span> | <span dir="rtl">لوّني كما تحبين، ثم المسي علامة الصح</span> | Colour as you like, then tap the tick |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
