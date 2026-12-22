@@ -90,13 +90,18 @@ Future<IdentityHarness> pumpIdentityApp(
   String location = '/sign-in',
   IdentityHarness? harness,
   BinaaThemeMode themeMode = BinaaThemeMode.standard,
+  BinaaFlavor flavor = BinaaFlavor.dev,
 }) async {
   final h = harness ?? IdentityHarness();
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         appConfigProvider.overrideWithValue(
-          AppConfig.dev().copyWith(authMode: BinaaAuthMode.fake),
+          AppConfig(
+            flavor: flavor,
+            features: FeatureFlags.defaultsFor(flavor),
+            authMode: BinaaAuthMode.fake,
+          ),
         ),
         authRepositoryProvider.overrideWithValue(h.repository),
         deviceChildDataProvider.overrideWithValue(h.deviceData),

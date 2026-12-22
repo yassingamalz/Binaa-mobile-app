@@ -251,7 +251,8 @@ class SupabaseAuthRepository implements AuthRepository {
         .isFilter('retired_at', null)
         .order('published_at', ascending: false)
         .limit(1);
-    if (rows.isEmpty) throw const AuthException(AuthFailure.unknown);
+    // No published text yet (docs/legal: drafts are never published).
+    if (rows.isEmpty) throw const AuthException(AuthFailure.consentNotOpen);
     return ConsentText(
       id: '${rows.first['id']}',
       version: '${rows.first['version']}',

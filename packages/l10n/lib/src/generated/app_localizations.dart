@@ -2382,11 +2382,77 @@ abstract class AppLocalizations {
   /// **'مسودة – تحتاج مراجعة قانونية'**
   String get consentPlaceholderNotice;
 
-  /// BK-041 A05: PLACEHOLDER consent text until the legal check [Assumption – pending D7]. Must be replaced by the approved text.
+  /// UX U18: NOT shown. Version of docs/legal/processing_play_data whose summary the points consentKeep… – consentWithdraw… below give (docs/legal/in_app_summary.md). Change it together with those texts, only after the legal sign-off: in the prod flavor consent opens only when the version published on the server is this one and is not a draft.
   ///
   /// In ar, this message translates to:
-  /// **'يحتفظ بناء بالاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته ونتائج الأنشطة، حتى يتابع الأخصائيون تقدمه ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا. لا صور ولا صوت ولا فيديو ولا موقع. يرى الأخصائيون وإدارة المركز البيانات، ويُسجَّل كل اطلاع لمسؤولي المركز عليها. يمكنك سحب الموافقة في أي وقت من الإعدادات.'**
-  String get consentBody;
+  /// **'2027-01-draft-1'**
+  String get consentSummaryVersion;
+
+  /// UX U18: A05 and A06 while the legal text is not signed off (prod flavor). Calm, no promise of a date.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن إعطاء الموافقة في التطبيق بعد، لأن نصها ما زال قيد الإعداد. لم يُسجَّل أي شيء. إذا كان لديك سؤال، تواصل مع مركز بناء.'**
+  String get consentNotOpen;
+
+  /// UX U18: first point of A05.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي نحتفظ به'**
+  String get consentKeepTitle;
+
+  /// UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته، ونتائج الأنشطة.'**
+  String get consentKeepBody;
+
+  /// UX U18: point of A05.
+  ///
+  /// In ar, this message translates to:
+  /// **'لماذا'**
+  String get consentWhyTitle;
+
+  /// UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'حتى يتابع الأخصائيون تقدم طفلك ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا.'**
+  String get consentWhyBody;
+
+  /// UX U18: point of A05.
+  ///
+  /// In ar, this message translates to:
+  /// **'من يراها'**
+  String get consentWhoTitle;
+
+  /// UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'الأخصائيون وإدارة المركز. ويُسجَّل كل اطلاع لمسؤولي المركز عليها.'**
+  String get consentWhoBody;
+
+  /// UX U18: point of A05.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي لا نسجله أبدًا'**
+  String get consentNeverTitle;
+
+  /// UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'لا صور ولا صوت ولا فيديو ولا موقع.'**
+  String get consentNeverBody;
+
+  /// UX U18: last point of A05.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تسحب موافقتك'**
+  String get consentWithdrawPointTitle;
+
+  /// UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7].
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك سحب الموافقة في أي وقت من الإعدادات.'**
+  String get consentWithdrawPointBody;
 
   /// BK-041 A05/A06: heading of one child's consent. name = the child's nickname.
   ///

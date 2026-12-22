@@ -1339,8 +1339,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentPlaceholderNotice => 'Draft – needs legal review';
 
   @override
-  String get consentBody =>
-      'Binaa keeps your child\'s nickname, birth year and month, settings and activity results so specialists can follow progress and plan practice. Results show practice, not a diagnosis. No photos, voice, video or location. Specialists and center administrators see the data; administrator access is logged. You can withdraw consent at any time in settings.';
+  String get consentSummaryVersion => '2027-01-draft-1';
+
+  @override
+  String get consentNotOpen =>
+      'Consent cannot be given in the app yet, because its text is still being prepared. Nothing has been recorded. If you have a question, please contact Binaa Center.';
+
+  @override
+  String get consentKeepTitle => 'What we keep';
+
+  @override
+  String get consentKeepBody =>
+      'Your child\'s nickname, birth year and month, settings and activity results.';
+
+  @override
+  String get consentWhyTitle => 'Why';
+
+  @override
+  String get consentWhyBody =>
+      'So specialists can follow progress and plan practice. Results show practice, not a diagnosis.';
+
+  @override
+  String get consentWhoTitle => 'Who sees it';
+
+  @override
+  String get consentWhoBody =>
+      'Specialists and center administrators. Administrator access is logged.';
+
+  @override
+  String get consentNeverTitle => 'What we never record';
+
+  @override
+  String get consentNeverBody => 'No photos, voice, video or location.';
+
+  @override
+  String get consentWithdrawPointTitle => 'How to withdraw';
+
+  @override
+  String get consentWithdrawPointBody =>
+      'You can withdraw consent at any time in settings.';
 
   @override
   String consentForChild(String name) {

@@ -1366,8 +1366,45 @@ class AppLocalizationsAr extends AppLocalizations {
   String get consentPlaceholderNotice => 'مسودة – تحتاج مراجعة قانونية';
 
   @override
-  String get consentBody =>
-      'يحتفظ بناء بالاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته ونتائج الأنشطة، حتى يتابع الأخصائيون تقدمه ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا. لا صور ولا صوت ولا فيديو ولا موقع. يرى الأخصائيون وإدارة المركز البيانات، ويُسجَّل كل اطلاع لمسؤولي المركز عليها. يمكنك سحب الموافقة في أي وقت من الإعدادات.';
+  String get consentSummaryVersion => '2027-01-draft-1';
+
+  @override
+  String get consentNotOpen =>
+      'لا يمكن إعطاء الموافقة في التطبيق بعد، لأن نصها ما زال قيد الإعداد. لم يُسجَّل أي شيء. إذا كان لديك سؤال، تواصل مع مركز بناء.';
+
+  @override
+  String get consentKeepTitle => 'ما الذي نحتفظ به';
+
+  @override
+  String get consentKeepBody =>
+      'الاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته، ونتائج الأنشطة.';
+
+  @override
+  String get consentWhyTitle => 'لماذا';
+
+  @override
+  String get consentWhyBody =>
+      'حتى يتابع الأخصائيون تقدم طفلك ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا.';
+
+  @override
+  String get consentWhoTitle => 'من يراها';
+
+  @override
+  String get consentWhoBody =>
+      'الأخصائيون وإدارة المركز. ويُسجَّل كل اطلاع لمسؤولي المركز عليها.';
+
+  @override
+  String get consentNeverTitle => 'ما الذي لا نسجله أبدًا';
+
+  @override
+  String get consentNeverBody => 'لا صور ولا صوت ولا فيديو ولا موقع.';
+
+  @override
+  String get consentWithdrawPointTitle => 'كيف تسحب موافقتك';
+
+  @override
+  String get consentWithdrawPointBody =>
+      'يمكنك سحب الموافقة في أي وقت من الإعدادات.';
 
   @override
   String consentForChild(String name) {

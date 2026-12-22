@@ -1730,9 +1730,53 @@
   "@consentPlaceholderNotice": {
     "description": "BK-041 A05: notice that the consent text is a placeholder [Assumption – pending D7]."
   },
-  "consentBody": "يحتفظ بناء بالاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته ونتائج الأنشطة، حتى يتابع الأخصائيون تقدمه ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا. لا صور ولا صوت ولا فيديو ولا موقع. يرى الأخصائيون وإدارة المركز البيانات، ويُسجَّل كل اطلاع لمسؤولي المركز عليها. يمكنك سحب الموافقة في أي وقت من الإعدادات.",
-  "@consentBody": {
-    "description": "BK-041 A05: PLACEHOLDER consent text until the legal check [Assumption – pending D7]. Must be replaced by the approved text."
+  "consentSummaryVersion": "2027-01-draft-1",
+  "@consentSummaryVersion": {
+    "description": "UX U18: NOT shown. Version of docs/legal/processing_play_data whose summary the points consentKeep… – consentWithdraw… below give (docs/legal/in_app_summary.md). Change it together with those texts, only after the legal sign-off: in the prod flavor consent opens only when the version published on the server is this one and is not a draft."
+  },
+  "consentNotOpen": "لا يمكن إعطاء الموافقة في التطبيق بعد، لأن نصها ما زال قيد الإعداد. لم يُسجَّل أي شيء. إذا كان لديك سؤال، تواصل مع مركز بناء.",
+  "@consentNotOpen": {
+    "description": "UX U18: A05 and A06 while the legal text is not signed off (prod flavor). Calm, no promise of a date."
+  },
+  "consentKeepTitle": "ما الذي نحتفظ به",
+  "@consentKeepTitle": {
+    "description": "UX U18: first point of A05."
+  },
+  "consentKeepBody": "الاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته، ونتائج الأنشطة.",
+  "@consentKeepBody": {
+    "description": "UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7]."
+  },
+  "consentWhyTitle": "لماذا",
+  "@consentWhyTitle": {
+    "description": "UX U18: point of A05."
+  },
+  "consentWhyBody": "حتى يتابع الأخصائيون تقدم طفلك ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا.",
+  "@consentWhyBody": {
+    "description": "UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7]."
+  },
+  "consentWhoTitle": "من يراها",
+  "@consentWhoTitle": {
+    "description": "UX U18: point of A05."
+  },
+  "consentWhoBody": "الأخصائيون وإدارة المركز. ويُسجَّل كل اطلاع لمسؤولي المركز عليها.",
+  "@consentWhoBody": {
+    "description": "UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7]."
+  },
+  "consentNeverTitle": "ما الذي لا نسجله أبدًا",
+  "@consentNeverTitle": {
+    "description": "UX U18: point of A05."
+  },
+  "consentNeverBody": "لا صور ولا صوت ولا فيديو ولا موقع.",
+  "@consentNeverBody": {
+    "description": "UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7]."
+  },
+  "consentWithdrawPointTitle": "كيف تسحب موافقتك",
+  "@consentWithdrawPointTitle": {
+    "description": "UX U18: last point of A05."
+  },
+  "consentWithdrawPointBody": "يمكنك سحب الموافقة في أي وقت من الإعدادات.",
+  "@consentWithdrawPointBody": {
+    "description": "UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7]."
   },
   "consentForChild": "الموافقة الخاصة بـ {name}",
   "@consentForChild": {

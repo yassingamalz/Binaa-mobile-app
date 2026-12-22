@@ -475,6 +475,9 @@ class _ConsentRowState extends ConsumerState<_ConsentRow> {
   bool _busy = false;
   String? _error;
 
+  /// [_error] is information (consent not open yet, UX U18), not an error.
+  bool _calm = false;
+
   Future<void> _set(bool given) async {
     final l10n = AppLocalizations.of(context);
     if (!given) {
@@ -502,13 +505,19 @@ class _ConsentRowState extends ConsumerState<_ConsentRow> {
     setState(() {
       _busy = true;
       _error = null;
+      _calm = false;
     });
     try {
       await ref
           .read(sessionProvider.notifier)
           .recordConsent(widget.child, given: given);
     } on AuthException catch (e) {
-      if (mounted) setState(() => _error = authFailureMessage(l10n, e.failure));
+      if (mounted) {
+        setState(() {
+          _error = authFailureMessage(l10n, e.failure);
+          _calm = e.failure == AuthFailure.consentNotOpen;
+        });
+      }
     } on Object {
       if (mounted) setState(() => _error = l10n.authErrorGeneric);
     } finally {
@@ -549,7 +558,7 @@ class _ConsentRowState extends ConsumerState<_ConsentRow> {
               ),
             ],
           ),
-          if (_error != null) AdultMessage(_error!, error: true),
+          if (_error != null) AdultMessage(_error!, error: !_calm),
           const SizedBox(height: BinaaSpacing.sm),
           if (_busy)
             const Center(child: CircularProgressIndicator())

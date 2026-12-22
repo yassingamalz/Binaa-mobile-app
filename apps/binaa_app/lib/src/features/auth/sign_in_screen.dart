@@ -22,6 +22,7 @@ String authFailureMessage(AppLocalizations l10n, AuthFailure failure) =>
       AuthFailure.invitationEmailMismatch => l10n.invitationErrorEmail,
       AuthFailure.weakPassword => l10n.passwordTooShort(minPasswordLength),
       AuthFailure.network => l10n.authErrorNetwork,
+      AuthFailure.consentNotOpen => l10n.consentNotOpen,
       AuthFailure.notAllowed || AuthFailure.unknown => l10n.authErrorGeneric,
     };
 
