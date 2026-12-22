@@ -504,6 +504,45 @@ enum ParentReportOutcome implements WireEnum {
   String toJson() => wire;
 }
 
+/// Ready answer of the parent about how a home activity went (D82, BK-136): `home_feedback.answers`
+/// check (docs/11 11.6). Said by the family; never a measurement.
+enum HomeFeedbackAnswer implements WireEnum {
+  /// `liked`
+  liked('liked'),
+
+  /// `tired`
+  tired('tired'),
+
+  /// `too_easy`
+  tooEasy('too_easy'),
+
+  /// `too_difficult`
+  tooDifficult('too_difficult'),
+
+  /// `needed_help`
+  neededHelp('needed_help');
+
+  const HomeFeedbackAnswer(this.wire);
+
+  @override
+  final String wire;
+
+  /// Parses a wire value. Throws [ModelValidationException] if unknown.
+  static HomeFeedbackAnswer fromWire(Object? wire) =>
+      _fromWire(values, wire, 'HomeFeedbackAnswer');
+
+  /// The answers of a wire list, in the order of [values]; anything unknown
+  /// (a later version) is left out.
+  static Set<HomeFeedbackAnswer> parseAll(Object? wires) => {
+    if (wires is Iterable)
+      for (final a in values)
+        if (wires.contains(a.wire)) a,
+  };
+
+  /// JSON form: [wire].
+  String toJson() => wire;
+}
+
 /// Whether an observation may be released to guardians: `observations.visibility` check (docs/11 11.6).
 enum ObservationVisibility implements WireEnum {
   /// `private`

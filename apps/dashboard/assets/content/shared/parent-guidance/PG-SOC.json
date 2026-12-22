@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "guideId": "PG-SOC",
-  "version": 1,
+  "version": 2,
   "locales": [
     "ar",
     "en"
@@ -9,8 +9,12 @@
   "domain": "SOC",
   "skills": [
     "SOC.EMR",
+    "SOC.SIT",
+    "SOC.RSP",
     "SOC.TRN",
-    "SOC.REG"
+    "SOC.COM",
+    "SOC.REG",
+    "SOC.DLY"
   ],
   "review": {
     "status": "draft",

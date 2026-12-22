@@ -7,7 +7,8 @@
   "required": [
     "title",
     "intro",
-    "tips"
+    "tips",
+    "games"
   ],
   "additionalProperties": false,
   "properties": {
@@ -26,6 +27,28 @@
       "items": {
         "type": "string",
         "pattern": "\\S"
+      }
+    },
+    "games": {
+      "description": "BK-136: per skill of the guide, what a game of that skill trains and how to help; shown on P08 for every game of the skill.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "whatItTrains",
+          "howToHelp"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "whatItTrains": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "howToHelp": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
       }
     }
   }

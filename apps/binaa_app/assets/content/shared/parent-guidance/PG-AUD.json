@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "guideId": "PG-AUD",
-  "version": 1,
+  "version": 2,
   "locales": [
     "ar",
     "en"
@@ -9,6 +9,9 @@
   "domain": "AUD",
   "skills": [
     "AUD.REC",
+    "AUD.DSC",
+    "AUD.MEM",
+    "AUD.SEQ",
     "AUD.INS",
     "AUD.ENV"
   ],

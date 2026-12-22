@@ -4121,9 +4121,9 @@ General advice for parents, one page per skill area.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-ACA`, version 1 |
+| ID and version | `PG-ACA`, version 2 |
 | Skill area | Academic readiness / <span dir="rtl">الاستعداد الأكاديمي</span> (`ACA`) |
-| Skills | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`)<br>Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`)<br>Letter recognition / <span dir="rtl">التعرّف على الحروف</span> (`ACA.LET`) |
+| Skills | Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`)<br>Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`)<br>Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`)<br>Letter recognition / <span dir="rtl">التعرّف على الحروف</span> (`ACA.LET`)<br>Phonological awareness / <span dir="rtl">الوعي الصوتي</span> (`ACA.PHO`)<br>Reading readiness / <span dir="rtl">الاستعداد للقراءة</span> (`ACA.RDR`)<br>Writing readiness / <span dir="rtl">الاستعداد للكتابة</span> (`ACA.WRR`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -4136,6 +4136,20 @@ General advice for parents, one page per skill area.
 | Tip 1 | <span dir="rtl">عدّوا حاجات مع بعض: السلم، المعلَق، التفاح.</span> | Count things together: stairs, spoons, apples. |
 | Tip 2 | <span dir="rtl">شاوروا على الأرقام في الساعات والأبواب والعلب.</span> | Point to numbers on clocks, doors and packets. |
 | Tip 3 | <span dir="rtl">قولوا أول حرف من اسم طفلك لما تشوفوه.</span> | Say the first letter of your child's name when you see it. |
+| Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`): What it trains | <span dir="rtl">معرفة شكل الأرقام.</span> | Knowing what numbers look like. |
+| Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`): How to help | <span dir="rtl">شاوروا على نفس الرقم في البيت، زي على الساعة.</span> | Point to the same number at home, like on the clock. |
+| Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`): What it trains | <span dir="rtl">عدّ الحاجات واحدة واحدة.</span> | Counting things one by one. |
+| Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`): How to help | <span dir="rtl">عدّوا بصوت عالي مع بعض، ولمسة لكل حاجة.</span> | Count aloud together, one touch for each thing. |
+| Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`): What it trains | <span dir="rtl">معرفة الكبير والصغير، والأكتر والأقل.</span> | Knowing big and small, more and fewer. |
+| Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`): How to help | <span dir="rtl">قارنوا حاجات حقيقية: كوباية كبيرة وكوباية صغيرة.</span> | Compare real things: a big cup and a small cup. |
+| Letter recognition / <span dir="rtl">التعرّف على الحروف</span> (`ACA.LET`): What it trains | <span dir="rtl">معرفة شكل الحروف.</span> | Knowing what letters look like. |
+| Letter recognition / <span dir="rtl">التعرّف على الحروف</span> (`ACA.LET`): How to help | <span dir="rtl">ابدأوا بأول حرف من اسمه.</span> | Start with the first letter of your child's name. |
+| Phonological awareness / <span dir="rtl">الوعي الصوتي</span> (`ACA.PHO`): What it trains | <span dir="rtl">إنه يسمع الأصوات اللي جوه الكلمة.</span> | Hearing the sounds inside a word. |
+| Phonological awareness / <span dir="rtl">الوعي الصوتي</span> (`ACA.PHO`): How to help | <span dir="rtl">قولوا الكلمة ببطء، وطوّلوا في أول صوت.</span> | Say the word slowly and stretch the first sound. |
+| Reading readiness / <span dir="rtl">الاستعداد للقراءة</span> (`ACA.RDR`): What it trains | <span dir="rtl">الاستعداد للقراءة.</span> | Getting ready to read. |
+| Reading readiness / <span dir="rtl">الاستعداد للقراءة</span> (`ACA.RDR`): How to help | <span dir="rtl">اقروا مع بعض، وخلّوه يقلب الصفحة ويشاور.</span> | Read together and let your child turn the page and point. |
+| Writing readiness / <span dir="rtl">الاستعداد للكتابة</span> (`ACA.WRR`): What it trains | <span dir="rtl">الاستعداد للكتابة.</span> | Getting ready to write. |
+| Writing readiness / <span dir="rtl">الاستعداد للكتابة</span> (`ACA.WRR`): How to help | <span dir="rtl">خلّوه يرسم خطوط ودواير على ورقة كبيرة.</span> | Let your child draw lines and circles on a big sheet of paper. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -4148,9 +4162,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-ATT`, version 1 |
+| ID and version | `PG-ATT`, version 2 |
 | Skill area | Attention and concentration / <span dir="rtl">الانتباه والتركيز</span> (`ATT`) |
-| Skills | Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`)<br>Sustained attention / <span dir="rtl">الانتباه المستمر</span> (`ATT.SUS`) |
+| Skills | Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`)<br>Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`)<br>Sustained attention / <span dir="rtl">الانتباه المستمر</span> (`ATT.SUS`)<br>Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`)<br>Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`)<br>Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -4163,6 +4177,20 @@ Notes:
 | Tip 1 | <span dir="rtl">اتدرّبوا في مكان هادي والتلفزيون مقفول.</span> | Practise in a quiet place without a TV on. |
 | Tip 2 | <span dir="rtl">خلّوا الأنشطة قصيرة، ووقفوا قبل ما طفلك يتعب.</span> | Keep activities short and stop before your child gets tired. |
 | Tip 3 | <span dir="rtl">بصّوا لطفلك وقولوا اسمه قبل ما تدّوا له تعليمات.</span> | Look at your child and say their name before you give an instruction. |
+| Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`): What it trains | <span dir="rtl">إنه يركّز بعينيه على حاجة واحدة.</span> | Keeping the eyes on one thing. |
+| Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`): How to help | <span dir="rtl">خلّوا المكان هادي، وشيلوا أي حاجة تانية من قدامه.</span> | Keep the place calm and put other things away. |
+| Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`): What it trains | <span dir="rtl">إنه يركّز مع اللي بيسمعه.</span> | Paying attention to what is heard. |
+| Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`): How to help | <span dir="rtl">اقفلوا التليفزيون، وقولوا "اسمع" قبل الصوت.</span> | Turn the TV off and say "listen" before the sound. |
+| Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`): What it trains | <span dir="rtl">إنه يختار الحاجة المطلوبة ويسيب الباقي.</span> | Picking the right thing and leaving the others. |
+| Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`): How to help | <span dir="rtl">فكّروه بالمطلوب بكلمة واحدة، وما تستعجلوهوش.</span> | Remind your child of the target with one word, and do not hurry. |
+| Sustained attention / <span dir="rtl">الانتباه المستمر</span> (`ATT.SUS`): What it trains | <span dir="rtl">إنه يكمّل حاجة واحدة لحد آخرها.</span> | Staying with one thing until the end. |
+| Sustained attention / <span dir="rtl">الانتباه المستمر</span> (`ATT.SUS`): How to help | <span dir="rtl">اختاروا وقت هو مرتاح فيه، ووقفوا وهو لسه مبسوط.</span> | Choose a time when your child is rested, and stop while it is still fun. |
+| Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`): What it trains | <span dir="rtl">إنه يبدّل من طريقة لطريقة تانية.</span> | Changing from one way of playing to another. |
+| Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`): How to help | <span dir="rtl">قولوا بوضوح: "دلوقتي بنعمل حاجة تانية"، وورّوه أول مرة.</span> | Say clearly "Now we do something else", and show the first one. |
+| Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`): What it trains | <span dir="rtl">إنه يستنى قبل ما يلمس.</span> | Waiting before touching. |
+| Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`): How to help | <span dir="rtl">قولوا "استنى… دلوقتي!" مع بعض، وعدّوا لحد اتنين.</span> | Say "wait… now!" together and count to two. |
+| Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`): What it trains | <span dir="rtl">إنه يدوّر بعينيه على حاجة وسط حاجات كتير.</span> | Searching for one thing among many. |
+| Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`): How to help | <span dir="rtl">دوّروا من فوق لتحت مع بعض، ومن غير ما تقولوا المكان على طول.</span> | Look from top to bottom together, and do not say the place at once. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -4175,9 +4203,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-AUD`, version 1 |
+| ID and version | `PG-AUD`, version 2 |
 | Skill area | Auditory perception / <span dir="rtl">الإدراك السمعي</span> (`AUD`) |
-| Skills | Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`)<br>Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`)<br>Identifying environmental sounds / <span dir="rtl">التعرّف على أصوات البيئة</span> (`AUD.ENV`) |
+| Skills | Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`)<br>Auditory discrimination / <span dir="rtl">التمييز السمعي</span> (`AUD.DSC`)<br>Auditory memory / <span dir="rtl">الذاكرة السمعية</span> (`AUD.MEM`)<br>Sound sequencing / <span dir="rtl">ترتيب الأصوات</span> (`AUD.SEQ`)<br>Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`)<br>Identifying environmental sounds / <span dir="rtl">التعرّف على أصوات البيئة</span> (`AUD.ENV`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -4190,6 +4218,18 @@ Notes:
 | Tip 1 | <span dir="rtl">قفوا واسمعوا مع بعض الأصوات حواليكم، وبعدها سمّوها.</span> | Stop and listen together to the sounds around you, then name them. |
 | Tip 2 | <span dir="rtl">ادّوا تعليمات قصيرة واحدة كل مرة.</span> | Give one short instruction at a time. |
 | Tip 3 | <span dir="rtl">اقفلوا أي أصوات تانية وإنتوا بتتكلموا مع طفلك.</span> | Turn off other sounds when you talk with your child. |
+| Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`): What it trains | <span dir="rtl">إنه يعرف كل صوت بتاع إيه.</span> | Knowing what makes each sound. |
+| Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`): How to help | <span dir="rtl">قلّدوا الصوت مع بعض بعد ما تسمعوه.</span> | Make the sound together after you hear it. |
+| Auditory discrimination / <span dir="rtl">التمييز السمعي</span> (`AUD.DSC`): What it trains | <span dir="rtl">إنه يسمع الفرق بين صوتين.</span> | Hearing the difference between two sounds. |
+| Auditory discrimination / <span dir="rtl">التمييز السمعي</span> (`AUD.DSC`): How to help | <span dir="rtl">عيدوا الصوتين ورا بعض، واسألوا: "زي بعض؟"</span> | Play the two sounds one after the other and ask "The same?" |
+| Auditory memory / <span dir="rtl">الذاكرة السمعية</span> (`AUD.MEM`): What it trains | <span dir="rtl">إنه يفتكر الكلام اللي سمعه.</span> | Remembering words that were heard. |
+| Auditory memory / <span dir="rtl">الذاكرة السمعية</span> (`AUD.MEM`): How to help | <span dir="rtl">خلّوه يكرر الكلام قبل ما يختار.</span> | Let your child repeat the words before choosing. |
+| Sound sequencing / <span dir="rtl">ترتيب الأصوات</span> (`AUD.SEQ`): What it trains | <span dir="rtl">إنه يفتكر الأصوات بالترتيب.</span> | Remembering sounds in order. |
+| Sound sequencing / <span dir="rtl">ترتيب الأصوات</span> (`AUD.SEQ`): How to help | <span dir="rtl">سقّفوا الترتيب مع بعض ببطء.</span> | Clap the order together, slowly. |
+| Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`): What it trains | <span dir="rtl">إنه يسمع التعليمات ويعملها.</span> | Listening to an instruction and doing it. |
+| Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`): How to help | <span dir="rtl">خلّوه يسمع الجملة لآخرها، وعيدوها مرة لو محتاج.</span> | Let your child hear the whole sentence, and repeat it once if needed. |
+| Identifying environmental sounds / <span dir="rtl">التعرّف على أصوات البيئة</span> (`AUD.ENV`): What it trains | <span dir="rtl">معرفة أصوات كل يوم، زي العربية والعصفور.</span> | Knowing everyday sounds, like a car or a bird. |
+| Identifying environmental sounds / <span dir="rtl">التعرّف على أصوات البيئة</span> (`AUD.ENV`): How to help | <span dir="rtl">لما تسمعوا نفس الصوت في الشارع، فكّروه باللعبة.</span> | When you hear the same sound outside, remind your child of the game. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -4202,9 +4242,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-COG`, version 1 |
+| ID and version | `PG-COG`, version 2 |
 | Skill area | Cognitive skills / <span dir="rtl">المهارات المعرفية</span> (`COG`) |
-| Skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`)<br>Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`)<br>Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`)<br>Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`)<br>Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`)<br>Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`)<br>Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`)<br>Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`)<br>Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`)<br>Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -4217,6 +4257,22 @@ Notes:
 | Tip 1 | <span dir="rtl">اطلبوا من طفلك يجيب حاجتين تقولوا عليهم، وبعدها 3 حاجات.</span> | Ask your child to bring two things you name, then three. |
 | Tip 2 | <span dir="rtl">صنّفوا حاجات البيت مع بعض، زي المعلَق والشوك.</span> | Sort things at home together, like spoons and forks. |
 | Tip 3 | <span dir="rtl">اتكلموا عن خطوات حاجة يومية بالترتيب: الأول، بعدين، في الآخر.</span> | Talk about the steps of a daily task in order: first, then, last. |
+| Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`): What it trains | <span dir="rtl">إنه يفتكر حاجات شافها بعد ما تستخبى.</span> | Remembering things after they are hidden. |
+| Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`): How to help | <span dir="rtl">سمّوا كل صورة وهي باينة، واستنوا شوية قبل ما تساعدوا.</span> | Name each picture while it is showing, and wait a little before you help. |
+| Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`): What it trains | <span dir="rtl">إنه يلاقي القاعدة، زي مين المختلف أو إيه اللي ييجي بعده.</span> | Finding the rule, like which one is different or what comes next. |
+| Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`): How to help | <span dir="rtl">اسألوا: "إيه اللي زي بعضه هنا؟" وخلّوه يشاور قبل ما يختار.</span> | Ask "What is the same here?" and let your child point before choosing. |
+| Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`): What it trains | <span dir="rtl">إنه يدوّر على حل لما الطريق مش واضح.</span> | Looking for a way when it is not clear at first. |
+| Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`): How to help | <span dir="rtl">سيبوه يجرّب مرة واتنين، وبعدها ورّوه خطوة واحدة بس.</span> | Let your child try once or twice, then show only one step. |
+| Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`): What it trains | <span dir="rtl">إنه يحط الحاجات اللي من نوع واحد مع بعض.</span> | Putting things of the same kind together. |
+| Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`): How to help | <span dir="rtl">قولوا اسم المجموعة بصوت عالي: "دي فاكهة". وكرروا نفس الفكرة وإنتوا بترتّبوا البيت.</span> | Say the name of the group: "This is fruit". Do the same while you tidy up at home. |
+| Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`): What it trains | <span dir="rtl">إنه يعرف إيه الأول وإيه اللي بعده.</span> | Knowing what comes first and what comes next. |
+| Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`): How to help | <span dir="rtl">قولوا مع بعض: الأول، بعدين، في الآخر.</span> | Say it together: first, then, last. |
+| Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`): What it trains | <span dir="rtl">إنه يعرف إن الحاجة اللي بنعملها بيحصل بعدها حاجة.</span> | Seeing that what we do makes something happen. |
+| Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`): How to help | <span dir="rtl">اسألوا قبل اللمسة: "هيحصل إيه؟"</span> | Before the touch, ask "What will happen?" |
+| Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`): What it trains | <span dir="rtl">إنه يفكّر في الخطوات قبل ما يبدأ.</span> | Thinking about the steps before starting. |
+| Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`): How to help | <span dir="rtl">قبل ما يتحرك، مشّوا صباعكم على الطريق مع بعض من بعيد.</span> | Before moving, follow the way together with a finger in the air. |
+| Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`): What it trains | <span dir="rtl">إنه يعرف إيه يروح مع إيه، زي الفرشة والمعجون.</span> | Knowing which things go together, like a brush and toothpaste. |
+| Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`): How to help | <span dir="rtl">اسألوا: "بنستخدم ده مع إيه؟" وورّوه الحاجة الحقيقية في البيت.</span> | Ask "What do we use this with?" and show the real thing at home. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -4229,9 +4285,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-DLS`, version 1 |
+| ID and version | `PG-DLS`, version 2 |
 | Skill area | Daily living skills / <span dir="rtl">مهارات الحياة اليومية</span> (`DLS`) |
-| Skills | Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`)<br>Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`)<br>Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) |
+| Skills | Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`)<br>Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`)<br>Organizing belongings / <span dir="rtl">تنظيم الأغراض الشخصية</span> (`DLS.ORG`)<br>Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`)<br>Safety awareness / <span dir="rtl">الوعي بالسلامة</span> (`DLS.SAF`)<br>Independence / <span dir="rtl">الاستقلالية</span> (`DLS.IND`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -4244,6 +4300,18 @@ Notes:
 | Tip 1 | <span dir="rtl">اعملوا الروتين اليومي بنفس الترتيب كل يوم.</span> | Do daily routines in the same order each day. |
 | Tip 2 | <span dir="rtl">خلّوا طفلك يعمل خطوة زيادة لوحده كل أسبوع.</span> | Let your child do one more step alone each week. |
 | Tip 3 | <span dir="rtl">شجّعوا المجهود، مش النتيجة بس.</span> | Praise the effort, not only the result. |
+| Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`): What it trains | <span dir="rtl">معرفة خطوات النضافة، زي غسل الإيدين.</span> | Knowing the steps of keeping clean, like washing hands. |
+| Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`): How to help | <span dir="rtl">بعد اللعبة، اعملوا نفس الخطوات مع بعض في الحمام.</span> | After the game, do the same steps together in the bathroom. |
+| Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`): What it trains | <span dir="rtl">معرفة نلبس إيه وبأنهي ترتيب.</span> | Knowing what to wear and in which order. |
+| Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`): How to help | <span dir="rtl">سيبوه يلبس حتة واحدة لوحده الصبح.</span> | Let your child put on one piece alone in the morning. |
+| Organizing belongings / <span dir="rtl">تنظيم الأغراض الشخصية</span> (`DLS.ORG`): What it trains | <span dir="rtl">إنه يحط كل حاجة في مكانها.</span> | Putting each thing in its place. |
+| Organizing belongings / <span dir="rtl">تنظيم الأغراض الشخصية</span> (`DLS.ORG`): How to help | <span dir="rtl">خلّوا لكل نوع لعب صندوق عليه صورة.</span> | Give each kind of toy a box with a picture on it. |
+| Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`): What it trains | <span dir="rtl">معرفة ترتيب اليوم.</span> | Knowing the order of the day. |
+| Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`): How to help | <span dir="rtl">قولوا اللي جاي: "هناكل، وبعدين نغسل إيدينا".</span> | Say what comes next: "We eat, then we wash our hands". |
+| Safety awareness / <span dir="rtl">الوعي بالسلامة</span> (`DLS.SAF`): What it trains | <span dir="rtl">معرفة الحاجات الخطر ونعمل إيه.</span> | Knowing what is dangerous and what to do. |
+| Safety awareness / <span dir="rtl">الوعي بالسلامة</span> (`DLS.SAF`): How to help | <span dir="rtl">ورّوه الحاجة الحقيقية وإنتوا معاه، وقولوا: "دي سخنة، ما نلمسهاش".</span> | Show the real thing while you are there and say "This is hot, we do not touch it". |
+| Independence / <span dir="rtl">الاستقلالية</span> (`DLS.IND`): What it trains | <span dir="rtl">إنه يعمل حاجات كل يوم بمساعدة أقل.</span> | Doing everyday things with less help. |
+| Independence / <span dir="rtl">الاستقلالية</span> (`DLS.IND`): How to help | <span dir="rtl">استنوا قبل ما تساعدوا، وساعدوا في الخطوة الصعبة بس.</span> | Wait before you help, and help only with the hard step. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -4256,9 +4324,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-LNG`, version 1 |
+| ID and version | `PG-LNG`, version 2 |
 | Skill area | Speech and language / <span dir="rtl">الكلام واللغة</span> (`LNG`) |
-| Skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`)<br>Naming objects / <span dir="rtl">تسمية الأشياء</span> (`LNG.NAM`)<br>Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`) |
+| Skills | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`)<br>Expressive language / <span dir="rtl">اللغة التعبيرية</span> (`LNG.EXP`)<br>Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`)<br>Naming objects / <span dir="rtl">تسمية الأشياء</span> (`LNG.NAM`)<br>Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`)<br>Understanding questions / <span dir="rtl">فهم الأسئلة</span> (`LNG.QST`)<br>Following instructions / <span dir="rtl">اتباع التعليمات</span> (`LNG.INS`)<br>Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`)<br>Describing pictures / <span dir="rtl">وصف الصور</span> (`LNG.DES`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -4271,6 +4339,24 @@ Notes:
 | Tip 1 | <span dir="rtl">سمّوا الحاجة اللي طفلك باصص عليها أو بيعملها.</span> | Name what your child is looking at or doing. |
 | Tip 2 | <span dir="rtl">استنوا شوية بعد ما تتكلموا عشان طفلك ياخد وقته ويرد.</span> | Wait a little after you speak so your child has time to answer. |
 | Tip 3 | <span dir="rtl">اقروا كتاب صور مع بعض وشاوروا على الصور.</span> | Read a picture book together and point to the pictures. |
+| Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`): What it trains | <span dir="rtl">فهم الكلام والجمل.</span> | Understanding words and sentences. |
+| Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`): How to help | <span dir="rtl">اتكلموا بجُمل قصيرة، وشاوروا وإنتوا بتتكلموا.</span> | Speak in short sentences and point while you speak. |
+| Expressive language / <span dir="rtl">اللغة التعبيرية</span> (`LNG.EXP`): What it trains | <span dir="rtl">إنه يعبّر عن اللي عايز يقوله.</span> | Showing or saying what one wants. |
+| Expressive language / <span dir="rtl">اللغة التعبيرية</span> (`LNG.EXP`): How to help | <span dir="rtl">ادّوه وقت يتكلم، واقبلوا الكلمة أو الإشارة.</span> | Give your child time, and accept a word or a sign. |
+| Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`): What it trains | <span dir="rtl">معرفة كلمات جديدة.</span> | Learning new words. |
+| Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`): How to help | <span dir="rtl">استخدموا الكلمة الجديدة في البيت أكتر من مرة في اليوم.</span> | Use the new word at home several times that day. |
+| Naming objects / <span dir="rtl">تسمية الأشياء</span> (`LNG.NAM`): What it trains | <span dir="rtl">معرفة أسماء الحاجات.</span> | Knowing the names of things. |
+| Naming objects / <span dir="rtl">تسمية الأشياء</span> (`LNG.NAM`): How to help | <span dir="rtl">قولوا الاسم مع بعض، وبعدها ورّوه نفس الحاجة في البيت.</span> | Say the name together, then show the same thing at home. |
+| Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`): What it trains | <span dir="rtl">إنه يركّب جملة من كلمات وصور.</span> | Putting words and pictures together into a sentence. |
+| Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`): How to help | <span dir="rtl">اقروا الجملة بصوت عالي بعد ما تخلص، وشاوروا على كل صورة.</span> | Read the finished sentence aloud and point to each picture. |
+| Understanding questions / <span dir="rtl">فهم الأسئلة</span> (`LNG.QST`): What it trains | <span dir="rtl">فهم الأسئلة، زي مين وفين.</span> | Understanding questions, like who and where. |
+| Understanding questions / <span dir="rtl">فهم الأسئلة</span> (`LNG.QST`): How to help | <span dir="rtl">اسألوا سؤال واحد كل مرة، واستنوا الإجابة.</span> | Ask one question at a time and wait for the answer. |
+| Following instructions / <span dir="rtl">اتباع التعليمات</span> (`LNG.INS`): What it trains | <span dir="rtl">إنه يفهم المطلوب ويعمله.</span> | Understanding what is asked and doing it. |
+| Following instructions / <span dir="rtl">اتباع التعليمات</span> (`LNG.INS`): How to help | <span dir="rtl">قولوا الطلب بكلمات قليلة، خطوة خطوة.</span> | Say it in few words, one step at a time. |
+| Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`): What it trains | <span dir="rtl">فهم الحدوتة: مين، وعمل إيه.</span> | Understanding a story: who, and what they did. |
+| Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`): How to help | <span dir="rtl">وقّفوا بعد كل صفحة واسألوا: "إيه اللي حصل؟"</span> | Pause after each page and ask "What happened?" |
+| Describing pictures / <span dir="rtl">وصف الصور</span> (`LNG.DES`): What it trains | <span dir="rtl">إنه يحكي إيه اللي في الصورة.</span> | Telling what is in a picture. |
+| Describing pictures / <span dir="rtl">وصف الصور</span> (`LNG.DES`): How to help | <span dir="rtl">ابدأوا إنتوا بجملة قصيرة، وخلّوه يزوّد كلمة.</span> | Start with a short sentence yourself and let your child add a word. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -4283,9 +4369,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-MOT`, version 1 |
+| ID and version | `PG-MOT`, version 2 |
 | Skill area | Motor skills / <span dir="rtl">المهارات الحركية</span> (`MOT`) |
-| Skills | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`)<br>Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`) |
+| Skills | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`)<br>Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`)<br>Finger control / <span dir="rtl">التحكم في الأصابع</span> (`MOT.FNG`)<br>Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`)<br>Dragging and dropping / <span dir="rtl">السحب والإفلات</span> (`MOT.DND`)<br>Motor planning / <span dir="rtl">التخطيط الحركي</span> (`MOT.PLN`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -4298,6 +4384,18 @@ Notes:
 | Tip 1 | <span dir="rtl">ادّوا مهام صغيرة بالإيد، زي فتح الغطا أو تقطيع الورق.</span> | Give small tasks with the hands, like opening lids or tearing paper. |
 | Tip 2 | <span dir="rtl">خلّوا طفلك يساعد في المطبخ، زي غسل الخضار.</span> | Let your child help in the kitchen, for example washing vegetables. |
 | Tip 3 | <span dir="rtl">العبوا بالعجين أو الألوان أو المكعبات.</span> | Play with dough, crayons or building blocks. |
+| Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`): What it trains | <span dir="rtl">حركة الإيد والصوابع.</span> | Moving the hand and the fingers. |
+| Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`): How to help | <span dir="rtl">سيبوه يستخدم صباعه بنفسه، وجربوا كمان اللعب بالصلصال.</span> | Let your child use a finger alone, and play with dough too. |
+| Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`): What it trains | <span dir="rtl">إنه يحرّك إيده وهو باصص لها.</span> | Moving the hand while looking at it. |
+| Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`): How to help | <span dir="rtl">شجّعوه يبص على صباعه وهو ماشي، بالراحة.</span> | Encourage your child to watch the moving finger, slowly. |
+| Finger control / <span dir="rtl">التحكم في الأصابع</span> (`MOT.FNG`): What it trains | <span dir="rtl">إنه يلمس بصباع واحد في المكان اللي هو عايزه.</span> | Touching the right place with one finger. |
+| Finger control / <span dir="rtl">التحكم في الأصابع</span> (`MOT.FNG`): How to help | <span dir="rtl">ورّوه صباع واحد بس، والباقي مقفول.</span> | Show one finger with the others closed. |
+| Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`): What it trains | <span dir="rtl">إنه يمشي على خط بصباعه.</span> | Following a line with a finger. |
+| Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`): How to help | <span dir="rtl">حطوا إيدكم فوق إيده في أول خط، وبعدها سيبوه لوحده.</span> | Put your hand over your child's hand for the first line, then let go. |
+| Dragging and dropping / <span dir="rtl">السحب والإفلات</span> (`MOT.DND`): What it trains | <span dir="rtl">إنه يمسك الحاجة ويوصّلها لمكانها.</span> | Holding a thing and bringing it to its place. |
+| Dragging and dropping / <span dir="rtl">السحب والإفلات</span> (`MOT.DND`): How to help | <span dir="rtl">قولوا: "امسك… حرّك… سيب".</span> | Say "hold… move… let go". |
+| Motor planning / <span dir="rtl">التخطيط الحركي</span> (`MOT.PLN`): What it trains | <span dir="rtl">إنه يعمل كذا حركة ورا بعض بالترتيب.</span> | Doing several movements one after the other. |
+| Motor planning / <span dir="rtl">التخطيط الحركي</span> (`MOT.PLN`): How to help | <span dir="rtl">ورّوه الحركة مرة بالراحة قبل ما يبدأ.</span> | Show the movement once, slowly, before your child starts. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -4310,9 +4408,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-SOC`, version 1 |
+| ID and version | `PG-SOC`, version 2 |
 | Skill area | Social and emotional skills / <span dir="rtl">المهارات الاجتماعية والانفعالية</span> (`SOC`) |
-| Skills | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`)<br>Turn-taking / <span dir="rtl">تبادل الأدوار</span> (`SOC.TRN`)<br>Emotional regulation / <span dir="rtl">تنظيم الانفعالات</span> (`SOC.REG`) |
+| Skills | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`)<br>Understanding social situations / <span dir="rtl">فهم المواقف الاجتماعية</span> (`SOC.SIT`)<br>Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`)<br>Turn-taking / <span dir="rtl">تبادل الأدوار</span> (`SOC.TRN`)<br>Communication / <span dir="rtl">التواصل</span> (`SOC.COM`)<br>Emotional regulation / <span dir="rtl">تنظيم الانفعالات</span> (`SOC.REG`)<br>Daily life scenarios / <span dir="rtl">مواقف الحياة اليومية</span> (`SOC.DLY`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -4325,6 +4423,20 @@ Notes:
 | Tip 1 | <span dir="rtl">سمّوا المشاعر خلال اليوم: شكلك مبسوط، شكلك تعبان.</span> | Name feelings during the day: you look happy, you look tired. |
 | Tip 2 | <span dir="rtl">العبوا ألعاب قصيرة فيها كل واحد ياخد دوره.</span> | Play short games where you take turns. |
 | Tip 3 | <span dir="rtl">لما طفلك يتضايق، اقعدوا قريب وهاديين، واتكلموا بعدين.</span> | When your child is upset, stay close and calm, and talk later. |
+| Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`): What it trains | <span dir="rtl">معرفة المشاعر من الوش.</span> | Knowing feelings from a face. |
+| Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`): How to help | <span dir="rtl">قلّدوا الوش مع بعض في المراية وسمّوه.</span> | Make the same face together in the mirror and name it. |
+| Understanding social situations / <span dir="rtl">فهم المواقف الاجتماعية</span> (`SOC.SIT`): What it trains | <span dir="rtl">فهم اللي بيحصل بين الناس.</span> | Understanding what happens between people. |
+| Understanding social situations / <span dir="rtl">فهم المواقف الاجتماعية</span> (`SOC.SIT`): How to help | <span dir="rtl">اسألوا: "هو حاسس بإيه؟ وليه؟"</span> | Ask "How does this person feel? Why?" |
+| Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`): What it trains | <span dir="rtl">إنه يختار تصرف مناسب في الموقف.</span> | Choosing a fitting thing to do or say. |
+| Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`): How to help | <span dir="rtl">اتكلموا عن موقف زيه حصل معاكم في البيت.</span> | Talk about something similar that happened at home. |
+| Turn-taking / <span dir="rtl">تبادل الأدوار</span> (`SOC.TRN`): What it trains | <span dir="rtl">إنه يستنى دوره وياخد دوره.</span> | Waiting for a turn and taking a turn. |
+| Turn-taking / <span dir="rtl">تبادل الأدوار</span> (`SOC.TRN`): How to help | <span dir="rtl">العبوا مع بعض، وقولوا "دوري" و"دورك".</span> | Play together and say "my turn" and "your turn". |
+| Communication / <span dir="rtl">التواصل</span> (`SOC.COM`): What it trains | <span dir="rtl">إنه يوصّل للناس اللي محتاجه.</span> | Letting people know what is needed. |
+| Communication / <span dir="rtl">التواصل</span> (`SOC.COM`): How to help | <span dir="rtl">لما يطلب بأي طريقة، ردّوا عليه وقولوا الكلمة.</span> | When your child asks in any way, answer and say the word. |
+| Emotional regulation / <span dir="rtl">تنظيم الانفعالات</span> (`SOC.REG`): What it trains | <span dir="rtl">معرفة طريقة نهدى بيها.</span> | Knowing a way to calm down. |
+| Emotional regulation / <span dir="rtl">تنظيم الانفعالات</span> (`SOC.REG`): How to help | <span dir="rtl">جربوا نفس الطريقة مع بعض وهو هادي.</span> | Try the same way together at a calm moment. |
+| Daily life scenarios / <span dir="rtl">مواقف الحياة اليومية</span> (`SOC.DLY`): What it trains | <span dir="rtl">معرفة نتصرف إزاي في مواقف كل يوم.</span> | Knowing what to do in everyday situations. |
+| Daily life scenarios / <span dir="rtl">مواقف الحياة اليومية</span> (`SOC.DLY`): How to help | <span dir="rtl">فكّروه باللعبة قبل الموقف الحقيقي، زي زيارة أو سوبرماركت.</span> | Remind your child of the game before the real thing, like a visit or shopping. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -4337,9 +4449,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-VIS`, version 1 |
+| ID and version | `PG-VIS`, version 2 |
 | Skill area | Visual perception / <span dir="rtl">الإدراك البصري</span> (`VIS`) |
-| Skills | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`)<br>Shape recognition / <span dir="rtl">التعرّف على الأشكال</span> (`VIS.SHP`)<br>Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
+| Skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Shape recognition / <span dir="rtl">التعرّف على الأشكال</span> (`VIS.SHP`)<br>Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`)<br>Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Figure-ground perception / <span dir="rtl">إدراك الشكل والخلفية</span> (`VIS.FGR`)<br>Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`)<br>Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`)<br>Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -4352,6 +4464,22 @@ Notes:
 | Tip 1 | <span dir="rtl">دوروا مع بعض على لون واحد وإنتوا ماشيين.</span> | Look for one colour together on a walk. |
 | Tip 2 | <span dir="rtl">اسألوا إيه المختلف بين حاجتين.</span> | Ask which of two things is different. |
 | Tip 3 | <span dir="rtl">سمّوا أشكال الحاجات في البيت: طبق مدور، علبة مربعة.</span> | Name the shapes of things at home: round plate, square box. |
+| Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`): What it trains | <span dir="rtl">إنه يلاحظ الشبه والفرق بين الصور.</span> | Noticing what is the same and what is different. |
+| Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`): How to help | <span dir="rtl">اسألوا: "إيه المختلف؟" واستنوا يشاور.</span> | Ask "What is different?" and wait for your child to point. |
+| Shape recognition / <span dir="rtl">التعرّف على الأشكال</span> (`VIS.SHP`): What it trains | <span dir="rtl">معرفة الأشكال، زي الدايرة والمربع.</span> | Knowing shapes, like a circle and a square. |
+| Shape recognition / <span dir="rtl">التعرّف على الأشكال</span> (`VIS.SHP`): How to help | <span dir="rtl">دوّروا في البيت على حاجة بنفس الشكل بعد اللعبة.</span> | After the game, look for something of the same shape at home. |
+| Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`): What it trains | <span dir="rtl">معرفة الألوان.</span> | Knowing colours. |
+| Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`): How to help | <span dir="rtl">قولوا اسم اللون كل مرة، زي "تفاحة حمرا".</span> | Say the colour each time, like "a red apple". |
+| Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`): What it trains | <span dir="rtl">إنه يفتكر الصور اللي شافها.</span> | Remembering pictures that were seen. |
+| Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`): How to help | <span dir="rtl">سمّوا الصور بالترتيب مع بعض قبل ما تختفي.</span> | Name the pictures in order together before they go away. |
+| Figure-ground perception / <span dir="rtl">إدراك الشكل والخلفية</span> (`VIS.FGR`): What it trains | <span dir="rtl">إنه يشوف الحاجة وسط زحمة صور.</span> | Seeing one thing in a busy picture. |
+| Figure-ground perception / <span dir="rtl">إدراك الشكل والخلفية</span> (`VIS.FGR`): How to help | <span dir="rtl">غطّوا جزء من الشاشة بإيديكم عشان يدوّر في جزء واحد.</span> | Cover part of the screen with your hand so that your child searches one part. |
+| Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`): What it trains | <span dir="rtl">معرفة الأماكن: فوق، تحت، جنب.</span> | Knowing places: on, under, next to. |
+| Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`): How to help | <span dir="rtl">استخدموا نفس الكلمات في البيت: "الكورة تحت الكرسي".</span> | Use the same words at home: "The ball is under the chair". |
+| Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`): What it trains | <span dir="rtl">إنه يعرف الصورة حتى لو ناقصة حتة.</span> | Knowing a picture even when a part is missing. |
+| Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`): How to help | <span dir="rtl">اسألوا: "إيه اللي ناقص؟" قبل ما يختار.</span> | Ask "What is missing?" before your child chooses. |
+| Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`): What it trains | <span dir="rtl">إنه يلاقي الاتنين اللي زي بعض.</span> | Finding two that are the same. |
+| Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`): How to help | <span dir="rtl">حطوا صباعكم على الصورة الأولى وقولوا: "فين اللي زيها؟"</span> | Put a finger on the first picture and say "Where is the same one?" |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:

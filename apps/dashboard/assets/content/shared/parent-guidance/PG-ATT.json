@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "guideId": "PG-ATT",
-  "version": 1,
+  "version": 2,
   "locales": [
     "ar",
     "en"
@@ -9,8 +9,12 @@
   "domain": "ATT",
   "skills": [
     "ATT.VIS",
+    "ATT.AUD",
     "ATT.SEL",
-    "ATT.SUS"
+    "ATT.SUS",
+    "ATT.SHF",
+    "ATT.INH",
+    "ATT.VSR"
   ],
   "review": {
     "status": "draft",

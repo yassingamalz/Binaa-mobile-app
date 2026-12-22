@@ -1,16 +1,22 @@
 {
   "schemaVersion": 1,
   "guideId": "PG-LNG",
-  "version": 1,
+  "version": 2,
   "locales": [
     "ar",
     "en"
   ],
   "domain": "LNG",
   "skills": [
+    "LNG.REC",
+    "LNG.EXP",
     "LNG.VOC",
     "LNG.NAM",
-    "LNG.REC"
+    "LNG.SEN",
+    "LNG.QST",
+    "LNG.INS",
+    "LNG.STO",
+    "LNG.DES"
   ],
   "review": {
     "status": "draft",
