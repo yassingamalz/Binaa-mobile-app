@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:binaa_design_system/binaa_design_system.dart';
@@ -212,17 +213,15 @@ class MazeGame extends FlameGame {
   @override
   Future<void> onLoad() async {
     await add(_MazeSurface(this));
+    unawaited(mounted.then((_) => _firstFrame()));
   }
 
-  /// A paused game is never updated, and Flame only puts an added
-  /// component in the tree on an update: without this one the board stays
-  /// empty and takes no touch until something rebuilds the play area.
-  @override
-  void onMount() {
-    super.onMount();
-    update(0);
-  }
+  /// Puts the board in the tree before the first paint. Flame does that on
+  /// an update, and a paused game never gets one: without this the board
+  /// stays empty and takes no touch until something rebuilds the play area.
+  void _firstFrame() => isAttached ? redraw() : update(0);
 
+  /// Draws one new frame.
   void redraw() => stepEngine();
 }
 

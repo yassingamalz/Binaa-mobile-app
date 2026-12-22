@@ -187,8 +187,8 @@ void main() {
     Offset at(Offset u) =>
         board.topLeft + Offset(u.dx * board.width, u.dy * board.height);
     final finger = await tester.startGesture(at(points.first));
-    for (final p in points) {
-      await finger.moveTo(at(p));
+    for (var i = 1; i <= 60; i++) {
+      await finger.moveTo(at(Offset.lerp(points.first, points.last, i / 60)!));
       await tester.pump(const Duration(milliseconds: 16));
     }
     await finger.up();
