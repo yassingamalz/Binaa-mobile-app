@@ -310,31 +310,35 @@ class _PlayerState extends ConsumerState<_Player> {
     return audio == null ? null : '$contentAssetRoot$audio';
   }
 
-  /// Asset of the current trial's own sound (e.g. the spoken word of
-  /// ENG.SOUND_PICTURE, BK-056), if the engine has one.
-  String? get _promptAsset {
-    if (_runner.isOver) return null;
+  Addressee get _addressee =>
+      _gender == ChildGender.girl ? Addressee.girl : Addressee.boy;
+
+  /// Assets of the current trial's own sounds: the item's word
+  /// (ENG.SOUND_PICTURE, BK-056) or the recorded words of its question
+  /// (U01). Words that are not recorded yet are left out.
+  List<String> get _promptAssets {
+    if (_runner.isOver) return const [];
     final a = widget.activity;
-    final path = a.preset.promptAudio(_runner.trial, a.content, _locale);
-    return path == null ? null : '$contentAssetRoot$path';
+    final trial = _runner.trial;
+    return [
+      for (final path in [
+        ?a.preset.promptAudio(trial, a.content, _locale),
+        for (final word in a.preset.promptWords(trial))
+          ?a.voiceOf(word, _locale, _addressee),
+      ])
+        '$contentAssetRoot$path',
+    ];
   }
 
-  /// The instruction, then the trial's sound (first trial, hint level 1
+  /// The instruction, then the trial's sounds (first trial, hint level 1
   /// and the replay button of the prompt).
-  void _playInstruction() {
-    final instruction = _instructionAsset;
-    final prompt = _promptAsset;
-    if (prompt == null) {
-      if (instruction != null) _voices.playAsset(instruction);
-      return;
-    }
-    _voices.playAssets([?instruction, prompt]);
-  }
+  void _playInstruction() => _playAll([?_instructionAsset, ..._promptAssets]);
 
-  /// Only the trial's sound (a new trial, the "listen" button).
-  void _playPrompt() {
-    final prompt = _promptAsset;
-    if (prompt != null) _voices.playAsset(prompt);
+  /// Only the trial's sounds (a new trial, the "listen" button).
+  void _playPrompt() => _playAll(_promptAssets);
+
+  void _playAll(List<String> assets) {
+    if (assets.isNotEmpty) _voices.playAssets(assets);
   }
 
   void _onRunner() {
@@ -479,15 +483,13 @@ class _PlayerState extends ConsumerState<_Player> {
     final textTheme = Theme.of(context).textTheme;
     final a = widget.activity;
     final strings = a.stringsFor(_locale);
-    final addressee = _gender == ChildGender.girl
-        ? Addressee.girl
-        : Addressee.boy;
+    final addressee = _addressee;
     final instruction =
         a.config.instructions[_locale]?.textKey ?? 'instruction';
     final phase = _runner.phase;
     final open = phase == RunnerPhase.play || phase == RunnerPhase.modelling;
     final soundOn = ref.watch(appPreferencesProvider).soundOn;
-    final hasPrompt = _promptAsset != null;
+    final hasPrompt = _promptAssets.isNotEmpty;
     final cheering = phase == RunnerPhase.feedbackCorrect;
     final boldStyle = textTheme.titleLarge!.copyWith(
       fontWeight: BinaaFonts.extraBold,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-CAUSE_EFFECT-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.CAUSE_EFFECT",
   "locales": [
     "ar",
@@ -20,6 +20,36 @@
     },
     "en": {
       "text": "instruction"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "cause_bed": {
+        "audio": "ar/audio/words/cause_bed.mp3"
+      },
+      "cause_strawberry": {
+        "audio": "ar/audio/words/cause_strawberry.mp3"
+      },
+      "cause_dog": {
+        "audio": "ar/audio/words/cause_dog.mp3"
+      },
+      "cause_airplane": {
+        "audio": "ar/audio/words/cause_airplane.mp3"
+      }
+    },
+    "en": {
+      "cause_bed": {
+        "audio": "en/audio/words/cause_bed.mp3"
+      },
+      "cause_strawberry": {
+        "audio": "en/audio/words/cause_strawberry.mp3"
+      },
+      "cause_dog": {
+        "audio": "en/audio/words/cause_dog.mp3"
+      },
+      "cause_airplane": {
+        "audio": "en/audio/words/cause_airplane.mp3"
+      }
     }
   },
   "questionCount": 4,

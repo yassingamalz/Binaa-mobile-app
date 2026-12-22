@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-SOCIAL_CHOICE-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.SOCIAL_CHOICE",
   "locales": [
     "ar",
@@ -22,6 +22,87 @@
     },
     "en": {
       "text": "instruction"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "social_sad_prompt": {
+        "audio": "ar/audio/words/social_sad_prompt.mp3",
+        "audioGirl": "ar/audio/words/social_sad_prompt_girl.mp3"
+      },
+      "social_sad_ask": {
+        "audio": "ar/audio/words/social_sad_ask.mp3"
+      },
+      "social_sad_laugh": {
+        "audio": "ar/audio/words/social_sad_laugh.mp3"
+      },
+      "social_sad_leave": {
+        "audio": "ar/audio/words/social_sad_leave.mp3"
+      },
+      "social_scared_prompt": {
+        "audio": "ar/audio/words/social_scared_prompt.mp3",
+        "audioGirl": "ar/audio/words/social_scared_prompt_girl.mp3"
+      },
+      "social_scared_stay": {
+        "audio": "ar/audio/words/social_scared_stay.mp3"
+      },
+      "social_scared_tease": {
+        "audio": "ar/audio/words/social_scared_tease.mp3"
+      },
+      "social_scared_dark": {
+        "audio": "ar/audio/words/social_scared_dark.mp3"
+      },
+      "social_drawing_prompt": {
+        "audio": "ar/audio/words/social_drawing_prompt.mp3",
+        "audioGirl": "ar/audio/words/social_drawing_prompt_girl.mp3"
+      },
+      "social_drawing_nice": {
+        "audio": "ar/audio/words/social_drawing_nice.mp3"
+      },
+      "social_drawing_ugly": {
+        "audio": "ar/audio/words/social_drawing_ugly.mp3"
+      },
+      "social_drawing_ignore": {
+        "audio": "ar/audio/words/social_drawing_ignore.mp3"
+      }
+    },
+    "en": {
+      "social_sad_prompt": {
+        "audio": "en/audio/words/social_sad_prompt.mp3"
+      },
+      "social_sad_ask": {
+        "audio": "en/audio/words/social_sad_ask.mp3"
+      },
+      "social_sad_laugh": {
+        "audio": "en/audio/words/social_sad_laugh.mp3"
+      },
+      "social_sad_leave": {
+        "audio": "en/audio/words/social_sad_leave.mp3"
+      },
+      "social_scared_prompt": {
+        "audio": "en/audio/words/social_scared_prompt.mp3"
+      },
+      "social_scared_stay": {
+        "audio": "en/audio/words/social_scared_stay.mp3"
+      },
+      "social_scared_tease": {
+        "audio": "en/audio/words/social_scared_tease.mp3"
+      },
+      "social_scared_dark": {
+        "audio": "en/audio/words/social_scared_dark.mp3"
+      },
+      "social_drawing_prompt": {
+        "audio": "en/audio/words/social_drawing_prompt.mp3"
+      },
+      "social_drawing_nice": {
+        "audio": "en/audio/words/social_drawing_nice.mp3"
+      },
+      "social_drawing_ugly": {
+        "audio": "en/audio/words/social_drawing_ugly.mp3"
+      },
+      "social_drawing_ignore": {
+        "audio": "en/audio/words/social_drawing_ignore.mp3"
+      }
     }
   },
   "questionCount": 3,

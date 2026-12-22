@@ -245,12 +245,14 @@ int _demoTodayCount(Ref ref) =>
 
 /// Today's assigned activities (FR-CM-02): due today on the device's local
 /// date, playable in this context (home or center), in the specialist's
-/// order; activities this app version cannot play are left out. The
-/// demo child gets the first demo activities.
+/// order; activities this app version cannot play, or that need an adult
+/// reader ([offeredHereProvider]), are left out. The demo child gets the
+/// first demo activities.
 final todayActivitiesProvider = FutureProvider<List<TodayItem>>((ref) async {
   final plan = await ref.watch(childPlanProvider.future);
   final now = ref.watch(clockProvider)().toLocal();
   final context = ref.watch(playContextProvider);
+  final offered = ref.watch(offeredHereProvider);
   final demo = !isAccountChild(ref.watch(currentChildProvider).childRef);
   final due = [
     for (final a in plan.assignments)
@@ -262,20 +264,20 @@ final todayActivitiesProvider = FutureProvider<List<TodayItem>>((ref) async {
     for (final a in due)
       if (seen.add(a.activityId)) a,
   ];
-  final list = demo ? picked.take(_demoTodayCount(ref)).toList() : picked;
   final loaded = await Future.wait([
-    for (final a in list) firstActivityResult(ref, a.activityId),
+    for (final a in picked) firstActivityResult(ref, a.activityId),
   ]);
-  return [
+  final items = [
     for (final (i, activity) in loaded.indexed)
-      if (activity != null)
+      if (activity != null && offered(activity))
         TodayItem(
           activity: activity,
-          assignmentId: list[i].assignmentId.isEmpty
+          assignmentId: picked[i].assignmentId.isEmpty
               ? null
-              : list[i].assignmentId,
+              : picked[i].assignmentId,
         ),
   ];
+  return demo ? items.take(_demoTodayCount(ref)).toList() : items;
 });
 
 /// Progress of the current child, on the device (BK-067).

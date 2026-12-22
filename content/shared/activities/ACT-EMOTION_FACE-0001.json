@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-EMOTION_FACE-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.EMOTION_FACES",
   "locales": [
     "ar",
@@ -22,6 +22,54 @@
     },
     "en": {
       "text": "instruction"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "emotion_happy": {
+        "audio": "ar/audio/words/emotion_happy.mp3",
+        "audioGirl": "ar/audio/words/emotion_happy_girl.mp3"
+      },
+      "emotion_sad": {
+        "audio": "ar/audio/words/emotion_sad.mp3",
+        "audioGirl": "ar/audio/words/emotion_sad_girl.mp3"
+      },
+      "emotion_angry": {
+        "audio": "ar/audio/words/emotion_angry.mp3",
+        "audioGirl": "ar/audio/words/emotion_angry_girl.mp3"
+      },
+      "emotion_scared": {
+        "audio": "ar/audio/words/emotion_scared.mp3",
+        "audioGirl": "ar/audio/words/emotion_scared_girl.mp3"
+      },
+      "emotion_surprised": {
+        "audio": "ar/audio/words/emotion_surprised.mp3",
+        "audioGirl": "ar/audio/words/emotion_surprised_girl.mp3"
+      },
+      "emotion_calm": {
+        "audio": "ar/audio/words/emotion_calm.mp3",
+        "audioGirl": "ar/audio/words/emotion_calm_girl.mp3"
+      }
+    },
+    "en": {
+      "emotion_happy": {
+        "audio": "en/audio/words/emotion_happy.mp3"
+      },
+      "emotion_sad": {
+        "audio": "en/audio/words/emotion_sad.mp3"
+      },
+      "emotion_angry": {
+        "audio": "en/audio/words/emotion_angry.mp3"
+      },
+      "emotion_scared": {
+        "audio": "en/audio/words/emotion_scared.mp3"
+      },
+      "emotion_surprised": {
+        "audio": "en/audio/words/emotion_surprised.mp3"
+      },
+      "emotion_calm": {
+        "audio": "en/audio/words/emotion_calm.mp3"
+      }
     }
   },
   "questionCount": 6,

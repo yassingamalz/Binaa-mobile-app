@@ -4,6 +4,7 @@ library;
 
 import 'package:binaa_core_models/binaa_core_models.dart';
 
+import 'content_set.dart' show Addressee;
 import 'json_reader.dart';
 
 /// Highest activity `schemaVersion` this framework reads.
@@ -29,6 +30,24 @@ class Instruction {
     audio: r.optString('audio'),
     audioGirl: r.optString('audioGirl'),
   );
+}
+
+/// The recording of one spoken word or question of an activity (U01),
+/// relative to the content bundle.
+class VoiceClip {
+  const VoiceClip({required this.audio, this.audioGirl});
+
+  final String audio;
+
+  /// The feminine form (Arabic, D70); null when the words do not change.
+  final String? audioGirl;
+
+  /// The file for [addressee].
+  String fileFor(Addressee addressee) =>
+      addressee == Addressee.girl ? audioGirl ?? audio : audio;
+
+  factory VoiceClip.fromJson(JsonFields r) =>
+      VoiceClip(audio: r.string('audio'), audioGirl: r.optString('audioGirl'));
 }
 
 /// How the hint ladder works for this activity (§2.7). The levels and the
@@ -113,6 +132,7 @@ class ActivityConfig {
     required this.contentRef,
     required this.reviewStatus,
     this.difficulty,
+    this.promptAudio = const {},
   });
 
   final int schemaVersion;
@@ -125,6 +145,11 @@ class ActivityConfig {
 
   /// Instruction per locale (one entry for each of [locales]).
   final Map<ContentLocale, Instruction> instructions;
+
+  /// Recordings of the words and questions the trials ask with (U01), per
+  /// locale and content-string key. A file may still be missing: the
+  /// validator lists it and the app then asks for an adult reader.
+  final Map<ContentLocale, Map<String, VoiceClip>> promptAudio;
 
   /// Trials per activity.
   final int questionCount;
@@ -172,6 +197,16 @@ class ActivityConfig {
       for (final l in locales)
         l: Instruction.fromJson(instructionFields.object(l.wire)),
     };
+    final promptFields = r.optObject('promptAudio');
+    final promptAudio = <ContentLocale, Map<String, VoiceClip>>{};
+    for (final l in locales) {
+      final clips = promptFields?.optObject(l.wire);
+      if (clips == null) continue;
+      promptAudio[l] = Map.unmodifiable({
+        for (final key in clips.raw.keys)
+          key: VoiceClip.fromJson(clips.object(key)),
+      });
+    }
     final review = r.optObject('review');
     return ActivityConfig(
       schemaVersion: schemaVersion,
@@ -195,6 +230,7 @@ class ActivityConfig {
           ? ReviewStatus.draft
           : review.field('status', ReviewStatus.fromWire),
       difficulty: r.optString('difficulty'),
+      promptAudio: Map.unmodifiable(promptAudio),
     );
   }
 

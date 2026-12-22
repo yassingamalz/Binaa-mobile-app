@@ -332,6 +332,7 @@ ENGINES: dict[str, Engine] = {
         frozenset({"SOC.RSP", "SOC.SIT", "SOC.DLY"}),
         _social_choice,
         derived_text_keys=_social_text_keys,
+        speaks_texts=True,
         item_refs=_social_item_refs,
     ),
     "ENG.OBJECT_FUNCTION": Engine(
@@ -339,12 +340,14 @@ ENGINES: dict[str, Engine] = {
         frozenset({"COG.REL", "LNG.VOC"}),
         _object_function,
         derived_text_keys=_object_function_keys,
+        speaks_texts=True,
     ),
     "ENG.COLORS_SHAPES": Engine(
         CHOICE + "colors_shapes.dart",
         frozenset({"VIS.COL", "VIS.SHP"}),
         _colors_shapes,
         derived_text_keys=_colors_shapes_keys,
+        speaks_texts=True,
     ),
     "ENG.COUNTING": Engine(CHOICE + "counting.dart", frozenset({"ACA.CNT", "ACA.NUM"}), _counting),
     "ENG.MATCH_RELATED": Engine(
@@ -359,6 +362,7 @@ ENGINES: dict[str, Engine] = {
         frozenset({"COG.CAE"}),
         _cause_effect,
         derived_text_keys=_cause_effect_keys,
+        speaks_texts=True,
         draft_only=True,
         item_refs=_cause_effect_refs,
     ),

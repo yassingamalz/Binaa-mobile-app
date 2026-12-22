@@ -42,6 +42,14 @@
         "en": {"$ref": "#/$defs/instruction"}
       }
     },
+    "promptAudio": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ar": {"$ref": "#/$defs/voiceClips"},
+        "en": {"$ref": "#/$defs/voiceClips"}
+      }
+    },
     "questionCount": {"type": "integer", "minimum": 1, "maximum": 50},
     "distractorCount": {"type": ["integer", "null"], "minimum": 0},
     "timeLimit": {"type": ["integer", "object", "null"], "minimum": 1},
@@ -121,6 +129,19 @@
       "description": "File of the content bundle, relative to content/, e.g. ar/audio/instr/x.mp3",
       "type": ["string", "null"],
       "pattern": "^(shared|ar|en)/[a-z0-9_/.-]+$"
+    },
+    "voiceClips": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/voiceClip"}
+    },
+    "voiceClip": {
+      "type": "object",
+      "required": ["audio"],
+      "additionalProperties": false,
+      "properties": {
+        "audio": {"$ref": "#/$defs/contentPath"},
+        "audioGirl": {"$ref": "#/$defs/contentPath"}
+      }
     },
     "instruction": {
       "type": "object",

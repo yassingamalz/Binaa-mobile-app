@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-COLOR_FIND-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.COLORS_SHAPES",
   "locales": [
     "ar",
@@ -20,6 +20,36 @@
     },
     "en": {
       "text": "instruction"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "colour_purple": {
+        "audio": "ar/audio/words/colour_purple.mp3"
+      },
+      "colour_orange": {
+        "audio": "ar/audio/words/colour_orange.mp3"
+      },
+      "colour_green": {
+        "audio": "ar/audio/words/colour_green.mp3"
+      },
+      "colour_blue": {
+        "audio": "ar/audio/words/colour_blue.mp3"
+      }
+    },
+    "en": {
+      "colour_purple": {
+        "audio": "en/audio/words/colour_purple.mp3"
+      },
+      "colour_orange": {
+        "audio": "en/audio/words/colour_orange.mp3"
+      },
+      "colour_green": {
+        "audio": "en/audio/words/colour_green.mp3"
+      },
+      "colour_blue": {
+        "audio": "en/audio/words/colour_blue.mp3"
+      }
     }
   },
   "questionCount": 6,

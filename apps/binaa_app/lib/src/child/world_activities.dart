@@ -4,6 +4,8 @@ import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app/providers.dart' show localeProvider;
+import '../choice/child_gender.dart';
 import '../data/local_results.dart';
 import '../features/child/child_data.dart';
 import '../play/activity_catalog.dart';
@@ -33,22 +35,61 @@ final assignedActivityIdsProvider = Provider<List<String>>((ref) {
   return ids;
 });
 
+/// Whether an activity is offered to the child here (U01): in a center
+/// session always (the specialist reads the question); a child playing
+/// alone only gets activities whose words are all recorded in the app's
+/// language ([LoadedActivity.needsReader]).
+final offeredHereProvider = Provider<bool Function(LoadedActivity)>((ref) {
+  if (ref.watch(playContextProvider) == PlayContext.centerSession) {
+    return (_) => true;
+  }
+  final locale = ref.watch(localeProvider).languageCode == 'en'
+      ? ContentLocale.en
+      : ContentLocale.ar;
+  final child = ref.watch(childGenderProvider) == ChildGender.girl
+      ? Addressee.girl
+      : Addressee.boy;
+  return (activity) => !activity.needsReader(locale, child);
+});
+
+/// The demo activity after [activityId] that is offered here (round
+/// robin, «نشاط جديد»); [activityId] itself when there is no other.
+final nextDemoActivityProvider = FutureProvider.family<String, String>((
+  ref,
+  activityId,
+) async {
+  final offered = ref.watch(offeredHereProvider);
+  final start = demoActivityIds.indexOf(activityId) + 1;
+  for (var i = 0; i < demoActivityIds.length; i++) {
+    final id = demoActivityIds[(start + i) % demoActivityIds.length];
+    if (id == activityId) continue;
+    final activity = await firstActivityResult(ref, id);
+    if (activity != null && offered(activity)) return id;
+  }
+  return activityId;
+});
+
 /// The assigned activities of [SkillWorld] (FR-CM-03): those whose config
 /// `domain` is the world's taxonomy domain, in assignment order. The
 /// domain is read from each activity's config, never from its id.
 ///
 /// An activity that cannot be loaded or played on this app version (bad
-/// data, engine not registered) is left out: the child only sees games
-/// that open.
+/// data, engine not registered) or that needs an adult reader
+/// ([offeredHereProvider]) is left out: the child only sees games that
+/// open and can be understood.
 final worldActivitiesProvider =
     FutureProvider.family<List<LoadedActivity>, SkillWorld>((ref, world) async {
       final ids = ref.watch(assignedActivityIdsProvider);
+      final offered = ref.watch(offeredHereProvider);
       final loaded = await Future.wait([
         for (final id in ids) firstActivityResult(ref, id),
       ]);
       return [
         for (final a in loaded)
-          if (a != null && a.config.domain.value == world.domainCode) a,
+          if (a != null &&
+              a.config.domain.value == world.domainCode &&
+              offered(a))
+            a,
       ];
     });
 

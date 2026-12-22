@@ -105,6 +105,12 @@ class ColorsShapesPreset extends ChoiceBoardPreset {
   }
 
   @override
+  Set<PromptWord> allPromptWords(ActivityConfig config, ContentSet content) {
+    final p = params(config);
+    return {for (final v in p.values) PromptWord(nameKey(p.mode, v))};
+  }
+
+  @override
   List<ChoiceBoardTrial> planTrials(
     ActivityConfig config,
     ContentSet content,
@@ -150,6 +156,7 @@ class ColorsShapesPreset extends ChoiceBoardPreset {
         ChoiceBoardTrial(
           itemId: target.itemId,
           promptKey: nameKey(p.mode, target.tags[asked]!),
+          promptColor: p.mode == 'find_colour' ? target.tags[asked] : null,
           options: cards,
           answerOptionId: 't${t}_right',
           errorDetails: {

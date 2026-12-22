@@ -67,6 +67,9 @@ class Engine:
     trials_per: str | None = None
     # Text keys the engine derives from engineParams: (field, key) pairs.
     derived_text_keys: Callable[[dict], list[tuple[str, str]]] | None = None
+    # The questions depend on these texts, so they are spoken (U01, Dart
+    # EnginePreset.allPromptWords): each needs a recording in promptAudio.
+    speaks_texts: bool = False
     # Gap engines #26–#28 (D29: after the pilot, with clinical-owner approval):
     # only review status "draft" is accepted until the clinical owner (D6) approves.
     draft_only: bool = False

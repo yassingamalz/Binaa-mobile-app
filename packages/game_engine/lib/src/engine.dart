@@ -91,7 +91,8 @@ class PlayAreaProps {
   /// child's numeral accommodation (D16, FR-CM-19) in Arabic.
   final bool easternNumerals;
 
-  /// Plays the trial's prompt sound again ([EnginePreset.promptAudio]),
+  /// Plays the trial's prompt sound again ([EnginePreset.promptAudio] or
+  /// [EnginePreset.promptWords]),
   /// e.g. from the "listen" button of ENG.SOUND_PICTURE; null when the
   /// player has no sound to replay.
   final VoidCallback? onReplayPrompt;
@@ -115,6 +116,45 @@ String formatNumeral(int value, {required bool eastern}) {
     RegExp('[0-9]'),
     (m) => digits[int.parse(m[0]!)],
   );
+}
+
+/// A word or question a trial cannot be understood without (U01): most
+/// children cannot read it, so it is spoken.
+@immutable
+class PromptWord {
+  const PromptWord(this.textKey, {this.addressee, this.itemAudio = const {}});
+
+  /// Key in the content strings; its recording is declared in
+  /// [ActivityConfig.promptAudio].
+  final String textKey;
+
+  /// Who the word is about when it is not the child (the face shown by
+  /// ENG.EMOTION_FACES: سعيد / سعيدة); null = the child.
+  final Addressee? addressee;
+
+  /// Recordings that belong to the content item itself
+  /// ([ContentItem.audio]); used when the activity declares none.
+  final Map<ContentLocale, String> itemAudio;
+
+  /// File of this word in [config] for [locale], relative to the content
+  /// bundle, or null when no recording is declared. The file may still
+  /// have to be recorded.
+  String? fileIn(
+    ActivityConfig config,
+    ContentLocale locale,
+    Addressee child,
+  ) =>
+      config.promptAudio[locale]?[textKey]?.fileFor(addressee ?? child) ??
+      itemAudio[locale];
+
+  @override
+  bool operator ==(Object other) =>
+      other is PromptWord &&
+      other.textKey == textKey &&
+      other.addressee == addressee;
+
+  @override
+  int get hashCode => Object.hash(textKey, addressee);
 }
 
 /// One engine preset (catalog §4): a family mechanic with its own
@@ -154,6 +194,18 @@ abstract class EnginePreset<T extends Trial> {
   /// own (or none in [locale]).
   String? promptAudio(T trial, ContentSet content, ContentLocale locale) =>
       null;
+
+  /// The words [trial] asks with, in the order they are spoken after the
+  /// instruction (U01). The player plays the recordings that exist.
+  List<PromptWord> promptWords(T trial) => const [];
+
+  /// Every word the trials of [config] may ask with. While one of them has
+  /// no recording, a child playing alone is not offered the activity.
+  ///
+  /// Words an engine cannot speak yet (a story read page by page) belong
+  /// here too.
+  Set<PromptWord> allPromptWords(ActivityConfig config, ContentSet content) =>
+      const {};
 
   /// Draws the play area.
   Widget buildPlayArea(BuildContext context, PlayAreaProps props);

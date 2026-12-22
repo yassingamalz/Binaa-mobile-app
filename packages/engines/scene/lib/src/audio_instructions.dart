@@ -119,6 +119,16 @@ class AudioInstructionsPreset extends EnginePreset<AudioInstructionTrial> {
   }
 
   @override
+  List<PromptWord> promptWords(AudioInstructionTrial trial) => [
+    PromptWord(trial.command.textKey),
+  ];
+
+  @override
+  Set<PromptWord> allPromptWords(ActivityConfig config, ContentSet content) => {
+    for (final c in params(config).commands) PromptWord(c.textKey),
+  };
+
+  @override
   List<AudioInstructionTrial> planTrials(
     ActivityConfig config,
     ContentSet content,

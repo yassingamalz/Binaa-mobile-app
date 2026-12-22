@@ -246,6 +246,7 @@ ENGINES: dict[str, Engine] = {
         frozenset({"AUD.INS", "LNG.INS"}),
         _audio_instructions,
         derived_text_keys=_audio_text_keys,
+        speaks_texts=True,
         item_refs=_audio_item_refs,
     ),
     "ENG.SPOT_DIFFERENCE": Engine(
@@ -259,6 +260,7 @@ ENGINES: dict[str, Engine] = {
         frozenset({"LNG.STO", "LNG.QST", "LNG.REC"}),
         _story,
         derived_text_keys=_story_text_keys,
+        speaks_texts=True,
         item_refs=_story_item_refs,
     ),
 }

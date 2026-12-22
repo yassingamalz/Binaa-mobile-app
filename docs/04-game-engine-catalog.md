@@ -84,6 +84,7 @@ All metadata fields of brief section 6 are covered. Field names are proposals.
 | `difficulty` | Difficulty level | Ordinal label + the concrete engine values in `engineParams` (2.6) |
 | `objective` | Learning objective | ARB/content key per locale; shown to specialist and parent, not to the child |
 | `instructions[locale]` | Instructions | `{ text, audio, demoAnimation? }` per locale; audio in Egyptian Arabic and English (brief section 12) |
+| `promptAudio[locale]` | Instructions | Optional: `{ <text key>: { audio, audioGirl? } }`, the recording of each word or question a trial cannot be understood without (e.g. `emotion_happy`). Played after the instruction and on replay. While a file is missing the activity is offered only in a center session, not to a child playing alone (U01) |
 | `questionCount` | Number of questions | Trials per activity |
 | `distractorCount` | Number of distractors | Wrong options per trial (engine-specific meaning, section 4) |
 | `timeLimit` | Time limits, if appropriate | `null` by default (off); per trial or per activity; expiry never shows failure (2.4) |
