@@ -1,5 +1,10 @@
 # Changelog
 
+## BK-097: design tokens of the child screens (2026-12-22, PR from binaa/bk-097-tokens)
+- Light brand tints, wave and painted-sky gradients are mode tokens (standard, low-stimulation, high-contrast). The D61 scale, a child type scale and child layout metrics moved into the design system; the main child screens use them.
+- The colour audit has no exceptions left. No visible change: 478 goldens identical before and after.
+- Still local: sizes in `lib/src/features/child` and `lib/src/play`, and the screens fitted to their reference pictures. Several decoration widgets have no users since BK-099 (kept, not deleted).
+
 ## BK-120: taxonomy and engines in the database, content upload (2026-12-22, PR from binaa/bk-120-taxonomy-upload)
 - The database gets all 9 domains, 64 skills and 28 engines with their eligible skills from a generated migration (`tool/content/taxonomy_sync.py`); tests keep it in step with docs/03 and the validator. The three gap engines stay `planned` until D6.
 - `import_content_bundle` refuses a primary skill that the engine does not accept.

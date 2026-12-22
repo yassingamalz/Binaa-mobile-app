@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app/providers.dart';
 import '../common/illustrations.dart';
-import 'child_home_screen.dart' show HomeSizes;
 import 'child_nav_rail.dart';
 import 'child_shell.dart';
 import 'skill_world.dart';
@@ -40,17 +39,17 @@ class SkillsWorldScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final tokens = BinaaTokens.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final f = HomeSizes.factor(MediaQuery.sizeOf(context));
+    final f = BinaaFixedSizes.factor(MediaQuery.sizeOf(context));
     final highContrast = tokens.mode == BinaaThemeMode.highContrast;
     final titleColor = highContrast ? tokens.ink : tokens.primaryDark;
 
     return LayoutBuilder(
       key: const Key('skillsWorldScreen'),
       builder: (context, constraints) {
-        final padSide = compact ? BinaaSpacing.md : BinaaSpacing.xl;
-        final padVertical = compact ? BinaaSpacing.sm : BinaaSpacing.lg;
-        final titleFont = 30 * f;
-        final subtitleFont = 16 * f;
+        final padSide = BinaaChildSizes.pageSide(compact: compact);
+        final padVertical = BinaaChildSizes.pageVertical(compact: compact);
+        final titleFont = BinaaChildTypeScale.pageTitle * f;
+        final subtitleFont = BinaaChildTypeScale.subtitle * f;
         // Height of the two header lines, with a little margin for the
         // font's line metrics.
         // System text size (at most 1.15, D58) included.
@@ -58,7 +57,7 @@ class SkillsWorldScreen extends ConsumerWidget {
         final headerHeight =
             scaler.scale(titleFont) * 1.4 + scaler.scale(subtitleFont) * 1.6;
         final gapHeader = 14 * f;
-        final gap = 12 * f;
+        final gap = BinaaChildSizes.tileGap * f;
 
         // Tiles: as large as the room allows, at most 136 × f wide; a tile
         // is 1.15 times as tall as it is wide.
@@ -69,7 +68,7 @@ class SkillsWorldScreen extends ConsumerWidget {
         final tile = math.max(
           0.0,
           [
-            136 * f,
+            BinaaChildSizes.tileMaxWidth * f,
             (width - 4 * gap) / 5,
             (height - gap) / 2 / aspect,
           ].reduce(math.min),
@@ -104,8 +103,12 @@ class SkillsWorldScreen extends ConsumerWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      TitleRays(size: 26 * f, color: tokens.star, start: true),
-                      SizedBox(width: 12 * f),
+                      TitleRays(
+                        size: BinaaChildSizes.titleRays * f,
+                        color: tokens.star,
+                        start: true,
+                      ),
+                      SizedBox(width: BinaaChildSizes.titleRaysGap * f),
                       Text(
                         l10n.skillsWorldTitle,
                         key: const Key('skillsWorldTitle'),
@@ -117,8 +120,12 @@ class SkillsWorldScreen extends ConsumerWidget {
                           height: 1.3,
                         ),
                       ),
-                      SizedBox(width: 12 * f),
-                      TitleRays(size: 26 * f, color: tokens.star, start: false),
+                      SizedBox(width: BinaaChildSizes.titleRaysGap * f),
+                      TitleRays(
+                        size: BinaaChildSizes.titleRays * f,
+                        color: tokens.star,
+                        start: false,
+                      ),
                     ],
                   ),
                 ),
@@ -165,8 +172,8 @@ class _WorldTile extends StatelessWidget {
       BinaaThemeMode.highContrast => tokens.surfaceCard,
     };
     final standard = tokens.mode == BinaaThemeMode.standard;
-    final radius = BorderRadius.circular(24 * f);
-    final labelFont = 15 * f;
+    final radius = BorderRadius.circular(BinaaChildSizes.tileRadius * f);
+    final labelFont = BinaaChildTypeScale.tileLabel * f;
     return Semantics(
       button: true,
       label: world.title(l10n),

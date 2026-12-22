@@ -633,7 +633,7 @@ class _PortraitLayout extends StatelessWidget {
     final width = size.width - padding.horizontal;
     // Text, buttons and logo: the same on every phone, larger on tablets
     // (D61 C).
-    final s = FixedSizes.scale(_Metrics.referenceWidth, size);
+    final s = BinaaFixedSizes.scale(_Metrics.referenceWidth, size);
     final maxCard = width * _maxCardShare;
     final referenceCard = math.min(_referenceCardWidth * s, maxCard);
     final bottom = math.max(

@@ -1102,16 +1102,16 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-095
 
 ### BK-097 – Missing design-system tokens for the child screens
-- Phase: P2 · Batch: TBD · Status: To do
+- Phase: P2 · Batch: TBD · Status: Done – no visible change (2026-12-22, PR from binaa/bk-097-tokens); open: `lib/src/features/child` and `lib/src/play` keep their own sizes
 - Visual: yes
 - Labels: phase:2, type:feature, area:design
 - Story: As the developer, I want all colours, gradients and child type sizes as mode-aware tokens, so that no screen needs per-screen numbers or exceptions in the colour audit.
 - Origin: BK-039 report (Batch 07).
 - Acceptance criteria:
-  - [ ] `primaryLight`, `tertiaryLight` in BenaaTokens; wave and painted-sky gradients as mode tokens (low-stimulation / high-contrast variants)
+  - [x] `primaryLight`, `tertiaryLight` in BenaaTokens; wave and painted-sky gradients as mode tokens (low-stimulation / high-contrast variants)
   - [ ] Child type scale and layout metrics as tokens; app per-screen metrics replaced
-  - [ ] The 4 allowed exceptions in the BK-039 audit test removed
-  - [ ] Goldens updated
+  - [x] The 4 allowed exceptions in the BK-039 audit test removed
+  - [x] Goldens: no update needed, 478 images identical before and after
 - Depends on: BK-019, BK-039
 
 ### BK-098 – Full screen (hide system bars) in child mode
