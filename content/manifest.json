@@ -822,6 +822,19 @@
     {
       "aiGenerated": true,
       "audioOrigin": "tts",
+      "bytes": 13293,
+      "file": "ar/audio/words/cmd_car_girl.mp3",
+      "heightPx": null,
+      "kind": "audio",
+      "licence": "generated under the user's Gemini API account terms; shipping terms unverified (D64)",
+      "locale": "ar",
+      "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)",
+      "sha256": "d89bb09f6955f9348146d2eaf1a837d26aa218706d6c3b2ded73993eb57c98b0",
+      "widthPx": null
+    },
+    {
+      "aiGenerated": true,
+      "audioOrigin": "tts",
       "bytes": 11565,
       "file": "ar/audio/words/cmd_cat.mp3",
       "heightPx": null,

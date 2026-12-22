@@ -147,7 +147,8 @@
     "result": "same"
    }
   ],
-  "accepted": "cmd_cat_girl.take2.mp3"
+  "accepted": "cmd_cat_girl.take2.mp3",
+  "note": "heard and approved by the user (2026-12-22: \"Vanno bene\")"
  },
  "en/audio/words/cmd_cup.mp3": {
   "text": "Touch the cup",
@@ -193,9 +194,22 @@
     "latin": "bil-misīʾa l-ʿarabiyya",
     "match": 0.93,
     "result": "DIFF"
+   },
+   {
+    "take": "cmd_car_girl.take3.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.08,
+    "words": [
+     "الميسي العربية",
+     "الميسي العربية"
+    ],
+    "latin": "ilmīsīlārabūya",
+    "match": 0.96,
+    "result": "DIFF"
    }
   ],
-  "redo": "2 of 3 attempts: the first has no feminine ending, the second an extra syllable (ilmasiyye)"
+  "accepted": "cmd_car_girl.take3.mp3",
+  "note": "third attempt; three of four phonetic listeners hear ilmisi l-arabiyya"
  },
  "ar/audio/words/cause_airplane.mp3": {
   "text": "طيارة طارت فجأة قريب فوق البنت. حاسّة بإيه؟",
@@ -652,7 +666,7 @@
    }
   ],
   "accepted": "emotion_calm_girl.take3.mp3",
-  "note": "accepted on the third attempt; to be heard by a person first"
+  "note": "heard and approved by the user (2026-12-22: \"Vanno bene\")"
  },
  "ar/audio/words/emotion_scared.mp3": {
   "text": "خايف",

@@ -17,8 +17,8 @@ Draft voices (D18: text-to-speech for drafts, a recorded voice before release). 
 - **No prefix.** The voice read "Say excitedly in Egyptian Arabic" aloud (L23) and one transcription model did not report it. Egyptian Arabic is now asked for with `languageCode: ar-EG`. The user heard 5 samples made this way and approved them.
 - **Three listeners.** Two transcription models for the words, one for the phonetic endings; doubtful clips were heard by four phonetic listeners. A transcription is not a listening test: the last check is a person.
 - **Two voice models.** `gemini-3.8-flash-tts` allows 100 requests a day on this key, so 63 new clips and the redone ones come from `gemini-3.8-flash-lite-tts` (same voice names; average loudness within 0.5 dB). The user asked to go on with the same or a similar model. `voice` in `report.json` names the model of each attempt.
-- **Result.** 157 of 158 clips accepted. Missing: `ar/audio/words/cmd_car_girl.mp3`, 2 of 3 attempts used. `emotion_calm_girl` was accepted on its third attempt and should be heard first.
-- **Spending cap.** Work stopped when the Google project came close to its monthly spending cap.
+- **Result.** All 158 clips accepted. The user heard and approved `emotion_calm_girl` and `cmd_cat_girl` ("Vanno bene"); `cmd_car_girl`, accepted on its third attempt, should be heard.
+- **Spending cap.** Work stopped for a while when the Google project reached its monthly spending cap.
 - To go on: `python voices.py <folder>` with `report.json` copied into the folder (clips already in it are skipped; `--redo <file>` for a new attempt), then `python apply.py <folder>` from the repository root.
 
 ## Steps

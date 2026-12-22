@@ -1,11 +1,11 @@
 # Changelog
 
 ## BK-119: draft voices of the questions and instructions (2026-12-22, PR from binaa/bk-119-voices)
-- 157 of 158 clips (text-to-speech, D18): Egyptian Arabic and English, checked by transcription. Missing: "touch the car" for a girl.
+- 158 clips (text-to-speech, D18): Egyptian Arabic and English, checked by transcription.
 - The feelings world is back for a child playing alone, in both languages.
 - 29 activities have a spoken instruction (new version, still draft).
 - Two voice models of the same family, because of a daily limit; which clip comes from which is in `report.json`.
-- Not verified: listening by a person (except 5 samples), sound on a device.
+- Not verified: listening by a person (except 5 samples and two doubtful clips), sound on a device.
 
 ## BK-125: one Arabic wording in the app and the games (2026-12-22, PR from binaa/ux-arabic)
 - Everything written on a screen is simple Modern Standard Arabic (D64): 21 games, their questions and answers, and the child, game and parent pages. One word per action ("المس" for touch), hamza and tanwin corrected. Rule in `docs/21-screen-guidelines.md`.

@@ -939,7 +939,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Scene (audio instructions) activity (BK-085). Commands are shown as text; recorded audio comes later. Hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; question voices: 1 of 9, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
