@@ -208,32 +208,33 @@ void main() {
       expect(_key('centerSessionBar'), findsNothing);
     });
 
-    testWidgets('leaving goes through the gate: refused keeps the game', (
-      tester,
-    ) async {
+    testWidgets('leaving is one tap: earlier questions are kept, the game '
+        'ends early (U05)', (tester) async {
       setDevice(tester, _device('iphone'), Orientation.landscape);
-      var answer = false;
-      var asked = 0;
-      final h = await pumpPlayer(
-        tester,
-        const Locale('ar'),
-        confirmLeave: (_) async {
-          asked++;
-          return answer;
-        },
-      );
+      final h = await pumpPlayer(tester, const Locale('ar'));
+      await tester.tap(answerCard(currentOptions(tester).odd));
+      await waitFeedback(tester);
       await tester.tap(_key('playerPause'));
       await tester.pump();
+      for (final (key, icon) in [
+        ('playerContinue', Icons.play_arrow_rounded),
+        ('playerLeave', Icons.home_rounded),
+      ]) {
+        expect(
+          find.descendant(of: _key(key), matching: find.byIcon(icon)),
+          findsOneWidget,
+        );
+      }
       await tester.tap(_key('playerLeave'));
       await tester.pump();
-      expect(asked, 1);
-      expect(h.exits, isEmpty);
-      expect(_key('playerPausePanel'), findsOneWidget);
-      answer = true;
-      await tester.tap(_key('playerLeave'));
-      await tester.pump();
-      expect(asked, 2);
       expect(h.exits, hasLength(1));
+      expect(
+        h.sink.events.where((e) => e.eventType == ResultEventType.trialResult),
+        hasLength(1),
+      );
+      final end = h.sink.events.last;
+      expect(end.eventType, ResultEventType.activityEnded);
+      expect(end.payload['completed'], isFalse);
     });
 
     testWidgets('last of today: the day-completed end without a new '

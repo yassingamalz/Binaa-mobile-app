@@ -94,7 +94,7 @@ All child routes: role Ch, landscape (D8), nav rail visible on C01, C02, C07, C0
 | C02 | Skills world (9 worlds) → world detail / عالم المهارات | Skills / المهارات | Rail or C01 world tiles → C04 | MVP | BK-032_05 | 9 worlds = 9 domains (table 2.6). **[Assumption – pending D27]** option B: worlds show assigned activities; free practice only when the specialist switches it on for this child (off by default). [Suggestion] unassigned activities are hidden, not shown as locked |
 | C03 | Today's activities (sheet over C01) / تدريب اليوم | – | C01 "Start now" → C04 | MVP | part of BK-032_03 | Assigned activities for today, from the cached plan (D4) |
 | C04 | Activity details / تفاصيل النشاط | – | C03, C02 → C05; back → previous | MVP | BK-032_04 (memory cards) | Goal in child words, audio, big start button |
-| C05 | Activity player / اللعب | – | C04 → C06; pause → resume or exit via A07 | MVP | BK-032_06 (odd one out) | Engine lifecycle (catalog 2.4): instructions, play, hint, feedback, pause. No punishment. Exit protected by A07 |
+| C05 | Activity player / اللعب | – | C04 → C06; pause → resume or back to the child's own page (C01, C03 or the skill world) | MVP | BK-032_06 (odd one out) | Engine lifecycle (catalog 2.4): instructions, play, hint, feedback, pause. No punishment. Leaving a game stays inside child mode, so no A07 (FR-CM-09) |
 | C06 | Activity completed / أحسنت! | – | C05 → C03 next activity, C01 | MVP | BK-032_07 | Supportive, non-clinical; **D23** no time shown; "day completed" variant |
 | C07 | Achievements / إنجازاتي | Achievements / إنجازاتي | Rail → back | MVP | BK-032_08 | Badges for effort and milestones; **D23** no consecutive-days element |
 | C08 | Rewards and avatar / مكافآتي | Rewards / مكافآتي | Rail; first-run avatar pick → C01 | MVP | BK-032_09 | **[Assumption – pending D24]** option B: no store and no spending; rewards (avatar items, stickers) unlock automatically at milestones. Avatar pick on first run |
@@ -221,7 +221,7 @@ flowchart LR
     C05 --> C06["C06 Activity completed"]
     C06 -->|next| C03
     C06 -->|done| C01
-    C05 -->|pause, exit| A07
+    C05 -->|pause, exit| C01
     A07 -->|guardian| P05["P05 Child settings or P01"]
     A07 -->|specialist| S01["S01 Child switcher"]
     A07 -->|cancel| C01
@@ -258,7 +258,7 @@ flowchart TD
     REWARD --> C06["C06 Activity completed"]
     PLAY -->|pause| PAUSE["Pause overlay"]
     PAUSE -->|resume| PLAY
-    PAUSE -->|exit via A07| EXIT["Exited early: partial results kept, no guilt message"]
+    PAUSE -->|exit| EXIT["Exited early: partial results kept, no guilt message"]
     C06 --> Q["Result events queued on device"]
     EXIT --> Q
     Q -->|online or app to foreground| BE[("Backend stores events, de-duplicated")]

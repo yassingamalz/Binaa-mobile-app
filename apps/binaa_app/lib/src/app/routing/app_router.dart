@@ -890,7 +890,6 @@ GoRouter createAppRouter({
                     activityId: activityId,
                     assignmentId: assignment,
                     lastOfToday: nextOfToday() == null,
-                    confirmLeave: showAdultGate,
                     onExit: toToday,
                     onNewActivity: () {
                       final next = nextOfToday();
@@ -916,7 +915,6 @@ GoRouter createAppRouter({
               child: ChildComfortScope(
                 child: ActivityPlayerScreen(
                   activityId: activityId,
-                  confirmLeave: showAdultGate,
                   onExit: () => world == null
                       ? context.goNamed(
                           AppRoute.childHome.id,

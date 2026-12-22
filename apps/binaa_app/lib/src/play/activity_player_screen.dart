@@ -42,9 +42,9 @@ class PlaySizes {
   double get banner => 46 * f;
   double get bannerFont => 22 * f;
   double get pauseTitleFont => 26 * f;
-  double get pauseButton => 52 * f;
-  double get pauseContinueFont => 20 * f;
-  double get pauseLeaveFont => 18 * f;
+  double get pauseChoice => 112 * f;
+  double get pauseIcon => 60 * f;
+  double get pauseFont => 19 * f;
 
   /// C06: the praise on the ribbon and the two buttons (before the
   /// screen's height scale).
@@ -72,7 +72,6 @@ class ActivityPlayerScreen extends ConsumerWidget {
     this.random,
     this.assignmentId,
     this.lastOfToday = false,
-    this.confirmLeave,
   });
 
   final String activityId;
@@ -84,11 +83,9 @@ class ActivityPlayerScreen extends ConsumerWidget {
   /// screen is the "day completed" variant without «نشاط جديد».
   final bool lastOfToday;
 
-  /// Asked before leaving mid-activity (FR-CM-09: the adult gate A07).
-  /// Leaves at once when null.
-  final Future<bool> Function(BuildContext context)? confirmLeave;
-
-  /// Back to the child home (end screen «العودة», or leaving early).
+  /// Back to the child's own page the game was opened from (end screen
+  /// «العودة», or leaving early). A child page needs no adult gate
+  /// (FR-CM-09, U05).
   final VoidCallback onExit;
 
   /// End screen «نشاط جديد».
@@ -115,7 +112,6 @@ class ActivityPlayerScreen extends ConsumerWidget {
               random: random,
               assignmentId: assignmentId,
               lastOfToday: lastOfToday,
-              confirmLeave: confirmLeave,
             ),
             AsyncError() => _LoadError(onExit: onExit),
             _ => const SizedBox.shrink(),
@@ -164,7 +160,6 @@ class _Player extends ConsumerStatefulWidget {
     this.random,
     this.assignmentId,
     this.lastOfToday = false,
-    this.confirmLeave,
   });
 
   final LoadedActivity activity;
@@ -173,7 +168,6 @@ class _Player extends ConsumerStatefulWidget {
   final math.Random? random;
   final String? assignmentId;
   final bool lastOfToday;
-  final Future<bool> Function(BuildContext context)? confirmLeave;
 
   @override
   ConsumerState<_Player> createState() => _PlayerState();
@@ -410,18 +404,7 @@ class _PlayerState extends ConsumerState<_Player> {
     }
   }
 
-  bool _leaving = false;
-
-  Future<void> _leave() async {
-    if (_leaving) return;
-    final confirm = widget.confirmLeave;
-    if (confirm != null) {
-      _leaving = true;
-      final ok = await confirm(context);
-      _leaving = false;
-      // Not passed: the game stays paused, nothing is lost.
-      if (!ok || !mounted) return;
-    }
+  void _leave() {
     _runner.exitEarly();
     ref.invalidate(playedTodayProvider);
     widget.onExit();
@@ -777,8 +760,9 @@ class _Character extends StatelessWidget {
   }
 }
 
-/// Pause panel: a calm break, back to the game or leave (results so far
-/// are kept, no guilt message: catalog §2.4).
+/// Pause panel: a calm break, back to the game or to the child's own page
+/// (results so far are kept, no guilt message: catalog §2.4). Each choice
+/// has a big picture for children who do not read (U05).
 class _PausePanel extends StatelessWidget {
   const _PausePanel({
     required this.sizes,
@@ -797,6 +781,13 @@ class _PausePanel extends StatelessWidget {
     final palette = BinaaPlayPalette.of(tokens);
     final m = sizes;
     final text = Theme.of(context).textTheme;
+    final style = ButtonStyle(
+      fixedSize: WidgetStatePropertyAll(Size.fromHeight(m.pauseChoice)),
+      padding: WidgetStatePropertyAll(EdgeInsets.all(m.gap)),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(22 * m.f)),
+      ),
+    );
     return ColoredBox(
       key: const Key('playerPausePanel'),
       color: tokens.ink.withValues(alpha: 0.35),
@@ -825,34 +816,34 @@ class _PausePanel extends StatelessWidget {
                 ),
               ),
               SizedBox(height: m.gap * 1.6),
-              SizedBox(
-                height: m.pauseButton,
-                child: FilledButton(
-                  key: const Key('playerContinue'),
-                  onPressed: onContinue,
-                  child: Text(
-                    l10n.playContinue,
-                    style: TextStyle(
-                      fontSize: m.pauseContinueFont,
-                      fontWeight: BinaaFonts.extraBold,
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      key: const Key('playerContinue'),
+                      style: style,
+                      onPressed: onContinue,
+                      child: _PauseChoice(
+                        sizes: m,
+                        icon: Icons.play_arrow_rounded,
+                        label: l10n.playContinue,
+                      ),
                     ),
                   ),
-                ),
-              ),
-              SizedBox(height: m.gap),
-              SizedBox(
-                height: m.pauseButton,
-                child: OutlinedButton(
-                  key: const Key('playerLeave'),
-                  onPressed: onLeave,
-                  child: Text(
-                    l10n.playExit,
-                    style: TextStyle(
-                      fontSize: m.pauseLeaveFont,
-                      fontWeight: BinaaFonts.extraBold,
+                  SizedBox(width: m.gap * 1.4),
+                  Expanded(
+                    child: OutlinedButton(
+                      key: const Key('playerLeave'),
+                      style: style,
+                      onPressed: onLeave,
+                      child: _PauseChoice(
+                        sizes: m,
+                        icon: Icons.home_rounded,
+                        label: l10n.playExit,
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
             ],
           ),
@@ -860,6 +851,38 @@ class _PausePanel extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Picture and word of one choice of the pause panel.
+class _PauseChoice extends StatelessWidget {
+  const _PauseChoice({
+    required this.sizes,
+    required this.icon,
+    required this.label,
+  });
+
+  final PlaySizes sizes;
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // A play sign points the same way in both directions.
+        Icon(icon, size: sizes.pauseIcon, textDirection: TextDirection.ltr),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: sizes.pauseFont,
+            fontWeight: BinaaFonts.extraBold,
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Content digits as Eastern Arabic numerals when the child's setting asks
