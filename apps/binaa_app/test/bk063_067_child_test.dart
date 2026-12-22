@@ -67,6 +67,17 @@ void main() {
       expect(again.rewards.containsAll(p.rewards), isTrue);
     });
 
+    test('the next reward and the way to it (U19)', () {
+      const none = ChildProgress();
+      expect(none.nextReward, ChildReward.values.first);
+      expect(none.towardsNextReward, 0);
+      expect(const ChildProgress(stars: 45).nextReward, ChildReward.values[1]);
+      expect(const ChildProgress(stars: 45).towardsNextReward, 0.5);
+      const all = ChildProgress(stars: 400);
+      expect(all.nextReward, isNull);
+      expect(all.towardsNextReward, 1);
+    });
+
     test('progress survives a JSON round trip', () {
       final p = demoChildProgress.withCompletion('AUD');
       expect(ChildProgress.fromJson(p.toJson()).stars, p.stars);
@@ -181,6 +192,20 @@ void main() {
           reason: r.name,
         );
       }
+      // Two rows of three; only the next reward has the filling bar (U19).
+      Rect tile(int i) =>
+          tester.getRect(_key('reward_${ChildReward.values[i].name}'));
+      expect(tile(2).top, tile(0).top);
+      expect(tile(3).top, greaterThan(tile(0).bottom));
+      expect(tile(5).top, tile(3).top);
+      expect(_key('nextRewardBar'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: _key('reward_${demoChildProgress.nextReward!.name}'),
+          matching: _key('nextRewardFrame'),
+        ),
+        findsOneWidget,
+      );
       expect(find.textContaining('شراء'), findsNothing);
       await tester.tap(_key('avatarCharacter_girl'));
       await loadChild(tester);
