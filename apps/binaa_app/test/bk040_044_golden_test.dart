@@ -1,10 +1,11 @@
 // Golden screenshots of the identity screens (CLAUDE.md section 6),
 // FICTIONAL accounts:
-// - BK-040 A03 sign-in, A03 invitation, A04 children, A04 admin only
+// - BK-040 A03 sign-in, A03 invitation, A04 children, A04 admin only,
+//   A04 picker with the Admin card (specialist and admin)
 // - BK-041 A05 consent
 // - BK-042 A07 adult gate (over C01, landscape)
 // - BK-043 S01 PIN and S01 children
-// - BK-044 A06 settings
+// - BK-044 A06 settings, sign-out dialog with unsent results
 // Each in ar and en, on a phone (iphone portrait; the gate: phone_small
 // landscape) and a tablet (ipad11, landscape).
 // Files in test/goldens/; made on Linux CI (update-goldens.yml). Regenerate:
@@ -35,6 +36,9 @@ _screens = {
   'BK-040_adminonly': (tester, h) async {
     await signInAs(tester, 'admin@example.test');
   },
+  'BK-040_pickeradmin': (tester, h) async {
+    await signInAs(tester, 'lead@example.test');
+  },
   'BK-041_consent': (tester, h) async {
     await signInAs(tester, 'guardian@example.test');
   },
@@ -53,6 +57,17 @@ _screens = {
     await signInAs(tester, 'both@example.test');
     h.container.read(routerProvider).go('/settings');
     await settle(tester);
+  },
+  'BK-044_signout': (tester, h) async {
+    h.deviceData.unsent = 3;
+    await signInAs(tester, 'both@example.test');
+    h.container.read(routerProvider).go('/settings');
+    await settle(tester);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('signOutButton')),
+      200,
+    );
+    await tapVisible(tester, find.byKey(const Key('signOutButton')));
   },
 };
 
