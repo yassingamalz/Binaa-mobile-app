@@ -371,7 +371,7 @@ class _PortraitPlan {
 double get _sceneAspect => BinaaIllustrations.welcomePortraitScene.aspectRatio;
 
 /// Portrait (phones, and tablets held upright): the reference order and
-/// proportions (R5) at the fixed sizes of D61 C ([FixedSizes]): the same
+/// proportions (R5) at the fixed sizes of D61 C ([BinaaFixedSizes]): the same
 /// on every phone, larger on tablets, a little smaller only on a screen
 /// too short for them (small phones), enlarged and spread
 /// over the whole height (R6, [_PortraitPlan]): the logo just under the
@@ -389,7 +389,7 @@ class _PortraitLayout extends StatelessWidget {
     final width = size.width - padding.horizontal;
     // Text, buttons and logo: the same on every phone, larger on tablets
     // (D61 C).
-    var s = FixedSizes.scale(_Metrics.referenceWidth, size);
+    var s = BinaaFixedSizes.scale(_Metrics.referenceWidth, size);
     late _Metrics m;
     late double contentWidth;
     late double top;

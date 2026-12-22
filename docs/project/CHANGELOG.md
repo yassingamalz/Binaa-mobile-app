@@ -5,6 +5,16 @@
 - `docs/review/README.md`: review steps, the open clinical questions with today's placeholders, and 10 mismatches found (for example a girl's picture with a question about a male friend in ACT-SOCIAL_CHOICE-0001). Nothing was corrected and no approval status changed.
 - A test fails when the list is out of date: run the script after any change in `content/`, docs/03 skill names or docs/04 engine names.
 
+## BK-097: design tokens of the child screens (2026-12-22, PR from binaa/bk-097-tokens)
+- Light brand tints, wave and painted-sky gradients are mode tokens (standard, low-stimulation, high-contrast). The D61 scale, a child type scale and child layout metrics moved into the design system; the main child screens use them.
+- The colour audit has no exceptions left. No visible change: 478 goldens identical before and after.
+- Still local: sizes in `lib/src/features/child` and `lib/src/play`, and the screens fitted to their reference pictures. Several decoration widgets have no users since BK-099 (kept, not deleted).
+
+## BK-120: taxonomy and engines in the database, content upload (2026-12-22, PR from binaa/bk-120-taxonomy-upload)
+- The database gets all 9 domains, 64 skills and 28 engines with their eligible skills from a generated migration (`tool/content/taxonomy_sync.py`); tests keep it in step with docs/03 and the validator. The three gap engines stay `planned` until D6.
+- `import_content_bundle` refuses a primary skill that the engine does not accept.
+- `tool/content/upload.py` and the manual workflow "Content upload" send bundle files to `content-media` and import them. Tested against a fake server only; no Supabase project yet.
+
 ## BK-112: code names and application ID are now «binaa» (2026-12-22, PR from binaa/bk-112-rename-binaa)
 - `apps/benaa_app` → `apps/binaa_app`; packages, libraries, classes, build defines and storage keys `benaa` / `Benaa` / `BENAA` → `binaa` / `Binaa` / `BINAA`. Android applicationId, namespace and iOS bundle ID: `com.binaacenter.mobile` (D21).
 - English texts that still said "Benaa" (sign-in, settings, parent area, dashboard) now say "Binaa" (D60).

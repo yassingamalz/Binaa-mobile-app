@@ -73,10 +73,6 @@ class ChildShell extends StatefulWidget {
     }
   }
 
-  /// Width of the rail items column (D68 B), without the safe-area inset.
-  static const double railWidthPhone = 84;
-  static const double railWidthTablet = 126;
-
   @override
   State<ChildShell> createState() => _ChildShellState();
 }
@@ -236,8 +232,8 @@ class _ChildShellState extends State<ChildShell>
                   selected: widget.destination,
                   onSelected: _onSelected,
                   width: compact
-                      ? ChildShell.railWidthPhone
-                      : ChildShell.railWidthTablet,
+                      ? BinaaChildSizes.railWidthPhone
+                      : BinaaChildSizes.railWidthTablet,
                   compact: compact,
                   startInset: startInset,
                   verticalInsets: EdgeInsets.only(

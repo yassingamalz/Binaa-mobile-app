@@ -11,29 +11,7 @@ begin;
 create temp table g3 as select :'g3_bundle'::jsonb as b;
 grant select on g3 to anon, authenticated, service_role;
 
--- The G3 activity uses an existing preset, but the backend taxonomy only has the seed rows so
--- far. Add the domain, skills and engine of the bundle here (as the database owner) so the import
--- can find them; the import itself never creates taxonomy.
-create temp table g3_skills as
-  select b -> 'activity' -> 'targetSkills' ->> 'primary' as id from g3
-  union
-  select s from g3, jsonb_array_elements_text(
-    case when jsonb_typeof(b -> 'activity' -> 'targetSkills' -> 'secondary') = 'array'
-         then b -> 'activity' -> 'targetSkills' -> 'secondary' else '[]'::jsonb end) s;
-insert into public.domains (code, display_order)
-select d, (90 + row_number() over (order by d))::smallint
-from (select b -> 'activity' ->> 'domain' as d from g3
-      union select split_part(id, '.', 1) from g3_skills) q
-on conflict (code) do nothing;
-insert into public.skills (id, domain_code, display_order)
-select id, split_part(id, '.', 1), 90 from g3_skills
-on conflict (id) do nothing;
-insert into public.engines (id, family, config_schema_version, status)
-select b -> 'activity' ->> 'engineId', 'F1', 1, 'available' from g3
-on conflict (id) do nothing;
-insert into public.engine_skills (engine_id, skill_id)
-select b -> 'activity' ->> 'engineId', b -> 'activity' -> 'targetSkills' ->> 'primary' from g3
-on conflict do nothing;
+-- The domain, skills and engine of the bundle come from the taxonomy migration (BK-120).
 
 create temp table g3_ids as select b ->> 'activityId' as act, (b ->> 'version')::integer as ver,
   b -> 'contentSet' ->> 'contentSetId' as cs, (b -> 'contentSet' ->> 'version')::integer as cs_ver from g3;

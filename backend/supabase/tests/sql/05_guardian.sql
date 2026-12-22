@@ -58,10 +58,10 @@ select tests.throws($$update public.child_comfort_settings set child_id = '00000
 select tests.is(tests.rows('select * from public.activity_versions'), 1::bigint, 'guardian sees only the assigned published version');
 select tests.is(tests.rows('select * from public.activity_version_locales'), 2::bigint, 'locale rows follow version visibility');
 select tests.logout();
-update public.free_practice_settings set enabled = true, allowed_domains = '{LAN}' where child_id = tests.u('nour');
+update public.free_practice_settings set enabled = true, allowed_domains = '{LNG}' where child_id = tests.u('nour');
 select tests.login(tests.u('guardian_one'));
 select tests.is(tests.rows($$select * from public.activity_versions where activity_id = 'ACT-LAN-0001'$$), 1::bigint,
-  'free practice on for LAN: the published LAN activity becomes visible (D27)');
+  'free practice on for LNG: the published LNG activity becomes visible (D27)');
 select tests.is(tests.rows($$select * from public.activity_versions where activity_id = 'ACT-MEM-0001' and version = 2$$), 0::bigint,
   'unpublished version stays hidden (D48)');
 

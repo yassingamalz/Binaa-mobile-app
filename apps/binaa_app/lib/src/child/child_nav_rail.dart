@@ -5,7 +5,6 @@ import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../common/binaa_logo.dart';
-import '../common/entry_header.dart';
 
 /// Destinations of the child navigation rail.
 enum ChildDestination {
@@ -195,12 +194,13 @@ class _RailItem extends StatelessWidget {
     final foreground = selected ? tokens.onPrimary : tokens.primary;
     // D69: icons and labels as large as in the references; D61 sizes (393-dp
     // phone, x1.5 on tablets). The label shrinks if the item is too short.
-    final f = FixedSizes.scale(
-      FixedSizes.phoneWidth,
-      MediaQuery.sizeOf(context),
-    );
-    final labelFont = (compact ? 14 : 15) * f;
-    final iconSize = math.min(34 * f, height * 0.55);
+    final f = BinaaFixedSizes.factor(MediaQuery.sizeOf(context));
+    final labelFont =
+        (compact
+            ? BinaaChildTypeScale.railLabelPhone
+            : BinaaChildTypeScale.railLabelTablet) *
+        f;
+    final iconSize = math.min(BinaaChildSizes.railIcon * f, height * 0.55);
     final labelStyle = textTheme.labelLarge?.copyWith(
       fontSize: labelFont,
       color: selected
