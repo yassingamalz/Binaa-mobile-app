@@ -22,7 +22,8 @@ import threading, time, unicodedata, urllib.error, urllib.request
 KEY = os.environ["GEMINI_API_KEY"]
 HERE = os.path.dirname(os.path.abspath(__file__))
 TTS = "gemini-3.8-flash-tts"
-WORD_MODELS = ("gemini-3.5-transcribe", "gemini-transcribe-1")
+# Limits per day on this key: 100 requests for the voice models and for gemini-3.5-transcribe.
+WORD_MODELS = (("gemini-3.5-transcribe", "gemini-3.5-flash-lite"), ("gemini-transcribe-1",))
 LATIN_MODELS = ("gemini-4-helium", "gemini-3.5-flash-lite")  # the second when the first is overloaded
 MAX_ATTEMPTS = 3
 TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB:"
@@ -41,7 +42,10 @@ def call(model, body, waits=(5, 15, 30, 45, 0)):
             with urllib.request.urlopen(req, timeout=45) as r:
                 return json.load(r)["candidates"][0]["content"]["parts"][0]
         except urllib.error.HTTPError as e:
-            error = f"HTTP {e.code}: {e.read()[:300].decode(errors='replace')}"
+            text = e.read().decode(errors="replace")
+            error = f"{model} HTTP {e.code}: {' '.join(re.findall(r'metric: .*?model: [a-z0-9.-]+', text)) or text[:200]}"
+            if "per_day" in text:  # waiting does not help
+                break
             if e.code not in (429, 500, 502, 503, 504):
                 break
         except (OSError, KeyError, IndexError) as e:
@@ -58,12 +62,12 @@ def spoken(clip):
     return text
 
 
-def speak(clip, path):
+def speak(clip, path, model):
     arabic = clip["locale"] == "ar"
     config = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Laomedeia" if arabic else "Puck"}}}
     if arabic:
         config["languageCode"] = "ar-EG"
-    part = call(TTS, {"contents": [{"parts": [{"text": spoken(clip)}]}], "generationConfig": {
+    part = call(model, {"contents": [{"parts": [{"text": spoken(clip)}]}], "generationConfig": {
         "responseModalities": ["AUDIO"], "speechConfig": config}})["inlineData"]
     fmt = [] if part["mimeType"] == "audio/wav" else ["-f", "s16le", "-ar", "24000", "-ac", "1"]
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -110,9 +114,11 @@ def work(clip, args, report):
         return
     try:
         take = f"{path[:-4]}.take{len(entry['attempts']) + 1}.mp3"
+        voice = TTS
         if not os.path.exists(take):  # a take left without a check is checked now
-            speak(clip, take)
-        words = [listen(take, WORDS, [model]) for model in WORD_MODELS]
+            speak(clip, take, args.tts)
+            voice = args.tts
+        words = [listen(take, WORDS, models) for models in WORD_MODELS]
         latin = listen(take, LATIN, LATIN_MODELS)
     except (RuntimeError, subprocess.CalledProcessError) as e:
         print("ERROR", file, e)  # no clip was judged: not counted as an attempt
@@ -123,7 +129,7 @@ def work(clip, args, report):
     ratio = max(difflib.SequenceMatcher(None, plain(clip["text"]), plain(w)).ratio() for w in words)
     foreign = clip["locale"] == "ar" and any(len(re.findall("[A-Za-z]{2,}", w)) > 1 for w in words)
     result = "FOREIGN" if foreign else "same" if ratio == 1 else "DIFF"
-    entry["attempts"].append({"take": os.path.basename(take), "seconds": round(seconds, 2), "words": words,
+    entry["attempts"].append({"take": os.path.basename(take), "voice": voice, "seconds": round(seconds, 2), "words": words,
                               "latin": latin, "match": round(ratio, 2), "result": result})
     with LOCK:
         report[file] = entry
@@ -138,6 +144,7 @@ def main():
     p.add_argument("out")
     p.add_argument("files", nargs="*")
     p.add_argument("--jobs", type=int, default=6)
+    p.add_argument("--tts", default=TTS, help="another voice model, e.g. when the daily limit is reached")
     p.add_argument("--redo", action="store_true")
     args = p.parse_args()
     if args.redo and not args.files:
