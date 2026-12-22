@@ -1,6 +1,7 @@
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/backend.dart';
@@ -374,7 +375,7 @@ class ObservationsTab extends StatelessWidget {
                     body: o.body,
                     chips: [
                       StatusChip(observationContextLabel(l, o.context)),
-                      if (o.skillId != null) CodeChip(o.skillId!),
+                      if (o.skillId != null) SkillChip(o.skillId!),
                       StatusChip(
                         o.visibility == ObservationVisibility.private
                             ? l.dashVisibilityPrivate
@@ -526,11 +527,8 @@ class _ObservationDialogState extends State<_ObservationDialog> {
                   decoration: InputDecoration(labelText: l.dashSkillOptional),
                   items: [
                     DropdownMenuItem<String?>(child: Text(l.dashNotSet)),
-                    for (final s in snap.data ?? const <String>[])
-                      DropdownMenuItem(
-                        value: s,
-                        child: Text(s, textDirection: TextDirection.ltr),
-                      ),
+                    for (final s in skillsByName(l, snap.data ?? const []))
+                      DropdownMenuItem(value: s, child: Text(skillName(l, s))),
                   ],
                   onChanged: (v) => setState(() => _skill = v),
                 ),
@@ -709,7 +707,7 @@ class ReleasesTab extends StatelessWidget {
                     title: releaseKindLabel(l, r.kind),
                     body: r.text.of(lang),
                     chips: [
-                      if (r.skillId != null) CodeChip(r.skillId!),
+                      if (r.skillId != null) SkillChip(r.skillId!),
                       StatusChip(
                         r.active ? l.dashReleaseActive : l.dashReleaseRevoked,
                         key: Key('releaseState_${r.id}'),
@@ -839,10 +837,10 @@ class _ReleaseDialogState extends State<_ReleaseDialog> {
                     decoration: InputDecoration(labelText: l.dashEntrySkill),
                     items: [
                       DropdownMenuItem<String?>(child: Text(l.dashNotSet)),
-                      for (final s in snap.data ?? const <String>[])
+                      for (final s in skillsByName(l, snap.data ?? const []))
                         DropdownMenuItem(
                           value: s,
-                          child: Text(s, textDirection: TextDirection.ltr),
+                          child: Text(skillName(l, s)),
                         ),
                     ],
                     onChanged: (v) => setState(() => _skill = v),

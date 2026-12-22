@@ -14,6 +14,7 @@ library;
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -70,7 +71,7 @@ List<String> reportSkillCells(AppLocalizations l, SkillResultRow r) {
   String countPct(int count, int? pct) =>
       pct == null ? '$count' : l.dashCountPct('$count', '$pct');
   return [
-    r.skillId,
+    skillName(l, r.skillId),
     r.role == SkillRole.primary ? l.dashRolePrimary : l.dashRoleSecondary,
     contextLabel(l, r.context),
     _sourceLabel(l, r.source),
@@ -133,11 +134,11 @@ String childReportHtml(
     ..write(
       'h2{font-size:16px;margin:20px 0 6px;color:${_css(tokens.primary)}}',
     )
-    ..write('.muted{color:${_css(tokens.inkMuted)};font-size:13px}')
+    ..write('.muted{color:${_css(tokens.inkMuted)};font-size:14px}')
     ..write(
       '.notice{border:1px solid ${_css(tokens.outline)};padding:8px;margin:12px 0}',
     )
-    ..write('table{border-collapse:collapse;width:100%;font-size:13px}')
+    ..write('table{border-collapse:collapse;width:100%;font-size:14px}')
     ..write(
       'th,td{border:1px solid ${_css(tokens.outline)};padding:4px 6px;text-align:start}',
     )
@@ -179,7 +180,7 @@ String childReportHtml(
     b.write('<ul id="goals">');
     for (final g in r.goals) {
       b.write(
-        '<li><b>${_esc(g.goal.skillId)}</b> · ${_esc(reportGoalState(l, g))}'
+        '<li><b>${_esc(skillName(l, g.goal.skillId))}</b> · ${_esc(reportGoalState(l, g))}'
         '${g.goal.clinicalText.isEmpty ? '' : ' — ${_esc(g.goal.clinicalText)}'}</li>',
       );
     }

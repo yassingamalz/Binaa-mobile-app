@@ -170,12 +170,12 @@ class DemoDashboardBackend
   final List<_Consent> _consents = [];
   final List<AuditEntry> _audit = [];
   final List<String> _skills = const [
-    'COG.ATT',
+    'ATT.SUS',
     'COG.MEM',
-    'COG.CAT',
-    'LAN.VOC',
-    'LAN.REC',
-    'SOC.EMO',
+    'COG.CLS',
+    'LNG.VOC',
+    'LNG.REC',
+    'SOC.EMR',
     'MOT.FIN',
   ];
   int _ids = 100;
@@ -259,7 +259,7 @@ class DemoDashboardBackend
       ..add(
         ProfileEntry(
           id: 'pe-2',
-          skillId: 'COG.ATT',
+          skillId: 'ATT.SUS',
           kind: ProfileEntryKind.difficulty,
           note: 'يحتاج إلى فترات قصيرة مع راحة.',
           authorName: 'ليلى سامي',
@@ -779,7 +779,7 @@ class DemoDashboardBackend
           guardianUserId: g.userId,
           guardianName: g.displayName,
           action: latest?.action ?? ConsentAction.none,
-          version: latest == null ? null : '2027-01-placeholder',
+          version: latest == null ? null : '2027-01',
           recordedAt: latest?.at,
           onPaper: latest?.onPaper ?? false,
         );

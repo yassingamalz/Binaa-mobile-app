@@ -171,7 +171,7 @@ mixin _SupabaseSpecialist {
       id: a['id'] as String,
       activityId: id,
       activityVersion: version,
-      title: l?.title ?? BiText(ar: id, en: id),
+      title: l?.title ?? const BiText(),
       engineId: l?.engineId ?? '',
       goalId: a['goal_id'] as String?,
       skillId: a['skill_id'] as String? ?? l?.primarySkill,

@@ -225,7 +225,7 @@ class BuilderDraft {
         'status': ReviewStatus.draft.wire,
         'approvedBy': null,
         'date': null,
-        'note': 'Made with the dashboard activity builder (BK-092).',
+        'note': 'Made with the dashboard activity builder.',
       },
     };
   }
@@ -256,7 +256,8 @@ class BuilderDraft {
 }
 
 /// One problem found by [checkBuilderDraft]: the field and what is wrong
-/// (technical text of the loader, shown as code).
+/// (technical text of the loader, never shown: `builderFix` in
+/// builder_labels.dart says what to do).
 class BuilderIssue {
   const BuilderIssue(this.field, this.message);
 
@@ -296,16 +297,87 @@ List<BuilderIssue> checkBuilderDraft(BuilderDraft draft, PictureBank? bank) {
       ContentStrings.fromJson(l, draft.texts[l]);
     }
   } on ActivityDataException catch (e) {
-    return [...issues, BuilderIssue(e.path, e.message)];
+    // An empty text is already listed with its name.
+    return issues.isEmpty ? [BuilderIssue(e.path, e.message)] : issues;
   }
-  try {
-    previewRegistry().resolve(config, bank.content);
-  } on ActivityDataException catch (e) {
-    issues.add(BuilderIssue(e.path, e.message));
-  } on UnsupportedActivityException catch (e) {
-    issues.add(BuilderIssue('engineId', e.message));
-  } on Object catch (e) {
-    issues.add(BuilderIssue('engineParams', '$e'));
-  }
+  final issue = _resolveIssue(config, bank.content);
+  if (issue != null) issues.add(issue);
   return issues;
+}
+
+final EngineRegistry _registry = previewRegistry();
+
+BuilderIssue? _resolveIssue(ActivityConfig config, ContentSet content) {
+  try {
+    _registry.resolve(config, content);
+    return null;
+  } on ActivityDataException catch (e) {
+    return BuilderIssue(e.path, e.message);
+  } on UnsupportedActivityException catch (e) {
+    return BuilderIssue('engineId', e.message);
+  } on Object catch (e) {
+    return BuilderIssue('engineParams', '$e');
+  }
+}
+
+/// Whether the game of [draft] can be played with these choices in place
+/// of the ones of the draft (texts are not looked at). The builder lists
+/// only choices that fit, so a specialist does not meet the rules of the
+/// app as errors (BK-124, U11).
+bool builderFits(
+  BuilderDraft draft,
+  PictureBank bank, {
+  Map<String, String>? itemTags,
+  String? primarySkill,
+  int? questionCount,
+}) {
+  final json = draft.configJson();
+  final skill = primarySkill ?? draft.primarySkill;
+  try {
+    final config = ActivityConfig.fromJson({
+      ...json,
+      'activityId': builderPlaceholderId(skill.split('.').first),
+      'domain': skill.split('.').first,
+      'targetSkills': {
+        'primary': skill,
+        'secondary': [
+          for (final s in draft.secondarySkills)
+            if (s != skill) s,
+        ],
+      },
+      'questionCount': questionCount ?? draft.questionCount,
+      'contentRef': {
+        ...json['contentRef']! as Map<String, Object?>,
+        'contentSetId': bank.contentSetId,
+        'itemTags': itemTags ?? draft.itemTags,
+      },
+    });
+    return _resolveIssue(config, bank.content) == null;
+  } on ActivityDataException {
+    return false;
+  }
+}
+
+/// Numbers of questions that work with the choices of [draft].
+List<int> fittingQuestionCounts(BuilderDraft draft, PictureBank bank) => [
+  for (var n = 1; n <= maxBuilderQuestions; n++)
+    if (builderFits(draft, bank, questionCount: n)) n,
+];
+
+/// Largest number of questions the builder offers. [Suggestion] A longer
+/// activity is tiring; the file format accepts up to 50.
+const maxBuilderQuestions = 20;
+
+/// Moves the number of questions to the nearest one that works after a
+/// setting changed (some games need a multiple of the cards or targets).
+void fitQuestionCount(BuilderDraft draft, PictureBank bank) {
+  if (builderFits(draft, bank)) return;
+  final fitting = fittingQuestionCounts(draft, bank);
+  if (fitting.isEmpty) return;
+  fitting.sort(
+    (a, b) => (a - draft.questionCount).abs().compareTo(
+      (b - draft.questionCount).abs(),
+    ),
+  );
+  draft.questionCount = fitting.first;
 }

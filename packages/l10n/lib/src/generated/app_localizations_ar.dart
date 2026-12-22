@@ -535,6 +535,318 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activityNameDefault => 'لعبة';
 
   @override
+  String get taxonomyDomainCog => 'المهارات المعرفية';
+
+  @override
+  String get taxonomyDomainAtt => 'الانتباه والتركيز';
+
+  @override
+  String get taxonomyDomainVis => 'الإدراك البصري';
+
+  @override
+  String get taxonomyDomainAud => 'الإدراك السمعي';
+
+  @override
+  String get taxonomyDomainLng => 'الكلام واللغة';
+
+  @override
+  String get taxonomyDomainMot => 'المهارات الحركية';
+
+  @override
+  String get taxonomyDomainSoc => 'المهارات الاجتماعية والانفعالية';
+
+  @override
+  String get taxonomyDomainAca => 'الاستعداد الأكاديمي';
+
+  @override
+  String get taxonomyDomainDls => 'مهارات الحياة اليومية';
+
+  @override
+  String get taxonomySkillCogMem => 'الذاكرة';
+
+  @override
+  String get taxonomySkillCogLog => 'التفكير المنطقي';
+
+  @override
+  String get taxonomySkillCogPrb => 'حل المشكلات';
+
+  @override
+  String get taxonomySkillCogCls => 'التصنيف';
+
+  @override
+  String get taxonomySkillCogSeq => 'ترتيب التسلسل';
+
+  @override
+  String get taxonomySkillCogCae => 'السبب والنتيجة';
+
+  @override
+  String get taxonomySkillCogPln => 'التخطيط';
+
+  @override
+  String get taxonomySkillCogRel => 'فهم العلاقات';
+
+  @override
+  String get taxonomySkillAttVis => 'الانتباه البصري';
+
+  @override
+  String get taxonomySkillAttAud => 'الانتباه السمعي';
+
+  @override
+  String get taxonomySkillAttSel => 'الانتباه الانتقائي';
+
+  @override
+  String get taxonomySkillAttSus => 'الانتباه المستمر';
+
+  @override
+  String get taxonomySkillAttShf => 'تحويل الانتباه';
+
+  @override
+  String get taxonomySkillAttInh => 'كفّ الاستجابة';
+
+  @override
+  String get taxonomySkillAttVsr => 'البحث البصري';
+
+  @override
+  String get taxonomySkillVisDsc => 'التمييز البصري';
+
+  @override
+  String get taxonomySkillVisShp => 'التعرّف على الأشكال';
+
+  @override
+  String get taxonomySkillVisCol => 'التعرّف على الألوان';
+
+  @override
+  String get taxonomySkillVisMem => 'الذاكرة البصرية';
+
+  @override
+  String get taxonomySkillVisFgr => 'إدراك الشكل والخلفية';
+
+  @override
+  String get taxonomySkillVisSpa => 'العلاقات المكانية';
+
+  @override
+  String get taxonomySkillVisClo => 'الإغلاق البصري';
+
+  @override
+  String get taxonomySkillVisMas => 'المطابقة والفرز';
+
+  @override
+  String get taxonomySkillAudRec => 'التعرّف على الأصوات';
+
+  @override
+  String get taxonomySkillAudDsc => 'التمييز السمعي';
+
+  @override
+  String get taxonomySkillAudMem => 'الذاكرة السمعية';
+
+  @override
+  String get taxonomySkillAudSeq => 'ترتيب الأصوات';
+
+  @override
+  String get taxonomySkillAudIns => 'اتباع التعليمات المنطوقة';
+
+  @override
+  String get taxonomySkillAudEnv => 'التعرّف على أصوات البيئة';
+
+  @override
+  String get taxonomySkillLngRec => 'اللغة الاستقبالية';
+
+  @override
+  String get taxonomySkillLngExp => 'اللغة التعبيرية';
+
+  @override
+  String get taxonomySkillLngVoc => 'تنمية الحصيلة اللغوية';
+
+  @override
+  String get taxonomySkillLngNam => 'تسمية الأشياء';
+
+  @override
+  String get taxonomySkillLngSen => 'بناء الجملة';
+
+  @override
+  String get taxonomySkillLngQst => 'فهم الأسئلة';
+
+  @override
+  String get taxonomySkillLngIns => 'اتباع التعليمات';
+
+  @override
+  String get taxonomySkillLngSto => 'فهم القصة';
+
+  @override
+  String get taxonomySkillLngDes => 'وصف الصور';
+
+  @override
+  String get taxonomySkillMotFin => 'المهارات الحركية الدقيقة';
+
+  @override
+  String get taxonomySkillMotHec => 'التآزر البصري الحركي';
+
+  @override
+  String get taxonomySkillMotFng => 'التحكم في الأصابع';
+
+  @override
+  String get taxonomySkillMotTrc => 'تتبّع الخطوط والأشكال';
+
+  @override
+  String get taxonomySkillMotDnd => 'السحب والإفلات';
+
+  @override
+  String get taxonomySkillMotPln => 'التخطيط الحركي';
+
+  @override
+  String get taxonomySkillSocEmr => 'التعرّف على المشاعر';
+
+  @override
+  String get taxonomySkillSocSit => 'فهم المواقف الاجتماعية';
+
+  @override
+  String get taxonomySkillSocRsp => 'الاستجابات الاجتماعية المناسبة';
+
+  @override
+  String get taxonomySkillSocTrn => 'تبادل الأدوار';
+
+  @override
+  String get taxonomySkillSocCom => 'التواصل';
+
+  @override
+  String get taxonomySkillSocReg => 'تنظيم الانفعالات';
+
+  @override
+  String get taxonomySkillSocDly => 'مواقف الحياة اليومية';
+
+  @override
+  String get taxonomySkillAcaNum => 'التعرّف على الأرقام';
+
+  @override
+  String get taxonomySkillAcaCnt => 'العدّ';
+
+  @override
+  String get taxonomySkillAcaMth => 'المفاهيم الرياضية الأساسية';
+
+  @override
+  String get taxonomySkillAcaLet => 'التعرّف على الحروف';
+
+  @override
+  String get taxonomySkillAcaPho => 'الوعي الصوتي';
+
+  @override
+  String get taxonomySkillAcaRdr => 'الاستعداد للقراءة';
+
+  @override
+  String get taxonomySkillAcaWrr => 'الاستعداد للكتابة';
+
+  @override
+  String get taxonomySkillDlsHyg => 'النظافة الشخصية';
+
+  @override
+  String get taxonomySkillDlsDrs => 'ارتداء الملابس';
+
+  @override
+  String get taxonomySkillDlsOrg => 'تنظيم الأغراض الشخصية';
+
+  @override
+  String get taxonomySkillDlsRtn => 'فهم الروتين اليومي';
+
+  @override
+  String get taxonomySkillDlsSaf => 'الوعي بالسلامة';
+
+  @override
+  String get taxonomySkillDlsInd => 'الاستقلالية';
+
+  @override
+  String get taxonomyDomainOther => 'مجال آخر';
+
+  @override
+  String get taxonomySkillOther => 'مهارة أخرى';
+
+  @override
+  String get gameNameMemoryCards => 'بطاقات الذاكرة';
+
+  @override
+  String get gameNameOddOneOut => 'ابحث عن المختلف';
+
+  @override
+  String get gameNameSequenceComplete => 'أكمل التسلسل';
+
+  @override
+  String get gameNameMatchIdentical => 'مطابقة الصور المتماثلة';
+
+  @override
+  String get gameNameMatchRelated => 'مطابقة الأشياء المترابطة';
+
+  @override
+  String get gameNameSoundPicture => 'مطابقة الصوت بالصورة';
+
+  @override
+  String get gameNameCategorySort => 'التصنيف في مجموعات';
+
+  @override
+  String get gameNameHiddenObjects => 'البحث عن الأشياء المختبئة';
+
+  @override
+  String get gameNameMissingPart => 'أكمل الصورة الناقصة';
+
+  @override
+  String get gameNameDragPuzzle => 'تركيب الصورة';
+
+  @override
+  String get gameNameTrace => 'تتبّع الخطوط والأشكال';
+
+  @override
+  String get gameNameEmotionFaces => 'التعرّف على المشاعر من الوجوه';
+
+  @override
+  String get gameNameRoutineOrder => 'ترتيب الروتين اليومي';
+
+  @override
+  String get gameNameAudioInstructions => 'اتباع التعليمات الصوتية';
+
+  @override
+  String get gameNameRepeatSequence => 'تذكّر التسلسل وتكراره';
+
+  @override
+  String get gameNameWhatIsMissing => 'ما الذي اختفى؟';
+
+  @override
+  String get gameNameCompare => 'مقارنة الأحجام والكميات';
+
+  @override
+  String get gameNameSentenceBuilder => 'تكوين الجمل بالصور';
+
+  @override
+  String get gameNameSocialChoice => 'اختيار السلوك الاجتماعي المناسب';
+
+  @override
+  String get gameNameStory => 'القصص التفاعلية';
+
+  @override
+  String get gameNameObjectFunction => 'معرفة استخدام الأشياء';
+
+  @override
+  String get gameNameMaze => 'المتاهة';
+
+  @override
+  String get gameNameSpotDifference => 'اكتشاف الاختلافات';
+
+  @override
+  String get gameNameColorsShapes => 'الألوان والأشكال';
+
+  @override
+  String get gameNameCounting => 'العدّ التفاعلي';
+
+  @override
+  String get gameNameRuleSwitch => 'التصنيف مع تغيير القاعدة';
+
+  @override
+  String get gameNameTapOnly => 'المس المطلوب فقط';
+
+  @override
+  String get gameNameCauseEffect => 'السبب والنتيجة';
+
+  @override
+  String get gameNameOther => 'لعبة أخرى';
+
+  @override
   String get dashAppTitle => 'بناء – لوحة المتابعة';
 
   @override
@@ -672,7 +984,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashFieldRequired => 'هذا الحقل مطلوب.';
 
   @override
-  String get dashEmailInvalid => 'أدخل بريداً إلكترونياً صحيحاً.';
+  String get dashEmailInvalid => 'أدخل بريدًا إلكترونيًا صحيحًا.';
 
   @override
   String get dashSignInTitle => 'تسجيل دخول فريق المركز';
@@ -694,7 +1006,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashResetSent =>
-      'إذا كان هذا البريد مسجلاً، فستصلك رسالة لإعادة تعيين كلمة المرور.';
+      'إذا كان هذا البريد مسجلًا، فستصلك رسالة لإعادة تعيين كلمة المرور.';
 
   @override
   String get dashSessionExpired =>
@@ -714,7 +1026,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashNewPasswordLabel => 'كلمة مرور جديدة (8 أحرف على الأقل)';
 
   @override
-  String get dashPasswordTooShort => 'كلمة المرور قصيرة جداً.';
+  String get dashPasswordTooShort => 'كلمة المرور قصيرة جدًا.';
 
   @override
   String get dashInviteAccept => 'إنشاء الحساب';
@@ -767,7 +1079,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashDeactivateConfirmBody =>
-      'لن يتمكن هذا الحساب من الدخول، ويبقى سجله محفوظاً. يمكن إعادة تفعيله بمنحه دوراً من جديد.';
+      'لن يتمكن هذا الحساب من الدخول، ويبقى سجله محفوظًا. يمكن إعادة تفعيله بمنحه دورًا من جديد.';
 
   @override
   String dashRolesDialogTitle(String name) {
@@ -776,7 +1088,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashRolesAtLeastOne =>
-      'اختر دوراً واحداً على الأقل. لإزالة كل الأدوار استخدم إيقاف الحساب.';
+      'اختر دورًا واحدًا على الأقل. لإزالة كل الأدوار استخدم إيقاف الحساب.';
 
   @override
   String get dashInviteDialogTitle => 'دعوة إلى بناء';
@@ -797,7 +1109,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashInviteEmailPending =>
-      'الإرسال التلقائي بالبريد سيتوفر بعد قرار الاستضافة (D7). حتى ذلك الحين انسخ الرابط وأرسله بنفسك.';
+      'لا تُرسل الدعوات بالبريد تلقائيًا بعد. انسخ الرابط وأرسله بنفسك.';
 
   @override
   String get dashCopyLink => 'نسخ الرابط';
@@ -875,7 +1187,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'نحفظ أقل قدر ممكن من البيانات: لا تشخيص ولا اسم رسمي.';
 
   @override
-  String get dashSelectChild => 'اختر طفلاً لعرض التفاصيل.';
+  String get dashSelectChild => 'اختر طفلًا لعرض التفاصيل.';
 
   @override
   String get dashChildrenEmptyAdmin => 'لا يوجد أطفال بعد. أضف أول طفل.';
@@ -921,11 +1233,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashChooseGuardian => 'اختر ولي أمر';
 
   @override
-  String get dashChooseSpecialist => 'اختر أخصائياً';
+  String get dashChooseSpecialist => 'اختر أخصائيًا';
 
   @override
   String get dashNoCandidates =>
-      'لا يوجد حساب متاح. ادعُ الشخص أولاً من صفحة المستخدمين.';
+      'لا يوجد حساب متاح. ادعُ الشخص أولًا من صفحة المستخدمين.';
 
   @override
   String get dashConsentGiven => 'موافقة مسجلة';
@@ -964,7 +1276,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashDeactivateChildBody =>
-      'سيختفي الطفل من الأجهزة عند المزامنة التالية، ويبقى سجله محفوظاً.';
+      'سيختفي الطفل من الأجهزة عند المزامنة التالية، ويبقى سجله محفوظًا.';
 
   @override
   String get dashReactivateChild => 'إعادة التفعيل';
@@ -974,7 +1286,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashRequestDeletionBody =>
-      'يُسجَّل الطلب ويختفي الطفل من الأجهزة فوراً. يتم الحذف حسب سياسة الاحتفاظ بالبيانات التي ما زالت قيد القرار (D7). لا يمكن التراجع عن الطلب من هنا.';
+      'يُسجَّل الطلب ويختفي الطفل من الأجهزة فورًا. لا تُحذف البيانات الآن: يبدأ الحذف بعد اكتمال المراجعة القانونية لحماية البيانات. لا يمكن التراجع عن الطلب من هنا.';
 
   @override
   String get dashAdminNote => 'ملاحظة إدارية';
@@ -1031,11 +1343,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashLastSyncLabel => 'آخر مزامنة';
 
   @override
-  String get dashContextMix => 'المنزل والمركز';
+  String get dashContextMix => 'البيت والمركز';
 
   @override
   String dashContextMixValue(String home, String center) {
-    return 'المنزل $home · المركز $center';
+    return 'البيت $home · المركز $center';
   }
 
   @override
@@ -1073,7 +1385,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashRemoveEntryBody(String skill) {
-    return 'حذف المدخل الخاص بالمهارة $skill من الملف التطوري؟';
+    return 'هل تريد حذف «$skill» من الملف التطوري؟';
   }
 
   @override
@@ -1098,14 +1410,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashAccommodationsSection => 'التسهيلات';
 
   @override
-  String get dashTapToPlace => 'النقر بدلاً من السحب';
+  String get dashTapToPlace => 'اللمس بدلًا من السحب';
 
   @override
   String get dashReinforcement => 'كثافة التعزيز';
 
   @override
-  String get dashPendingClinicalOwner =>
-      'تُحدَّد القيم مع المسؤول السريري (D6)';
+  String get dashPendingClinicalOwner => 'يحدد المسؤول السريري القيم لاحقًا';
 
   @override
   String get dashSettingsSyncNote =>
@@ -1123,7 +1434,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashPurposeBody =>
-      'اختر سبب الاطلاع. يُسجَّل اطلاع الإدارة على البيانات السريرية مع السبب.';
+      'اختر سبب الاطلاع. يُسجَّل اطلاع الإدارة على بيانات المتابعة مع السبب.';
 
   @override
   String get dashPurposeCaseReview => 'مراجعة الحالة';
@@ -1175,14 +1486,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashSessionNote(String minutes) {
-    return 'تنتهي الجلسة تلقائياً بعد $minutes دقيقة من عدم النشاط.';
+    return 'تنتهي الجلسة تلقائيًا عند عدم النشاط. المدة بالدقائق: $minutes';
   }
 
   @override
   String get dashMfaSection => 'التحقق بخطوتين';
 
   @override
-  String get dashMfaLater => 'لاحقاً';
+  String get dashMfaLater => 'غير متاح بعد';
 
   @override
   String get syncStatusTitle => 'النتائج';
@@ -1666,7 +1977,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashErrorPublishBlocked =>
-      'لا يمكن الاعتماد أو النشر: النسخة فيها صوت مولّد آلياً أو ملاحظات صور ناقصة.';
+      'لا يمكن الاعتماد أو النشر: النسخة فيها صوت مولّد آليًا أو ملاحظات صور ناقصة.';
 
   @override
   String get dashErrorNotAssignable =>
@@ -1712,7 +2023,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashAssessmentsEmpty =>
-      'لا توجد تقييمات مسجّلة. يمكن العمل بدون تقييم.';
+      'لا توجد تقييمات مسجّلة. يمكن العمل دون تقييم.';
 
   @override
   String get dashAssessmentsNote => 'سجلات التقييم للفريق فقط ولا تظهر للأهل.';
@@ -1733,7 +2044,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashAssignmentEnded => 'منتهٍ';
 
   @override
-  String get dashAssignmentPaused => 'موقوف مؤقتاً';
+  String get dashAssignmentPaused => 'موقوف مؤقتًا';
 
   @override
   String get dashAssignmentReplaced => 'مستبدَل';
@@ -1754,7 +2065,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashBlockerAssetNotes => 'ملاحظات الصور ناقصة';
 
   @override
-  String get dashBlockerTts => 'فيها صوت مولّد آلياً';
+  String get dashBlockerTts => 'فيها صوت مولّد آليًا';
 
   @override
   String get dashBoy => 'ولد';
@@ -1848,7 +2159,7 @@ class AppLocalizationsAr extends AppLocalizations {
     String sessions,
     String contexts,
   ) {
-    return '$metric $threshold٪ في $sessions جلسات · $contexts';
+    return '$metric: $threshold٪ · عدد الجلسات: $sessions · $contexts';
   }
 
   @override
@@ -1887,11 +2198,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String dashLevelValue(String level) {
+    return 'المستوى $level';
+  }
+
+  @override
   String get dashDismiss => 'إخفاء';
 
   @override
   String dashDistractorsValue(String count) {
-    return '$count خيارات مشتتة';
+    return 'الخيارات الأخرى: $count';
   }
 
   @override
@@ -1922,14 +2238,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashFilterSkill => 'المهارة';
 
   @override
-  String get dashFreePractice => 'اللعب الحر';
+  String get dashFreePractice => 'التدريب الحر';
 
   @override
   String get dashFreePracticeHelp =>
       'يختار الطفل من الأنشطة المنشورة في المجالات المحددة.';
 
   @override
-  String get dashFreePracticeSwitch => 'السماح باللعب الحر';
+  String get dashFreePracticeSwitch => 'السماح بالتدريب الحر';
 
   @override
   String get dashFrequency => 'عدد المرات في الأسبوع والأيام';
@@ -1973,11 +2289,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashHintLevelsValue(String levels) {
-    return 'مستويات المساعدة: $levels';
+    return 'خطوات التلميح: $levels';
   }
 
   @override
-  String get dashHintsOn => 'المساعدة مفعّلة';
+  String get dashHintsOn => 'التلميحات مفعّلة';
 
   @override
   String get dashHistory => 'السجل';
@@ -1998,7 +2314,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashHistoryLocked => 'ثُبّتت الصعوبة';
 
   @override
-  String get dashHistoryPaused => 'أُوقف مؤقتاً';
+  String get dashHistoryPaused => 'أُوقف مؤقتًا';
 
   @override
   String get dashHistoryReplaced => 'استُبدل';
@@ -2017,7 +2333,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashHomeTitle(String name) {
-    return 'مرحباً $name';
+    return 'مرحبًا $name';
   }
 
   @override
@@ -2025,7 +2341,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashItemCriteriaMetDetail(String skill) {
-    return 'هدف المهارة $skill بلغ المعيار المحدد';
+    return 'هدف «$skill» بلغ المعيار المحدد';
   }
 
   @override
@@ -2033,7 +2349,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashItemNewResultsDetail(String count) {
-    return '$count جلسات منذ آخر مراجعة';
+    return 'الجلسات منذ آخر مراجعة: $count';
   }
 
   @override
@@ -2060,10 +2376,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashLibrarySubtitle =>
-      'الأنشطة المنشورة، مع المعاينة بدون تسجيل أي نتائج';
+      'الأنشطة المنشورة، مع المعاينة دون تسجيل أي نتائج';
 
   @override
   String get dashLibraryTitle => 'مكتبة الأنشطة';
+
+  @override
+  String get dashActivityUnnamed => 'نشاط';
 
   @override
   String get dashLocaleWarning => 'غير متوفر بلغة الطفل';
@@ -2101,7 +2420,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashMenuLibrary => 'مكتبة الأنشطة';
 
   @override
-  String get dashMetricIndependent => 'دقة بدون مساعدة';
+  String get dashMetricIndependent => 'دقة دون مساعدة';
 
   @override
   String get dashMetricSessions => 'جلسات مكتملة';
@@ -2128,7 +2447,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashObservationsNote =>
-      'الملاحظات الخاصة لا تظهر للأهل أبداً. القابلة للمشاركة تظهر فقط بعد أن تشاركها.';
+      'الملاحظات الخاصة لا تظهر للأهل أبدًا. القابلة للمشاركة تظهر فقط بعد أن تشاركها.';
 
   @override
   String get dashOpenPlan => 'فتح الخطة';
@@ -2154,13 +2473,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashPause => 'إيقاف مؤقت';
 
   @override
-  String dashPendingDecision(String id) {
-    return 'بانتظار القرار $id';
-  }
-
-  @override
-  String dashPerWeek(String count) {
-    return '$count مرات في الأسبوع';
+  String dashPerWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مرة في الأسبوع',
+      few: '$count مرات في الأسبوع',
+      two: 'مرتان في الأسبوع',
+      one: 'مرة واحدة في الأسبوع',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2210,7 +2532,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashPreviewEnded => 'انتهت المعاينة.';
 
   @override
-  String get dashPreviewHint => 'مساعدة';
+  String get dashPreviewHint => 'تلميح';
 
   @override
   String get dashPreviewNotRecorded => 'معاينة: لا يُسجَّل أي شيء لأي طفل';
@@ -2232,8 +2554,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashPreviewTryAgain => 'حاول مرة أخرى – متابعة';
 
   @override
-  String get dashPreviewUnavailable =>
-      'المعاينة غير متوفرة لهذا النشاط في هذه النسخة من لوحة التحكم.';
+  String get dashPreviewUnavailable => 'المعاينة غير متاحة لهذا النشاط.';
 
   @override
   String get dashPublish => 'نشر';
@@ -2246,7 +2567,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashQuestionsValue(String count) {
-    return '$count أسئلة';
+    return 'عدد الأسئلة: $count';
   }
 
   @override
@@ -2385,17 +2706,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashSuggestionCriteriaMet(String skill) {
-    return 'قد يكون هدف المهارة $skill جاهزاً للمراجعة';
+    return 'قد يكون هدف «$skill» جاهزًا للمراجعة';
   }
 
   @override
   String dashSuggestionManyAssisted(String skill) {
-    return 'محاولات كثيرة بمساعدة في $skill: قد يفيد تعديل المستوى';
+    return 'محاولات كثيرة بمساعدة في «$skill»: قد يفيد تعديل المستوى';
   }
 
   @override
   String dashSuggestionNoHomeActivity(String days) {
-    return 'لا نشاط في البيت منذ $days أيام';
+    return 'عدد الأيام دون نشاط في البيت: $days';
   }
 
   @override
@@ -2403,7 +2724,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashSuggestionsNote =>
-      'اقتراحات محسوبة من البيانات للفريق فقط. ليست تشخيصاً ولا تظهر للأهل.';
+      'اقتراحات محسوبة من البيانات للفريق فقط. ليست تشخيصًا ولا تظهر للأهل.';
 
   @override
   String get dashSuitableForHome => 'مناسب للبيت';
@@ -2436,7 +2757,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashTimeLimit => 'حد زمني';
 
   @override
-  String get dashTimeLimitOff => 'بدون حد زمني';
+  String get dashTimeLimitOff => 'دون حد زمني';
 
   @override
   String dashTimeLimitValue(String seconds) {
@@ -2458,7 +2779,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashVisibilityPrivate => 'خاصة بالفريق';
 
   @override
-  String get dashVisibilityPrivateHelp => 'لا تظهر للأهل أبداً.';
+  String get dashVisibilityPrivateHelp => 'لا تظهر للأهل أبدًا.';
 
   @override
   String get dashVisibilityReleasable => 'قابلة للمشاركة';
@@ -2764,8 +3085,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashPeriodLabel => 'الفترة';
 
   @override
-  String dashPeriodWeeks(String count) {
-    return '$count أسابيع';
+  String dashPeriodWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أسبوعًا',
+      few: '$count أسابيع',
+      two: 'أسبوعان',
+      one: 'أسبوع واحد',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2815,7 +3144,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashRoleSecondary => 'تُمارَس أيضًا';
 
   @override
-  String get dashSourceGame => 'النشاط';
+  String get dashSourceGame => 'لعبة';
 
   @override
   String get dashSourceParentReport => 'تقرير ولي الأمر';
@@ -2879,7 +3208,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashGoalFigures(String trials, String pct) {
-    return 'آخر الجلسات: $trials محاولات، $pct٪ صحيح دون مساعدة';
+    return 'آخر الجلسات: عدد المحاولات $trials، الصحيح دون مساعدة $pct٪';
   }
 
   @override
@@ -2916,7 +3245,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashSessionLine(String date, String place, String version) {
-    return '$date · $place · v$version';
+    return '$date · $place · النسخة $version';
   }
 
   @override
@@ -2938,6 +3267,60 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashColErrorType => 'نوع الخطأ';
+
+  @override
+  String get dashErrTypeOther => 'إجابة أخرى';
+
+  @override
+  String get dashErrTypePairMismatch => 'بطاقتان غير متطابقتين';
+
+  @override
+  String get dashErrTypeSimilar => 'اختيار شيء مشابه أو قريب';
+
+  @override
+  String get dashErrTypeInGroup => 'اختيار شيء من نفس المجموعة';
+
+  @override
+  String get dashErrTypeStillThere => 'اختيار شيء لم يختفِ';
+
+  @override
+  String get dashErrTypeColour => 'خلط بين الألوان';
+
+  @override
+  String get dashErrTypeShape => 'خلط بين الأشكال';
+
+  @override
+  String get dashErrTypeFeeling => 'اختيار شعور آخر';
+
+  @override
+  String get dashErrTypeOffByOne => 'أكثر أو أقل بواحد';
+
+  @override
+  String get dashErrTypeNumber => 'اختيار رقم آخر';
+
+  @override
+  String get dashErrTypeReversed => 'اختيار العكس';
+
+  @override
+  String get dashErrTypeOrder => 'ترتيب مختلف';
+
+  @override
+  String get dashErrTypeLeftOut => 'عنصر ناقص';
+
+  @override
+  String get dashErrTypePlace => 'وضع في مكان آخر';
+
+  @override
+  String get dashErrTypeOldRule => 'الاستمرار على القاعدة السابقة';
+
+  @override
+  String get dashErrTypeEmptyPlace => 'لمس مكان فارغ';
+
+  @override
+  String get dashErrTypeNoTouch => 'لم يلمس الصورة المطلوبة';
+
+  @override
+  String get dashErrTypeExtraTouch => 'لمس صورة غير مطلوبة';
 
   @override
   String get dashOutcomeCorrect => 'صحيح';
@@ -2969,8 +3352,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashSessionStopped => 'توقف مبكرًا';
 
   @override
-  String get dashNewResultsWindow =>
-      '\"نتائج جديدة من البيت\" في صفحة الأخصائي';
+  String get dashNewResultsWindow => '«نتائج جديدة من البيت» في صفحة الأخصائي';
 
   @override
   String get dashWindowSinceReview => 'منذ آخر مراجعة';
@@ -2980,7 +3362,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashItemNewResults7Days(String count) {
-    return '$count جلسات في آخر 7 أيام';
+    return 'الجلسات في آخر 7 أيام: $count';
   }
 
   @override
@@ -3219,7 +3601,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashReportPrintUnavailable =>
-      'الطباعة متاحة في لوحة التحكم على الويب. افتح هذه الصفحة في متصفح.';
+      'الطباعة متاحة عند فتح لوحة المتابعة في متصفح الإنترنت.';
 
   @override
   String get dashReportSkills => 'التدريب حسب المهارة';
@@ -3257,14 +3639,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashTabUsage => 'الاستخدام';
 
   @override
-  String get dashTabAudit => 'سجل المراجعة';
+  String get dashTabAudit => 'سجل التدقيق';
 
   @override
   String get dashTabData => 'الحفظ والتصدير';
 
   @override
-  String dashLastDays(String days) {
-    return 'آخر $days يومًا';
+  String dashLastDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'آخر $days يومًا',
+      few: 'آخر $days أيام',
+      two: 'آخر يومين',
+      one: 'آخر يوم',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3290,10 +3680,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashUsagePlayed => 'تدرّبوا خلال الفترة';
 
   @override
-  String get dashUsageAssignments => 'الأنشطة المعيّنة';
+  String get dashUsageAssignments => 'الأنشطة المسندة';
 
   @override
-  String get dashUsageActiveHome => 'نشطة في المنزل';
+  String get dashUsageActiveHome => 'نشطة في البيت';
 
   @override
   String get dashUsageActiveCenter => 'نشطة في المركز';
@@ -3335,7 +3725,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashAuditHelp =>
-      'من قام بماذا ومتى. لا يمكن تعديل السجلات، وهي تحتوي على رموز فقط، وليس على نصوص ملاحظات المتابعة.';
+      'من قام بماذا ومتى. لا يمكن تعديل السجلات، ولا تحتوي على نصوص ملاحظات المتابعة.';
 
   @override
   String get dashAuditFilter => 'عرض';
@@ -3371,7 +3761,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashAuditPlans => 'الخطط والأهداف';
 
   @override
-  String get dashAuditAssignments => 'الأنشطة المعيّنة';
+  String get dashAuditAssignments => 'الأنشطة المسندة';
 
   @override
   String get dashAuditReleases => 'ما تمت مشاركته مع الأسر';
@@ -3386,7 +3776,192 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashAuditData => 'تصدير البيانات وحذفها';
 
   @override
-  String get dashAuditRetention => 'مهمة الحفظ';
+  String get dashAuditRetention => 'حفظ البيانات';
+
+  @override
+  String get dashAuditActionSignedIn => 'تسجيل دخول أحد أعضاء الفريق';
+
+  @override
+  String get dashAuditActionClinicalRead => 'اطلاع الإدارة على بيانات المتابعة';
+
+  @override
+  String get dashAuditActionProfileOpened => 'فتح ملف طفل';
+
+  @override
+  String get dashAuditActionAccountDeactivated => 'إيقاف حساب';
+
+  @override
+  String get dashAuditActionRolesChanged => 'تغيير أدوار حساب';
+
+  @override
+  String get dashAuditActionRoleGranted => 'منح دور';
+
+  @override
+  String get dashAuditActionRoleRevoked => 'إزالة دور';
+
+  @override
+  String get dashAuditActionInvitationCreated => 'إنشاء دعوة';
+
+  @override
+  String get dashAuditActionInvitationResent => 'إعادة إرسال دعوة';
+
+  @override
+  String get dashAuditActionInvitationCancelled => 'إلغاء دعوة';
+
+  @override
+  String get dashAuditActionInvitationUsed => 'قبول دعوة';
+
+  @override
+  String get dashAuditActionInvitationChanged => 'تعديل دعوة';
+
+  @override
+  String get dashAuditActionChildCreated => 'إضافة طفل';
+
+  @override
+  String get dashAuditActionChildUpdated => 'تعديل بيانات طفل';
+
+  @override
+  String get dashAuditActionChildDeactivated => 'إيقاف ملف طفل';
+
+  @override
+  String get dashAuditActionChildReactivated => 'إعادة تفعيل ملف طفل';
+
+  @override
+  String get dashAuditActionChildNote => 'تعديل الملاحظة الإدارية';
+
+  @override
+  String get dashAuditActionGuardianLinked => 'ربط ولي أمر';
+
+  @override
+  String get dashAuditActionGuardianUnlinked => 'إلغاء ربط ولي أمر';
+
+  @override
+  String get dashAuditActionCaseAssigned => 'إسناد طفل إلى أخصائي';
+
+  @override
+  String get dashAuditActionCaseEnded => 'إنهاء إسناد أخصائي';
+
+  @override
+  String get dashAuditActionConsentGiven => 'تسجيل موافقة';
+
+  @override
+  String get dashAuditActionConsentWithdrawn => 'سحب موافقة';
+
+  @override
+  String get dashAuditActionPlanCreated => 'إنشاء خطة';
+
+  @override
+  String get dashAuditActionPlanSaved => 'حفظ نسخة جديدة من الخطة';
+
+  @override
+  String get dashAuditActionGoalCreated => 'إضافة هدف';
+
+  @override
+  String get dashAuditActionGoalChanged => 'تعديل هدف';
+
+  @override
+  String get dashAuditActionGoalClosed => 'إغلاق هدف';
+
+  @override
+  String get dashAuditActionAssignmentCreated => 'إسناد نشاط';
+
+  @override
+  String get dashAuditActionAssignmentPaused => 'إيقاف نشاط مؤقتًا';
+
+  @override
+  String get dashAuditActionAssignmentResumed => 'استئناف نشاط';
+
+  @override
+  String get dashAuditActionAssignmentReplaced => 'استبدال نشاط';
+
+  @override
+  String get dashAuditActionAssignmentEnded => 'إنهاء نشاط';
+
+  @override
+  String get dashAuditActionAssignmentEdited => 'تعديل نشاط مسند';
+
+  @override
+  String get dashAuditActionDifficultyLocked => 'تثبيت مستوى الصعوبة';
+
+  @override
+  String get dashAuditActionDifficultyUnlocked => 'إلغاء تثبيت مستوى الصعوبة';
+
+  @override
+  String get dashAuditActionFreePractice => 'تغيير إعداد التدريب الحر';
+
+  @override
+  String get dashAuditActionAssessment => 'تسجيل تقييم أو تعديله';
+
+  @override
+  String get dashAuditActionObservation => 'تسجيل ملاحظة أو تعديلها';
+
+  @override
+  String get dashAuditActionObservationRemoved => 'حذف ملاحظة';
+
+  @override
+  String get dashAuditActionObservationVisibility => 'تغيير من يرى الملاحظة';
+
+  @override
+  String get dashAuditActionSuggestion => 'التعامل مع اقتراح';
+
+  @override
+  String get dashAuditActionReviewMarked => 'مراجعة نتائج طفل';
+
+  @override
+  String get dashAuditActionReleaseCreated => 'مشاركة معلومة مع الأهل';
+
+  @override
+  String get dashAuditActionReleaseRevoked => 'سحب مشاركة مع الأهل';
+
+  @override
+  String get dashAuditActionReleaseChanged => 'تعديل مشاركة مع الأهل';
+
+  @override
+  String get dashAuditActionContentDraft => 'حفظ مسودة نشاط';
+
+  @override
+  String get dashAuditActionContentStatus => 'تغيير حالة مراجعة نشاط';
+
+  @override
+  String get dashAuditActionContentPublished => 'نشر نشاط';
+
+  @override
+  String get dashAuditActionContentImported => 'إضافة أنشطة إلى المكتبة';
+
+  @override
+  String get dashAuditActionComfortSettings => 'تغيير إعدادات الراحة';
+
+  @override
+  String get dashAuditActionAccommodations => 'تغيير التسهيلات';
+
+  @override
+  String get dashAuditActionCenterSettings => 'تغيير إعدادات المركز';
+
+  @override
+  String get dashAuditActionDataExported => 'تصدير بيانات طفل';
+
+  @override
+  String get dashAuditActionDeletionRequested => 'طلب حذف بيانات طفل';
+
+  @override
+  String get dashAuditActionDeletionChanged => 'تحديث طلب حذف';
+
+  @override
+  String get dashAuditActionRetentionCounted =>
+      'عدّ البيانات التي تجاوزت مدة الحفظ';
+
+  @override
+  String get dashAuditActionRetentionDeleted =>
+      'حذف البيانات التي تجاوزت مدة الحفظ';
+
+  @override
+  String get dashAuditActionUploadRefused => 'رفض نتائج مُرسلة من جهاز';
+
+  @override
+  String get dashAuditActionPin => 'ضبط الرمز السري أو قفله';
+
+  @override
+  String get dashAuditActionOther => 'إجراء آخر';
 
   @override
   String get dashAuditColTime => 'الوقت';
@@ -3413,7 +3988,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashAuditClientApp => 'التطبيق';
 
   @override
-  String get dashAuditClientDashboard => 'لوحة التحكم';
+  String get dashAuditClientDashboard => 'لوحة المتابعة';
 
   @override
   String get dashAuditClientServer => 'الخادم';
@@ -3432,16 +4007,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashRetentionPending =>
-      'هذه المدد مقترحة إلى أن تكتمل المراجعة القانونية لحماية البيانات (القرار D7). حتى ذلك الحين، لا يُحذف أي شيء؛ تقتصر المهمة على العد.';
+      'هذه المدد مسودة وتُعتمد بعد المراجعة القانونية لحماية البيانات. حتى ذلك الحين لا يُحذف أي شيء، ويقتصر النظام على العدّ.';
 
   @override
-  String get dashRetentionResults => 'بيانات التدريب بعد إيقاف الطفل';
+  String get dashRetentionResults => 'بيانات التدريب بعد إيقاف ملف الطفل';
 
   @override
-  String get dashRetentionClinical => 'الخطط وملاحظات المتابعة بعد إيقاف الطفل';
+  String get dashRetentionClinical =>
+      'الخطط وملاحظات المتابعة بعد إيقاف ملف الطفل';
 
   @override
-  String get dashRetentionAudit => 'سجل المراجعة';
+  String get dashRetentionAudit => 'سجل التدقيق';
 
   @override
   String get dashRetentionExports => 'ملفات التصدير';
@@ -3474,32 +4050,32 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashRetentionInvalid => 'أدخل عددًا صحيحًا من الأيام بين 1 و3650.';
 
   @override
-  String get dashRetentionRunTitle => 'تشغيل تجريبي';
+  String get dashRetentionRunTitle => 'عدّ تجريبي';
 
   @override
   String get dashRetentionRunHelp =>
-      'يحسب ما ستعالجه مهمة الحفظ اليوم. لا يغيّر التشغيل التجريبي شيئًا، ويُسجَّل في سجل المراجعة.';
+      'يحسب كم سجلًا تجاوز مدة الحفظ اليوم. لا يغيّر العدّ شيئًا، ويُسجَّل في سجل التدقيق.';
 
   @override
-  String get dashRetentionRunAction => 'تشغيل تجريبي';
+  String get dashRetentionRunAction => 'ابدأ العدّ';
 
   @override
   String dashRetentionRunDone(String date) {
-    return 'تشغيل تجريبي بتاريخ $date: لم يُحذف أي شيء.';
+    return 'عدّ تجريبي بتاريخ $date: لم يُحذف أي شيء.';
   }
 
   @override
   String get dashRetentionCandidates => 'تجاوزت مدة الحفظ';
 
   @override
-  String get dashRetentionDeletionOff => 'الحذف متوقف حتى القرار D7';
+  String get dashRetentionDeletionOff => 'لا يُحذف أي شيء الآن';
 
   @override
   String get dashExportTitle => 'تصدير البيانات عند الطلب';
 
   @override
   String get dashExportHelp =>
-      'يصدّر كل البيانات المحفوظة عن طفل واحد في ملف JSON، بناءً على طلب الأسرة. تُسجَّل كل عملية تصدير في سجل المراجعة.';
+      'يصدّر كل البيانات المحفوظة عن طفل واحد في ملف، بناءً على طلب الأسرة. تُسجَّل كل عملية تصدير في سجل التدقيق.';
 
   @override
   String get dashExportChild => 'الطفل';
@@ -3513,10 +4089,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get dashExportDownload => 'تنزيل JSON';
+  String get dashExportDownload => 'تنزيل الملف';
 
   @override
-  String get dashExportCopy => 'نسخ JSON';
+  String get dashExportCopy => 'نسخ المحتوى';
 
   @override
   String get dashExportCopied => 'تم النسخ';
@@ -3681,7 +4257,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashOffscreenNote =>
-      'نشاط واقعي يُنفذ في المنزل. يحدد ولي الأمر في التطبيق إن كان قد تم أو لم يتم؛ وتظهر هذه العلامات في النتائج كتقارير من ولي الأمر، بشكل منفصل عن نتائج الألعاب.';
+      'نشاط واقعي يُنفّذ في البيت. يحدد ولي الأمر في التطبيق هل تم النشاط أم لا، وتظهر إجابته في النتائج منفصلة عن نتائج الألعاب.';
 
   @override
   String get dashOffscreenTemplate => 'البدء بمهمة من القائمة';
@@ -3691,42 +4267,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashOffscreenDraftNote =>
-      'مهام القائمة تكون مسودات حتى يراجعها المسؤول الإكلينيكي';
+      'مهام القائمة مسودات حتى يراجعها المسؤول السريري';
 
   @override
   String get dashOffscreenTaskText => 'ما الذي يجب فعله';
 
   @override
-  String get dashOffscreenNoGoal => 'لا يوجد هدف: اختر هدفا أو مهمة من القائمة';
+  String get dashOffscreenNoGoal =>
+      'لا يوجد هدف: اختر هدفًا أو مهمة من القائمة';
 
   @override
   String get dashOffscreenNeedText => 'اكتب ما يجب فعله بالعربية والإنجليزية.';
 
   @override
   String get dashOffscreenNeedSkill =>
-      'اختر هدفا أو مهمة من القائمة لتحديد المهارة.';
+      'اختر هدفًا أو مهمة من القائمة لتحديد المهارة.';
 
   @override
   String get dashModeRecommend => 'اقتراح تغييرات';
 
   @override
   String get dashModeRecommendHint =>
-      'ستعرض صفحة النتائج اقتراحا لتغيير مستوى الصعوبة عندما تستوفي نتائج التدريب القواعد. لا يتغير شيء حتى تحفظه.';
+      'ستعرض صفحة النتائج اقتراحًا لتغيير مستوى الصعوبة عندما تستوفي نتائج التدريب القواعد. لا يتغير شيء حتى تحفظه.';
 
   @override
   String get dashModeRecommendLocked =>
-      'مستوى الصعوبة مقفل: لا تظهر اقتراحات ما دام القفل مفعلا.';
+      'مستوى الصعوبة مثبّت: لا تظهر اقتراحات ما دام التثبيت مفعّلًا.';
 
   @override
   String get dashRecTitle => 'اقتراحات للمراجعة';
 
   @override
   String get dashRecNotice =>
-      'تأتي الاقتراحات من قواعد بسيطة تطبق على نتائج التدريب في هذه الفترة. وهي ليست تقييما أو تشخيصا. القرار لك: لا يتغير شيء حتى تحفظه في لوحة التكليف.';
+      'تأتي الاقتراحات من قواعد بسيطة تُطبَّق على نتائج التدريب في هذه الفترة. وهي ليست تقييمًا أو تشخيصًا. القرار لك: لا يتغير شيء حتى تحفظه في صفحة الإسناد.';
 
   @override
   String dashRecPendingD6(String trials, String raise, String lower) {
-    return 'قواعد مؤقتة حتى يحددها المسؤول الإكلينيكي: $trials محاولات على الأقل، زيادة عند $raise% إجابات صحيحة دون مساعدة، ومزيد من الدعم أقل من $lower%';
+    return 'قواعد مبدئية إلى أن يعتمدها المسؤول السريري. الحد الأدنى للمحاولات: $trials. رفع المستوى عند $raise٪ إجابات صحيحة دون مساعدة، ودعم إضافي عند أقل من $lower٪.';
   }
 
   @override
@@ -3750,21 +4327,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String dashRecRelated(String activity, String other) {
-    return '$activity يسير بشكل جيد في أعلى مستوى: يُقترح أيضا $other';
+    return '$activity يسير بشكل جيد في أعلى مستوى: يُقترح أيضًا $other';
   }
 
   @override
   String dashRecGoal(String goal, String other) {
-    return 'الهدف $goal ليس له نشاط بعد: يُقترح $other';
+    return 'الهدف «$goal» ليس له نشاط بعد: يُقترح $other';
   }
 
   @override
   String dashRecEvidence(String trials, String independent, String assisted) {
-    return 'استنادا إلى $trials محاولة: $independent% إجابات صحيحة دون مساعدة، و$assisted% إجابات صحيحة مع المساعدة';
+    return 'عدد المحاولات: $trials. الإجابات الصحيحة دون مساعدة: $independent٪، وبمساعدة: $assisted٪';
   }
 
   @override
-  String get dashRecOpenW06 => 'المراجعة في لوحة التكليف';
+  String get dashRecOpenW06 => 'المراجعة في صفحة الإسناد';
 
   @override
   String get dashRecOpenLibrary => 'فتح المكتبة';
@@ -3780,12 +4357,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'يمكن للذكاء الاصطناعي إعداد مسودات نصوص لك فقط. لا يقرر أو يشخص أو يعتمد أو ينشر أو يغير خطة، ولا يكتب لولي الأمر أو الطفل.';
 
   @override
-  String get dashAiOff =>
-      'متوقف: يلزم أولا اتخاذ قرار الاستضافة وحماية البيانات';
+  String get dashAiOff => 'غير متاح بعد';
 
   @override
   String get dashAiPrivacy =>
-      'تُرسل رموز المهارات والأعداد فقط. لا يُرسل اسم أو معرّف أو تاريخ ميلاد أو ملاحظات.';
+      'تُرسل المهارات والأعداد فقط. لا يُرسل اسم أو تاريخ ميلاد أو ملاحظات.';
 
   @override
   String get dashAiDraftSummary => 'إعداد مسودة ملخص التقدم';
@@ -3795,50 +4371,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashAiDraftNote =>
-      'لا يُحفظ أو يُشارك أي شيء تلقائيا. استخدم النص بعد مراجعته فقط.';
+      'لا يُحفظ أو يُشارك أي شيء تلقائيًا. استخدم النص بعد مراجعته فقط.';
 
   @override
   String get dashAiDiscard => 'حذف المسودة';
 
   @override
-  String get dashAiFailed => 'تعذر إعداد مسودة الذكاء الاصطناعي. حاول لاحقا.';
+  String get dashAiFailed => 'تعذر إعداد مسودة الذكاء الاصطناعي. حاول لاحقًا.';
 
   @override
-  String get dashBuilderTitle => 'منشئ الأنشطة';
+  String get dashBuilderTitle => 'إنشاء الأنشطة';
 
   @override
   String get dashBuilderSubtitle =>
-      'أنشئ نشاطا جديدا للعبة موجودة من بنك الصور. يُحفظ كمسودة ويمر بالمراجعة قبل أن يتمكن الأطفال من استخدامه.';
+      'أنشئ نشاطًا جديدًا من لعبة موجودة ومن الصور المتاحة. يُحفظ مسودةً ويمر بالمراجعة قبل أن يلعبه الأطفال.';
 
   @override
   String get dashBuilderFormTitle => 'نشاط جديد';
 
   @override
   String get dashBuilderNotice =>
-      'ابدأ بلعبة موجودة في التطبيق. يُفحص كل نشاط وفقا لقواعد التطبيق نفسها، ثم يعتمده مراجع لم ينشئه، وينشره مسؤول. لا يمكن تكليف الأطفال إلا بالأنشطة المنشورة.';
+      'ابدأ بلعبة موجودة في التطبيق. بعد الحفظ يراجع النشاط شخص آخر غير من أنشأه ويعتمده، ثم تنشره الإدارة. لا يمكن إسناد إلا الأنشطة المنشورة.';
 
   @override
   String get dashBuilderEngine => 'اللعبة';
 
   @override
-  String get dashBuilderBank => 'بنك الصور';
+  String get dashBuilderBank => 'الصور';
 
   @override
   String dashBuilderPictures(String count) {
-    return '$count صورة';
+    return 'عدد الصور: $count';
   }
 
   @override
-  String get dashBuilderTags => 'الصور المطلوبة';
+  String get dashBuilderTags => 'أي مجموعة من الصور';
 
   @override
-  String get dashBuilderAllPictures => 'كل صور البنك';
+  String get dashBuilderAllPictures => 'كل الصور';
 
   @override
   String get dashBuilderSkill => 'المهارة الرئيسية';
 
   @override
-  String get dashBuilderHome => 'مناسب للمنزل';
+  String get dashBuilderHome => 'مناسب للبيت';
 
   @override
   String get dashBuilderSettings => 'إعدادات اللعبة';
@@ -3853,30 +4429,432 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashBuilderGirl => 'للبنت';
 
   @override
+  String get dashBuilderGameHelp => 'اختر اللعبة التي سيلعبها الطفل.';
+
+  @override
+  String get dashBuilderBankHelp => 'تظهر فقط الصور المناسبة لهذه اللعبة.';
+
+  @override
+  String get dashBuilderSkillHelp =>
+      'تظهر فقط المهارات التي تدرّبها هذه اللعبة.';
+
+  @override
+  String get dashBuilderQuestionsHelp =>
+      'تظهر فقط الأعداد المناسبة لهذه اللعبة.';
+
+  @override
+  String get dashBuilderSettingsKept =>
+      'صور هذه اللعبة وإجاباتها محددة مسبقًا وتبقى كما هي. يمكنك تعديل النصوص في الأسفل.';
+
+  @override
+  String get dashBuilderBankAnimals => 'الحيوانات';
+
+  @override
+  String get dashBuilderBankObjects => 'أشياء من الحياة اليومية';
+
+  @override
+  String get dashBuilderBankShapes => 'الأشكال الملونة';
+
+  @override
+  String get dashBuilderBankWords => 'صور مع كلمات مسموعة';
+
+  @override
+  String get dashBuilderBankEmotions => 'وجوه ومشاعر';
+
+  @override
+  String get dashBuilderBankChoices => 'أشياء للاختيار والعدّ';
+
+  @override
+  String get dashBuilderBankBasicShapes => 'الأشكال الأساسية والألوان';
+
+  @override
+  String get dashBuilderBankCause => 'ماذا يحدث بعد ذلك';
+
+  @override
+  String get dashBuilderBankSocial => 'مواقف اجتماعية';
+
+  @override
+  String get dashBuilderBankSentence => 'كلمات الجملة';
+
+  @override
+  String get dashBuilderBankStory => 'صور القصة';
+
+  @override
+  String get dashBuilderBankOther => 'مجموعة صور أخرى';
+
+  @override
+  String get dashBuilderTagAnimal => 'الحيوانات';
+
+  @override
+  String get dashBuilderTagWild => 'الحيوانات البرية';
+
+  @override
+  String get dashBuilderTagHomeAnimals => 'الحيوانات الأليفة وحيوانات المزرعة';
+
+  @override
+  String get dashBuilderTagFruit => 'الفواكه';
+
+  @override
+  String get dashBuilderTagFood => 'الطعام';
+
+  @override
+  String get dashBuilderTagFoodAll => 'الطعام والفواكه';
+
+  @override
+  String get dashBuilderTagClothes => 'الملابس';
+
+  @override
+  String get dashBuilderTagHousehold => 'أشياء البيت';
+
+  @override
+  String get dashBuilderTagKitchen => 'أشياء المطبخ';
+
+  @override
+  String get dashBuilderTagBedroom => 'أشياء غرفة النوم';
+
+  @override
+  String get dashBuilderTagLivingRoom => 'أشياء غرفة الجلوس';
+
+  @override
+  String get dashBuilderTagBathroom => 'أشياء الحمّام';
+
+  @override
+  String get dashBuilderTagVehicle => 'المركبات';
+
+  @override
+  String get dashBuilderTagCircle => 'الدوائر';
+
+  @override
+  String get dashBuilderTagSquare => 'المربعات';
+
+  @override
+  String get dashBuilderTagTriangle => 'المثلثات';
+
+  @override
+  String get dashBuilderTagStar => 'النجوم';
+
+  @override
+  String get dashBuilderTagHeart => 'القلوب';
+
+  @override
+  String get dashBuilderTagDiamond => 'المعينات';
+
+  @override
+  String get dashBuilderTagPurple => 'البنفسجي';
+
+  @override
+  String get dashBuilderTagOrange => 'البرتقالي';
+
+  @override
+  String get dashBuilderTagGreen => 'الأخضر';
+
+  @override
+  String get dashBuilderTagBlue => 'الأزرق';
+
+  @override
+  String get dashBuilderTagBoyFaces => 'وجوه الولد';
+
+  @override
+  String get dashBuilderTagGirlFaces => 'وجوه البنت';
+
+  @override
+  String get dashBuilderTagWhole => 'الصور التي يمكن تقسيمها';
+
+  @override
+  String get dashBuilderTagOther => 'مجموعة مختارة';
+
+  @override
+  String get dashBuilderParamCards => 'عدد البطاقات في كل سؤال';
+
+  @override
+  String get dashBuilderParamAnswers => 'عدد الإجابات المعروضة';
+
+  @override
+  String get dashBuilderParamPairs => 'عدد أزواج البطاقات';
+
+  @override
+  String get dashBuilderParamFlipBack => 'كم تبقى البطاقتان مفتوحتين';
+
+  @override
+  String get dashBuilderParamOtherPictures => 'عدد الصور الأخرى';
+
+  @override
+  String get dashBuilderParamOtherPicturesHelp =>
+      'صور إضافية لا يبحث عنها الطفل. العدد الأكبر أصعب.';
+
+  @override
+  String get dashBuilderParamTargets => 'عدد الأشياء المختبئة';
+
+  @override
+  String get dashBuilderParamLowest => 'أصغر عدد';
+
+  @override
+  String get dashBuilderParamHighest => 'أكبر عدد';
+
+  @override
+  String get dashBuilderParamLayout => 'ترتيب الصور';
+
+  @override
+  String get dashBuilderOptionLine => 'في صفوف مرتبة';
+
+  @override
+  String get dashBuilderOptionScattered => 'متفرقة';
+
+  @override
+  String get dashBuilderParamQuestion => 'السؤال';
+
+  @override
+  String get dashBuilderOptionBigger => 'أيها أكبر؟';
+
+  @override
+  String get dashBuilderOptionSmaller => 'أيها أصغر؟';
+
+  @override
+  String get dashBuilderOptionMore => 'أيها أكثر؟';
+
+  @override
+  String get dashBuilderOptionLess => 'أيها أقل؟';
+
+  @override
+  String get dashBuilderParamGhost => 'وضوح الصورة خلف القطع';
+
+  @override
+  String get dashBuilderParamGhostHelp => 'الصورة الأوضح تساعد الطفل أكثر.';
+
+  @override
+  String get dashBuilderOptionHidden => 'مخفية';
+
+  @override
+  String get dashBuilderOptionFaint => 'خفيفة';
+
+  @override
+  String get dashBuilderOptionMedium => 'متوسطة';
+
+  @override
+  String get dashBuilderOptionClear => 'واضحة';
+
+  @override
+  String get dashBuilderParamBasis => 'ما الذي يحدد الإجابة';
+
+  @override
+  String get dashBuilderParamOddBasis => 'ما الذي يختلف';
+
+  @override
+  String get dashBuilderParamPatternBy => 'ما الذي يتكرر في النمط';
+
+  @override
+  String get dashBuilderOptionSamePicture => 'الصورة نفسها';
+
+  @override
+  String get dashBuilderOptionColour => 'اللون';
+
+  @override
+  String get dashBuilderOptionShape => 'الشكل';
+
+  @override
+  String get dashBuilderOptionGroup => 'المجموعة';
+
+  @override
+  String get dashBuilderOptionFeeling => 'الشعور';
+
+  @override
+  String get dashBuilderOptionCharacter => 'الشخصية';
+
+  @override
+  String get dashBuilderParamColumns => 'عرض المتاهة';
+
+  @override
+  String get dashBuilderParamRows => 'ارتفاع المتاهة';
+
+  @override
+  String get dashBuilderParamStart => 'مكان البداية';
+
+  @override
+  String get dashBuilderOptionTopRight => 'أعلى اليمين';
+
+  @override
+  String get dashBuilderOptionTopLeft => 'أعلى اليسار';
+
+  @override
+  String get dashBuilderParamMove => 'كيف يتحرك الطفل في المتاهة';
+
+  @override
+  String get dashBuilderOptionDrag => 'بالسحب';
+
+  @override
+  String get dashBuilderOptionTap => 'باللمس';
+
+  @override
+  String get dashBuilderOptionPad => 'بأزرار الأسهم';
+
+  @override
+  String get dashBuilderParamPads => 'عدد الصور المعروضة';
+
+  @override
+  String get dashBuilderParamLength => 'عدد الخطوات التي يتذكرها الطفل';
+
+  @override
+  String get dashBuilderParamSpeed => 'الوقت بين كل خطوة وأخرى';
+
+  @override
+  String get dashBuilderParamPrefilled => 'خطوات موضوعة من البداية';
+
+  @override
+  String get dashBuilderParamSwitch => 'تتغير القاعدة بعد كم سؤال';
+
+  @override
+  String get dashBuilderParamPattern => 'النمط';
+
+  @override
+  String get dashBuilderOptionPatternAB => 'يتبادل اثنان';
+
+  @override
+  String get dashBuilderOptionPatternABB => 'واحد ثم اثنان متماثلان';
+
+  @override
+  String get dashBuilderOptionPatternAAB => 'اثنان متماثلان ثم واحد';
+
+  @override
+  String get dashBuilderOptionPatternABC => 'يتبادل ثلاثة';
+
+  @override
+  String get dashBuilderParamVisible => 'طول الصف';
+
+  @override
+  String get dashBuilderParamItems => 'عدد الأشياء في الصورة';
+
+  @override
+  String get dashBuilderParamDifferences => 'عدد الاختلافات';
+
+  @override
+  String get dashBuilderParamGoShare => 'نسبة الصور المطلوب لمسها';
+
+  @override
+  String get dashBuilderParamTolerance => 'المسافة المسموح بها حول الخط';
+
+  @override
+  String dashPercentValue(String value) {
+    return '$value٪';
+  }
+
+  @override
+  String get dashBuilderOptionNarrow => 'ضيقة (أصعب)';
+
+  @override
+  String get dashBuilderOptionWide => 'واسعة (أسهل)';
+
+  @override
+  String get dashBuilderParamGuide => 'الخط الذي يتبعه الطفل';
+
+  @override
+  String get dashBuilderOptionDotted => 'خط منقط';
+
+  @override
+  String get dashBuilderOptionFaded => 'خط خفيف';
+
+  @override
+  String get dashBuilderOptionStartDot => 'نقطة البداية فقط';
+
+  @override
+  String get dashBuilderParamArrows => 'إظهار أسهم الاتجاه';
+
+  @override
+  String get dashBuilderParamShown => 'عدد الأشياء المعروضة أولًا';
+
+  @override
+  String get dashBuilderTextTitle => 'اسم النشاط';
+
+  @override
+  String get dashBuilderTextInstruction => 'ما يُطلب من الطفل';
+
+  @override
+  String get dashBuilderTextCardBack => 'وصف ظهر البطاقة لقارئ الشاشة';
+
+  @override
+  String dashBuilderTextCommand(String number) {
+    return 'التعليمة $number';
+  }
+
+  @override
+  String dashBuilderTextQuestion(String number) {
+    return 'السؤال $number';
+  }
+
+  @override
+  String dashBuilderTextBasket(String number) {
+    return 'اسم المجموعة $number';
+  }
+
+  @override
+  String dashBuilderTextRule(String number) {
+    return 'القاعدة $number';
+  }
+
+  @override
+  String dashBuilderTextWord(String number) {
+    return 'كلمة البطاقة $number';
+  }
+
+  @override
+  String dashBuilderTextPage(String number) {
+    return 'صفحة القصة $number';
+  }
+
+  @override
+  String dashBuilderTextAnswerOf(String number, String answer) {
+    return 'السؤال $number، الإجابة $answer';
+  }
+
+  @override
+  String dashBuilderTextOther(String number) {
+    return 'النص $number';
+  }
+
+  @override
+  String dashBuilderFixText(String field) {
+    return 'اكتب النص: $field';
+  }
+
+  @override
+  String dashBuilderFixSetting(String field) {
+    return 'اختر قيمة أخرى في «$field».';
+  }
+
+  @override
+  String dashBuilderFixPictures(String field) {
+    return 'لا توجد صور كافية لهذا الاختيار. اختر عددًا أقل في «$field»، أو مجموعة صور أكبر.';
+  }
+
+  @override
+  String get dashBuilderFixBank =>
+      'هذه الصور لا تناسب هذه اللعبة. اختر صورًا أخرى.';
+
+  @override
+  String get dashBuilderFixSkill =>
+      'هذه اللعبة لا تدرّب هذه المهارة. اختر مهارة أخرى.';
+
+  @override
+  String get dashBuilderFixOther =>
+      'الاختيارات لا تناسب بعضها. أعد اختيار اللعبة لبدء النشاط من جديد.';
+
+  @override
   String get dashBuilderAiDraft => 'إعداد مسودة النصوص بالذكاء الاصطناعي';
 
   @override
   String get dashBuilderCheck => 'فحص';
 
   @override
-  String get dashBuilderValid => 'جاهز: النشاط يلتزم بقواعد التطبيق';
+  String get dashBuilderValid => 'كل شيء جاهز. يمكنك المعاينة أو الحفظ.';
 
   @override
-  String get dashBuilderInvalid => 'أصلح هذه الحقول أولا:';
-
-  @override
-  String get dashBuilderFiles => 'عرض الملفات';
-
-  @override
-  String get dashBuilderFilesNote =>
-      'هي نفس الملفات الموجودة في مجلد المحتوى في المستودع. ويمكن إضافتها هناك أيضا.';
+  String get dashBuilderInvalid => 'قبل المتابعة:';
 
   @override
   String get dashBuilderSave => 'حفظ كمسودة';
 
   @override
-  String dashBuilderSaved(String id) {
-    return 'حُفظت كمسودة $id. أرسلها إلى المراجعة عندما تكون جاهزة.';
+  String dashBuilderSaved(String title) {
+    return 'حُفظت المسودة «$title». أرسلها إلى المراجعة عندما تكون جاهزة.';
   }
 
   @override
@@ -3887,19 +4865,19 @@ class AppLocalizationsAr extends AppLocalizations {
       'أُرسلت إلى المراجعة. سيجدها مراجع في مراجعة المحتوى.';
 
   @override
-  String get dashBuilderVersions => 'الأنشطة المنشأة بالمنشئ';
+  String get dashBuilderVersions => 'أنشطة صُنعت هنا';
 
   @override
-  String get dashBuilderNoVersions => 'لا توجد أنشطة منشأة بالمنشئ حتى الآن.';
+  String get dashBuilderNoVersions => 'لم يُصنع أي نشاط هنا بعد.';
 
   @override
   String get dashBuilderOpenReview => 'فتح مراجعة المحتوى';
 
   @override
-  String get dashBuilderNoEngines => 'لا توجد لعبة متاحة للمنشئ.';
+  String get dashBuilderNoEngines => 'لا توجد لعبة متاحة الآن.';
 
   @override
-  String get dashBuilderMade => 'أُنشئ بالمنشئ';
+  String get dashBuilderMade => 'صُنع في أداة إنشاء الأنشطة';
 
   @override
   String get dashBuilderOwnNoApprove => 'أنشأته أنت؛ يوافق عليه مراجع آخر';

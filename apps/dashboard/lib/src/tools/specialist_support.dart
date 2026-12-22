@@ -134,27 +134,33 @@ class _RecommendationsCardState extends State<RecommendationsCard> {
   String _text(AppLocalizations l, Recommendation r) {
     final title = r.assignment == null
         ? ''
-        : activityTitle(context, r.assignment!.title, r.assignment!.activityId);
+        : activityTitle(
+            context,
+            r.assignment!.title,
+            engineId: r.assignment!.engineId,
+          );
     final other = r.activity == null
         ? ''
-        : activityTitle(context, r.activity!.title, r.activity!.activityId);
+        : activityTitle(
+            context,
+            r.activity!.title,
+            engineId: r.activity!.engineId,
+          );
     return switch (r.kind) {
       RecommendationKind.raiseDifficulty => l.dashRecRaise(
         title,
-        r.assignment?.difficulty ?? '',
-        r.suggestedDifficulty ?? '',
+        levelName(l, r.assignment?.difficulty ?? ''),
+        levelName(l, r.suggestedDifficulty ?? ''),
       ),
       RecommendationKind.lowerDifficulty => l.dashRecLower(
         title,
-        r.assignment?.difficulty ?? '',
-        r.suggestedDifficulty ?? '',
+        levelName(l, r.assignment?.difficulty ?? ''),
+        levelName(l, r.suggestedDifficulty ?? ''),
       ),
       RecommendationKind.hintsBackOn => l.dashRecHints(title),
       RecommendationKind.tryRelatedActivity => l.dashRecRelated(title, other),
       RecommendationKind.activityForGoal => l.dashRecGoal(
-        r.goal?.clinicalText.isNotEmpty ?? false
-            ? '${r.skillId} – ${r.goal!.clinicalText}'
-            : r.skillId,
+        goalLabel(l, r.skillId, r.goal?.clinicalText ?? ''),
         other,
       ),
     };
@@ -199,18 +205,14 @@ class _RecommendationsCardState extends State<RecommendationsCard> {
                 ),
               ),
               const SizedBox(height: BinaaSpacing.xs),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: StatusChip(
-                  l.dashRecPendingD6(
-                    '${widget.rules.minTrials}',
-                    '${widget.rules.raiseAtIndependentPct}',
-                    '${widget.rules.lowerBelowIndependentPct}',
-                  ),
-                  key: const Key('recThresholds'),
-                  tone: ChipTone.attention,
-                  icon: Icons.rule_outlined,
+              Text(
+                l.dashRecPendingD6(
+                  '${widget.rules.minTrials}',
+                  '${widget.rules.raiseAtIndependentPct}',
+                  '${widget.rules.lowerBelowIndependentPct}',
                 ),
+                key: const Key('recThresholds'),
+                style: theme.textTheme.bodySmall?.copyWith(color: tokens.ink),
               ),
               const SizedBox(height: BinaaSpacing.sm),
               if (list.isEmpty)

@@ -1,8 +1,7 @@
-import 'dart:convert';
-
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,11 +14,13 @@ import '../widgets/labels.dart';
 import '../widgets/preview_player.dart';
 import 'activity_builder.dart';
 import 'ai_support.dart';
+import 'builder_labels.dart';
 import 'offscreen_catalog.dart';
 
 /// Activity builder (BK-092, D28 later option): specialists build an
 /// activity for an engine the app already plays, from a picture bank the
-/// app already has, without JSON files. The output has the schema of
+/// app already has, with plain names and only choices that work (BK-124).
+/// The output has the schema of
 /// BK-053, is checked with the app's loader rules, can be previewed, and
 /// is saved as a `draft` that goes through the W10 review (BK-062):
 /// "send to review" → approved by a reviewer who is not the author →
@@ -47,8 +48,6 @@ class _BuilderScreenState extends State<BuilderScreen> {
   Future<List<BuilderVersion>>? _versions;
   BuilderDraft? _draft;
   final Map<String, TextEditingController> _text = {};
-  final Map<String, TextEditingController> _params = {};
-  final _questions = TextEditingController();
   List<BuilderIssue>? _issues;
   BuilderVersion? _saved;
   bool _busy = false;
@@ -76,18 +75,17 @@ class _BuilderScreenState extends State<BuilderScreen> {
 
   @override
   void dispose() {
-    for (final c in [..._text.values, ..._params.values, _questions]) {
+    for (final c in _text.values) {
       c.dispose();
     }
     super.dispose();
   }
 
   void _start(BuilderTemplate t) {
-    for (final c in [..._text.values, ..._params.values]) {
+    for (final c in _text.values) {
       c.dispose();
     }
     _text.clear();
-    _params.clear();
     final d = BuilderDraft.fromTemplate(t);
     for (final e in d.texts.entries) {
       for (final t in e.value.entries) {
@@ -103,22 +101,14 @@ class _BuilderScreenState extends State<BuilderScreen> {
         }
       }
     }
-    for (final e in d.engineParams.entries) {
-      final v = e.value;
-      _params[e.key] = TextEditingController(
-        text: v is String || v is num ? '$v' : jsonEncode(v),
-      );
-    }
-    _questions.text = '${d.questionCount}';
     _draft = d;
     _issues = null;
     _saved = null;
     _error = null;
   }
 
-  /// Copies the fields into the draft. Returns false when a field cannot
-  /// be read (a number or JSON value).
-  bool _sync() {
+  /// Copies the text fields into the draft.
+  void _sync() {
     final d = _draft!;
     for (final e in d.texts.entries) {
       for (final key in e.value.keys.toList()) {
@@ -133,33 +123,6 @@ class _BuilderScreenState extends State<BuilderScreen> {
         }
       }
     }
-    final q = int.tryParse(_questions.text.trim());
-    if (q == null) return false;
-    d.questionCount = q;
-    for (final e
-        in d.template.config['engineParams'] is Map
-            ? (d.template.config['engineParams']! as Map).entries
-            : const <MapEntry<Object?, Object?>>[]) {
-      final key = '${e.key}';
-      final raw = _params[key]!.text.trim();
-      final Object? value;
-      if (e.value is int) {
-        value = int.tryParse(raw);
-      } else if (e.value is num) {
-        value = num.tryParse(raw);
-      } else if (e.value is String) {
-        value = raw;
-      } else {
-        try {
-          value = jsonDecode(raw);
-        } on FormatException {
-          return false;
-        }
-      }
-      if (value == null) return false;
-      d.engineParams[key] = value;
-    }
-    return true;
   }
 
   PictureBank? _bank(_Loaded data) => data.catalog.banks
@@ -167,12 +130,8 @@ class _BuilderScreenState extends State<BuilderScreen> {
       .firstOrNull;
 
   bool _check(_Loaded data) {
-    final ok = _sync();
-    setState(() {
-      _issues = ok
-          ? checkBuilderDraft(_draft!, _bank(data))
-          : [const BuilderIssue('engineParams', 'not a valid value')];
-    });
+    _sync();
+    setState(() => _issues = checkBuilderDraft(_draft!, _bank(data)));
     return _issues!.isEmpty;
   }
 
@@ -190,45 +149,6 @@ class _BuilderScreenState extends State<BuilderScreen> {
       title:
           '${d.texts[ContentLocale.fromWire(uiLanguage(context))]?['title'] ?? l.dashBuilderTitle}',
       read: (p) => _readWithDraft(p, files),
-    );
-  }
-
-  Future<void> _showFiles() async {
-    final l = AppLocalizations.of(context);
-    _sync();
-    final files = _saved?.files ?? _draft!.files();
-    await showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        key: const Key('builderFilesDialog'),
-        title: Text(l.dashBuilderFiles),
-        content: SizedBox(
-          width: 640,
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              Text(l.dashBuilderFilesNote),
-              for (final e in files.entries) ...[
-                const SizedBox(height: BinaaSpacing.sm),
-                CodeChip('content/${e.key}', tone: ChipTone.neutral),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: SelectableText(
-                    e.value,
-                    style: const TextStyle(fontFamily: 'monospace'),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(l.dashClose),
-          ),
-        ],
-      ),
     );
   }
 
@@ -271,7 +191,7 @@ class _BuilderScreenState extends State<BuilderScreen> {
     try {
       final saved = await backend.saveBuilderDraft(_draft!.submission());
       if (!mounted) return;
-      showMessage(context, l.dashBuilderSaved(saved.activity.activityId));
+      showMessage(context, _savedText(saved));
       setState(() {
         _saved = saved;
         _versions = backend.builderVersions();
@@ -282,6 +202,11 @@ class _BuilderScreenState extends State<BuilderScreen> {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  String _savedText(BuilderVersion v) => AppLocalizations.of(context)
+      .dashBuilderSaved(
+        activityTitle(context, v.activity.title, engineId: v.activity.engineId),
+      );
 
   Future<void> _submit(BuilderVersion v) async {
     final l = AppLocalizations.of(context);
@@ -352,7 +277,38 @@ class _BuilderScreenState extends State<BuilderScreen> {
     }
     final ai = AiSupportScope.of(context);
     final bank = _bank(data);
-    final skills = {...data.skills, d.primarySkill}.toList()..sort();
+    // Only choices that work with the game are listed; the one in use
+    // stays visible.
+    final skills = skillsByName(l, [
+      for (final s in data.skills)
+        if (s == d.primarySkill ||
+            bank == null ||
+            builderFits(d, bank, primarySkill: s))
+          s,
+      d.primarySkill,
+    ]);
+    final engines = [...data.catalog.templates]
+      ..sort(
+        (a, b) =>
+            gameTypeName(l, a.engineId).compareTo(gameTypeName(l, b.engineId)),
+      );
+    final banks = [
+      for (final b in data.catalog.banks)
+        if (b.contentSetId == d.contentSetId ||
+            builderFits(d, b, itemTags: const {}))
+          b,
+    ];
+    final counts = {
+      if (bank != null) ...fittingQuestionCounts(d, bank),
+      d.questionCount,
+    }.toList()..sort();
+    final settings = builderSettings(l, d, bank);
+    void changed(VoidCallback change) => setState(() {
+      change();
+      final b = _bank(data);
+      if (b != null) fitQuestionCount(d, b);
+      _issues = null;
+    });
     const gap = SizedBox(height: BinaaSpacing.md);
     final wide = MediaQuery.sizeOf(context).width >= 840;
     Widget pair(Widget a, Widget b) => wide
@@ -372,13 +328,30 @@ class _BuilderScreenState extends State<BuilderScreen> {
               b,
             ],
           );
-    final tagOptions = [
-      for (final e in (bank?.tags ?? const <String, Set<String>>{}).entries)
-        for (final v in e.value.toList()..sort()) '${e.key}=$v',
-    ];
     final currentTag = d.itemTags.isEmpty
         ? null
         : '${d.itemTags.keys.first}=${d.itemTags.values.first}';
+    // Group of pictures → its name. Groups that mean the same (two tags)
+    // are listed once.
+    final tagOptions = <String, String>{};
+    if (currentTag != null) {
+      final MapEntry(:key, :value) = d.itemTags.entries.first;
+      tagOptions[currentTag] = tagName(l, key, value) ?? l.dashBuilderTagOther;
+    }
+    for (final e in (bank?.tags ?? const <String, Set<String>>{}).entries) {
+      for (final v in e.value) {
+        final name = tagName(l, e.key, v);
+        if (name != null &&
+            !tagOptions.containsValue(name) &&
+            builderFits(d, bank!, itemTags: {e.key: v})) {
+          tagOptions['${e.key}=$v'] = name;
+        }
+      }
+    }
+    final allPicturesFit =
+        currentTag == null ||
+        bank == null ||
+        builderFits(d, bank, itemTags: const {});
     return SectionCard(
       key: const Key('builderForm'),
       title: l.dashBuilderFormTitle,
@@ -396,12 +369,16 @@ class _BuilderScreenState extends State<BuilderScreen> {
               key: const Key('builderEngine'),
               isExpanded: true,
               initialValue: d.engineId,
-              decoration: InputDecoration(labelText: l.dashBuilderEngine),
+              decoration: InputDecoration(
+                labelText: l.dashBuilderEngine,
+                helperText: l.dashBuilderGameHelp,
+                helperMaxLines: 3,
+              ),
               items: [
-                for (final t in data.catalog.templates)
+                for (final t in engines)
                   DropdownMenuItem(
                     value: t.engineId,
-                    child: Text(t.engineId, textDirection: TextDirection.ltr),
+                    child: Text(gameTypeName(l, t.engineId)),
                   ),
               ],
               onChanged: (v) => setState(
@@ -414,20 +391,23 @@ class _BuilderScreenState extends State<BuilderScreen> {
               key: const Key('builderBank'),
               isExpanded: true,
               initialValue: bank?.contentSetId,
-              decoration: InputDecoration(labelText: l.dashBuilderBank),
+              decoration: InputDecoration(
+                labelText: l.dashBuilderBank,
+                helperText: l.dashBuilderBankHelp,
+                helperMaxLines: 3,
+              ),
               items: [
-                for (final b in data.catalog.banks)
+                for (final b in banks)
                   DropdownMenuItem(
                     value: b.contentSetId,
                     child: Text(
-                      '${b.contentSetId} · ${l.dashBuilderPictures('${b.itemCount}')}',
+                      '${bankName(l, b.contentSetId)} · ${l.dashBuilderPictures('${b.itemCount}')}',
                     ),
                   ),
               ],
-              onChanged: (v) => setState(() {
+              onChanged: (v) => changed(() {
                 d.contentSetId = v ?? d.contentSetId;
                 d.itemTags = {};
-                _issues = null;
               }),
             ),
           ),
@@ -436,30 +416,34 @@ class _BuilderScreenState extends State<BuilderScreen> {
             DropdownButtonFormField<String?>(
               key: const Key('builderTags'),
               isExpanded: true,
-              initialValue: tagOptions.contains(currentTag) ? currentTag : null,
+              initialValue: currentTag,
               decoration: InputDecoration(labelText: l.dashBuilderTags),
               items: [
-                DropdownMenuItem<String?>(
-                  child: Text(l.dashBuilderAllPictures),
-                ),
-                for (final t in tagOptions)
-                  DropdownMenuItem<String?>(value: t, child: Text(t)),
+                if (allPicturesFit)
+                  DropdownMenuItem<String?>(
+                    child: Text(l.dashBuilderAllPictures),
+                  ),
+                for (final t in tagOptions.entries)
+                  DropdownMenuItem<String?>(value: t.key, child: Text(t.value)),
               ],
-              onChanged: (v) => setState(() {
+              onChanged: (v) => changed(() {
                 d.itemTags = v == null
                     ? {}
                     : {v.split('=').first: v.split('=').last};
-                _issues = null;
               }),
             ),
             DropdownButtonFormField<String>(
               key: const Key('builderSkill'),
               isExpanded: true,
               initialValue: d.primarySkill,
-              decoration: InputDecoration(labelText: l.dashBuilderSkill),
+              decoration: InputDecoration(
+                labelText: l.dashBuilderSkill,
+                helperText: l.dashBuilderSkillHelp,
+                helperMaxLines: 3,
+              ),
               items: [
                 for (final s in skills)
-                  DropdownMenuItem(value: s, child: Text(s)),
+                  DropdownMenuItem(value: s, child: Text(skillName(l, s))),
               ],
               onChanged: (v) => setState(() {
                 d.primarySkill = v ?? d.primarySkill;
@@ -478,16 +462,28 @@ class _BuilderScreenState extends State<BuilderScreen> {
               decoration: InputDecoration(labelText: l.dashDifficulty),
               items: [
                 for (final x in difficultyLabels)
-                  DropdownMenuItem(value: x, child: Text(x)),
+                  DropdownMenuItem(value: x, child: Text(levelName(l, x))),
               ],
               onChanged: (v) =>
                   setState(() => d.difficulty = v ?? d.difficulty),
             ),
-            TextField(
+            DropdownButtonFormField<int>(
               key: const Key('builderQuestions'),
-              controller: _questions,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(labelText: l.dashQuestionCount),
+              isExpanded: true,
+              initialValue: d.questionCount,
+              decoration: InputDecoration(
+                labelText: l.dashQuestionCount,
+                helperText: l.dashBuilderQuestionsHelp,
+                helperMaxLines: 3,
+              ),
+              items: [
+                for (final n in counts)
+                  DropdownMenuItem(value: n, child: Text('$n')),
+              ],
+              onChanged: (v) => setState(() {
+                d.questionCount = v ?? d.questionCount;
+                _issues = null;
+              }),
             ),
           ),
           SwitchListTile(
@@ -500,14 +496,25 @@ class _BuilderScreenState extends State<BuilderScreen> {
           gap,
           Text(l.dashBuilderSettings, style: theme.textTheme.titleSmall),
           const SizedBox(height: BinaaSpacing.xs),
-          for (final e in _params.entries)
+          if (settings.length < d.engineParams.length)
             Padding(
               padding: const EdgeInsets.only(bottom: BinaaSpacing.sm),
-              child: TextField(
-                key: Key('builderParam_${e.key}'),
-                controller: e.value,
-                textDirection: TextDirection.ltr,
-                decoration: InputDecoration(labelText: e.key),
+              child: Text(
+                l.dashBuilderSettingsKept,
+                key: const Key('builderSettingsKept'),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: tokens.inkMuted,
+                ),
+              ),
+            ),
+          for (var i = 0; i < settings.length; i += 2)
+            Padding(
+              padding: const EdgeInsets.only(bottom: BinaaSpacing.md),
+              child: pair(
+                _setting(d, settings[i], changed),
+                i + 1 < settings.length
+                    ? _setting(d, settings[i + 1], changed)
+                    : const SizedBox.shrink(),
               ),
             ),
           gap,
@@ -551,7 +558,7 @@ class _BuilderScreenState extends State<BuilderScreen> {
                     ? TextDirection.rtl
                     : TextDirection.ltr,
                 maxLength: 120,
-                decoration: InputDecoration(labelText: _textLabel(l, e.key)),
+                decoration: InputDecoration(labelText: _textLabel(l, d, e.key)),
               ),
             ),
           if (_issues != null) ...[
@@ -568,12 +575,16 @@ class _BuilderScreenState extends State<BuilderScreen> {
                 key: const Key('builderInvalid'),
                 style: TextStyle(color: tokens.error),
               ),
-              for (final i in _issues!)
+              for (final i in {
+                for (final x in _issues!) builderFix(l, x, d, bank),
+              })
                 Padding(
                   padding: const EdgeInsets.only(top: BinaaSpacing.xxs),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: CodeChip('$i', tone: ChipTone.negative),
+                  child: Text(
+                    '• $i',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: tokens.ink,
+                    ),
                   ),
                 ),
             ],
@@ -604,12 +615,6 @@ class _BuilderScreenState extends State<BuilderScreen> {
                 label: Text(l.dashPreview),
                 onPressed: () => _preview(data),
               ),
-              OutlinedButton.icon(
-                key: const Key('builderShowFiles'),
-                icon: const Icon(Icons.data_object),
-                label: Text(l.dashBuilderFiles),
-                onPressed: _showFiles,
-              ),
               FilledButton.icon(
                 key: const Key('builderSave'),
                 icon: const Icon(Icons.save_outlined),
@@ -631,9 +636,7 @@ class _BuilderScreenState extends State<BuilderScreen> {
               ),
               child: Row(
                 children: [
-                  Expanded(
-                    child: Text(l.dashBuilderSaved(s.activity.activityId)),
-                  ),
+                  Expanded(child: Text(_savedText(s))),
                   FilledButton.tonal(
                     key: const Key('builderSubmitSaved'),
                     onPressed: () => _submit(s),
@@ -648,15 +651,59 @@ class _BuilderScreenState extends State<BuilderScreen> {
     );
   }
 
-  String _textLabel(AppLocalizations l, String key) {
+  Widget _setting(
+    BuilderDraft d,
+    BuilderSetting s,
+    void Function(VoidCallback change) changed,
+  ) {
+    final value = d.engineParams[s.key];
+    if (value is bool) {
+      return SwitchListTile(
+        key: Key('builderParam_${s.key}'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(s.label),
+        value: value,
+        onChanged: (v) => changed(() => d.engineParams[s.key] = v),
+      );
+    }
+    final known = s.options.any((o) => o.value == value);
+    return DropdownButtonFormField<Object>(
+      key: Key('builderParam_${s.key}'),
+      isExpanded: true,
+      initialValue: value,
+      decoration: InputDecoration(
+        labelText: s.label,
+        helperText: s.help,
+        helperMaxLines: 3,
+      ),
+      items: [
+        for (final o in s.options)
+          DropdownMenuItem(value: o.value, child: Text(o.label)),
+        // A value of the model activity the list does not name.
+        if (!known && value != null)
+          DropdownMenuItem(
+            value: value,
+            child: Text(
+              value is num
+                  ? '$value'
+                  : AppLocalizations.of(context).dashBuilderTagOther,
+            ),
+          ),
+      ],
+      onChanged: (v) => changed(() {
+        if (v != null) d.engineParams[s.key] = v;
+      }),
+    );
+  }
+
+  String _textLabel(AppLocalizations l, BuilderDraft d, String key) {
     final parts = key.split('|');
-    final locale = parts.first == 'ar'
-        ? l.dashLocaleArabic
-        : l.dashLocaleEnglish;
+    final locale = ContentLocale.fromWire(parts.first);
     final gender = parts.length > 2
         ? ' · ${parts[2] == 'boy' ? l.dashBuilderBoy : l.dashBuilderGirl}'
         : '';
-    return '${parts[1]} · $locale$gender';
+    final name = builderTextLabel(l, parts[1], d.texts[locale]!.keys.toList());
+    return '$name · ${localeLabel(l, locale)}$gender';
   }
 
   Widget _versionsCard(BuildContext context) {
@@ -696,7 +743,7 @@ class _BuilderScreenState extends State<BuilderScreen> {
                     activityTitle(
                       context,
                       v.activity.title,
-                      v.activity.activityId,
+                      engineId: v.activity.engineId,
                     ),
                   ),
                   subtitle: Wrap(
@@ -704,10 +751,7 @@ class _BuilderScreenState extends State<BuilderScreen> {
                     runSpacing: BinaaSpacing.xxs,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      CodeChip(
-                        '${v.activity.activityId} v${v.activity.version}',
-                        tone: ChipTone.neutral,
-                      ),
+                      StatusChip(l.dashVersionTitle('${v.activity.version}')),
                       StatusChip(
                         reviewStatusLabel(l, v.activity.reviewStatus),
                         tone: reviewStatusTone(v.activity.reviewStatus),

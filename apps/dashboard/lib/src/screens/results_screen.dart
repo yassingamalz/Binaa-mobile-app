@@ -1,6 +1,7 @@
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -178,7 +179,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
         key: const Key('resultsPeriod'),
         segments: [
           for (final w in _periods)
-            ButtonSegment(value: w, label: Text(l.dashPeriodWeeks('$w'))),
+            ButtonSegment(value: w, label: Text(l.dashPeriodWeeks(w))),
         ],
         selected: {_weeks},
         onSelectionChanged: (s) {
@@ -297,7 +298,8 @@ class _SkillsCard extends StatelessWidget {
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: DataTable(
-                columnSpacing: BinaaSpacing.md,
+                columnSpacing: BinaaSpacing.sm,
+                horizontalMargin: BinaaSpacing.xs,
                 headingRowHeight: 40,
                 dataRowMinHeight: 40,
                 dataRowMaxHeight: 48,
@@ -326,7 +328,7 @@ class _SkillsCard extends StatelessWidget {
                           Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              CodeChip(r.skillId),
+                              SkillChip(r.skillId),
                               if (r.freePractice) ...[
                                 const SizedBox(width: BinaaSpacing.xs),
                                 StatusChip(l.dashFreePracticeTag),
@@ -404,6 +406,16 @@ class _TrendCard extends StatefulWidget {
 class _TrendCardState extends State<_TrendCard> {
   String? _skill;
 
+  /// " (title)" of the activity of a mark, when the results name it.
+  String _markerTitle(BuildContext context, TimelineMarker m) {
+    final a = [
+      for (final g in widget.results.goals) ...g.assignments,
+      for (final h in widget.results.adherence) h.assignment,
+    ].where((a) => m.activityId != null && a.activityId == m.activityId);
+    if (a.isEmpty) return '';
+    return ' (${activityTitle(context, a.first.title, engineId: a.first.engineId)})';
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -434,7 +446,7 @@ class _TrendCardState extends State<_TrendCard> {
               value: skill,
               items: [
                 for (final s in skills)
-                  DropdownMenuItem(value: s, child: Text(s)),
+                  DropdownMenuItem(value: s, child: Text(skillName(l, s))),
               ],
               onChanged: (v) => setState(() => _skill = v),
             ),
@@ -494,7 +506,7 @@ class _TrendCardState extends State<_TrendCard> {
                             m.kind == MarkerKind.planVersion
                                 ? l.dashMarkerPlan('${m.versionNo ?? ''}')
                                 : '${l.dashMarkerDifficulty}'
-                                      '${m.activityId == null ? '' : ' (${m.activityId})'}',
+                                      '${_markerTitle(context, m)}',
                             formatDay(context, m.at),
                           ),
                           style: small,
@@ -613,7 +625,7 @@ class _GoalsCard extends StatelessWidget {
                           spacing: BinaaSpacing.xs,
                           runSpacing: BinaaSpacing.xs,
                           children: [
-                            CodeChip(g.goal.skillId),
+                            SkillChip(g.goal.skillId),
                             StatusChip(goalStatusLabel(l, g.goal.status)),
                             if (!g.criteriaSet)
                               StatusChip(l.dashCriteriaNotSet)
@@ -654,7 +666,7 @@ class _GoalsCard extends StatelessWidget {
                         if (g.assignments.isNotEmpty) ...[
                           const SizedBox(height: BinaaSpacing.xs),
                           Text(
-                            '${l.dashGoalFeeds}: ${g.assignments.map((a) => activityTitle(context, a.title, a.activityId)).join('، ')}',
+                            '${l.dashGoalFeeds}: ${g.assignments.map((a) => activityTitle(context, a.title, engineId: a.engineId)).join('، ')}',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: tokens.inkMuted,
                             ),
@@ -696,7 +708,7 @@ class _AdherenceCard extends StatelessWidget {
                     activityTitle(
                       context,
                       a.assignment.title,
-                      a.assignment.activityId,
+                      engineId: a.assignment.engineId,
                     ),
                     style: theme.textTheme.titleSmall?.copyWith(
                       color: tokens.ink,
@@ -780,7 +792,7 @@ class _ObservationsCard extends StatelessWidget {
                     child: Text(
                       '${formatDay(context, o.observedOn)} · '
                       '${observationContextLabel(l, o.context)}'
-                      '${o.skillId == null ? '' : ' · ${o.skillId}'} — ${o.body}',
+                      '${o.skillId == null ? '' : ' · ${skillName(l, o.skillId!)}'} — ${o.body}',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: tokens.ink,
                       ),
@@ -842,10 +854,8 @@ class _SessionsDialogState extends State<_SessionsDialog> {
       key: const Key('sessionsDialog'),
       title: Text(
         open == null
-            ? l.dashSessionsTitle(widget.skillId)
-            : l.dashTrialsTitle(
-                activityTitle(context, open.title, open.activityId),
-              ),
+            ? l.dashSessionsTitle(skillName(l, widget.skillId))
+            : l.dashTrialsTitle(activityTitle(context, open.title)),
       ),
       content: SizedBox(
         width: 760,
@@ -864,9 +874,7 @@ class _SessionsDialogState extends State<_SessionsDialog> {
                           for (final s in list)
                             ListTile(
                               key: Key('session_${s.id}'),
-                              title: Text(
-                                activityTitle(context, s.title, s.activityId),
-                              ),
+                              title: Text(activityTitle(context, s.title)),
                               subtitle: Text(
                                 '${l.dashSessionLine(formatDayTime(context, s.startedAt), contextLabel(l, s.context), '${s.activityVersion}')} · '
                                 '${l.dashColIndependent}: ${s.correctIndependent}/${s.trials} · '
@@ -949,7 +957,13 @@ class _SessionsDialogState extends State<_SessionsDialog> {
                                       : l.dashHelpGiven,
                                 ),
                               ),
-                              DataCell(Text(t.errorType ?? '–')),
+                              DataCell(
+                                Text(
+                                  t.errorType == null
+                                      ? '–'
+                                      : errorTypeLabel(l, t.errorType!),
+                                ),
+                              ),
                             ],
                           ),
                       ],
