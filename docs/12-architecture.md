@@ -381,7 +381,7 @@ Child screens never show technical text or error codes (SITE §1).
 
 **[Assumption – pending D7]** No `prod` project holds real child data before the legal check (NFR-PRIV-08).
 
-Mechanism [Suggestion]: `--dart-define-from-file=config/<flavor>.json` with non-secret values only (Supabase URL, public anon key, flavor name, feature flags, minimum app version endpoint). Native flavors (Android product flavors, iOS schemes) give each flavor its own app ID suffix (`.dev`, `.staging`) and icon so they can be installed side by side **[Assumption – pending D21]** for the base ID.
+Mechanism [Suggestion]: `--dart-define-from-file=config/<flavor>.json` with non-secret values only (Supabase URL, public anon key, flavor name, feature flags, minimum app version endpoint). Native flavors (Android product flavors, iOS schemes `dev` / `staging` / `prod`) give each flavor its own app ID suffix (`.dev`, `.staging`) and name so they can be installed side by side; base ID `com.binaacenter.mobile` (D21). A build whose `--flavor` and `BINAA_FLAVOR` differ stops. Plain `flutter run` is `dev`. Commands: `docs/release.md` (BK-081). The icon is the same for every flavor.
 
 ### 7.2 Secrets
 
@@ -720,7 +720,7 @@ Current: `.github/workflows/ci.yml` runs Melos bootstrap, format check, analyze,
 | `checks` | PR | ARB key parity (NFR-L10N-02), no hex colours outside `design_system` (NFR-MAINT-05), package dependency rules (§5.2), dependency allow-list (NFR-PRIV-05), secret scan (NFR-SEC-10), fictional-data scan (NFR-PRIV-11) |
 | `content` | Every PR and main (`.github/workflows/content.yml`) | Content validator (§8.4) |
 | `backend` | PR touching `backend/` | Start local Supabase, apply migrations, run RLS tests and the "RLS enabled on all tables" check (NFR-SEC-02, NFR-REL-07) [Unverified – Docker availability on runners is standard on Ubuntu runners, to be confirmed] |
-| `build` | Tag `v*` | Android App Bundle and iOS IPA for `staging`/`prod` flavors with signing secrets; Flutter Web build of the dashboard |
+| `build` (exists for Android and the dashboard: `.github/workflows/release-build.yml`, BK-081) | By hand (`workflow_dispatch`) | APK or App Bundle of one flavor, signed when the secrets exist; Flutter Web build of the dashboard; kept as artifacts, nothing published. iOS IPA later (needs the Apple account) |
 | `deploy-staging` | Merge to main | Apply migrations to staging; publish approved content to staging; deploy dashboard web build to static hosting (host: pending D7) |
 | `deploy-prod` | Manual approval | Same for prod; store upload (manual through the store consoles at first, D5) |
 
@@ -796,8 +796,8 @@ Impact on architecture: none if the "build to A" suggestion is accepted; otherwi
 
 | Target | Proposal [Suggestion] | Note |
 | --- | --- | --- |
-| Android | Minimum API level as set by the pinned Flutter version's default, raised only if a dependency requires it [Unverified – current Flutter default] | Older small phones are a persona (NFR-DEV-07) |
-| iOS / iPadOS | Minimum as required by the pinned Flutter version [Unverified] | – |
+| Android | Minimum Android 7.0 (API 24), fixed in `android/app/build.gradle.kts` (BK-081): the default of the pinned Flutter version; raised only if a dependency requires it. Target: the default of the pinned Flutter version (API 36) | Older small phones are a persona (NFR-DEV-07) |
+| iOS / iPadOS | Minimum 15.0, fixed in the Xcode project (BK-081) | iOS builds [Unverified – no Mac so far] |
 | Dashboard browsers | Current and previous major of Chrome, Edge, Safari, Firefox (NFR-DEV-06) | Flutter Web renderer choice checked in a benchmark (NFR-PERF-08) |
 | App on the web | `apps/binaa_app/web` exists from the template; not a target for child mode (offline/encryption on web differ) [Suggestion] | Open question Q5 |
 

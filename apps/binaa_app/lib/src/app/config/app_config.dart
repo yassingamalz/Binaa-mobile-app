@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show appFlavor;
 
 /// Build flavor (docs/12-architecture.md §7.1).
 enum BinaaFlavor {
@@ -54,16 +55,15 @@ enum BinaaModule {
 class FeatureFlags {
   const FeatureFlags(this._enabled);
 
-  /// Defaults per flavor [Suggestion]: Skill Building is the MVP module and
-  /// is on everywhere; modules without screens yet are on in dev only and
-  /// off in staging and prod.
-  factory FeatureFlags.defaultsFor(BinaaFlavor flavor) => FeatureFlags({
+  /// Defaults per flavor: every module that has screens is on everywhere
+  /// (the full application, user 2026-12-22); [BinaaModule.communication] is
+  /// not built yet and off. Today only [BinaaModule.skillBuilding] is read by
+  /// the router: the adult areas depend on the account's roles, not on a flag.
+  factory FeatureFlags.defaultsFor(BinaaFlavor flavor) => const FeatureFlags({
     BinaaModule.skillBuilding,
-    if (flavor == BinaaFlavor.dev) ...{
-      BinaaModule.parentArea,
-      BinaaModule.specialistTools,
-      BinaaModule.settings,
-    },
+    BinaaModule.parentArea,
+    BinaaModule.specialistTools,
+    BinaaModule.settings,
   });
 
   /// Flavor defaults overridden per module by a define such as
@@ -150,8 +150,9 @@ class AppConfig {
 
   /// Configuration from the compile-time defines.
   factory AppConfig.fromEnvironment() {
-    final flavor = BinaaFlavor.parse(
-      const String.fromEnvironment('BINAA_FLAVOR', defaultValue: 'dev'),
+    final flavor = flavorFor(
+      define: const String.fromEnvironment('BINAA_FLAVOR'),
+      native: appFlavor ?? '',
     );
     const backendUrl = String.fromEnvironment('BINAA_BACKEND_URL');
     return AppConfig(
@@ -165,6 +166,24 @@ class AppConfig {
         requested: const String.fromEnvironment('BINAA_AUTH'),
       ),
     );
+  }
+
+  /// Flavor of a build: the `BINAA_FLAVOR` define, or else the native
+  /// flavor (`--flavor`), or else [BinaaFlavor.dev]. The two may not
+  /// contradict each other: a test build must never carry the ID of the
+  /// real app (BK-081). Android already stops such a build
+  /// (android/app/build.gradle.kts); on iOS the app stops at start.
+  static BinaaFlavor flavorFor({
+    required String define,
+    required String native,
+  }) {
+    final flavor = BinaaFlavor.parse(define.trim().isEmpty ? native : define);
+    if (native.isNotEmpty && BinaaFlavor.parse(native) != flavor) {
+      throw StateError(
+        'Built with --flavor $native but BINAA_FLAVOR is ${flavor.name}',
+      );
+    }
+    return flavor;
   }
 
   /// Auth mode of a build: Supabase when a backend URL is configured;
@@ -205,8 +224,9 @@ class AppConfig {
   final String backendAnonKey;
 
   /// Application ID of this flavor: `.dev` / `.staging` suffix so the
-  /// flavors install side by side (§7.1). The native Android product
-  /// flavors and iOS schemes that apply it come with BK-081.
+  /// flavors install side by side (§7.1). Applied by the Android product
+  /// flavors (android/app/build.gradle.kts) and the iOS schemes; a test
+  /// compares the three (BK-081).
   String get applicationId => switch (flavor) {
     BinaaFlavor.dev => '$baseApplicationId.dev',
     BinaaFlavor.staging => '$baseApplicationId.staging',

@@ -3,6 +3,7 @@
 Bilingual (Arabic RTL default + English LTR) Flutter platform for Binaa Center: children, specialists and parents around individual development plans.
 
 - Rules for Claude Code: [`CLAUDE.md`](CLAUDE.md)
+- Release builds and checklist: [`docs/release.md`](docs/release.md)
 - Center brief: [`docs/brief-center.md`](docs/brief-center.md) · Project plan: [`docs/brief.md`](docs/brief.md)
 - Tracking: [`docs/project/`](docs/project/) (plan, timeline, backlog, decisions, changelog, asset requests, [lessons learned](docs/project/LESSONS_LEARNED.md))
 

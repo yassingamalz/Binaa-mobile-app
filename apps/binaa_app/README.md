@@ -11,11 +11,13 @@ Current state (BK-029, Gate G0 starter): one home screen with the logo, the app 
 ## Run and flavors (BK-037)
 
 ```
-flutter run --dart-define-from-file=config/dev.json       # or staging.json / prod.json
+flutter run                     # dev
+flutter run --flavor staging --dart-define-from-file=config/staging.json   # or prod
 ```
 
 - Flavors `dev` / `staging` / `prod` from `BINAA_FLAVOR` (no define = `dev`); non-secret values only in `config/*.json` (backend URL and public anon key stay empty until the Supabase projects exist).
-- Application ID per flavor (`.dev`, `.staging` suffix) in `lib/src/app/config/app_config.dart` – **[Assumption – pending D21]**; native Android flavors / iOS schemes follow once D21 is decided.
+- Application ID per flavor (`.dev`, `.staging` suffix) in `lib/src/app/config/app_config.dart`, applied by the Android product flavors (`android/app/build.gradle.kts`) and the iOS schemes (BK-081). Give `--flavor` and the config file of the same flavor: a mismatch stops the build.
+- Release builds, signing and the store checklist: [`docs/release.md`](../../docs/release.md).
 - Foundations in `lib/src/app/`: go_router routes named after the sitemap IDs (A02, C01, C02), Riverpod providers (config, logger, locale, comfort settings), global error handlers, PII-free logger, crash reporter interface (no-op, **[Assumption – pending D31]**).
 
 ## Tests and screenshots
@@ -23,6 +25,7 @@ flutter run --dart-define-from-file=config/dev.json       # or staging.json / pr
 ```
 flutter test                    # widget tests + golden tests
 flutter test --update-goldens   # regenerate test/goldens/*.png
+flutter test integration_test/smoke_test.dart --no-uninstall -d <device id>   # smoke test on a device or emulator (BK-081)
 ```
 
 Golden files: `test/goldens/BK-029_home_<ar|en>_<device>_<portrait|landscape>.png` for the device matrix of CLAUDE.md section 9, at 2x pixel ratio, with the real Cairo font and the logo.

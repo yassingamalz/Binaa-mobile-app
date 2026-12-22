@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Binaa</string>
+    <!-- Test builds, next to the real app on the same phone (BK-081). -->
+    <string name="app_name_dev">Binaa Dev</string>
+    <string name="app_name_staging">Binaa Staging</string>
 </resources>

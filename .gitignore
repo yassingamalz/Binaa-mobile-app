@@ -17,6 +17,9 @@ coverage/
 *.keystore
 *.jks
 key.properties
+*.p12
+*.p8
+*.mobileprovision
 google-services.json
 GoogleService-Info.plist
 # Batch packages
