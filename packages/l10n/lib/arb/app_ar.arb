@@ -5080,6 +5080,18 @@
   "@playPreviousPage": {
     "description": "BK-085 Story: page button (screen-reader name). Arabic: Egyptian, Codex CLI."
   },
+  "playPageOf": "الصفحة {page} من {total}",
+  "@playPageOf": {
+    "description": "UX U22 Story: screen-reader name of the page dots. page, total: numbers in the child's digits.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "playNotThisOne": "مش دي",
   "@playNotThisOne": {
     "description": "BK-086 gap draft #27: card the child taps when the picture is not the one asked for. Arabic: Egyptian, Codex CLI."
@@ -5125,6 +5137,18 @@
   "playScenePicture": "الصورة",
   "@playScenePicture": {
     "description": "BK-085 Scene: screen-reader name of the big scene picture. Arabic: Egyptian, Codex CLI."
+  },
+  "playDifferencesFound": "الاختلافات التي وُجدت: {found} من {total}",
+  "@playDifferencesFound": {
+    "description": "UX U17 Spot the difference: screen-reader name of the circles that fill. found, total: numbers in the child's digits.",
+    "placeholders": {
+      "found": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "parentCommunicationTile": "التواصل مع المركز",
   "@parentCommunicationTile": {

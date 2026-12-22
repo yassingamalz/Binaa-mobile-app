@@ -3857,6 +3857,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get playPreviousPage => 'الصفحة اللي فاتت';
 
   @override
+  String playPageOf(String page, String total) {
+    return 'الصفحة $page من $total';
+  }
+
+  @override
   String get playNotThisOne => 'مش دي';
 
   @override
@@ -3890,6 +3895,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get playScenePicture => 'الصورة';
+
+  @override
+  String playDifferencesFound(String found, String total) {
+    return 'الاختلافات التي وُجدت: $found من $total';
+  }
 
   @override
   String get parentCommunicationTile => 'التواصل مع المركز';
