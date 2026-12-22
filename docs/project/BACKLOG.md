@@ -1439,14 +1439,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-056, BK-061, D6, D18
 
 ### BK-120 – Taxonomy and engines in the database; upload of published bundles
-- Phase: P3 · Batch: TBD · Status: To do – unblocked by D7 (2026-12-22: Supabase Free, fictional data); needs the project created by the user
+- Phase: P3 · Batch: TBD · Status: In progress – built and tested in CI without a project (2026-12-22, PR from binaa/bk-120-taxonomy-upload); open: the real upload, which needs the Supabase project, its secrets and an approved activity
 - Visual: no
 - Labels: phase:3, type:feature, area:backend, scope:mvp
 - Story: As the product owner, I want the backend to know every domain, skill and engine of the repository and to store the bundle files, so that an approved activity can be published to the real project.
 - Origin: BK-060 (PR #20, 2026-12-21): the seed has only domains COG and LAN, three skills and two engines, so `import_content_bundle` refuses most repository activities; the bundle files are written by hash but not uploaded.
 - Acceptance criteria:
-  - [ ] Domains and skills from `docs/03-skill-taxonomy.md`, engines and eligible skills from `ENGINES` in `tool/content/validate.py`, in a migration or a sync script, with a test that they match
+  - [x] Domains and skills from `docs/03-skill-taxonomy.md`, engines and eligible skills from `ENGINES` in `tool/content/validate.py`, in a migration or a sync script, with a test that they match
   - [ ] `publish.py` (or a CI job / Edge Function) uploads `storage/global/<sha256>.<ext>` to the `content-media` bucket and calls `import_content_bundle`
-  - [ ] `import_content_bundle` also checks that the engine accepts the primary skill (`engine_skills`)
+  - [x] `import_content_bundle` also checks that the engine accepts the primary skill (`engine_skills`)
 - Depends on: BK-060, D7
 
