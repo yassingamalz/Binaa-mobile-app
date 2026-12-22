@@ -166,6 +166,20 @@ Performance consistency and skill mastery indicators are **derived on the backen
 | Logging | Every recommendation is logged as an event, applied or not |
 | AI | Adaptive difficulty by AI is a future item (brief section 10; project plan "Later") |
 
+**Games that follow the child (BK-129) [Assumption – pending D6].** A child **without a specialist's plan** gets games that fit the last results on that device. This does not change the table above: a plan always wins, and its games, order and levels are never touched. The rule is `apps/binaa_app/lib/src/child/fitting_games.dart`; all thresholds are in its `FitRules`, as placeholders until the clinical owner sets them.
+
+| Last games of one kind (one engine in one world) | Next game of that kind |
+| --- | --- |
+| The last 2 finished games each have at least 80 % of the answers right without help | The next higher level |
+| The last finished game has less than 40 % right without help, or the last 2 games were left before the end | The next lower level |
+| Anything else, or no results | As before: the games come round in turn |
+
+- Where: today's session (made from the days before, so it stays the same all day; still five games of five worlds) and the next game in a world (all results so far).
+- If the engine has no such level in that world, another game of the same skill there is taken; if there is none, the turn stays. A game never played still comes round after good results. After a hard game no harder one of that kind is offered while another is available.
+- The two percentages and the measure (right without help) are those of the specialist's suggestions in the dashboard (BK-089, `RecommendationRules`); a test keeps them equal. The dashboard counts a whole period of at least 20 trials per skill, the app only the last games.
+- Results older than 60 days are not used. Free colouring (§4.3) has no right or wrong answer and is ignored.
+- The child sees no level, no number and no word such as "easier"; parents are not shown it as a result. Nothing new is stored or sent.
+
 ### 2.7 Hint ladder (shared)
 
 | Level | Generic hint [Suggestion] | Engine examples |
