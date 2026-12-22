@@ -279,7 +279,7 @@ All child routes: landscape (D8), calm child-friendly states, no technical error
 | FR-PA-07 | **Off-screen task feedback:** guardian marks done / not done (FR-AS-09). | P02 | G | PER:P2 | MVP | The mark syncs and appears in W07 as `parent_report`. |
 | FR-PA-08 | Guardians never see raw trial data, staff-only suggestions, private observations or free-practice results (NFR-PRIV-13). | P01–P05 | G | D19, D26 | MVP | Negative authorization tests pass. |
 | FR-PA-09 | Guardians cannot change plans, goals, assignments or difficulty. | P01–P05 | G | B§7 | MVP | No write action on these resources exists in the parent area or API for G. |
-| FR-PA-10 | **Educational guidance:** general how-to-help content per skill or domain beyond per-assignment guidance. | P02 | G | B§7 (educational guidance) | Later | – |
+| FR-PA-10 | **Educational guidance:** general how-to-help content per skill or domain beyond per-assignment guidance. | P01, P02, P07 | G | B§7 (educational guidance) | MVP | Idea of the day on P01; P07 lists the ideas and general tips for all worlds, marked as not part of the child's plan (BK-128). |
 | FR-PA-11 | **Communication with specialists** (messages, note to specialist) is a future module (D9, D10). | – | G, Sp | B§7 | Later | – |
 
 ---

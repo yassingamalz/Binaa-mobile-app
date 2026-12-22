@@ -14,7 +14,7 @@
 Binaa – بناء  (one Flutter app, D10; Arabic RTL default + English LTR)
 ├── Shared / auth            A01–A08   splash, welcome, sign in, profile picker, consent, settings, adult gate
 ├── Module: تنمية المهارات / Skill Building  (child mode, landscape, D8)   C01–C09
-├── Parent area               P01–P05   (portrait on phone, both on tablet, D8)
+├── Parent area               P01–P07   (portrait on phone, both on tablet, D8)
 ├── Specialist tablet tools   S01–S02   (center tablet, PIN, D11)
 ├── [Future] Communication module      messaging, notes to specialist (BK-030; D9)
 └── [Future] Center operations         appointments, sessions, finance, reception (D20: after the pilot)
@@ -113,6 +113,7 @@ All parent routes: role G; portrait on phone, both on tablet (D8); entered from 
 | P04 | Recommendations and notes / التوصيات والملاحظات | P01, A08 → back | MVP | Only notes the specialist marks releasable (**[Assumption – pending D26]**) |
 | P05 | Child settings / إعدادات الطفل | P01, child rail Settings via A07 → back | MVP | Child-mode access, sound, animation, low-stimulation, numerals (D16); specialist accommodations read-only [Suggestion] |
 | P06 | Contact with the center / التواصل مع المركز | P01 → back | Later | Coming-soon page until the communication module BK-030 is built (user, 2026-12-22) |
+| P07 | Ideas to play together / أفكار للعب معًا | P01 → back | MVP | Off-screen ideas and general tips for all worlds (BK-128) |
 | – | Messages, appointments, invoices, reports | – | Later | BK-030 (communication), D20 (operations), reports after pilot |
 
 ### 2.4 Binaa app – specialist tablet tools

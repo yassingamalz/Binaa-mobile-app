@@ -1,5 +1,14 @@
 # Changelog
 
+## BK-126, BK-127, BK-128: voices, continuous play, parents, critique (2026-12-22, branch claude/dreamy-gates-0a2dxy)
+- Voices: eight Arabic clips also said the instruction for the voice model. Seven generated again, one cut. A test compares the length of each clip with its text. The next question waits for the end of the sentence. More sentences for "well done" and "try again".
+- Games: 49 in the list instead of 15 (48 playable): 19 already built but not offered, 15 new variants. All nine worlds have games. All are drafts (D6). `STORY` waits for its recorded pages.
+- Daily session for a child without a plan: five games of five worlds, other games each day **[Assumption – pending D6]**. One tap to the next game. The end screen shows the session and the way to the next sticker. Larger game boards.
+- Parents: what is open today, days and worlds of the week, idea of the day, page P07 "Ideas to play together", eight past weeks.
+- `docs/23-critica-app.md`: critique with 12 fixed and 23 open findings, backlog BK-129 – BK-136, and a prompt for ChatGPT. ChatGPT has not reviewed the app yet: it is not reachable from the cloud session.
+- One content test had a mocked limit of 100 kB; the shorter clips are below it, so the mock is now 50 kB. The real budget (D79) is unchanged.
+- Not verified: listening by a person, sound and touch on a real device.
+
 ## BK-119: picture words and the listening game (2026-12-22, PR from binaa/bk-119-picture-words)
 - Two activities of "Match sounds with pictures" (draft): `ACT-SOUND_WORD-0001`, `0002`. The world "Speech" now has games for a child playing alone.
 - New content set `CS-WORDS-01`: 36 words with draft voices (D18) in Egyptian Arabic and English, and the spoken instruction.
