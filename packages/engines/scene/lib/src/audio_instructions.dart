@@ -212,10 +212,10 @@ class AudioInstructionsPlayArea extends StatelessWidget {
         final area = constraints.biggest;
         final low = sceneIsLow(area);
         final chip = low
-            ? min(area.height * 0.4, 56.0)
+            ? min(area.height * 0.4, 40.0)
             : min(area.height * 0.18, props.targetSize * 0.42);
         final gap = max(6.0, props.targetSize * 0.12);
-        final side = low ? area.width * 0.24 : area.width;
+        final side = low ? area.width * 0.3 : area.width;
         final panel = low
             ? Size(max(0, area.width - side - gap), area.height)
             : Size(area.width, max(0, area.height - chip - gap));
