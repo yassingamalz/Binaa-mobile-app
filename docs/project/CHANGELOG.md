@@ -1,5 +1,11 @@
 # Changelog
 
+## BK-119: draft voices of the questions and instructions, first part (2026-12-22, PR from binaa/bk-119-voices)
+- 83 of 158 clips (text-to-speech, D18): Egyptian Arabic and English, checked by transcription. The other 75 wait for the daily quota of the voice model.
+- The feelings world is back for a child playing alone in English; in Arabic it waits for its last word.
+- Spoken instruction for counting and for the two odd-object activities (new version, still draft). Other instructions are declared when all their clips exist.
+- Not verified: listening by a person (except 5 samples), sound on a device.
+
 ## BK-125: one Arabic wording in the app and the games (2026-12-22, PR from binaa/ux-arabic)
 - Everything written on a screen is simple Modern Standard Arabic (D64): 21 games, their questions and answers, and the child, game and parent pages. One word per action ("المس" for touch), hamza and tanwin corrected. Rule in `docs/21-screen-guidelines.md`.
 - Voices stay Egyptian Arabic (D18, D49); advice for parents stays plain Egyptian.

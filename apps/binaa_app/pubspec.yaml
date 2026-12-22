@@ -52,9 +52,11 @@ flutter:
     # and audio per locale. Made by tool/content/bundle.py; never edit here.
     - assets/content/ar/activities/
     - assets/content/ar/audio/instr/
+    - assets/content/ar/audio/words/
     - assets/content/ar/content-sets/
     - assets/content/en/activities/
     - assets/content/en/audio/instr/
+    - assets/content/en/audio/words/
     - assets/content/en/content-sets/
     - assets/content/shared/activities/
     - assets/content/shared/content-sets/

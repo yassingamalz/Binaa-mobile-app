@@ -469,9 +469,8 @@ void main() {
         );
         final title = tester.getRect(find.text('Skills world'));
         final first = tester.getRect(find.byKey(const Key('world_thinking')));
-        final last = tester.getRect(
-          find.byKey(const Key('world_shapesColours')),
-        );
+        // Feelings is back with its recorded words (BK-119).
+        final last = tester.getRect(find.byKey(const Key('world_feelings')));
         final gridCentre = (first.left + last.right) / 2;
         expect(
           title.center.dx,

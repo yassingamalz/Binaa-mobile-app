@@ -1,0 +1,1509 @@
+{
+ "en/audio/instr/instr_counting.mp3": {
+  "text": "Count, then tap the number",
+  "attempts": [
+   {
+    "take": "instr_counting.take1.mp3",
+    "seconds": 1.85,
+    "words": [
+     "count then tap the number.",
+     "count, then tap the number."
+    ],
+    "latin": "Count, then tap the number.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_counting.take1.mp3"
+ },
+ "ar/audio/words/emotion_happy.mp3": {
+  "text": "سعيد",
+  "attempts": [
+   {
+    "take": "emotion_happy.take1.mp3",
+    "seconds": 1.32,
+    "words": [
+     "سعيد",
+     "سعيد"
+    ],
+    "latin": "saʿīd",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_happy.take1.mp3"
+ },
+ "en/audio/words/social_sad_prompt.mp3": {
+  "text": "Your friend is sad. What do you do?",
+  "attempts": [
+   {
+    "take": "social_sad_prompt.take1.mp3",
+    "seconds": 2.45,
+    "words": [
+     "Your friend is sad. What do you do?",
+     "Your friend is sad. What do you do?"
+    ],
+    "latin": "Your friend is sad. What do you do?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_sad_prompt.take1.mp3"
+ },
+ "ar/audio/instr/instr_counting_girl.mp3": {
+  "text": "عِدّي، وبعدين المسي الرقم!",
+  "attempts": [
+   {
+    "take": "instr_counting_girl.take1.mp3",
+    "seconds": 2.54,
+    "words": [
+     "عددي وبعدين المس الرقم.",
+     "عدي وبعدين المس الرقم."
+    ],
+    "latin": "ʿaddī, wa-baʿdēn ilmisi r-raqam.",
+    "match": 0.98,
+    "result": "DIFF"
+   },
+   {
+    "take": "instr_counting_girl.take2.mp3",
+    "seconds": 2.09,
+    "words": [
+     "ID وبعدين المس الرقم.",
+     "دي وبعدين المس الرقم."
+    ],
+    "latin": "ʿiddī, wa baʿdēn ilmisī r-raqam",
+    "match": 0.95,
+    "result": "FOREIGN"
+   }
+  ],
+  "accepted": "instr_counting_girl.take1.mp3"
+ },
+ "ar/audio/words/cause_dog.mp3": {
+  "text": "كلب كبير بيهوهو بصوت عالي على الولد. حاسس بإيه؟",
+  "attempts": [
+   {
+    "take": "cause_dog.take1.mp3",
+    "seconds": 3.48,
+    "words": [
+     "كلب كبير بيهوهو بصوت عالي على الولد، حاسس بإيه؟",
+     "كلب كبير بيهوهو بصوت عالي على الولد، حاسس بايه؟"
+    ],
+    "latin": "kalb kibīr biyhawhaw biṣōt ʿālī ʿala l-walad. ḥāsis bi-ʾēh?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cause_dog.take1.mp3"
+ },
+ "ar/audio/words/cmd_car.mp3": {
+  "text": "المس العربية!",
+  "attempts": [
+   {
+    "take": "cmd_car.take1.mp3",
+    "seconds": 1.61,
+    "words": [
+     "علم العربية",
+     "المس العربية."
+    ],
+    "latin": "ilmis il-ʿarabiyya",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cmd_car.take1.mp3"
+ },
+ "ar/audio/words/cmd_cat_girl.mp3": {
+  "text": "المسي القطة!",
+  "attempts": [
+   {
+    "take": "cmd_cat_girl.take1.mp3",
+    "seconds": 1.25,
+    "words": [
+     "المس القطة.",
+     "الماس القطة"
+    ],
+    "latin": "ilmis il-ʾuṭṭa",
+    "match": 0.95,
+    "result": "DIFF"
+   }
+  ],
+  "redo": "no feminine ending (ilmis)"
+ },
+ "en/audio/words/cmd_cup.mp3": {
+  "text": "Touch the cup",
+  "attempts": [
+   {
+    "take": "cmd_cup.take1.mp3",
+    "seconds": 0.94,
+    "words": [
+     "Touch the cup.",
+     "Touch the cup."
+    ],
+    "latin": "ilmisi l-kūb",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cmd_cup.take1.mp3"
+ },
+ "ar/audio/words/cmd_car_girl.mp3": {
+  "text": "المسي العربية!",
+  "attempts": [
+   {
+    "take": "cmd_car_girl.take1.mp3",
+    "seconds": 1.34,
+    "words": [
+     "الممثل العربية",
+     "المس العربية"
+    ],
+    "latin": "il-miss il-ʿarabiyya",
+    "match": 0.96,
+    "result": "DIFF"
+   }
+  ],
+  "redo": "feminine ending not clear (ilmis / ilmisi)"
+ },
+ "ar/audio/words/cause_airplane.mp3": {
+  "text": "طيارة طارت فجأة قريب فوق البنت. حاسّة بإيه؟",
+  "attempts": [
+   {
+    "take": "cause_airplane.take1.mp3",
+    "seconds": 3.53,
+    "words": [
+     "فجأة قريب فوق البنت حاسة بإيه؟",
+     "طيارة طارت فجأة قريب فوق البنت، حاسة بايه؟"
+    ],
+    "latin": "ṭayyāra ṭārit fagʾa ʾurayyib fōʾ il-bint. ḥasab ʾēh?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cause_airplane.take1.mp3"
+ },
+ "en/audio/words/cmd_cat.mp3": {
+  "text": "Touch the cat",
+  "attempts": [
+   {
+    "take": "cmd_cat.take1.mp3",
+    "seconds": 0.98,
+    "words": [
+     "Touch the cat.",
+     "touch the cat"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cmd_cat.take1.mp3"
+ },
+ "en/audio/words/cause_bed.mp3": {
+  "text": "The boy goes to his warm bed. How does he feel?",
+  "attempts": [
+   {
+    "take": "cause_bed.take1.mp3",
+    "seconds": 2.95,
+    "words": [
+     "The boy goes to his warm bed. How does he feel?",
+     "The boy goes to his warm bed. How does he feel?"
+    ],
+    "latin": "The boy goes to his warm bed. How does he feel?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cause_bed.take1.mp3"
+ },
+ "ar/audio/words/cmd_cup.mp3": {
+  "text": "المس الكوباية!",
+  "attempts": [
+   {
+    "take": "cmd_cup.take1.mp3",
+    "seconds": 1.15,
+    "words": [
+     "المس الكوباية.",
+     "المس الكوباية."
+    ],
+    "latin": "ilmis il-kubbāya",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cmd_cup.take1.mp3"
+ },
+ "en/audio/words/cause_airplane.mp3": {
+  "text": "A plane suddenly flies low over the girl. How does she feel?",
+  "attempts": [
+   {
+    "take": "cause_airplane.take1.mp3",
+    "seconds": 3.53,
+    "words": [
+     "A plane suddenly flies low over the girl. How does she feel?",
+     "A plane suddenly flies low over the girl. How does she feel?"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cause_airplane.take1.mp3"
+ },
+ "ar/audio/words/cmd_cat.mp3": {
+  "text": "المس القطة!",
+  "attempts": [
+   {
+    "take": "cmd_cat.take1.mp3",
+    "seconds": 0.94,
+    "words": [
+     "المس القطة.",
+     "المس القطة."
+    ],
+    "latin": "ilmis il-ʾuṭṭa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cmd_cat.take1.mp3"
+ },
+ "ar/audio/words/cause_strawberry.mp3": {
+  "text": "البنت خدت فاكهتها المفضلة. حاسّة بإيه؟",
+  "attempts": [
+   {
+    "take": "cause_strawberry.take1.mp3",
+    "seconds": 3.29,
+    "words": [
+     "البنت خدت فاكهتها المفضلة، حاسه بايه؟",
+     "البنت خدت فاكهتها المفضلة. حاسه بايه؟"
+    ],
+    "latin": "il-bint khadit fakhitha l-mufaḍḍala. ḥāsib ēh?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cause_strawberry.take1.mp3"
+ },
+ "en/audio/words/cause_strawberry.mp3": {
+  "text": "The girl gets her favourite fruit. How does she feel?",
+  "attempts": [
+   {
+    "take": "cause_strawberry.take1.mp3",
+    "seconds": 2.76,
+    "words": [
+     "The girl gets her favorite fruit. How does she feel?",
+     "The girl gets her favorite fruit. How does she feel?"
+    ],
+    "latin": "The girl gets her favorite fruit. How does she feel?",
+    "match": 0.99,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "cause_strawberry.take1.mp3"
+ },
+ "ar/audio/words/cmd_cup_girl.mp3": {
+  "text": "المسي الكوباية!",
+  "attempts": [
+   {
+    "take": "cmd_cup_girl.take1.mp3",
+    "seconds": 1.34,
+    "words": [
+     "المس الكوباية.",
+     "المسي الكوباية."
+    ],
+    "latin": "ilmisi l-kubbāya",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cmd_cup_girl.take1.mp3"
+ },
+ "ar/audio/words/colour_blue.mp3": {
+  "text": "أزرق",
+  "attempts": [
+   {
+    "take": "colour_blue.take1.mp3",
+    "seconds": 0.65,
+    "words": [
+     "أزرق",
+     "ازرق"
+    ],
+    "latin": "ʾazraʾ",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "colour_blue.take1.mp3"
+ },
+ "en/audio/words/cmd_car.mp3": {
+  "text": "Touch the car",
+  "attempts": [
+   {
+    "take": "cmd_car.take1.mp3",
+    "seconds": 0.89,
+    "words": [
+     "Touch the car.",
+     "touch the car"
+    ],
+    "latin": "ilmis is-sayyāra",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cmd_car.take1.mp3"
+ },
+ "ar/audio/words/colour_purple.mp3": {
+  "text": "بنفسجي",
+  "attempts": [
+   {
+    "take": "colour_purple.take1.mp3",
+    "seconds": 0.86,
+    "words": [
+     "Ben Affleck",
+     "بنفسجي"
+    ],
+    "latin": "banafsajī",
+    "match": 1.0,
+    "result": "FOREIGN"
+   }
+  ],
+  "accepted": "colour_purple.take1.mp3"
+ },
+ "ar/audio/words/emotion_happy_girl.mp3": {
+  "text": "سعيدة",
+  "attempts": [
+   {
+    "take": "emotion_happy_girl.take1.mp3",
+    "seconds": 0.84,
+    "words": [
+     "سعيدة",
+     "سعيدة"
+    ],
+    "latin": "saʿīda",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_happy_girl.take1.mp3"
+ },
+ "en/audio/words/colour_green.mp3": {
+  "text": "green",
+  "attempts": [
+   {
+    "take": "colour_green.take1.mp3",
+    "seconds": 0.55,
+    "words": [
+     "green",
+     "green"
+    ],
+    "latin": "green",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "colour_green.take1.mp3"
+ },
+ "ar/audio/words/cause_bed.mp3": {
+  "text": "الولد راح سريره الدافي. حاسس بإيه؟",
+  "attempts": [
+   {
+    "take": "cause_bed.take1.mp3",
+    "seconds": 2.62,
+    "words": [
+     "الولد راح سريره الدافي. حاسس بايه؟",
+     "الولد راح سريره الدافي، حاسس بايه؟"
+    ],
+    "latin": "el-walad rāḥ serīro d-dāfi, ḥāses bi-ʾēh?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cause_bed.take1.mp3"
+ },
+ "en/audio/words/cause_dog.mp3": {
+  "text": "A big dog barks loudly at the boy. How does he feel?",
+  "attempts": [
+   {
+    "take": "cause_dog.take1.mp3",
+    "seconds": 3.17,
+    "words": [
+     "A big dog barks loudly at the boy. How does he feel?",
+     "A big dog barks loudly at the boy. How does he feel?"
+    ],
+    "latin": "A big dog barks loudly at the boy. How does he feel?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "cause_dog.take1.mp3"
+ },
+ "ar/audio/words/colour_orange.mp3": {
+  "text": "برتقالي",
+  "attempts": [
+   {
+    "take": "colour_orange.take1.mp3",
+    "seconds": 1.03,
+    "words": [
+     "برتقالي",
+     "برتقالي"
+    ],
+    "latin": "burtuqālī",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "colour_orange.take1.mp3"
+ },
+ "ar/audio/words/emotion_sad_girl.mp3": {
+  "text": "حزينة",
+  "attempts": [
+   {
+    "take": "emotion_sad_girl.take1.mp3",
+    "seconds": 0.94,
+    "words": [
+     "حزينة",
+     "حزينة"
+    ],
+    "latin": "ḥazīna",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_sad_girl.take1.mp3"
+ },
+ "ar/audio/words/emotion_scared_girl.mp3": {
+  "text": "خايفة",
+  "attempts": [
+   {
+    "take": "emotion_scared_girl.take1.mp3",
+    "seconds": 0.77,
+    "words": [
+     "خيفه",
+     "خايفه."
+    ],
+    "latin": "khayfa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_scared_girl.take1.mp3"
+ },
+ "ar/audio/words/colour_green.mp3": {
+  "text": "أخضر",
+  "attempts": [
+   {
+    "take": "colour_green.take1.mp3",
+    "seconds": 0.53,
+    "words": [
+     "अखबार",
+     "اخضر"
+    ],
+    "latin": "akhḍar",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "colour_green.take1.mp3"
+ },
+ "ar/audio/words/emotion_surprised.mp3": {
+  "text": "متفاجئ",
+  "attempts": [
+   {
+    "take": "emotion_surprised.take1.mp3",
+    "seconds": 1.13,
+    "words": [
+     "mit Feige",
+     "mit fähig"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 0.0,
+    "result": "FOREIGN"
+   }
+  ],
+  "accepted": "emotion_surprised.take1.mp3"
+ },
+ "ar/audio/words/emotion_calm.mp3": {
+  "text": "هادي",
+  "attempts": [
+   {
+    "take": "emotion_calm.take1.mp3",
+    "seconds": 0.62,
+    "words": [
+     "هذي",
+     "هادي"
+    ],
+    "latin": "Hēdi",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_calm.take1.mp3"
+ },
+ "ar/audio/words/emotion_surprised_girl.mp3": {
+  "text": "متفاجئة",
+  "attempts": [
+   {
+    "take": "emotion_surprised_girl.take1.mp3",
+    "seconds": 0.96,
+    "words": [
+     "متفاجئة",
+     "متفاجئه."
+    ],
+    "latin": "mitfagʾa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_surprised_girl.take1.mp3"
+ },
+ "ar/audio/words/emotion_calm_girl.mp3": {
+  "text": "هادية",
+  "attempts": [
+   {
+    "take": "emotion_calm_girl.take1.mp3",
+    "seconds": 0.7,
+    "words": [
+     "هدية",
+     "هدية"
+    ],
+    "latin": "hadiyya",
+    "match": 0.89,
+    "result": "DIFF"
+   }
+  ],
+  "redo": "may be heard as hadiyya (gift)"
+ },
+ "ar/audio/words/emotion_scared.mp3": {
+  "text": "خايف",
+  "attempts": [
+   {
+    "take": "emotion_scared.take1.mp3",
+    "seconds": 0.86,
+    "words": [
+     "خايف",
+     "خايف"
+    ],
+    "latin": "khayf",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_scared.take1.mp3"
+ },
+ "ar/audio/words/emotion_angry.mp3": {
+  "text": "غاضب",
+  "attempts": [
+   {
+    "take": "emotion_angry.take1.mp3",
+    "seconds": 0.62,
+    "words": [
+     "غاضب",
+     "غاضب"
+    ],
+    "latin": "ghādib",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_angry.take1.mp3"
+ },
+ "en/audio/words/emotion_happy.mp3": {
+  "text": "happy",
+  "attempts": [
+   {
+    "take": "emotion_happy.take1.mp3",
+    "seconds": 0.67,
+    "words": [
+     "happy",
+     "happy"
+    ],
+    "latin": "happy",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_happy.take1.mp3"
+ },
+ "en/audio/words/emotion_angry.mp3": {
+  "text": "angry",
+  "attempts": [
+   {
+    "take": "emotion_angry.take1.mp3",
+    "seconds": 0.82,
+    "words": [
+     "angry",
+     "angry"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_angry.take1.mp3"
+ },
+ "en/audio/words/emotion_calm.mp3": {
+  "text": "calm",
+  "attempts": [
+   {
+    "take": "emotion_calm.take1.mp3",
+    "seconds": 0.82,
+    "words": [
+     "calm",
+     "calm"
+    ],
+    "latin": "kām",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_calm.take1.mp3"
+ },
+ "en/audio/words/emotion_scared.mp3": {
+  "text": "scared",
+  "attempts": [
+   {
+    "take": "emotion_scared.take1.mp3",
+    "seconds": 0.74,
+    "words": [
+     "scared",
+     "scared"
+    ],
+    "latin": "scared",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_scared.take1.mp3"
+ },
+ "en/audio/words/colour_blue.mp3": {
+  "text": "blue",
+  "attempts": [
+   {
+    "take": "colour_blue.take1.mp3",
+    "seconds": 0.53,
+    "words": [
+     "blue",
+     "blue"
+    ],
+    "latin": "blu",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "colour_blue.take1.mp3"
+ },
+ "en/audio/words/emotion_sad.mp3": {
+  "text": "sad",
+  "attempts": [
+   {
+    "take": "emotion_sad.take1.mp3",
+    "seconds": 0.84,
+    "words": [
+     "sad",
+     "så här"
+    ],
+    "latin": "tsahad",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_sad.take1.mp3"
+ },
+ "en/audio/words/colour_purple.mp3": {
+  "text": "purple",
+  "attempts": [
+   {
+    "take": "colour_purple.take1.mp3",
+    "seconds": 0.72,
+    "words": [
+     "purple",
+     "purple"
+    ],
+    "latin": "purple",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "colour_purple.take1.mp3"
+ },
+ "ar/audio/words/function_sleep.mp3": {
+  "text": "بننام على إيه؟",
+  "attempts": [
+   {
+    "take": "function_sleep.take1.mp3",
+    "seconds": 1.2,
+    "words": [
+     "بنام على ايه؟",
+     "بنام على ايه؟"
+    ],
+    "latin": "binnēm ʿalay",
+    "match": 0.96,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "function_sleep.take1.mp3"
+ },
+ "en/audio/words/function_sleep.mp3": {
+  "text": "Which one do we sleep on?",
+  "attempts": [
+   {
+    "take": "function_sleep.take1.mp3",
+    "seconds": 1.44,
+    "words": [
+     "Which one do we sleep on?",
+     "Which one do we sleep on?"
+    ],
+    "latin": "Which one do we sleep on?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_sleep.take1.mp3"
+ },
+ "en/audio/words/colour_orange.mp3": {
+  "text": "orange",
+  "attempts": [
+   {
+    "take": "colour_orange.take1.mp3",
+    "seconds": 0.62,
+    "words": [
+     "orange",
+     "orange"
+    ],
+    "latin": "orinj",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "colour_orange.take1.mp3"
+ },
+ "ar/audio/words/function_eat.mp3": {
+  "text": "بناكل بإيه؟",
+  "attempts": [
+   {
+    "take": "function_eat.take1.mp3",
+    "seconds": 1.03,
+    "words": [
+     "Bine, culbeii.",
+     "بناكل بايه؟"
+    ],
+    "latin": "bēnak u bēni",
+    "match": 1.0,
+    "result": "FOREIGN"
+   }
+  ],
+  "accepted": "function_eat.take1.mp3"
+ },
+ "en/audio/words/function_brush_teeth.mp3": {
+  "text": "Which one do we brush our teeth with?",
+  "attempts": [
+   {
+    "take": "function_brush_teeth.take1.mp3",
+    "seconds": 1.73,
+    "words": [
+     "Which one do we brush our teeth with?",
+     "Which one do we brush our teeth with?"
+    ],
+    "latin": "Which one do we brush our teeth with?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_brush_teeth.take1.mp3"
+ },
+ "ar/audio/words/emotion_sad.mp3": {
+  "text": "حزين",
+  "attempts": [
+   {
+    "take": "emotion_sad.take1.mp3",
+    "seconds": 0.79,
+    "words": [
+     "حزین",
+     "حزين"
+    ],
+    "latin": "ḥazīn",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_sad.take1.mp3"
+ },
+ "en/audio/words/function_sit.mp3": {
+  "text": "Which one do we sit on?",
+  "attempts": [
+   {
+    "take": "function_sit.take1.mp3",
+    "seconds": 1.61,
+    "words": [
+     "Which one do we sit on?",
+     "Which one do we sit on?"
+    ],
+    "latin": "Which one do we sit on?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_sit.take1.mp3"
+ },
+ "ar/audio/words/social_sad_prompt.mp3": {
+  "text": "صاحبك زعلان. هتعمل إيه؟",
+  "attempts": [
+   {
+    "take": "social_sad_prompt.take1.mp3",
+    "seconds": 2.06,
+    "words": [
+     "صاحبك زعلان، هتعمل إيه؟",
+     "صاحبك زعلان، هتعمل ايه؟"
+    ],
+    "latin": "ṣāḥbak zaʿlān. hatiʿmil ēh?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_sad_prompt.take1.mp3"
+ },
+ "ar/audio/words/social_sad_prompt_girl.mp3": {
+  "text": "صاحبك زعلان. هتعملي إيه؟",
+  "attempts": [
+   {
+    "take": "social_sad_prompt_girl.take1.mp3",
+    "seconds": 2.42,
+    "words": [
+     "صاحبك زعلان، هتعملي إيه؟",
+     "صاحبك زعلان، هتعمل إيه؟"
+    ],
+    "latin": "ṣaḥbak zaʿlān. hateʿmelī ʾēh?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_sad_prompt_girl.take1.mp3"
+ },
+ "ar/audio/words/social_sad_ask.mp3": {
+  "text": "بسأله: مالك؟",
+  "attempts": [
+   {
+    "take": "social_sad_ask.take1.mp3",
+    "seconds": 1.27,
+    "words": [
+     "بساله مالك؟",
+     "بسالك مالك؟"
+    ],
+    "latin": "basʾalo mālak",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_sad_ask.take1.mp3"
+ },
+ "en/audio/words/function_eat.mp3": {
+  "text": "Which one do we eat with?",
+  "attempts": [
+   {
+    "take": "function_eat.take1.mp3",
+    "seconds": 1.68,
+    "words": [
+     "Which one do we eat with?",
+     "Which one do we eat with?"
+    ],
+    "latin": "ay wāḥid nākul bīh",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_eat.take1.mp3"
+ },
+ "ar/audio/words/social_scared_prompt.mp3": {
+  "text": "صاحبتك خايفة من الضلمة. هتعمل إيه؟",
+  "attempts": [
+   {
+    "take": "social_scared_prompt.take1.mp3",
+    "seconds": 2.47,
+    "words": [
+     "صاحبتك خايفة من الضلمة، هتعمل إيه؟",
+     "صاحبتك خايفه من الضلمه، هتعمل ايه؟"
+    ],
+    "latin": "ṣaḥbitik khāyfa min iḍ-ḍalma. hataʿmilī ē?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_scared_prompt.take1.mp3"
+ },
+ "ar/audio/words/social_scared_dark.mp3": {
+  "text": "بطفي النور.",
+  "attempts": [
+   {
+    "take": "social_scared_dark.take1.mp3",
+    "seconds": 0.89,
+    "words": [
+     "بطفي النور.",
+     "بطفي النور."
+    ],
+    "latin": "baṭaffi n-nūr",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_scared_dark.take1.mp3"
+ },
+ "ar/audio/words/function_brush_teeth.mp3": {
+  "text": "بنغسل سناننا بإيه؟",
+  "attempts": [
+   {
+    "take": "function_brush_teeth.take1.mp3",
+    "seconds": 1.61,
+    "words": [
+     "بنغسل سناننا بإيه؟",
+     "بنغسل سناننا بايه؟"
+    ],
+    "latin": "biniġsil sinanna bi-ʾēh",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_brush_teeth.take1.mp3"
+ },
+ "ar/audio/words/social_scared_stay.mp3": {
+  "text": "بقعد معاها.",
+  "attempts": [
+   {
+    "take": "social_scared_stay.take1.mp3",
+    "seconds": 0.82,
+    "words": [
+     "باقعد معاها.",
+     "باقعد معاها."
+    ],
+    "latin": "baʿud maʿaha",
+    "match": 0.95,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "social_scared_stay.take1.mp3"
+ },
+ "ar/audio/words/function_drink.mp3": {
+  "text": "بنشرب من إيه؟",
+  "attempts": [
+   {
+    "take": "function_drink.take1.mp3",
+    "seconds": 1.18,
+    "words": [
+     "بنشرب من إيه؟",
+     "بنشرب من ايه؟"
+    ],
+    "latin": "binishrab min ʾēh",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_drink.take1.mp3"
+ },
+ "ar/audio/words/social_sad_laugh.mp3": {
+  "text": "بضحك عليه.",
+  "attempts": [
+   {
+    "take": "social_sad_laugh.take1.mp3",
+    "seconds": 0.96,
+    "words": [
+     "بضحك عليه.",
+     "بضحك عليه."
+    ],
+    "latin": "madḥak ʿalī",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "redo": "heard as 'madhak alayk' by two of four listeners"
+ },
+ "ar/audio/words/social_scared_prompt_girl.mp3": {
+  "text": "صاحبتك خايفة من الضلمة. هتعملي إيه؟",
+  "attempts": [
+   {
+    "take": "social_scared_prompt_girl.take1.mp3",
+    "seconds": 2.54,
+    "words": [
+     "صاحبتك خايفة من الضلمة، هتعملي إيه؟",
+     "صاحبتك خايفه من الضلمه، هتعملي ايه؟"
+    ],
+    "latin": "ṣaḥbitik khāyfa miḍ-ḍalma, hatiʿmili ēh?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_scared_prompt_girl.take1.mp3"
+ },
+ "ar/audio/words/emotion_angry_girl.mp3": {
+  "text": "غاضبة",
+  "attempts": [
+   {
+    "take": "emotion_angry_girl.take1.mp3",
+    "seconds": 0.58,
+    "words": [
+     "Rodeb",
+     "rodebe"
+    ],
+    "latin": "ghaḍba",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "emotion_angry_girl.take1.mp3"
+ },
+ "ar/audio/words/social_drawing_nice.mp3": {
+  "text": "بقول: حلوة!",
+  "attempts": [
+   {
+    "take": "social_drawing_nice.take1.mp3",
+    "seconds": 1.51,
+    "words": [
+     "بقول حلوة.",
+     "بقول حلوة."
+    ],
+    "latin": "baʾūl ḥelwa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_drawing_nice.take1.mp3"
+ },
+ "en/audio/words/social_scared_stay.mp3": {
+  "text": "I stay with her",
+  "attempts": [
+   {
+    "take": "social_scared_stay.take1.mp3",
+    "seconds": 1.08,
+    "words": [
+     "I stay with her.",
+     "I stay with her."
+    ],
+    "latin": "I stay with her.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_scared_stay.take1.mp3"
+ },
+ "en/audio/words/social_scared_prompt.mp3": {
+  "text": "Your friend is scared of the dark. What do you do?",
+  "attempts": [
+   {
+    "take": "social_scared_prompt.take1.mp3",
+    "seconds": 3.0,
+    "words": [
+     "Your friend is scared of the dark. What do you do?",
+     "Your friend is scared of the dark. What do you do?"
+    ],
+    "latin": "Your friend is scared of the dark. What do you do?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_scared_prompt.take1.mp3"
+ },
+ "ar/audio/words/social_drawing_ignore.mp3": {
+  "text": "مش ببص لها.",
+  "attempts": [
+   {
+    "take": "social_drawing_ignore.take1.mp3",
+    "seconds": 0.98,
+    "words": [
+     "مش ببص لها.",
+     "مش ببص لها."
+    ],
+    "latin": "miš babuṣṣilha",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_drawing_ignore.take1.mp3"
+ },
+ "en/audio/words/social_sad_laugh.mp3": {
+  "text": "I laugh at him",
+  "attempts": [
+   {
+    "take": "social_sad_laugh.take1.mp3",
+    "seconds": 1.15,
+    "words": [
+     "I laugh at him.",
+     "I laugh at him."
+    ],
+    "latin": "I laugh at him",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_sad_laugh.take1.mp3"
+ },
+ "en/audio/words/social_scared_tease.mp3": {
+  "text": "I tease her",
+  "attempts": [
+   {
+    "take": "social_scared_tease.take1.mp3",
+    "seconds": 1.01,
+    "words": [
+     "I teaser.",
+     "eye teaser"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 0.84,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "social_scared_tease.take1.mp3"
+ },
+ "ar/audio/words/social_drawing_ugly.mp3": {
+  "text": "بقول: وحشة!",
+  "attempts": [
+   {
+    "take": "social_drawing_ugly.take1.mp3",
+    "seconds": 1.25,
+    "words": [
+     "بقول وحشة.",
+     "بقول وحشه."
+    ],
+    "latin": "baʾūl wiḥiš",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_drawing_ugly.take1.mp3"
+ },
+ "en/audio/words/social_drawing_nice.mp3": {
+  "text": "I say: \"Nice!\"",
+  "attempts": [
+   {
+    "take": "social_drawing_nice.take1.mp3",
+    "seconds": 1.25,
+    "words": [
+     "I say nice.",
+     "I say nice."
+    ],
+    "latin": "I say nice",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_drawing_nice.take1.mp3"
+ },
+ "en/audio/words/social_drawing_ignore.mp3": {
+  "text": "I look away",
+  "attempts": [
+   {
+    "take": "social_drawing_ignore.take1.mp3",
+    "seconds": 0.98,
+    "words": [
+     "I look away.",
+     "I look away."
+    ],
+    "latin": "ay luk awey",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_drawing_ignore.take1.mp3"
+ },
+ "en/audio/words/function_drink.mp3": {
+  "text": "Which one do we drink from?",
+  "attempts": [
+   {
+    "take": "function_drink.take1.mp3",
+    "seconds": 1.27,
+    "words": [
+     "Which one do we drink from?",
+     "Which one do we drink from?"
+    ],
+    "latin": "Which one do we drink from?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_drink.take1.mp3"
+ },
+ "ar/audio/instr/instr_audio_instructions.mp3": {
+  "text": "اسمع والمس الصورة الصح!",
+  "attempts": [
+   {
+    "take": "instr_audio_instructions.take1.mp3",
+    "seconds": 1.61,
+    "words": [
+     "اسمع والمس الصورة الصح.",
+     "اسمع والمس الصورة الصح."
+    ],
+    "latin": "ismaʿ walmis iṣ-ṣūra ṣaḥ",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_audio_instructions.take1.mp3"
+ },
+ "en/audio/words/social_sad_ask.mp3": {
+  "text": "I ask him why",
+  "attempts": [
+   {
+    "take": "social_sad_ask.take1.mp3",
+    "seconds": 0.98,
+    "words": [
+     "I ask him why.",
+     "I ask him why."
+    ],
+    "latin": "tawāḍaʿū lin-nāsi faʾinna llāha yarfaʿu l-mutawāḍiʿīn",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_sad_ask.take1.mp3"
+ },
+ "ar/audio/instr/instr_audio_instructions_girl.mp3": {
+  "text": "اسمعي والمسي الصورة الصح!",
+  "attempts": [
+   {
+    "take": "instr_audio_instructions_girl.take1.mp3",
+    "seconds": 1.92,
+    "words": [
+     "اسمعي ووصلي الصورة الصح.",
+     "اسمعي والمس الصورة الصح."
+    ],
+    "latin": "ismaʿī wa-lmisī ṣ-ṣūra ṣaḥḥ",
+    "match": 0.98,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_audio_instructions_girl.take1.mp3"
+ },
+ "en/audio/instr/instr_color_find.mp3": {
+  "text": "Find this colour",
+  "attempts": [
+   {
+    "take": "instr_color_find.take1.mp3",
+    "seconds": 1.18,
+    "words": [
+     "Find this color.",
+     "Find this color."
+    ],
+    "latin": "Find this color.",
+    "match": 0.97,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_color_find.take1.mp3"
+ },
+ "ar/audio/instr/instr_color_find_girl.mp3": {
+  "text": "دوّري على اللون ده!",
+  "attempts": [
+   {
+    "take": "instr_color_find_girl.take1.mp3",
+    "seconds": 1.46,
+    "words": [
+     "دوري على اللون ده.",
+     "دوري على اللون ده."
+    ],
+    "latin": "dawwari ʿal-lōn da",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_color_find_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_compare_size.mp3": {
+  "text": "المس أكبر واحدة!",
+  "attempts": [
+   {
+    "take": "instr_compare_size.take1.mp3",
+    "seconds": 1.46,
+    "words": [
+     "المس اكبر واحده.",
+     "المس أكبر واحدة."
+    ],
+    "latin": "ilmis ʾakbar waḥda",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_compare_size.take1.mp3"
+ },
+ "en/audio/words/social_drawing_prompt.mp3": {
+  "text": "Your friend shows you her drawing. What do you do?",
+  "attempts": [
+   {
+    "take": "social_drawing_prompt.take1.mp3",
+    "seconds": 2.78,
+    "words": [
+     "Your friend shows you her drawing. What do you do?",
+     "Your friend shows you her drawing. What do you do?"
+    ],
+    "latin": "Your friend shows you her drawing. What do you do?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "social_drawing_prompt.take1.mp3"
+ },
+ "ar/audio/instr/instr_counting.mp3": {
+  "text": "عِدّ، وبعدين المس الرقم!",
+  "attempts": [
+   {
+    "take": "instr_counting.take1.mp3",
+    "seconds": 2.18,
+    "words": [
+     "عد وبعدين المس الرقم.",
+     "عد وبعدين المس الرقم."
+    ],
+    "latin": "ʿidd, w baʿdēn ilmis ir-raqam",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_counting.take1.mp3"
+ },
+ "en/audio/instr/instr_cause_effect.mp3": {
+  "text": "Look, and choose what happens next",
+  "attempts": [
+   {
+    "take": "instr_cause_effect.take1.mp3",
+    "seconds": 2.16,
+    "words": [
+     "Look and choose what happens next.",
+     "Look and choose what happens next."
+    ],
+    "latin": "Look and choose what happens next.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_cause_effect.take1.mp3"
+ },
+ "en/audio/instr/instr_emotion_face.mp3": {
+  "text": "Pick the matching face",
+  "attempts": [
+   {
+    "take": "instr_emotion_face.take1.mp3",
+    "seconds": 1.3,
+    "words": [
+     "Pick the matching face.",
+     "Pick the matching face."
+    ],
+    "latin": "Pick the matching face",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_emotion_face.take1.mp3"
+ },
+ "ar/audio/instr/instr_match_object_girl.mp3": {
+  "text": "دوّري على الصورة اللي زيّها بالظبط!",
+  "attempts": [
+   {
+    "take": "instr_match_object_girl.take1.mp3",
+    "seconds": 2.06,
+    "words": [
+     "دوري على الصورة اللي زيها بالضبط.",
+     "دوري على الصورة اللي زيها بالضبط."
+    ],
+    "latin": "dawwari ʿala ṣ-ṣūra lli zayyaha bi-ẓ-ẓabṭ",
+    "match": 0.97,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_match_object_girl.take1.mp3"
+ },
+ "en/audio/instr/instr_compare_size.mp3": {
+  "text": "Tap the biggest one",
+  "attempts": [
+   {
+    "take": "instr_compare_size.take1.mp3",
+    "seconds": 1.15,
+    "words": [
+     "Tap the biggest one.",
+     "Tap the biggest one."
+    ],
+    "latin": "Tap the biggest one",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_compare_size.take1.mp3"
+ },
+ "en/audio/instr/instr_match_related.mp3": {
+  "text": "Match it with what goes with it",
+  "attempts": [
+   {
+    "take": "instr_match_related.take1.mp3",
+    "seconds": 1.34,
+    "words": [
+     "Match it with what goes with it.",
+     "Match it with what goes with it."
+    ],
+    "latin": "waṣṣilha billi byīji maʿha",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_related.take1.mp3"
+ },
+ "ar/audio/instr/instr_match_related.mp3": {
+  "text": "اختار الحاجة اللي بتمشي مع الصورة دي!",
+  "attempts": [
+   {
+    "take": "instr_match_related.take1.mp3",
+    "seconds": 2.5,
+    "words": [
+     "اختار الحاجة اللي بتمشي مع الصورة دي.",
+     "اختاار الحاجة اللي بتمشي مع الصورة دي."
+    ],
+    "latin": "ikhtār il-ḥāga lli btimshi maʿa ṣ-ṣūra di",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_related.take1.mp3"
+ },
+ "ar/audio/instr/instr_maze_girl.mp3": {
+  "text": "خُدي الأرنب للجزرة!",
+  "attempts": [
+   {
+    "take": "instr_maze_girl.take1.mp3",
+    "seconds": 1.46,
+    "words": [
+     "خذي الأرنب للجذرة.",
+     "خدي الارنب للجذره."
+    ],
+    "latin": "khudi l-arnab lil-gazzār",
+    "match": 0.94,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_maze_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_emotion_face_girl.mp3": {
+  "text": "اختاري الوش المناسب!",
+  "attempts": [
+   {
+    "take": "instr_emotion_face_girl.take1.mp3",
+    "seconds": 1.61,
+    "words": [
+     "اختار الوش المناسب.",
+     "اختر الوش المناسب."
+    ],
+    "latin": "ikhtārī l-wishsh il-munāsib",
+    "match": 0.97,
+    "result": "DIFF"
+   }
+  ],
+  "redo": "feminine ending not clear (ikhtar / ikhtari)"
+ },
+ "en/audio/words/emotion_surprised.mp3": {
+  "text": "surprised",
+  "attempts": [
+   {
+    "take": "emotion_surprised.take1.mp3",
+    "seconds": 0.96,
+    "words": [
+     "surprised",
+     "surprised"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "emotion_surprised.take1.mp3"
+ }
+}

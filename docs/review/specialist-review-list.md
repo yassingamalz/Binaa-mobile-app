@@ -15,11 +15,11 @@ This list is made by a script from the content files of the app. It shows what i
 | … of the gap engines, not shown to children | 3 |
 | … without a developmental level | 36 |
 | … without a value for the pass criterion | 36 |
-| … with an instruction voice missing | 32 |
+| … with an instruction voice missing | 29 |
 | Texts of the activities | 133 (322 wordings: Arabic to a boy, Arabic to a girl, English) |
 | Instruction voices needed | 108 |
-| … missing | 96 |
-| … filled with a computer test voice, for drafts only (D18) | 12 |
+| … missing | 87 |
+| … filled with a computer test voice, for drafts only (D18) | 21 |
 | Picture sets | 10 (151 items, 61 different picture files) |
 | … items without a spoken name | 151 |
 | Off-screen tasks | 8 |
@@ -49,7 +49,7 @@ Games that are built but have no activity: Match sounds with pictures (`ENG.SOUN
 | [`ACT-CAUSE_EFFECT-0001`](#act-cause_effect-0001) | What happens next? | <span dir="rtl">ماذا يحدث بعد ذلك؟</span> | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) | not set | D1 | not set | missing |
 | [`ACT-COLOR_FIND-0001`](#act-color_find-0001) | Find the colour | <span dir="rtl">ابحث عن اللون</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | missing |
 | [`ACT-COMPARE_SIZE-0001`](#act-compare_size-0001) | Big and small | <span dir="rtl">كبير وصغير</span> | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) | not set | D1 | not set | missing |
-| [`ACT-COUNTING-0001`](#act-counting-0001) | Let's count | <span dir="rtl">هيا نعدّ</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D1 | not set | missing |
+| [`ACT-COUNTING-0001`](#act-counting-0001) | Let's count | <span dir="rtl">هيا نعدّ</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D1 | not set | computer test voice |
 | [`ACT-DRAG_PUZZLE-0001`](#act-drag_puzzle-0001) | Picture puzzle | <span dir="rtl">أحجية الصورة</span> | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) | not set | D1 | not set | missing |
 | [`ACT-EMOTION_FACE-0001`](#act-emotion_face-0001) | Feelings | <span dir="rtl">المشاعر</span> | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) | not set | D1 | not set | missing |
 | [`ACT-EMOTION_FACE-0002`](#act-emotion_face-0002) | Feelings: four faces | <span dir="rtl">المشاعر: أربعة وجوه</span> | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) | not set | D2 | not set | missing |
@@ -64,8 +64,8 @@ Games that are built but have no activity: Match sounds with pictures (`ENG.SOUN
 | [`ACT-MISSING_PART-0001`](#act-missing_part-0001) | The missing piece | <span dir="rtl">القطعة الناقصة</span> | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) | not set | D1 | not set | missing |
 | [`ACT-OBJECT_FUNCTION-0001`](#act-object_function-0001) | What is it for? | <span dir="rtl">فيمَ نستخدمه؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | missing |
 | [`ACT-ODD_COLOR-0001`](#act-odd_color-0001) | The different colour | <span dir="rtl">اللون المختلف</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D1 | not set | computer test voice |
-| [`ACT-ODD_OBJECT-0001`](#act-odd_object-0001) | The odd picture | <span dir="rtl">الصورة المختلفة</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | missing |
-| [`ACT-ODD_OBJECT-0002`](#act-odd_object-0002) | The odd food | <span dir="rtl">الطعام المختلف</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | missing |
+| [`ACT-ODD_OBJECT-0001`](#act-odd_object-0001) | The odd picture | <span dir="rtl">الصورة المختلفة</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
+| [`ACT-ODD_OBJECT-0002`](#act-odd_object-0002) | The odd food | <span dir="rtl">الطعام المختلف</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
 | [`ACT-ODD_SHAPE-0001`](#act-odd_shape-0001) | The different shape | <span dir="rtl">الشكل المختلف</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D1 | not set | computer test voice |
 | [`ACT-REPEAT_SEQUENCE-0001`](#act-repeat_sequence-0001) | Watch and repeat | <span dir="rtl">انظر وكرر</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D1 | not set | missing |
 | [`ACT-ROUTINE_ORDER-0001`](#act-routine_order-0001) | My morning | <span dir="rtl">صباحي</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D1 | not set | missing |
@@ -187,7 +187,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). Gap engine draft (BK-086, D29: after the pilot, with clinical-owner approval): stays draft and out of the child app \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 8 of 8, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -250,7 +250,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 27 of 27, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 8 of 27, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -354,7 +354,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COUNTING-0001`, version 2 |
+| ID and version | `ACT-COUNTING-0001`, version 3 |
 | Game (engine) | Interactive counting activities (`ENG.COUNTING`) |
 | Primary skill | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) |
 | Other skills | Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`) |
@@ -375,10 +375,10 @@ Notes:
 | Setting: Largest number | 5 |
 | Setting: Answers to choose from | 3 |
 | Pictures | the game picks from 4 of the 22 pictures of the set: apple, banana, orange, strawberry |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -503,7 +503,7 @@ Notes:
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 10 of 10, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 1 of 10, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -616,7 +616,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 8 of 8, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -801,7 +801,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity (BK-083): six emotions on the boy and the girl from AR-030 (Codex CLI, D73), word to face, 3 faces per trial. Emotion set, values and wording are placeholders pending D6; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 18 of 18, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 1 of 18, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -849,7 +849,7 @@ Notes:
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-061 (first MVP content slice, pictures generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 18 of 18, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 1 of 18, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -939,7 +939,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Scene (audio instructions) activity (BK-085). Commands are shown as text; recorded audio comes later. Hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 9 of 9, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 2 of 9, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1176,7 +1176,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ODD_OBJECT-0001`, version 2 |
+| ID and version | `ACT-ODD_OBJECT-0001`, version 3 |
 | Game (engine) | Find the odd one out (`ENG.ODD_ONE_OUT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -1195,10 +1195,10 @@ Notes:
 | Setting: Items are compared by | kind |
 | Setting: Items that belong together | distinct |
 | Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-061 (first MVP content slice, pictures generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. BK-116: different members of one kind (three vehicles and one food). No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1218,7 +1218,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ODD_OBJECT-0002`, version 1 |
+| ID and version | `ACT-ODD_OBJECT-0002`, version 2 |
 | Game (engine) | Find the odd one out (`ENG.ODD_ONE_OUT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -1237,10 +1237,10 @@ Notes:
 | Setting: Items are compared by | group |
 | Setting: Items that belong together | distinct |
 | Pictures | the game picks from 12 of the 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-116 (pictures of CS-OBJECTS-01, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. Three fruits and one other food (or the other way round): a closer category than ACT-ODD\_OBJECT-0001. No instruction audio yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |

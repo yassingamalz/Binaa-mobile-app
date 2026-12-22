@@ -231,6 +231,8 @@ class IdsAndReferences(Fixture):
         self.assertTrue(has(report, "error", f"{EMOTION}.json", "engineParams.emotionSet[5]", '"emotion_calm" missing'))
 
     def test_spoken_word_without_a_file_is_a_warning(self):
+        self.edit(f"shared/activities/{EMOTION}.json",
+                  lambda a: a["promptAudio"]["ar"]["emotion_sad"].update(audioGirl="ar/audio/words/not_recorded.mp3"))
         report = run(self.root)
         self.assertEqual([str(f) for f in report.errors], [])
         self.assertTrue(has(report, "warning", f"{EMOTION}.json", "promptAudio.ar.emotion_sad.audioGirl", "audio not found"))

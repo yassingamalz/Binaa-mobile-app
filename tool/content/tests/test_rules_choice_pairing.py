@@ -165,7 +165,10 @@ class DemoContent(Fixture):
         self.edit("shared/activities/ACT-CAUSE_EFFECT-0001.json", approve)
         report = run(self.root)
         self.assertTrue(has(report, "error", "ACT-CAUSE_EFFECT-0001.json", "review.status", "gap engine"))
-        self.assertEqual(self.own_errors(report), 1)
+        # Its draft voices (BK-119) are refused too, one error per clip (D18).
+        voices = [f for f in report.errors if "uses TTS audio" in str(f)]
+        self.assertEqual(len(voices), 8)
+        self.assertEqual(self.own_errors(report), 1 + len(voices))
 
 
 if __name__ == "__main__":
