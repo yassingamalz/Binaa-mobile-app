@@ -154,7 +154,10 @@ enum RetentionDataType {
   auditLog('auditLog', 'auditLogDays'),
   exportFiles('exportFiles', 'exportFilesDays'),
   invitations('invitations', 'invitationsDays'),
-  notifications('notifications', 'notificationsDays');
+  notifications('notifications', 'notificationsDays'),
+
+  /// Messages, announcements, appointments, documents and forms (BK-030).
+  communication('communication', 'communicationDays');
 
   const RetentionDataType(this.wire, this.policyKey);
 

@@ -1,7 +1,8 @@
 // Golden screenshots of the dashboard (BK-045..048, CLAUDE.md section 6):
 // sign-in, W01, W02, W03 (Nour), W04 (Nour), W05 (for Nour), W07 (Nour),
-// W08, W09 (Nour), W10, W11 and the activity builder (BK-092) x Arabic
-// (RTL) and English (LTR) x web wide and tablet landscape = 48.
+// W08, W09 (Nour), W10, W11, the activity builder (BK-092) and the tabs of
+// W12 (BK-030) x Arabic (RTL) and English (LTR) x web wide and tablet
+// landscape = 68.
 // Files in test/goldens/. Linux CI is the reference: the PNGs are made by
 // the "Update goldens" workflow, never on Windows. Regenerate with:
 //   flutter test --update-goldens test/dashboard_golden_test.dart
@@ -68,6 +69,16 @@ const _screens = [
     '/content/builder',
     readsFiles: true,
   ),
+  // Contact with families (BK-030, D81).
+  _Screen(
+    'w12_messages',
+    DemoAccounts.specialist,
+    '/contact?child=${DemoDashboardBackend.childNour}',
+  ),
+  _Screen('w12_announcements', DemoAccounts.admin, '/contact/announcements'),
+  _Screen('w12_appointments', DemoAccounts.lead, '/contact/appointments'),
+  _Screen('w12_documents', DemoAccounts.admin, '/contact/documents'),
+  _Screen('w12_forms', DemoAccounts.admin, '/contact/forms'),
 ];
 
 const _sizes = {'web': webWide, 'tablet': tabletLandscape};

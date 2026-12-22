@@ -8,6 +8,7 @@ import 'router.dart';
 import 'scope.dart';
 import 'widgets/brand.dart';
 import 'widgets/common.dart';
+import 'widgets/contact_icon.dart';
 
 /// One entry of the role-based menu (FR-ID-04).
 class _MenuItem {
@@ -47,6 +48,12 @@ class DashboardShell extends StatelessWidget {
         Icons.child_care_outlined,
         l.dashMenuChildren,
       ),
+    _MenuItem(
+      'menu_contact',
+      DashRoutes.contact,
+      Icons.forum_outlined,
+      l.commStaffTitle,
+    ),
     _MenuItem(
       'menu_library',
       DashRoutes.library,
@@ -145,7 +152,9 @@ class DashboardShell extends StatelessWidget {
                   destinations: [
                     for (final item in items)
                       NavigationRailDestination(
-                        icon: Icon(item.icon, key: Key(item.key)),
+                        icon: item.route == DashRoutes.contact
+                            ? ContactIcon(key: Key(item.key), icon: item.icon)
+                            : Icon(item.icon, key: Key(item.key)),
                         label: Text(item.label),
                       ),
                   ],
@@ -179,71 +188,87 @@ class _TopBar extends StatelessWidget {
     final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return Container(
-      height: 64,
+      // Grows with large text.
+      constraints: const BoxConstraints(minHeight: 64),
       padding: const EdgeInsets.symmetric(horizontal: BinaaSpacing.lg),
       decoration: BoxDecoration(
         color: tokens.surfaceCard,
         border: Border(bottom: BorderSide(color: tokens.outline)),
       ),
-      child: Row(
-        children: [
-          Icon(Icons.apartment_outlined, color: tokens.primary),
-          const SizedBox(width: BinaaSpacing.sm),
-          Expanded(
-            child: Text(
-              user.centerName,
-              key: const Key('centerName'),
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.titleMedium?.copyWith(
-                color: tokens.ink,
-                fontWeight: BinaaFonts.semiBold,
+      child: LayoutBuilder(
+        builder: (context, box) => Row(
+          children: [
+            Icon(Icons.apartment_outlined, color: tokens.primary),
+            const SizedBox(width: BinaaSpacing.sm),
+            Expanded(
+              child: Text(
+                user.centerName,
+                key: const Key('centerName'),
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: tokens.ink,
+                  fontWeight: BinaaFonts.semiBold,
+                ),
               ),
             ),
-          ),
-          if (scope.config.demoMode) ...[
-            StatusChip(
-              l.dashDemoBadge,
-              tone: ChipTone.attention,
-              icon: Icons.science_outlined,
+            // Its natural width; shrinks before it pushes the center out.
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: box.maxWidth * 2 / 3),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (scope.config.demoMode) ...[
+                    StatusChip(
+                      l.dashDemoBadge,
+                      tone: ChipTone.attention,
+                      icon: Icons.science_outlined,
+                    ),
+                    const SizedBox(width: BinaaSpacing.md),
+                  ],
+                  const Flexible(child: LanguageSwitch()),
+                  const SizedBox(width: BinaaSpacing.sm),
+                  InitialsAvatar(user.displayName),
+                  const SizedBox(width: BinaaSpacing.sm),
+                  Flexible(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 200),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            user.displayName,
+                            key: const Key('userName'),
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: tokens.ink,
+                            ),
+                          ),
+                          Text(
+                            [for (final r in user.roles) roleLabel(l, r)]
+                                .join(' · '),
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: tokens.inkMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: BinaaSpacing.sm),
+                  IconButton(
+                    key: const Key('signOut'),
+                    tooltip: l.dashSignOut,
+                    icon: const Icon(Icons.logout),
+                    onPressed: () => scope.session.signOut(),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(width: BinaaSpacing.md),
           ],
-          const LanguageSwitch(),
-          const SizedBox(width: BinaaSpacing.sm),
-          InitialsAvatar(user.displayName),
-          const SizedBox(width: BinaaSpacing.sm),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 200),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  user.displayName,
-                  key: const Key('userName'),
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: tokens.ink,
-                  ),
-                ),
-                Text(
-                  [for (final r in user.roles) roleLabel(l, r)].join(' · '),
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: tokens.inkMuted,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: BinaaSpacing.sm),
-          IconButton(
-            key: const Key('signOut'),
-            tooltip: l.dashSignOut,
-            icon: const Icon(Icons.logout),
-            onPressed: () => scope.session.signOut(),
-          ),
-        ],
+        ),
       ),
     );
   }

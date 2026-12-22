@@ -5075,7 +5075,688 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parentCommunicationTile => 'التواصل مع المركز';
 
   @override
-  String get parentCommunicationTileHint => 'قريبًا: رسائل ومواعيد وإعلانات';
+  String get parentCommunicationTileHint =>
+      'الإعلانات والرسائل والمواعيد والمستندات';
+
+  @override
+  String commHomeAbout(String name) {
+    return 'ما يخص $name';
+  }
+
+  @override
+  String get commAnnouncements => 'إعلانات المركز';
+
+  @override
+  String get commMessages => 'الرسائل';
+
+  @override
+  String get commAppointments => 'المواعيد';
+
+  @override
+  String get commDocuments => 'المستندات والنماذج';
+
+  @override
+  String commUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count جديد',
+      many: '$count جديدًا',
+      few: '$count جديدة',
+      two: 'اثنان جديدان',
+      one: 'واحد جديد',
+      zero: 'لا جديد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count موعد ينتظر ردك',
+      many: '$count موعدًا ينتظر ردك',
+      few: '$count مواعيد تنتظر ردك',
+      two: 'موعدان ينتظران ردك',
+      one: 'موعد واحد ينتظر ردك',
+      zero: 'لا شيء ينتظر ردك',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commNew => 'جديد';
+
+  @override
+  String get commRefresh => 'تحديث';
+
+  @override
+  String get commNoChild => 'عندما يربط المركز طفلك بحسابك، ستجد كل شيء هنا.';
+
+  @override
+  String get commAnnouncementsEmpty => 'لا توجد إعلانات الآن.';
+
+  @override
+  String get commNotUrgent =>
+      'هذه الصفحة ليست للطوارئ. الردود تصل في ساعات عمل المركز. في الحالات الطارئة اتصل بالطوارئ أو اذهب إلى أقرب مستشفى.';
+
+  @override
+  String commReaders(String names) {
+    return 'يقرأ رسائلك: $names';
+  }
+
+  @override
+  String get commReadersGuardian =>
+      'يقرؤها أيضًا ولي الأمر الآخر المرتبط بالطفل.';
+
+  @override
+  String get commReadersAdmin =>
+      'يمكن لإدارة المركز قراءتها عند الحاجة فقط، مع تسجيل السبب.';
+
+  @override
+  String get commMessageLabel => 'اكتب رسالتك';
+
+  @override
+  String get commSend => 'إرسال';
+
+  @override
+  String get commSent => 'تم الإرسال.';
+
+  @override
+  String get commMessagesEmpty => 'لا توجد رسائل بعد.';
+
+  @override
+  String get commConversation => 'المحادثة (الأحدث أولًا)';
+
+  @override
+  String get commYou => 'أنت';
+
+  @override
+  String get commOtherGuardian => 'ولي الأمر الآخر';
+
+  @override
+  String get commNoSpecialist =>
+      'لم يحدد المركز أخصائيًا لطفلك بعد، لذلك لا يمكن إرسال رسائل الآن.';
+
+  @override
+  String get commBlockedConsent =>
+      'لا يمكن الإرسال لأن الموافقة غير مسجلة أو تم سحبها. يمكنك قراءة ما سبق.';
+
+  @override
+  String get commBlockedInactive =>
+      'ملف طفلك غير نشط في المركز، لذلك لا يمكن الإرسال. يمكنك قراءة ما سبق.';
+
+  @override
+  String get commOfflineCached =>
+      'لا يوجد اتصال. هذه آخر نسخة محفوظة على هذا الجهاز.';
+
+  @override
+  String get commErrorOffline =>
+      'لا يوجد اتصال بالإنترنت. لم يتم الإرسال. حاول مرة أخرى عند عودة الاتصال.';
+
+  @override
+  String get commErrorOpenOffline =>
+      'لا يوجد اتصال بالإنترنت. فتح الملف يحتاج إلى اتصال.';
+
+  @override
+  String get commErrorChanged =>
+      'تغير هذا في المركز قبل ردك. راجع الجديد ثم أجب.';
+
+  @override
+  String get commErrorSend => 'لم يتم الإرسال. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get commUpcoming => 'المواعيد القادمة';
+
+  @override
+  String get commPast => 'المواعيد السابقة والملغاة';
+
+  @override
+  String get commUpcomingEmpty => 'لا توجد مواعيد قادمة.';
+
+  @override
+  String get commStatusProposed => 'ينتظر ردك';
+
+  @override
+  String get commStatusConfirmed => 'مؤكد';
+
+  @override
+  String get commStatusChange => 'طلبت موعدًا آخر';
+
+  @override
+  String get commStatusCancelled => 'ملغى';
+
+  @override
+  String get commStatusPast => 'انتهى';
+
+  @override
+  String commMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دقيقة',
+      few: '$count دقائق',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commPlaceCenter => 'في المركز';
+
+  @override
+  String get commPlacePhone => 'مكالمة هاتفية';
+
+  @override
+  String get commPlaceVideo => 'مكالمة فيديو';
+
+  @override
+  String get commPurposeSession => 'جلسة';
+
+  @override
+  String get commPurposeFollowUp => 'متابعة';
+
+  @override
+  String get commPurposeAssessment => 'تقييم';
+
+  @override
+  String get commPurposeParentMeeting => 'لقاء مع ولي الأمر';
+
+  @override
+  String get commPurposeOther => 'موعد آخر';
+
+  @override
+  String get commConfirm => 'تأكيد الموعد';
+
+  @override
+  String get commAskChange => 'طلب موعد آخر';
+
+  @override
+  String get commChangeWhy => 'ما الذي يناسبك أكثر؟';
+
+  @override
+  String get commReasonOtherDay => 'يوم آخر';
+
+  @override
+  String get commReasonOtherTime => 'ساعة أخرى في اليوم نفسه';
+
+  @override
+  String get commReasonOtherPlace => 'مكان آخر أو مكالمة';
+
+  @override
+  String get commReasonNotNeeded => 'لا أحتاج إلى هذا الموعد';
+
+  @override
+  String get commNoteOptional => 'ملاحظة قصيرة (اختياري)';
+
+  @override
+  String get commSendRequest => 'إرسال الطلب';
+
+  @override
+  String get commCancel => 'رجوع';
+
+  @override
+  String get commDocumentsTitle => 'المستندات';
+
+  @override
+  String get commDocumentsEmpty => 'لم يشارك المركز أي مستندات بعد.';
+
+  @override
+  String get commOpenFile => 'فتح الملف';
+
+  @override
+  String get commFilePdf => 'ملف PDF';
+
+  @override
+  String get commFileImage => 'صورة';
+
+  @override
+  String commSizeKb(String size) {
+    return '$size كيلوبايت';
+  }
+
+  @override
+  String commSizeMb(String size) {
+    return '$size ميجابايت';
+  }
+
+  @override
+  String get commFileDemo => 'هذا مثال تجريبي، ولا يوجد ملف لفتحه.';
+
+  @override
+  String get commFileError => 'لم يفتح الملف. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get commFormsTitle => 'النماذج';
+
+  @override
+  String get commFormsEmpty => 'لا توجد نماذج لملئها.';
+
+  @override
+  String get commFormOpen => 'ينتظر أن تملأه';
+
+  @override
+  String commFormSent(String date) {
+    return 'تم إرساله في $date';
+  }
+
+  @override
+  String get commFormOnce =>
+      'يمكنك إرسال هذا النموذج مرة واحدة. راجع إجاباتك قبل الإرسال.';
+
+  @override
+  String get commFormOptional => 'اختياري';
+
+  @override
+  String get commFormMissing => 'أجب عن الأسئلة المطلوبة أولًا.';
+
+  @override
+  String get commFormQuestionMissing => 'هذا السؤال مطلوب.';
+
+  @override
+  String get commFormNoAnswer => 'بدون إجابة';
+
+  @override
+  String get commAnswerLabel => 'إجابتك';
+
+  @override
+  String get commFormReaders =>
+      'يقرأ إجاباتك أخصائي طفلك، وتقرؤها إدارة المركز بعد تسجيل السبب.';
+
+  @override
+  String get commYes => 'نعم';
+
+  @override
+  String get commNo => 'لا';
+
+  @override
+  String get commNotifAnnouncement => 'نشر المركز إعلانًا جديدًا.';
+
+  @override
+  String get commNotifMessage => 'وصلت رسالة جديدة من المركز.';
+
+  @override
+  String get commNotifAppointment => 'يوجد جديد عن موعد في المركز.';
+
+  @override
+  String get commNotifDocument => 'شارك المركز مستندًا أو نموذجًا جديدًا.';
+
+  @override
+  String get commNotifPref => 'إعلانات المركز ورسائله ومواعيده ومستنداته';
+
+  @override
+  String get commStaffTitle => 'التواصل مع العائلات';
+
+  @override
+  String get commStaffSubtitle =>
+      'إعلانات ورسائل ومواعيد ومستندات ونماذج لأولياء الأمور';
+
+  @override
+  String get commStaffAnnouncements => 'الإعلانات';
+
+  @override
+  String get commStaffDocuments => 'المستندات';
+
+  @override
+  String get commStaffNoConsent =>
+      'موافقة ولي الأمر غير مسجلة أو تم سحبها، لذلك لا يمكن إرسال شيء عن هذا الطفل.';
+
+  @override
+  String get commStaffUploadFailed => 'لم يصل الملف. حاول مرة أخرى.';
+
+  @override
+  String get commStaffNoChildren =>
+      'لا يوجد أطفال يمكنك التواصل مع عائلاتهم. تحدد إدارة المركز الأطفال لكل أخصائي.';
+
+  @override
+  String get commStaffPickChild => 'اختر طفلًا لقراءة المحادثة مع عائلته.';
+
+  @override
+  String get commStaffNoMessagesYet => 'لا توجد رسائل';
+
+  @override
+  String commStaffLastFamily(String date) {
+    return 'آخر رسالة من العائلة: $date';
+  }
+
+  @override
+  String commStaffLastCenter(String date) {
+    return 'آخر رسالة من المركز: $date';
+  }
+
+  @override
+  String commStaffUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رسالة جديدة',
+      many: '$count رسالة جديدة',
+      few: '$count رسائل جديدة',
+      two: 'رسالتان جديدتان',
+      one: 'رسالة جديدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commStaffThreadTitle(String name) {
+    return 'المحادثة مع عائلة $name';
+  }
+
+  @override
+  String get commStaffThreadNotice =>
+      'يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.';
+
+  @override
+  String get commStaffReadOnly =>
+      'يكتب الرسائل الأخصائيون المكلفون بالطفل فقط.';
+
+  @override
+  String get commStaffFamily => 'العائلة';
+
+  @override
+  String get commStaffCenter => 'المركز';
+
+  @override
+  String get commStaffNewAnnouncement => 'إعلان جديد';
+
+  @override
+  String get commStaffEditAnnouncement => 'تعديل الإعلان';
+
+  @override
+  String get commStaffAnnouncementsEmpty => 'لا توجد إعلانات بعد.';
+
+  @override
+  String get commStaffTitleAr => 'العنوان بالعربية';
+
+  @override
+  String get commStaffTitleEn => 'العنوان بالإنجليزية';
+
+  @override
+  String get commStaffTextAr => 'النص بالعربية';
+
+  @override
+  String get commStaffTextEn => 'النص بالإنجليزية';
+
+  @override
+  String get commStaffOneLanguage =>
+      'لغة واحدة تكفي. من يستخدم اللغة الأخرى يرى النص نفسه.';
+
+  @override
+  String get commStaffAudience => 'لمن؟';
+
+  @override
+  String get commStaffAllFamilies => 'كل العائلات';
+
+  @override
+  String get commStaffChosenFamilies => 'عائلات أطفال محددين';
+
+  @override
+  String get commStaffChild => 'الطفل';
+
+  @override
+  String get commStaffOnlyConsent =>
+      'تظهر هنا أسماء الأطفال الذين وافق أولياء أمورهم فقط.';
+
+  @override
+  String get commStaffDraft => 'مسودة';
+
+  @override
+  String get commStaffPublished => 'منشور';
+
+  @override
+  String get commStaffWithdrawn => 'تم سحبه';
+
+  @override
+  String get commStaffSaveDraft => 'حفظ كمسودة';
+
+  @override
+  String get commStaffPublish => 'نشر';
+
+  @override
+  String get commStaffPublishTitle => 'نشر للعائلات؟';
+
+  @override
+  String get commStaffPublishBody =>
+      'ستصل إشعارات إلى العائلات بدون النص. بعد النشر لا يمكن التعديل، لكن يمكن السحب.';
+
+  @override
+  String get commStaffWithdraw => 'سحب';
+
+  @override
+  String get commStaffWithdrawTitle => 'سحب هذا؟';
+
+  @override
+  String get commStaffWithdrawBody => 'لن تراه العائلات بعد الآن.';
+
+  @override
+  String get commStaffEdit => 'تعديل';
+
+  @override
+  String get commStaffEditAgain => 'تعديل ونشر من جديد';
+
+  @override
+  String get commStaffSaved => 'تم الحفظ.';
+
+  @override
+  String get commStaffDone => 'تم.';
+
+  @override
+  String commStaffReadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'قرأه $count من أولياء الأمور',
+      many: 'قرأه $count من أولياء الأمور',
+      few: 'قرأه $count من أولياء الأمور',
+      two: 'قرأه اثنان من أولياء الأمور',
+      one: 'قرأه ولي أمر واحد',
+      zero: 'لم يقرأه أحد بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commStaffNewAppointment => 'موعد جديد';
+
+  @override
+  String get commStaffAppointmentsEmpty => 'لا توجد مواعيد.';
+
+  @override
+  String get commStaffDate => 'التاريخ';
+
+  @override
+  String get commStaffTime => 'الساعة';
+
+  @override
+  String get commStaffDuration => 'المدة';
+
+  @override
+  String get commStaffPlace => 'المكان';
+
+  @override
+  String get commStaffPurpose => 'الغرض';
+
+  @override
+  String get commStaffPropose => 'إرسال إلى العائلة';
+
+  @override
+  String get commStaffPastTime => 'اختر وقتًا لم يمر بعد.';
+
+  @override
+  String get commStaffWaiting => 'بانتظار رد العائلة';
+
+  @override
+  String get commStaffConfirmed => 'أكدته العائلة';
+
+  @override
+  String get commStaffChange => 'العائلة تطلب موعدًا آخر';
+
+  @override
+  String get commStaffNewTime => 'اقتراح موعد آخر';
+
+  @override
+  String get commStaffCancelAppointment => 'إلغاء الموعد';
+
+  @override
+  String get commStaffCancelTitle => 'إلغاء هذا الموعد؟';
+
+  @override
+  String get commStaffCancelBody => 'سيصل إشعار إلى العائلة.';
+
+  @override
+  String get commStaffShareDocument => 'مشاركة ملف';
+
+  @override
+  String get commStaffFileHint => 'ملف PDF أو صورة، حتى 10 ميجابايت.';
+
+  @override
+  String get commStaffChooseFile => 'اختيار ملف';
+
+  @override
+  String get commStaffFileType =>
+      'هذا النوع من الملفات غير مدعوم. اختر ملف PDF أو صورة.';
+
+  @override
+  String get commStaffFileSize => 'الملف أكبر من 10 ميجابايت.';
+
+  @override
+  String get commStaffFileBrowser => 'اختيار الملفات يعمل في متصفح الإنترنت.';
+
+  @override
+  String get commStaffShare => 'مشاركة';
+
+  @override
+  String get commStaffNewForm => 'نموذج جديد';
+
+  @override
+  String get commStaffEditForm => 'تعديل النموذج';
+
+  @override
+  String get commStaffFormsEmpty => 'لا توجد نماذج بعد.';
+
+  @override
+  String get commStaffIntroAr => 'مقدمة بالعربية (اختياري)';
+
+  @override
+  String get commStaffIntroEn => 'مقدمة بالإنجليزية (اختياري)';
+
+  @override
+  String commStaffQuestion(int number) {
+    return 'السؤال $number';
+  }
+
+  @override
+  String get commStaffQuestionAr => 'السؤال بالعربية';
+
+  @override
+  String get commStaffQuestionEn => 'السؤال بالإنجليزية';
+
+  @override
+  String get commStaffQuestionKind => 'نوع الإجابة';
+
+  @override
+  String get commStaffKindYesNo => 'نعم أو لا';
+
+  @override
+  String get commStaffKindChoice => 'اختيار واحد من قائمة';
+
+  @override
+  String get commStaffKindText => 'نص قصير';
+
+  @override
+  String get commStaffRequired => 'الإجابة مطلوبة';
+
+  @override
+  String commStaffChoiceAr(int number) {
+    return 'الاختيار $number بالعربية';
+  }
+
+  @override
+  String commStaffChoiceEn(int number) {
+    return 'الاختيار $number بالإنجليزية';
+  }
+
+  @override
+  String get commStaffAddChoice => 'إضافة اختيار';
+
+  @override
+  String get commStaffAddQuestion => 'إضافة سؤال';
+
+  @override
+  String get commStaffRemove => 'حذف';
+
+  @override
+  String get commStaffFormIncomplete =>
+      'اكتب عنوانًا ونص كل سؤال، واختيارين على الأقل لكل قائمة.';
+
+  @override
+  String get commStaffFormPrivacy =>
+      'اطلب ما تحتاج إليه فقط. لا تطلب بيانات صحية أو أرقام هوية.';
+
+  @override
+  String commStaffAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إجابة',
+      many: '$count إجابة',
+      few: '$count إجابات',
+      two: 'إجابتان',
+      one: 'إجابة واحدة',
+      zero: 'لا إجابات بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commStaffShowAnswers => 'قراءة الإجابات';
+
+  @override
+  String get commRetention =>
+      'التواصل مع العائلات (رسائل ومواعيد ومستندات ونماذج)';
+
+  @override
+  String get commAuditAnnouncementSaved => 'حفظ إعلان';
+
+  @override
+  String get commAuditAnnouncementPublished => 'نشر إعلان';
+
+  @override
+  String get commAuditAnnouncementWithdrawn => 'سحب إعلان';
+
+  @override
+  String get commAuditMessageSent => 'إرسال رسالة إلى العائلة أو منها';
+
+  @override
+  String get commAuditAppointmentProposed => 'اقتراح موعد';
+
+  @override
+  String get commAuditAppointmentConfirmed => 'تأكيد موعد';
+
+  @override
+  String get commAuditAppointmentChange => 'طلب موعد آخر';
+
+  @override
+  String get commAuditAppointmentCancelled => 'إلغاء موعد';
+
+  @override
+  String get commAuditDocumentShared => 'مشاركة ملف';
+
+  @override
+  String get commAuditDocumentWithdrawn => 'سحب ملف';
+
+  @override
+  String get commAuditFormSaved => 'حفظ نموذج';
+
+  @override
+  String get commAuditFormPublished => 'نشر نموذج';
+
+  @override
+  String get commAuditFormWithdrawn => 'سحب نموذج';
+
+  @override
+  String get commAuditFormAnswered => 'إرسال إجابات نموذج';
 
   @override
   String get dashInviteOpenApp => 'فتح الدعوة في تطبيق بناء';

@@ -9,6 +9,7 @@ import 'screens/child_profile_screen.dart';
 import 'screens/child_report_screen.dart';
 import 'screens/children_admin_screen.dart';
 import 'screens/children_screen.dart';
+import 'screens/contact_screen.dart';
 import 'screens/content_review_screen.dart';
 import 'screens/library_screen.dart';
 import 'screens/plan_screen.dart';
@@ -62,6 +63,13 @@ abstract final class DashRoutes {
 
   /// Activity builder (BK-092), reached from W10.
   static const builder = '/content/builder';
+
+  /// W12 contact with families (BK-030, all staff): conversations, and its
+  /// other tabs.
+  static const contact = '/contact';
+  static String contactTab(ContactTab tab) =>
+      tab == ContactTab.messages ? contact : '$contact/${tab.name}';
+  static String contactChild(String childId) => '$contact?child=$childId';
 
   /// W08 users and invitations (admin).
   static const users = '/admin/users';
@@ -209,6 +217,25 @@ GoRouter buildRouter(SessionController session, {String? initialLocation}) {
                   ),
                 ],
               ),
+            ],
+          ),
+          GoRoute(
+            path: DashRoutes.contact,
+            pageBuilder: (context, state) => NoTransitionPage(
+              child: ContactScreen(
+                key: ValueKey(state.uri.toString()),
+                childId: state.uri.queryParameters['child'],
+              ),
+            ),
+            routes: [
+              for (final tab in ContactTab.values)
+                if (tab != ContactTab.messages)
+                  GoRoute(
+                    path: tab.name,
+                    pageBuilder: (context, state) => NoTransitionPage(
+                      child: ContactScreen(key: ValueKey(tab), tab: tab),
+                    ),
+                  ),
             ],
           ),
           GoRoute(

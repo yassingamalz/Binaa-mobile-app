@@ -17,6 +17,7 @@ export 'src/plan/supabase_remote_plan_api.dart';
 export 'src/sync/device_identity.dart';
 export 'src/sync/remote_result_api.dart';
 export 'src/sync/rpc_transport.dart';
+export 'src/sync/storage_links.dart';
 export 'src/sync/supabase_remote_result_api.dart';
 export 'src/sync/sync_service.dart';
 export 'src/sync/sync_worker.dart';

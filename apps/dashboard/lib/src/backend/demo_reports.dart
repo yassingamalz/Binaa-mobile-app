@@ -15,6 +15,7 @@ const Map<RetentionDataType, int> demoRetentionDefaults = {
   RetentionDataType.exportFiles: 7,
   RetentionDataType.invitations: 30,
   RetentionDataType.notifications: 180,
+  RetentionDataType.communication: 730,
 };
 
 mixin _DemoReports on _DemoResults {
@@ -259,7 +260,7 @@ mixin _DemoReports on _DemoResults {
         _invitationList
             .where((i) => i.email != null && older(i.usedAt ?? i.expiresAt, t))
             .length,
-      RetentionDataType.notifications => 0,
+      RetentionDataType.notifications || RetentionDataType.communication => 0,
     };
     final items = [
       for (final t in RetentionDataType.values)

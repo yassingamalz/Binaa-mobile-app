@@ -624,6 +624,7 @@ String retentionLabel(AppLocalizations l, RetentionDataType t) => switch (t) {
   RetentionDataType.exportFiles => l.dashRetentionExports,
   RetentionDataType.invitations => l.dashRetentionInvitations,
   RetentionDataType.notifications => l.dashRetentionNotifications,
+  RetentionDataType.communication => l.commRetention,
 };
 
 class _DataTab extends StatefulWidget {

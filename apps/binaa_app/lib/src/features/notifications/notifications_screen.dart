@@ -25,6 +25,10 @@ String notificationText(AppLocalizations l10n, NotificationKind kind) =>
       NotificationKind.planChanged => l10n.parentNotifPlanChanged,
       NotificationKind.noteShared => l10n.parentNotifNoteShared,
       NotificationKind.progressShared => l10n.parentNotifProgressShared,
+      NotificationKind.announcement => l10n.commNotifAnnouncement,
+      NotificationKind.message => l10n.commNotifMessage,
+      NotificationKind.appointment => l10n.commNotifAppointment,
+      NotificationKind.document => l10n.commNotifDocument,
     };
 
 IconData _icon(NotificationKind kind) => switch (kind) {
@@ -32,6 +36,10 @@ IconData _icon(NotificationKind kind) => switch (kind) {
   NotificationKind.planChanged => Icons.event_note_rounded,
   NotificationKind.noteShared => Icons.chat_bubble_outline_rounded,
   NotificationKind.progressShared => Icons.insights_rounded,
+  NotificationKind.announcement => Icons.campaign_outlined,
+  NotificationKind.message => Icons.forum_outlined,
+  NotificationKind.appointment => Icons.event_outlined,
+  NotificationKind.document => Icons.folder_open_outlined,
 };
 
 /// A08.
@@ -44,7 +52,7 @@ class NotificationsScreen extends ConsumerWidget {
 
   final VoidCallback onBack;
 
-  /// Opens the page of a notification (P02, P03 or P04).
+  /// Opens the page of a notification (P02, P03, P04 or P06).
   final ValueChanged<NotificationKind> onOpen;
 
   Future<void> _open(WidgetRef ref, GuardianNotification n) async {
@@ -349,6 +357,12 @@ class _PrefsSectionState extends ConsumerState<_PrefsSection> {
                 l10n.parentNotifPrefProgress,
                 p.progressShared,
                 p.copyWith(progressShared: !p.progressShared),
+              ),
+              toggle(
+                'notifPrefCenter',
+                l10n.commNotifPref,
+                p.centerContact,
+                p.copyWith(centerContact: !p.centerContact),
               ),
             ],
           ),

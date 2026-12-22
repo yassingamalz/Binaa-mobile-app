@@ -27,6 +27,7 @@ import 'package:binaa_data/binaa_data.dart';
 import 'package:binaa_data/testing.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -59,6 +60,7 @@ Future<ParentHarness> pumpParent(
   String location = '/parent',
   Locale locale = const Locale('en'),
   ParentHarness? harness,
+  List<Override> overrides = const [],
 }) async {
   final h = harness ?? ParentHarness();
   await tester.pumpWidget(
@@ -81,6 +83,7 @@ Future<ParentHarness> pumpParent(
         parentRepositoryProvider.overrideWithValue(
           CachedParentRepository(h.repository, h.cache),
         ),
+        ...overrides,
       ],
       child: const BinaaRouterApp(),
     ),
@@ -155,10 +158,10 @@ void main() {
         await settle(tester);
         expect(find.byKey(const Key('parentHomeScreen')), findsOneWidget);
       }
-      // BK-030: the communication module is "coming soon" for now.
+      // BK-030: contact with the center.
       await tapVisible(tester, find.byKey(const Key('parentNavCommunication')));
-      expect(find.byKey(const Key('portraitComingSoonScreen')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('portraitBackButton')));
+      expect(find.byKey(const Key('commHomeScreen')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('adultBackButton')));
       await settle(tester);
       expect(find.byKey(const Key('parentHomeScreen')), findsOneWidget);
       await tapVisible(tester, find.byKey(const Key('parentNavSettings')));

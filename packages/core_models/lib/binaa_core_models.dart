@@ -8,6 +8,7 @@
 library;
 
 export 'src/child.dart';
+export 'src/communication.dart';
 export 'src/content.dart';
 export 'src/enums.dart';
 export 'src/evidence.dart';

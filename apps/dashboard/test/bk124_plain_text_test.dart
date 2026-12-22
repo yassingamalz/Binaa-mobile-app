@@ -137,6 +137,52 @@ const _pages = [
   ),
   _Page(DemoAccounts.admin, '/children/$nour'),
   _Page(DemoAccounts.lead, '/settings'),
+  // W12 contact with families (BK-030).
+  _Page(_specialist, '/contact'),
+  _Page(_specialist, '/contact?child=$nour'),
+  _Page(
+    _specialist,
+    '/contact/announcements',
+    open: [
+      ['newAnnouncement'],
+    ],
+  ),
+  _Page(
+    _specialist,
+    '/contact/appointments',
+    open: [
+      ['newAppointment'],
+      ['newTime_*'],
+      ['cancelAppointment_*'],
+    ],
+  ),
+  _Page(DemoAccounts.admin, '/contact?child=$nour'),
+  _Page(
+    DemoAccounts.admin,
+    '/contact/announcements',
+    open: [
+      ['newAnnouncement'],
+      ['publish_*'],
+      ['withdraw_*'],
+    ],
+  ),
+  _Page(
+    DemoAccounts.admin,
+    '/contact/documents',
+    open: [
+      ['newDocument'],
+      ['newDocument', 'chooseFile'],
+    ],
+  ),
+  _Page(
+    DemoAccounts.admin,
+    '/contact/forms',
+    open: [
+      ['newForm'],
+      ['newForm', 'addQuestion'],
+      ['answers_*'],
+    ],
+  ),
 ];
 
 Finder _byKey(String key) => key.endsWith('*')

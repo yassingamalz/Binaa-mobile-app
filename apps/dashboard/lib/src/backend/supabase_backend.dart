@@ -19,6 +19,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'backend.dart';
 import 'models.dart';
 
+part 'supabase_comm.dart';
 part 'supabase_reports.dart';
 part 'supabase_results.dart';
 part 'supabase_builder.dart';
@@ -29,7 +30,8 @@ class SupabaseDashboardBackend
         _SupabaseSpecialist,
         _SupabaseResults,
         _SupabaseBuilder,
-        _SupabaseReports
+        _SupabaseReports,
+        _SupabaseComm
     implements DashboardBackend {
   SupabaseDashboardBackend(this._client, {this.passwordResetRedirect});
 
@@ -101,6 +103,8 @@ class SupabaseDashboardBackend
     'BNA01' => BackendErrorKind.cannotChangeSelf,
     'BNA02' || 'PGRST116' => BackendErrorKind.notFound,
     '40001' => BackendErrorKind.conflict,
+    'BNM01' => BackendErrorKind.consentMissing,
+    'BNM03' => BackendErrorKind.uploadFailed,
     '22023' || '22P02' || '23505' || '23514' => BackendErrorKind.invalidInput,
     _ => BackendErrorKind.unknown,
   };
