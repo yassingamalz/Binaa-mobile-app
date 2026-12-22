@@ -100,7 +100,7 @@ class _ChildProfileScreenState extends State<ChildProfileScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PageHeader(title: l.dashPurposeTitle, leading: back),
-          Expanded(child: _PurposeForm(onOpen: _openWith)),
+          Expanded(child: PurposeForm(onOpen: _openWith)),
         ],
       );
     }
@@ -115,16 +115,18 @@ class _ChildProfileScreenState extends State<ChildProfileScreen> {
   }
 }
 
-class _PurposeForm extends StatefulWidget {
-  const _PurposeForm({required this.onOpen});
+/// Asks an admin why a clinical record is read (D32, D41); also used by the
+/// conversations and form answers of W12.
+class PurposeForm extends StatefulWidget {
+  const PurposeForm({super.key, required this.onOpen});
 
   final ValueChanged<AccessPurpose> onOpen;
 
   @override
-  State<_PurposeForm> createState() => _PurposeFormState();
+  State<PurposeForm> createState() => _PurposeFormState();
 }
 
-class _PurposeFormState extends State<_PurposeForm> {
+class _PurposeFormState extends State<PurposeForm> {
   ClinicalReadPurpose? _purpose;
   final _note = TextEditingController();
 

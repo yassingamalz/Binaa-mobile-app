@@ -12,7 +12,6 @@ import '../../common/gradient_button.dart';
 import '../common/adult_widgets.dart';
 import '../parent/parent_widgets.dart' show formatDate;
 import 'comm_models.dart';
-import 'comm_repository.dart' show newCommId;
 import 'comm_widgets.dart';
 
 class CommFormScreen extends StatelessWidget {

@@ -33,6 +33,8 @@ String errorMessage(AppLocalizations l, Object error) {
     BackendErrorKind.conflict => l.dashErrorConflict,
     BackendErrorKind.publishBlocked => l.dashErrorPublishBlocked,
     BackendErrorKind.notAssignable => l.dashErrorNotAssignable,
+    BackendErrorKind.consentMissing => l.commStaffNoConsent,
+    BackendErrorKind.uploadFailed => l.commStaffUploadFailed,
     BackendErrorKind.network => l.dashErrorNetwork,
     BackendErrorKind.unknown => l.dashErrorUnknown,
   };

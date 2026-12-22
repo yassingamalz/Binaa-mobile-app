@@ -3,7 +3,8 @@
 /// answers in working hours, and who reads.
 library;
 
-import 'package:binaa_core_models/binaa_core_models.dart' show CommLimits;
+import 'package:binaa_core_models/binaa_core_models.dart'
+    show CommLimits, newCommId;
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,7 +15,6 @@ import '../common/adult_widgets.dart';
 import '../parent/parent_widgets.dart';
 import 'comm_models.dart';
 import 'comm_providers.dart';
-import 'comm_repository.dart' show newCommId;
 import 'comm_widgets.dart';
 
 class CommMessagesScreen extends ConsumerWidget {

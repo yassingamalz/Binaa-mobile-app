@@ -11,7 +11,6 @@
 library;
 
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_data/binaa_data.dart';
@@ -257,13 +256,4 @@ class CachedCommRepository implements CommRepository {
   @override
   Future<Uri?> documentLink(CommDocument document) =>
       inner.documentLink(document);
-}
-
-/// A random (version 4) UUID made on the device.
-String newCommId() {
-  final r = Random.secure();
-  String hex(int n) =>
-      List.generate(n, (_) => r.nextInt(16).toRadixString(16)).join();
-  final variant = (8 + r.nextInt(4)).toRadixString(16);
-  return '${hex(8)}-${hex(4)}-4${hex(3)}-$variant${hex(3)}-${hex(12)}';
 }

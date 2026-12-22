@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'enums.dart';
 import 'exceptions.dart';
 import 'localized_text.dart';
@@ -275,4 +277,13 @@ final class CommQuestion {
     if (kind == CommQuestionKind.oneChoice)
       'options': [for (final o in options) o.toJson()],
   };
+}
+
+/// A random (version 4) UUID made on the device.
+String newCommId() {
+  final r = Random.secure();
+  String hex(int n) =>
+      List.generate(n, (_) => r.nextInt(16).toRadixString(16)).join();
+  final variant = (8 + r.nextInt(4)).toRadixString(16);
+  return '${hex(8)}-${hex(4)}-4${hex(3)}-$variant${hex(3)}-${hex(12)}';
 }

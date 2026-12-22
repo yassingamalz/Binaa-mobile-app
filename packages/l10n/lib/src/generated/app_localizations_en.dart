@@ -5339,6 +5339,373 @@ class AppLocalizationsEn extends AppLocalizations {
       'News, messages, appointments and documents of the center';
 
   @override
+  String get commStaffTitle => 'Contact with families';
+
+  @override
+  String get commStaffSubtitle =>
+      'Announcements, messages, appointments, documents and forms for parents';
+
+  @override
+  String get commStaffAnnouncements => 'Announcements';
+
+  @override
+  String get commStaffDocuments => 'Documents';
+
+  @override
+  String get commStaffNoConsent =>
+      'The parent has not given consent, or withdrew it, so nothing can be sent about this child.';
+
+  @override
+  String get commStaffUploadFailed =>
+      'The file did not arrive. Please try again.';
+
+  @override
+  String get commStaffNoChildren =>
+      'There are no children whose families you can contact. The management of the center assigns children to specialists.';
+
+  @override
+  String get commStaffPickChild =>
+      'Choose a child to read the conversation with the family.';
+
+  @override
+  String get commStaffNoMessagesYet => 'No messages';
+
+  @override
+  String commStaffLastFamily(String date) {
+    return 'Last message from the family: $date';
+  }
+
+  @override
+  String commStaffLastCenter(String date) {
+    return 'Last message from the center: $date';
+  }
+
+  @override
+  String commStaffUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new messages',
+      one: '1 new message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commStaffThreadTitle(String name) {
+    return 'Conversation with the family of $name';
+  }
+
+  @override
+  String get commStaffThreadNotice =>
+      'All guardians linked to the child and all specialists assigned to the child read the messages. The app tells families that answers come in working hours and that this is not for emergencies.';
+
+  @override
+  String get commStaffReadOnly =>
+      'Only the specialists assigned to the child write messages.';
+
+  @override
+  String get commStaffFamily => 'Family';
+
+  @override
+  String get commStaffCenter => 'Center';
+
+  @override
+  String get commStaffNewAnnouncement => 'New announcement';
+
+  @override
+  String get commStaffEditAnnouncement => 'Edit announcement';
+
+  @override
+  String get commStaffAnnouncementsEmpty => 'No announcements yet.';
+
+  @override
+  String get commStaffTitleAr => 'Title in Arabic';
+
+  @override
+  String get commStaffTitleEn => 'Title in English';
+
+  @override
+  String get commStaffTextAr => 'Text in Arabic';
+
+  @override
+  String get commStaffTextEn => 'Text in English';
+
+  @override
+  String get commStaffOneLanguage =>
+      'One language is enough. Families who use the other language see the same text.';
+
+  @override
+  String get commStaffAudience => 'For whom?';
+
+  @override
+  String get commStaffAllFamilies => 'All families';
+
+  @override
+  String get commStaffChosenFamilies => 'Families of chosen children';
+
+  @override
+  String get commStaffChild => 'Child';
+
+  @override
+  String get commStaffOnlyConsent =>
+      'Only children whose parents gave consent are listed here.';
+
+  @override
+  String get commStaffDraft => 'Draft';
+
+  @override
+  String get commStaffPublished => 'Published';
+
+  @override
+  String get commStaffWithdrawn => 'Withdrawn';
+
+  @override
+  String get commStaffSaveDraft => 'Save as draft';
+
+  @override
+  String get commStaffPublish => 'Publish';
+
+  @override
+  String get commStaffPublishTitle => 'Publish for the families?';
+
+  @override
+  String get commStaffPublishBody =>
+      'The families get a notification without the text. After publishing it cannot be changed, but it can be withdrawn.';
+
+  @override
+  String get commStaffWithdraw => 'Withdraw';
+
+  @override
+  String get commStaffWithdrawTitle => 'Withdraw this?';
+
+  @override
+  String get commStaffWithdrawBody => 'The families will not see it any more.';
+
+  @override
+  String get commStaffEdit => 'Edit';
+
+  @override
+  String get commStaffEditAgain => 'Edit and publish again';
+
+  @override
+  String get commStaffSaved => 'Saved.';
+
+  @override
+  String get commStaffDone => 'Done.';
+
+  @override
+  String commStaffReadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Read by $count parents',
+      one: 'Read by 1 parent',
+      zero: 'Nobody has read it yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commStaffNewAppointment => 'New appointment';
+
+  @override
+  String get commStaffAppointmentsEmpty => 'No appointments.';
+
+  @override
+  String get commStaffDate => 'Date';
+
+  @override
+  String get commStaffTime => 'Time';
+
+  @override
+  String get commStaffDuration => 'Length';
+
+  @override
+  String get commStaffPlace => 'Place';
+
+  @override
+  String get commStaffPurpose => 'Purpose';
+
+  @override
+  String get commStaffPropose => 'Send to the family';
+
+  @override
+  String get commStaffPastTime => 'Choose a time that is still to come.';
+
+  @override
+  String get commStaffWaiting => 'Waiting for the family';
+
+  @override
+  String get commStaffConfirmed => 'Confirmed by the family';
+
+  @override
+  String get commStaffChange => 'The family asks for another time';
+
+  @override
+  String get commStaffNewTime => 'Propose another time';
+
+  @override
+  String get commStaffCancelAppointment => 'Cancel the appointment';
+
+  @override
+  String get commStaffCancelTitle => 'Cancel this appointment?';
+
+  @override
+  String get commStaffCancelBody => 'The family gets a notification.';
+
+  @override
+  String get commStaffShareDocument => 'Share a file';
+
+  @override
+  String get commStaffFileHint => 'A PDF file or a picture, up to 10 MB.';
+
+  @override
+  String get commStaffChooseFile => 'Choose a file';
+
+  @override
+  String get commStaffFileType =>
+      'This type of file is not supported. Choose a PDF file or a picture.';
+
+  @override
+  String get commStaffFileSize => 'The file is larger than 10 MB.';
+
+  @override
+  String get commStaffFileBrowser => 'Choosing files works in the web browser.';
+
+  @override
+  String get commStaffShare => 'Share';
+
+  @override
+  String get commStaffNewForm => 'New form';
+
+  @override
+  String get commStaffEditForm => 'Edit form';
+
+  @override
+  String get commStaffFormsEmpty => 'No forms yet.';
+
+  @override
+  String get commStaffIntroAr => 'Introduction in Arabic (optional)';
+
+  @override
+  String get commStaffIntroEn => 'Introduction in English (optional)';
+
+  @override
+  String commStaffQuestion(int number) {
+    return 'Question $number';
+  }
+
+  @override
+  String get commStaffQuestionAr => 'Question in Arabic';
+
+  @override
+  String get commStaffQuestionEn => 'Question in English';
+
+  @override
+  String get commStaffQuestionKind => 'Kind of answer';
+
+  @override
+  String get commStaffKindYesNo => 'Yes or no';
+
+  @override
+  String get commStaffKindChoice => 'One choice from a list';
+
+  @override
+  String get commStaffKindText => 'Short text';
+
+  @override
+  String get commStaffRequired => 'An answer is required';
+
+  @override
+  String commStaffChoiceAr(int number) {
+    return 'Choice $number in Arabic';
+  }
+
+  @override
+  String commStaffChoiceEn(int number) {
+    return 'Choice $number in English';
+  }
+
+  @override
+  String get commStaffAddChoice => 'Add a choice';
+
+  @override
+  String get commStaffAddQuestion => 'Add a question';
+
+  @override
+  String get commStaffRemove => 'Remove';
+
+  @override
+  String get commStaffFormIncomplete =>
+      'Write a title, the text of every question, and at least two choices for every list.';
+
+  @override
+  String get commStaffFormPrivacy =>
+      'Ask only for what you need. Do not ask for health data or identity numbers.';
+
+  @override
+  String commStaffAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers',
+      one: '1 answer',
+      zero: 'No answers yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commStaffShowAnswers => 'Read the answers';
+
+  @override
+  String get commRetention =>
+      'Contact with families (messages, appointments, documents and forms)';
+
+  @override
+  String get commAuditAnnouncementSaved => 'Announcement saved';
+
+  @override
+  String get commAuditAnnouncementPublished => 'Announcement published';
+
+  @override
+  String get commAuditAnnouncementWithdrawn => 'Announcement withdrawn';
+
+  @override
+  String get commAuditMessageSent => 'Message sent to or by the family';
+
+  @override
+  String get commAuditAppointmentProposed => 'Appointment proposed';
+
+  @override
+  String get commAuditAppointmentConfirmed => 'Appointment confirmed';
+
+  @override
+  String get commAuditAppointmentChange => 'Another time asked for';
+
+  @override
+  String get commAuditAppointmentCancelled => 'Appointment cancelled';
+
+  @override
+  String get commAuditDocumentShared => 'File shared';
+
+  @override
+  String get commAuditDocumentWithdrawn => 'File withdrawn';
+
+  @override
+  String get commAuditFormSaved => 'Form saved';
+
+  @override
+  String get commAuditFormPublished => 'Form published';
+
+  @override
+  String get commAuditFormWithdrawn => 'Form withdrawn';
+
+  @override
+  String get commAuditFormAnswered => 'Form answered';
+
+  @override
   String get dashInviteOpenApp => 'Open the invitation in the Binaa app';
 
   @override

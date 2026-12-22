@@ -9089,6 +9089,636 @@ abstract class AppLocalizations {
   /// **'إعلانات المركز ورسائله ومواعيده ومستنداته'**
   String get commNotifPref;
 
+  /// BK-030 dashboard W12: menu entry and page title
+  ///
+  /// In ar, this message translates to:
+  /// **'التواصل مع العائلات'**
+  String get commStaffTitle;
+
+  /// BK-030 dashboard W12: subtitle
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلانات ورسائل ومواعيد ومستندات ونماذج لأولياء الأمور'**
+  String get commStaffSubtitle;
+
+  /// BK-030 dashboard W12: tab
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعلانات'**
+  String get commStaffAnnouncements;
+
+  /// BK-030 dashboard W12: tab
+  ///
+  /// In ar, this message translates to:
+  /// **'المستندات'**
+  String get commStaffDocuments;
+
+  /// BK-030 dashboard W12: error and notice
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقة ولي الأمر غير مسجلة أو تم سحبها، لذلك لا يمكن إرسال شيء عن هذا الطفل.'**
+  String get commStaffNoConsent;
+
+  /// BK-030 dashboard W12: error
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يصل الملف. حاول مرة أخرى.'**
+  String get commStaffUploadFailed;
+
+  /// BK-030 dashboard W12: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد أطفال يمكنك التواصل مع عائلاتهم. تحدد إدارة المركز الأطفال لكل أخصائي.'**
+  String get commStaffNoChildren;
+
+  /// BK-030 dashboard W12: empty pane
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر طفلًا لقراءة المحادثة مع عائلته.'**
+  String get commStaffPickChild;
+
+  /// BK-030 dashboard W12: under a child name
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد رسائل'**
+  String get commStaffNoMessagesYet;
+
+  /// BK-030 dashboard W12: under a child name
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر رسالة من العائلة: {date}'**
+  String commStaffLastFamily(String date);
+
+  /// BK-030 dashboard W12: under a child name
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر رسالة من المركز: {date}'**
+  String commStaffLastCenter(String date);
+
+  /// BK-030 dashboard W12: unread count
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{رسالة جديدة} =2{رسالتان جديدتان} few{{count} رسائل جديدة} many{{count} رسالة جديدة} other{{count} رسالة جديدة}}'**
+  String commStaffUnread(int count);
+
+  /// BK-030 dashboard W12: title of the conversation
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثة مع عائلة {name}'**
+  String commStaffThreadTitle(String name);
+
+  /// BK-030 dashboard W12: notice above the conversation
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.'**
+  String get commStaffThreadNotice;
+
+  /// BK-030 dashboard W12: admins read only
+  ///
+  /// In ar, this message translates to:
+  /// **'يكتب الرسائل الأخصائيون المكلفون بالطفل فقط.'**
+  String get commStaffReadOnly;
+
+  /// BK-030 dashboard W12: mark of a message from a guardian
+  ///
+  /// In ar, this message translates to:
+  /// **'العائلة'**
+  String get commStaffFamily;
+
+  /// BK-030 dashboard W12: mark of a message from staff
+  ///
+  /// In ar, this message translates to:
+  /// **'المركز'**
+  String get commStaffCenter;
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان جديد'**
+  String get commStaffNewAnnouncement;
+
+  /// BK-030 dashboard W12: dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الإعلان'**
+  String get commStaffEditAnnouncement;
+
+  /// BK-030 dashboard W12: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إعلانات بعد.'**
+  String get commStaffAnnouncementsEmpty;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان بالعربية'**
+  String get commStaffTitleAr;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان بالإنجليزية'**
+  String get commStaffTitleEn;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'النص بالعربية'**
+  String get commStaffTextAr;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'النص بالإنجليزية'**
+  String get commStaffTextEn;
+
+  /// BK-030 dashboard W12: hint
+  ///
+  /// In ar, this message translates to:
+  /// **'لغة واحدة تكفي. من يستخدم اللغة الأخرى يرى النص نفسه.'**
+  String get commStaffOneLanguage;
+
+  /// BK-030 dashboard W12: heading of the audience choice
+  ///
+  /// In ar, this message translates to:
+  /// **'لمن؟'**
+  String get commStaffAudience;
+
+  /// BK-030 dashboard W12: audience
+  ///
+  /// In ar, this message translates to:
+  /// **'كل العائلات'**
+  String get commStaffAllFamilies;
+
+  /// BK-030 dashboard W12: audience
+  ///
+  /// In ar, this message translates to:
+  /// **'عائلات أطفال محددين'**
+  String get commStaffChosenFamilies;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'الطفل'**
+  String get commStaffChild;
+
+  /// BK-030 dashboard W12: hint
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر هنا أسماء الأطفال الذين وافق أولياء أمورهم فقط.'**
+  String get commStaffOnlyConsent;
+
+  /// BK-030 dashboard W12: status
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get commStaffDraft;
+
+  /// BK-030 dashboard W12: status
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get commStaffPublished;
+
+  /// BK-030 dashboard W12: status
+  ///
+  /// In ar, this message translates to:
+  /// **'تم سحبه'**
+  String get commStaffWithdrawn;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ كمسودة'**
+  String get commStaffSaveDraft;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر'**
+  String get commStaffPublish;
+
+  /// BK-030 dashboard W12: question
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر للعائلات؟'**
+  String get commStaffPublishTitle;
+
+  /// BK-030 dashboard W12: question text
+  ///
+  /// In ar, this message translates to:
+  /// **'ستصل إشعارات إلى العائلات بدون النص. بعد النشر لا يمكن التعديل، لكن يمكن السحب.'**
+  String get commStaffPublishBody;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب'**
+  String get commStaffWithdraw;
+
+  /// BK-030 dashboard W12: question
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب هذا؟'**
+  String get commStaffWithdrawTitle;
+
+  /// BK-030 dashboard W12: question text
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تراه العائلات بعد الآن.'**
+  String get commStaffWithdrawBody;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get commStaffEdit;
+
+  /// BK-030 dashboard W12: button on a withdrawn announcement
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل ونشر من جديد'**
+  String get commStaffEditAgain;
+
+  /// BK-030 dashboard W12: done
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ.'**
+  String get commStaffSaved;
+
+  /// BK-030 dashboard W12: done
+  ///
+  /// In ar, this message translates to:
+  /// **'تم.'**
+  String get commStaffDone;
+
+  /// BK-030 dashboard W12: number of readers
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لم يقرأه أحد بعد} =1{قرأه ولي أمر واحد} =2{قرأه اثنان من أولياء الأمور} few{قرأه {count} من أولياء الأمور} many{قرأه {count} من أولياء الأمور} other{قرأه {count} من أولياء الأمور}}'**
+  String commStaffReadCount(int count);
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد جديد'**
+  String get commStaffNewAppointment;
+
+  /// BK-030 dashboard W12: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مواعيد.'**
+  String get commStaffAppointmentsEmpty;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get commStaffDate;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة'**
+  String get commStaffTime;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة'**
+  String get commStaffDuration;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'المكان'**
+  String get commStaffPlace;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'الغرض'**
+  String get commStaffPurpose;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال إلى العائلة'**
+  String get commStaffPropose;
+
+  /// BK-030 dashboard W12: the chosen time is over
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر وقتًا لم يمر بعد.'**
+  String get commStaffPastTime;
+
+  /// BK-030 dashboard W12: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار رد العائلة'**
+  String get commStaffWaiting;
+
+  /// BK-030 dashboard W12: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'أكدته العائلة'**
+  String get commStaffConfirmed;
+
+  /// BK-030 dashboard W12: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'العائلة تطلب موعدًا آخر'**
+  String get commStaffChange;
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراح موعد آخر'**
+  String get commStaffNewTime;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الموعد'**
+  String get commStaffCancelAppointment;
+
+  /// BK-030 dashboard W12: question
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء هذا الموعد؟'**
+  String get commStaffCancelTitle;
+
+  /// BK-030 dashboard W12: question text
+  ///
+  /// In ar, this message translates to:
+  /// **'سيصل إشعار إلى العائلة.'**
+  String get commStaffCancelBody;
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة ملف'**
+  String get commStaffShareDocument;
+
+  /// BK-030 dashboard W12: hint
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف PDF أو صورة، حتى 10 ميجابايت.'**
+  String get commStaffFileHint;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار ملف'**
+  String get commStaffChooseFile;
+
+  /// BK-030 dashboard W12: error
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا النوع من الملفات غير مدعوم. اختر ملف PDF أو صورة.'**
+  String get commStaffFileType;
+
+  /// BK-030 dashboard W12: error
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف أكبر من 10 ميجابايت.'**
+  String get commStaffFileSize;
+
+  /// BK-030 dashboard W12: not in a browser
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار الملفات يعمل في متصفح الإنترنت.'**
+  String get commStaffFileBrowser;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة'**
+  String get commStaffShare;
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'نموذج جديد'**
+  String get commStaffNewForm;
+
+  /// BK-030 dashboard W12: dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل النموذج'**
+  String get commStaffEditForm;
+
+  /// BK-030 dashboard W12: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نماذج بعد.'**
+  String get commStaffFormsEmpty;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدمة بالعربية (اختياري)'**
+  String get commStaffIntroAr;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدمة بالإنجليزية (اختياري)'**
+  String get commStaffIntroEn;
+
+  /// BK-030 dashboard W12: heading of a question
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال {number}'**
+  String commStaffQuestion(int number);
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال بالعربية'**
+  String get commStaffQuestionAr;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال بالإنجليزية'**
+  String get commStaffQuestionEn;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الإجابة'**
+  String get commStaffQuestionKind;
+
+  /// BK-030 dashboard W12: kind of answer
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم أو لا'**
+  String get commStaffKindYesNo;
+
+  /// BK-030 dashboard W12: kind of answer
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار واحد من قائمة'**
+  String get commStaffKindChoice;
+
+  /// BK-030 dashboard W12: kind of answer
+  ///
+  /// In ar, this message translates to:
+  /// **'نص قصير'**
+  String get commStaffKindText;
+
+  /// BK-030 dashboard W12: switch
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجابة مطلوبة'**
+  String get commStaffRequired;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'الاختيار {number} بالعربية'**
+  String commStaffChoiceAr(int number);
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'الاختيار {number} بالإنجليزية'**
+  String commStaffChoiceEn(int number);
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة اختيار'**
+  String get commStaffAddChoice;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة سؤال'**
+  String get commStaffAddQuestion;
+
+  /// BK-030 dashboard W12: button: remove a question or a choice
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get commStaffRemove;
+
+  /// BK-030 dashboard W12: the form is not complete
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عنوانًا ونص كل سؤال، واختيارين على الأقل لكل قائمة.'**
+  String get commStaffFormIncomplete;
+
+  /// BK-030 dashboard W12: hint in the form editor
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب ما تحتاج إليه فقط. لا تطلب بيانات صحية أو أرقام هوية.'**
+  String get commStaffFormPrivacy;
+
+  /// BK-030 dashboard W12: number of answers
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا إجابات بعد} =1{إجابة واحدة} =2{إجابتان} few{{count} إجابات} many{{count} إجابة} other{{count} إجابة}}'**
+  String commStaffAnswers(int count);
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة الإجابات'**
+  String get commStaffShowAnswers;
+
+  /// BK-030 retention W08 data tab: kind of data
+  ///
+  /// In ar, this message translates to:
+  /// **'التواصل مع العائلات (رسائل ومواعيد ومستندات ونماذج)'**
+  String get commRetention;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ إعلان'**
+  String get commAuditAnnouncementSaved;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر إعلان'**
+  String get commAuditAnnouncementPublished;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب إعلان'**
+  String get commAuditAnnouncementWithdrawn;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال رسالة إلى العائلة أو منها'**
+  String get commAuditMessageSent;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراح موعد'**
+  String get commAuditAppointmentProposed;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد موعد'**
+  String get commAuditAppointmentConfirmed;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب موعد آخر'**
+  String get commAuditAppointmentChange;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء موعد'**
+  String get commAuditAppointmentCancelled;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة ملف'**
+  String get commAuditDocumentShared;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب ملف'**
+  String get commAuditDocumentWithdrawn;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ نموذج'**
+  String get commAuditFormSaved;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر نموذج'**
+  String get commAuditFormPublished;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب نموذج'**
+  String get commAuditFormWithdrawn;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال إجابات نموذج'**
+  String get commAuditFormAnswered;
+
   /// BK-046 invitation page: button that opens the invitation in the mobile app.
   ///
   /// In ar, this message translates to:

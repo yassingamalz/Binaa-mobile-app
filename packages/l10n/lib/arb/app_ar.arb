@@ -6969,6 +6969,471 @@
   "@commNotifPref": {
     "description": "BK-030 notification settings A08: one switch for the four kinds"
   },
+  "commStaffTitle": "التواصل مع العائلات",
+  "@commStaffTitle": {
+    "description": "BK-030 dashboard W12: menu entry and page title"
+  },
+  "commStaffSubtitle": "إعلانات ورسائل ومواعيد ومستندات ونماذج لأولياء الأمور",
+  "@commStaffSubtitle": {
+    "description": "BK-030 dashboard W12: subtitle"
+  },
+  "commStaffAnnouncements": "الإعلانات",
+  "@commStaffAnnouncements": {
+    "description": "BK-030 dashboard W12: tab"
+  },
+  "commStaffDocuments": "المستندات",
+  "@commStaffDocuments": {
+    "description": "BK-030 dashboard W12: tab"
+  },
+  "commStaffNoConsent": "موافقة ولي الأمر غير مسجلة أو تم سحبها، لذلك لا يمكن إرسال شيء عن هذا الطفل.",
+  "@commStaffNoConsent": {
+    "description": "BK-030 dashboard W12: error and notice"
+  },
+  "commStaffUploadFailed": "لم يصل الملف. حاول مرة أخرى.",
+  "@commStaffUploadFailed": {
+    "description": "BK-030 dashboard W12: error"
+  },
+  "commStaffNoChildren": "لا يوجد أطفال يمكنك التواصل مع عائلاتهم. تحدد إدارة المركز الأطفال لكل أخصائي.",
+  "@commStaffNoChildren": {
+    "description": "BK-030 dashboard W12: empty list"
+  },
+  "commStaffPickChild": "اختر طفلًا لقراءة المحادثة مع عائلته.",
+  "@commStaffPickChild": {
+    "description": "BK-030 dashboard W12: empty pane"
+  },
+  "commStaffNoMessagesYet": "لا توجد رسائل",
+  "@commStaffNoMessagesYet": {
+    "description": "BK-030 dashboard W12: under a child name"
+  },
+  "commStaffLastFamily": "آخر رسالة من العائلة: {date}",
+  "@commStaffLastFamily": {
+    "description": "BK-030 dashboard W12: under a child name",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "commStaffLastCenter": "آخر رسالة من المركز: {date}",
+  "@commStaffLastCenter": {
+    "description": "BK-030 dashboard W12: under a child name",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "commStaffUnread": "{count, plural, =1{رسالة جديدة} =2{رسالتان جديدتان} few{{count} رسائل جديدة} many{{count} رسالة جديدة} other{{count} رسالة جديدة}}",
+  "@commStaffUnread": {
+    "description": "BK-030 dashboard W12: unread count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commStaffThreadTitle": "المحادثة مع عائلة {name}",
+  "@commStaffThreadTitle": {
+    "description": "BK-030 dashboard W12: title of the conversation",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commStaffThreadNotice": "يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.",
+  "@commStaffThreadNotice": {
+    "description": "BK-030 dashboard W12: notice above the conversation"
+  },
+  "commStaffReadOnly": "يكتب الرسائل الأخصائيون المكلفون بالطفل فقط.",
+  "@commStaffReadOnly": {
+    "description": "BK-030 dashboard W12: admins read only"
+  },
+  "commStaffFamily": "العائلة",
+  "@commStaffFamily": {
+    "description": "BK-030 dashboard W12: mark of a message from a guardian"
+  },
+  "commStaffCenter": "المركز",
+  "@commStaffCenter": {
+    "description": "BK-030 dashboard W12: mark of a message from staff"
+  },
+  "commStaffNewAnnouncement": "إعلان جديد",
+  "@commStaffNewAnnouncement": {
+    "description": "BK-030 dashboard W12: button and dialog title"
+  },
+  "commStaffEditAnnouncement": "تعديل الإعلان",
+  "@commStaffEditAnnouncement": {
+    "description": "BK-030 dashboard W12: dialog title"
+  },
+  "commStaffAnnouncementsEmpty": "لا توجد إعلانات بعد.",
+  "@commStaffAnnouncementsEmpty": {
+    "description": "BK-030 dashboard W12: empty list"
+  },
+  "commStaffTitleAr": "العنوان بالعربية",
+  "@commStaffTitleAr": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffTitleEn": "العنوان بالإنجليزية",
+  "@commStaffTitleEn": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffTextAr": "النص بالعربية",
+  "@commStaffTextAr": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffTextEn": "النص بالإنجليزية",
+  "@commStaffTextEn": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffOneLanguage": "لغة واحدة تكفي. من يستخدم اللغة الأخرى يرى النص نفسه.",
+  "@commStaffOneLanguage": {
+    "description": "BK-030 dashboard W12: hint"
+  },
+  "commStaffAudience": "لمن؟",
+  "@commStaffAudience": {
+    "description": "BK-030 dashboard W12: heading of the audience choice"
+  },
+  "commStaffAllFamilies": "كل العائلات",
+  "@commStaffAllFamilies": {
+    "description": "BK-030 dashboard W12: audience"
+  },
+  "commStaffChosenFamilies": "عائلات أطفال محددين",
+  "@commStaffChosenFamilies": {
+    "description": "BK-030 dashboard W12: audience"
+  },
+  "commStaffChild": "الطفل",
+  "@commStaffChild": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffOnlyConsent": "تظهر هنا أسماء الأطفال الذين وافق أولياء أمورهم فقط.",
+  "@commStaffOnlyConsent": {
+    "description": "BK-030 dashboard W12: hint"
+  },
+  "commStaffDraft": "مسودة",
+  "@commStaffDraft": {
+    "description": "BK-030 dashboard W12: status"
+  },
+  "commStaffPublished": "منشور",
+  "@commStaffPublished": {
+    "description": "BK-030 dashboard W12: status"
+  },
+  "commStaffWithdrawn": "تم سحبه",
+  "@commStaffWithdrawn": {
+    "description": "BK-030 dashboard W12: status"
+  },
+  "commStaffSaveDraft": "حفظ كمسودة",
+  "@commStaffSaveDraft": {
+    "description": "BK-030 dashboard W12: button"
+  },
+  "commStaffPublish": "نشر",
+  "@commStaffPublish": {
+    "description": "BK-030 dashboard W12: button"
+  },
+  "commStaffPublishTitle": "نشر للعائلات؟",
+  "@commStaffPublishTitle": {
+    "description": "BK-030 dashboard W12: question"
+  },
+  "commStaffPublishBody": "ستصل إشعارات إلى العائلات بدون النص. بعد النشر لا يمكن التعديل، لكن يمكن السحب.",
+  "@commStaffPublishBody": {
+    "description": "BK-030 dashboard W12: question text"
+  },
+  "commStaffWithdraw": "سحب",
+  "@commStaffWithdraw": {
+    "description": "BK-030 dashboard W12: button"
+  },
+  "commStaffWithdrawTitle": "سحب هذا؟",
+  "@commStaffWithdrawTitle": {
+    "description": "BK-030 dashboard W12: question"
+  },
+  "commStaffWithdrawBody": "لن تراه العائلات بعد الآن.",
+  "@commStaffWithdrawBody": {
+    "description": "BK-030 dashboard W12: question text"
+  },
+  "commStaffEdit": "تعديل",
+  "@commStaffEdit": {
+    "description": "BK-030 dashboard W12: button"
+  },
+  "commStaffEditAgain": "تعديل ونشر من جديد",
+  "@commStaffEditAgain": {
+    "description": "BK-030 dashboard W12: button on a withdrawn announcement"
+  },
+  "commStaffSaved": "تم الحفظ.",
+  "@commStaffSaved": {
+    "description": "BK-030 dashboard W12: done"
+  },
+  "commStaffDone": "تم.",
+  "@commStaffDone": {
+    "description": "BK-030 dashboard W12: done"
+  },
+  "commStaffReadCount": "{count, plural, =0{لم يقرأه أحد بعد} =1{قرأه ولي أمر واحد} =2{قرأه اثنان من أولياء الأمور} few{قرأه {count} من أولياء الأمور} many{قرأه {count} من أولياء الأمور} other{قرأه {count} من أولياء الأمور}}",
+  "@commStaffReadCount": {
+    "description": "BK-030 dashboard W12: number of readers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commStaffNewAppointment": "موعد جديد",
+  "@commStaffNewAppointment": {
+    "description": "BK-030 dashboard W12: button and dialog title"
+  },
+  "commStaffAppointmentsEmpty": "لا توجد مواعيد.",
+  "@commStaffAppointmentsEmpty": {
+    "description": "BK-030 dashboard W12: empty list"
+  },
+  "commStaffDate": "التاريخ",
+  "@commStaffDate": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffTime": "الساعة",
+  "@commStaffTime": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffDuration": "المدة",
+  "@commStaffDuration": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffPlace": "المكان",
+  "@commStaffPlace": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffPurpose": "الغرض",
+  "@commStaffPurpose": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffPropose": "إرسال إلى العائلة",
+  "@commStaffPropose": {
+    "description": "BK-030 dashboard W12: button"
+  },
+  "commStaffPastTime": "اختر وقتًا لم يمر بعد.",
+  "@commStaffPastTime": {
+    "description": "BK-030 dashboard W12: the chosen time is over"
+  },
+  "commStaffWaiting": "بانتظار رد العائلة",
+  "@commStaffWaiting": {
+    "description": "BK-030 dashboard W12: appointment status"
+  },
+  "commStaffConfirmed": "أكدته العائلة",
+  "@commStaffConfirmed": {
+    "description": "BK-030 dashboard W12: appointment status"
+  },
+  "commStaffChange": "العائلة تطلب موعدًا آخر",
+  "@commStaffChange": {
+    "description": "BK-030 dashboard W12: appointment status"
+  },
+  "commStaffNewTime": "اقتراح موعد آخر",
+  "@commStaffNewTime": {
+    "description": "BK-030 dashboard W12: button and dialog title"
+  },
+  "commStaffCancelAppointment": "إلغاء الموعد",
+  "@commStaffCancelAppointment": {
+    "description": "BK-030 dashboard W12: button"
+  },
+  "commStaffCancelTitle": "إلغاء هذا الموعد؟",
+  "@commStaffCancelTitle": {
+    "description": "BK-030 dashboard W12: question"
+  },
+  "commStaffCancelBody": "سيصل إشعار إلى العائلة.",
+  "@commStaffCancelBody": {
+    "description": "BK-030 dashboard W12: question text"
+  },
+  "commStaffShareDocument": "مشاركة ملف",
+  "@commStaffShareDocument": {
+    "description": "BK-030 dashboard W12: button and dialog title"
+  },
+  "commStaffFileHint": "ملف PDF أو صورة، حتى 10 ميجابايت.",
+  "@commStaffFileHint": {
+    "description": "BK-030 dashboard W12: hint"
+  },
+  "commStaffChooseFile": "اختيار ملف",
+  "@commStaffChooseFile": {
+    "description": "BK-030 dashboard W12: button"
+  },
+  "commStaffFileType": "هذا النوع من الملفات غير مدعوم. اختر ملف PDF أو صورة.",
+  "@commStaffFileType": {
+    "description": "BK-030 dashboard W12: error"
+  },
+  "commStaffFileSize": "الملف أكبر من 10 ميجابايت.",
+  "@commStaffFileSize": {
+    "description": "BK-030 dashboard W12: error"
+  },
+  "commStaffFileBrowser": "اختيار الملفات يعمل في متصفح الإنترنت.",
+  "@commStaffFileBrowser": {
+    "description": "BK-030 dashboard W12: not in a browser"
+  },
+  "commStaffShare": "مشاركة",
+  "@commStaffShare": {
+    "description": "BK-030 dashboard W12: button"
+  },
+  "commStaffNewForm": "نموذج جديد",
+  "@commStaffNewForm": {
+    "description": "BK-030 dashboard W12: button and dialog title"
+  },
+  "commStaffEditForm": "تعديل النموذج",
+  "@commStaffEditForm": {
+    "description": "BK-030 dashboard W12: dialog title"
+  },
+  "commStaffFormsEmpty": "لا توجد نماذج بعد.",
+  "@commStaffFormsEmpty": {
+    "description": "BK-030 dashboard W12: empty list"
+  },
+  "commStaffIntroAr": "مقدمة بالعربية (اختياري)",
+  "@commStaffIntroAr": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffIntroEn": "مقدمة بالإنجليزية (اختياري)",
+  "@commStaffIntroEn": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffQuestion": "السؤال {number}",
+  "@commStaffQuestion": {
+    "description": "BK-030 dashboard W12: heading of a question",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "commStaffQuestionAr": "السؤال بالعربية",
+  "@commStaffQuestionAr": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffQuestionEn": "السؤال بالإنجليزية",
+  "@commStaffQuestionEn": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffQuestionKind": "نوع الإجابة",
+  "@commStaffQuestionKind": {
+    "description": "BK-030 dashboard W12: field"
+  },
+  "commStaffKindYesNo": "نعم أو لا",
+  "@commStaffKindYesNo": {
+    "description": "BK-030 dashboard W12: kind of answer"
+  },
+  "commStaffKindChoice": "اختيار واحد من قائمة",
+  "@commStaffKindChoice": {
+    "description": "BK-030 dashboard W12: kind of answer"
+  },
+  "commStaffKindText": "نص قصير",
+  "@commStaffKindText": {
+    "description": "BK-030 dashboard W12: kind of answer"
+  },
+  "commStaffRequired": "الإجابة مطلوبة",
+  "@commStaffRequired": {
+    "description": "BK-030 dashboard W12: switch"
+  },
+  "commStaffChoiceAr": "الاختيار {number} بالعربية",
+  "@commStaffChoiceAr": {
+    "description": "BK-030 dashboard W12: field",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "commStaffChoiceEn": "الاختيار {number} بالإنجليزية",
+  "@commStaffChoiceEn": {
+    "description": "BK-030 dashboard W12: field",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "commStaffAddChoice": "إضافة اختيار",
+  "@commStaffAddChoice": {
+    "description": "BK-030 dashboard W12: button"
+  },
+  "commStaffAddQuestion": "إضافة سؤال",
+  "@commStaffAddQuestion": {
+    "description": "BK-030 dashboard W12: button"
+  },
+  "commStaffRemove": "حذف",
+  "@commStaffRemove": {
+    "description": "BK-030 dashboard W12: button: remove a question or a choice"
+  },
+  "commStaffFormIncomplete": "اكتب عنوانًا ونص كل سؤال، واختيارين على الأقل لكل قائمة.",
+  "@commStaffFormIncomplete": {
+    "description": "BK-030 dashboard W12: the form is not complete"
+  },
+  "commStaffFormPrivacy": "اطلب ما تحتاج إليه فقط. لا تطلب بيانات صحية أو أرقام هوية.",
+  "@commStaffFormPrivacy": {
+    "description": "BK-030 dashboard W12: hint in the form editor"
+  },
+  "commStaffAnswers": "{count, plural, =0{لا إجابات بعد} =1{إجابة واحدة} =2{إجابتان} few{{count} إجابات} many{{count} إجابة} other{{count} إجابة}}",
+  "@commStaffAnswers": {
+    "description": "BK-030 dashboard W12: number of answers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commStaffShowAnswers": "قراءة الإجابات",
+  "@commStaffShowAnswers": {
+    "description": "BK-030 dashboard W12: button and dialog title"
+  },
+  "commRetention": "التواصل مع العائلات (رسائل ومواعيد ومستندات ونماذج)",
+  "@commRetention": {
+    "description": "BK-030 retention W08 data tab: kind of data"
+  },
+  "commAuditAnnouncementSaved": "حفظ إعلان",
+  "@commAuditAnnouncementSaved": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditAnnouncementPublished": "نشر إعلان",
+  "@commAuditAnnouncementPublished": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditAnnouncementWithdrawn": "سحب إعلان",
+  "@commAuditAnnouncementWithdrawn": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditMessageSent": "إرسال رسالة إلى العائلة أو منها",
+  "@commAuditMessageSent": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditAppointmentProposed": "اقتراح موعد",
+  "@commAuditAppointmentProposed": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditAppointmentConfirmed": "تأكيد موعد",
+  "@commAuditAppointmentConfirmed": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditAppointmentChange": "طلب موعد آخر",
+  "@commAuditAppointmentChange": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditAppointmentCancelled": "إلغاء موعد",
+  "@commAuditAppointmentCancelled": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditDocumentShared": "مشاركة ملف",
+  "@commAuditDocumentShared": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditDocumentWithdrawn": "سحب ملف",
+  "@commAuditDocumentWithdrawn": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditFormSaved": "حفظ نموذج",
+  "@commAuditFormSaved": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditFormPublished": "نشر نموذج",
+  "@commAuditFormPublished": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditFormWithdrawn": "سحب نموذج",
+  "@commAuditFormWithdrawn": {
+    "description": "BK-030 audit log action"
+  },
+  "commAuditFormAnswered": "إرسال إجابات نموذج",
+  "@commAuditFormAnswered": {
+    "description": "BK-030 audit log action"
+  },
   "dashInviteOpenApp": "فتح الدعوة في تطبيق بناء",
   "@dashInviteOpenApp": {
     "description": "BK-046 invitation page: button that opens the invitation in the mobile app."

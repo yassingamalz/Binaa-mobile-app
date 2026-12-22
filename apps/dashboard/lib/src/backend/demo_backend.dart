@@ -18,6 +18,7 @@ import 'package:flutter/foundation.dart';
 import 'backend.dart';
 import 'models.dart';
 
+part 'demo_comm.dart';
 part 'demo_reports.dart';
 part 'demo_results.dart';
 part 'demo_builder.dart';
@@ -137,7 +138,7 @@ class _Consent {
 
 /// In-memory [DashboardBackend].
 class DemoDashboardBackend
-    with _DemoSpecialist, _DemoResults, _DemoBuilder, _DemoReports
+    with _DemoSpecialist, _DemoResults, _DemoBuilder, _DemoReports, _DemoComm
     implements DashboardBackend {
   /// Creates the backend with the fictional seed. [now] is the clock (tests
   /// move it to check invitation expiry); [latency] delays every call.
@@ -358,6 +359,9 @@ class DemoDashboardBackend
 
   @override
   List<_Link> get _guardianLinkList => _guardianLinks;
+
+  @override
+  List<_Consent> get _consentList => _consents;
 
   @override
   void _requireAdminRole() => _requireAdmin();
