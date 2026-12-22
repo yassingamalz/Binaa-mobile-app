@@ -11,7 +11,6 @@ import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
 import '../common/portrait_backdrop.dart' show PortraitBackButton;
 import '../play/activity_catalog.dart';
-import 'child_home_screen.dart' show HomeSizes;
 import 'skill_world.dart';
 import 'world_activities.dart';
 
@@ -29,7 +28,7 @@ import 'world_activities.dart';
 ///   locked items (FR-CM-03, D27).
 ///
 /// D61: text, buttons and the back button have fixed sizes
-/// ([HomeSizes.factor], as C02); the cards take the room left, at most
+/// ([BinaaFixedSizes.factor], as C02); the cards take the room left, at most
 /// three side by side, more scroll sideways.
 class WorldActivitiesScreen extends ConsumerWidget {
   const WorldActivitiesScreen({
@@ -54,7 +53,7 @@ class WorldActivitiesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tokens = BinaaTokens.of(context);
-    final f = HomeSizes.factor(MediaQuery.sizeOf(context));
+    final f = BinaaFixedSizes.factor(MediaQuery.sizeOf(context));
     final activities = ref.watch(worldActivitiesProvider(world));
     // No check while the results load or cannot be read.
     final playedToday = ref.watch(playedTodayProvider).value ?? const {};
@@ -139,7 +138,11 @@ class _WorldSizes {
     // tall as the reference card (0.75 : 1), never taller than the room.
     cardWidth = math.max(
       0,
-      [240 * f, (width - 2 * gap) / 3, height * 0.8].reduce(math.min),
+      [
+        BinaaChildSizes.activityCardMaxWidth * f,
+        (width - 2 * gap) / 3,
+        height * 0.8,
+      ].reduce(math.min),
     );
     cardHeight = math.max(0, math.min(height, cardWidth / 0.75));
   }
@@ -152,26 +155,28 @@ class _WorldSizes {
   late final double cardWidth;
   late final double cardHeight;
 
-  double get padSide => compact ? BinaaSpacing.md : BinaaSpacing.xl;
-  double get padVertical => compact ? BinaaSpacing.sm : BinaaSpacing.lg;
+  double get padSide => BinaaChildSizes.pageSide(compact: compact);
+  double get padVertical => BinaaChildSizes.pageVertical(compact: compact);
   double get gapHeader => 10 * f;
-  double get gap => 16 * f;
+  double get gap => BinaaChildSizes.cardGap * f;
 
-  double get titleFont => 30 * f;
-  double get worldIcon => 44 * f;
-  double get backButton => math.max(52 * f, BinaaSizes.childTouchTarget);
+  double get titleFont => BinaaChildTypeScale.pageTitle * f;
+  double get worldIcon => BinaaChildSizes.titleIcon * f;
+  double get backButton =>
+      math.max(BinaaChildSizes.backButton * f, BinaaSizes.childTouchTarget);
 
-  double get cardRadius => 28 * f;
+  double get cardRadius => BinaaChildSizes.cardRadius * f;
   double get cardPadding => 12 * f;
-  double get cardTitleFont => 20 * f;
-  double get buttonHeight => math.max(50 * f, BinaaSizes.childTouchTarget);
-  double get buttonFont => 22 * f;
+  double get cardTitleFont => BinaaChildTypeScale.cardTitle * f;
+  double get buttonHeight =>
+      math.max(BinaaChildSizes.buttonHeight * f, BinaaSizes.childTouchTarget);
+  double get buttonFont => BinaaChildTypeScale.button * f;
 
   /// The "played today" check: about 26 dp on phones, 28 on tablets.
   double get doneBadge => f > 1 ? 28 : 26;
 
-  double get emptyTitleFont => 26 * f;
-  double get emptyHintFont => 17 * f;
+  double get emptyTitleFont => BinaaChildTypeScale.messageTitle * f;
+  double get emptyHintFont => BinaaChildTypeScale.hint * f;
 }
 
 /// Back button on the start side, the world's icon and name in the middle.

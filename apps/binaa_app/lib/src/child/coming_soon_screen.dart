@@ -54,7 +54,7 @@ class ComingSoonScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final DemoChildProfile shown = profile ?? ref.watch(currentChildProvider);
-    final f = HomeSizes.factor(MediaQuery.sizeOf(context));
+    final f = BinaaFixedSizes.factor(MediaQuery.sizeOf(context));
     return LayoutBuilder(
       key: const Key('comingSoonScreen'),
       builder: (context, constraints) {
@@ -128,7 +128,7 @@ class ComingSoonPortraitCard extends StatelessWidget {
         final m = _Metrics(
           compact || !vertical ? size : Size(size.width, size.width * 0.65),
           compact: compact,
-          f: HomeSizes.factor(MediaQuery.sizeOf(context)),
+          f: BinaaFixedSizes.factor(MediaQuery.sizeOf(context)),
         );
         return _ComingSoonCard(
           m: m,
@@ -213,7 +213,9 @@ class _ComingSoonCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final buttonStyle = textTheme.titleMedium?.copyWith(
-      fontSize: m.compact ? 18 * m.f : m.font(24, 16),
+      fontSize: m.compact
+          ? BinaaChildTypeScale.buttonSmall * m.f
+          : m.font(24, 16),
     );
     // Icons as large as in the reference (D69).
     final buttonIcon = (buttonStyle?.fontSize ?? 16) * 1.6;
@@ -373,8 +375,12 @@ class _TextColumn extends StatelessWidget {
     final standard = tokens.mode == BinaaThemeMode.standard;
     final highContrast = tokens.mode == BinaaThemeMode.highContrast;
     final s = m.compact ? 0.75 * m.f : m.scale;
-    final titleSize = m.compact ? 48 * m.f : m.font(84, 38);
-    final pillFont = m.compact ? 15 * m.f : m.font(22, 16);
+    final titleSize = m.compact
+        ? BinaaChildTypeScale.splashWord * m.f
+        : m.font(84, 38);
+    final pillFont = m.compact
+        ? BinaaChildTypeScale.tileLabel * m.f
+        : m.font(22, 16);
     final laurelHeight = titleSize * 1.45;
     final titleColor = standard ? tokens.primaryDark : tokens.ink;
     final pillBorder = highContrast
@@ -475,7 +481,7 @@ class _TextColumn extends StatelessWidget {
         key: const Key('comingSoonBody'),
         textAlign: TextAlign.center,
         style: textTheme.titleLarge?.copyWith(
-          fontSize: m.compact ? 18 * m.f : m.font(32, 17),
+          fontSize: m.compact ? BinaaChildTypeScale.body * m.f : m.font(32, 17),
           fontWeight: BinaaFonts.extraBold,
           color: titleColor,
           height: 1.4,
