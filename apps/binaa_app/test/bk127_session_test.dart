@@ -79,7 +79,14 @@ void main() {
         for (final a in dailySession(all, DateTime(2026, 12, 22 + d))) _id(a),
       };
       expect(on(0).intersection(on(1)).length, lessThanOrEqualTo(1));
-      final seen = {for (var d = 0; d < 60; d++) ...on(d)};
+      // Five of the nine worlds a day: the largest world needs the longest.
+      final perWorld = <String, int>{};
+      for (final a in all) {
+        perWorld.update(a.config.domain.value, (n) => n + 1, ifAbsent: () => 1);
+      }
+      final largest = perWorld.values.reduce((a, b) => a > b ? a : b);
+      final days = (largest * perWorld.length / dailySessionSize).ceil() + 1;
+      final seen = {for (var d = 0; d < days; d++) ...on(d)};
       expect(seen, {for (final a in all) _id(a)});
     });
 

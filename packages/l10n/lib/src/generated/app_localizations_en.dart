@@ -4583,6 +4583,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashBuilderBankBuilds => 'Things to build';
 
   @override
+  String get homeSetTransport => 'Vehicles and where they move';
+
+  @override
+  String get homeSetRelations => 'Things that belong together';
+
+  @override
+  String get homeSetHome => 'Things of the home and its rooms';
+
+  @override
   String get dashBuilderBankOther => 'Other pictures';
 
   @override
