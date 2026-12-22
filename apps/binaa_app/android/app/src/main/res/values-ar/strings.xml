@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">بناء</string>
+    <!-- Test builds, next to the real app on the same phone (BK-081). -->
+    <string name="app_name_dev">بناء Dev</string>
+    <string name="app_name_staging">بناء Staging</string>
 </resources>
