@@ -106,7 +106,9 @@ void main() {
     expect(after, isNot(before));
   });
 
-  testWidgets('the waves stand still in low-stimulation mode', (tester) async {
+  testWidgets('calm mode: no waves, plain background, small picture (U06)', (
+    tester,
+  ) async {
     setDevice(tester, _device('ipad11'), Orientation.landscape);
     await pumpBinaaApp(
       tester,
@@ -115,7 +117,13 @@ void main() {
       themeMode: BinaaThemeMode.lowStimulation,
     );
     expect(tester.binding.hasScheduledFrame, isFalse);
-    expect((waves(tester).painter! as WelcomeWavesPainter).phase, 0);
+    expect(find.byKey(const Key('childShellWaves')), findsNothing);
+    expect(find.byKey(const Key('calmBackground')), findsOneWidget);
+    expect(find.byKey(const Key('deco_trainingBoyTop')), findsNothing);
+    final card = tester.getSize(find.byKey(const Key('todayTrainingCard')));
+    final picture = tester.getSize(find.byKey(const Key('trainingPicture')));
+    expect(picture.height, lessThan(card.height * 0.8));
+    expect(picture.width, lessThanOrEqualTo(card.width / 2));
   });
 
   testWidgets('C02: 9 worlds in two rows (5 + 4) with the taxonomy names', (

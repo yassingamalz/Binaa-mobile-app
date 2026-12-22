@@ -88,6 +88,12 @@ class _PortraitBackdropState extends State<PortraitBackdrop>
     final tokens = BinaaTokens.of(context);
     final palette = BinaaPickerPalette.of(tokens);
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    if (tokens.calm) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [const CalmBackground(), widget.child],
+      );
+    }
     if (widget.welcomeLook) {
       return Stack(
         fit: StackFit.expand,

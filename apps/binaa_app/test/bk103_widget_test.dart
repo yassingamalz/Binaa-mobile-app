@@ -642,18 +642,15 @@ void main() {
       );
     });
 
-    testWidgets('still in low-stimulation mode', (tester) async {
+    testWidgets('none in low-stimulation mode (U06)', (tester) async {
       setDevice(tester, _iphone, Orientation.portrait);
       await pumpBinaaApp(
         tester,
         const Locale('ar'),
         themeMode: BinaaThemeMode.lowStimulation,
       );
-      for (var i = 0; i < 3; i++) {
-        await tester.pump(const Duration(milliseconds: 700));
-        expect(_waves(tester).phase, 0);
-      }
-      expect(_waves(tester).palette, BinaaWelcomePalette.lowStimulation);
+      expect(find.byKey(const Key('welcomeWaves')), findsNothing);
+      expect(find.byKey(const Key('calmBackground')), findsOneWidget);
     });
 
     testWidgets('still with reduce motion', (tester) async {

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/providers.dart';
+import '../choice/child_gender.dart';
 import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
 import '../demo/demo_child_profile.dart';
@@ -90,7 +91,11 @@ class ChildHomeScreen extends ConsumerWidget {
                   SizedBox(height: m.gapHeader),
                   SizedBox(
                     height: m.cardHeight,
-                    child: _TrainingCard(m: m, onStart: onStartTraining),
+                    child: _TrainingCard(
+                      m: m,
+                      girl: ref.watch(childGenderProvider) == ChildGender.girl,
+                      onStart: onStartTraining,
+                    ),
                   ),
                   SizedBox(height: m.gapCounters),
                   _Counters(profile: shown, m: m),
@@ -258,9 +263,12 @@ class ChildGreeting extends StatelessWidget {
 }
 
 class _TrainingCard extends StatelessWidget {
-  const _TrainingCard({required this.m, this.onStart});
+  const _TrainingCard({required this.m, this.girl = false, this.onStart});
 
   final HomeSizes m;
+
+  /// The character of the calm card (U06): the girl instead of the boy.
+  final bool girl;
   final VoidCallback? onStart;
 
   @override
@@ -351,14 +359,31 @@ class _TrainingCard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            BinaaIllustration(
-              BinaaIllustrations.childHomeTraining,
-              key: const Key('trainingPicture'),
-              fit: BoxFit.cover,
-              // Top aligned: the cut-out above the card always meets it.
-              alignment: Alignment.topLeft,
-              flipX: ltr,
-            ),
+            if (tokens.calm)
+              // Calm mode: one small still character, no painted scene.
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: FractionallySizedBox(
+                  widthFactor: 0.5,
+                  heightFactor: 0.78,
+                  child: BinaaIllustration(
+                    girl
+                        ? BinaaIllustrations.girlListen
+                        : BinaaIllustrations.boyListen,
+                    key: const Key('trainingPicture'),
+                    mirrorInLtr: true,
+                  ),
+                ),
+              )
+            else
+              BinaaIllustration(
+                BinaaIllustrations.childHomeTraining,
+                key: const Key('trainingPicture'),
+                fit: BoxFit.cover,
+                // Top aligned: the cut-out above the card always meets it.
+                alignment: Alignment.topLeft,
+                flipX: ltr,
+              ),
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: FractionallySizedBox(
@@ -385,6 +410,7 @@ class _TrainingCard extends StatelessWidget {
       ),
     );
 
+    if (tokens.calm) return card;
     // As in the reference, the boy comes out of the card: his hair and the
     // golden sparks by his raised fist rise over the top edge.
     return LayoutBuilder(

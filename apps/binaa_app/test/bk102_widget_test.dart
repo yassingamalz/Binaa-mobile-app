@@ -200,7 +200,7 @@ void main() {
     expect(_phase(tester), isNot(first));
   });
 
-  testWidgets('low stimulation: still waves, the bar still fills', (
+  testWidgets('low stimulation: no waves or scene, the bar still fills', (
     tester,
   ) async {
     setDevice(tester, _iphone, Orientation.portrait);
@@ -210,10 +210,10 @@ void main() {
       themeMode: BinaaThemeMode.lowStimulation,
     );
     final fill0 = _fill(tester);
-    for (var i = 0; i < 3; i++) {
-      await tester.pump(const Duration(milliseconds: 700));
-      expect(_phase(tester), 0);
-    }
+    expect(find.byKey(const Key('splashWaves')), findsNothing);
+    expect(find.byKey(const Key('splashScene')), findsNothing);
+    expect(find.byKey(const Key('splashCalmPicture')), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 700));
     expect(_fill(tester), greaterThan(fill0));
     await tester.pump(_total);
     await settle(tester);

@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../common/binaa_logo.dart';
 import '../common/illustrations.dart';
 import '../common/orientation_lock.dart';
+import '../welcome/welcome_background.dart' show CalmBackground;
 import 'splash_layout.dart';
 import 'splash_waves.dart';
 
@@ -22,8 +23,9 @@ import 'splash_waves.dart';
 ///
 /// Phones: portrait only while the splash is shown (D53); tablets are
 /// free. The system bars are hidden for the whole app (BK-106).
-/// Low-stimulation mode and the OS "reduce motion" setting keep the waves
-/// still; with reduce motion the bar also fills quickly.
+/// Low-stimulation mode shows a plain background with the logo, one small
+/// character and the bar, without scene and waves (U06). The OS "reduce
+/// motion" setting keeps the waves still and the bar fills quickly.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, required this.onFinished});
 
@@ -107,7 +109,12 @@ class _SplashScreenState extends State<SplashScreen>
     void ignore(Object _, StackTrace? _) {}
     Future.wait([
       precacheImage(
-        AssetImage(BinaaIllustrations.splashScene.assetPath),
+        AssetImage(
+          (BinaaTokens.of(context).calm
+                  ? BinaaIllustrations.boyListen
+                  : BinaaIllustrations.splashScene)
+              .assetPath,
+        ),
         context,
         onError: ignore,
       ),
@@ -165,6 +172,7 @@ class _SplashScreenState extends State<SplashScreen>
     final l10n = AppLocalizations.of(context);
     final tokens = BinaaTokens.of(context);
     final palette = BinaaSplashPalette.of(tokens);
+    final calm = tokens.calm;
     return Scaffold(
       key: const Key('splashScreen'),
       backgroundColor: palette.skyMiddle,
@@ -182,7 +190,11 @@ class _SplashScreenState extends State<SplashScreen>
               return Stack(
                 clipBehavior: Clip.hardEdge,
                 children: [
-                  Positioned.fill(child: _Sky(palette: palette)),
+                  Positioned.fill(
+                    child: calm
+                        ? const CalmBackground()
+                        : _Sky(palette: palette),
+                  ),
                   Positioned.fill(
                     child: Visibility.maintain(
                       key: const Key('splashContent'),
@@ -190,7 +202,21 @@ class _SplashScreenState extends State<SplashScreen>
                       child: Stack(
                         clipBehavior: Clip.hardEdge,
                         children: [
-                          if (layout.wide) ...[
+                          if (calm)
+                            // One small still character, no painted scene.
+                            Positioned.fromRect(
+                              rect: Rect.fromCenter(
+                                center: layout.boyRect.center,
+                                width: layout.boyRect.height * _calmPicture,
+                                height: layout.boyRect.height * _calmPicture,
+                              ),
+                              child: const BinaaIllustration(
+                                BinaaIllustrations.boyListen,
+                                key: Key('splashCalmPicture'),
+                                showPlaceholder: false,
+                              ),
+                            ),
+                          if (layout.wide && !calm) ...[
                             Positioned.fromRect(
                               rect: scene.shift(Offset(-scene.width, 0)),
                               child: _SceneMirror(left: true, tokens: tokens),
@@ -200,26 +226,28 @@ class _SplashScreenState extends State<SplashScreen>
                               child: _SceneMirror(left: false, tokens: tokens),
                             ),
                           ],
-                          Positioned.fromRect(
-                            rect: scene,
-                            child: const _Scene(),
-                          ),
+                          if (!calm)
+                            Positioned.fromRect(
+                              rect: scene,
+                              child: const _Scene(),
+                            ),
                         ],
                       ),
                     ),
                   ),
-                  Positioned.fill(
-                    child: AnimatedBuilder(
-                      animation: _waves,
-                      builder: (context, _) => CustomPaint(
-                        key: const Key('splashWaves'),
-                        painter: SplashWavesPainter(
-                          palette: palette,
-                          phase: _waves.value * 2 * math.pi,
+                  if (!calm)
+                    Positioned.fill(
+                      child: AnimatedBuilder(
+                        animation: _waves,
+                        builder: (context, _) => CustomPaint(
+                          key: const Key('splashWaves'),
+                          painter: SplashWavesPainter(
+                            palette: palette,
+                            phase: _waves.value * 2 * math.pi,
+                          ),
                         ),
                       ),
                     ),
-                  ),
                   // The real logo (BK-102 update 2026-12-07): the picture has
                   // no logo; the provisional logo file is drawn at the size
                   // and place of the logo in the reference. The file has a
@@ -301,6 +329,9 @@ class _Sky extends StatelessWidget {
     );
   }
 }
+
+/// Size of the calm-mode character, as a share of the scene's boy.
+const double _calmPicture = 0.7;
 
 /// Height of the logo file relative to its visible logo (1191 / 1103 px).
 const double _logoFileHeight = 1191 / 1103;
