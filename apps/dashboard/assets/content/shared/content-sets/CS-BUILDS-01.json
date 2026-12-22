@@ -191,7 +191,8 @@
       },
       "label": "build_sandwich",
       "tags": {
-        "level": "medium"
+        "level": "medium",
+        "use": "order"
       }
     },
     {
@@ -312,7 +313,8 @@
       },
       "label": "build_plant",
       "tags": {
-        "level": "medium"
+        "level": "medium",
+        "use": "order"
       }
     },
     {
@@ -559,6 +561,7 @@
       "label": "build_sunny_clothes",
       "tags": {
         "level": "medium",
+        "use": "clothes",
         "weather": "sunny"
       }
     },
@@ -872,6 +875,7 @@
       "label": "build_rainy_clothes",
       "tags": {
         "level": "medium",
+        "use": "clothes",
         "weather": "rainy"
       }
     },

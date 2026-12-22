@@ -80,7 +80,7 @@
     "contentSetId": "CS-BUILDS-01",
     "selection": "random",
     "itemTags": {
-      "level": "medium"
+      "use": "order"
     }
   },
   "review": {

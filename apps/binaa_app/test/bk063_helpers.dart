@@ -22,11 +22,11 @@ import 'helpers/pump_app.dart';
 /// The session of the demo child on the day of [playedTodayNow] (BK-127),
 /// in the order of the screen.
 const todayIds = [
-  'ACT-TRACE-0001',
-  'ACT-SORT_FRUIT_ANIMAL-0001',
+  'ACT-COLORING-0003',
   'ACT-EMOTION_FACE-0001',
   'ACT-SOUND_WORD-0001',
-  'ACT-REPEAT_SEQUENCE-0002',
+  'ACT-COLORING-0002',
+  'ACT-BUILD_STEPS-0002',
 ];
 
 /// The app on C01 of the demo child with the clock at [playedTodayNow]

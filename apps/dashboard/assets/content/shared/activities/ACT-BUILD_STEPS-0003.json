@@ -82,7 +82,7 @@
     "contentSetId": "CS-BUILDS-01",
     "selection": "random",
     "itemTags": {
-      "level": "medium"
+      "use": "clothes"
     }
   },
   "review": {

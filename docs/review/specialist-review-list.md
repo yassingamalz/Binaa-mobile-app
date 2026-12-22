@@ -53,7 +53,7 @@ Games that are built but have no activity: none.
 | [`ACT-BUILD_STEPS-0003`](#act-build_steps-0003) | Dress for the weather | <span dir="rtl">ملابس مناسبة للجو</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D2 | not set | missing |
 | [`ACT-CAUSE_EFFECT-0001`](#act-cause_effect-0001) | What happens next? | <span dir="rtl">ماذا يحدث بعد ذلك؟</span> | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) | not set | D1 | not set | computer test voice |
 | [`ACT-COLORING-0001`](#act-coloring-0001) | Colour it the same | <span dir="rtl">لوّن مثل الصورة</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | missing |
-| [`ACT-COLORING-0002`](#act-coloring-0002) | Colour the house, car and boat | <span dir="rtl">لوّن البيت والسيارة والمركب</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | missing |
+| [`ACT-COLORING-0002`](#act-coloring-0002) | House, car and boat | <span dir="rtl">بيت وسيارة ومركب</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | missing |
 | [`ACT-COLORING-0003`](#act-coloring-0003) | Colour as you like | <span dir="rtl">لوّن كما تحب</span> | Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`) | not set | D1 | not set | missing |
 | [`ACT-COLOR_FIND-0001`](#act-color_find-0001) | Find the colour | <span dir="rtl">ابحث عن اللون</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | computer test voice |
 | [`ACT-COLOR_FIND-0002`](#act-color_find-0002) | More colours | <span dir="rtl">ألوان أكثر</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | computer test voice |
@@ -220,10 +220,10 @@ Item names are read by the screen reader; some games also show them as text.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | drawn by the app from parts: المكعب الطويل / long block: purple; المكعب المتوسط / middle block: blue; المثلث / triangle: orange | <span dir="rtl">برج</span> | tower | level: easy | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts: البسكويت / cone: orange; الكرة الكبيرة / big scoop: magenta; الكرة الصغيرة / small scoop: yellow | <span dir="rtl">آيس كريم</span> | ice cream | level: easy | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts: الخبز السفلي / bottom bread: orange; الخس / lettuce: green; الطماطم / tomato: magenta; الجبن / cheese: yellow; الخبز العلوي / top bread: orange | <span dir="rtl">ساندويتش</span> | sandwich | level: medium | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts: الأصيص / pot: orange; التراب / soil: orange; الساق والأوراق / stem and leaves: green; الزهرة / flower: magenta | <span dir="rtl">زهرة في أصيص</span> | flower in a pot | level: medium | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts: الشورت / shorts: blue; التيشيرت / T-shirt: green; الصندل / sandals: purple; قبعة الشمس / sun hat: yellow | <span dir="rtl">ملابس لليوم المشمس</span> | clothes for a sunny day | level: medium, weather: sunny | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts: البنطلون / trousers: purple; المعطف / coat: yellow; الحذاء الطويل / boots: blue; القبعة الصوف / woolly hat: magenta | <span dir="rtl">ملابس لليوم الممطر</span> | clothes for a rainy day | level: medium, weather: rainy | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الخبز السفلي / bottom bread: orange; الخس / lettuce: green; الطماطم / tomato: magenta; الجبن / cheese: yellow; الخبز العلوي / top bread: orange | <span dir="rtl">ساندويتش</span> | sandwich | level: medium, use: order | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الأصيص / pot: orange; التراب / soil: orange; الساق والأوراق / stem and leaves: green; الزهرة / flower: magenta | <span dir="rtl">زهرة في أصيص</span> | flower in a pot | level: medium, use: order | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الشورت / shorts: blue; التيشيرت / T-shirt: green; الصندل / sandals: purple; قبعة الشمس / sun hat: yellow | <span dir="rtl">ملابس لليوم المشمس</span> | clothes for a sunny day | level: medium, use: clothes, weather: sunny | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: البنطلون / trousers: purple; المعطف / coat: yellow; الحذاء الطويل / boots: blue; القبعة الصوف / woolly hat: magenta | <span dir="rtl">ملابس لليوم الممطر</span> | clothes for a rainy day | level: medium, use: clothes, weather: rainy | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | use: extra | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/spoon.webp" width="64" alt=""> | <span dir="rtl">ملعقة</span> | spoon | use: extra | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/clothes/jacket.webp" width="64" alt=""> | <span dir="rtl">جاكيت</span> | jacket | use: extra | none | ☐ | ☐ | ☐ |   |
@@ -2269,7 +2269,7 @@ Notes:
 
 <a id="act-coloring-0002"></a>
 
-#### Colour the house, car and boat – <span dir="rtl">لوّن البيت والسيارة والمركب</span>
+#### House, car and boat – <span dir="rtl">بيت وسيارة ومركب</span>
 
 | What | In the files |
 | --- | --- |
@@ -2299,7 +2299,7 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">لوّن البيت والسيارة والمركب</span> | same | Colour the house, car and boat |
+| Name | <span dir="rtl">بيت وسيارة ومركب</span> | same | House, car and boat |
 | Instruction | <span dir="rtl">لوّن الصورة الكبيرة مثل الصغيرة</span> | <span dir="rtl">لوّني الصورة الكبيرة مثل الصغيرة</span> | Colour the big picture like the small one |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
