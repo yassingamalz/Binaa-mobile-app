@@ -1436,7 +1436,9 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Every clip checked with the phonetic transcription (L23) and its duration; `audio` paths in CS-OBJECTS-01; demo activities ACT-SOUND_WORD-0001/0002 in the app
   - [ ] Instruction voices for the activities that have none yet (memory, emotions, BK-061 slice, ACT-ODD_OBJECT-0002)
   - [ ] Recorded voice before release (D18)
-- Depends on: BK-056, BK-061, D6, D18
+  - [ ] The 80 question words declared by BK-121 (`promptAudio`, paths `content/<ar|en>/audio/words/`): `python3 tool/content/validate.py` lists the missing ones. Record them after BK-125 has corrected the Arabic texts. Then add the two `audio/words/` folders to `apps/binaa_app/pubspec.yaml` and bundle again; the hidden games come back by themselves
+  - [ ] Story (ENG.STORY): voices for its pages and questions; the engine needs page-by-page playback first
+- Depends on: BK-056, BK-061, BK-125, D6, D18
 
 ### BK-120 – Taxonomy and engines in the database; upload of published bundles
 - Phase: P3 · Batch: TBD · Status: In progress – built and tested in CI without a project (2026-12-22, PR from binaa/bk-120-taxonomy-upload); open: the real upload, which needs the Supabase project, its secrets and an approved activity
@@ -1451,18 +1453,18 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-060, D7
 
 ### BK-121 – UX review: child area
-- Phase: P4 · Batch: TBD · Status: In progress
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a child who cannot read, I want to hear what is asked, stop when I need to and see calm, clear screens, so that I can play without an adult explaining every step.
 - Origin: UI/UX review 2026-12-22 (D80), findings U01, U04, U05, U06, U14, U19
 - Acceptance criteria:
-  - [ ] U01 every question that depends on a word has its own voice key; without its clip the activity is not offered to a child playing alone
-  - [ ] U04 the character never points at an answer card
-  - [ ] U05 leaving a game needs no adult; adult areas still do
-  - [ ] U06 calm mode is calm on every child screen
-  - [ ] U14 worlds with games come first
-  - [ ] U19 large rewards and progress that can be read without numbers
+  - [x] U01 every question that depends on a word has its own voice key; without its clip the activity is not offered to a child playing alone
+  - [x] U04 the character never points at an answer card
+  - [x] U05 leaving a game needs no adult; adult areas still do
+  - [x] U06 calm mode is calm on every child screen
+  - [x] U14 worlds with games come first
+  - [x] U19 large rewards and progress that can be read without numbers
 - Depends on: D80, BK-119 (voices)
 
 ### BK-122 – UX review: draft games
