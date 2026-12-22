@@ -1,0 +1,43 @@
+{
+  "sounds": {
+    "touch": {
+      "peakDb": -24.4,
+      "loudest50msDb": -29.3,
+      "seconds": 0.16,
+      "bytes": 1899
+    },
+    "match": {
+      "peakDb": -18.4,
+      "loudest50msDb": -25.7,
+      "seconds": 0.65,
+      "bytes": 5661
+    },
+    "try_again": {
+      "peakDb": -22.4,
+      "loudest50msDb": -29.1,
+      "seconds": 0.5,
+      "bytes": 4616
+    },
+    "game_end": {
+      "peakDb": -18.4,
+      "loudest50msDb": -25.4,
+      "seconds": 1.4,
+      "bytes": 11721
+    },
+    "sticker": {
+      "peakDb": -19.4,
+      "loudest50msDb": -26.7,
+      "seconds": 1.6,
+      "bytes": 13393
+    }
+  },
+  "voices": {
+    "clips": 114,
+    "quietest": {
+      "peakDb": -6.8,
+      "loudest50msDb": -15.9
+    },
+    "medianLoudest50msDb": -9.6
+  },
+  "loudestSoundBelowQuietestVoiceDb": 9.5
+}
