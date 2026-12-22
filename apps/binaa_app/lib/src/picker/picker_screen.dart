@@ -12,8 +12,8 @@ import '../common/shared_text_height.dart';
 import '../welcome/welcome_waves.dart';
 
 /// The areas a person can open from the picker A04 (D54, D57). More
-/// modules are added here later (D10): the cards are laid out two per
-/// page, so a new area only needs a new [PickerEntry].
+/// modules are added here later (D10): all cards are on one page and get
+/// smaller, so a new area only needs a new [PickerEntry].
 enum PickerArea {
   /// تنمية المهارات / Skill Building: child mode (C01, landscape).
   skillBuilding,
@@ -80,6 +80,13 @@ class PickerEntry {
     PickerArea.admin => l10n.pickerAdmin,
   };
 
+  /// A small second line under the title, or null: the specialist card says
+  /// who it is for, so a parent does not open it by mistake (UX U24).
+  String? hint(AppLocalizations l10n) => switch (area) {
+    PickerArea.specialist => l10n.pickerSpecialistHint,
+    _ => null,
+  };
+
   /// The card of a person who is admin besides other roles (BK-040). Not
   /// in [all]: the demo build has no accounts, so no admin.
   static const PickerEntry admin = PickerEntry.icon(
@@ -89,7 +96,7 @@ class PickerEntry {
     titleArea: Rect.fromLTRB(0.5, 0.05, 0.97, 0.95),
   );
 
-  /// The cards of the picker, in order (D54, D57): two per page.
+  /// The cards of the picker, in order (D54, D57).
   static const List<PickerEntry> all = [
     PickerEntry(
       area: PickerArea.skillBuilding,
@@ -129,21 +136,15 @@ class PickerEntry {
         Rect.fromLTRB(0.74, 0.38, 1, 1),
         Rect.fromLTRB(0.56, 0.69, 0.83, 1),
       ],
-      titleArea: Rect.fromLTRB(0.5, 0.05, 0.97, 0.37),
+      titleArea: Rect.fromLTRB(0.5, 0.02, 0.98, 0.38),
     ),
   ];
 }
 
-/// Number of card slots on one page of the picker (reference BK-103_02:
-/// two cards, one above the other).
-const int pickerCardsPerPage = 2;
-
-/// The entries split into pages of [pickerCardsPerPage]; the last page
-/// may have free slots (room for a later module, D10).
-List<List<PickerEntry>> pickerPages(List<PickerEntry> entries) => [
-  for (var i = 0; i < entries.length; i += pickerCardsPerPage)
-    entries.sublist(i, math.min(i + pickerCardsPerPage, entries.length)),
-];
+/// Fewest card slots the portrait layout keeps room for (reference
+/// BK-103_02: two cards, one above the other). All cards are on one page
+/// (UX U24): with more cards they get smaller.
+const int pickerMinSlots = 2;
 
 /// Builds card [index] of an [EntryCardsScreen] at its outer size; [mirror]
 /// is true in English (pictures flipped, D46).
@@ -172,7 +173,7 @@ class EntryCardsSpec {
   });
 
   /// Prefix of the widget keys (`picker`, `choice`): `<prefix>Title`,
-  /// `<prefix>BackButton`, `<prefix>Carousel`…
+  /// `<prefix>BackButton`, `<prefix>Cards`…
   final String keyPrefix;
 
   /// The title in the language of [AppLocalizations].
@@ -197,19 +198,16 @@ class EntryCardsSpec {
 /// Over the painted background of the reference (lilac gradient, clouds,
 /// leaves; [PortraitBackdrop]) and the moving waves, top to bottom: back
 /// button (top corner on the start side, opposite the corner wave) and the
-/// big logo, the title between two small yellow rays, the subtitle, the
-/// cards and the page dots (the current one orange; a tap on a dot shows
-/// its page).
+/// big logo, the title between two small yellow rays, the subtitle and the
+/// cards.
 ///
-/// The cards are the wide cards of the reference, two per page one above
-/// the other (page 1: Skill Building, Parent). A horizontal swipe (first
-/// page on the start side, RTL in Arabic) shows the next page (Specialist
-/// in the top slot, the slot below free for a later card). A tap on a
-/// card opens its area (D56). The screen fills the height (rule R6): the
-/// cards grow with the free height.
+/// The cards are the wide cards of the reference, all on one page one above
+/// the other (UX U24: a second page behind small dots was easy to miss).
+/// A tap on a card opens its area (D56). The screen fills the height (rule
+/// R6): the cards grow with the free height.
 ///
-/// Phones: portrait only (D53). Tablets are free: the pages in portrait,
-/// all cards side by side in landscape.
+/// Phones: portrait only (D53). Tablets are free: the cards one above the
+/// other in portrait, side by side in landscape.
 class PickerScreen extends StatelessWidget {
   const PickerScreen({
     super.key,
@@ -252,9 +250,8 @@ class PickerScreen extends StatelessWidget {
 }
 
 /// The layout of the picker A04 for any [EntryCardsSpec]: background and
-/// waves, back button and logo, title, subtitle, the cards (two per page
-/// in portrait, side by side in landscape) and the page dots when there is
-/// more than one page. See [PickerScreen].
+/// waves, back button and logo, title, subtitle and the cards (one above the
+/// other in portrait, side by side in landscape). See [PickerScreen].
 class EntryCardsScreen extends StatefulWidget {
   const EntryCardsScreen({
     super.key,
@@ -277,9 +274,6 @@ class EntryCardsScreen extends StatefulWidget {
 
 class _EntryCardsScreenState extends State<EntryCardsScreen>
     with SingleTickerProviderStateMixin {
-  final PageController _pages = PageController();
-  int _current = 0;
-
   /// The cards come in one after the other when the picker opens: logo and
   /// background stay as on the welcome screen, only the content changes
   /// (user 2026-12-08). Still with low stimulation or "reduce motion".
@@ -307,24 +301,7 @@ class _EntryCardsScreenState extends State<EntryCardsScreen>
   @override
   void dispose() {
     _entrance.dispose();
-    _pages.dispose();
     super.dispose();
-  }
-
-  void _show(int index) {
-    if (!_pages.hasClients) return;
-    final still =
-        MediaQuery.disableAnimationsOf(context) ||
-        !BinaaTokens.of(context).idleAnimations;
-    if (still) {
-      _pages.jumpToPage(index);
-    } else {
-      _pages.animateToPage(
-        index,
-        duration: BinaaMotion.medium,
-        curve: BinaaMotion.standard,
-      );
-    }
   }
 
   @override
@@ -349,11 +326,7 @@ class _EntryCardsScreenState extends State<EntryCardsScreen>
                 size: size,
                 spec: widget.spec,
                 onBack: widget.onBack,
-                current: _current,
-                pages: _pages,
-                onPageChanged: (i) => setState(() => _current = i),
                 onEnter: widget.onEnter,
-                onShow: _show,
                 entrance: _entrance,
               );
               return size.width > size.height
@@ -372,11 +345,7 @@ class _LayoutArgs {
     required this.size,
     required this.spec,
     required this.onBack,
-    required this.current,
-    required this.pages,
-    required this.onPageChanged,
     required this.onEnter,
-    required this.onShow,
     required this.entrance,
   });
 
@@ -384,16 +353,8 @@ class _LayoutArgs {
   final EntryCardsSpec spec;
   final VoidCallback onBack;
 
-  /// Current page.
-  final int current;
-  final PageController pages;
-  final ValueChanged<int> onPageChanged;
-
   /// Opens the card at this index.
   final ValueChanged<int> onEnter;
-
-  /// Shows a page.
-  final ValueChanged<int> onShow;
 
   /// Entrance of the cards (0 = not yet in, 1 = in place).
   final Animation<double> entrance;
@@ -408,8 +369,7 @@ class _LayoutArgs {
 /// visible 387–553 × 25–247; title glyphs 196–744 × 270–359, rays
 /// 116–169 × 251–345; subtitle glyphs 260–680 × 378–410; cards 52–885 ×
 /// 465–921 and 955–1355 (gap 34, frame 11, corner radius about 92, card
-/// titles about 70 px); dots 402–537 × 1396–1428 (current 33, others 27,
-/// 54.5 apart).
+/// titles about 70 px).
 class _Metrics {
   const _Metrics(this.s, {this.logo, this.gapBelowLogo});
 
@@ -430,16 +390,11 @@ class _Metrics {
   double get afterTitle => 2 * s;
   double get subtitleSize => 35.9 * s * 1.05;
   double get beforeCards => 24 * s;
-  double get beforeDots => 22 * s;
-  double get dotActive => 33 * s;
-  double get dotSize => 27 * s;
+  double get afterCards => 22 * s;
   double get backSize => math.max(76 * s, BinaaSizes.minTouchTarget);
   double get rayWidth => 56 * s;
   double get rayHeight => 94 * s;
   double get rayGap => 27 * s;
-
-  /// Height of the row of dots (the tap targets are 48 dp).
-  double get dotsHeight => BinaaSizes.minTouchTarget;
 }
 
 /// Part of the logo box below the visible logo.
@@ -622,7 +577,7 @@ class _Top extends StatelessWidget {
 /// on their plain side.
 const double pickerCardAspect = 1.9;
 
-/// Gap between the two cards of a page / card width (reference: 34 px
+/// Gap between two cards / card width (reference: 34 px
 /// for 834 px).
 const double _cardGapShare = 34 / 834;
 
@@ -632,6 +587,11 @@ const double _referenceCardWidth = 834;
 /// Widest card on a phone: share of the screen width (the reference has
 /// 88.6 %; the cards may grow a little when the screen is tall, R6).
 const double _maxCardShare = 0.94;
+
+/// Narrowest card before the screen scrolls, as a share of the reference
+/// card: two cards, and more than two (UX U24: smaller cards, one page).
+const double _minCardShare = 0.8;
+const double _minCardShareOfMany = 0.6;
 
 /// Room above and below the cards for their shadow.
 const double _shadowRoom = 6;
@@ -646,8 +606,8 @@ typedef _PortraitPlan = ({
   double free,
 });
 
-/// Portrait (phones, tablets held upright): the header, then the pages of
-/// cards filling the free height, then the dots above the bottom waves.
+/// Portrait (phones, tablets held upright): the header, then all the cards
+/// filling the free height above the bottom waves.
 class _PortraitLayout extends StatelessWidget {
   const _PortraitLayout(this.a);
 
@@ -673,13 +633,12 @@ class _PortraitLayout extends StatelessWidget {
           BinaaSpacing.xxs,
     );
     final aspect = a.spec.cardAspect;
-    final pageCount = (a.spec.count / pickerCardsPerPage).ceil();
-    // One page: no dots (the choice A-GENDER).
-    final dots = pageCount > 1;
-    final dotsHeight = dots ? BinaaSizes.minTouchTarget : 0.0;
-    // Height of one page of cards per dp of card width.
-    final perWidth =
-        pickerCardsPerPage / aspect + (pickerCardsPerPage - 1) * _cardGapShare;
+    final slots = math.max(a.spec.count, pickerMinSlots);
+    final minShare = slots > pickerMinSlots
+        ? _minCardShareOfMany
+        : _minCardShare;
+    // Height of all the cards per dp of card width.
+    final perWidth = slots / aspect + (slots - 1) * _cardGapShare;
     // The logo at the size and place it has on the welcome screen.
     final logo = EntryHeader.logoHeight(size, padding);
     final gapBelowLogo = EntryHeader.gapBelowLogo(size, padding);
@@ -689,36 +648,26 @@ class _PortraitLayout extends StatelessWidget {
       final top = EntryHeader.logoTop(size, padding);
       final available = size.height - top - bottom;
       final header = _Top.heightOf(context, m, width, a.spec);
-      // Base gaps: subtitle | cards | dots | bottom.
-      final gaps = [m.beforeCards, m.beforeDots, 0.0];
-      final fixed =
-          header +
-          dotsHeight +
-          2 * _shadowRoom +
-          gaps.fold(0.0, (x, y) => x + y);
+      // Base gaps: subtitle | cards | bottom (the last in two parts).
+      final gaps = [m.beforeCards, m.afterCards, 0.0];
+      final fixed = header + 2 * _shadowRoom + gaps.fold(0.0, (x, y) => x + y);
       final fitting = (available - fixed - 2) / perWidth;
       // The cards grow with the free height (R6), from the reference size
       // up to [_maxCardShare] of the width; with large text they may
       // shrink a little before the screen scrolls.
-      final cardWidth = fitting.clamp(referenceCard * 0.8, maxCard);
+      final cardWidth = fitting.clamp(referenceCard * minShare, maxCard);
       final fits = fitting >= cardWidth - 0.01;
-      final pageHeight =
-          pickerCardsPerPage * cardWidth / aspect +
-          (pickerCardsPerPage - 1) * cardWidth * _cardGapShare;
+      final pageHeight = cardWidth * perWidth;
       var free = available - fixed - pageHeight - 2;
       if (fits) {
-        // Left over (tall screens): the gaps, the one above the dots at
-        // most half of _maxBand (the dots belong to the cards), the others
-        // at most _maxBand. The shadow room, the line height of the
-        // subtitle and the 48 dp row of the dots add to the visible gaps:
-        // they are kept clear of _maxBand.
-        final dotSlack = dots
-            ? (m.dotsHeight - math.max(m.dotSize, 11)) / 2
-            : 0.0;
+        // Left over (tall screens): the gaps, the one under the cards at
+        // most half of _maxBand, the others at most _maxBand. The shadow
+        // room and the line height of the subtitle add to the visible
+        // gaps: they are kept clear of _maxBand.
         final caps = [
           size.height * _maxBand - _shadowRoom - BinaaSpacing.sm,
-          math.max(0.0, size.height * _maxBand / 2 - _shadowRoom - dotSlack),
-          size.height * _maxBand - dotSlack - BinaaSpacing.xs,
+          math.max(0.0, size.height * _maxBand / 2 - _shadowRoom),
+          size.height * _maxBand - BinaaSpacing.xs,
         ];
         for (var round = 0; round < 3 && free > 0.5; round++) {
           final open = [
@@ -749,9 +698,8 @@ class _PortraitLayout extends StatelessWidget {
     // Text, buttons and logo keep their sizes (D61 C): height left over
     // goes to the cards (above) and to the gaps, never to the header.
     final p = plan(metrics(s));
-    // Still left (tall screens): spread under the header – above the
-    // cards, above the dots and under them – so the logo stays where it is
-    // on the welcome screen.
+    // Still left (tall screens): spread under the header – above and under
+    // the cards – so the logo stays where it is on the welcome screen.
     if (p.fits && p.free > 0.5) {
       for (var i = 0; i < p.gaps.length; i++) {
         p.gaps[i] += p.free / p.gaps.length;
@@ -763,55 +711,42 @@ class _PortraitLayout extends StatelessWidget {
     final cardWidth = p.cardWidth;
     final cardHeight = cardWidth / aspect;
     final cardGap = cardWidth * _cardGapShare;
-    final pageHeight =
-        pickerCardsPerPage * cardHeight + (pickerCardsPerPage - 1) * cardGap;
-    final pages = [
-      for (var i = 0; i < a.spec.count; i += pickerCardsPerPage)
-        [
-          for (
-            var j = i;
-            j < math.min(i + pickerCardsPerPage, a.spec.count);
-            j++
-          )
-            j,
-        ],
-    ];
+    final mirror = Directionality.of(context) == TextDirection.ltr;
     final column = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         _Top(m: m, width: width, onBack: a.onBack, spec: a.spec),
         SizedBox(height: gaps[0]),
-        SizedBox(
-          key: a.spec.key('Carousel'),
-          width: width,
-          height: pageHeight + 2 * _shadowRoom,
-          child: PageView.builder(
-            controller: a.pages,
-            itemCount: pages.length,
-            onPageChanged: a.onPageChanged,
-            // Screen readers can move to the next page.
-            allowImplicitScrolling: true,
-            itemBuilder: (context, p) => _CardPage(
-              entrance: a.entrance,
-              key: a.spec.key('Page_$p'),
-              page: p,
-              spec: a.spec,
-              indices: pages[p],
-              cardWidth: cardWidth,
-              cardHeight: cardHeight,
-              gap: cardGap,
-              onEnter: a.onEnter,
-            ),
+        Padding(
+          key: a.spec.key('Cards'),
+          padding: const EdgeInsets.symmetric(vertical: _shadowRoom),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < slots; i++) ...[
+                if (i > 0) SizedBox(height: cardGap),
+                if (i < a.spec.count)
+                  _CardEntrance(
+                    animation: a.entrance,
+                    order: i,
+                    count: slots,
+                    child: a.spec.cardBuilder(
+                      context,
+                      i,
+                      cardWidth,
+                      cardHeight,
+                      mirror,
+                      () => a.onEnter(i),
+                    ),
+                  )
+                else
+                  // Room for a later card.
+                  SizedBox(width: cardWidth, height: cardHeight),
+              ],
+            ],
           ),
         ),
         SizedBox(height: gaps[1]),
-        if (dots)
-          _CardDots(
-            m: m,
-            count: pages.length,
-            current: a.current,
-            onShow: a.onShow,
-          ),
         SizedBox(height: gaps[2]),
       ],
     );
@@ -842,72 +777,8 @@ class _PortraitLayout extends StatelessWidget {
   }
 }
 
-/// One page of cards: [pickerCardsPerPage] slots one above the other, the
-/// cards of the page from the top; a free slot stays empty (room for a
-/// later module, D10).
-class _CardPage extends StatelessWidget {
-  const _CardPage({
-    super.key,
-    required this.page,
-    required this.spec,
-    required this.indices,
-    required this.cardWidth,
-    required this.cardHeight,
-    required this.gap,
-    required this.onEnter,
-    required this.entrance,
-  });
-
-  final Animation<double> entrance;
-  final int page;
-  final EntryCardsSpec spec;
-
-  /// Indices of the cards of this page.
-  final List<int> indices;
-  final double cardWidth;
-  final double cardHeight;
-  final double gap;
-  final ValueChanged<int> onEnter;
-
-  @override
-  Widget build(BuildContext context) {
-    final mirror = Directionality.of(context) == TextDirection.ltr;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: _shadowRoom),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < pickerCardsPerPage; i++) ...[
-            if (i > 0) SizedBox(height: gap),
-            if (i < indices.length)
-              _CardEntrance(
-                animation: entrance,
-                order: i,
-                count: pickerCardsPerPage,
-                child: spec.cardBuilder(
-                  context,
-                  indices[i],
-                  cardWidth,
-                  cardHeight,
-                  mirror,
-                  () => onEnter(indices[i]),
-                ),
-              )
-            else
-              SizedBox(
-                key: spec.key('FreeSlot_${page}_$i'),
-                width: cardWidth,
-                height: cardHeight,
-              ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
 /// Landscape (tablets; phones only for a moment while they rotate): the
-/// header above, all the cards side by side below it, no pages.
+/// header above, all the cards side by side below it.
 class _LandscapeLayout extends StatelessWidget {
   const _LandscapeLayout(this.a);
 
@@ -1264,6 +1135,7 @@ class PickerCard extends StatelessWidget {
     final dy = (innerHeight - shownHeight) * (align.y + 1) / 2;
     final outline = palette.cardOutline;
     final title = entry.title(l10n);
+    final hint = entry.hint(l10n);
     final box = Offset.zero & Size(innerWidth, innerHeight);
 
     Rect flip(Rect r) => mirror
@@ -1297,7 +1169,7 @@ class PickerCard extends StatelessWidget {
     return Semantics(
       key: Key('pickerCard_${entry.area.name}'),
       button: true,
-      label: title,
+      label: hint == null ? title : '$title. $hint',
       excludeSemantics: true,
       onTap: onTap,
       child: Container(
@@ -1360,6 +1232,7 @@ class PickerCard extends StatelessWidget {
                 child: _CardTitle(
                   key: Key('pickerCardTitle_${entry.area.name}'),
                   text: title,
+                  hint: hint,
                   fontSize: titleSize(width),
                   cs: width / 834,
                 ),
@@ -1386,9 +1259,13 @@ class _CardTitle extends StatelessWidget {
     required this.text,
     required this.fontSize,
     required this.cs,
+    this.hint,
   });
 
   final String text;
+
+  /// Small line under the title (UX U24).
+  final String? hint;
   final double fontSize;
 
   /// Card scale: card width / reference card width.
@@ -1428,6 +1305,19 @@ class _CardTitle extends StatelessWidget {
             ),
           ),
         ),
+        if (hint case final line?)
+          Text(
+            line,
+            key: const Key('pickerCardHint'),
+            textAlign: TextAlign.center,
+            textWidthBasis: TextWidthBasis.longestLine,
+            style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+              fontSize: fontSize * 0.55,
+              fontWeight: BinaaFonts.semiBold,
+              color: palette.title,
+              height: 1.2,
+            ),
+          ),
       ],
     );
     if (scrim != null) {
@@ -1437,9 +1327,10 @@ class _CardTitle extends StatelessWidget {
           borderRadius: BorderRadius.circular(BinaaRadius.md),
         ),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: BinaaSpacing.sm,
-            vertical: BinaaSpacing.xs,
+          // Smaller on a small card, like its text: a word must not break.
+          padding: EdgeInsets.symmetric(
+            horizontal: math.min(BinaaSpacing.sm, 18 * cs),
+            vertical: math.min(BinaaSpacing.xs, 9 * cs),
           ),
           child: content,
         ),
@@ -1452,82 +1343,6 @@ class _CardTitle extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: SizedBox(width: constraints.maxWidth, child: content),
         ),
-      ),
-    );
-  }
-}
-
-/// Dots under the cards, one per page: the current page's dot is larger
-/// and orange (reference); they follow the swipe, and a tap on a dot shows
-/// its page. Each dot is a 48 dp target. First dot on the start side
-/// (right in Arabic).
-class _CardDots extends StatelessWidget {
-  const _CardDots({
-    required this.m,
-    required this.count,
-    required this.current,
-    required this.onShow,
-  });
-
-  final _Metrics m;
-  final int count;
-  final int current;
-  final ValueChanged<int> onShow;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final tokens = BinaaTokens.of(context);
-    final palette = BinaaPickerPalette.of(tokens);
-    final outline = palette.cardOutline;
-    final still = MediaQuery.disableAnimationsOf(context);
-    // Each dot says its page ("Page 1 of 2") and whether it is shown.
-    return Semantics(
-      container: true,
-      explicitChildNodes: true,
-      child: Row(
-        key: const Key('pickerPageDots'),
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var i = 0; i < count; i++)
-            Semantics(
-              button: true,
-              selected: i == current,
-              label: l10n.pageIndicatorLabel(i + 1, count),
-              excludeSemantics: true,
-              child: GestureDetector(
-                key: Key('pickerDot_$i'),
-                behavior: HitTestBehavior.opaque,
-                onTap: () => onShow(i),
-                child: SizedBox.square(
-                  dimension: m.dotsHeight,
-                  child: Center(
-                    child: AnimatedContainer(
-                      duration: still ? Duration.zero : tokens.durationShort,
-                      curve: BinaaMotion.standard,
-                      width: math.max(
-                        i == current ? m.dotActive : m.dotSize,
-                        i == current ? 14 : 11,
-                      ),
-                      height: math.max(
-                        i == current ? m.dotActive : m.dotSize,
-                        i == current ? 14 : 11,
-                      ),
-                      decoration: BoxDecoration(
-                        color: i == current
-                            ? palette.dotActive
-                            : palette.dotInactive,
-                        shape: BoxShape.circle,
-                        border: outline == null
-                            ? null
-                            : Border.all(color: outline, width: 1.5),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
       ),
     );
   }

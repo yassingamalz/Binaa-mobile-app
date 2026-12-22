@@ -20,7 +20,7 @@ const _welcomeKeys = [
   'signInButton',
 ];
 
-const _pickerKeys = ['pickerTitle', 'pickerSubtitle', 'pickerPageDots'];
+const _pickerKeys = ['pickerTitle', 'pickerSubtitle', 'pickerCards'];
 
 Map<String, Rect> _rects(WidgetTester tester, List<String> keys) => {
   for (final k in keys) k: tester.getRect(find.byKey(Key(k)).first),

@@ -619,6 +619,12 @@ abstract class AppLocalizations {
   /// **'الأخصائي'**
   String get pickerSpecialist;
 
+  /// UX U24: small second line on the Specialist card of the picker A04, so a parent does not open it by mistake.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعمل في المركز'**
+  String get pickerSpecialistHint;
+
   /// BK-040: picker card of the admin role for a person with several roles (FR-ID-04); opens 'use the web dashboard'. Keep it short: it is a card title.
   ///
   /// In ar, this message translates to:

@@ -33,15 +33,6 @@ final List<_Screen> _screens = [
     phoneLandscape: false,
   ),
   (
-    name: 'picker_page2',
-    pump: (t, l) async {
-      await pumpBinaaApp(t, l, startScreen: BinaaStartScreen.picker);
-      await showPickerCard(t, 'specialist');
-    },
-    phonePortrait: true,
-    phoneLandscape: false,
-  ),
-  (
     name: 'coming_soon_portrait',
     pump: (t, l) => pumpPortraitComingSoon(t, l),
     phonePortrait: true,

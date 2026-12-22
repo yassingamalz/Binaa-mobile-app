@@ -323,6 +323,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickerSpecialist => 'Specialist';
 
   @override
+  String get pickerSpecialistHint => 'I work at the center';
+
+  @override
   String get pickerAdmin => 'Admin';
 
   @override

@@ -337,6 +337,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pickerSpecialist => 'الأخصائي';
 
   @override
+  String get pickerSpecialistHint => 'أعمل في المركز';
+
+  @override
   String get pickerAdmin => 'الإدارة';
 
   @override

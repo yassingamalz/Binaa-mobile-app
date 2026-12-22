@@ -87,6 +87,7 @@
   "pickerSubtitle": "Choose the right path for you to start",
   "pickerParent": "Parent",
   "pickerSpecialist": "Specialist",
+  "pickerSpecialistHint": "I work at the center",
   "pickerAdmin": "Admin",
   "languageToggleShort": "ع",
   "languageToggleLabel": "Switch to Arabic",

@@ -396,6 +396,10 @@
   "@pickerSpecialist": {
     "description": "BK-103: picker card of the specialist area (D57)."
   },
+  "pickerSpecialistHint": "أعمل في المركز",
+  "@pickerSpecialistHint": {
+    "description": "UX U24: small second line on the Specialist card of the picker A04, so a parent does not open it by mistake."
+  },
   "pickerAdmin": "الإدارة",
   "@pickerAdmin": {
     "description": "BK-040: picker card of the admin role for a person with several roles (FR-ID-04); opens 'use the web dashboard'. Keep it short: it is a card title."
