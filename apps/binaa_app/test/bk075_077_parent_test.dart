@@ -257,6 +257,30 @@ void main() {
       expect(find.byIcon(Icons.edit_rounded), findsNothing);
     });
 
+    for (final code in ['ar', 'en']) {
+      for (final scale in [1.0, 2.0]) {
+        testWidgets('the seven days share one line (UX U23, $code, text '
+            '$scale)', (tester) async {
+          setDevice(tester, _device('phone_small'), Orientation.portrait);
+          tester.platformDispatcher.textScaleFactorTestValue = scale;
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+          await pumpParent(
+            tester,
+            location: '/parent/activities',
+            locale: Locale(code),
+          );
+          final days = [
+            for (var d = 1; d <= 7; d++)
+              tester.getRect(find.byKey(Key('parentDay_a-demo-0001_$d'))),
+          ];
+          for (final d in days) {
+            expect(d.top, closeTo(days.first.top, 0.5));
+          }
+          expect({for (final d in days) d.left.round()}, hasLength(7));
+        });
+      }
+    }
+
     testWidgets('general tips for the skills of the plan (BK-090, FR-PA-10)', (
       tester,
     ) async {

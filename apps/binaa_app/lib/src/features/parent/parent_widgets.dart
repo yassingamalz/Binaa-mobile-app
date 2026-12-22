@@ -144,58 +144,80 @@ class ParentWeekMarks extends StatelessWidget {
     final tokens = BinaaTokens.of(context);
     final l10n = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    return Wrap(
-      spacing: BinaaSpacing.xs,
-      runSpacing: BinaaSpacing.xs,
-      children: [
-        for (final day in overview.days)
-          () {
-            final done = overview.doneOn(assignmentId, day);
-            final name = weekdayName(context, day);
-            return Semantics(
-              label: done
-                  ? l10n.parentDayDone(name)
-                  : l10n.parentDayNotDone(name),
-              excludeSemantics: true,
-              child: SizedBox(
-                width: 44,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 32,
-                      height: 32,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: done ? tokens.success : tokens.surface,
-                        border: Border.all(
-                          color: done ? tokens.success : tokens.outlineStrong,
-                          width: tokens.outlineWidth,
+    // Always seven in one line (UX U23): each day takes a seventh of the
+    // width; a long name in large text shrinks instead of being cut.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 7 * _dayWidth),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final day in overview.days)
+            Expanded(
+              child: () {
+                final done = overview.doneOn(assignmentId, day);
+                final name = weekdayName(context, day);
+                return Semantics(
+                  key: Key('parentDay_${assignmentId}_${day.weekday}'),
+                  label: done
+                      ? l10n.parentDayDone(name)
+                      : l10n.parentDayNotDone(name),
+                  excludeSemantics: true,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: BinaaSpacing.xxs,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 32),
+                          child: AspectRatio(
+                            aspectRatio: 1,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: done ? tokens.success : tokens.surface,
+                                border: Border.all(
+                                  color: done
+                                      ? tokens.success
+                                      : tokens.outlineStrong,
+                                  width: tokens.outlineWidth,
+                                ),
+                              ),
+                              child: done
+                                  ? Icon(
+                                      Icons.check_rounded,
+                                      size: 20,
+                                      color: tokens.onPrimary,
+                                    )
+                                  : null,
+                            ),
+                          ),
                         ),
-                      ),
-                      child: done
-                          ? Icon(
-                              Icons.check_rounded,
-                              size: 20,
-                              color: tokens.onPrimary,
-                            )
-                          : null,
+                        const SizedBox(height: BinaaSpacing.xs),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            weekdayShort(context, day),
+                            maxLines: 1,
+                            style: text.labelSmall?.copyWith(
+                              color: tokens.inkMuted,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: BinaaSpacing.xs),
-                    Text(
-                      weekdayShort(context, day),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.labelSmall?.copyWith(color: tokens.inkMuted),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          }(),
-      ],
+                  ),
+                );
+              }(),
+            ),
+        ],
+      ),
     );
   }
+
+  /// Widest room of one day (tablets).
+  static const double _dayWidth = 56;
 }
 
 /// Loading, error and empty states of a parent page.
