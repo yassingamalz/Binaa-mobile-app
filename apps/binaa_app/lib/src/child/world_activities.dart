@@ -93,6 +93,19 @@ final worldActivitiesProvider =
       ];
     });
 
+/// The worlds with at least one game for the child now (U14), from the
+/// same list the worlds open with.
+final worldsWithGamesProvider = FutureProvider<Set<SkillWorld>>((ref) async {
+  final lists = await Future.wait([
+    for (final w in SkillWorld.values)
+      ref.watch(worldActivitiesProvider(w).future),
+  ]);
+  return {
+    for (final (i, list) in lists.indexed)
+      if (list.isNotEmpty) SkillWorld.values[i],
+  };
+});
+
 /// Ids of the activities the child finished on the device's current local
 /// date (BK-064, user decision 2026-12-19: a light "played today" check on
 /// the world cards; the card stays playable, no score, no penalty).

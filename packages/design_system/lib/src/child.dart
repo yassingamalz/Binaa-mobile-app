@@ -101,6 +101,9 @@ abstract final class BinaaChildSizes {
   /// Widest world tile.
   static const double tileMaxWidth = 136;
 
+  /// Width of a world tile without games yet ("later", U14).
+  static const double tileLaterWidth = 78;
+
   /// Widest activity card.
   static const double activityCardMaxWidth = 240;
 

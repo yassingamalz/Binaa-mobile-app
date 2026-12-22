@@ -10,10 +10,15 @@ import '../common/illustrations.dart';
 import 'child_nav_rail.dart';
 import 'child_shell.dart';
 import 'skill_world.dart';
+import 'world_activities.dart';
 
 /// Skills world C02 (BK-099, reference BK-099_02): title between two
-/// golden rays, a line under it, and the 9 skill worlds as tiles (5 + 4),
-/// each a pastel square with its AR-005 icon and its name.
+/// golden rays, a line under it, and the 9 skill worlds as tiles, each a
+/// pastel square with its AR-005 icon and its name.
+///
+/// U14: the worlds with games for this child come first, as large tiles;
+/// the others stand below in a small, pale row called "later" (no lock,
+/// nothing greyed out). They still open, to a calm empty page.
 ///
 /// The names are the world names of the skill taxonomy (ARB), not the
 /// labels of the reference picture.
@@ -59,34 +64,98 @@ class SkillsWorldScreen extends ConsumerWidget {
         final gapHeader = 14 * f;
         final gap = BinaaChildSizes.tileGap * f;
 
-        // Tiles: as large as the room allows, at most 136 × f wide; a tile
-        // is 1.15 times as tall as it is wide.
+        // Tiles: as large as the room allows; a tile is 1.15 times as tall
+        // as it is wide.
         const aspect = 1.15;
         final width = constraints.maxWidth - 2 * padSide;
         final height =
             constraints.maxHeight - 2 * padVertical - headerHeight - gapHeader;
-        final tile = math.max(
-          0.0,
-          [
-            BinaaChildSizes.tileMaxWidth * f,
-            (width - 4 * gap) / 5,
-            (height - gap) / 2 / aspect,
-          ].reduce(math.min),
-        );
-        final worlds = SkillWorld.values;
 
-        Widget row(Iterable<SkillWorld> items) => Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final (i, w) in items.indexed) ...[
-              if (i > 0) SizedBox(width: gap),
-              SizedBox(
-                width: tile,
-                height: tile * aspect,
-                child: _WorldTile(world: w, f: f, onOpen: onOpenWorld),
-              ),
-            ],
+        // Largest tile for [count] tiles in rows of [perRow].
+        double tileFor(int count, int perRow, double room, double largest) {
+          if (count == 0) return 0;
+          final rows = (count / perRow).ceil();
+          final columns = math.min(count, perRow);
+          return math.max(
+            0,
+            [
+              largest,
+              (width - (columns - 1) * gap) / columns,
+              (room - (rows - 1) * gap) / rows / aspect,
+            ].reduce(math.min),
+          );
+        }
+
+        List<Widget> rows(
+          List<SkillWorld> items,
+          int perRow,
+          double tile, {
+          bool later = false,
+        }) => [
+          for (var start = 0; start < items.length; start += perRow) ...[
+            if (start > 0) SizedBox(height: gap),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final (i, w)
+                    in items.skip(start).take(perRow).indexed) ...[
+                  if (i > 0) SizedBox(width: gap),
+                  SizedBox(
+                    width: tile,
+                    height: tile * aspect,
+                    child: _WorldTile(
+                      world: w,
+                      f: f,
+                      later: later,
+                      onOpen: onOpenWorld,
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ],
+        ];
+
+        // Unknown for a moment on the first visit: the room stays empty,
+        // so no tile changes its place under the child's finger. If the
+        // games cannot be read, all worlds look alike.
+        final worlds = ref.watch(worldsWithGamesProvider);
+        final withGames =
+            worlds.value ??
+            (worlds.hasError ? SkillWorld.values.toSet() : null);
+        final ready = [
+          for (final w in SkillWorld.values)
+            if (withGames?.contains(w) ?? false) w,
+        ];
+        final later = [
+          if (withGames != null)
+            for (final w in SkillWorld.values)
+              if (!ready.contains(w)) w,
+        ];
+        final laterFont = BinaaChildTypeScale.tileLabel * f;
+        final laterLabel = scaler.scale(laterFont) * 1.5;
+        final laterPerRow = ready.isEmpty ? 5 : later.length;
+        final laterTile = ready.isEmpty
+            ? tileFor(
+                later.length,
+                5,
+                height - laterLabel,
+                BinaaChildSizes.tileMaxWidth * f,
+              )
+            : tileFor(
+                later.length,
+                later.length,
+                height * 0.4,
+                BinaaChildSizes.tileLaterWidth * f,
+              );
+        final laterHeight = later.isEmpty
+            ? 0.0
+            : laterTile * aspect + laterLabel + gap;
+        final readyTile = tileFor(
+          ready.length,
+          5,
+          height - laterHeight,
+          BinaaChildSizes.tileMaxWidth * f * (ready.length <= 4 ? 1.3 : 1),
         );
 
         return Padding(
@@ -142,9 +211,25 @@ class SkillsWorldScreen extends ConsumerWidget {
                   ),
                 ),
                 SizedBox(height: gapHeader),
-                row(worlds.take(5)),
-                SizedBox(height: gap),
-                row(worlds.skip(5)),
+                if (withGames == null) SizedBox(height: height),
+                ...rows(ready, 5, readyTile),
+                if (later.isNotEmpty) ...[
+                  if (ready.isNotEmpty) SizedBox(height: gap),
+                  SizedBox(
+                    height: laterLabel,
+                    child: Text(
+                      l10n.skillsWorldLater,
+                      key: const Key('skillsWorldLater'),
+                      maxLines: 1,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontSize: laterFont,
+                        color: tokens.ink,
+                        height: 1.3,
+                      ),
+                    ),
+                  ),
+                  ...rows(later, laterPerRow, laterTile, later: true),
+                ],
               ],
             ),
           ),
@@ -155,10 +240,18 @@ class SkillsWorldScreen extends ConsumerWidget {
 }
 
 class _WorldTile extends StatelessWidget {
-  const _WorldTile({required this.world, required this.f, this.onOpen});
+  const _WorldTile({
+    required this.world,
+    required this.f,
+    this.later = false,
+    this.onOpen,
+  });
 
   final SkillWorld world;
   final double f;
+
+  /// No games yet (U14): paler and flat, without shadow.
+  final bool later;
   final ValueChanged<SkillWorld>? onOpen;
 
   @override
@@ -166,23 +259,26 @@ class _WorldTile extends StatelessWidget {
     final tokens = BinaaTokens.of(context);
     final l10n = AppLocalizations.of(context);
     final colors = world.colors;
-    final background = switch (tokens.mode) {
+    final full = switch (tokens.mode) {
       BinaaThemeMode.standard => colors.background,
       BinaaThemeMode.lowStimulation => colors.calmBackground,
       BinaaThemeMode.highContrast => tokens.surfaceCard,
     };
+    final background = later
+        ? Color.lerp(full, tokens.surfaceCard, 0.6)!
+        : full;
     final standard = tokens.mode == BinaaThemeMode.standard;
     final radius = BorderRadius.circular(BinaaChildSizes.tileRadius * f);
-    final labelFont = BinaaChildTypeScale.tileLabel * f;
+    final labelFont = BinaaChildTypeScale.tileLabel * f * (later ? 0.8 : 1);
     return Semantics(
       button: true,
       label: world.title(l10n),
-      hint: world.description(l10n),
+      hint: later ? l10n.skillsWorldLater : world.description(l10n),
       excludeSemantics: true,
       child: DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: radius,
-          boxShadow: tokens.cardShadow,
+          boxShadow: later ? null : tokens.cardShadow,
         ),
         child: Material(
           color: background,
@@ -211,9 +307,12 @@ class _WorldTile extends StatelessWidget {
               child: Column(
                 children: [
                   Expanded(
-                    child: BinaaIllustration(
-                      world.icon,
-                      key: Key('worldIcon_${world.name}'),
+                    child: Opacity(
+                      opacity: later ? 0.7 : 1,
+                      child: BinaaIllustration(
+                        world.icon,
+                        key: Key('worldIcon_${world.name}'),
+                      ),
                     ),
                   ),
                   // Two lines of room: long names wrap; with large system
@@ -227,7 +326,10 @@ class _WorldTile extends StatelessWidget {
                       builder: (context, box) => FittedBox(
                         fit: BoxFit.scaleDown,
                         child: SizedBox(
-                          width: box.maxWidth,
+                          // A single long word shrinks, it never breaks.
+                          width: world.title(l10n).contains(' ')
+                              ? box.maxWidth
+                              : null,
                           child: Text(
                             world.title(l10n),
                             textAlign: TextAlign.center,

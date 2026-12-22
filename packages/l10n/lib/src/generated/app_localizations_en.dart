@@ -389,6 +389,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get skillsWorldLater => 'We play here later';
+
+  @override
   String skillsWorldDiscover(String gender) {
     return 'Discover the skills and practise them';
   }

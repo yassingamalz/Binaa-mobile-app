@@ -703,6 +703,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{لا أوسمة بعد} =1{وسام واحد} =2{وسامان} few{{count} أوسمة} many{{count} وسامًا} other{{count} وسام}}'**
   String homeBadgesLabel(int count);
 
+  /// Skills world C02 (U14): small heading above the worlds that have no games for this child yet. Calm: not locked, only later.
+  ///
+  /// In ar, this message translates to:
+  /// **'نلعب هنا لاحقًا'**
+  String get skillsWorldLater;
+
   /// Skills world C02 (BK-099): line under the title. gender: female or other.
   ///
   /// In ar, this message translates to:

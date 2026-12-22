@@ -1,8 +1,11 @@
 import 'package:binaa_app/src/app.dart';
 import 'package:binaa_app/src/app/routing/app_router.dart';
+import 'package:binaa_app/src/child/world_activities.dart';
 import 'package:binaa_app/src/choice/child_gender.dart';
 import 'package:binaa_app/src/demo/demo_child_profile.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -61,6 +64,8 @@ Future<void> pumpBinaaApp(
   BinaaThemeMode themeMode = BinaaThemeMode.standard,
   ChildGenderStore? childGenderStore,
 }) async {
+  // Content texts started in another test never finish loading in this one.
+  rootBundle.clear();
   await tester.pumpWidget(
     BinaaApp(
       initialLocale: locale,
@@ -75,7 +80,33 @@ Future<void> pumpBinaaApp(
       await precacheImage(image.image, element, onError: (_, _) {});
     }
   });
+  if (startScreen == BinaaStartScreen.childHome ||
+      startScreen == BinaaStartScreen.skillsWorld) {
+    await waitForWorlds(tester);
+  }
   await settle(tester);
+}
+
+/// Waits until the app has read which worlds have games (U14), then for
+/// the pictures of their tiles.
+Future<void> waitForWorlds(WidgetTester tester) async {
+  final rail = find.byKey(const Key('childNavRail'));
+  if (rail.evaluate().isEmpty) return;
+  final container = ProviderScope.containerOf(tester.element(rail));
+  for (var i = 0; i < 200; i++) {
+    if (container.read(worldsWithGamesProvider).hasValue) break;
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
+  }
+  await tester.pump();
+  await tester.runAsync(() async {
+    for (final element in find.byType(Image).evaluate()) {
+      final image = element.widget as Image;
+      await precacheImage(image.image, element, onError: (_, _) {});
+    }
+  });
 }
 
 /// Opens the coming-soon page (rail item [from] highlighted) and waits for its images.

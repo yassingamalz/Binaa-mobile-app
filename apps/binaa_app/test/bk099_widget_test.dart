@@ -126,17 +126,25 @@ void main() {
     expect(picture.width, lessThanOrEqualTo(card.width / 2));
   });
 
-  testWidgets('C02: 9 worlds in two rows (5 + 4) with the taxonomy names', (
-    tester,
-  ) async {
+  testWidgets('C02: worlds with games first and large, the others later '
+      '(U14)', (tester) async {
     setDevice(tester, _device('iphone'), Orientation.landscape);
     await pumpBinaaApp(
       tester,
       const Locale('ar'),
       startScreen: BinaaStartScreen.skillsWorld,
     );
-    const firstRow = ['thinking', 'focus', 'shapesColours', 'sounds', 'speech'];
-    const secondRow = ['movement', 'feelings', 'learning', 'independence'];
+    // Feelings waits for its recordings (U01).
+    const firstRow = ['thinking', 'shapesColours'];
+    const secondRow = [
+      'focus',
+      'sounds',
+      'speech',
+      'movement',
+      'feelings',
+      'learning',
+      'independence',
+    ];
     final top = tester.getRect(find.byKey(const Key('world_thinking'))).top;
     final bottom = tester.getRect(find.byKey(const Key('world_movement'))).top;
     for (final w in firstRow) {
@@ -152,8 +160,15 @@ void main() {
     expect(find.text('عالم المهارات'), findsOneWidget);
     expect(find.text('اكتشف المهارات وتدرّب عليها'), findsOneWidget);
     expect(find.text('عالم التفكير'), findsOneWidget);
+    expect(find.text('نلعب هنا لاحقًا'), findsOneWidget);
     // Child game tiles are at least 64 dp (CLAUDE.md section 9).
     final tile = tester.getSize(find.byKey(const Key('world_thinking')));
-    expect(tile.shortestSide, greaterThanOrEqualTo(64));
+    final later = tester.getSize(find.byKey(const Key('world_sounds')));
+    expect(later.shortestSide, greaterThanOrEqualTo(64));
+    expect(tile.width, greaterThan(later.width * 1.4));
+    // A later world still opens, calmly.
+    await tester.tap(find.byKey(const Key('world_sounds')));
+    await settle(tester);
+    expect(find.byKey(const Key('worldActivitiesScreen')), findsOneWidget);
   });
 }

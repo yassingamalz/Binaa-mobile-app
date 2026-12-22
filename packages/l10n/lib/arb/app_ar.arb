@@ -480,6 +480,10 @@
       }
     }
   },
+  "skillsWorldLater": "نلعب هنا لاحقًا",
+  "@skillsWorldLater": {
+    "description": "Skills world C02 (U14): small heading above the worlds that have no games for this child yet. Calm: not locked, only later."
+  },
   "skillsWorldDiscover": "{gender, select, female{اكتشفي المهارات وتدرّبي عليها} other{اكتشف المهارات وتدرّب عليها}}",
   "@skillsWorldDiscover": {
     "description": "Skills world C02 (BK-099): line under the title. gender: female or other.",

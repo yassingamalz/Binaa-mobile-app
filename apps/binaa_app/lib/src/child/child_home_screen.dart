@@ -15,6 +15,7 @@ import '../features/child/child_progress.dart';
 import '../features/child/rewards_screens.dart' show avatarFrameColor;
 import 'child_nav_rail.dart';
 import 'child_shell.dart';
+import 'world_activities.dart';
 
 /// Child home C01 (BK-099, references BK-099_01 phone and BK-099_01b
 /// tablet): greeting with the avatar, one big card "today's training"
@@ -49,6 +50,8 @@ class ChildHomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Reads the games now, so the skills world opens complete (U14).
+    ref.listen(worldsWithGamesProvider, (_, _) {});
     final DemoChildProfile base = profile ?? ref.watch(currentChildProvider);
     // BK-067: the child's own stars and badges once known (the demo
     // child's progress starts from the demo numbers).
