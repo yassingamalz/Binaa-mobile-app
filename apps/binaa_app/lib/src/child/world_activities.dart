@@ -109,11 +109,13 @@ Future<List<PlayRun>> _playRuns(Ref ref, {DateTime? before}) async {
     if (sink is OutboxResultSink) events.addAll(sink.unsaved);
   }
   try {
-    final read = ref.watch(storedResultsReaderProvider);
+    // Read, not watched: a store that cannot open is tried again and again
+    // (Riverpod), and every try would start this one anew.
+    final read = ref.read(storedResultsReaderProvider);
     events.addAll(
-      await read(
-        childRef,
-        now.subtract(Duration(days: FitRules.placeholder.days)),
+      await _inTime(
+        ref,
+        read(childRef, now.subtract(Duration(days: FitRules.placeholder.days))),
       ),
     );
   } on Object {
@@ -125,6 +127,31 @@ Future<List<PlayRun>> _playRuns(Ref ref, {DateTime? before}) async {
           (before == null || e.deviceTime.isBefore(before)))
         e,
   ]);
+}
+
+/// How long the results may take: the child never waits for them longer.
+const Duration playRunsTimeout = Duration(seconds: 2);
+
+/// [read], or an error after [playRunsTimeout].
+Future<List<ResultEvent>> _inTime(Ref ref, Future<List<ResultEvent>> read) {
+  final done = Completer<List<ResultEvent>>();
+  final timer = Timer(playRunsTimeout, () {
+    if (!done.isCompleted) {
+      done.completeError(TimeoutException('results', playRunsTimeout));
+    }
+  });
+  ref.onDispose(timer.cancel);
+  read.then(
+    (events) {
+      timer.cancel();
+      if (!done.isCompleted) done.complete(events);
+    },
+    onError: (Object e, StackTrace s) {
+      timer.cancel();
+      if (!done.isCompleted) done.completeError(e, s);
+    },
+  );
+  return done.future;
 }
 
 /// The runs today's session is made from: those before today, so the

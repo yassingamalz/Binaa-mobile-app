@@ -1,6 +1,7 @@
 // BK-129: the games follow the child, only without a specialist's plan.
 // Pure rule (GameFit), today's session, the next game of a world, and the
 // thresholds shared with the dashboard (BK-089).
+import 'dart:async';
 import 'dart:io';
 
 import 'package:binaa_app/src/app/providers.dart';
@@ -317,6 +318,29 @@ void main() {
               .read(todayActivitiesProvider.future),
         ),
         isNot(usual),
+      );
+      // A store that cannot open (tried again and again by Riverpod).
+      final broken = ProviderContainer(
+        overrides: [
+          contentReaderProvider.overrideWithValue(
+            (path) async => File('$contentAssetRoot$path').readAsStringSync(),
+          ),
+          clockProvider.overrideWithValue(() => _now),
+          storedResultsReaderProvider.overrideWith(
+            (ref) => throw StateError('no key storage'),
+          ),
+        ],
+      );
+      addTearDown(broken.dispose);
+      expect(ids(await broken.read(todayActivitiesProvider.future)), usual);
+      // A store that never answers: the child does not wait for it.
+      expect(
+        ids(
+          await _container(
+            reader: (_, _) => Completer<List<ResultEvent>>().future,
+          ).read(todayActivitiesProvider.future),
+        ),
+        usual,
       );
       // No readable results: the session of always.
       expect(
