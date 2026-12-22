@@ -42,22 +42,22 @@ Questo documento conserva i punti deboli dell'app. Ogni punto aperto ha una voce
 
 | # | Gravità | Problema | Cosa serve | Voce | Stato |
 |---|---|---|---|---|---|
-| C20 | Alta | **La difficoltà non segue il bambino.** Chi sbaglia sempre e chi indovina sempre ricevono gli stessi giochi | Regole semplici: più facile dopo più errori, più difficile dopo più successi. Soglie decise da D6 | BK-129 | Aperto |
-| C21 | Alta | **Meccaniche troppo simili.** 25 tipi di gioco, ma quasi tutti sono scelta, coppie o trascinamento | Giochi con un gesto o uno scopo diverso: colorare, costruire, far scoppiare bolle, ritmo, travestire un personaggio, cucinare a passi | BK-130 | Aperto |
-| C22 | Alta | **Mondi sbilanciati.** Pensiero 18 giochi, Forme 15, Linguaggio 3, Emozioni 3, Apprendimento 3, Attenzione 2, Movimento 2, Suoni 1, Autonomia 1 | Almeno 5 giochi per mondo, a partire da Suoni, Autonomia ed Emozioni | BK-131 | Aperto |
-| C23 | Alta | **Nessun suono di gioco.** Nessun effetto al tocco, all'abbinamento, alla vittoria | Pochi suoni morbidi, spenti in modalità calma, regolabili a parte | BK-132 | Aperto |
-| C24 | Media | **Personaggio quasi immobile.** Ha pose, non movimenti | Animazioni brevi: saluta, ascolta, festeggia; ferme in modalità calma | BK-132 | Aperto |
-| C25 | Media | **Premi corti.** Sei adesivi, poi nulla. Non si usano | Album o stanza da decorare con ciò che si vince, senza monete né acquisti (D24) | BK-133 | Aperto |
+| C20 | Alta | **La difficoltà non segue il bambino.** Chi sbaglia sempre e chi indovina sempre ricevono gli stessi giochi | Regole semplici: più facile dopo più errori, più difficile dopo più successi. Soglie decise da D6 | BK-129 | Fatto, soglie da approvare (D6) |
+| C21 | Alta | **Meccaniche troppo simili.** 25 tipi di gioco, ma quasi tutti sono scelta, coppie o trascinamento | Giochi con un gesto o uno scopo diverso: colorare, costruire, far scoppiare bolle, ritmo, travestire un personaggio, cucinare a passi | BK-130 | Fatto: bolle, colorare, costruire |
+| C22 | Alta | **Mondi sbilanciati.** Pensiero 18 giochi, Forme 15, Linguaggio 3, Emozioni 3, Apprendimento 3, Attenzione 2, Movimento 2, Suoni 1, Autonomia 1 | Almeno 5 giochi per mondo, a partire da Suoni, Autonomia ed Emozioni | BK-131 | Fatto: almeno 5 per mondo |
+| C23 | Alta | **Nessun suono di gioco.** Nessun effetto al tocco, all'abbinamento, alla vittoria | Pochi suoni morbidi, spenti in modalità calma, regolabili a parte | BK-132 | Fatto, da ascoltare |
+| C24 | Media | **Personaggio quasi immobile.** Ha pose, non movimenti | Animazioni brevi: saluta, ascolta, festeggia; ferme in modalità calma | BK-132 | Fatto |
+| C25 | Media | **Premi corti.** Sei adesivi, poi nulla. Non si usano | Album o stanza da decorare con ciò che si vince, senza monete né acquisti (D24) | BK-133 | Fatto: giardino degli adesivi |
 | C26 | Media | **La storia non è offerta** al bambino da solo: le pagine non sono registrate | Registrare le pagine e farle leggere dal gioco | BK-134 | Aperto |
-| C27 | Media | **Poco contenuto per gioco.** Dopo qualche giorno il bambino rivede le stesse immagini | Altri set: corpo, casa, scuola, cibo egiziano, mestieri, natura | BK-131 | Aperto |
+| C27 | Media | **Poco contenuto per gioco.** Dopo qualche giorno il bambino rivede le stesse immagini | Altri set: corpo, casa, scuola, cibo egiziano, mestieri, natura | BK-131 | In parte: 22 giochi nuovi; altre immagini con Codex |
 | C28 | Media | **Voci sintetiche.** Manca una voce umana per la versione finale (D18); la terza frase inglese di "bravo" non è stata generata per il limite giornaliero; una clip è tagliata a mano | Voce umana egiziana e inglese prima del rilascio | BK-134 | Aperto |
-| C29 | Bassa | La carta "Segui la linea" mostra cuori, non una linea | Un'immagine propria per i giochi di percorso | BK-131 | Aperto |
+| C29 | Bassa | La carta "Segui la linea" mostra cuori, non una linea | Un'immagine propria per i giochi di percorso | BK-131 | Fatto |
 
 ## 4. Cosa manca al genitore
 
 | # | Gravità | Problema | Cosa serve | Voce | Stato |
 |---|---|---|---|---|---|
-| C40 | Alta | **Nessun contatto con il Centro.** Annunci, messaggi, appuntamenti e documenti sono "presto disponibili" | Il modulo di comunicazione. L'utente ha scelto di lasciarlo in costruzione (2026-12-22) | BK-030 | In attesa dell'utente |
+| C40 | Alta | **Nessun contatto con il Centro.** Annunci, messaggi, appuntamenti e documenti sono "presto disponibili" | Il modulo di comunicazione. L'utente ha scelto di lasciarlo in costruzione (2026-12-22) | BK-030 | Fatto (D81) |
 | C41 | Alta | **Solo 8 idee senza schermo.** Dopo otto giorni l'idea del giorno si ripete | Almeno 30, distribuite sui nove mondi, riviste dallo specialista | BK-135 | Aperto |
 | C42 | Media | **Il genitore non può raccontare.** Può dire "fatto" o "oggi no", non com'è andata | Risposte pronte ("gli è piaciuto", "era stanco", "troppo difficile") visibili allo specialista; decisione dell'utente, perché aggiunge dati sul bambino | BK-136 | Aperto |
 | C43 | Media | **Il genitore non vede cosa insegna un gioco prima di farlo.** Lo sa solo per le attività assegnate | Una scheda "a cosa serve" per ogni gioco | BK-136 | Aperto |

@@ -318,7 +318,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-006, BK-007; scheduled in Batch 02 by the user on 2026-12-06 ("Subito, nella Batch 02")
 
 ### BK-030 – Communication module (parents)
-- Phase: P5 · Batch: TBD · Status: Postponed by the user (2026-12-22: "parents comunication for now leave it under build") – "Soon" tile and page P06 in the parent home
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – D81 (2026-12-22, "Tutto il modulo"); files on a real server and a real phone not verified
 - Visual: yes
 - Labels: type:feature, area:parent, lang:ar, lang:en
 - Story: As the center, I want to communicate different things to parents in the Benaa app, so that one app serves the center and families.
@@ -1497,7 +1497,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D80, D7
 
 ### BK-124 – UX review: dashboard
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want names instead of codes and an activity builder without code, so that I can work without a technical person.
@@ -1510,7 +1510,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D80
 
 ### BK-125 – UX review: one Arabic wording
-- Phase: P3 · Batch: TBD · Status: In progress – app and games done; dashboard texts with BK-124
+- Phase: P3 · Batch: TBD · Status: Awaiting visual approval (final test) – reading by an Arabic editor open
 - Visual: yes
 - Labels: phase:3, type:content, lang:ar, needs-specialist-review, scope:mvp
 - Story: As a child or parent, I want the same correct Arabic words everywhere, so that I am not confused.
@@ -1524,7 +1524,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 
 
 ### BK-126 – Feedback voices without the spoken instruction
-- Phase: P3 · Batch: TBD · Status: Done – listening by a person open (BK-134)
+- Phase: P3 · Batch: TBD · Status: Done – the user heard the voices (2026-12-22: "Le voci sono molto buoni")
 - Visual: no
 - Labels: phase:3, type:bug, area:child, lang:ar, lang:en, scope:mvp
 - Story: As a child, I want to hear only "well done", so that the voice makes sense.
@@ -1566,7 +1566,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-075, BK-077, BK-090, D23, D26
 
 ### BK-129 – Difficulty that follows the child
-- Phase: P4 · Batch: TBD · Status: Blocked – D6 sets the rules
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – thresholds [Assumption – pending D6]
 - Visual: yes
 - Labels: phase:4, type:feature, area:child, needs-specialist-review
 - Story: As a child, I want games that are neither too easy nor too hard, so that I succeed and learn.
@@ -1578,7 +1578,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D6, BK-089
 
 ### BK-130 – Games with new mechanics
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – drafts (D6, D29)
 - Visual: yes
 - Labels: phase:5, type:feature, area:child, needs-specialist-review
 - Story: As a child, I want games that feel different from each other, so that I do not get bored.
@@ -1589,7 +1589,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D6, BK-129
 
 ### BK-131 – More content: at least five games per world
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – drafts (D6)
 - Visual: yes
 - Labels: phase:4, type:content, area:child, lang:ar, lang:en, needs-specialist-review
 - Story: As a child, I want new pictures and words, so that I do not see the same ones every week.
@@ -1601,7 +1601,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-061, BK-119, D73
 
 ### BK-132 – Soft game sounds and a character that moves
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – sounds not yet heard by a person
 - Visual: yes
 - Labels: phase:4, type:feature, area:child
 - Story: As a child, I want the game to answer my touch, so that it feels alive.
@@ -1612,7 +1612,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D73
 
 ### BK-133 – A place for the stickers
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: phase:5, type:feature, area:child
 - Story: As a child, I want to use what I win, so that I look forward to the next game.
@@ -1623,7 +1623,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D24
 
 ### BK-134 – Voices: human recordings, story pages, remaining clips
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: In progress – waits for the daily limit of the voice service; human recordings with D18
 - Visual: no
 - Labels: phase:4, type:content, lang:ar, lang:en, needs-specialist-review
 - Story: As a child, I want a warm, natural voice, so that I like listening.
@@ -1636,7 +1636,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-126, D18
 
 ### BK-135 – At least 30 ideas without a screen
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: In progress
 - Visual: yes
 - Labels: phase:4, type:content, area:parent, lang:ar, lang:en, needs-specialist-review
 - Story: As a parent, I want many simple ideas, so that I do not read the same one every week.
@@ -1647,7 +1647,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-090, D6
 
 ### BK-136 – Parent: how it went, what a game is for, reminder
-- Phase: P5 · Batch: TBD · Status: To do – needs the user's decision on new child data
+- Phase: P5 · Batch: TBD · Status: In progress – D82 decided
 - Visual: yes
 - Labels: phase:5, type:feature, area:parent, area:specialist, lang:ar, lang:en
 - Story: As a parent, I want to say how it went and know what each game trains, so that the specialist and I work together.
@@ -1657,3 +1657,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] "What it is for" for every game
   - [ ] Optional reminder at a chosen time, no rows of days (D23)
 - Depends on: D7, D23, BK-128
+
+### BK-137 – Server jobs for the files of the communication module
+- Phase: P5 · Batch: TBD · Status: Blocked – D7 picks the hosting
+- Visual: no
+- Labels: type:feature, area:backend
+- Story: As a center, I want files that were withdrawn or are older than the retention time removed from the server, so that no child data stays longer than allowed.
+- Acceptance criteria:
+  - [ ] A storage cleanup job removes the files of withdrawn, expired and unfinished uploads
+  - [ ] The deletion of a child also covers the `comm_*` tables and their files (security review G12)
+  - [ ] Upload, signed link and storage policies are tried on a real Supabase project
+- Depends on: BK-030, D7
