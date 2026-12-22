@@ -12,6 +12,23 @@ class ChildPlanStore {
   ChildPlanStore(this._cache);
 
   final LocalCache _cache;
+  bool _closed = false;
+
+  /// True after [close].
+  bool get isClosed => _closed;
+
+  /// Ignores every later write of this object (sign-out: a running server
+  /// pull must not store child data again after the purge). Reads and
+  /// deletes still work.
+  void close() => _closed = true;
+
+  /// A new, open store on the same cache.
+  ChildPlanStore reopened() => ChildPlanStore(_cache);
+
+  Future<void> _write(String key, String value) async {
+    if (_closed) return;
+    await _cache.write(key, value);
+  }
 
   static String planKey(String childId) => 'plan:$childId';
   static String comfortPendingKey(String childId) => 'comfort_pending:$childId';
@@ -31,7 +48,7 @@ class ChildPlanStore {
 
   /// Stores [snapshot] under its child.
   Future<void> save(ChildPlanSnapshot snapshot) =>
-      _cache.write(planKey(snapshot.childId), jsonEncode(snapshot.toJson()));
+      _write(planKey(snapshot.childId), jsonEncode(snapshot.toJson()));
 
   /// A comfort edit not yet confirmed by the server (its `rowVersion` is
   /// the server version it was based on).
@@ -41,7 +58,7 @@ class ChildPlanStore {
   }
 
   Future<void> setPendingComfort(String childId, PlanComfortSettings c) =>
-      _cache.write(comfortPendingKey(childId), jsonEncode(c.toJson()));
+      _write(comfortPendingKey(childId), jsonEncode(c.toJson()));
 
   Future<void> clearPendingComfort(String childId) =>
       _cache.delete(comfortPendingKey(childId));
@@ -57,7 +74,7 @@ class ChildPlanStore {
   }
 
   Future<void> setPendingAvatar(String childId, Map<String, String> avatar) =>
-      _cache.write(avatarPendingKey(childId), jsonEncode(avatar));
+      _write(avatarPendingKey(childId), jsonEncode(avatar));
 
   Future<void> clearPendingAvatar(String childId) =>
       _cache.delete(avatarPendingKey(childId));
@@ -125,7 +142,7 @@ final class PlanRefreshOutcome {
 class PlanSync {
   PlanSync({required this._store, this._remote});
 
-  final ChildPlanStore _store;
+  ChildPlanStore _store;
   final RemotePlanApi? _remote;
   final Map<String, Future<void>> _tails = {};
 
@@ -137,7 +154,7 @@ class PlanSync {
 
   /// Sends pending edits, then pulls and caches the server snapshot.
   Future<PlanRefreshOutcome> refresh(String childId) =>
-      _serial(childId, () => _refresh(childId));
+      _serial(childId, (store) => _refresh(store, childId));
 
   /// Saves comfort settings for [childId]: cache first (pending), then the
   /// server. `settings.rowVersion` must be the version the edit is based on
@@ -145,23 +162,23 @@ class PlanSync {
   Future<ChildPlanSnapshot> setComfort(
     String childId,
     PlanComfortSettings settings,
-  ) => _serial(childId, () async {
-    final base = await _snapshotOrEmpty(childId);
+  ) => _serial(childId, (store) async {
+    final base = await _snapshotOrEmpty(store, childId);
     final local = base.copyWith(comfort: settings);
-    await _store.save(local);
-    await _store.setPendingComfort(childId, settings);
+    await store.save(local);
+    await store.setPendingComfort(childId, settings);
     final remote = _remote;
     if (remote == null) return local;
     try {
       final stored = await remote.saveComfort(childId, settings);
-      await _store.clearPendingComfort(childId);
+      await store.clearPendingComfort(childId);
       final next = local.copyWith(comfort: stored);
-      await _store.save(next);
+      await store.save(next);
       return next;
     } on RemotePlanException catch (e) {
       if (_dropEdit(e.category)) {
-        await _store.clearPendingComfort(childId);
-        final r = await _refresh(childId);
+        await store.clearPendingComfort(childId);
+        final r = await _refresh(store, childId);
         return r.snapshot ?? local;
       }
       return local; // offline, auth, forbidden, server: stays pending
@@ -173,63 +190,77 @@ class PlanSync {
   Future<ChildPlanSnapshot> setAvatar(
     String childId,
     Map<String, String> avatar,
-  ) => _serial(childId, () async {
-    final base = await _snapshotOrEmpty(childId);
+  ) => _serial(childId, (store) async {
+    final base = await _snapshotOrEmpty(store, childId);
     final local = base.copyWith(avatar: avatar);
-    await _store.save(local);
-    await _store.setPendingAvatar(childId, avatar);
+    await store.save(local);
+    await store.setPendingAvatar(childId, avatar);
     final remote = _remote;
     if (remote == null) return local;
     try {
       final stored = await remote.saveAvatar(childId, avatar);
-      await _store.clearPendingAvatar(childId);
+      await store.clearPendingAvatar(childId);
       final next = local.copyWith(avatar: stored);
-      await _store.save(next);
+      await store.save(next);
       return next;
     } on RemotePlanException catch (e) {
-      if (_dropEdit(e.category)) await _store.clearPendingAvatar(childId);
+      if (_dropEdit(e.category)) await store.clearPendingAvatar(childId);
       return local;
     }
   });
 
   /// Removes the cache and pending edits of [childId].
   Future<void> purgeChild(String childId) =>
-      _serial(childId, () => _store.purgeChild(childId));
+      _serial(childId, (store) => store.purgeChild(childId));
+
+  /// Sign-out (FR-ID-10, NFR-OFF-10): what still runs or waits here no
+  /// longer writes to the cache. Call it before the cache is cleared; later
+  /// calls work as usual (next account).
+  void dropRunningWrites() {
+    _store.close();
+    _store = _store.reopened();
+  }
 
   /// The server refused the edit for good: drop it, the server wins.
   static bool _dropEdit(PlanErrorCategory c) =>
       c == PlanErrorCategory.conflict || c == PlanErrorCategory.invalid;
 
-  Future<ChildPlanSnapshot> _snapshotOrEmpty(String childId) async =>
-      await _store.load(childId) ??
+  Future<ChildPlanSnapshot> _snapshotOrEmpty(
+    ChildPlanStore store,
+    String childId,
+  ) async =>
+      await store.load(childId) ??
       ChildPlanSnapshot(childId: childId, fetchedAt: DateTime.now().toUtc());
 
-  Future<PlanRefreshOutcome> _refresh(String childId) async {
+  Future<PlanRefreshOutcome> _refresh(
+    ChildPlanStore store,
+    String childId,
+  ) async {
     final remote = _remote;
     if (remote == null) {
       return PlanRefreshOutcome(
-        snapshot: await _store.load(childId),
+        snapshot: await store.load(childId),
         status: PlanRefreshStatus.noBackend,
       );
     }
 
     // 1. Pending edits first, so the pull returns them.
-    final comfort = await _store.pendingComfort(childId);
+    final comfort = await store.pendingComfort(childId);
     if (comfort != null) {
       try {
         await remote.saveComfort(childId, comfort);
-        await _store.clearPendingComfort(childId);
+        await store.clearPendingComfort(childId);
       } on RemotePlanException catch (e) {
-        if (_dropEdit(e.category)) await _store.clearPendingComfort(childId);
+        if (_dropEdit(e.category)) await store.clearPendingComfort(childId);
       }
     }
-    final avatar = await _store.pendingAvatar(childId);
+    final avatar = await store.pendingAvatar(childId);
     if (avatar != null) {
       try {
         await remote.saveAvatar(childId, avatar);
-        await _store.clearPendingAvatar(childId);
+        await store.clearPendingAvatar(childId);
       } on RemotePlanException catch (e) {
-        if (_dropEdit(e.category)) await _store.clearPendingAvatar(childId);
+        if (_dropEdit(e.category)) await store.clearPendingAvatar(childId);
       }
     }
 
@@ -239,17 +270,25 @@ class PlanSync {
       fetched = await remote.fetch(childId);
     } on RemotePlanException catch (e) {
       return PlanRefreshOutcome(
-        snapshot: await _store.load(childId),
+        snapshot: await store.load(childId),
         status: PlanRefreshStatus.failed,
         error: e.category,
       );
     }
 
+    // Signed out meanwhile: this answer belongs to nobody any more.
+    if (store.isClosed) {
+      return const PlanRefreshOutcome(
+        snapshot: null,
+        status: PlanRefreshStatus.failed,
+      );
+    }
+
     // 3. Edits still unsent stay visible on top of the server snapshot.
-    final stillComfort = await _store.pendingComfort(childId);
-    final stillAvatar = await _store.pendingAvatar(childId);
+    final stillComfort = await store.pendingComfort(childId);
+    final stillAvatar = await store.pendingAvatar(childId);
     final shown = fetched.copyWith(comfort: stillComfort, avatar: stillAvatar);
-    await _store.save(shown);
+    await store.save(shown);
     return PlanRefreshOutcome(
       snapshot: shown,
       status: PlanRefreshStatus.updated,
@@ -257,9 +296,14 @@ class PlanSync {
   }
 
   /// Runs [action] after earlier calls for the same child finished.
-  Future<T> _serial<T>(String childId, Future<T> Function() action) {
+  /// [action] gets the store of the time of the call ([dropRunningWrites]).
+  Future<T> _serial<T>(
+    String childId,
+    Future<T> Function(ChildPlanStore store) action,
+  ) {
+    final store = _store;
     final previous = _tails[childId] ?? Future<void>.value();
-    final result = previous.then((_) => action());
+    final result = previous.then((_) => action(store));
     final tail = result.then<void>((_) {}, onError: (Object _) {});
     _tails[childId] = tail;
     unawaited(

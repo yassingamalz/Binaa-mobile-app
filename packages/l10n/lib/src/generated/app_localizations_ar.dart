@@ -337,6 +337,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pickerSpecialist => 'الأخصائي';
 
   @override
+  String get pickerAdmin => 'الإدارة';
+
+  @override
   String get languageToggleShort => 'EN';
 
   @override
@@ -1337,6 +1340,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'حساب المدير يعمل من لوحة التحكم على الويب. هذا التطبيق للأهل والأخصائيين.';
 
   @override
+  String get adminAreaBody =>
+      'أعمال الإدارة تتم من لوحة التحكم على الويب، وليس من هذا التطبيق. ارجع لتختار دورًا آخر من أدوارك.';
+
+  @override
   String get signOutAction => 'تسجيل الخروج';
 
   @override
@@ -1557,6 +1564,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String signOutUnsentWarning(int count) {
     return 'هناك نتائج لم تُرسل بعد ($count). إذا خرجت الآن فستُحذف من هذا الجهاز.';
   }
+
+  @override
+  String signOutSendWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بقيت $count نتيجة لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.',
+      few: 'بقيت $count نتائج لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.',
+      two: 'بقيت نتيجتان لم تُرسلا. حاول مرة أخرى عند توفر الإنترنت.',
+      one: 'بقيت نتيجة واحدة لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutSendNotPossible =>
+      'لا يمكن الإرسال الآن: هذه النسخة من التطبيق غير متصلة بالمركز.';
 
   @override
   String get pinResetAction => 'تعيين رمز جديد';

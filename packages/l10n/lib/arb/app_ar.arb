@@ -396,6 +396,10 @@
   "@pickerSpecialist": {
     "description": "BK-103: picker card of the specialist area (D57)."
   },
+  "pickerAdmin": "الإدارة",
+  "@pickerAdmin": {
+    "description": "BK-040: picker card of the admin role for a person with several roles (FR-ID-04); opens 'use the web dashboard'. Keep it short: it is a card title."
+  },
   "languageToggleShort": "EN",
   "@languageToggleShort": {
     "description": "BK-103 welcome: short label of the language button, the language it switches to (Arabic UI shows EN, English UI shows ع)."
@@ -1694,6 +1698,10 @@
   "@adminOnlyBody": {
     "description": "BK-040 A04: body for an admin-only account (FR-ID-05)."
   },
+  "adminAreaBody": "أعمال الإدارة تتم من لوحة التحكم على الويب، وليس من هذا التطبيق. ارجع لتختار دورًا آخر من أدوارك.",
+  "@adminAreaBody": {
+    "description": "BK-040 A04: body of the 'use the web dashboard' page opened from the Admin card by a person who also has other roles (FR-ID-04)."
+  },
   "signOutAction": "تسجيل الخروج",
   "@signOutAction": {
     "description": "BK-040/BK-044: sign-out button."
@@ -2003,6 +2011,19 @@
         "type": "int"
       }
     }
+  },
+  "signOutSendWaiting": "{count, plural, =1{بقيت نتيجة واحدة لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.} =2{بقيت نتيجتان لم تُرسلا. حاول مرة أخرى عند توفر الإنترنت.} few{بقيت {count} نتائج لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.} other{بقيت {count} نتيجة لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.}}",
+  "@signOutSendWaiting": {
+    "description": "BK-044 A06: outcome of 'send now' in the sign-out dialog when some results could not be sent (calm). count: results still on the device.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signOutSendNotPossible": "لا يمكن الإرسال الآن: هذه النسخة من التطبيق غير متصلة بالمركز.",
+  "@signOutSendNotPossible": {
+    "description": "BK-044 A06: outcome of 'send now' in the sign-out dialog when this build has no connection to the center."
   },
   "pinResetAction": "تعيين رمز جديد",
   "@pinResetAction": {

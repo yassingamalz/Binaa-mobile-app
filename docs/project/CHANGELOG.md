@@ -1,5 +1,11 @@
 # Changelog
 
+## BK-040, BK-044, BK-050: admin card, "Send now" at sign-out, complete purge (2026-12-22, PR from binaa/bk-040-044-050-account)
+- BK-040: people with several roles including admin see an "Admin" card in the picker. It explains that administration is done in the web dashboard and gives no further access. Specialist + admin accounts now start at the picker (FR-ID-04).
+- BK-044: the sign-out dialog has "Send now" for unsent results, with progress and a clear outcome (all sent, N still waiting, refused, not possible). The warning stays until everything is sent; signing out stays possible.
+- BK-050: sign-out also clears the saved parent overviews and the child data held in memory; server answers that arrive after sign-out are no longer stored.
+- Known limits: the warning counts results only, not comfort or avatar edits made offline; with an expired session "Send now" cannot send; the Admin card has an icon, no illustration.
+
 ## Specialist review list, ready for D6 (2026-12-22, PR from binaa/d6-review-list)
 - `docs/review/specialist-review-list.md`, generated from `content/` by `tool/content/review_list.py`: 36 activities, 8 off-screen tasks and 9 parent guidance pages with empty decision fields.
 - `docs/review/README.md`: review steps, the open clinical questions with today's placeholders, and 10 mismatches found (for example a girl's picture with a question about a male friend in ACT-SOCIAL_CHOICE-0001). Nothing was corrected and no approval status changed.

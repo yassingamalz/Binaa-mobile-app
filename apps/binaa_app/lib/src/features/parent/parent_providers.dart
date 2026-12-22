@@ -17,12 +17,12 @@ import 'parent_models.dart';
 import 'parent_repository.dart';
 
 /// The device copy of the last overviews. Encrypted storage with a real
-/// backend; memory otherwise. Emptied when the signed-in account changes
-/// (sign-out, FR-ID-10).
+/// backend; memory otherwise. Emptied at sign-out (settings/device_data.dart)
+/// and when the signed-in account changes (FR-ID-10).
 final parentCacheStoreProvider = Provider<ParentCacheStore>((ref) {
   final config = ref.watch(appConfigProvider);
   final ParentCacheStore store = config.authMode == BinaaAuthMode.supabase
-      ? const SecureParentCacheStore(FlutterSecureStorage())
+      ? SecureParentCacheStore(const FlutterSecureStorage())
       : MemoryParentCacheStore();
   ref.listen(sessionProvider.select((s) => s.account?.userId), (
     previous,

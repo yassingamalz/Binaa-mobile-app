@@ -23,6 +23,9 @@ enum PickerArea {
 
   /// الأخصائي / Specialist area (S01; portrait coming-soon page for now).
   specialist,
+
+  /// الإدارة / Admin: only "use the web dashboard" (BK-040, FR-ID-04).
+  admin,
 }
 
 /// One card of the picker: its picture, where the picture may be cut,
@@ -35,14 +38,28 @@ enum PickerArea {
 class PickerEntry {
   const PickerEntry({
     required this.area,
-    required this.picture,
+    required IllustrationSpec this.picture,
     required this.figures,
     required this.titleArea,
     this.pictureAlignment = Alignment.centerLeft,
-  });
+  }) : icon = null;
+
+  /// A card with a big [icon] on a plain tint instead of a picture.
+  const PickerEntry.icon({
+    required this.area,
+    required IconData this.icon,
+    required this.figures,
+    required this.titleArea,
+  }) : picture = null,
+       pictureAlignment = Alignment.centerLeft;
 
   final PickerArea area;
-  final IllustrationSpec picture;
+
+  /// Null for a card with an [icon].
+  final IllustrationSpec? picture;
+
+  /// Drawn in the first of [figures].
+  final IconData? icon;
 
   /// The characters and objects of the picture (the title stays off
   /// them; the layout tests check it).
@@ -60,7 +77,17 @@ class PickerEntry {
     PickerArea.skillBuilding => l10n.skillBuildingTitle,
     PickerArea.parent => l10n.pickerParent,
     PickerArea.specialist => l10n.pickerSpecialist,
+    PickerArea.admin => l10n.pickerAdmin,
   };
+
+  /// The card of a person who is admin besides other roles (BK-040). Not
+  /// in [all]: the demo build has no accounts, so no admin.
+  static const PickerEntry admin = PickerEntry.icon(
+    area: PickerArea.admin,
+    icon: Icons.computer_rounded,
+    figures: [Rect.fromLTRB(0.06, 0.12, 0.46, 0.88)],
+    titleArea: Rect.fromLTRB(0.5, 0.05, 0.97, 0.95),
+  );
 
   /// The cards of the picker, in order (D54, D57): two per page.
   static const List<PickerEntry> all = [
@@ -1226,7 +1253,8 @@ class PickerCard extends StatelessWidget {
     final innerRadius = outerRadius - frame;
     final innerWidth = width - 2 * frame;
     final innerHeight = height - 2 * frame;
-    final aspect = entry.picture.aspectRatio;
+    final picture = entry.picture;
+    final aspect = picture?.aspectRatio ?? innerWidth / innerHeight;
     // The picture covers the box (BoxFit.cover at [pictureAlignment]).
     final wide = aspect > innerWidth / innerHeight;
     final shownWidth = wide ? innerHeight * aspect : innerWidth;
@@ -1295,16 +1323,29 @@ class PickerCard extends StatelessWidget {
           child: Stack(
             children: [
               Positioned.fill(
-                child: BinaaIllustration(
-                  entry.picture,
-                  key: Key('pickerPicture_${entry.area.name}'),
-                  width: innerWidth,
-                  height: innerHeight,
-                  fit: BoxFit.cover,
-                  alignment: align,
-                  flipX: mirror,
-                ),
+                child: picture == null
+                    ? ColoredBox(color: tokens.surfaceTint)
+                    : BinaaIllustration(
+                        picture,
+                        key: Key('pickerPicture_${entry.area.name}'),
+                        width: innerWidth,
+                        height: innerHeight,
+                        fit: BoxFit.cover,
+                        alignment: align,
+                        flipX: mirror,
+                      ),
               ),
+              if (entry.icon case final icon?)
+                Positioned.fromRect(
+                  rect: figure(entry.figures.first),
+                  child: FittedBox(
+                    child: Icon(
+                      icon,
+                      key: Key('pickerIcon_${entry.area.name}'),
+                      color: tokens.primary,
+                    ),
+                  ),
+                ),
               // The characters and objects (invisible; layout tests).
               for (var i = 0; i < entry.figures.length; i++)
                 if (figure(entry.figures[i]) case final r when !r.isEmpty)

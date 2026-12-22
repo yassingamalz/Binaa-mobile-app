@@ -84,7 +84,8 @@ enum AppRoute {
   /// without consent opens A05.
   guardianChildren('A04-CHILD', '/children'),
 
-  /// A04 for an admin-only account: "use the web dashboard" (FR-ID-05).
+  /// A04 for an admin-only account: "use the web dashboard" (FR-ID-05);
+  /// with other roles too, opened from the Admin card of the picker.
   adminOnly('A04-ADMIN', '/dashboard-only'),
 
   /// A05 – Consent (BK-041). Query parameter [consentChildParameter]: one
@@ -270,27 +271,30 @@ final routerProvider = Provider<GoRouter>((ref) {
 /// Where a signed-in [account] starts (BK-040; FR-ID-04, FR-ID-05,
 /// docs/07 §3): admin only → the dashboard message; a guardian with
 /// children without consent → A05 (first sign-in); a specialist without
-/// another app role → S01; otherwise the picker A04.
+/// another role → S01; otherwise (several roles, admin included) the
+/// picker A04.
 String homeLocationFor(AuthAccount account) {
   if (account.isAdminOnly) return AppRoute.adminOnly.path;
   if (account.has(AdultRole.guardian) &&
       account.childrenWithoutConsent.isNotEmpty) {
     return AppRoute.consent.path;
   }
-  if (account.has(AdultRole.specialist) && !account.has(AdultRole.guardian)) {
+  if (account.has(AdultRole.specialist) && account.roles.length == 1) {
     return AppRoute.specialist.path;
   }
   return AppRoute.picker.path;
 }
 
 /// The picker cards of [account] (D22): Skill Building and Parent for a
-/// guardian, Specialist for a specialist.
+/// guardian, Specialist for a specialist, Admin (only "use the web
+/// dashboard") for an admin.
 List<PickerEntry> pickerEntriesFor(AuthAccount account) => [
-  for (final entry in PickerEntry.all)
+  for (final entry in [...PickerEntry.all, PickerEntry.admin])
     if (switch (entry.area) {
       PickerArea.skillBuilding ||
       PickerArea.parent => account.has(AdultRole.guardian),
       PickerArea.specialist => account.has(AdultRole.specialist),
+      PickerArea.admin => account.has(AdultRole.admin),
     })
       entry,
 ];
@@ -407,7 +411,9 @@ GoRouter createAppRouter({
       if (account.isAdminOnly) {
         return path == AppRoute.adminOnly.path ? null : AppRoute.adminOnly.path;
       }
-      if (path == AppRoute.adminOnly.path) return homeLocationFor(account);
+      if (path == AppRoute.adminOnly.path) {
+        return account.has(AdultRole.admin) ? null : homeLocationFor(account);
+      }
       final child = _childPath.firstMatch(path)?.group(1);
       final active = s.activeChild;
       if (child != null ||
@@ -493,15 +499,19 @@ GoRouter createAppRouter({
           path: AppRoute.adminOnly.path,
           pageBuilder: (context, state) => NoTransitionPage<void>(
             key: state.pageKey,
-            child: Consumer(
-              builder: (context, ref, _) => AdminOnlyScreen(
-                onSignOut: () => signOutWithPurge(
-                  context,
-                  ref,
-                  () => context.goNamed(AppRoute.welcome.id),
-                ),
-              ),
-            ),
+            child: current().account?.isAdminOnly ?? true
+                ? Consumer(
+                    builder: (context, ref, _) => AdminOnlyScreen(
+                      onSignOut: () => signOutWithPurge(
+                        context,
+                        ref,
+                        () => context.goNamed(AppRoute.welcome.id),
+                      ),
+                    ),
+                  )
+                : AdminOnlyScreen.fromPicker(
+                    onBack: () => context.goNamed(AppRoute.picker.id),
+                  ),
           ),
         ),
       if (accounts)
@@ -615,6 +625,8 @@ GoRouter createAppRouter({
                 AppRoute.specialist.id,
               ),
               PickerArea.parent => context.goNamed(AppRoute.parentHome.id),
+              // Only an explanation: administration is in the dashboard.
+              PickerArea.admin => context.goNamed(AppRoute.adminOnly.id),
               PickerArea.specialist => context.goNamed(
                 AppRoute.pickerComingSoon.id,
                 queryParameters: {pickerAreaParameter: area.name},

@@ -323,6 +323,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickerSpecialist => 'Specialist';
 
   @override
+  String get pickerAdmin => 'Admin';
+
+  @override
   String get languageToggleShort => 'ع';
 
   @override
@@ -1310,6 +1313,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Admin accounts work in the web dashboard. This app is for parents and specialists.';
 
   @override
+  String get adminAreaBody =>
+      'Administration is done in the web dashboard, not in this app. Go back to choose another of your roles.';
+
+  @override
   String get signOutAction => 'Sign out';
 
   @override
@@ -1533,6 +1540,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String signOutUnsentWarning(int count) {
     return 'Some results have not been sent yet ($count). If you sign out now, they will be removed from this device.';
   }
+
+  @override
+  String signOutSendWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count results have not been sent. Try again when the internet is available.',
+      one: '1 result has not been sent. Try again when the internet is available.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get signOutSendNotPossible =>
+      'Sending is not possible now: this version of the app is not connected to the center.';
 
   @override
   String get pinResetAction => 'Set a new PIN';

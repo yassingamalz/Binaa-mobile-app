@@ -930,7 +930,11 @@ void main() {
   }
 
   test('the cards follow D54 / D57 and leave room for more modules (D10)', () {
-    expect(PickerEntry.all.map((e) => e.area), PickerArea.values);
+    // Admin only for accounts with that role (BK-040), never in the demo.
+    expect(
+      [...PickerEntry.all, PickerEntry.admin].map((e) => e.area),
+      PickerArea.values,
+    );
     // Two cards per page: page 1 Skill Building and Parent, page 2
     // Specialist (and a free slot for a later module).
     expect(
@@ -943,7 +947,7 @@ void main() {
         [PickerArea.specialist],
       ],
     );
-    for (final e in PickerEntry.all) {
+    for (final e in [...PickerEntry.all, PickerEntry.admin]) {
       for (final f in [...e.figures, e.titleArea]) {
         expect(
           f.left >= 0 && f.top >= 0 && f.right <= 1 && f.bottom <= 1,
