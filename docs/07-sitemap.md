@@ -22,7 +22,7 @@ Binaa – بناء  (one Flutter app, D10; Arabic RTL default + English LTR)
 Web dashboard  (separate Flutter Web app, D2; web and tablet landscape)
 ├── Specialist  W01–W07   home, children, child profile, plan, library, assign, progress
 ├── Admin       W08–W10   users and invitations, children and guardians, content review
-├── Shared      W11       account settings
+├── Shared      W11–W12   account settings, contact with families
 └── [Future] Center manager, reception, finance, reports workflow, content builder (D20, D28)
 ```
 
@@ -112,9 +112,9 @@ All parent routes: role G; portrait on phone, both on tablet (D8); entered from 
 | P03 | Progress / التقدم | P01 → back | MVP | **[Assumption – pending D26]** option C: activity done / not done shown automatically after sync; per-skill progress and goals only after the specialist releases them. Plain words, no scores to compare |
 | P04 | Recommendations and notes / التوصيات والملاحظات | P01, A08 → back | MVP | Only notes the specialist marks releasable (**[Assumption – pending D26]**) |
 | P05 | Child settings / إعدادات الطفل | P01, child rail Settings via A07 → back | MVP | Child-mode access, sound, animation, low-stimulation, numerals (D16); specialist accommodations read-only [Suggestion] |
-| P06 | Contact with the center / التواصل مع المركز | P01 → back | Later | Coming-soon page until the communication module BK-030 is built (user, 2026-12-22) |
+| P06 | Contact with the center / التواصل مع المركز | P01 → its four pages | D81 (BK-030) | Hub with four tiles and what is new. Pages: announcements, messages (with the child's specialists; says it is not for emergencies and who reads), appointments (confirm or ask for another time), documents and forms (a form is filled in once). Not reachable from child mode |
 | P07 | Ideas to play together / أفكار للعب معًا | P01 → back | MVP | Off-screen ideas and general tips for all worlds (BK-128) |
-| – | Messages, appointments, invoices, reports | – | Later | BK-030 (communication), D20 (operations), reports after pilot |
+| – | Invoices, reports | – | Later | D20 (operations), reports after pilot |
 
 ### 2.4 Binaa app – specialist tablet tools
 
@@ -142,7 +142,8 @@ Orientation: web and tablet landscape. [Suggestion] MFA for specialist and admin
 | W09 | Admin – children and guardians / الأطفال وأولياء الأمور | Ad | Admin menu | MVP | Create child records, link guardians, assign specialist (reception deferred, D20) |
 | W10 | Admin – content review / مراجعة المحتوى | Ad (Sp reviewers) | Admin menu | MVP | **[Assumption – pending D28]** option A: content is authored as JSON in `content/`, validated in CI; this screen shows review status and publishes approved versions. No builder UI |
 | W11 | Account settings / إعدادات الحساب | Sp, Ad | User menu | MVP | Language, MFA |
-| – | Appointments, finance, reception, staff ops, reports workflow, assessment templates, content builder | – | – | Later | D20, D19, D28; see 20-prd-review 4.6 |
+| W12 | Contact with families / التواصل مع العائلات | Sp, Ad | Menu (with unread count) | D81 (BK-030) | Tabs: messages, announcements, appointments, documents, forms. Specialists: families of their assigned children; admins: all families, and conversations and answers only after giving a purpose (D41) |
+| – | Finance, reception, staff ops, reports workflow, assessment templates, content builder | – | – | Later | D20, D19, D28; see 20-prd-review 4.6 |
 
 ### 2.6 Skills worlds → domains (reference BK-032_03 / _05)
 
@@ -286,11 +287,11 @@ flowchart TD
     P02 -->|start child mode| C01["C01 Child home"]
     P03 --- V1["Done or not done: automatic after sync"]
     P03 --- V2["Per-skill progress: after specialist release, pending D26"]
-    P01 -.-> MSG["Messages - future communication module"]
-    P01 -.-> OPS["Appointments and invoices - after pilot, D20"]
+    P01 --> P06["P06 Contact with the center"]
+    P01 -.-> OPS["Invoices - after pilot, D20"]
     classDef future fill:#eeeeee,stroke:#9e9e9e,color:#757575,stroke-dasharray: 5 5
     classDef assumption fill:#fff4e5,stroke:#e08a00
-    class MSG,OPS,A08 future
+    class OPS,A08 future
     class V2 assumption
 ```
 

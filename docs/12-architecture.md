@@ -197,7 +197,7 @@ binaa/
 │   │           │   ├── skill_building/    # child mode C01–C09 (module, D9)
 │   │           │   ├── parent/            # P01–P05
 │   │           │   ├── specialist_tools/  # S01–S02
-│   │           │   └── communication/     # future module (BK-030)
+│   │           │   └── communication/     # P06 contact with the center (BK-030)
 │   │           └── common/        # app-only widgets
 │   └── dashboard/                 # Flutter Web (D2)
 │       └── lib/src/features/{specialist, admin, account}/
@@ -291,7 +291,7 @@ A **module** is a folder under `features/` with its own routes, providers and sc
 | `parent` | guardian | portrait on phone, both on tablet | `data` |
 | `specialist_tools` | specialist | landscape | `data`, `skill_building` (via routes) |
 | `settings` | guardian, specialist | free | `data` |
-| `communication` | future (BK-030) | – | – |
+| `communication` | guardian (P06) | portrait on phone, both on tablet | `data` (RPC transport, `StorageLinks`), `core_models` (`communication.dart`, shared with the dashboard page W12), `parent` (selected child, encrypted copy) |
 
 A module can be switched off per build with a feature flag (§11) so unfinished modules never ship [Suggestion].
 

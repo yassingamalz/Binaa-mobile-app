@@ -1089,6 +1089,22 @@ revoke update, delete, truncate on public.audit_log from authenticated, anon;
 
 ---
 
+### 11.9 Communication (BK-030, D81)
+
+Migrations `20261222220000_communication.sql` and `20261222220001_communication_notify_retention.sql`; tests `backend/supabase/tests/sql/99_communication.sql`. All tables carry `center_id`. Texts in two languages are `jsonb` `{ar?, en?}` with at least one language.
+
+| Table | Content |
+| --- | --- |
+| `comm_announcements`, `comm_announcement_children`, `comm_announcement_reads` | Title, text, status (`draft`, `published`, `withdrawn`), audience (`all`, `children`); who read it |
+| `comm_messages`, `comm_message_reads` | One conversation per child: sender, text (up to 2000 characters), time; last read time per person |
+| `comm_appointments` | Time, length, place, purpose, note, status (`proposed`, `confirmed`, `change_requested`, `cancelled`), fixed reason and note of the family, `row_version` |
+| `comm_documents`, `comm_document_reads` | Title, path, type and size of a shared file; `uploading`, `shared`, `withdrawn`. The original file name is not stored |
+| `comm_forms`, `comm_form_answers` | Questions (`yes_no`, `one_choice`, `short_text`) and one answer per child |
+
+Every write goes through a security-definer function (`guardian_comm_*`, `staff_comm_*`). Whatever is bound to a child needs an active child and an active consent. Admins read conversations and answers only through functions that ask for a purpose and write `clinical.read` (D32, D41).
+
+---
+
 ## 12. Row Level Security
 
 ### 12.1 Helper functions
@@ -1191,6 +1207,7 @@ Accepted risk [Suggestion]: a guardian with technical skill could send made-up `
 | `reward_definitions` | R | R | R | R |
 | `child_reward_unlocks`, `child_progress` | R center | R own | R own | fn |
 | `audit_log` | R center (viewer Later, FR-AD-06) | – | – | – |
+| `comm_*` (11.9) | fn; messages and form answers **fn audit (D32)** | fn, own children and own items | fn, own children; published or shared items only | – |
 | `deletion_requests`, `export_requests` | R U center | R own | R I own | – |
 
 Notes:
@@ -1402,6 +1419,8 @@ Supabase Storage access is controlled by RLS policies on `storage.objects`; sign
 | `exports` | Private | Data exports on request | `<center_id>/<child_id>/<export_id>.zip` | Signed URL for the requester; auto-delete after expiry | Service role |
 | `clinical-documents` (Later) | Private | Attachments to assessment records | `<center_id>/<child_id>/<uuid>.<ext>` | Assigned specialists; admin only via audited signed-URL function (D32) | Assigned specialists |
 
+| `family-documents` (BK-030) | Private, 10 MB, PDF / JPEG / PNG | Files shared with families | `<center_id>/<document_id>/file.<ext>` | Whoever may read the document's row; signed URL of 60 seconds | The staff member who announced the document, for that path only |
+
 There is **no bucket for child photos, voice or video** (NFR-PRIV-02). Paths contain UUIDs and hashes, never names (NFR-SEC-12). [Suggestion] `content-media` is private instead of public so the library is not open to the internet; the app caches files after download, so the cost is small. Example storage policy:
 
 ```sql
@@ -1443,7 +1462,8 @@ create policy members_read_content_media on storage.objects
 | Precise or coarse location, IP address in app tables | Not needed. Platform logs may hold IPs under the provider's retention [Unverified – D7] |
 | Advertising ID, hardware IDs (IMEI, serial), contacts | No analytics or ads SDKs (NFR-PRIV-05). Devices are identified by a random UUID created by the app |
 | Guardian phone number, address, ID, relationship type | Email (in Supabase Auth) and display name only |
-| Staff-to-child messages | Communication module is Later (FR-PA-11) |
+| Staff-to-child messages | Messages are between staff and guardians only (BK-030); child mode has no communication |
+| Original names of shared files | They may hold a person's name (BK-030) |
 | Analytics or behaviour profiling for marketing | Not done |
 | Clinical content in the audit log | Audit stores IDs, actions and field names only |
 | Third-party copies | No data sent to third parties from child mode; AI services Later only with an approved process (NFR-PRIV-12) |
@@ -1480,6 +1500,7 @@ All periods **[Assumption – pending D7]**. The model stores periods as paramet
 | Audit log | Fixed period TBD (NFR-SEC-09) | Scheduled job; child-related rows pseudonymised on child deletion |
 | Invitations | Email cleared at use or expiry [Suggestion] | Trigger / job |
 | Devices | Rows of revoked devices removed after a short period [Suggestion] | Job |
+| Messages, announcements, appointments, documents, forms (BK-030) | 730 days (`communicationDays`) | Same job; rows only, the files behind removed document rows need the storage cleanup job |
 | Export files | Deleted after a short expiry (e.g. 7 days) [Suggestion] | Storage cleanup job |
 | Backups | Rolled over by the provider's backup retention [Unverified] | Plan setting; deletion completes when the last backup holding the data expires (NFR-PRIV-07) |
 
@@ -1514,6 +1535,7 @@ All periods **[Assumption – pending D7]**. The model stores periods as paramet
 | `release.created`, `release.revoked` | Trigger | D26 |
 | `content.status_changed`, `content.published` | `review_activity`, publish import | Content approval |
 | `data.exported`, `deletion.requested`, `deletion.approved`, `deletion.executed` | Functions | NFR-PRIV-07 |
+| `comm.announcement_saved` / `_published` / `_withdrawn`, `comm.message_sent`, `comm.appointment_proposed` / `_confirmed` / `_change_requested` / `_cancelled`, `comm.document_shared` / `_withdrawn`, `comm.form_saved` / `_published` / `_withdrawn` / `_answered` | `guardian_comm_*`, `staff_comm_*` | Contact with families (BK-030), without content |
 | `ingest.rejected` (count per batch, no payload) | `ingest_events` | Sync health; NFR-REL-05 |
 
 Admins read the log for their center (viewer Later, FR-AD-06). Details never contain clinical text, only IDs and field names (NFR-PRIV-04).
