@@ -102,9 +102,7 @@ void main() {
   setUpAll(loadTestFonts);
 
   group(_bk, () {
-    testWidgets('instruction text in Arabic; no voice file yet', (
-      tester,
-    ) async {
+    testWidgets('instruction text and voice in Arabic', (tester) async {
       setDevice(tester, _device('iphone'), Orientation.landscape);
       final h = await pumpPlayer(
         tester,
@@ -114,11 +112,9 @@ void main() {
       expect(find.text('ابحث عن الأزواج المتطابقة'), findsOneWidget);
       expect(find.byType(MemoryCardsPlayArea), findsOneWidget);
       expect(find.byType(MemoryCardBack), findsNWidgets(8));
-      expect(
-        h.voice.played.where((p) => p.startsWith('assets/content/')),
-        isEmpty,
-        reason: 'voices postponed: the instruction has no audio',
-      );
+      expect(h.voice.played.where((p) => p.startsWith('assets/content/')), [
+        'assets/content/ar/audio/instr/instr_memory.mp3',
+      ], reason: 'BK-119: spoken once at the start');
     });
 
     testWidgets('girl reads the feminine form', (tester) async {
@@ -138,9 +134,7 @@ void main() {
       expect(find.text('Find the matching pairs'), findsOneWidget);
     });
 
-    testWidgets('hint replay with no audio plays nothing and does not fail', (
-      tester,
-    ) async {
+    testWidgets('the hint repeats the spoken instruction', (tester) async {
       setDevice(tester, _device('iphone'), Orientation.landscape);
       final h = await pumpPlayer(
         tester,
@@ -152,7 +146,8 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(
         h.voice.played.where((p) => p.startsWith('assets/content/')),
-        isEmpty,
+        // At the start and again with the hint (BK-119).
+        List.filled(2, 'assets/content/en/audio/instr/instr_memory.mp3'),
       );
     });
 

@@ -134,14 +134,13 @@ void main() {
       const Locale('ar'),
       startScreen: BinaaStartScreen.skillsWorld,
     );
-    // Feelings waits for its recordings (U01).
-    const firstRow = ['thinking', 'shapesColours'];
+    // Feelings is back with its recordings (U01, BK-119).
+    const firstRow = ['thinking', 'shapesColours', 'feelings'];
     const secondRow = [
       'focus',
       'sounds',
       'speech',
       'movement',
-      'feelings',
       'learning',
       'independence',
     ];

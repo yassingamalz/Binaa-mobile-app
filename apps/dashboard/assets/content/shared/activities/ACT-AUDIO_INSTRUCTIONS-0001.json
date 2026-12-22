@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-AUDIO_INSTRUCTIONS-0001",
-  "version": 3,
+  "version": 4,
   "engineId": "ENG.AUDIO_INSTRUCTIONS",
   "locales": [
     "ar",
@@ -18,10 +18,13 @@
   "difficulty": "D1",
   "instructions": {
     "ar": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_audio_instructions.mp3",
+      "audioGirl": "ar/audio/instr/instr_audio_instructions_girl.mp3"
     },
     "en": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_audio_instructions.mp3"
     }
   },
   "promptAudio": {

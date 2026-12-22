@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-EMOTION_FACE-0001",
-  "version": 2,
+  "version": 3,
   "engineId": "ENG.EMOTION_FACES",
   "locales": [
     "ar",
@@ -18,10 +18,13 @@
   "difficulty": "D1",
   "instructions": {
     "ar": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_emotion_face.mp3",
+      "audioGirl": "ar/audio/instr/instr_emotion_face_girl.mp3"
     },
     "en": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_emotion_face.mp3"
     }
   },
   "promptAudio": {

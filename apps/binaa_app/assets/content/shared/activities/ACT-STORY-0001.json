@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-STORY-0001",
-  "version": 2,
+  "version": 3,
   "engineId": "ENG.STORY",
   "locales": [
     "ar",
@@ -19,10 +19,13 @@
   "difficulty": "D1",
   "instructions": {
     "ar": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_story.mp3",
+      "audioGirl": "ar/audio/instr/instr_story_girl.mp3"
     },
     "en": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_story.mp3"
     }
   },
   "questionCount": 2,

@@ -141,10 +141,15 @@ void main() {
         bundledContentFilesProvider.overrideWith((ref) async => _allDeclared()),
       ],
     );
-    final word = h.voice.played.single;
+    final instruction =
+        '${contentAssetRoot}ar/audio/instr/instr_emotion_face_girl.mp3';
+    expect(h.voice.played, hasLength(2));
+    expect(h.voice.played.first, instruction);
+    final word = h.voice.played.last;
     expect(word, startsWith('${contentAssetRoot}ar/audio/words/emotion_'));
     await tester.tap(find.byKey(const Key('promptReplay')));
-    expect(h.voice.played, [word, word]);
+    // The speaker repeats the instruction and the word.
+    expect(h.voice.played, [instruction, word, instruction, word]);
 
     // The next question says its own word.
     await tester.tap(answerCard(currentAnswer(tester).right));
@@ -164,7 +169,7 @@ void main() {
         bundledContentFilesProvider.overrideWith((ref) async => const {}),
       ],
     );
-    expect(h.voice.played, isEmpty);
+    expect(h.voice.played.where((p) => p.contains('/words/')), isEmpty);
   });
 
   testWidgets('a colour question shows the colour', (tester) async {

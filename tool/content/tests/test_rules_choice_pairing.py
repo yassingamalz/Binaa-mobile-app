@@ -167,7 +167,7 @@ class DemoContent(Fixture):
         self.assertTrue(has(report, "error", "ACT-CAUSE_EFFECT-0001.json", "review.status", "gap engine"))
         # Its draft voices (BK-119) are refused too, one error per clip (D18).
         voices = [f for f in report.errors if "uses TTS audio" in str(f)]
-        self.assertEqual(len(voices), 8)
+        self.assertEqual(len(voices), 11)  # 8 question words, 3 instructions
         self.assertEqual(self.own_errors(report), 1 + len(voices))
 
 

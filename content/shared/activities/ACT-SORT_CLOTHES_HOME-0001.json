@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-SORT_CLOTHES_HOME-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.CATEGORY_SORT",
   "locales": [
     "ar",
@@ -18,10 +18,13 @@
   "difficulty": "D1",
   "instructions": {
     "ar": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_sort_basket.mp3",
+      "audioGirl": "ar/audio/instr/instr_sort_basket_girl.mp3"
     },
     "en": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_sort_basket.mp3"
     }
   },
   "questionCount": 6,

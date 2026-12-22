@@ -164,9 +164,7 @@ void main() {
       expect({for (final t in trials) t.character}, {'boy', 'girl'});
     });
 
-    testWidgets('instruction and word in Arabic; no voice file yet', (
-      tester,
-    ) async {
+    testWidgets('instruction and word in Arabic, both spoken', (tester) async {
       setDevice(tester, _device('iphone'), Orientation.landscape);
       final h = await pumpPlayer(
         tester,
@@ -177,11 +175,10 @@ void main() {
       expect(find.byType(EmotionFacesPlayArea), findsOneWidget);
       expect(find.byType(AnswerCard), findsNWidgets(3));
       expect(_key('emotionWord'), findsOneWidget);
-      expect(
-        h.voice.played.where((p) => p.startsWith('assets/content/')),
-        isEmpty,
-        reason: 'voices postponed: the instruction has no audio',
-      );
+      expect(h.voice.played.where((p) => p.startsWith('assets/content/')), [
+        'assets/content/ar/audio/instr/instr_emotion_face.mp3',
+        startsWith('assets/content/ar/audio/words/emotion_'),
+      ], reason: 'BK-119: the instruction, then the word of the question');
     });
 
     testWidgets('a girl child reads the feminine instruction', (tester) async {

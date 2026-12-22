@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-OBJECT_FUNCTION-0001",
-  "version": 3,
+  "version": 4,
   "engineId": "ENG.OBJECT_FUNCTION",
   "locales": [
     "ar",
@@ -18,10 +18,13 @@
   "difficulty": "D1",
   "instructions": {
     "ar": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_object_function.mp3",
+      "audioGirl": "ar/audio/instr/instr_object_function_girl.mp3"
     },
     "en": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_object_function.mp3"
     }
   },
   "promptAudio": {
