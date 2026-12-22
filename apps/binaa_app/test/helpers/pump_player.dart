@@ -68,7 +68,6 @@ Future<PlayerHarness> pumpPlayer(
   ContentReader? reader,
   String? assignmentId,
   bool lastOfToday = false,
-  Future<bool> Function(BuildContext context)? confirmLeave,
   List<Override> overrides = const [],
 }) async {
   final sink = MemoryResultSink();
@@ -100,7 +99,6 @@ Future<PlayerHarness> pumpPlayer(
           random: Random(seed),
           assignmentId: assignmentId,
           lastOfToday: lastOfToday,
-          confirmLeave: confirmLeave,
           onExit: () => exits.add(activityId),
           onNewActivity: () => newActivities.add(activityId),
         ),

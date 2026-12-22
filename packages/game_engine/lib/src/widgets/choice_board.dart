@@ -118,6 +118,7 @@ class ChoiceBoardTrial extends Trial {
     this.stimulus = const [],
     this.promptKey,
     this.promptAddressee,
+    this.promptColor,
     this.errorTypes = const {},
     this.errorDetails = const {},
     required this.defaultErrorType,
@@ -146,6 +147,10 @@ class ChoiceBoardTrial extends Trial {
   /// Addressee of [promptKey] when it is not the child (e.g. a story
   /// character); the child's when null.
   final Addressee? promptAddressee;
+
+  /// Content colour name shown as a patch beside the question (U01, "find
+  /// this colour"); null = no patch.
+  final String? promptColor;
 
   /// Error code per wrong card; [defaultErrorType] otherwise.
   final Map<String, String> errorTypes;
@@ -312,6 +317,10 @@ class ChoiceBoard extends StatelessWidget {
                   ),
                   height: chip,
                   maxWidth: area.width,
+                  swatch: trial.promptColor == null
+                      ? null
+                      : BinaaPlayPalette.of(BinaaTokens.of(context))
+                            .itemColor(trial.promptColor!),
                 ),
                 SizedBox(height: gap),
               ],
@@ -797,11 +806,16 @@ class PromptChip extends StatelessWidget {
     required this.text,
     required this.height,
     required this.maxWidth,
+    this.swatch,
   });
 
   final String text;
   final double height;
   final double maxWidth;
+
+  /// Colour shown as a round patch before [text] (U01: a colour question
+  /// for children who do not read); null = text only.
+  final Color? swatch;
 
   @override
   Widget build(BuildContext context) {
@@ -835,7 +849,27 @@ class PromptChip extends StatelessWidget {
       ),
       child: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text(text, maxLines: 1, style: style),
+        child: swatch == null
+            ? Text(text, maxLines: 1, style: style)
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    key: const Key('promptSwatch'),
+                    width: height * 0.72,
+                    height: height * 0.72,
+                    decoration: BoxDecoration(
+                      color: swatch,
+                      shape: BoxShape.circle,
+                      border: outline == null
+                          ? null
+                          : Border.all(color: outline, width: 2),
+                    ),
+                  ),
+                  SizedBox(width: height * 0.24),
+                  Text(text, maxLines: 1, style: style),
+                ],
+              ),
       ),
     );
   }
@@ -852,6 +886,15 @@ abstract class ChoiceBoardPreset extends EnginePreset<ChoiceBoardTrial> {
 
   @override
   String answerOf(ChoiceBoardTrial trial) => trial.answerOptionId;
+
+  /// The question, then the answers that are only words, in card order.
+  @override
+  List<PromptWord> promptWords(ChoiceBoardTrial trial) => [
+    if (trial.promptKey case final key?)
+      PromptWord(key, addressee: trial.promptAddressee),
+    for (final o in trial.options)
+      if (o.face case final TextFace face) PromptWord(face.textKey),
+  ];
 
   @override
   Widget buildPlayArea(BuildContext context, PlayAreaProps props) =>

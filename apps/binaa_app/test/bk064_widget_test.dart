@@ -24,7 +24,6 @@ import 'bk064_helpers.dart';
 import 'helpers/devices.dart';
 import 'helpers/layout_checks.dart';
 import 'helpers/pump_app.dart';
-import 'helpers/pump_identity.dart';
 import 'helpers/test_fonts.dart';
 
 TestDevice _device(String id) => testDevices.firstWhere((d) => d.id == id);
@@ -157,12 +156,14 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('playerLeave')));
     await settle(tester);
-    // Leaving mid-game goes through the adult gate (FR-CM-09, BK-065).
-    expect(find.byKey(const Key('adultGateDialog')), findsOneWidget);
-    await typeDigits(tester, gateAnswer(tester));
-    await settle(tester);
+    // No adult gate: the child stays in child mode (FR-CM-09, U05).
+    expect(find.byKey(const Key('adultGateDialog')), findsNothing);
     expect(find.byKey(const Key('worldActivitiesScreen')), findsOneWidget);
     expect(appRouter(tester).state.pathParameters['world'], 'shapesColours');
+    // Out of child mode still needs an adult.
+    await tester.binding.handlePopRoute();
+    await settle(tester);
+    expect(find.byKey(const Key('adultGateDialog')), findsOneWidget);
   });
 
   testWidgets('the back button and Skills in the rail return to C02', (

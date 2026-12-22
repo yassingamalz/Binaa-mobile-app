@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-AUDIO_INSTRUCTIONS-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.AUDIO_INSTRUCTIONS",
   "locales": [
     "ar",
@@ -22,6 +22,33 @@
     },
     "en": {
       "text": "instruction"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "cmd_cup": {
+        "audio": "ar/audio/words/cmd_cup.mp3",
+        "audioGirl": "ar/audio/words/cmd_cup_girl.mp3"
+      },
+      "cmd_car": {
+        "audio": "ar/audio/words/cmd_car.mp3",
+        "audioGirl": "ar/audio/words/cmd_car_girl.mp3"
+      },
+      "cmd_cat": {
+        "audio": "ar/audio/words/cmd_cat.mp3",
+        "audioGirl": "ar/audio/words/cmd_cat_girl.mp3"
+      }
+    },
+    "en": {
+      "cmd_cup": {
+        "audio": "en/audio/words/cmd_cup.mp3"
+      },
+      "cmd_car": {
+        "audio": "en/audio/words/cmd_car.mp3"
+      },
+      "cmd_cat": {
+        "audio": "en/audio/words/cmd_cat.mp3"
+      }
     }
   },
   "questionCount": 3,

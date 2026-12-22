@@ -144,6 +144,13 @@ abstract final class BinaaIllustrations {
     aspectRatio: 1,
     contentBounds: Rect.fromLTRB(0.242, 0.013, 0.847, 0.986),
   );
+  static const boyListen = IllustrationSpec(
+    requestId: 'AR-037',
+    directory: _characters,
+    fileName: 'boy_listen.png',
+    aspectRatio: 1,
+    contentBounds: Rect.fromLTRB(0.310, 0.013, 0.690, 0.986),
+  );
   static const boyWave = IllustrationSpec(
     requestId: 'AR-004',
     directory: _characters,
@@ -181,6 +188,13 @@ abstract final class BinaaIllustrations {
     fileName: 'girl_point.png',
     aspectRatio: 1,
     contentBounds: Rect.fromLTRB(0.195, 0.013, 0.804, 0.985),
+  );
+  static const girlListen = IllustrationSpec(
+    requestId: 'AR-037',
+    directory: _characters,
+    fileName: 'girl_listen.png',
+    aspectRatio: 1,
+    contentBounds: Rect.fromLTRB(0.242, 0.013, 0.757, 0.986),
   );
   static const girlAvatar = IllustrationSpec(
     requestId: 'AR-018',

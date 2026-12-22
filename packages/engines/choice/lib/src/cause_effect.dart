@@ -89,6 +89,12 @@ class CauseEffectPreset extends ChoiceBoardPreset {
   }
 
   @override
+  Set<PromptWord> allPromptWords(ActivityConfig config, ContentSet content) => {
+    for (final pair in params(config).pairs)
+      if (pair.promptKey case final key?) PromptWord(key),
+  };
+
+  @override
   List<ChoiceBoardTrial> planTrials(
     ActivityConfig config,
     ContentSet content,

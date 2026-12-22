@@ -67,6 +67,17 @@ void main() {
       expect(again.rewards.containsAll(p.rewards), isTrue);
     });
 
+    test('the next reward and the way to it (U19)', () {
+      const none = ChildProgress();
+      expect(none.nextReward, ChildReward.values.first);
+      expect(none.towardsNextReward, 0);
+      expect(const ChildProgress(stars: 45).nextReward, ChildReward.values[1]);
+      expect(const ChildProgress(stars: 45).towardsNextReward, 0.5);
+      const all = ChildProgress(stars: 400);
+      expect(all.nextReward, isNull);
+      expect(all.towardsNextReward, 1);
+    });
+
     test('progress survives a JSON round trip', () {
       final p = demoChildProgress.withCompletion('AUD');
       expect(ChildProgress.fromJson(p.toJson()).stars, p.stars);
@@ -181,6 +192,20 @@ void main() {
           reason: r.name,
         );
       }
+      // Two rows of three; only the next reward has the filling bar (U19).
+      Rect tile(int i) =>
+          tester.getRect(_key('reward_${ChildReward.values[i].name}'));
+      expect(tile(2).top, tile(0).top);
+      expect(tile(3).top, greaterThan(tile(0).bottom));
+      expect(tile(5).top, tile(3).top);
+      expect(_key('nextRewardBar'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: _key('reward_${demoChildProgress.nextReward!.name}'),
+          matching: _key('nextRewardFrame'),
+        ),
+        findsOneWidget,
+      );
       expect(find.textContaining('شراء'), findsNothing);
       await tester.tap(_key('avatarCharacter_girl'));
       await loadChild(tester);
@@ -208,32 +233,33 @@ void main() {
       expect(_key('centerSessionBar'), findsNothing);
     });
 
-    testWidgets('leaving goes through the gate: refused keeps the game', (
-      tester,
-    ) async {
+    testWidgets('leaving is one tap: earlier questions are kept, the game '
+        'ends early (U05)', (tester) async {
       setDevice(tester, _device('iphone'), Orientation.landscape);
-      var answer = false;
-      var asked = 0;
-      final h = await pumpPlayer(
-        tester,
-        const Locale('ar'),
-        confirmLeave: (_) async {
-          asked++;
-          return answer;
-        },
-      );
+      final h = await pumpPlayer(tester, const Locale('ar'));
+      await tester.tap(answerCard(currentOptions(tester).odd));
+      await waitFeedback(tester);
       await tester.tap(_key('playerPause'));
       await tester.pump();
+      for (final (key, icon) in [
+        ('playerContinue', Icons.play_arrow_rounded),
+        ('playerLeave', Icons.home_rounded),
+      ]) {
+        expect(
+          find.descendant(of: _key(key), matching: find.byIcon(icon)),
+          findsOneWidget,
+        );
+      }
       await tester.tap(_key('playerLeave'));
       await tester.pump();
-      expect(asked, 1);
-      expect(h.exits, isEmpty);
-      expect(_key('playerPausePanel'), findsOneWidget);
-      answer = true;
-      await tester.tap(_key('playerLeave'));
-      await tester.pump();
-      expect(asked, 2);
       expect(h.exits, hasLength(1));
+      expect(
+        h.sink.events.where((e) => e.eventType == ResultEventType.trialResult),
+        hasLength(1),
+      );
+      final end = h.sink.events.last;
+      expect(end.eventType, ResultEventType.activityEnded);
+      expect(end.payload['completed'], isFalse);
     });
 
     testWidgets('last of today: the day-completed end without a new '

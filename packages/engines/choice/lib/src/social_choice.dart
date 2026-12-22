@@ -136,6 +136,15 @@ class SocialChoicePreset extends ChoiceBoardPreset {
     }
   }
 
+  /// The questions and the answers: the answer cards are words too.
+  @override
+  Set<PromptWord> allPromptWords(ActivityConfig config, ContentSet content) => {
+    for (final s in params(config)) ...{
+      PromptWord(s.promptKey),
+      for (final o in s.options) PromptWord(o.textKey),
+    },
+  };
+
   @override
   List<ChoiceBoardTrial> planTrials(
     ActivityConfig config,

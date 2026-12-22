@@ -477,6 +477,7 @@ ENGINES: dict[str, Engine] = {
         frozenset({"SOC.EMR"}),
         _emotion_faces,
         derived_text_keys=_emotion_word_keys,
+        speaks_texts=True,
     ),
 }
 
@@ -850,6 +851,7 @@ class Validator:
             for p, key in used:
                 if key not in merged:
                     rep.error(r, p, f'text key "{key}" missing in {at[0]}')
+            self.check_prompt_audio(r, a, loc, engine, merged)
             if st and set_id in self.valid_sets:
                 for i, item in enumerate(self.sets[set_id][1]["items"]):
                     if item["label"] not in merged:
@@ -857,6 +859,29 @@ class Validator:
                             self.sets[set_id][0], f"items[{i}].label",
                             f'text key "{item["label"]}" missing in {st[0]}',
                         )
+
+    def check_prompt_audio(self, r: str, a: dict, loc: str, engine: Engine | None, texts: dict) -> None:
+        """U01: the words a question depends on are recorded. A missing
+        recording is a warning: the app then offers the activity only in a
+        session with an adult (LoadedActivity.needsReader)."""
+        rep = self.report
+        clips = (a.get("promptAudio") or {}).get(loc) or {}
+        spoken: dict[str, str] = {}
+        if engine is not None and engine.speaks_texts and engine.derived_text_keys is not None:
+            for p, key in engine.derived_text_keys(a["engineParams"]):
+                spoken.setdefault(key, p)
+        for key, p in spoken.items():
+            clip = clips.get(key)
+            if clip is None:
+                rep.warning(r, p, f'no {loc} recording declared for "{key}": not offered to a child playing alone')
+            elif isinstance(texts.get(key), dict) and not clip.get("audioGirl"):
+                rep.warning(r, f"promptAudio.{loc}.{key}", "the text has a girl's form: audioGirl is missing")
+        for key, clip in clips.items():
+            if key not in spoken:
+                rep.error(r, f"promptAudio.{loc}.{key}", "not a text the questions of this activity use")
+            for field in ("audio", "audioGirl"):
+                if clip.get(field):
+                    self.check_file_ref(r, f"promptAudio.{loc}.{key}.{field}", clip[field], loc, required=False)
 
     # -- files ------------------------------------------------------------------
 
@@ -1120,7 +1145,7 @@ def activity_assets(a: dict, content_set: dict | None) -> list[str]:
     """The asset files one activity uses, relative to content/, sorted: the
     pictures and item audio (declared locales) of the content-set items it
     selects (contentRef.itemTags, plus items named in engineParams) and the
-    instruction audio of each declared locale. Same selection for the bundle
+    instruction and question audio of each declared locale. Same selection for the bundle
     of tool/content/publish.py (BUNDLE_FORMAT.md) and the budget check."""
     locales = [l for l in a.get("locales") or [] if isinstance(l, str)]
     files: set[str] = set()
@@ -1150,6 +1175,8 @@ def activity_assets(a: dict, content_set: dict | None) -> list[str]:
             v = ins.get(key)
             if isinstance(v, str) and manifest_mod.is_asset(v):
                 files.add(v)
+        for clip in ((a.get("promptAudio") or {}).get(loc) or {}).values():
+            files.update(clip[k] for k in ("audio", "audioGirl") if clip.get(k))
     return sorted(files)
 
 

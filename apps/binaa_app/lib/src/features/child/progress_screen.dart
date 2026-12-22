@@ -13,9 +13,10 @@ import 'child_page.dart';
 import 'child_progress.dart';
 
 /// C09 – My progress (BK-067, reference C09_01; FR-CM-16): a journey in
-/// pictures. The nine worlds stand on a path; worlds the child played in
-/// are in colour with a star, the next ones are calm grey, and the child
-/// stands where the journey goes on. No number, percentage, score or
+/// pictures. The nine worlds stand on a winding path of two rows, large
+/// (U19); worlds the child played in have a bright platform and a star, the
+/// next ones are a little paler (never grey), and the child stands on the
+/// path where the journey goes on. No number, percentage, score or
 /// comparison (D19, D23).
 class ProgressScreen extends ConsumerWidget {
   const ProgressScreen({super.key});
@@ -40,18 +41,26 @@ class ProgressScreen extends ConsumerWidget {
         title: l10n.navProgress,
         showCharacter: false,
         builder: (context, box, f) {
-          final n = stations.length;
-          final step = box.width / n;
-          final station = math.min(step * 0.92, box.height * 0.3);
-          final here = visited.length; // the child stands on this station
+          final here = visited.length;
+          // The child stands on a place of their own, before the next world.
+          final places = <SkillWorld?>[
+            ...stations.take(here),
+            null,
+            ...stations.skip(here),
+          ];
+          final n = places.length;
+          const perRow = 5;
+          final step = box.width / perRow;
+          final station = math.min(step * 0.86, box.height * 0.4);
           final rtl = Directionality.of(context) == TextDirection.rtl;
-          // The path climbs from the start side (bottom) to the end side.
+          // The path starts at the bottom on the start side, turns at the
+          // end side and comes back above.
           Offset centre(int i) {
-            final t = n == 1 ? 0.0 : i / (n - 1);
-            final x = step * (i + 0.5);
-            final y =
-                box.height * (0.82 - 0.42 * t) +
-                math.sin(t * math.pi * 2) * box.height * 0.05;
+            final above = i >= perRow;
+            final column = above ? 2 * perRow - 1 - i : i;
+            final x = step * (column + 0.5);
+            final wave = (column.isEven ? 1 : -1) * box.height * 0.02;
+            final y = box.height * (above ? 0.25 : 0.75) + wave;
             return Offset(rtl ? box.width - x : x, y);
           }
 
@@ -68,39 +77,39 @@ class ProgressScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-              for (final (i, w) in stations.indexed)
-                Positioned(
-                  left: centre(i).dx - station / 2,
-                  top: centre(i).dy - station / 2,
-                  width: station,
-                  height: station,
-                  child: _Station(
-                    world: w,
-                    played: i < here,
-                    size: station,
-                    label: i < here
-                        ? l10n.childProgressPlayed(g, w.title(l10n))
-                        : l10n.childProgressNotYet(g, w.title(l10n)),
-                  ),
-                ),
-              if (here < n)
-                Positioned(
-                  left: centre(here).dx - station * 0.75,
-                  top: centre(here).dy - station * 2.1,
-                  width: station * 1.5,
-                  height: station * 1.7,
-                  child: Semantics(
-                    label: l10n.childProgressYouAreHere(g),
-                    child: BinaaIllustration(
-                      girl
-                          ? BinaaIllustrations.girlCheer
-                          : BinaaIllustrations.boyCheer,
-                      key: const Key('progressCharacter'),
-                      mirrorInLtr: true,
-                      alignment: Alignment.bottomCenter,
+              for (final (i, w) in places.indexed)
+                if (w != null)
+                  Positioned(
+                    left: centre(i).dx - station / 2,
+                    top: centre(i).dy - station / 2,
+                    width: station,
+                    height: station,
+                    child: _Station(
+                      world: w,
+                      played: i < here,
+                      size: station,
+                      label: i < here
+                          ? l10n.childProgressPlayed(g, w.title(l10n))
+                          : l10n.childProgressNotYet(g, w.title(l10n)),
                     ),
                   ),
+              Positioned(
+                left: centre(here).dx - station * 0.6,
+                top: centre(here).dy - station * 0.66,
+                width: station * 1.2,
+                height: station * 1.2,
+                child: Semantics(
+                  label: l10n.childProgressYouAreHere(g),
+                  child: BinaaIllustration(
+                    girl
+                        ? BinaaIllustrations.girlCheer
+                        : BinaaIllustrations.boyCheer,
+                    key: const Key('progressCharacter'),
+                    mirrorInLtr: true,
+                    alignment: Alignment.bottomCenter,
+                  ),
                 ),
+              ),
             ],
           );
         },
@@ -145,7 +154,13 @@ class _Station extends StatelessWidget {
                     ? (tokens.mode == BinaaThemeMode.standard
                           ? colors.accent
                           : colors.calmAccent)
-                    : tokens.surfaceCard,
+                    : Color.lerp(
+                        tokens.mode == BinaaThemeMode.standard
+                            ? colors.accent
+                            : colors.calmAccent,
+                        tokens.surfaceCard,
+                        0.7,
+                      ),
                 borderRadius: BorderRadius.all(
                   Radius.elliptical(size / 2, size * 0.21),
                 ),
@@ -158,9 +173,8 @@ class _Station extends StatelessWidget {
             right: size * 0.12,
             top: 0,
             bottom: size * 0.2,
-            child: LockedPicture(
-              locked: !played,
-              lockSize: 0,
+            child: Opacity(
+              opacity: played ? 1 : 0.65,
               child: BinaaIllustration(world.icon),
             ),
           ),

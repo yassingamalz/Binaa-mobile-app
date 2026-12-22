@@ -416,6 +416,9 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get skillsWorldLater => 'نلعب هنا لاحقًا';
+
+  @override
   String skillsWorldDiscover(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'اكتشفي المهارات وتدرّبي عليها',

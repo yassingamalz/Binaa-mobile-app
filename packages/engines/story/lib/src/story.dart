@@ -192,6 +192,18 @@ class StoryPreset extends EnginePreset<StoryTrial> {
     }
   }
 
+  /// The pages and the questions. They are not spoken yet (each page needs
+  /// its own moment, so [promptWords] stays empty): declare no recordings
+  /// for a story before the play area reads it page by page.
+  @override
+  Set<PromptWord> allPromptWords(ActivityConfig config, ContentSet content) {
+    final p = params(config);
+    return {
+      for (final page in p.pages) PromptWord(page.textKey),
+      for (final q in p.questions) PromptWord(q.textKey),
+    };
+  }
+
   @override
   List<StoryTrial> planTrials(
     ActivityConfig config,

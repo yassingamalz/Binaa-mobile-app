@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-OBJECT_FUNCTION-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.OBJECT_FUNCTION",
   "locales": [
     "ar",
@@ -22,6 +22,42 @@
     },
     "en": {
       "text": "instruction"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "function_drink": {
+        "audio": "ar/audio/words/function_drink.mp3"
+      },
+      "function_eat": {
+        "audio": "ar/audio/words/function_eat.mp3"
+      },
+      "function_sleep": {
+        "audio": "ar/audio/words/function_sleep.mp3"
+      },
+      "function_sit": {
+        "audio": "ar/audio/words/function_sit.mp3"
+      },
+      "function_brush_teeth": {
+        "audio": "ar/audio/words/function_brush_teeth.mp3"
+      }
+    },
+    "en": {
+      "function_drink": {
+        "audio": "en/audio/words/function_drink.mp3"
+      },
+      "function_eat": {
+        "audio": "en/audio/words/function_eat.mp3"
+      },
+      "function_sleep": {
+        "audio": "en/audio/words/function_sleep.mp3"
+      },
+      "function_sit": {
+        "audio": "en/audio/words/function_sit.mp3"
+      },
+      "function_brush_teeth": {
+        "audio": "en/audio/words/function_brush_teeth.mp3"
+      }
     }
   },
   "questionCount": 6,

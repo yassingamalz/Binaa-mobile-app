@@ -38,12 +38,6 @@ const List<String> demoActivityIds = [
   'ACT-ODD_OBJECT-0002',
 ];
 
-/// The demo activity after [activityId] (round robin).
-String nextDemoActivity(String activityId) {
-  final i = demoActivityIds.indexOf(activityId);
-  return demoActivityIds[(i + 1) % demoActivityIds.length];
-}
-
 /// Version of the app in result events (pubspec.yaml `version`).
 const String binaaAppVersion = '0.1.0';
 
@@ -59,12 +53,31 @@ class LoadedActivity {
     required this.content,
     required this.strings,
     required this.preset,
+    this.bundledFiles = const {},
   });
 
   final ActivityConfig config;
   final ContentSet content;
   final Map<ContentLocale, ContentStrings> strings;
   final EnginePreset<Trial> preset;
+
+  /// Content files that exist on the device ([bundledContentFilesProvider]).
+  final Set<String> bundledFiles;
+
+  /// The recording of [word] (relative to the content folder), or null
+  /// while it is not recorded (U01, BK-119).
+  String? voiceOf(PromptWord word, ContentLocale locale, Addressee child) {
+    final file = word.fileIn(config, locale, child);
+    return file != null && bundledFiles.contains(file) ? file : null;
+  }
+
+  /// True while a word the questions depend on is not recorded: somebody
+  /// has to read it to the child, so the activity is only for a session
+  /// with an adult. Read from the files, so an activity comes back by
+  /// itself when its last recording arrives.
+  bool needsReader(ContentLocale locale, Addressee child) => preset
+      .allPromptWords(config, content)
+      .any((w) => voiceOf(w, locale, child) == null);
 
   /// Texts of [locale], or of the first locale the activity has.
   ContentStrings stringsFor(ContentLocale locale) =>
@@ -106,6 +119,21 @@ final contentReaderProvider = Provider<ContentReader>(
       (path) => rootBundle.loadString('$contentAssetRoot$path'),
 );
 
+/// Paths of the content files in the app, relative to the content folder.
+/// Empty when the list cannot be read: words then count as not recorded.
+final bundledContentFilesProvider = FutureProvider<Set<String>>((ref) async {
+  try {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    return {
+      for (final asset in manifest.listAssets())
+        if (asset.startsWith(contentAssetRoot))
+          asset.substring(contentAssetRoot.length),
+    };
+  } on Object {
+    return const {};
+  }
+});
+
 /// Loads and checks an activity (docs/12 §8.4 "device" step). Throws
 /// [ActivityDataException] or [UnsupportedActivityException].
 final activityProvider = FutureProvider.family<LoadedActivity, String>((
@@ -136,10 +164,12 @@ final activityProvider = FutureProvider.family<LoadedActivity, String>((
     );
   }
   final preset = ref.watch(engineRegistryProvider).resolve(config, content);
+  final files = await ref.watch(bundledContentFilesProvider.future);
   return LoadedActivity(
     config: config,
     content: content,
     strings: strings,
     preset: preset,
+    bundledFiles: files,
   );
 });

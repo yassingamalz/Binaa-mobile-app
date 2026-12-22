@@ -25,7 +25,8 @@ import '../../child/child_shell.dart';
 import '../../child/coming_soon_screen.dart';
 import '../../child/skill_world.dart';
 import '../../child/skills_world_screen.dart';
-import '../../child/world_activities.dart' show playedTodayProvider;
+import '../../child/world_activities.dart'
+    show nextDemoActivityProvider, playedTodayProvider;
 import '../../child/world_activities_screen.dart';
 import '../../choice/child_choice_screen.dart';
 import '../../common/feedback.dart';
@@ -51,7 +52,6 @@ import '../../features/settings/settings_screen.dart';
 import '../../features/specialist/specialist_screen.dart';
 import '../../picker/picker_screen.dart';
 import '../../picker/portrait_coming_soon_screen.dart';
-import '../../play/activity_catalog.dart';
 import '../../play/activity_player_screen.dart';
 import '../../rotate/rotate_phone_screen.dart';
 import '../../splash/splash_screen.dart';
@@ -893,7 +893,6 @@ GoRouter createAppRouter({
                     activityId: activityId,
                     assignmentId: assignment,
                     lastOfToday: nextOfToday() == null,
-                    confirmLeave: showAdultGate,
                     onExit: toToday,
                     onNewActivity: () {
                       final next = nextOfToday();
@@ -919,7 +918,6 @@ GoRouter createAppRouter({
               child: ChildComfortScope(
                 child: ActivityPlayerScreen(
                   activityId: activityId,
-                  confirmLeave: showAdultGate,
                   onExit: () => world == null
                       ? context.goNamed(
                           AppRoute.childHome.id,
@@ -932,16 +930,20 @@ GoRouter createAppRouter({
                             'world': world.name,
                           },
                         ),
-                  onNewActivity: () => context.goNamed(
-                    AppRoute.activityPlayer.id,
-                    pathParameters: {
-                      'childRef': ref,
-                      'activityId': nextDemoActivity(activityId),
-                    },
-                    queryParameters: {
-                      if (world != null) playerWorldParameter: world.name,
-                    },
-                  ),
+                  onNewActivity: () async {
+                    final next = await ProviderScope.containerOf(
+                      context,
+                      listen: false,
+                    ).read(nextDemoActivityProvider(activityId).future);
+                    if (!context.mounted) return;
+                    context.goNamed(
+                      AppRoute.activityPlayer.id,
+                      pathParameters: {'childRef': ref, 'activityId': next},
+                      queryParameters: {
+                        if (world != null) playerWorldParameter: world.name,
+                      },
+                    );
+                  },
                 ),
               ),
             );

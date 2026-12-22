@@ -95,6 +95,11 @@ class ObjectFunctionPreset extends ChoiceBoardPreset {
   }
 
   @override
+  Set<PromptWord> allPromptWords(ActivityConfig config, ContentSet content) => {
+    for (final f in params(config).functions) PromptWord(questionKey(f)),
+  };
+
+  @override
   List<ChoiceBoardTrial> planTrials(
     ActivityConfig config,
     ContentSet content,

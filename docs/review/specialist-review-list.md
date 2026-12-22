@@ -25,7 +25,7 @@ This list is made by a script from the content files of the app. It shows what i
 | Off-screen tasks | 8 |
 | Parent guidance pages | 9 |
 
-Only the instruction and the item names have a place for a voice in the files. All other texts (commands, questions, answers, story pages, cards, baskets) have none.
+The instruction, the item names and the questions (commands, questions, answers) have a place for a voice in the files. All other texts (story pages, cards, baskets) have none.
 
 | Skill area | Activities |
 | --- | --- |
@@ -165,7 +165,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CAUSE_EFFECT-0001`, version 1 |
+| ID and version | `ACT-CAUSE_EFFECT-0001`, version 2 |
 | Game (engine) | What happens next? (gap engine #28) (`ENG.CAUSE_EFFECT`) |
 | Shown to children? | no: gap engine draft, kept out of the child app until the clinical owner approves it (D29) |
 | Primary skill | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) |
@@ -187,7 +187,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). Gap engine draft (BK-086, D29: after the pilot, with clinical-owner approval): stays draft and out of the child app \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 8 of 8, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -230,7 +230,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SOCIAL_CHOICE-0001`, version 2 |
+| ID and version | `ACT-SOCIAL_CHOICE-0001`, version 3 |
 | Game (engine) | Identify appropriate social behavior (`ENG.SOCIAL_CHOICE`) |
 | Primary skill | Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`) |
 | Other skills | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |
@@ -250,7 +250,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 27 of 27, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -481,7 +481,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-OBJECT_FUNCTION-0001`, version 1 |
+| ID and version | `ACT-OBJECT_FUNCTION-0001`, version 2 |
 | Game (engine) | Identify objects by their functions (`ENG.OBJECT_FUNCTION`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -503,7 +503,7 @@ Notes:
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 10 of 10, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -594,7 +594,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COLOR_FIND-0001`, version 1 |
+| ID and version | `ACT-COLOR_FIND-0001`, version 2 |
 | Game (engine) | Identify colors and shapes (`ENG.COLORS_SHAPES`) |
 | Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
 | Other skills | none |
@@ -616,7 +616,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 8 of 8, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -734,7 +734,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Story activity (BK-085). Fictional story; pages reuse existing pictures. Hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 12 of 12, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -779,7 +779,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-EMOTION_FACE-0001`, version 1 |
+| ID and version | `ACT-EMOTION_FACE-0001`, version 2 |
 | Game (engine) | Recognize facial emotions (`ENG.EMOTION_FACES`) |
 | Primary skill | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -801,7 +801,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity (BK-083): six emotions on the boy and the girl from AR-030 (Codex CLI, D73), word to face, 3 faces per trial. Emotion set, values and wording are placeholders pending D6; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 18 of 18, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -827,7 +827,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-EMOTION_FACE-0002`, version 1 |
+| ID and version | `ACT-EMOTION_FACE-0002`, version 2 |
 | Game (engine) | Recognize facial emotions (`ENG.EMOTION_FACES`) |
 | Primary skill | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -849,7 +849,7 @@ Notes:
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-061 (first MVP content slice, pictures generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 18 of 18, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -918,7 +918,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-AUDIO_INSTRUCTIONS-0001`, version 1 |
+| ID and version | `ACT-AUDIO_INSTRUCTIONS-0001`, version 2 |
 | Game (engine) | Follow audio instructions (`ENG.AUDIO_INSTRUCTIONS`) |
 | Primary skill | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) |
 | Other skills | Following instructions / <span dir="rtl">اتباع التعليمات</span> (`LNG.INS`) |
@@ -939,7 +939,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Scene (audio instructions) activity (BK-085). Commands are shown as text; recorded audio comes later. Hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 9 of 9, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |

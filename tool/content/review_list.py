@@ -406,6 +406,24 @@ def instruction_voice(c: Content, a: dict) -> Voice:
     return voice
 
 
+def question_voices(c: Content, a: dict) -> tuple[int, int]:
+    """(needed, missing) recordings of the words and questions the child has
+    to hear (promptAudio); none declared counts as missing."""
+    engine = v.ENGINES.get(a.get("engineId"))
+    if engine is None or not engine.speaks_texts:
+        return 0, 0
+    needed = missing = 0
+    for locale in a.get("locales") or []:
+        clips = (a.get("promptAudio") or {}).get(locale) or {}
+        for key in dict.fromkeys(k for _, k in engine.derived_text_keys(a["engineParams"])):
+            forms = ("audio", "audioGirl") if isinstance(c.text(a, locale, key), dict) else ("audio",)
+            for form in forms:
+                path = (clips.get(key) or {}).get(form)
+                needed += 1
+                missing += not (path and c.exists(path))
+    return needed, missing
+
+
 def voice_text(voice: Voice) -> str:
     states = list(voice.states.values())
     if states and len(set(states)) == 1:
@@ -562,6 +580,9 @@ def gaps(c: Content, a: dict, twins: dict[str, list[str]]) -> list[str]:
     voice = instruction_voice(c, a)
     if voice.missing:
         out.append("instruction voice: " + ", ".join(voice.missing))
+    needed, missing = question_voices(c, a)
+    if missing:
+        out.append(f"question voices: {missing} of {needed}, so the app offers it only in a center session")
     if not a.get("objective"):
         out.append("learning objective")
     if not any((a.get("specialistNotes") or {}).values()):
@@ -829,8 +850,8 @@ def build(root: str) -> str:
             ["Off-screen tasks", str(n["tasks"])],
             ["Parent guidance pages", str(n["guides"])],
         ]),
-        "Only the instruction and the item names have a place for a voice in the files. "
-        "All other texts (commands, questions, answers, story pages, cards, baskets) have none.",
+        "The instruction, the item names and the questions (commands, questions, answers) have a place for a voice in the files. "
+        "All other texts (story pages, cards, baskets) have none.",
         "",
         *coverage(c),
         "### All activities",

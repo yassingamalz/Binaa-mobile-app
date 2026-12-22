@@ -355,6 +355,11 @@ class BinaaTokens extends ThemeExtension<BinaaTokens> {
   /// may run.
   final bool idleAnimations;
 
+  /// Calm mode (low stimulation, with or without high contrast): a plain
+  /// background without waves and a small picture instead of a painted
+  /// scene, on every screen (U06).
+  bool get calm => !decorativeWaves && !idleAnimations;
+
   /// Whether reward effects (confetti, particles, bounces) may run.
   final bool celebrationEffects;
 

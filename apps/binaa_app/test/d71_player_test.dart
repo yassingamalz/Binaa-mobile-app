@@ -308,7 +308,6 @@ void main() {
         reason: '$id: the modelled answer of the first trial is right',
       );
     }
-    expect(nextDemoActivity(demoActivityIds.last), demoActivityIds.first);
   });
 
   test('the app version of the events matches pubspec.yaml', () {

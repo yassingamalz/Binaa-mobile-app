@@ -42,9 +42,9 @@ class PlaySizes {
   double get banner => 46 * f;
   double get bannerFont => 22 * f;
   double get pauseTitleFont => 26 * f;
-  double get pauseButton => 52 * f;
-  double get pauseContinueFont => 20 * f;
-  double get pauseLeaveFont => 18 * f;
+  double get pauseChoice => 112 * f;
+  double get pauseIcon => 60 * f;
+  double get pauseFont => 19 * f;
 
   /// C06: the praise on the ribbon and the two buttons (before the
   /// screen's height scale).
@@ -72,7 +72,6 @@ class ActivityPlayerScreen extends ConsumerWidget {
     this.random,
     this.assignmentId,
     this.lastOfToday = false,
-    this.confirmLeave,
   });
 
   final String activityId;
@@ -84,11 +83,9 @@ class ActivityPlayerScreen extends ConsumerWidget {
   /// screen is the "day completed" variant without «نشاط جديد».
   final bool lastOfToday;
 
-  /// Asked before leaving mid-activity (FR-CM-09: the adult gate A07).
-  /// Leaves at once when null.
-  final Future<bool> Function(BuildContext context)? confirmLeave;
-
-  /// Back to the child home (end screen «العودة», or leaving early).
+  /// Back to the child's own page the game was opened from (end screen
+  /// «العودة», or leaving early). A child page needs no adult gate
+  /// (FR-CM-09, U05).
   final VoidCallback onExit;
 
   /// End screen «نشاط جديد».
@@ -115,7 +112,6 @@ class ActivityPlayerScreen extends ConsumerWidget {
               random: random,
               assignmentId: assignmentId,
               lastOfToday: lastOfToday,
-              confirmLeave: confirmLeave,
             ),
             AsyncError() => _LoadError(onExit: onExit),
             _ => const SizedBox.shrink(),
@@ -164,7 +160,6 @@ class _Player extends ConsumerStatefulWidget {
     this.random,
     this.assignmentId,
     this.lastOfToday = false,
-    this.confirmLeave,
   });
 
   final LoadedActivity activity;
@@ -173,7 +168,6 @@ class _Player extends ConsumerStatefulWidget {
   final math.Random? random;
   final String? assignmentId;
   final bool lastOfToday;
-  final Future<bool> Function(BuildContext context)? confirmLeave;
 
   @override
   ConsumerState<_Player> createState() => _PlayerState();
@@ -262,9 +256,9 @@ class _PlayerState extends ConsumerState<_Player> {
     // The cheering pose and the end screen appear at once, without a
     // blank frame while the picture loads.
     for (final spec in [
-      BinaaIllustrations.boyPoint,
+      BinaaIllustrations.boyListen,
       BinaaIllustrations.boyCheer,
-      BinaaIllustrations.girlPoint,
+      BinaaIllustrations.girlListen,
       BinaaIllustrations.girlCheer,
     ]) {
       precacheImage(AssetImage(spec.assetPath), context, onError: (_, _) {});
@@ -310,31 +304,35 @@ class _PlayerState extends ConsumerState<_Player> {
     return audio == null ? null : '$contentAssetRoot$audio';
   }
 
-  /// Asset of the current trial's own sound (e.g. the spoken word of
-  /// ENG.SOUND_PICTURE, BK-056), if the engine has one.
-  String? get _promptAsset {
-    if (_runner.isOver) return null;
+  Addressee get _addressee =>
+      _gender == ChildGender.girl ? Addressee.girl : Addressee.boy;
+
+  /// Assets of the current trial's own sounds: the item's word
+  /// (ENG.SOUND_PICTURE, BK-056) or the recorded words of its question
+  /// (U01). Words that are not recorded yet are left out.
+  List<String> get _promptAssets {
+    if (_runner.isOver) return const [];
     final a = widget.activity;
-    final path = a.preset.promptAudio(_runner.trial, a.content, _locale);
-    return path == null ? null : '$contentAssetRoot$path';
+    final trial = _runner.trial;
+    return [
+      for (final path in [
+        ?a.preset.promptAudio(trial, a.content, _locale),
+        for (final word in a.preset.promptWords(trial))
+          ?a.voiceOf(word, _locale, _addressee),
+      ])
+        '$contentAssetRoot$path',
+    ];
   }
 
-  /// The instruction, then the trial's sound (first trial, hint level 1
+  /// The instruction, then the trial's sounds (first trial, hint level 1
   /// and the replay button of the prompt).
-  void _playInstruction() {
-    final instruction = _instructionAsset;
-    final prompt = _promptAsset;
-    if (prompt == null) {
-      if (instruction != null) _voices.playAsset(instruction);
-      return;
-    }
-    _voices.playAssets([?instruction, prompt]);
-  }
+  void _playInstruction() => _playAll([?_instructionAsset, ..._promptAssets]);
 
-  /// Only the trial's sound (a new trial, the "listen" button).
-  void _playPrompt() {
-    final prompt = _promptAsset;
-    if (prompt != null) _voices.playAsset(prompt);
+  /// Only the trial's sounds (a new trial, the "listen" button).
+  void _playPrompt() => _playAll(_promptAssets);
+
+  void _playAll(List<String> assets) {
+    if (assets.isNotEmpty) _voices.playAssets(assets);
   }
 
   void _onRunner() {
@@ -406,18 +404,7 @@ class _PlayerState extends ConsumerState<_Player> {
     }
   }
 
-  bool _leaving = false;
-
-  Future<void> _leave() async {
-    if (_leaving) return;
-    final confirm = widget.confirmLeave;
-    if (confirm != null) {
-      _leaving = true;
-      final ok = await confirm(context);
-      _leaving = false;
-      // Not passed: the game stays paused, nothing is lost.
-      if (!ok || !mounted) return;
-    }
+  void _leave() {
     _runner.exitEarly();
     ref.invalidate(playedTodayProvider);
     widget.onExit();
@@ -479,15 +466,13 @@ class _PlayerState extends ConsumerState<_Player> {
     final textTheme = Theme.of(context).textTheme;
     final a = widget.activity;
     final strings = a.stringsFor(_locale);
-    final addressee = _gender == ChildGender.girl
-        ? Addressee.girl
-        : Addressee.boy;
+    final addressee = _addressee;
     final instruction =
         a.config.instructions[_locale]?.textKey ?? 'instruction';
     final phase = _runner.phase;
     final open = phase == RunnerPhase.play || phase == RunnerPhase.modelling;
     final soundOn = ref.watch(appPreferencesProvider).soundOn;
-    final hasPrompt = _promptAsset != null;
+    final hasPrompt = _promptAssets.isNotEmpty;
     final cheering = phase == RunnerPhase.feedbackCorrect;
     final boldStyle = textTheme.titleLarge!.copyWith(
       fontWeight: BinaaFonts.extraBold,
@@ -500,18 +485,22 @@ class _PlayerState extends ConsumerState<_Player> {
       builder: (context, constraints) {
         final size = constraints.biggest;
         // The character stands on the end side (left in Arabic, as in
-        // C05_01) and points at the cards.
+        // C05_01).
         final characterBox = math.min(size.height * 0.92, size.width * 0.34);
-        final characterSide = size.width * 0.24;
+        // Picture searches need every bit of width for the scene (U07):
+        // no character beside them.
+        final wideBoard = a.preset.familyId == 'F4_SCENE';
+        final characterSide = wideBoard ? m.gap * 3 : size.width * 0.24;
         return Stack(
           children: [
-            PositionedDirectional(
-              end: characterSide / 2 - characterBox / 2,
-              bottom: 0,
-              width: characterBox,
-              height: characterBox,
-              child: _Character(gender: _gender, cheering: cheering),
-            ),
+            if (!wideBoard)
+              PositionedDirectional(
+                end: characterSide / 2 - characterBox / 2,
+                bottom: 0,
+                width: characterBox,
+                height: characterBox,
+                child: _Character(gender: _gender, cheering: cheering),
+              ),
             Column(
               children: [
                 SizedBox(
@@ -750,8 +739,10 @@ class RoundPlayButton extends StatelessWidget {
   }
 }
 
-/// The child chosen in BK-110 pointing at the cards, cheering after a
-/// right answer. Drawn for Arabic; mirrored in English (D46).
+/// The child chosen in BK-110: listening while a question is open,
+/// cheering after a right answer. Never pointing (U04): a finger beside
+/// the cards leads to one of them, right or wrong. Drawn for Arabic;
+/// mirrored in English (D46).
 class _Character extends StatelessWidget {
   const _Character({required this.gender, required this.cheering});
 
@@ -763,7 +754,7 @@ class _Character extends StatelessWidget {
     final girl = gender == ChildGender.girl;
     final spec = cheering
         ? (girl ? BinaaIllustrations.girlCheer : BinaaIllustrations.boyCheer)
-        : (girl ? BinaaIllustrations.girlPoint : BinaaIllustrations.boyPoint);
+        : (girl ? BinaaIllustrations.girlListen : BinaaIllustrations.boyListen);
     return BinaaIllustration(
       spec,
       key: Key('playerCharacter_${girl ? 'girl' : 'boy'}'),
@@ -773,8 +764,9 @@ class _Character extends StatelessWidget {
   }
 }
 
-/// Pause panel: a calm break, back to the game or leave (results so far
-/// are kept, no guilt message: catalog §2.4).
+/// Pause panel: a calm break, back to the game or to the child's own page
+/// (results so far are kept, no guilt message: catalog §2.4). Each choice
+/// has a big picture for children who do not read (U05).
 class _PausePanel extends StatelessWidget {
   const _PausePanel({
     required this.sizes,
@@ -793,6 +785,13 @@ class _PausePanel extends StatelessWidget {
     final palette = BinaaPlayPalette.of(tokens);
     final m = sizes;
     final text = Theme.of(context).textTheme;
+    final style = ButtonStyle(
+      fixedSize: WidgetStatePropertyAll(Size.fromHeight(m.pauseChoice)),
+      padding: WidgetStatePropertyAll(EdgeInsets.all(m.gap)),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(22 * m.f)),
+      ),
+    );
     return ColoredBox(
       key: const Key('playerPausePanel'),
       color: tokens.ink.withValues(alpha: 0.35),
@@ -821,34 +820,34 @@ class _PausePanel extends StatelessWidget {
                 ),
               ),
               SizedBox(height: m.gap * 1.6),
-              SizedBox(
-                height: m.pauseButton,
-                child: FilledButton(
-                  key: const Key('playerContinue'),
-                  onPressed: onContinue,
-                  child: Text(
-                    l10n.playContinue,
-                    style: TextStyle(
-                      fontSize: m.pauseContinueFont,
-                      fontWeight: BinaaFonts.extraBold,
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      key: const Key('playerContinue'),
+                      style: style,
+                      onPressed: onContinue,
+                      child: _PauseChoice(
+                        sizes: m,
+                        icon: Icons.play_arrow_rounded,
+                        label: l10n.playContinue,
+                      ),
                     ),
                   ),
-                ),
-              ),
-              SizedBox(height: m.gap),
-              SizedBox(
-                height: m.pauseButton,
-                child: OutlinedButton(
-                  key: const Key('playerLeave'),
-                  onPressed: onLeave,
-                  child: Text(
-                    l10n.playExit,
-                    style: TextStyle(
-                      fontSize: m.pauseLeaveFont,
-                      fontWeight: BinaaFonts.extraBold,
+                  SizedBox(width: m.gap * 1.4),
+                  Expanded(
+                    child: OutlinedButton(
+                      key: const Key('playerLeave'),
+                      style: style,
+                      onPressed: onLeave,
+                      child: _PauseChoice(
+                        sizes: m,
+                        icon: Icons.home_rounded,
+                        label: l10n.playExit,
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
             ],
           ),
@@ -856,6 +855,38 @@ class _PausePanel extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Picture and word of one choice of the pause panel.
+class _PauseChoice extends StatelessWidget {
+  const _PauseChoice({
+    required this.sizes,
+    required this.icon,
+    required this.label,
+  });
+
+  final PlaySizes sizes;
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // A play sign points the same way in both directions.
+        Icon(icon, size: sizes.pauseIcon, textDirection: TextDirection.ltr),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: sizes.pauseFont,
+            fontWeight: BinaaFonts.extraBold,
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Content digits as Eastern Arabic numerals when the child's setting asks

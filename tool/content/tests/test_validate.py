@@ -207,11 +207,11 @@ class IdsAndReferences(Fixture):
         self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "engineParams.taskMode", "not supported yet"))
 
     def test_emotion_faces_set_smaller_than_options(self):
-        self.edit(f"shared/activities/{EMOTION}.json", lambda a: a["engineParams"].update(optionsCount=3, emotionSet=["happy", "sad"]))
+        self.edit(f"shared/activities/{EMOTION}.json", lambda a: (a.pop("promptAudio"), a["engineParams"].update(optionsCount=3, emotionSet=["happy", "sad"])))
         self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "engineParams.emotionSet", "at least optionsCount"))
 
     def test_emotion_faces_duplicate_emotion(self):
-        self.edit(f"shared/activities/{EMOTION}.json", lambda a: a["engineParams"].update(emotionSet=["happy", "sad", "happy"]))
+        self.edit(f"shared/activities/{EMOTION}.json", lambda a: (a.pop("promptAudio"), a["engineParams"].update(emotionSet=["happy", "sad", "happy"])))
         self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "engineParams.emotionSet[2]", "duplicate"))
 
     def test_emotion_faces_character_without_enough_faces(self):
@@ -229,6 +229,21 @@ class IdsAndReferences(Fixture):
         self.edit("en/content-sets/CS-EMOTIONS-01.json", lambda t: t.pop("emotion_calm"))
         report = run(self.root)
         self.assertTrue(has(report, "error", f"{EMOTION}.json", "engineParams.emotionSet[5]", '"emotion_calm" missing'))
+
+    def test_spoken_word_without_a_file_is_a_warning(self):
+        report = run(self.root)
+        self.assertEqual([str(f) for f in report.errors], [])
+        self.assertTrue(has(report, "warning", f"{EMOTION}.json", "promptAudio.ar.emotion_sad.audioGirl", "audio not found"))
+
+    def test_spoken_word_not_declared_is_a_warning(self):
+        self.edit(f"shared/activities/{EMOTION}.json", lambda a: a["promptAudio"]["en"].pop("emotion_sad"))
+        report = run(self.root)
+        self.assertEqual([str(f) for f in report.errors], [])
+        self.assertTrue(has(report, "warning", f"{EMOTION}.json", "engineParams.emotionSet[1]", "not offered to a child"))
+
+    def test_spoken_word_of_no_question(self):
+        self.edit(f"shared/activities/{EMOTION}.json", lambda a: a["promptAudio"]["en"].update(emotion_x={"audio": "en/audio/words/x.mp3"}))
+        self.assertOnlyErrors(run(self.root), (f"{EMOTION}.json", "promptAudio.en.emotion_x", "not a text the questions"))
 
     def test_primary_skill_not_eligible(self):
         self.edit(f"shared/activities/{ODD}.json", lambda a: a["targetSkills"].update(primary="VIS.MAS", secondary=[]))
@@ -430,6 +445,13 @@ class DriftWithDart(unittest.TestCase):
                     with open(os.path.join(dirpath, f), encoding="utf-8") as fh:
                         dart_ids |= set(re.findall(r"static final EngineId id = EngineId\('(ENG\.[A-Z_]+)'\)", fh.read()))
         self.assertEqual(dart_ids, set(v.ENGINES))
+
+    def test_engines_that_speak_their_questions(self):
+        """speaks_texts follows EnginePreset.allPromptWords (the spoken words
+        of ENG.SOUND_PICTURE are item audio, checked with the items)."""
+        for engine_id, e in v.ENGINES.items():
+            if engine_id != "ENG.SOUND_PICTURE":
+                self.assertEqual("allPromptWords(" in self.read(e.dart_file), e.speaks_texts, engine_id)
 
     def test_eligible_skills_and_param_ranges(self):
         for engine_id, e in v.ENGINES.items():

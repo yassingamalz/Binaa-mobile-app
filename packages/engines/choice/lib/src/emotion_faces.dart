@@ -43,7 +43,9 @@ class EmotionFacesTrial extends Trial {
   ];
 
   /// Arabic adjectives follow the character's gender (سعيد / سعيدة).
-  Addressee get addressee =>
+  Addressee get addressee => addresseeOf(character);
+
+  static Addressee addresseeOf(String character) =>
       character == 'girl' ? Addressee.girl : Addressee.boy;
 }
 
@@ -173,6 +175,24 @@ class EmotionFacesPreset extends EnginePreset<EmotionFacesTrial> {
         );
       }
     }
+  }
+
+  @override
+  List<PromptWord> promptWords(EmotionFacesTrial trial) => [
+    PromptWord(wordKey(trial.targetEmotion), addressee: trial.addressee),
+  ];
+
+  @override
+  Set<PromptWord> allPromptWords(ActivityConfig config, ContentSet content) {
+    final faces = _faces(config, content, params(config).emotionSet);
+    return {
+      for (final e in faces.entries)
+        for (final emotion in e.value.keys)
+          PromptWord(
+            wordKey(emotion),
+            addressee: EmotionFacesTrial.addresseeOf(e.key),
+          ),
+    };
   }
 
   @override

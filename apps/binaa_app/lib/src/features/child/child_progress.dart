@@ -204,6 +204,23 @@ class ChildProgress {
       if (r.unlockedBy(this)) r,
   };
 
+  /// The next reward to open; null when the child has them all.
+  ChildReward? get nextReward {
+    for (final r in ChildReward.values) {
+      if (!r.unlockedBy(this)) return r;
+    }
+    return null;
+  }
+
+  /// How far the stars are from the last milestone to [nextReward], 0–1
+  /// (1 when every reward is open).
+  double get towardsNextReward {
+    final next = nextReward;
+    if (next == null) return 1;
+    final from = next.index == 0 ? 0 : ChildReward.values[next.index - 1].stars;
+    return (stars - from) / (next.stars - from);
+  }
+
   /// Journey stage of the app (D23: never a developmental level).
   int get journeyStage => 1 + worldsVisited.length;
 

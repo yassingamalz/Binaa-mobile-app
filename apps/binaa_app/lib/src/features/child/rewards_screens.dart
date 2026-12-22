@@ -134,9 +134,11 @@ class _BadgeTile extends StatelessWidget {
 }
 
 /// C08 – Rewards and avatar (BK-067, reference C08_01; FR-CM-15, D24): the
-/// child's stars, the stickers that unlock by themselves at a number of
-/// stars (a milestone, never a price: no buy button, no balance that goes
-/// down), and «صورتي»: the boy or girl picture and the frames reached.
+/// stickers that unlock by themselves at a number of stars (a milestone,
+/// never a price: no buy button, no balance that goes down) as two rows of
+/// large tiles, the next one marked with a bar that fills with the child's
+/// stars (U19), and beside them the stars and «صورتي»: the boy or girl
+/// picture and the frames reached.
 class RewardsScreen extends ConsumerWidget {
   const RewardsScreen({super.key});
 
@@ -155,92 +157,114 @@ class RewardsScreen extends ConsumerWidget {
       key: const Key('rewardsScreen'),
       child: ChildPage(
         title: l10n.navRewards,
+        // The tiles take the character's place: the child's own picture is
+        // in the side column.
+        showCharacter: false,
         builder: (context, box, f) {
+          const columns = 3;
           final pillHeight = math.max(48 * f, BinaaSizes.minTouchTarget);
-          final avatarRow = 64 * f;
-          final gap = 10 * f;
+          final gap = 12 * f;
           final rewards = ChildReward.values;
-          final tile = math.max(
+          final next = progress.nextReward;
+          final side = math.min(190 * f, box.width * 0.3);
+          final height = math.max(0.0, (box.height - gap) / 2);
+          final width = math.max(
             0.0,
             math.min(
-              (box.width - gap * (rewards.length - 1)) / rewards.length,
-              box.height - pillHeight - avatarRow - 3 * gap,
+              (box.width - side - gap * (columns + 1)) / columns,
+              height * 1.25,
             ),
           );
-          return Column(
+          Widget row(Iterable<ChildReward> items) => Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              // Personal stars (FR-CM-13); Western digits (D43).
-              Semantics(
-                label: l10n.homeStarsLabel(progress.stars),
-                excludeSemantics: true,
-                child: Container(
-                  key: const Key('rewardsStars'),
-                  height: pillHeight,
-                  padding: EdgeInsets.symmetric(horizontal: 22 * f),
-                  decoration: BoxDecoration(
-                    color: tokens.surfaceCard,
-                    borderRadius: BorderRadius.circular(pillHeight / 2),
-                    border: Border.all(
-                      color: standard ? tokens.primary : tokens.outline,
-                      width: 2,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.star_rounded,
-                        color: tokens.star,
-                        size: 34 * f,
-                      ),
-                      SizedBox(width: 8 * f),
-                      Text(
-                        '${progress.stars}',
-                        style: textTheme.headlineSmall?.copyWith(
-                          fontSize: f * 26,
-                          fontWeight: BinaaFonts.extraBold,
-                          color: standard ? tokens.primaryDark : tokens.ink,
-                        ),
-                      ),
-                    ],
+              for (final (i, r) in items.indexed) ...[
+                if (i > 0) SizedBox(width: gap),
+                SizedBox(
+                  width: width,
+                  height: math.min(height, width * 1.15),
+                  child: _RewardTile(
+                    reward: r,
+                    unlocked: r.unlockedBy(progress),
+                    fill: r == next ? progress.towardsNextReward : null,
+                    f: f,
                   ),
                 ),
+              ],
+            ],
+          );
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  row(rewards.take(columns)),
+                  SizedBox(height: gap),
+                  row(rewards.skip(columns)),
+                ],
               ),
-              SizedBox(height: gap),
-              Expanded(
-                child: Center(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      for (final (i, r) in rewards.indexed) ...[
-                        if (i > 0) SizedBox(width: gap),
-                        SizedBox(
-                          width: tile,
-                          height: tile,
-                          child: _RewardTile(
-                            reward: r,
-                            unlocked: r.unlockedBy(progress),
-                            f: f,
+              SizedBox(width: gap * 2),
+              SizedBox(
+                width: side,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // Personal stars (FR-CM-13); Western digits (D43).
+                    Semantics(
+                      label: l10n.homeStarsLabel(progress.stars),
+                      excludeSemantics: true,
+                      child: Container(
+                        key: const Key('rewardsStars'),
+                        height: pillHeight,
+                        padding: EdgeInsets.symmetric(horizontal: 22 * f),
+                        decoration: BoxDecoration(
+                          color: tokens.surfaceCard,
+                          borderRadius: BorderRadius.circular(pillHeight / 2),
+                          border: Border.all(
+                            color: standard ? tokens.primary : tokens.outline,
+                            width: 2,
                           ),
                         ),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
-              SizedBox(height: gap),
-              SizedBox(
-                height: avatarRow,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: _AvatarRow(
-                    progress: progress,
-                    avatar: avatar,
-                    character: character,
-                    f: f,
-                    onChanged: (choice) =>
-                        ref.read(childPlanProvider.notifier).setAvatar(choice),
-                  ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.star_rounded,
+                              color: tokens.star,
+                              size: 34 * f,
+                            ),
+                            SizedBox(width: 8 * f),
+                            Text(
+                              '${progress.stars}',
+                              style: textTheme.headlineSmall?.copyWith(
+                                fontSize: f * 26,
+                                fontWeight: BinaaFonts.extraBold,
+                                color: standard
+                                    ? tokens.primaryDark
+                                    : tokens.ink,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: gap),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: _AvatarPicker(
+                          progress: progress,
+                          avatar: avatar,
+                          character: character,
+                          f: f,
+                          onChanged: (choice) => ref
+                              .read(childPlanProvider.notifier)
+                              .setAvatar(choice),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -251,80 +275,143 @@ class RewardsScreen extends ConsumerWidget {
   }
 }
 
+/// One reward: its picture, large and in its own colours (paler while it
+/// is still ahead, no lock over it), and its milestone. The next reward
+/// has a frame and a bar that fills with stars.
 class _RewardTile extends StatelessWidget {
   const _RewardTile({
     required this.reward,
     required this.unlocked,
     required this.f,
+    this.fill,
   });
 
   final ChildReward reward;
   final bool unlocked;
   final double f;
 
+  /// Share 0–1 of the way to this reward when it is the next one.
+  final double? fill;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = BinaaTokens.of(context);
     final textTheme = Theme.of(context).textTheme;
+    final next = fill != null;
+    final milestone = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          unlocked ? Icons.check_circle_rounded : Icons.star_rounded,
+          size: 22 * f,
+          color: unlocked ? tokens.success : tokens.star,
+        ),
+        SizedBox(width: 4 * f),
+        // The milestone (reference C08_01). No price, no buy action (D24).
+        Text(
+          '${reward.stars}',
+          style: textTheme.titleMedium?.copyWith(
+            fontSize: f * 17,
+            fontWeight: BinaaFonts.extraBold,
+            color: tokens.ink,
+          ),
+        ),
+      ],
+    );
     return Semantics(
       key: Key('reward_${reward.name}'),
       label: unlocked
           ? l10n.childRewardYours
           : l10n.childRewardOpensAt(reward.stars),
       excludeSemantics: true,
-      child: ChildCard(
-        f: f,
-        child: Column(
-          children: [
-            Expanded(
-              child: LockedPicture(
-                key: Key(
-                  'reward_${reward.name}_${unlocked ? 'unlocked' : 'locked'}',
-                ),
-                locked: !unlocked,
-                lockSize: 26 * f,
-                child: ChildAssetPicture(reward.assetPath),
-              ),
-            ),
-            SizedBox(height: 4 * f),
-            // The milestone (reference C08_01): a star and a number; a
-            // check once reached. No price, no buy action (D24).
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 10 * f,
-                  vertical: 2 * f,
-                ),
-                decoration: BoxDecoration(
-                  color: tokens.star.withValues(alpha: 0.16),
-                  borderRadius: BorderRadius.circular(16 * f),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      unlocked
-                          ? Icons.check_circle_rounded
-                          : Icons.star_rounded,
-                      size: 20 * f,
-                      color: unlocked ? tokens.success : tokens.star,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          ChildCard(
+            f: f,
+            child: Column(
+              children: [
+                Expanded(
+                  child: Opacity(
+                    key: Key(
+                      'reward_${reward.name}_'
+                      '${unlocked ? 'unlocked' : 'locked'}',
                     ),
-                    SizedBox(width: 4 * f),
-                    Text(
-                      '${reward.stars}',
-                      style: textTheme.titleMedium?.copyWith(
-                        fontSize: f * 17,
-                        fontWeight: BinaaFonts.extraBold,
-                        color: tokens.ink,
+                    opacity: unlocked || next ? 1 : 0.5,
+                    child: ChildAssetPicture(reward.assetPath),
+                  ),
+                ),
+                SizedBox(height: 6 * f),
+                SizedBox(
+                  height: 26 * f,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (fill case final value?) ...[
+                        Expanded(
+                          child: _StarBar(
+                            key: const Key('nextRewardBar'),
+                            value: value,
+                            height: 18 * f,
+                          ),
+                        ),
+                        SizedBox(width: 6 * f),
+                      ],
+                      Flexible(
+                        flex: next ? 0 : 1,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: milestone,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (next)
+            IgnorePointer(
+              child: DecoratedBox(
+                key: const Key('nextRewardFrame'),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(24 * f),
+                  border: Border.all(color: tokens.star, width: 4 * f),
                 ),
               ),
             ),
-          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A bar that fills with the child's stars from the start side.
+class _StarBar extends StatelessWidget {
+  const _StarBar({super.key, required this.value, required this.height});
+
+  final double value;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BinaaTokens.of(context);
+    final radius = BorderRadius.circular(height / 2);
+    return Container(
+      height: height,
+      decoration: BoxDecoration(
+        color: tokens.star.withValues(alpha: 0.18),
+        borderRadius: radius,
+        border: tokens.mode == BinaaThemeMode.highContrast
+            ? Border.all(color: tokens.outline, width: tokens.outlineWidth)
+            : null,
+      ),
+      child: FractionallySizedBox(
+        alignment: AlignmentDirectional.centerStart,
+        widthFactor: value.clamp(0.0, 1.0),
+        child: DecoratedBox(
+          decoration: BoxDecoration(color: tokens.star, borderRadius: radius),
         ),
       ),
     );
@@ -332,8 +419,8 @@ class _RewardTile extends StatelessWidget {
 }
 
 /// «صورتي»: the two characters and the frames reached; a tap picks.
-class _AvatarRow extends StatelessWidget {
-  const _AvatarRow({
+class _AvatarPicker extends StatelessWidget {
+  const _AvatarPicker({
     required this.progress,
     required this.avatar,
     required this.character,
@@ -352,8 +439,34 @@ class _AvatarRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final tokens = BinaaTokens.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final size = math.max(52 * f, BinaaSizes.minTouchTarget);
-    return Row(
+    final size = math.max(72 * f, BinaaSizes.minTouchTarget);
+    final frames = [
+      for (final frame in AvatarFrame.values)
+        if (frame.unlockedBy(progress)) frame,
+    ];
+    Widget frameRow(Iterable<AvatarFrame> items) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final frame in items)
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 6 * f),
+            child: _Choice(
+              key: Key('avatarFrame_${frame.name}'),
+              label: l10n.childAvatarFrame(frame.name),
+              selected: avatar.frame == frame,
+              size: 46 * f,
+              onTap: () => onChanged(avatar.copyWith(frame: frame)),
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: avatarFrameColor(tokens, frame),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+    return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
@@ -366,42 +479,31 @@ class _AvatarRow extends StatelessWidget {
                 : tokens.ink,
           ),
         ),
-        SizedBox(width: 12 * f),
-        for (final c in const ['boy', 'girl'])
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 4 * f),
-            child: _Choice(
-              key: Key('avatarCharacter_$c'),
-              label: l10n.childAvatarCharacter(c),
-              selected: character == c,
-              size: size,
-              onTap: () => onChanged(avatar.copyWith(character: c)),
-              child: AvatarCircle(
-                character: c,
-                frame: avatar.frame,
-                size: size,
-              ),
-            ),
-          ),
-        SizedBox(width: 12 * f),
-        for (final frame in AvatarFrame.values)
-          if (frame.unlockedBy(progress))
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 4 * f),
-              child: _Choice(
-                key: Key('avatarFrame_${frame.name}'),
-                label: l10n.childAvatarFrame(frame.name),
-                selected: avatar.frame == frame,
-                size: size * 0.8,
-                onTap: () => onChanged(avatar.copyWith(frame: frame)),
-                child: Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: avatarFrameColor(tokens, frame),
+        SizedBox(height: 4 * f),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final c in const ['boy', 'girl'])
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 4 * f),
+                child: _Choice(
+                  key: Key('avatarCharacter_$c'),
+                  label: l10n.childAvatarCharacter(c),
+                  selected: character == c,
+                  size: size,
+                  onTap: () => onChanged(avatar.copyWith(character: c)),
+                  child: AvatarCircle(
+                    character: c,
+                    frame: avatar.frame,
+                    size: size,
                   ),
                 ),
               ),
-            ),
+          ],
+        ),
+        SizedBox(height: 6 * f),
+        frameRow(frames.take(3)),
+        if (frames.length > 3) frameRow(frames.skip(3)),
       ],
     );
   }

@@ -504,8 +504,8 @@ void main() {
   });
 
   group('waves', () {
-    testWidgets('picker waves move in the standard mode, still in '
-        'low-stimulation mode and with "reduce motion"', (tester) async {
+    testWidgets('picker waves move in the standard mode; none in '
+        'low-stimulation mode (U06)', (tester) async {
       WelcomeWavesPainter painter() =>
           tester
                   .widget<CustomPaint>(find.byKey(const Key('pickerWaves')))
@@ -524,6 +524,9 @@ void main() {
       expect(painter().phase, isNot(a));
       expect(painter().set, WelcomeWaveSet.welcome);
       expect(painter().mirror, isFalse);
+      // The welcome waves and colours (user choice A, 2026-12-08).
+      expect(painter().picker, isNull);
+      expect(painter().palette, BinaaWelcomePalette.standard);
 
       await tester.pumpWidget(
         const BinaaApp(
@@ -533,13 +536,8 @@ void main() {
         ),
       );
       await tester.pump();
-      final b = painter().phase;
-      await tester.pump(const Duration(seconds: 1));
-      expect(painter().phase, b);
-      expect(painter().mirror, isTrue);
-      // The welcome waves and colours (user choice A, 2026-12-08).
-      expect(painter().picker, isNull);
-      expect(painter().palette, BinaaWelcomePalette.lowStimulation);
+      expect(find.byKey(const Key('pickerWaves')), findsNothing);
+      expect(find.byKey(const Key('calmBackground')), findsOneWidget);
     });
 
     testWidgets('reduce motion: still waves', (tester) async {

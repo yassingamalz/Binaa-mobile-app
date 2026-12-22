@@ -164,6 +164,13 @@ class SoundPicturePreset extends EnginePreset<SoundPictureTrial> {
     }
   }
 
+  /// The recorded words, played by [promptAudio].
+  @override
+  Set<PromptWord> allPromptWords(ActivityConfig config, ContentSet content) => {
+    for (final item in _pool(config, content))
+      PromptWord(item.labelKey, itemAudio: item.audio),
+  };
+
   @override
   List<SoundPictureTrial> planTrials(
     ActivityConfig config,
