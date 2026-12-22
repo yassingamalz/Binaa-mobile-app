@@ -3846,4 +3846,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playScenePicture => 'The picture';
+
+  @override
+  String get parentCommunicationTile => 'Contact with the center';
+
+  @override
+  String get parentCommunicationTileHint =>
+      'Soon: messages, appointments and news';
+
+  @override
+  String get dashInviteOpenApp => 'Open the invitation in the Binaa app';
+
+  @override
+  String get dashInviteOpenAppHint =>
+      'Are you a parent? Open the invitation in the app on your phone or tablet.';
+
+  @override
+  String get dashInviteOpenAppFailed =>
+      'The app did not open. Install the Binaa app on this device, then try again.';
 }

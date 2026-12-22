@@ -119,11 +119,13 @@ class AuthAccount {
       'children: ${guardianChildren.length + specialistChildren.length})';
 }
 
-/// An invitation link (FR-ID-01): `benaa://invite?token=…&token_hash=…&email=…`
-/// **[Assumption – pending BK-046]** for the exact link the dashboard sends.
+/// An invitation link (FR-ID-01): `binaa://invite?token=…`, opened by the
+/// "open in the app" button of the dashboard's invitation page (BK-046).
+/// `token_hash` and `email` are optional.
 ///
 /// - `token`: the center's invitation token (only its hash is stored);
-/// - `token_hash`: the Supabase Auth invite hash that signs the invitee in;
+/// - `token_hash`: the Supabase Auth invite hash that signs the invitee in,
+///   when the invitation was sent by e-mail through Supabase Auth;
 /// - `email`: the invited address, shown pre-filled.
 @immutable
 class InvitationLink {
@@ -139,6 +141,27 @@ class InvitationLink {
       email: query['email'],
     );
   }
+
+  /// Scheme and host of the links the platforms pass to the app (Android
+  /// manifest, iOS Info.plist, dashboard invitation page).
+  static const String scheme = 'binaa';
+  static const String host = 'invite';
+
+  /// Whether [uri] is a link passed by the platform with our [scheme].
+  static bool isAppLink(Uri uri) => uri.scheme == scheme;
+
+  /// The invitation of a platform link, or null for any other link.
+  static InvitationLink? fromAppLink(Uri uri) =>
+      isAppLink(uri) && uri.host == host
+      ? fromQuery(uri.queryParameters)
+      : null;
+
+  /// Query parameters of the A03 route for this invitation.
+  Map<String, String> toQuery() => {
+    'invite': token,
+    'token_hash': ?tokenHash,
+    'email': ?email,
+  };
 
   final String token;
   final String? tokenHash;

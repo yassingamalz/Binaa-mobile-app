@@ -36,7 +36,12 @@ class SupabaseAuthRepository implements AuthRepository {
        _client = sb.SupabaseClient(
          url,
          anonKey,
-         authOptions: const sb.AuthClientOptions(autoRefreshToken: true),
+         authOptions: const sb.AuthClientOptions(
+           autoRefreshToken: true,
+           // The default (PKCE) needs a storage this client does not have:
+           // sign-up and password recovery would fail. No OAuth here.
+           authFlowType: sb.AuthFlowType.implicit,
+         ),
        ) {
     _sub = _client.auth.onAuthStateChange.listen((state) {
       final session = state.session;
@@ -152,7 +157,7 @@ class SupabaseAuthRepository implements AuthRepository {
     }
     final hash = link.tokenHash;
     if (hash == null || hash.isEmpty) {
-      throw const AuthException(AuthFailure.invitationInvalid);
+      return _acceptWithToken(link.token, email.trim(), password);
     }
     // The Supabase invite link signs the invitee in (the auth user was
     // created by the admin's invitation, BK-046); then the password is
@@ -170,6 +175,39 @@ class SupabaseAuthRepository implements AuthRepository {
     );
     return _context();
   });
+
+  /// The link the admin copies from the dashboard (BK-046) has only the
+  /// center's token: create the Auth user, or sign in when it exists, then
+  /// accept once. The same flow as the dashboard's invitation page; an
+  /// Auth user without an accepted invitation has no role and reaches no
+  /// data **[Assumption – pending D7]**.
+  Future<AuthAccount> _acceptWithToken(
+    String token,
+    String email,
+    String password,
+  ) async {
+    try {
+      await _client.auth.signUp(email: email, password: password);
+    } on sb.AuthRetryableFetchException {
+      rethrow; // Offline: not "the account exists".
+    } on sb.AuthException {
+      await _client.auth.signInWithPassword(email: email, password: password);
+    }
+    if (_client.auth.currentSession == null) {
+      await _client.auth.signInWithPassword(email: email, password: password);
+    }
+    try {
+      await _client.rpc<dynamic>(
+        'accept_invitation',
+        params: {'p_token': token},
+      );
+    } on Object {
+      // Refused: do not stay signed in without the invited role.
+      await signOut();
+      rethrow;
+    }
+    return _context();
+  }
 
   @override
   Future<void> requestPasswordReset(String email) =>

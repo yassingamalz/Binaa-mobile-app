@@ -117,6 +117,10 @@ enum AppRoute {
   /// A08 – Guardian notifications and their settings (BK-087).
   parentNotifications('A08', '/parent/notifications'),
 
+  /// P06 – Communication with the center (BK-030): coming-soon page until
+  /// the module is built (user, 2026-12-22).
+  parentCommunication('P06', '/parent/communication'),
+
   /// P05 – Comfort settings of the selected child (BK-066, FR-PA-06).
   parentChildComfort('P05', '/parent/child-settings'),
 
@@ -291,6 +295,32 @@ List<PickerEntry> pickerEntriesFor(AuthAccount account) => [
       entry,
 ];
 
+/// Where a `binaa://` link leads. An invitation opens A03 only when nobody
+/// is signed in on this device: a link must not replace a session whose
+/// child data is still here (sign out first, BK-044) and must not lead out
+/// of child mode (FR-ID-07).
+Future<String> _appLinkLocation(
+  Uri uri, {
+  required bool accounts,
+  required SessionState Function() session,
+  required SessionController Function() controller,
+}) async {
+  if (!accounts) return AppRoute.welcome.path;
+  final active = session().activeChild;
+  if (active != null) {
+    return AppRoute.childHome.location(childRef: active.childRef);
+  }
+  // A link can start the app: the splash did not restore the session yet.
+  final account = session().account ?? await controller().restore();
+  if (account != null) return homeLocationFor(account);
+  final invitation = InvitationLink.fromAppLink(uri);
+  if (invitation == null) return AppRoute.welcome.path;
+  return Uri(
+    path: AppRoute.signIn.path,
+    queryParameters: invitation.toQuery(),
+  ).toString();
+}
+
 final RegExp _childPath = RegExp(r'^/child/([^/]+)');
 
 /// Child-mode width class (phones in landscape: short side < 600).
@@ -358,6 +388,15 @@ GoRouter createAppRouter({
     initialLocation: initialLocation,
     refreshListenable: refresh,
     redirect: (context, state) {
+      // binaa://… links of the platform (FR-ID-01), before any other rule.
+      if (InvitationLink.isAppLink(state.uri)) {
+        return _appLinkLocation(
+          state.uri,
+          accounts: accounts,
+          session: current,
+          controller: () => controller(context),
+        );
+      }
       final path = state.uri.path;
       if (path == '/' || path.isEmpty) return AppRoute.welcome.path;
       if (!accounts || public.contains(path)) return null;
@@ -595,6 +634,8 @@ GoRouter createAppRouter({
                 context.goNamed(AppRoute.parentActivities.id),
             onOpenProgress: () => context.goNamed(AppRoute.parentProgress.id),
             onOpenNotes: () => context.goNamed(AppRoute.parentNotes.id),
+            onOpenCommunication: () =>
+                context.goNamed(AppRoute.parentCommunication.id),
             onOpenNotifications: () =>
                 context.goNamed(AppRoute.parentNotifications.id),
             onOpenChildComfort: () =>
@@ -678,6 +719,16 @@ GoRouter createAppRouter({
         pageBuilder: (context, state) => NoTransitionPage<void>(
           key: state.pageKey,
           child: ParentNotesScreen(
+            onBack: () => context.goNamed(AppRoute.parentHome.id),
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.parentCommunication.id,
+        path: AppRoute.parentCommunication.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: PortraitComingSoonScreen(
             onBack: () => context.goNamed(AppRoute.parentHome.id),
           ),
         ),

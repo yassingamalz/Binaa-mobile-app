@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../common/gradient_button.dart';
 import '../../common/secondary_button.dart';
+import '../../data/sync_status_card.dart';
 import '../auth/account_screens.dart';
 import '../auth/auth_models.dart';
 import '../auth/session.dart';
@@ -319,6 +320,8 @@ class _SpecialistScreenState extends ConsumerState<SpecialistScreen> {
           if (children.isEmpty) AdultMessage(l10n.specialistChildrenEmpty),
           for (final child in children)
             ChildTile(child: child, onTap: () => _choose(child)),
+          // BK-051: staff also see results the center did not accept.
+          const SyncStatusCard(showRejected: true),
           const SizedBox(height: BenaaSpacing.md),
           SecondaryButton(
             key: const Key('specialistSettingsButton'),

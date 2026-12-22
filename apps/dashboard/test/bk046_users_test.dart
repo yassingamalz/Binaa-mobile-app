@@ -83,6 +83,8 @@ void main() {
     await tester.tap(find.byKey(const Key('signOut')));
     await tester.pumpAndSettle();
     await pumpDashboard(tester, backend: backend, location: '/invite/$token');
+    // Parents can open the same invitation in the app (BK-040).
+    expect(find.byKey(const Key('inviteOpenApp')), findsOneWidget);
     await acceptViaPage(tester, email: 'other@example.test');
     expect(
       find.byKey(const Key('inviteError')),

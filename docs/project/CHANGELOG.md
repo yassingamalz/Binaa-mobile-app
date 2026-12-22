@@ -1,5 +1,14 @@
 # Changelog
 
+## Connections: internet permission, invitation links, sync status, "Soon" tile (2026-12-22, PR from binaa/connections-soon-entry)
+- Android release builds had no `INTERNET` permission (only the debug and profile manifests of the template): sign-in and sync could not work in a release APK. Added to the main manifest.
+- BK-040 / BK-046: `binaa://invite?token=…` opens the invitation form (Android intent filter, iOS URL scheme); never out of child mode, never over a signed-in session. "Open the invitation in the Binaa app" on the dashboard's invitation page (`url_launcher`).
+- Bug found: the app accepted only invitations with a Supabase `token_hash`, which the dashboard link does not have, so every invitation would have been refused on a real backend. The app now accepts the center's token like the dashboard page; tested against a local fake server, not yet against a real project (D7).
+- Bug found by those tests: the Supabase client used the default PKCE flow without a storage, so sign-up and "forgot password" threw an error in the app. It now uses the implicit flow (e-mail and password only, no OAuth). The page behind the recovery e-mail is still to be checked on a real project.
+- BK-051: sync status card in S01 (with refused results) and A06.
+- BK-030: "Contact with the center – Soon" tile in the parent home and page P06.
+- Decisions of the user recorded: D7 (in part), D21, D30; answer on D6; scope of BK-030; BK-093 out of scope.
+
 ## D79 decided (2026-12-22)
 - Budget per activity 2 MiB, user answer "2 MB (Recommended)"; the assumption markers in the validator, its README and BK-115 removed.
 

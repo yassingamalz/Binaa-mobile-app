@@ -5104,5 +5104,25 @@
   "playScenePicture": "الصورة",
   "@playScenePicture": {
     "description": "BK-085 Scene: screen-reader name of the big scene picture. Arabic: Egyptian, Codex CLI."
+  },
+  "parentCommunicationTile": "التواصل مع المركز",
+  "@parentCommunicationTile": {
+    "description": "BK-030 parent home P01: tile of the communication module (coming soon)."
+  },
+  "parentCommunicationTileHint": "قريبًا: رسائل ومواعيد وإعلانات",
+  "@parentCommunicationTileHint": {
+    "description": "BK-030 parent home P01: hint of the communication tile while the module is not built."
+  },
+  "dashInviteOpenApp": "فتح الدعوة في تطبيق بناء",
+  "@dashInviteOpenApp": {
+    "description": "BK-046 invitation page: button that opens the invitation in the mobile app."
+  },
+  "dashInviteOpenAppHint": "هل أنت ولي أمر؟ افتح الدعوة في التطبيق على هاتفك أو جهازك اللوحي.",
+  "@dashInviteOpenAppHint": {
+    "description": "BK-046 invitation page: text above the button that opens the mobile app."
+  },
+  "dashInviteOpenAppFailed": "لم يُفتح التطبيق. ثبّت تطبيق بناء على هذا الجهاز ثم حاول مرة أخرى.",
+  "@dashInviteOpenAppFailed": {
+    "description": "BK-046 invitation page: the mobile app could not be opened."
   }
 }

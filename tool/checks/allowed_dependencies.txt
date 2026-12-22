@@ -34,3 +34,5 @@ path_provider
 supabase
 # supabase_flutter: Supabase client for the staff dashboard (BK-045 – BK-048, D1 = Supabase, D2); MIT, supabase.com; talks only to the center's own Supabase project (URL and anon key from build config, never in the repo); no analytics or ads. Transitive: supabase, gotrue, postgrest, realtime_client, storage_client, functions_client, app_links, url_launcher, shared_preferences.
 supabase_flutter
+# url_launcher: opens an invitation in the Binaa app from the dashboard invitation page (BK-040, BK-046); BSD-3, flutter.dev, already a transitive dependency of supabase_flutter, no network or analytics.
+url_launcher

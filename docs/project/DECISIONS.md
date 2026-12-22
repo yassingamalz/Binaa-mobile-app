@@ -11,7 +11,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D4 | Offline strategy | Decided |
 | D5 | Team and roles | Decided |
 | D6 | Clinical owner | Open |
-| D7 | Hosting and data protection | Open |
+| D7 | Hosting and data protection | Decided in part |
 | D8 | Orientation per module/role | Decided |
 | D9 | App and module name | Decided |
 | D10 | App structure | Decided |
@@ -25,7 +25,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D18 | Egyptian Arabic voice-over source | Decided |
 | D19 | Assessments and play without diagnosis | Decided |
 | D20 | Center operations in scope (scheduling, finance, reception) | Decided |
-| D21 | App bundle identifier | Open |
+| D21 | App bundle identifier | Decided |
 | D22 | Role selection | Decided |
 | D23 | Gamification adjustments to the references | Decided |
 | D24 | Rewards store (spend stars on rewards) | Decided |
@@ -34,7 +34,7 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 | D27 | Free play in the skills world | Decided |
 | D28 | Content authoring in the MVP | Decided |
 | D29 | Gap engines #26–#28 | Decided |
-| D30 | Store category | Open |
+| D30 | Store category | Decided |
 | D31 | Crash reporting tool | Open |
 | D32 | Admin access to clinical data | Decided |
 | D33 | Child settings editable by guardians | Decided |
@@ -110,18 +110,20 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Options: name to be provided by the user.
 - Claude recommendation [Suggestion]: name one owner with a fixed weekly review slot (project plan, Risks).
 - User comment (2026-12-06): "Te lo dico più avanti"
+- User answer (2026-12-22, interactive question): "Build now, name later (Recommended)" – features are finished meanwhile, activities stay drafts until the specialist is named
 - User decision:
 - Date decided:
 - Impact: Gate G1 (specialist approves the skill taxonomy), BK-012, BK-027
 
 ### D7 – Hosting and data protection
-- Status: Open
+- Status: Decided in part
 - Question: Where are children's data stored, and which legal requirements apply?
 - Options: to be defined after a legal check (Egyptian Personal Data Protection Law 151/2020; GDPR where applicable – project plan).
 - Claude recommendation [Suggestion]: legal check before Phase 2; data minimisation; no analytics SDKs with child data.
 - User comment (2026-12-06): "Chiedo a un consulente" – action on the user: legal check before Phase 2
-- User decision:
-- Date decided:
+- User decision (2026-12-22, interactive question): "Free now, paid at launch (Recommended)"
+- Date decided: 2026-12-22
+- Scope: hosted Supabase Free with FICTIONAL data only while the app is built and tested; Supabase Pro (backups, no pausing) before real families use it. Still open: the legal check (law 151/2020, GDPR) before any real child data, and the region that follows from it.
 - Impact: D1, BK-018 (NFR), BK-020, BK-021
 - Input from BK-010 (docs/01-market-analysis.md, section on regulation, sources there): under Egypt PDPL 151/2020 children's data is sensitive and needs guardian consent; the Executive Regulations (Decision 816/2025) were reported issued on 1 Nov 2025; licences for controllers and a licence/permit for transfers to hosting outside Egypt are reported. Affects D14 (BaaS hosting region). Legal check still needed.
 
@@ -247,13 +249,14 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-016, BK-017, BK-020, BK-021, BK-023, roles (receptionist, manager)
 
 ### D21 – App bundle identifier
-- Status: Open
+- Status: Decided
 - Question: Which identifier do the Android/iOS apps use? It is very hard to change after the first store upload. (from BK-029)
 - Options: A) com.benaacenter.benaa_app (current [Assumption])  B) Based on a domain the center owns (reverse domain)
 - Claude recommendation [Suggestion]: B if the center owns a domain; otherwise A.
 - User comment (2026-12-06): "Decido più avanti" – must be decided before the first store upload
-- User decision:
-- Date decided:
+- User decision (2026-12-22, interactive question): "com.binaacenter.mobile"
+- Date decided: 2026-12-22
+- Applied with BK-112 (Android applicationId and iOS bundle ID).
 - Impact: apps/benaa_app android/ios config, store listings
 
 ### D22 – Role selection
@@ -329,12 +332,13 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: docs/04-game-engine-catalog.md, BK-023
 
 ### D30 – Store category
-- Status: Open
+- Status: Decided
 - Question: List the app in Apple's Kids Category / Google Play "designed for children", or as a general app with a protected child mode? (from BK-018 Q2) It changes which store rules apply (analytics, ads, links, parental gates).
 - Options (BK-021, docs/12-architecture.md, store policy pages read 2026-12-06): A) Kids Category / Play children-only listing  B) General listing with a protected child mode (Apple 2.3.8 and 5.1.4 / Play Families policy may still apply)  C) Private / unlisted distribution for the pilot (rules [Unverified])
 - Claude recommendation [Suggestion]: build to the rules of option A whatever the listing; C for the pilot; choose A or B after the D7 legal check.
-- User decision:
-- Date decided:
+- User decision (2026-12-22, interactive question): "Private first, then public (Recommended)"
+- Date decided: 2026-12-22
+- Scope: private or unlisted distribution first, built to the rules of option A; the public category is chosen after the legal check of D7.
 - Impact: BK-021, D31, store release
 
 ### D31 – Crash reporting tool

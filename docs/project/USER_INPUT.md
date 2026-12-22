@@ -213,3 +213,11 @@ Written into: BACKLOG BK-084 – BK-086, BK-094, CHANGELOG, ASSET_REQUESTS AR-00
 Interpretation: the validator keeps the limit of 2 MiB per activity (pictures and audio an activity downloads); it is no longer an assumption. PR #19 (wave C3) and PR #20 (G3) were merged with CI green before the question.
 Written into: DECISIONS D79, BACKLOG BK-115, tool/content/validate.py, tool/content/README.md, CHANGELOG.
 
+## 2026-12-22 – The full application: open decisions (interactive questions, D65)
+> I don't want just a pilot application, but the full functionality application also.
+> Answers: D7 "Free now, paid at launch (Recommended)" · D6 "Build now, name later (Recommended)" · D21 "com.binaacenter.mobile" · D30 "Private first, then public (Recommended)" · BK-030 "Center announcements,Parent–specialist messages,Appointments,Documents and forms" · BK-093 "Only our center"
+> parents comunication for now leave it under build
+> yes, start now and do the rename after PR 20 and look also from what comed from antoher chat
+
+Interpretation: the goal is the complete application for one center. The four parts of BK-030 are its later scope; for now the parent home shows a "Soon" tile. Multi-center (BK-093) stays out. First the connections (internet permission, invitation links, sync status), then the rename BK-112 with the new application ID.
+Written into: DECISIONS D6, D7, D21, D30, BACKLOG BK-030, BK-040, BK-051, BK-093, BK-112, BK-120, CHANGELOG.
