@@ -67,7 +67,7 @@ APP_PUBSPEC = os.path.join("apps", "benaa_app", "pubspec.yaml")
 TAXONOMY_DOC = os.path.join("docs", "03-skill-taxonomy.md")
 CATALOG_DOC = os.path.join("docs", "04-game-engine-catalog.md")
 # BK-115 / NFR-PERF-05: largest download of one activity (the files of
-# activity_assets()). [Assumption – pending user choice] 2 MiB: the largest
+# activity_assets()). 2 MiB (D79, user 2026-12-22): the largest
 # activities measured on 2026-12-21 use all 36 pictures of CS-OBJECTS-01,
 # 1,001,002 bytes (e.g. ACT-MATCH_OBJECT-0001), so 2 MB leaves room for the recorded voices (BK-061) and still
 # fails a picture that slips in at the 1024 px master size. docs/17 §6.2.

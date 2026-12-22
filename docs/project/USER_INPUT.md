@@ -206,3 +206,10 @@ Written into: BK-056, BK-119, CHANGELOG.
 
 Interpretation: the start message of this session described an older main (BK-083 and the first BK-061 slice were already merged), so the block was chosen again from the current backlog. The orchestrator opens the PR for `binaa/wave-c3-engines` (BK-084, BK-085, BK-086, BK-094) and merges it with CI green; then one PR on `binaa/bk-060-115-052-g3` with BK-060, BK-115 and the BK-052 contract test suite. AR-001 stays open until the Center sends the original vector logo; Codex makes raster images only and is not used to redraw the Center's logo.
 Written into: BACKLOG BK-084 – BK-086, BK-094, CHANGELOG, ASSET_REQUESTS AR-001.
+
+## 2026-12-22 – D79 budget per activity (interactive question, D65)
+> Answer: D79 "2 MB (Recommended)"
+
+Interpretation: the validator keeps the limit of 2 MiB per activity (pictures and audio an activity downloads); it is no longer an assumption. PR #19 (wave C3) and PR #20 (G3) were merged with CI green before the question.
+Written into: DECISIONS D79, BACKLOG BK-115, tool/content/validate.py, tool/content/README.md, CHANGELOG.
+
