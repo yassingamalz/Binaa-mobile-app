@@ -271,7 +271,17 @@ class ChoiceBoard extends StatelessWidget {
         final gap = max(6.0, props.targetSize * 0.12);
         var rest = area.height - (hasPrompt ? chip + gap : 0);
         var stimulus = 0.0;
-        if (hasStimulus) {
+        // Phones in landscape: one picture stands beside the cards, so both
+        // use the full height instead of half of it (BK-127).
+        final beside =
+            trial.stimulus.length == 1 && area.width > area.height * 1.6;
+        if (beside) {
+          stimulus = [
+            area.height,
+            area.width * 0.36,
+            props.targetSize * 1.5,
+          ].reduce(min);
+        } else if (hasStimulus) {
           stimulus = min(rest * 0.48, props.targetSize * 1.25);
           if (rest - stimulus - gap < minCard) {
             stimulus = max(0, rest - gap - minCard);
@@ -282,8 +292,9 @@ class ChoiceBoard extends StatelessWidget {
           chip = max(0, chip - (minCard - rest));
           rest = minCard;
         }
+        final width = beside ? area.width - stimulus - gap * 2 : area.width;
         final layout = cardLayout(
-          Size(area.width, max(minCard, rest)),
+          Size(width, max(minCard, rest)),
           trial.options.length,
           props.targetSize,
         );
@@ -304,39 +315,50 @@ class ChoiceBoard extends StatelessWidget {
             ),
           );
         }
-        return Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (hasPrompt && chip > 0) ...[
-                PromptChip(
-                  key: const Key('choicePrompt'),
-                  text: props.strings.text(
-                    trial.promptKey!,
-                    addressee: trial.promptAddressee ?? props.addressee,
-                  ),
-                  height: chip,
-                  maxWidth: area.width,
-                  swatch: trial.promptColor == null
-                      ? null
-                      : BinaaPlayPalette.of(BinaaTokens.of(context))
-                            .itemColor(trial.promptColor!),
+        final panel = StimulusPanel(
+          key: const Key('choiceStimulus'),
+          props: props,
+          faces: trial.stimulus,
+          height: stimulus,
+          maxWidth: area.width,
+        );
+        final board = Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (hasPrompt && chip > 0) ...[
+              PromptChip(
+                key: const Key('choicePrompt'),
+                text: props.strings.text(
+                  trial.promptKey!,
+                  addressee: trial.promptAddressee ?? props.addressee,
                 ),
-                SizedBox(height: gap),
-              ],
-              if (hasStimulus && stimulus > 0) ...[
-                StimulusPanel(
-                  key: const Key('choiceStimulus'),
-                  props: props,
-                  faces: trial.stimulus,
-                  height: stimulus,
-                  maxWidth: area.width,
-                ),
-                SizedBox(height: gap),
-              ],
-              ...rows,
+                height: chip,
+                maxWidth: width,
+                swatch: trial.promptColor == null
+                    ? null
+                    : BinaaPlayPalette.of(BinaaTokens.of(context))
+                          .itemColor(trial.promptColor!),
+              ),
+              SizedBox(height: gap),
             ],
-          ),
+            if (hasStimulus && stimulus > 0 && !beside) ...[
+              panel,
+              SizedBox(height: gap),
+            ],
+            ...rows,
+          ],
+        );
+        return Center(
+          child: beside
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    panel,
+                    SizedBox(width: gap * 2),
+                    board,
+                  ],
+                )
+              : board,
         );
       },
     );

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-SEQUENCE_COMPLETE-0002",
+  "version": 1,
+  "engineId": "ENG.SEQUENCE_COMPLETE",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.SEQ",
+    "secondary": [
+      "COG.LOG"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_sequence_complete.mp3",
+      "audioGirl": "ar/audio/instr/instr_sequence_complete_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_sequence_complete.mp3"
+    }
+  },
+  "questionCount": 5,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "sequenceType": "pattern",
+    "pattern": "ABC",
+    "patternBy": "shape",
+    "visibleLength": 6,
+    "missingPositions": "last",
+    "answerMode": "tapOption",
+    "optionsCount": 4
+  },
+  "contentRef": {
+    "contentSetId": "CS-SHAPES-01",
+    "selection": "random",
+    "itemTags": {
+      "color": "orange"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Harder variant of ACT-SEQUENCE_COMPLETE-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting."
+  }
+}

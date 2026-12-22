@@ -1,7 +1,7 @@
 // Golden screenshots of BK-064 (CLAUDE.md section 6): a skill world opened
 // from C02, inside the child shell (rail D68 B).
-// - world_list (shapes & colours: 3 assigned activities) and world_empty
-//   (focus: none assigned): 2 languages x 5 devices x landscape = 20 (D8)
+// - world_list (shapes & colours, more than three games) and world_empty
+//   (focus, with a plan of one shape game): 2 languages x 5 devices x landscape = 20 (D8)
 // - world_list in low-stimulation and high-contrast mode: ipad11 and
 //   iphone landscape, 2 languages = 8
 // - world_list_played: the "played today" check on one card (user
@@ -35,7 +35,13 @@ void main() {
     BinaaThemeMode themeMode = BinaaThemeMode.standard,
   }) async {
     setDevice(tester, device, Orientation.landscape);
-    await openWorld(tester, Locale(languageCode), world, themeMode: themeMode);
+    await openWorld(
+      tester,
+      Locale(languageCode),
+      world,
+      themeMode: themeMode,
+      assigned: world == SkillWorld.focus ? onlyShapes : null,
+    );
     expect(tester.takeException(), isNull);
     await expectLater(
       find.byType(MaterialApp),

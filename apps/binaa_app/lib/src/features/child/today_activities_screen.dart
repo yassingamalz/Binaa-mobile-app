@@ -90,13 +90,40 @@ class _Cards extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final gap = 14 * f;
-    // Three cards fit side by side as in the reference; more scroll.
-    final shown = math.min(items.length, 3).clamp(1, 3);
-    final width = math.max(
-      0.0,
-      math.min(220 * f, (box.width - gap * (shown - 1)) / shown),
+    Widget card(TodayItem item, Size size) => SizedBox.fromSize(
+      size: size,
+      child: _TodayCard(
+        item: item,
+        done: done.contains(item.activityId),
+        f: f,
+        onOpen: () => onOpen(item),
+      ),
     );
-    final height = math.max(0.0, math.min(box.height, width * 1.25));
+    // Up to three cards stand side by side, as in the reference.
+    final three = math.max(0.0, math.min(220 * f, (box.width - gap * 2) / 3));
+    final rowHeight = (box.height - gap) / 2;
+    if (items.length > 3 && items.length <= 6 && rowHeight >= 170 * f) {
+      // Tablets: the whole session in two rows, nothing to scroll.
+      final size = Size(three, math.min(rowHeight, three * 1.05));
+      return Center(
+        child: Wrap(
+          key: const Key('todayCards'),
+          alignment: WrapAlignment.center,
+          spacing: gap,
+          runSpacing: gap,
+          children: [for (final i in items) card(i, size)],
+        ),
+      );
+    }
+    // Phones: more cards scroll sideways; the next one shows its edge, so
+    // the child sees that there is more.
+    final width = items.length <= 3
+        ? three
+        : math.max(0.0, math.min(220 * f, (box.width - gap * 3) / 3.35));
+    final height = math.max(
+      0.0,
+      math.min(box.height, width * (items.length > 3 ? 1.5 : 1.25)),
+    );
     return Center(
       child: SizedBox(
         height: height,
@@ -106,15 +133,7 @@ class _Cards extends ConsumerWidget {
           shrinkWrap: true,
           itemCount: items.length,
           separatorBuilder: (_, _) => SizedBox(width: gap),
-          itemBuilder: (context, i) => SizedBox(
-            width: width,
-            child: _TodayCard(
-              item: items[i],
-              done: done.contains(items[i].activityId),
-              f: f,
-              onOpen: () => onOpen(items[i]),
-            ),
-          ),
+          itemBuilder: (context, i) => card(items[i], Size(width, height)),
         ),
       ),
     );

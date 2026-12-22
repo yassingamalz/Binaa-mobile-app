@@ -89,7 +89,7 @@ void main() {
   });
 
   group('BK-063 C03 today', () {
-    testWidgets('start training opens today with the three demo cards, '
+    testWidgets('start training opens today with the session of the day, '
         'a card opens C04 and its start opens C05', (tester) async {
       setDevice(tester, _device('ipad11'), Orientation.landscape);
       await pumpChildApp(tester);
@@ -104,7 +104,10 @@ void main() {
       await loadChild(tester);
       expect(_key('activityDetailsScreen'), findsOneWidget);
       expect(_key('detailsGoal'), findsOneWidget);
-      expect(find.text('اختر المختلف'), findsOneWidget);
+      expect(
+        find.text('ضع إصبعك على النقطة الخضراء واتبع الخط'),
+        findsOneWidget,
+      );
       await tester.tap(_key('detailsStart'));
       await loadChild(tester);
       expect(find.byType(ActivityPlayerScreen), findsOneWidget);

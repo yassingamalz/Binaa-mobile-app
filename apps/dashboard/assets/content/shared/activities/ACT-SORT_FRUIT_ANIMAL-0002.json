@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-SORT_FRUIT_ANIMAL-0002",
+  "version": 1,
+  "engineId": "ENG.CATEGORY_SORT",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.CLS",
+    "secondary": [
+      "VIS.MAS"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_sort_basket.mp3",
+      "audioGirl": "ar/audio/instr/instr_sort_basket_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_sort_basket.mp3"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 2,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "sortBy": "group",
+    "bins": [
+      "fruit",
+      "animal",
+      "vehicle"
+    ],
+    "binLabels": {
+      "fruit": "bin_fruit",
+      "animal": "bin_animal",
+      "vehicle": "bin_vehicle"
+    },
+    "binSamples": {
+      "fruit": "fruit_apple",
+      "animal": "animal_cat",
+      "vehicle": "vehicle_car"
+    }
+  },
+  "contentRef": {
+    "contentSetId": "CS-OBJECTS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Harder variant of ACT-SORT_FRUIT_ANIMAL-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting."
+  }
+}

@@ -11,6 +11,7 @@ import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'bk064_helpers.dart';
 import 'helpers/devices.dart';
 import 'helpers/pump_app.dart';
 
@@ -129,12 +130,13 @@ void main() {
   testWidgets('C02: worlds with games first and large, the others later '
       '(U14)', (tester) async {
     setDevice(tester, _device('iphone'), Orientation.landscape);
-    await pumpBinaaApp(
-      tester,
-      const Locale('ar'),
-      startScreen: BinaaStartScreen.skillsWorld,
-    );
-    // Feelings and speech are here with their recordings (U01, BK-119).
+    // A plan with games in four worlds only.
+    await pumpWorldsOfPlan(tester, const Locale('ar'), const [
+      'ACT-SORT_COLOR-0001',
+      'ACT-ODD_SHAPE-0001',
+      'ACT-SOUND_WORD-0001',
+      'ACT-EMOTION_FACE-0001',
+    ]);
     const firstRow = ['thinking', 'shapesColours', 'speech', 'feelings'];
     const secondRow = [
       'focus',

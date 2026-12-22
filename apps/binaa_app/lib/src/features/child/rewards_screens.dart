@@ -350,7 +350,7 @@ class _RewardTile extends StatelessWidget {
                     children: [
                       if (fill case final value?) ...[
                         Expanded(
-                          child: _StarBar(
+                          child: StarBar(
                             key: const Key('nextRewardBar'),
                             value: value,
                             height: 18 * f,
@@ -388,8 +388,8 @@ class _RewardTile extends StatelessWidget {
 }
 
 /// A bar that fills with the child's stars from the start side.
-class _StarBar extends StatelessWidget {
-  const _StarBar({super.key, required this.value, required this.height});
+class StarBar extends StatelessWidget {
+  const StarBar({super.key, required this.value, required this.height});
 
   final double value;
   final double height;

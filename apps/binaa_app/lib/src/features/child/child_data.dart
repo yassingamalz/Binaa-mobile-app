@@ -246,8 +246,8 @@ int _demoTodayCount(Ref ref) =>
 /// Today's assigned activities (FR-CM-02): due today on the device's local
 /// date, playable in this context (home or center), in the specialist's
 /// order; activities this app version cannot play, or that need an adult
-/// reader ([offeredHereProvider]), are left out. The demo child gets the
-/// first demo activities.
+/// reader ([offeredHereProvider]), are left out. The demo child has no
+/// specialist's order: it gets the [dailySession] of the day.
 final todayActivitiesProvider = FutureProvider<List<TodayItem>>((ref) async {
   final plan = await ref.watch(childPlanProvider.future);
   final now = ref.watch(clockProvider)().toLocal();
@@ -277,7 +277,13 @@ final todayActivitiesProvider = FutureProvider<List<TodayItem>>((ref) async {
               : picked[i].assignmentId,
         ),
   ];
-  return demo ? items.take(_demoTodayCount(ref)).toList() : items;
+  if (!demo) return items;
+  final session = dailySession(
+    [for (final i in items) i.activity],
+    now,
+    size: _demoTodayCount(ref),
+  );
+  return [for (final a in session) TodayItem(activity: a)];
 });
 
 /// Progress of the current child, on the device (BK-067).

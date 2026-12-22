@@ -65,6 +65,7 @@ class WorldActivitiesScreen extends ConsumerWidget {
           f,
           constraints.biggest,
           compact: compact,
+          cards: activities.value?.length ?? 0,
           scaler: MediaQuery.textScalerOf(context),
         );
         return Padding(
@@ -128,6 +129,7 @@ class _WorldSizes {
     this.f,
     Size content, {
     required this.compact,
+    required int cards,
     required TextScaler scaler,
   }) {
     headerHeight = math.max(backButton, scaler.scale(titleFont) * 1.4);
@@ -140,7 +142,9 @@ class _WorldSizes {
       0,
       [
         BinaaChildSizes.activityCardMaxWidth * f,
-        (width - 2 * gap) / 3,
+        // More than three: the next card shows its edge, so the child sees
+        // that the row goes on.
+        if (cards > 3) (width - 3 * gap) / 3.35 else (width - 2 * gap) / 3,
         height * 0.8,
       ].reduce(math.min),
     );

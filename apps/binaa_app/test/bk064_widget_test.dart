@@ -22,7 +22,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'bk064_helpers.dart';
 import 'helpers/devices.dart';
-import 'helpers/layout_checks.dart';
 import 'helpers/pump_app.dart';
 import 'helpers/test_fonts.dart';
 
@@ -34,6 +33,17 @@ const _visIds = [
   'ACT-MATCH_SHAPE-0001',
   'ACT-ODD_COLOR-0001',
   'ACT-MATCH_OBJECT-0001',
+  'ACT-MISSING_PART-0001',
+  'ACT-COLOR_FIND-0001',
+  'ACT-REPEAT_SEQUENCE-0001',
+  'ACT-WHAT_IS_MISSING-0001',
+  'ACT-SPOT_DIFFERENCE-0001',
+  'ACT-REPEAT_SEQUENCE-0002',
+  'ACT-WHAT_IS_MISSING-0002',
+  'ACT-SPOT_DIFFERENCE-0002',
+  'ACT-MISSING_PART-0002',
+  'ACT-COLOR_FIND-0002',
+  'ACT-MATCH_OBJECT-0002',
 ];
 
 /// The VIS activities among the shape and colour activities.
@@ -104,7 +114,12 @@ void main() {
     tester,
   ) async {
     setDevice(tester, _device('ipad11'), Orientation.landscape);
-    await openWorld(tester, const Locale('ar'), SkillWorld.focus);
+    await openWorld(
+      tester,
+      const Locale('ar'),
+      SkillWorld.focus,
+      assigned: onlyShapes,
+    );
     expect(find.byKey(const Key('worldEmptyState')), findsOneWidget);
     expect(find.text('لا توجد ألعاب هنا الآن'), findsOneWidget);
     expect(find.text('اختر عالمًا آخر لتلعب فيه'), findsOneWidget);
@@ -310,9 +325,14 @@ void main() {
             );
             tester.platformDispatcher.textScaleFactorTestValue =
                 binaaMaxTextScale;
-            await openWorld(tester, Locale(code), world);
+            await openWorld(
+              tester,
+              Locale(code),
+              world,
+              assigned: world == SkillWorld.focus ? onlyShapes : null,
+            );
             expect(tester.takeException(), isNull);
-            expect(layoutProblems(tester), isEmpty);
+            expect(worldLayoutProblems(tester), isEmpty);
             final screen =
                 Offset.zero &
                 tester.view.physicalSize / tester.view.devicePixelRatio;
@@ -359,7 +379,7 @@ void main() {
         themeMode: mode,
       );
       expect(tester.takeException(), isNull);
-      expect(layoutProblems(tester), isEmpty);
+      expect(worldLayoutProblems(tester), isEmpty);
       expect(find.text('العب'), findsNWidgets(_visIds.length));
     });
   }

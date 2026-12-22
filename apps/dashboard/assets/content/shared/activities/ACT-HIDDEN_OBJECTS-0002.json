@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-HIDDEN_OBJECTS-0002",
+  "version": 1,
+  "engineId": "ENG.HIDDEN_OBJECTS",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "ATT",
+  "targetSkills": {
+    "primary": "ATT.VSR",
+    "secondary": [
+      "VIS.FGR"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_hidden_objects.mp3",
+      "audioGirl": "ar/audio/instr/instr_hidden_objects_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_hidden_objects.mp3"
+    }
+  },
+  "questionCount": 8,
+  "distractorCount": 12,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "targetCount": 4,
+    "distractorCount": 12
+  },
+  "contentRef": {
+    "contentSetId": "CS-OBJECTS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Harder variant of ACT-HIDDEN_OBJECTS-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting."
+  }
+}

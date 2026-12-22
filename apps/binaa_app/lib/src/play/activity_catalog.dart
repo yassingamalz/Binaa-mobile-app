@@ -39,6 +39,44 @@ const List<String> demoActivityIds = [
   // BK-119: spoken words and their pictures.
   'ACT-SOUND_WORD-0001',
   'ACT-SOUND_WORD-0002',
+  // BK-127: the engines of BK-084 and BK-085, until now only reachable by
+  // ID. A story comes back by itself when its pages are recorded
+  // ([LoadedActivity.needsReader]). The gap engines stay out (D29).
+  'ACT-SEQUENCE_COMPLETE-0001',
+  'ACT-MATCH_RELATED-0001',
+  'ACT-MISSING_PART-0001',
+  'ACT-DRAG_PUZZLE-0001',
+  'ACT-ROUTINE_ORDER-0001',
+  'ACT-COMPARE_SIZE-0001',
+  'ACT-SENTENCE_BUILDER-0001',
+  'ACT-SOCIAL_CHOICE-0001',
+  'ACT-OBJECT_FUNCTION-0001',
+  'ACT-COLOR_FIND-0001',
+  'ACT-COUNTING-0001',
+  'ACT-REPEAT_SEQUENCE-0001',
+  'ACT-WHAT_IS_MISSING-0001',
+  'ACT-HIDDEN_OBJECTS-0001',
+  'ACT-AUDIO_INSTRUCTIONS-0001',
+  'ACT-SPOT_DIFFERENCE-0001',
+  'ACT-TRACE-0001',
+  'ACT-MAZE-0001',
+  'ACT-STORY-0001',
+  // BK-127: harder variants of the same games (draft, D6).
+  'ACT-COUNTING-0002',
+  'ACT-MAZE-0002',
+  'ACT-SEQUENCE_COMPLETE-0002',
+  'ACT-MEMORY_ANIMAL-0002',
+  'ACT-REPEAT_SEQUENCE-0002',
+  'ACT-WHAT_IS_MISSING-0002',
+  'ACT-HIDDEN_OBJECTS-0002',
+  'ACT-SPOT_DIFFERENCE-0002',
+  'ACT-TRACE-0002',
+  'ACT-MISSING_PART-0002',
+  'ACT-COLOR_FIND-0002',
+  'ACT-SORT_COLOR-0002',
+  'ACT-SORT_FRUIT_ANIMAL-0002',
+  'ACT-DRAG_PUZZLE-0002',
+  'ACT-MATCH_OBJECT-0002',
 ];
 
 /// Version of the app in result events (pubspec.yaml `version`).

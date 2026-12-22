@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-MISSING_PART-0002",
+  "version": 1,
+  "engineId": "ENG.MISSING_PART",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "VIS",
+  "targetSkills": {
+    "primary": "VIS.CLO",
+    "secondary": [
+      "VIS.DSC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_missing_part.mp3",
+      "audioGirl": "ar/audio/instr/instr_missing_part_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_missing_part.mp3"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 3,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "answerMode": "tap",
+    "optionsCount": 4
+  },
+  "contentRef": {
+    "contentSetId": "CS-C3A_OBJECTS-01",
+    "selection": "random",
+    "itemTags": {
+      "quarters": "full"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Harder variant of ACT-MISSING_PART-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting."
+  }
+}

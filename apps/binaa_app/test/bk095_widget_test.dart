@@ -148,12 +148,12 @@ void main() {
           ? expect(a.center.dx, greaterThan(b.center.dx))
           : expect(a.center.dx, lessThan(b.center.dx));
       Rect rect(String name) => tester.getRect(find.byKey(Key('world_$name')));
-      // The worlds with games, then the others (U14).
-      before(rect('thinking'), rect('shapesColours'));
+      // Every world has games now (BK-127): five, then four.
+      before(rect('thinking'), rect('focus'));
+      before(rect('focus'), rect('shapesColours'));
       expect(rect('shapesColours').top, rect('thinking').top);
-      expect(rect('focus').top, greaterThan(rect('thinking').bottom));
-      before(rect('focus'), rect('sounds'));
-      before(rect('sounds'), rect('independence'));
+      expect(rect('movement').top, greaterThan(rect('thinking').bottom));
+      before(rect('movement'), rect('independence'));
       // The rail comes first (start side), then the tiles.
       final rail = tester.getRect(find.byKey(const Key('childNavRail')));
       before(rail, rect('thinking'));
@@ -469,8 +469,8 @@ void main() {
         );
         final title = tester.getRect(find.text('Skills world'));
         final first = tester.getRect(find.byKey(const Key('world_thinking')));
-        // Feelings is back with its recorded words (BK-119).
-        final last = tester.getRect(find.byKey(const Key('world_feelings')));
+        // Every world has games now (BK-127): speech ends the first row.
+        final last = tester.getRect(find.byKey(const Key('world_speech')));
         final gridCentre = (first.left + last.right) / 2;
         expect(
           title.center.dx,

@@ -93,6 +93,61 @@ final worldActivitiesProvider =
       ];
     });
 
+/// The game after [activityId] in the same world, round robin, so a child
+/// who chose a world stays in it (BK-127); [activityId] itself when it is
+/// the only one.
+final nextInWorldProvider =
+    FutureProvider.family<String, ({SkillWorld world, String activityId})>((
+      ref,
+      from,
+    ) async {
+      final list = await ref.watch(worldActivitiesProvider(from.world).future);
+      if (list.isEmpty) return from.activityId;
+      final at = list.indexWhere(
+        (a) => a.config.activityId.value == from.activityId,
+      );
+      return list[(at + 1) % list.length].config.activityId.value;
+    });
+
+/// Games of one day for a child without a specialist's plan (BK-127): a
+/// short, varied session, other games every day. Short on purpose: the
+/// session ends, it does not go on for ever (NFR-SAFE-04).
+/// [Assumption – pending D6] the number.
+const int dailySessionSize = 5;
+
+/// [size] of [all] for [day]. The session walks through the worlds in turn
+/// (five games come from five worlds when there are that many) and every
+/// time a world has its turn again it gives its next game, so all games
+/// come round. The same day gives the same session. Easier games first.
+List<LoadedActivity> dailySession(
+  List<LoadedActivity> all,
+  DateTime day, {
+  int size = dailySessionSize,
+}) {
+  if (all.length <= size) return all;
+  final perDomain = <String, List<LoadedActivity>>{};
+  for (final a in all) {
+    perDomain.putIfAbsent(a.config.domain.value, () => []).add(a);
+  }
+  final pools = perDomain.values.toList();
+  final dayNumber =
+      DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/
+      Duration.millisecondsPerDay;
+  final chosen = <LoadedActivity>{};
+  for (var turn = dayNumber * size; chosen.length < size; turn++) {
+    final pool = pools[turn % pools.length];
+    chosen.add(pool[(turn ~/ pools.length) % pool.length]);
+  }
+  final picked = [for (final (i, a) in chosen.indexed) (order: i, activity: a)];
+  picked.sort((a, b) {
+    final c = (a.activity.config.difficulty ?? '').compareTo(
+      b.activity.config.difficulty ?? '',
+    );
+    return c != 0 ? c : a.order.compareTo(b.order);
+  });
+  return [for (final p in picked) p.activity];
+}
+
 /// The worlds with at least one game for the child now (U14), from the
 /// same list the worlds open with.
 final worldsWithGamesProvider = FutureProvider<Set<SkillWorld>>((ref) async {

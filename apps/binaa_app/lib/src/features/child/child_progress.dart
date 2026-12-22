@@ -258,6 +258,42 @@ class ChildProgress {
   int get hashCode => Object.hash(stars, completed, perDomain.length);
 }
 
+/// What one completed activity adds on the way to the stickers (BK-127):
+/// shown on the end screen, so the child sees where the stars go.
+@immutable
+class RewardStep {
+  const RewardStep({
+    required this.reward,
+    required this.from,
+    required this.to,
+    required this.unlocked,
+  });
+
+  /// The step between two states; null when every sticker is open already.
+  static RewardStep? between(ChildProgress before, ChildProgress after) {
+    for (final r in ChildReward.values) {
+      if (r.unlockedBy(before)) continue;
+      final unlocked = r.unlockedBy(after);
+      return RewardStep(
+        reward: r,
+        from: before.towardsNextReward,
+        to: unlocked ? 1 : after.towardsNextReward,
+        unlocked: unlocked,
+      );
+    }
+    return null;
+  }
+
+  final ChildReward reward;
+
+  /// Share 0–1 of the way before and after the activity.
+  final double from;
+  final double to;
+
+  /// This activity opened [reward].
+  final bool unlocked;
+}
+
 /// The FICTIONAL journey of the demo child (no accounts): the numbers of
 /// the demo profile (320 stars, 12 activities, 5 badges), so C07 – C09
 /// show the references' state.
