@@ -1513,6 +1513,24 @@ abstract class AppLocalizations {
   /// **'السبب والنتيجة'**
   String get gameNameCauseEffect;
 
+  /// Name of the game type ENG.BUBBLES
+  ///
+  /// In ar, this message translates to:
+  /// **'فرقعة الفقاعات'**
+  String get gameNameBubbles;
+
+  /// Name of the game type ENG.COLORING
+  ///
+  /// In ar, this message translates to:
+  /// **'تلوين الصورة'**
+  String get gameNameColoring;
+
+  /// Name of the game type ENG.BUILD_STEPS
+  ///
+  /// In ar, this message translates to:
+  /// **'البناء خطوة بخطوة'**
+  String get gameNameBuildSteps;
+
   /// Calm name for a game type this version does not know
   ///
   /// In ar, this message translates to:
@@ -7727,6 +7745,18 @@ abstract class AppLocalizations {
   /// **'صور القصة'**
   String get dashBuilderBankStory;
 
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'رسوم للتلوين'**
+  String get dashBuilderBankColoring;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء للبناء'**
+  String get dashBuilderBankBuilds;
+
   /// Picture bank without a known name
   ///
   /// In ar, this message translates to:
@@ -7936,6 +7966,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'عدد الأشياء المختبئة'**
   String get dashBuilderParamTargets;
+
+  /// Game setting (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'فقاعات يفرقعها الطفل'**
+  String get dashBuilderParamBubbles;
+
+  /// Game setting (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'الفقاعات الأخرى'**
+  String get dashBuilderParamOtherBubbles;
+
+  /// Game setting (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'سرعة الفقاعات'**
+  String get dashBuilderParamPace;
+
+  /// Game setting value (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'ثابتة'**
+  String get dashBuilderOptionStill;
+
+  /// Game setting value (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'بطيئة'**
+  String get dashBuilderOptionSlow;
+
+  /// Game setting value (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'أسرع قليلًا'**
+  String get dashBuilderOptionSteady;
+
+  /// Game setting (colouring)
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الألوان المعروضة'**
+  String get dashBuilderParamPots;
+
+  /// Game setting (build in steps)
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار مكان القطعة التالية'**
+  String get dashBuilderParamShowPlace;
 
   /// Game setting: counting
   ///

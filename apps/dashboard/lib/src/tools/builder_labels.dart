@@ -45,6 +45,8 @@ String bankName(AppLocalizations l, String contentSetId) =>
       'CS-C3A_FACES-01' => l.dashBuilderBankSocial,
       'CS-C3B_SENTENCE-01' => l.dashBuilderBankSentence,
       'CS-C3C_STORY-01' => l.dashBuilderBankStory,
+      'CS-PICTURES-01' => l.dashBuilderBankColoring,
+      'CS-BUILDS-01' => l.dashBuilderBankBuilds,
       _ => l.dashBuilderBankOther,
     };
 
@@ -151,6 +153,27 @@ List<BuilderSetting> builderSettings(
       engine == 'ENG.HIDDEN_OBJECTS' ? numbers(2, 16) : numbers(1, 12),
       help: l.dashBuilderParamOtherPicturesHelp,
     ),
+    'targetCount' when engine == 'ENG.BUBBLES' => BuilderSetting(
+      key,
+      l.dashBuilderParamBubbles,
+      numbers(1, 5),
+    ),
+    'otherCount' => BuilderSetting(
+      key,
+      l.dashBuilderParamOtherBubbles,
+      numbers(1, 7),
+    ),
+    'pace' => BuilderSetting(key, l.dashBuilderParamPace, [
+      BuilderOption(0, l.dashBuilderOptionStill),
+      BuilderOption(1, l.dashBuilderOptionSlow),
+      BuilderOption(2, l.dashBuilderOptionSteady),
+    ]),
+    'pots' => BuilderSetting(
+      key,
+      l.dashBuilderParamPots,
+      numbers(2, draft.engineParams['mode'] == 'free' ? 5 : 6),
+    ),
+    'showPlace' => BuilderSetting(key, l.dashBuilderParamShowPlace, const []),
     'targetCount' => BuilderSetting(
       key,
       l.dashBuilderParamTargets,
@@ -335,7 +358,12 @@ String builderFix(
         : l.dashBuilderFixPictures(count.label);
   }
   if (field.startsWith('engineParams.')) {
-    final own = named([field.substring('engineParams.'.length)]);
+    // A picture to colour needs at least as many colours as it has.
+    final own = named([
+      field.startsWith('engineParams.pictures')
+          ? 'pots'
+          : field.substring('engineParams.'.length),
+    ]);
     if (own != null) {
       return _countKeys.contains(own.key)
           ? l.dashBuilderFixPictures(own.label)
@@ -357,4 +385,5 @@ const _countKeys = [
   'padCount',
   'targetCount',
   'distractorCount',
+  'otherCount',
 ];

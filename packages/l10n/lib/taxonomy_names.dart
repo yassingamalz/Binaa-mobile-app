@@ -123,5 +123,8 @@ String gameTypeName(AppLocalizations l, String engineId) => switch (engineId) {
   'ENG.RULE_SWITCH' => l.gameNameRuleSwitch,
   'ENG.TAP_ONLY' => l.gameNameTapOnly,
   'ENG.CAUSE_EFFECT' => l.gameNameCauseEffect,
+  'ENG.BUBBLES' => l.gameNameBubbles,
+  'ENG.COLORING' => l.gameNameColoring,
+  'ENG.BUILD_STEPS' => l.gameNameBuildSteps,
   _ => l.gameNameOther,
 };

@@ -1048,6 +1048,18 @@
   "@gameNameCauseEffect": {
     "description": "Name of the game type ENG.CAUSE_EFFECT (docs/04-game-engine-catalog.md)"
   },
+  "gameNameBubbles": "فرقعة الفقاعات",
+  "@gameNameBubbles": {
+    "description": "Name of the game type ENG.BUBBLES"
+  },
+  "gameNameColoring": "تلوين الصورة",
+  "@gameNameColoring": {
+    "description": "Name of the game type ENG.COLORING"
+  },
+  "gameNameBuildSteps": "البناء خطوة بخطوة",
+  "@gameNameBuildSteps": {
+    "description": "Name of the game type ENG.BUILD_STEPS"
+  },
   "gameNameOther": "لعبة أخرى",
   "@gameNameOther": {
     "description": "Calm name for a game type this version does not know"
@@ -5916,6 +5928,14 @@
   "@dashBuilderBankStory": {
     "description": "Picture bank"
   },
+  "dashBuilderBankColoring": "رسوم للتلوين",
+  "@dashBuilderBankColoring": {
+    "description": "Picture bank"
+  },
+  "dashBuilderBankBuilds": "أشياء للبناء",
+  "@dashBuilderBankBuilds": {
+    "description": "Picture bank"
+  },
   "dashBuilderBankOther": "مجموعة صور أخرى",
   "@dashBuilderBankOther": {
     "description": "Picture bank without a known name"
@@ -6055,6 +6075,38 @@
   "dashBuilderParamTargets": "عدد الأشياء المختبئة",
   "@dashBuilderParamTargets": {
     "description": "Game setting"
+  },
+  "dashBuilderParamBubbles": "فقاعات يفرقعها الطفل",
+  "@dashBuilderParamBubbles": {
+    "description": "Game setting (bubbles)"
+  },
+  "dashBuilderParamOtherBubbles": "الفقاعات الأخرى",
+  "@dashBuilderParamOtherBubbles": {
+    "description": "Game setting (bubbles)"
+  },
+  "dashBuilderParamPace": "سرعة الفقاعات",
+  "@dashBuilderParamPace": {
+    "description": "Game setting (bubbles)"
+  },
+  "dashBuilderOptionStill": "ثابتة",
+  "@dashBuilderOptionStill": {
+    "description": "Game setting value (bubbles)"
+  },
+  "dashBuilderOptionSlow": "بطيئة",
+  "@dashBuilderOptionSlow": {
+    "description": "Game setting value (bubbles)"
+  },
+  "dashBuilderOptionSteady": "أسرع قليلًا",
+  "@dashBuilderOptionSteady": {
+    "description": "Game setting value (bubbles)"
+  },
+  "dashBuilderParamPots": "عدد الألوان المعروضة",
+  "@dashBuilderParamPots": {
+    "description": "Game setting (colouring)"
+  },
+  "dashBuilderParamShowPlace": "إظهار مكان القطعة التالية",
+  "@dashBuilderParamShowPlace": {
+    "description": "Game setting (build in steps)"
   },
   "dashBuilderParamLowest": "أصغر عدد",
   "@dashBuilderParamLowest": {

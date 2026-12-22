@@ -844,6 +844,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gameNameCauseEffect => 'السبب والنتيجة';
 
   @override
+  String get gameNameBubbles => 'فرقعة الفقاعات';
+
+  @override
+  String get gameNameColoring => 'تلوين الصورة';
+
+  @override
+  String get gameNameBuildSteps => 'البناء خطوة بخطوة';
+
+  @override
   String get gameNameOther => 'لعبة أخرى';
 
   @override
@@ -4555,6 +4564,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashBuilderBankStory => 'صور القصة';
 
   @override
+  String get dashBuilderBankColoring => 'رسوم للتلوين';
+
+  @override
+  String get dashBuilderBankBuilds => 'أشياء للبناء';
+
+  @override
   String get dashBuilderBankOther => 'مجموعة صور أخرى';
 
   @override
@@ -4659,6 +4674,30 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dashBuilderParamTargets => 'عدد الأشياء المختبئة';
+
+  @override
+  String get dashBuilderParamBubbles => 'فقاعات يفرقعها الطفل';
+
+  @override
+  String get dashBuilderParamOtherBubbles => 'الفقاعات الأخرى';
+
+  @override
+  String get dashBuilderParamPace => 'سرعة الفقاعات';
+
+  @override
+  String get dashBuilderOptionStill => 'ثابتة';
+
+  @override
+  String get dashBuilderOptionSlow => 'بطيئة';
+
+  @override
+  String get dashBuilderOptionSteady => 'أسرع قليلًا';
+
+  @override
+  String get dashBuilderParamPots => 'عدد الألوان المعروضة';
+
+  @override
+  String get dashBuilderParamShowPlace => 'إظهار مكان القطعة التالية';
 
   @override
   String get dashBuilderParamLowest => 'أصغر عدد';

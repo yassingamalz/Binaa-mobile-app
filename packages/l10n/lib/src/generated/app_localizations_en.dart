@@ -816,6 +816,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gameNameCauseEffect => 'Cause and effect';
 
   @override
+  String get gameNameBubbles => 'Pop the bubbles';
+
+  @override
+  String get gameNameColoring => 'Colour the picture';
+
+  @override
+  String get gameNameBuildSteps => 'Build it in steps';
+
+  @override
   String get gameNameOther => 'Another game';
 
   @override
@@ -4543,6 +4552,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashBuilderBankStory => 'Story pictures';
 
   @override
+  String get dashBuilderBankColoring => 'Pictures to colour';
+
+  @override
+  String get dashBuilderBankBuilds => 'Things to build';
+
+  @override
   String get dashBuilderBankOther => 'Other pictures';
 
   @override
@@ -4647,6 +4662,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashBuilderParamTargets => 'Things to find';
+
+  @override
+  String get dashBuilderParamBubbles => 'Bubbles to pop';
+
+  @override
+  String get dashBuilderParamOtherBubbles => 'Other bubbles';
+
+  @override
+  String get dashBuilderParamPace => 'How fast the bubbles move';
+
+  @override
+  String get dashBuilderOptionStill => 'They stand still';
+
+  @override
+  String get dashBuilderOptionSlow => 'Slow';
+
+  @override
+  String get dashBuilderOptionSteady => 'A little faster';
+
+  @override
+  String get dashBuilderParamPots => 'Number of colours offered';
+
+  @override
+  String get dashBuilderParamShowPlace => 'Show the place of the next part';
 
   @override
   String get dashBuilderParamLowest => 'Smallest number';

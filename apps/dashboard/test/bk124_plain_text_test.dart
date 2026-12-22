@@ -254,7 +254,7 @@ void main() {
         'the app accepts: $lang', (tester) async {
       final l = await AppLocalizations.delegate.load(Locale(lang));
       final catalog = (await tester.runAsync(loadBuilderCatalog))!;
-      expect(catalog.templates.length, 28);
+      expect(catalog.templates.length, 31);
       final generic = {
         l.dashBuilderFixOther,
         l.dashBuilderFixBank,
