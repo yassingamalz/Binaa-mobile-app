@@ -487,16 +487,20 @@ class _PlayerState extends ConsumerState<_Player> {
         // The character stands on the end side (left in Arabic, as in
         // C05_01).
         final characterBox = math.min(size.height * 0.92, size.width * 0.34);
-        final characterSide = size.width * 0.24;
+        // Picture searches need every bit of width for the scene (U07):
+        // no character beside them.
+        final wideBoard = a.preset.familyId == 'F4_SCENE';
+        final characterSide = wideBoard ? m.gap * 3 : size.width * 0.24;
         return Stack(
           children: [
-            PositionedDirectional(
-              end: characterSide / 2 - characterBox / 2,
-              bottom: 0,
-              width: characterBox,
-              height: characterBox,
-              child: _Character(gender: _gender, cheering: cheering),
-            ),
+            if (!wideBoard)
+              PositionedDirectional(
+                end: characterSide / 2 - characterBox / 2,
+                bottom: 0,
+                width: characterBox,
+                height: characterBox,
+                child: _Character(gender: _gender, cheering: cheering),
+              ),
             Column(
               children: [
                 SizedBox(
