@@ -230,7 +230,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SOCIAL_CHOICE-0001`, version 2 |
+| ID and version | `ACT-SOCIAL_CHOICE-0001`, version 3 |
 | Game (engine) | Identify appropriate social behavior (`ENG.SOCIAL_CHOICE`) |
 | Primary skill | Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`) |
 | Other skills | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |

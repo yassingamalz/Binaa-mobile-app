@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-SOCIAL_CHOICE-0001",
-  "version": 2,
+  "version": 3,
   "engineId": "ENG.SOCIAL_CHOICE",
   "locales": [
     "ar",
