@@ -262,9 +262,9 @@ class _PlayerState extends ConsumerState<_Player> {
     // The cheering pose and the end screen appear at once, without a
     // blank frame while the picture loads.
     for (final spec in [
-      BinaaIllustrations.boyPoint,
+      BinaaIllustrations.boyListen,
       BinaaIllustrations.boyCheer,
-      BinaaIllustrations.girlPoint,
+      BinaaIllustrations.girlListen,
       BinaaIllustrations.girlCheer,
     ]) {
       precacheImage(AssetImage(spec.assetPath), context, onError: (_, _) {});
@@ -502,7 +502,7 @@ class _PlayerState extends ConsumerState<_Player> {
       builder: (context, constraints) {
         final size = constraints.biggest;
         // The character stands on the end side (left in Arabic, as in
-        // C05_01) and points at the cards.
+        // C05_01).
         final characterBox = math.min(size.height * 0.92, size.width * 0.34);
         final characterSide = size.width * 0.24;
         return Stack(
@@ -752,8 +752,10 @@ class RoundPlayButton extends StatelessWidget {
   }
 }
 
-/// The child chosen in BK-110 pointing at the cards, cheering after a
-/// right answer. Drawn for Arabic; mirrored in English (D46).
+/// The child chosen in BK-110: listening while a question is open,
+/// cheering after a right answer. Never pointing (U04): a finger beside
+/// the cards leads to one of them, right or wrong. Drawn for Arabic;
+/// mirrored in English (D46).
 class _Character extends StatelessWidget {
   const _Character({required this.gender, required this.cheering});
 
@@ -765,7 +767,7 @@ class _Character extends StatelessWidget {
     final girl = gender == ChildGender.girl;
     final spec = cheering
         ? (girl ? BinaaIllustrations.girlCheer : BinaaIllustrations.boyCheer)
-        : (girl ? BinaaIllustrations.girlPoint : BinaaIllustrations.boyPoint);
+        : (girl ? BinaaIllustrations.girlListen : BinaaIllustrations.boyListen);
     return BinaaIllustration(
       spec,
       key: Key('playerCharacter_${girl ? 'girl' : 'boy'}'),
