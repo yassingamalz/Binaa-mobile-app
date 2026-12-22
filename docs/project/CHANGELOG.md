@@ -1,5 +1,12 @@
 # Changelog
 
+## BK-081, BK-037: release builds prepared (2026-12-22, PR from binaa/bk-081-release)
+- Native flavors dev / staging / prod on Android and iOS with their own ID and name; they install side by side. A build whose flavor and configuration differ stops. Plain `flutter run` stays dev.
+- Android signing from outside the repository; a store build without the key fails. Local data is kept out of cloud backups and phone transfers. iOS privacy manifest. Minimum Android 7.0 and iOS 15.
+- Manual workflow "Release build" (files only, nothing is published), smoke test for a device, `docs/release.md` with what only the owner can do.
+- Parent area, specialist tools and settings are on in every flavor.
+- Checked on the built prod APK: `com.binaacenter.mobile`, only internet and network-state permissions, about 99 MB for all processors. Not verified: iOS (never compiled), the new workflow, signing with a real key.
+
 ## BK-040, BK-044, BK-050: admin card, "Send now" at sign-out, complete purge (2026-12-22, PR from binaa/bk-040-044-050-account)
 - BK-040: people with several roles including admin see an "Admin" card in the picker. It explains that administration is done in the web dashboard and gives no further access. Specialist + admin accounts now start at the picker (FR-ID-04).
 - BK-044: the sign-out dialog has "Send now" for unsent results, with progress and a clear outcome (all sent, N still waiting, refused, not possible). The warning stays until everything is sent; signing out stays possible.

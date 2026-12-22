@@ -84,7 +84,7 @@ Claude does not create keys or passwords. Do this on your own computer:
 
 ## 5. Before the first real release
 
-- [ ] Decide which modules are on. In `staging` and `prod` only Skill Building is on; the parent area, specialist tools and settings are off (`FeatureFlags.defaultsFor` in `lib/src/app/config/app_config.dart`)
+- [x] Modules: Skill Building, parent area, specialist tools and settings are on in every flavor (full application, user 2026-12-22). Only the Skill Building switch has an effect today; the adult areas depend on the roles of the account
 - [ ] Give the build a backend address. Without one, a `prod` app starts in the demo mode with a fictional child
 - [ ] Raise `version` in `apps/binaa_app/pubspec.yaml`; the number after `+` must grow with every upload
 - [ ] Release build on a Mac: open the app, check the name and ID of each scheme, check the privacy report in Xcode

@@ -74,8 +74,8 @@ void main() {
       for (final flavor in [BinaaFlavor.staging, BinaaFlavor.prod]) {
         final flags = FeatureFlags.defaultsFor(flavor);
         expect(flags.isEnabled(BinaaModule.skillBuilding), isTrue);
-        expect(flags.isEnabled(BinaaModule.parentArea), isFalse);
-        expect(flags.isEnabled(BinaaModule.specialistTools), isFalse);
+        expect(flags.isEnabled(BinaaModule.parentArea), isTrue);
+        expect(flags.isEnabled(BinaaModule.specialistTools), isTrue);
         expect(flags.isEnabled(BinaaModule.communication), isFalse);
       }
       expect(

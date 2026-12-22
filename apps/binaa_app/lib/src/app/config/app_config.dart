@@ -55,16 +55,15 @@ enum BinaaModule {
 class FeatureFlags {
   const FeatureFlags(this._enabled);
 
-  /// Defaults per flavor [Suggestion]: Skill Building is the MVP module and
-  /// is on everywhere; modules without screens yet are on in dev only and
-  /// off in staging and prod.
-  factory FeatureFlags.defaultsFor(BinaaFlavor flavor) => FeatureFlags({
+  /// Defaults per flavor: every module that has screens is on everywhere
+  /// (the full application, user 2026-12-22); [BinaaModule.communication] is
+  /// not built yet and off. Today only [BinaaModule.skillBuilding] is read by
+  /// the router: the adult areas depend on the account's roles, not on a flag.
+  factory FeatureFlags.defaultsFor(BinaaFlavor flavor) => const FeatureFlags({
     BinaaModule.skillBuilding,
-    if (flavor == BinaaFlavor.dev) ...{
-      BinaaModule.parentArea,
-      BinaaModule.specialistTools,
-      BinaaModule.settings,
-    },
+    BinaaModule.parentArea,
+    BinaaModule.specialistTools,
+    BinaaModule.settings,
   });
 
   /// Flavor defaults overridden per module by a define such as

@@ -413,7 +413,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-035, BK-020, D14, D7, D40, D41, D42
 
 ### BK-037 – App foundations: flavors, routing, state, errors and PII-free logging
-- Phase: P2 · Batch: 07 · Status: Done – except error reporting into Supabase in dev builds [Assumption – pending D31]; native Android flavors / iOS schemes after D21
+- Phase: P2 · Batch: 07 · Status: Done – except error reporting into Supabase in dev builds [Assumption – pending D31]; native Android flavors and iOS schemes added with BK-081 (2026-12-22; iOS not built yet)
 - Visual: no
 - Labels: phase:2, type:feature, area:child, area:parent, scope:mvp
 - Story: As the developer, I want a common app skeleton with flavors, routing, state management and safe logging, so that every module is built the same way and never leaks child data.
@@ -940,7 +940,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-036, BK-037, D7, D31
 
 ### BK-081 – Pilot builds, distribution and performance check
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: In progress – part without accounts done (2026-12-22, PR from binaa/bk-081-release, `docs/release.md`); open: iOS build on a Mac, signed builds, distribution, dashboard hosting, performance check
 - Visual: no
 - Labels: phase:5, type:feature, area:child, area:dashboard, scope:mvp
 - Story: As the product owner, I want signed pilot builds on the center's and families' devices and a deployed dashboard, so that the pilot can start.
