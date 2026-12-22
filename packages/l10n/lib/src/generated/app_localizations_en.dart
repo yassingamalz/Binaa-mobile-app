@@ -3980,6 +3980,69 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String playPopThese(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Pop these',
+      'other': 'Pop these',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playColourName(String colour) {
+    String _temp0 = intl.Intl.selectLogic(colour, {
+      'purple': 'purple',
+      'orange': 'orange',
+      'green': 'green',
+      'blue': 'blue',
+      'magenta': 'pink',
+      'yellow': 'yellow',
+      'other': 'colour',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playColourModel(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Colour it like this picture',
+      'other': 'Colour it like this picture',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playPartColoured(String part, String colour) {
+    return '$part: $colour';
+  }
+
+  @override
+  String playPartBlank(String part) {
+    return '$part: no colour yet';
+  }
+
+  @override
+  String playFinished(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'My picture is finished',
+      'other': 'My picture is finished',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playBuildModel(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'This is what you will build',
+      'other': 'This is what you will build',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get playBuildStage => 'Built so far';
+
+  @override
   String playNewSticker(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'A new sticker for you!',

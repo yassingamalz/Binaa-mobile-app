@@ -2,7 +2,10 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_engine_bubbles/binaa_engine_bubbles.dart';
+import 'package:binaa_engine_build_steps/binaa_engine_build_steps.dart';
 import 'package:binaa_engine_choice/binaa_engine_choice.dart';
+import 'package:binaa_engine_coloring/binaa_engine_coloring.dart';
 import 'package:binaa_engine_pairing/binaa_engine_pairing.dart';
 import 'package:binaa_engine_path/binaa_engine_path.dart';
 import 'package:binaa_engine_recall/binaa_engine_recall.dart';
@@ -57,6 +60,10 @@ EngineRegistry previewRegistry() {
   registerSceneFamily(registry);
   registerStoryFamily(registry);
   registerPathFamily(registry);
+  // BK-130: games with another gesture (catalog §4.3).
+  registerBubblesFamily(registry);
+  registerColoringFamily(registry);
+  registerBuildFamily(registry);
   return registry;
 }
 

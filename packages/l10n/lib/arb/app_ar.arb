@@ -5263,6 +5263,76 @@
       }
     }
   },
+  "playPopThese": "{gender, select, female{فرقعي هذه} other{فرقع هذه}}",
+  "@playPopThese": {
+    "description": "BK-130 ENG.BUBBLES: screen-reader name of the panel with the pictures to look for; the asked word may follow it. gender: female or other.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "playColourName": "{colour, select, purple{بنفسجي} orange{برتقالي} green{أخضر} blue{أزرق} magenta{وردي} yellow{أصفر} other{لون}}",
+  "@playColourName": {
+    "description": "BK-130 ENG.COLORING: screen-reader name of a paint pot. colour: colour name of the content (purple, orange, …).",
+    "placeholders": {
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "playColourModel": "{gender, select, female{لوّني مثل هذه الصورة} other{لوّن مثل هذه الصورة}}",
+  "@playColourModel": {
+    "description": "BK-130 ENG.COLORING: screen-reader name of the small coloured model. gender: female or other.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "playPartColoured": "{part}: {colour}",
+  "@playPartColoured": {
+    "description": "BK-130 ENG.COLORING: screen-reader name of a coloured part of the picture, e.g. «السقف: أزرق».",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "colour": {
+        "type": "String"
+      }
+    }
+  },
+  "playPartBlank": "{part}: بدون لون",
+  "@playPartBlank": {
+    "description": "BK-130 ENG.COLORING: screen-reader name of a part without a colour.",
+    "placeholders": {
+      "part": {
+        "type": "String"
+      }
+    }
+  },
+  "playFinished": "{gender, select, female{انتهيتُ من التلوين} other{انتهيتُ من التلوين}}",
+  "@playFinished": {
+    "description": "BK-130 ENG.COLORING: screen-reader name of the tick button that ends free colouring. gender: female or other.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "playBuildModel": "{gender, select, female{هذا ما ستبنينه} other{هذا ما ستبنيه}}",
+  "@playBuildModel": {
+    "description": "BK-130 ENG.BUILD_STEPS: screen-reader name of the small picture of the finished thing. gender: female or other.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "playBuildStage": "ما بُني حتى الآن",
+  "@playBuildStage": {
+    "description": "BK-130 ENG.BUILD_STEPS: screen-reader name of the stage; the names of the parts in place follow it."
+  },
   "playNewSticker": "{gender, select, female{ملصق جديد لكِ!} other{ملصق جديد لك!}}",
   "@playNewSticker": {
     "description": "BK-127 C06: this game opened a reward (D24: a milestone, no price). gender: female or other.",

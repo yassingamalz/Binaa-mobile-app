@@ -15,7 +15,10 @@ workspace:
   - packages/data
   - packages/design_system
   - packages/game_engine
+  - packages/engines/bubbles
+  - packages/engines/build_steps
   - packages/engines/choice
+  - packages/engines/coloring
   - packages/engines/pairing
   - packages/engines/path
   - packages/engines/recall

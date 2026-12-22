@@ -4005,6 +4005,69 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String playPopThese(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'فرقعي هذه',
+      'other': 'فرقع هذه',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playColourName(String colour) {
+    String _temp0 = intl.Intl.selectLogic(colour, {
+      'purple': 'بنفسجي',
+      'orange': 'برتقالي',
+      'green': 'أخضر',
+      'blue': 'أزرق',
+      'magenta': 'وردي',
+      'yellow': 'أصفر',
+      'other': 'لون',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playColourModel(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'لوّني مثل هذه الصورة',
+      'other': 'لوّن مثل هذه الصورة',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playPartColoured(String part, String colour) {
+    return '$part: $colour';
+  }
+
+  @override
+  String playPartBlank(String part) {
+    return '$part: بدون لون';
+  }
+
+  @override
+  String playFinished(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'انتهيتُ من التلوين',
+      'other': 'انتهيتُ من التلوين',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playBuildModel(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'هذا ما ستبنينه',
+      'other': 'هذا ما ستبنيه',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get playBuildStage => 'ما بُني حتى الآن';
+
+  @override
   String playNewSticker(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'ملصق جديد لكِ!',
