@@ -23,7 +23,7 @@ What it checks (docs/12 §8.4, docs/17 §9.1):
     locale, and ar and en have the same keys;
   - referenced files exist: a missing picture is an error, missing audio a
     warning (voices are postponed, BK-061 / D18);
-  - the app's copy apps/benaa_app/assets/content/ is identical to content/
+  - the app's copy apps/binaa_app/assets/content/ is identical to content/
     (tool/content/bundle.py) and pubspec.yaml lists every folder it needs;
   - off-screen tasks and general parent guidance (BK-090): schema, file
     name = ID, domain and skills in the taxonomy, texts for every declared
@@ -62,8 +62,8 @@ BUNDLED_KINDS = (".json", ".mp3", ".png", ".webp", ".m4a")
 AUDIO_KINDS = (".mp3", ".m4a")
 IMAGE_KINDS = (".png", ".webp")
 ACTIVITY_SCHEMA_VERSIONS = (1,)  # activitySchemaVersion in activity_config.dart
-APP_COPY = os.path.join("apps", "benaa_app", "assets", "content")
-APP_PUBSPEC = os.path.join("apps", "benaa_app", "pubspec.yaml")
+APP_COPY = os.path.join("apps", "binaa_app", "assets", "content")
+APP_PUBSPEC = os.path.join("apps", "binaa_app", "pubspec.yaml")
 TAXONOMY_DOC = os.path.join("docs", "03-skill-taxonomy.md")
 CATALOG_DOC = os.path.join("docs", "04-game-engine-catalog.md")
 # BK-115 / NFR-PERF-05: largest download of one activity (the files of

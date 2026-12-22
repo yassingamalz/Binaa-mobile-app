@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 
 /// Fictional test data only (CLAUDE.md section 2): random UUIDs, no names.
 const childA = '11111111-1111-4111-8111-111111111111';

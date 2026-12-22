@@ -1,5 +1,12 @@
 # Changelog
 
+## BK-112: code names and application ID are now «binaa» (2026-12-22, PR from binaa/bk-112-rename-binaa)
+- `apps/benaa_app` → `apps/binaa_app`; packages, libraries, classes, build defines and storage keys `benaa` / `Benaa` / `BENAA` → `binaa` / `Binaa` / `BINAA`. Android applicationId, namespace and iOS bundle ID: `com.binaacenter.mobile` (D21).
+- English texts that still said "Benaa" (sign-in, settings, parent area, dashboard) now say "Binaa" (D60).
+- The renamed app installs as a **new app**: remove the old one from the test phones; results kept only on the device do not move over.
+- The demo password is now `binaa-demo`. Build defines are `BINAA_FLAVOR`, `BINAA_BACKEND_URL`, `BINAA_BACKEND_ANON_KEY`.
+- Old spelling kept on purpose in the records: brief, source documents, decisions, user input, lessons, older changelog entries, design explorations. The database setting `benaa.maintenance` was renamed inside the migrations, because no database is deployed yet.
+
 ## Connections: internet permission, invitation links, sync status, "Soon" tile (2026-12-22, PR from binaa/connections-soon-entry)
 - Android release builds had no `INTERNET` permission (only the debug and profile manifests of the template): sign-in and sync could not work in a release APK. Added to the main manifest.
 - BK-040 / BK-046: `binaa://invite?token=…` opens the invitation form (Android intent filter, iOS URL scheme); never out of child mode, never over a signed-in session. "Open the invitation in the Binaa app" on the dashboard's invitation page (`url_launcher`).

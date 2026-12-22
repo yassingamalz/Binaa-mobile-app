@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:flutter/services.dart';
 
 bool _loaded = false;
@@ -24,9 +24,9 @@ Future<void> loadTestFonts() async {
     await loader.load();
     families.add(family);
   }
-  if (!families.contains(BenaaFonts.qualifiedFamily)) {
+  if (!families.contains(BinaaFonts.qualifiedFamily)) {
     throw StateError(
-      '${BenaaFonts.qualifiedFamily} missing from FontManifest.json: $families',
+      '${BinaaFonts.qualifiedFamily} missing from FontManifest.json: $families',
     );
   }
   _loaded = true;

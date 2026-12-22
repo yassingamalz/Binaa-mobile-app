@@ -10,8 +10,8 @@ import 'tokens.dart';
 /// the desaturated pair ([calmBackground], [calmAccent]); high contrast
 /// uses a white tile (see [adaptTo]).
 @immutable
-class BenaaWorldColor {
-  const BenaaWorldColor({
+class BinaaWorldColor {
+  const BinaaWorldColor({
     required this.background,
     required this.accent,
     Color? calmBackground,
@@ -38,13 +38,13 @@ class BenaaWorldColor {
   /// Standard: the pastels. Low stimulation: the desaturated pair.
   /// High contrast: white tile (the 2 dp black outline comes from the
   /// tile decoration) and the accent darkened by 40 % (white icons ≥ 7:1).
-  BenaaWorldColor adaptTo(BenaaTokens tokens) => switch (tokens.mode) {
-    BenaaThemeMode.standard => this,
-    BenaaThemeMode.lowStimulation => BenaaWorldColor(
+  BinaaWorldColor adaptTo(BinaaTokens tokens) => switch (tokens.mode) {
+    BinaaThemeMode.standard => this,
+    BinaaThemeMode.lowStimulation => BinaaWorldColor(
       background: calmBackground,
       accent: calmAccent,
     ),
-    BenaaThemeMode.highContrast => BenaaWorldColor(
+    BinaaThemeMode.highContrast => BinaaWorldColor(
       background: tokens.surfaceCard,
       accent: Color.lerp(accent, const Color(0xFF000000), 0.4)!,
     ),
@@ -60,9 +60,9 @@ class BenaaWorldColor {
 /// ink on background ≥ 10:1 in standard and low-stimulation mode, white
 /// icons on accent ≥ 4.2:1 (standard) and ≥ 4.4:1 (low stimulation),
 /// accent against background ≥ 3.3:1.
-abstract final class BenaaWorldColors {
+abstract final class BinaaWorldColors {
   /// Pink.
-  static const BenaaWorldColor thinking = BenaaWorldColor(
+  static const BinaaWorldColor thinking = BinaaWorldColor(
     background: Color(0xFFFBD5EE),
     accent: Color(0xFFC93A8C),
     calmBackground: Color(0xFFF2E5ED),
@@ -70,7 +70,7 @@ abstract final class BenaaWorldColors {
   );
 
   /// Sky blue.
-  static const BenaaWorldColor focus = BenaaWorldColor(
+  static const BinaaWorldColor focus = BinaaWorldColor(
     background: Color(0xFFCDE5FD),
     accent: Color(0xFF2C6FCC),
     calmBackground: Color(0xFFE2E9F1),
@@ -78,7 +78,7 @@ abstract final class BenaaWorldColors {
   );
 
   /// Butter yellow.
-  static const BenaaWorldColor shapesColours = BenaaWorldColor(
+  static const BinaaWorldColor shapesColours = BinaaWorldColor(
     background: Color(0xFFFEEDB8),
     accent: Color(0xFFA86B00),
     calmBackground: Color(0xFFEEE8D5),
@@ -86,7 +86,7 @@ abstract final class BenaaWorldColors {
   );
 
   /// Mint.
-  static const BenaaWorldColor sounds = BenaaWorldColor(
+  static const BinaaWorldColor sounds = BinaaWorldColor(
     background: Color(0xFFC8F1E4),
     accent: Color(0xFF1A8A62),
     calmBackground: Color(0xFFDCEAE5),
@@ -94,7 +94,7 @@ abstract final class BenaaWorldColors {
   );
 
   /// Peach.
-  static const BenaaWorldColor speech = BenaaWorldColor(
+  static const BinaaWorldColor speech = BinaaWorldColor(
     background: Color(0xFFFEDCCB),
     accent: Color(0xFFD0502F),
     calmBackground: Color(0xFFF2E6E0),
@@ -102,7 +102,7 @@ abstract final class BenaaWorldColors {
   );
 
   /// Lilac.
-  static const BenaaWorldColor movement = BenaaWorldColor(
+  static const BinaaWorldColor movement = BinaaWorldColor(
     background: Color(0xFFE9D5FB),
     accent: Color(0xFF7E46CC),
     calmBackground: Color(0xFFECE5F1),
@@ -110,7 +110,7 @@ abstract final class BenaaWorldColors {
   );
 
   /// Teal.
-  static const BenaaWorldColor feelings = BenaaWorldColor(
+  static const BinaaWorldColor feelings = BinaaWorldColor(
     background: Color(0xFFBFEDEA),
     accent: Color(0xFF138A80),
     calmBackground: Color(0xFFD7E6E4),
@@ -118,7 +118,7 @@ abstract final class BenaaWorldColors {
   );
 
   /// Sand.
-  static const BenaaWorldColor learning = BenaaWorldColor(
+  static const BinaaWorldColor learning = BinaaWorldColor(
     background: Color(0xFFF6E6C6),
     accent: Color(0xFF9A6A1C),
     calmBackground: Color(0xFFEDE6DB),
@@ -126,7 +126,7 @@ abstract final class BenaaWorldColors {
   );
 
   /// Rose.
-  static const BenaaWorldColor independence = BenaaWorldColor(
+  static const BinaaWorldColor independence = BinaaWorldColor(
     background: Color(0xFFFCD0DC),
     accent: Color(0xFFCC3A62),
     calmBackground: Color(0xFFF2E2E6),
@@ -134,7 +134,7 @@ abstract final class BenaaWorldColors {
   );
 
   /// The 9 worlds in reading order (start to end, top to bottom).
-  static const List<BenaaWorldColor> all = [
+  static const List<BinaaWorldColor> all = [
     thinking,
     focus,
     shapesColours,

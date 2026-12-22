@@ -13,8 +13,8 @@ import 'tokens.dart';
 /// content's colour name to the colour of the current mode.
 /// [Suggestion – pending BK-055 visual approval]
 @immutable
-class BenaaPlayPalette {
-  const BenaaPlayPalette({
+class BinaaPlayPalette {
+  const BinaaPlayPalette({
     required this.backgroundTop,
     required this.backgroundBottom,
     required this.cardFill,
@@ -53,7 +53,7 @@ class BenaaPlayPalette {
   });
 
   /// Standard mode: the colours of the references.
-  static const BenaaPlayPalette standard = BenaaPlayPalette(
+  static const BinaaPlayPalette standard = BinaaPlayPalette(
     backgroundTop: Color(0xFFF6ECFA),
     backgroundBottom: Color(0xFFFBF1F6),
     cardFill: Color(0xFFFFFFFF),
@@ -99,7 +99,7 @@ class BenaaPlayPalette {
   );
 
   /// Low-stimulation mode: muted, flat, no glow beyond a soft ring.
-  static const BenaaPlayPalette lowStimulation = BenaaPlayPalette(
+  static const BinaaPlayPalette lowStimulation = BinaaPlayPalette(
     backgroundTop: Color(0xFFF6F3F7),
     backgroundBottom: Color(0xFFF8F5F6),
     cardFill: Color(0xFFFFFFFF),
@@ -146,7 +146,7 @@ class BenaaPlayPalette {
 
   /// High-contrast mode: white cards, black outlines, strong item colours;
   /// the "right" state carries a tick, not only a colour.
-  static const BenaaPlayPalette highContrast = BenaaPlayPalette(
+  static const BinaaPlayPalette highContrast = BinaaPlayPalette(
     backgroundTop: Color(0xFFFFFFFF),
     backgroundBottom: Color(0xFFFFFFFF),
     cardFill: Color(0xFFFFFFFF),
@@ -191,13 +191,13 @@ class BenaaPlayPalette {
     outline: Color(0xFF000000),
   );
 
-  static BenaaPlayPalette forMode(BenaaThemeMode mode) => switch (mode) {
-    BenaaThemeMode.standard => standard,
-    BenaaThemeMode.lowStimulation => lowStimulation,
-    BenaaThemeMode.highContrast => highContrast,
+  static BinaaPlayPalette forMode(BinaaThemeMode mode) => switch (mode) {
+    BinaaThemeMode.standard => standard,
+    BinaaThemeMode.lowStimulation => lowStimulation,
+    BinaaThemeMode.highContrast => highContrast,
   };
 
-  static BenaaPlayPalette of(BenaaTokens tokens) => forMode(tokens.mode);
+  static BinaaPlayPalette of(BinaaTokens tokens) => forMode(tokens.mode);
 
   /// Screen background, top to bottom.
   final Color backgroundTop;

@@ -1,4 +1,4 @@
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// BK-056: the optional per-locale `audio` object of a content item.

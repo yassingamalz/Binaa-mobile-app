@@ -1,6 +1,6 @@
 """Generate the app icon (Android, iOS, web) from the provisional logo.
 
-Uses only the flower symbol of apps/benaa_app/assets/brand/logo_transparent.png
+Uses only the flower symbol of apps/binaa_app/assets/brand/logo_transparent.png
 (the word mark is unreadable at launcher size) on a white background.
 Provisional until the vector logo (AR-001, D36). Run from the repo root:
     python3 tool/icons/generate_app_icon.py
@@ -12,7 +12,7 @@ import os
 import numpy as np
 from PIL import Image
 
-APP = 'apps/benaa_app'
+APP = 'apps/binaa_app'
 SRC = f'{APP}/assets/brand/logo_transparent.png'
 SEED = (400, 300)  # a pixel inside the flower (y, x)
 WHITE = (255, 255, 255, 255)

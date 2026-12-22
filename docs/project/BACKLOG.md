@@ -10,7 +10,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Labels: phase:0, type:docs
 - Story: As the orchestrator, I want repository folders per plan, adapted to D10, each with a README, so that the repository is ready for the next batches.
 - Acceptance criteria:
-  - [x] apps/benaa_app, apps/dashboard, packages/*, backend, content, design, assets, docs/decisions exist with READMEs
+  - [x] apps/binaa_app, apps/dashboard, packages/*, backend, content, design, assets, docs/decisions exist with READMEs
 - Depends on: D10
 
 ### BK-002 – Tracking files
@@ -312,7 +312,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Labels: phase:0, type:feature, area:child, lang:ar, lang:en
 - Story: As the team, I want a minimal Benaa app with Arabic and English and one golden test, so that CI can go green and Gate G0 can close.
 - Acceptance criteria:
-  - [x] apps/benaa_app runs with Arabic (RTL) default and English (LTR)
+  - [x] apps/binaa_app runs with Arabic (RTL) default and English (LTR)
   - [x] One golden test per language on phone and tablet
   - [x] `melos run analyze` and `melos run test` pass in CI
 - Depends on: BK-006, BK-007; scheduled in Batch 02 by the user on 2026-12-06 ("Subito, nella Batch 02")
@@ -600,7 +600,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Results leave only through a `ResultSink` interface (no dependency on `data`); events of FR-RA-01
   - [x] Shared contract test suite that every preset must pass (docs/12-architecture.md 8.7); golden harness for engine states × ar/en × devices
 - Progress (2026-12-09, D71): `packages/game_engine` built: ActivityConfig/ContentSet readers, EnginePreset contract, EngineRegistry (engine, schema, eligible skill, content set checks), ActivityRunner state machine (hints, modelling, pause, early exit), ResultSink with FR-RA-01 events (`MemoryResultSink` only; the outbox comes with BK-050). 14 runner tests. Open: shared contract test suite for every preset, difficulty hook.
-- Progress (2026-12-21, PR #20): `apps/benaa_app/test/engine_contract_test.dart` runs every activity in `content/` (no list in the code) through the app registry and the dashboard preview registry: planned trials = questionCount with a fixed seed, `answerOf` correct, every wrong option incorrect, a full run into a `MemoryResultSink` with the FR-RA-01 events in order; every registered engine has an activity (exception ENG.SOUND_PICTURE until BK-119); gap drafts refused by the child app. 75 tests. Engine golden harness: the goldens per engine and device already in the app. The first two criteria were met in D71 and wave C3.
+- Progress (2026-12-21, PR #20): `apps/binaa_app/test/engine_contract_test.dart` runs every activity in `content/` (no list in the code) through the app registry and the dashboard preview registry: planned trials = questionCount with a fixed seed, `answerOf` correct, every wrong option incorrect, a full run into a `MemoryResultSink` with the FR-RA-01 events in order; every registered engine has an activity (exception ENG.SOUND_PICTURE until BK-119); gap drafts refused by the child app. 75 tests. Engine golden harness: the goldens per engine and device already in the app. The first two criteria were met in D71 and wave C3.
 - Depends on: BK-035, D3, D15
 
 ### BK-053 – Activity schema, content validator and CI content job
@@ -1332,15 +1332,15 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D61, D58
 
 ### BK-112 – Code names and application ID «benaa» → «binaa» before the first store release
-- Phase: P2 · Batch: before the first store release · Status: To do
+- Phase: P2 · Batch: before the first store release · Status: Done (2026-12-22, PR from binaa/bk-112-rename-binaa)
 - Visual: no
 - Labels: type:chore
 - Story: As the center, I want the package names, folders and application ID to say «binaa», so that the store listing and the code match the app name.
 - Origin: D60 scope, user 2026-12-08 (interactive question, answer word for word): "Later, before store (Recommended)"
 - Acceptance criteria:
-  - [ ] Package and folder names, `benaa_app`, Android applicationId / iOS bundle ID `com.benaacenter.benaa_app` renamed (exact new ID confirmed by the user first)
-  - [ ] Note in the batch report: the renamed app installs as a new app; test phones remove the old one
-  - [ ] flutter analyze and all tests pass; CI guards updated
+  - [x] Package and folder names, `benaa_app`, Android applicationId / iOS bundle ID `com.benaacenter.benaa_app` renamed to `binaa_*`, `binaa_app` and `com.binaacenter.mobile` (ID confirmed by the user, D21)
+  - [x] Note in the batch report: the renamed app installs as a new app; test phones remove the old one
+  - [x] flutter analyze and all tests pass; CI guards updated
 - Depends on: D60, BK-107
 
 ### BK-113 – Same style as the references in the whole app (D69)

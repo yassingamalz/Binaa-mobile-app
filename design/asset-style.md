@@ -33,7 +33,7 @@ The delivered assets show two styles. Each asset request says which family it be
 ## 3. Fixed character descriptions (paste in place of the placeholders)
 
 - **<MASCOT BOY>**: a cheerful boy about 5 years old with curly brown hair, big brown eyes and rosy cheeks, wearing a mustard-yellow hoodie, blue trousers and a purple backpack.
-- **<GIRL>**: a cheerful girl about 5 years old with curly brown hair in two puffs tied with orange hair ties, big brown eyes and rosy cheeks, wearing a pink hoodie with white drawstrings and a purple backpack (as `apps/benaa_app/assets/illustrations/characters/girl_avatar.png`; user 2026-12-19).
+- **<GIRL>**: a cheerful girl about 5 years old with curly brown hair in two puffs tied with orange hair ties, big brown eyes and rosy cheeks, wearing a pink hoodie with white drawstrings and a purple backpack (as `apps/binaa_app/assets/illustrations/characters/girl_avatar.png`; user 2026-12-19).
 - **<SPECIALIST>**: a friendly young female specialist with a purple hijab and a white lab coat, warm smile.
 - **<PARENTS>**: a friendly father with a short beard and a grey sweater, and a mother with a purple hijab.
 

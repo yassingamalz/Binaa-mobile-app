@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Progress of the activity as dots on a white pill (reference C05_01):
@@ -24,7 +24,7 @@ class ProgressDots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = BenaaPlayPalette.of(BenaaTokens.of(context));
+    final palette = BinaaPlayPalette.of(BinaaTokens.of(context));
     final gap = dotSize * 0.36;
     final outline = palette.outline;
     return Semantics(
@@ -51,7 +51,7 @@ class ProgressDots extends StatelessWidget {
               if (i > 0) SizedBox(width: gap),
               AnimatedContainer(
                 key: Key('progressDot_$i'),
-                duration: BenaaMotion.medium,
+                duration: BinaaMotion.medium,
                 width: dotSize,
                 height: dotSize,
                 decoration: BoxDecoration(
@@ -95,7 +95,7 @@ class PromptBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = BenaaPlayPalette.of(BenaaTokens.of(context));
+    final palette = BinaaPlayPalette.of(BinaaTokens.of(context));
     final button = height * 1.12;
     final outline = palette.outline;
     final pill = Container(
@@ -247,8 +247,8 @@ class FeedbackBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     final praise = kind == FeedbackKind.praise;
     final outline = palette.outline;
     final pill = Container(

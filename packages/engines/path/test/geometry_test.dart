@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:benaa_engine_path/benaa_engine_path.dart';
+import 'package:binaa_engine_path/binaa_engine_path.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

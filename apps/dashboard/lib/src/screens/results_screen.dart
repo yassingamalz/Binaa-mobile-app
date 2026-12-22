@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -130,29 +130,29 @@ class _ResultsScreenState extends State<ResultsScreen> {
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
-                  BenaaSpacing.lg,
+                  BinaaSpacing.lg,
                   0,
-                  BenaaSpacing.lg,
-                  BenaaSpacing.lg,
+                  BinaaSpacing.lg,
+                  BinaaSpacing.lg,
                 ),
                 children: [
                   _Notice(text: l.dashResultsNotice),
-                  const SizedBox(height: BenaaSpacing.md),
+                  const SizedBox(height: BinaaSpacing.md),
                   _filters(l),
-                  const SizedBox(height: BenaaSpacing.md),
+                  const SizedBox(height: BinaaSpacing.md),
                   _SkillsCard(
                     rows: r.skills,
                     onSessions: (skill) => _openSessions(skill, r),
                   ),
-                  const SizedBox(height: BenaaSpacing.md),
+                  const SizedBox(height: BinaaSpacing.md),
                   _TrendCard(results: r),
-                  const SizedBox(height: BenaaSpacing.md),
+                  const SizedBox(height: BinaaSpacing.md),
                   _GoalsCard(goals: r.goals, childId: widget.childId),
-                  const SizedBox(height: BenaaSpacing.md),
+                  const SizedBox(height: BinaaSpacing.md),
                   _AdherenceCard(adherence: r.adherence),
-                  const SizedBox(height: BenaaSpacing.md),
+                  const SizedBox(height: BinaaSpacing.md),
                   _ObservationsCard(observations: data.observations),
-                  const SizedBox(height: BenaaSpacing.md),
+                  const SizedBox(height: BinaaSpacing.md),
                   // BK-089: suggestions and AI support, staff-only.
                   SpecialistSupportSection(
                     childId: widget.childId,
@@ -169,8 +169,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
   }
 
   Widget _filters(AppLocalizations l) => Wrap(
-    spacing: BenaaSpacing.md,
-    runSpacing: BenaaSpacing.sm,
+    spacing: BinaaSpacing.md,
+    runSpacing: BinaaSpacing.sm,
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
       Text(l.dashPeriodLabel, style: Theme.of(context).textTheme.labelLarge),
@@ -233,18 +233,18 @@ class _Notice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return Container(
       key: const Key('resultsNotice'),
-      padding: const EdgeInsets.all(BenaaSpacing.sm),
+      padding: const EdgeInsets.all(BinaaSpacing.sm),
       decoration: BoxDecoration(
         color: tokens.surfaceTint,
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.sm)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.sm)),
       ),
       child: Row(
         children: [
           Icon(Icons.info_outline, color: tokens.primary),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           Expanded(
             child: Text(
               text,
@@ -276,7 +276,7 @@ class _SkillsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final help = Theme.of(context).textTheme.bodySmall
         ?.copyWith(color: tokens.inkMuted);
     return SectionCard(
@@ -287,7 +287,7 @@ class _SkillsCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(l.dashSkillsHelp, style: help),
-          const SizedBox(height: BenaaSpacing.sm),
+          const SizedBox(height: BinaaSpacing.sm),
           if (rows.isEmpty)
             EmptyState(
               icon: Icons.insights_outlined,
@@ -297,7 +297,7 @@ class _SkillsCard extends StatelessWidget {
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: DataTable(
-                columnSpacing: BenaaSpacing.md,
+                columnSpacing: BinaaSpacing.md,
                 headingRowHeight: 40,
                 dataRowMinHeight: 40,
                 dataRowMaxHeight: 48,
@@ -328,7 +328,7 @@ class _SkillsCard extends StatelessWidget {
                             children: [
                               CodeChip(r.skillId),
                               if (r.freePractice) ...[
-                                const SizedBox(width: BenaaSpacing.xs),
+                                const SizedBox(width: BinaaSpacing.xs),
                                 StatusChip(l.dashFreePracticeTag),
                               ],
                             ],
@@ -407,7 +407,7 @@ class _TrendCardState extends State<_TrendCard> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final r = widget.results;
     final skills = r.trendSkills;
     final skill = skills.contains(_skill)
@@ -444,7 +444,7 @@ class _TrendCardState extends State<_TrendCard> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(l.dashTrendHelp, style: small),
-                const SizedBox(height: BenaaSpacing.sm),
+                const SizedBox(height: BinaaSpacing.sm),
                 SizedBox(
                   height: 190,
                   child: Row(
@@ -468,16 +468,16 @@ class _TrendCardState extends State<_TrendCard> {
                     ],
                   ),
                 ),
-                const SizedBox(height: BenaaSpacing.sm),
+                const SizedBox(height: BinaaSpacing.sm),
                 Wrap(
-                  spacing: BenaaSpacing.lg,
+                  spacing: BinaaSpacing.lg,
                   children: [
                     Text(l.dashTrendLegendIndependent, style: small),
                     Text(l.dashTrendLegendAssisted, style: small),
                   ],
                 ),
                 if (r.markers.isNotEmpty) ...[
-                  const SizedBox(height: BenaaSpacing.sm),
+                  const SizedBox(height: BinaaSpacing.sm),
                   for (final m in r.markers)
                     Row(
                       children: [
@@ -488,7 +488,7 @@ class _TrendCardState extends State<_TrendCard> {
                           size: 16,
                           color: tokens.tertiary,
                         ),
-                        const SizedBox(width: BenaaSpacing.xs),
+                        const SizedBox(width: BinaaSpacing.xs),
                         Text(
                           l.dashMarkerOn(
                             m.kind == MarkerKind.planVersion
@@ -525,7 +525,7 @@ class _WeekBars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final trials = points.fold<int>(0, (s, p) => s + p.trials);
     final ind = points.fold<int>(0, (s, p) => s + p.correctIndependent);
     final ass = points.fold<int>(0, (s, p) => s + p.correctAssisted);
@@ -584,7 +584,7 @@ class _GoalsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return SectionCard(
       key: const Key('resultsGoals'),
@@ -598,20 +598,20 @@ class _GoalsCard extends StatelessWidget {
                 for (final g in goals)
                   Container(
                     key: Key('goalProgress_${g.goal.id}'),
-                    margin: const EdgeInsets.only(bottom: BenaaSpacing.sm),
-                    padding: const EdgeInsets.all(BenaaSpacing.sm),
+                    margin: const EdgeInsets.only(bottom: BinaaSpacing.sm),
+                    padding: const EdgeInsets.all(BinaaSpacing.sm),
                     decoration: BoxDecoration(
                       color: tokens.surfaceTint,
                       borderRadius: const BorderRadius.all(
-                        Radius.circular(BenaaRadius.sm),
+                        Radius.circular(BinaaRadius.sm),
                       ),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Wrap(
-                          spacing: BenaaSpacing.xs,
-                          runSpacing: BenaaSpacing.xs,
+                          spacing: BinaaSpacing.xs,
+                          runSpacing: BinaaSpacing.xs,
                           children: [
                             CodeChip(g.goal.skillId),
                             StatusChip(goalStatusLabel(l, g.goal.status)),
@@ -631,7 +631,7 @@ class _GoalsCard extends StatelessWidget {
                           ],
                         ),
                         if (g.goal.clinicalText.isNotEmpty) ...[
-                          const SizedBox(height: BenaaSpacing.xs),
+                          const SizedBox(height: BinaaSpacing.xs),
                           Text(
                             g.goal.clinicalText,
                             style: theme.textTheme.bodyMedium?.copyWith(
@@ -652,7 +652,7 @@ class _GoalsCard extends StatelessWidget {
                             ),
                           ),
                         if (g.assignments.isNotEmpty) ...[
-                          const SizedBox(height: BenaaSpacing.xs),
+                          const SizedBox(height: BinaaSpacing.xs),
                           Text(
                             '${l.dashGoalFeeds}: ${g.assignments.map((a) => activityTitle(context, a.title, a.activityId)).join('، ')}',
                             style: theme.textTheme.bodySmall?.copyWith(
@@ -677,7 +677,7 @@ class _AdherenceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final small = theme.textTheme.bodySmall?.copyWith(color: tokens.inkMuted);
     return SectionCard(
@@ -690,7 +690,7 @@ class _AdherenceCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(l.dashAdherenceHelp, style: small),
-                const SizedBox(height: BenaaSpacing.sm),
+                const SizedBox(height: BinaaSpacing.sm),
                 for (final a in adherence) ...[
                   Text(
                     activityTitle(
@@ -702,10 +702,10 @@ class _AdherenceCard extends StatelessWidget {
                       color: tokens.ink,
                     ),
                   ),
-                  const SizedBox(height: BenaaSpacing.xs),
+                  const SizedBox(height: BinaaSpacing.xs),
                   Wrap(
-                    spacing: BenaaSpacing.xs,
-                    runSpacing: BenaaSpacing.xs,
+                    spacing: BinaaSpacing.xs,
+                    runSpacing: BinaaSpacing.xs,
                     children: [
                       for (final w in a.weeks)
                         Container(
@@ -714,13 +714,13 @@ class _AdherenceCard extends StatelessWidget {
                             '${w.weekStart.toIso8601String().substring(0, 10)}',
                           ),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: BenaaSpacing.sm,
-                            vertical: BenaaSpacing.xxs,
+                            horizontal: BinaaSpacing.sm,
+                            vertical: BinaaSpacing.xxs,
                           ),
                           decoration: BoxDecoration(
                             border: Border.all(color: tokens.outline),
                             borderRadius: const BorderRadius.all(
-                              Radius.circular(BenaaRadius.sm),
+                              Radius.circular(BinaaRadius.sm),
                             ),
                           ),
                           child: Column(
@@ -747,7 +747,7 @@ class _AdherenceCard extends StatelessWidget {
                         ),
                     ],
                   ),
-                  const SizedBox(height: BenaaSpacing.sm),
+                  const SizedBox(height: BinaaSpacing.sm),
                 ],
               ],
             ),
@@ -763,7 +763,7 @@ class _ObservationsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return SectionCard(
       key: const Key('resultsObservations'),
@@ -776,7 +776,7 @@ class _ObservationsCard extends StatelessWidget {
               children: [
                 for (final o in observations)
                   Padding(
-                    padding: const EdgeInsets.only(bottom: BenaaSpacing.xs),
+                    padding: const EdgeInsets.only(bottom: BinaaSpacing.xs),
                     child: Text(
                       '${formatDay(context, o.observedOn)} · '
                       '${observationContextLabel(l, o.context)}'
@@ -874,7 +874,7 @@ class _SessionsDialogState extends State<_SessionsDialog> {
                                 '${s.adultAssisted > 0 ? ' · ${l.dashSessionAdultHelped(s.adultAssisted)}' : ''}',
                               ),
                               trailing: Wrap(
-                                spacing: BenaaSpacing.xs,
+                                spacing: BinaaSpacing.xs,
                                 children: [
                                   if (s.centerSession)
                                     StatusChip(
@@ -904,7 +904,7 @@ class _SessionsDialogState extends State<_SessionsDialog> {
                     scrollDirection: Axis.horizontal,
                     child: DataTable(
                       key: const Key('trialsTable'),
-                      columnSpacing: BenaaSpacing.md,
+                      columnSpacing: BinaaSpacing.md,
                       columns: [
                         const DataColumn(label: Text('#'), numeric: true),
                         DataColumn(label: Text(l.dashColOutcome)),

@@ -1,5 +1,5 @@
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -69,7 +69,7 @@ class _ChildReportScreenState extends State<ChildReportScreen> {
       data,
       l,
       languageCode: Localizations.localeOf(context).languageCode,
-      tokens: BenaaTokens.of(context),
+      tokens: BinaaTokens.of(context),
     );
     showMessage(
       context,
@@ -109,10 +109,10 @@ class _ChildReportScreenState extends State<ChildReportScreen> {
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(
-                BenaaSpacing.lg,
+                BinaaSpacing.lg,
                 0,
-                BenaaSpacing.lg,
-                BenaaSpacing.lg,
+                BinaaSpacing.lg,
+                BinaaSpacing.lg,
               ),
               child: Center(
                 child: ConstrainedBox(
@@ -137,7 +137,7 @@ class _ReportPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final code = Localizations.localeOf(context).languageCode;
     final r = data.results;
@@ -145,22 +145,22 @@ class _ReportPage extends StatelessWidget {
     final body = theme.textTheme.bodyMedium?.copyWith(color: tokens.ink);
     Widget heading(String text) => Padding(
       padding: const EdgeInsets.only(
-        top: BenaaSpacing.lg,
-        bottom: BenaaSpacing.xs,
+        top: BinaaSpacing.lg,
+        bottom: BinaaSpacing.xs,
       ),
       child: Text(
         text,
         style: theme.textTheme.titleMedium?.copyWith(
           color: tokens.primary,
-          fontWeight: BenaaFonts.bold,
+          fontWeight: BinaaFonts.bold,
         ),
       ),
     );
     return DecoratedBox(
       key: const Key('reportPage'),
-      decoration: tokens.cardDecoration(radius: BenaaRadius.sm),
+      decoration: tokens.cardDecoration(radius: BinaaRadius.sm),
       child: Padding(
-        padding: const EdgeInsets.all(BenaaSpacing.lg),
+        padding: const EdgeInsets.all(BinaaSpacing.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -168,7 +168,7 @@ class _ReportPage extends StatelessWidget {
               l.dashReportTitle,
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: tokens.primary,
-                fontWeight: BenaaFonts.bold,
+                fontWeight: BinaaFonts.bold,
               ),
             ),
             Text(l.dashReportChildLine(data.childName), style: body),
@@ -187,22 +187,22 @@ class _ReportPage extends StatelessWidget {
               key: const Key('reportGenerated'),
               style: muted,
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             Container(
               key: const Key('reportNotice'),
-              padding: const EdgeInsets.all(BenaaSpacing.sm),
+              padding: const EdgeInsets.all(BinaaSpacing.sm),
               decoration: BoxDecoration(
                 color: tokens.surfaceTint,
                 border: Border.all(color: tokens.outline),
                 borderRadius: const BorderRadius.all(
-                  Radius.circular(BenaaRadius.sm),
+                  Radius.circular(BinaaRadius.sm),
                 ),
               ),
               child: Text(l.dashResultsNotice, style: body),
             ),
             heading(l.dashReportSkills),
             Text(l.dashReportNoOverall, style: muted),
-            const SizedBox(height: BenaaSpacing.xs),
+            const SizedBox(height: BinaaSpacing.xs),
             if (r.skills.isEmpty)
               Text(l.dashResultsEmpty, style: body)
             else
@@ -210,7 +210,7 @@ class _ReportPage extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 child: DataTable(
                   key: const Key('reportSkills'),
-                  columnSpacing: BenaaSpacing.md,
+                  columnSpacing: BinaaSpacing.md,
                   headingRowHeight: 40,
                   dataRowMinHeight: 36,
                   dataRowMaxHeight: 44,
@@ -236,7 +236,7 @@ class _ReportPage extends StatelessWidget {
               for (final g in r.goals)
                 Padding(
                   key: Key('reportGoal_${g.goal.id}'),
-                  padding: const EdgeInsets.only(bottom: BenaaSpacing.xs),
+                  padding: const EdgeInsets.only(bottom: BinaaSpacing.xs),
                   child: Text(
                     '${g.goal.skillId} · ${reportGoalState(l, g)}'
                     '${g.goal.clinicalText.isEmpty ? '' : ' — ${g.goal.clinicalText}'}',
@@ -250,13 +250,13 @@ class _ReportPage extends StatelessWidget {
               for (final rec in data.recommendations)
                 Padding(
                   key: Key('reportRecommendation_${rec.id}'),
-                  padding: const EdgeInsets.only(bottom: BenaaSpacing.xs),
+                  padding: const EdgeInsets.only(bottom: BinaaSpacing.xs),
                   child: Text(
                     '${rec.text.of(code)} (${formatDay(context, rec.releasedAt)})',
                     style: body,
                   ),
                 ),
-            const SizedBox(height: BenaaSpacing.lg),
+            const SizedBox(height: BinaaSpacing.lg),
             Text(l.dashReportFooter, style: muted),
           ],
         ),

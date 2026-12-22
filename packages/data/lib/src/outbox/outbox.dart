@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:drift/drift.dart';
 
 import '../db/local_database.dart';

@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One card of a memory board: half of a pair.
@@ -575,7 +575,7 @@ class _MemoryCardsPlayAreaState extends State<MemoryCardsPlayArea> {
   @override
   Widget build(BuildContext context) {
     final board = _trial.board;
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final animate =
         tokens.idleAnimations && !MediaQuery.disableAnimationsOf(context);
     return LayoutBuilder(
@@ -693,7 +693,7 @@ class FlipCard extends StatefulWidget {
   final Widget back;
 
   /// Length of one turn.
-  static const Duration duration = BenaaMotion.medium;
+  static const Duration duration = BinaaMotion.medium;
 
   @override
   State<FlipCard> createState() => _FlipCardState();
@@ -713,7 +713,7 @@ class _FlipCardState extends State<FlipCard>
     if (old.faceUp == widget.faceUp) return;
     final to = widget.faceUp ? 1.0 : 0.0;
     if (widget.animate) {
-      _turn.animateTo(to, curve: BenaaMotion.standard);
+      _turn.animateTo(to, curve: BinaaMotion.standard);
     } else {
       _turn.value = to;
     }
@@ -771,8 +771,8 @@ class MemoryCardBack extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
-    final palette = BenaaPlayPalette.of(tokens);
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaPlayPalette.of(tokens);
     final s = size;
     final hc = palette.outline != null;
     final top = palette.itemColor('purple');

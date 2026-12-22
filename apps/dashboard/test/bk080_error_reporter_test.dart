@@ -1,6 +1,6 @@
 // BK-080: error reporting behind an interface with PII scrubbing
 // (NFR-REL-04, docs/security/error-reporting.md) [Assumption – pending D31].
-import 'package:benaa_dashboard/src/errors/error_reporter.dart';
+import 'package:binaa_dashboard/src/errors/error_reporter.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

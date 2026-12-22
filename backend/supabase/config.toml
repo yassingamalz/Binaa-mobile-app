@@ -4,7 +4,7 @@
 # [Unverified] Key names follow the Supabase CLI config format as known on 2026-12-06;
 # check with `supabase init` output of the CLI version you install.
 
-project_id = "benaa"
+project_id = "binaa"
 
 [api]
 enabled = true

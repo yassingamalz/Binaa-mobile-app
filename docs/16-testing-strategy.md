@@ -3,7 +3,7 @@
 - Backlog: BK-025 · Phase 1 · Batch 05
 - Status: Draft for user review
 - Date: 2026-12-06
-- Sources: `docs/brief-center.md` (B§), `docs/brief.md` (risks), CLAUDE.md (CL§), `docs/project/DECISIONS.md` (D…), `docs/04-game-engine-catalog.md` (CAT), `docs/08-functional-requirements.md` (FR), `docs/09-non-functional-requirements.md` (NFR), `docs/11-database-model.md` (DB), `docs/12-architecture.md` (ARCH), and the current test code in `apps/benaa_app/test/` and `packages/design_system/test/`.
+- Sources: `docs/brief-center.md` (B§), `docs/brief.md` (risks), CLAUDE.md (CL§), `docs/project/DECISIONS.md` (D…), `docs/04-game-engine-catalog.md` (CAT), `docs/08-functional-requirements.md` (FR), `docs/09-non-functional-requirements.md` (NFR), `docs/11-database-model.md` (DB), `docs/12-architecture.md` (ARCH), and the current test code in `apps/binaa_app/test/` and `packages/design_system/test/`.
 
 Labels (CL§10): **[Suggestion]** = Claude's proposal · **[Unverified]** = fact not confirmed · **[Assumption – pending Dx]** = depends on an open decision.
 
@@ -24,7 +24,7 @@ Labels (CL§10): **[Suggestion]** = Claude's proposal · **[Unverified]** = fact
 | Item | What exists |
 | --- | --- |
 | CI | `.github/workflows/ci.yml`: one job `flutter` – Melos bootstrap, `format:check`, `analyze --fatal-infos`, `melos run test` (unit, widget, golden) on pinned Flutter 3.50.2; golden failures uploaded as artifact |
-| Golden harness | `apps/benaa_app/test/helpers/devices.dart` (device matrix of CL§9 with safe-area insets, pixel ratio 2), `pump_app.dart`, `test_fonts.dart` (bundled fonts); `flutter_test_config.dart` with a tolerant comparator (0.05 % differing pixels) |
+| Golden harness | `apps/binaa_app/test/helpers/devices.dart` (device matrix of CL§9 with safe-area insets, pixel ratio 2), `pump_app.dart`, `test_fonts.dart` (bundled fonts); `flutter_test_config.dart` with a tolerant comparator (0.05 % differing pixels) |
 | Golden tests | `bk033_golden_test.dart` (welcome 2 × 5 × 2 orientations, child home and skills world 2 × 5 × landscape, low-stimulation and high-contrast on ipad11) and `packages/design_system/test/bk019_golden_test.dart` (design-system specimens); 84 PNG files in total |
 | Widget tests | `bk033_widget_test.dart` |
 | Not yet present | Unit tests for engines and sync (no such code yet), content validator, backend/RLS tests in CI, integration tests, accessibility guideline tests, performance runs |
@@ -45,7 +45,7 @@ Overview. "CI job" names follow ARCH§12 (existing job `flutter`; proposed jobs 
 | 3.4 | Golden | Screens and engine states look as approved in ar/en × device matrix × orientation × mode | Existing harness | CI `flutter` | Yes |
 | 3.5 | Integration | Real app flows on a device/emulator: offline play, kill-and-restart, sync, G3 JSON-only exercise | `integration_test`, local Supabase | Before each release; CI later [Unverified – emulator on hosted runners] | Yes for release |
 | 3.6 | Backend / RLS | Migrations apply; RLS denies and allows the right rows per role; idempotent ingest; triggers | SQL tests on local Supabase (pgTAP [Unverified – availability]) | CI `backend` on PRs touching `backend/` | Yes |
-| 3.7 | Content validation | Every activity, content set and asset manifest is valid before it can be reviewed | Dart CLI `benaa_content:validate` (ARCH§8.4) | CI `content` on PRs touching `content/` or schemas; locally before commit | Yes |
+| 3.7 | Content validation | Every activity, content set and asset manifest is valid before it can be reviewed | Dart CLI `binaa_content:validate` (ARCH§8.4) | CI `content` on PRs touching `content/` or schemas; locally before commit | Yes |
 | 3.8 | Accessibility | Target sizes, labels, contrast, text scale, tap alternatives, modes | `flutter_test` guideline matchers + goldens + manual screen-reader pass | CI (automatic part); manual before release | Automatic part yes |
 | 3.9 | Performance | Start, activity open, tap feedback, frame rate on low-end devices | Profile builds, DevTools | Manual, per release candidate | Release gate |
 | 3.10 | Privacy and security | No child data in logs; no ad/analytics SDKs; no secrets; RLS on every table | Marker-name test, dependency allow-list, secret scan, SQL check | CI `checks`, `backend` | Yes |
@@ -235,7 +235,7 @@ Each round produces a list of findings with severity (blocks task / slows / cosm
 
 ## 6. Pilot validation metrics (product, not clinical)
 
-The pilot (Phase 5, PLAN.md) checks whether the **product works** at Benaa Center. It does **not** test whether children improve, and no result is reported as clinical effectiveness.
+The pilot (Phase 5, PLAN.md) checks whether the **product works** at Binaa Center. It does **not** test whether children improve, and no result is reported as clinical effectiveness.
 
 | Area | Metric [Suggestion] | Source |
 | --- | --- | --- |

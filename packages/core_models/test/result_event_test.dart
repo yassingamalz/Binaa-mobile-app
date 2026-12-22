@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:test/test.dart';
 
 // Fictional IDs only (CLAUDE.md section 2).

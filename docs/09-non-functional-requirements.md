@@ -1,8 +1,8 @@
 # 09 – Non-functional requirements
 
 - Backlog: BK-018 · Phase 1 · Batch 03
-- Product: **Benaa – بناء** (D9), one modular app (Skill Building module + parent area + thin specialist mode, D10) and a separate Flutter Web dashboard (D2)
-- Sources: `docs/brief-center.md` (sections 7, 9, 10, 11, 12, 13, 14), `docs/project/DECISIONS.md` (D1, D2, D3, D4, D5, D7, D8, D11, D14, D15, D16, D17, D18, D19, D22, D23), `CLAUDE.md` (sections 2, 6, 7, 9, 10), `docs/00-vision-scope.md`, `docs/01-market-analysis.md` (section 5), `docs/04-game-engine-catalog.md` (sections 2, 3), `docs/05-personas.md`, `docs/source/Benaa_Unified_Platform_PRD_v0.1.md` sections 10–11 (input only; our decisions win)
+- Product: **Binaa – بناء** (D9), one modular app (Skill Building module + parent area + thin specialist mode, D10) and a separate Flutter Web dashboard (D2)
+- Sources: `docs/brief-center.md` (sections 7, 9, 10, 11, 12, 13, 14), `docs/project/DECISIONS.md` (D1, D2, D3, D4, D5, D7, D8, D11, D14, D15, D16, D17, D18, D19, D22, D23), `CLAUDE.md` (sections 2, 6, 7, 9, 10), `docs/00-vision-scope.md`, `docs/01-market-analysis.md` (section 5), `docs/04-game-engine-catalog.md` (sections 2, 3), `docs/05-personas.md`, `docs/source/Binaa_Unified_Platform_PRD_v0.1.md` sections 10–11 (input only; our decisions win)
 - Status: Draft for user review
 
 Labels (CLAUDE.md, section 10): **[Suggestion]** = Claude's proposal, not a requirement from the brief or a user decision. **[Unverified]** = a claim that could not be confirmed. **[Assumption – pending Dx]** = proceeds on an open decision. **To be confirmed by legal check (D7)** = a privacy or legal item that the user's legal adviser must confirm; nothing in this document is legal advice.
@@ -194,7 +194,7 @@ One person builds and maintains the platform with Claude Code (D5), so maintaina
 
 | ID | Requirement | Source | Verification | Priority |
 | --- | --- | --- | --- | --- |
-| NFR-MAINT-01 | One monorepo managed with Melos (pub workspaces): `apps/benaa_app`, `apps/dashboard`, shared packages (`design_system`, `l10n`, `core_models`, `data`, `game_engine`, `engines`). | CL§8, D2, D10, repo `pubspec.yaml` | CI bootstrap | MVP |
+| NFR-MAINT-01 | One monorepo managed with Melos (pub workspaces): `apps/binaa_app`, `apps/dashboard`, shared packages (`design_system`, `l10n`, `core_models`, `data`, `game_engine`, `engines`). | CL§8, D2, D10, repo `pubspec.yaml` | CI bootstrap | MVP |
 | NFR-MAINT-02 | CI runs on every change: format check, `analyze`, unit/widget/golden tests, with a pinned Flutter version so goldens are reproducible. Merging requires green CI. | CL§5, `.github/workflows/ci.yml` | CI | MVP |
 | NFR-MAINT-03 | Engines are data-driven: a new exercise needs only JSON config and content, no code change (Gate G3); about 7 shared code families with presets (D15). | CL§1, D15, CAT§1–2 | IT: add an exercise from JSON only | MVP |
 | NFR-MAINT-04 | Activity configs and content sets are validated against a versioned schema in CI (`schemaVersion`); invalid content fails the build. | CAT§2.2, PRD§10 | CI | MVP |

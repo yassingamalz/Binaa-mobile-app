@@ -2,7 +2,7 @@
 /// content strings of D17. No Flutter imports.
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 
 import 'json_reader.dart';
 
@@ -11,7 +11,7 @@ import 'json_reader.dart';
 enum DrawnShape { circle, square, triangle, star, heart, diamond }
 
 /// Colours of drawn items. The values are colour roles: the design system
-/// gives each one a colour per mode (`BenaaPlayPalette`).
+/// gives each one a colour per mode (`BinaaPlayPalette`).
 enum ItemColor { purple, orange, green, blue, magenta, yellow }
 
 /// How an item looks.

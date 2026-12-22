@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 
 /// Items of the activity (`contentRef.itemTags`) that have tag [key]
 /// (any item when [key] is null).

@@ -1,0 +1,145 @@
+import 'dart:convert';
+
+import 'package:binaa_engine_choice/binaa_engine_choice.dart';
+import 'package:binaa_engine_pairing/binaa_engine_pairing.dart';
+import 'package:binaa_engine_path/binaa_engine_path.dart';
+import 'package:binaa_engine_recall/binaa_engine_recall.dart';
+import 'package:binaa_engine_scene/binaa_engine_scene.dart';
+import 'package:binaa_engine_slots/binaa_engine_slots.dart';
+import 'package:binaa_engine_story/binaa_engine_story.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../data/local_results.dart';
+
+/// Folder of the bundled content (copy of `content/`, D17; made by
+/// `tool/content/bundle.py`).
+const String contentAssetRoot = 'assets/content/';
+
+/// The activities "start training" offers until plans and assignments
+/// exist (D71): the first game, then the next one on «نشاط جديد».
+/// Demo drafts, not clinical settings (D6).
+const List<String> demoActivityIds = [
+  'ACT-ODD_SHAPE-0001',
+  'ACT-MATCH_SHAPE-0001',
+  'ACT-SORT_COLOR-0001',
+  'ACT-ODD_COLOR-0001',
+  'ACT-MEMORY_ANIMAL-0001',
+  'ACT-EMOTION_FACE-0001',
+  // BK-061: real pictures (CS-OBJECTS-01, Codex CLI, D73).
+  'ACT-ODD_OBJECT-0001',
+  'ACT-MATCH_OBJECT-0001',
+  'ACT-SORT_FRUIT_ANIMAL-0001',
+  'ACT-MEMORY_FRUIT-0001',
+  'ACT-SORT_CLOTHES_HOME-0001',
+  'ACT-EMOTION_FACE-0002',
+  // BK-116: different members of one kind.
+  'ACT-ODD_OBJECT-0002',
+];
+
+/// The demo activity after [activityId] (round robin).
+String nextDemoActivity(String activityId) {
+  final i = demoActivityIds.indexOf(activityId);
+  return demoActivityIds[(i + 1) % demoActivityIds.length];
+}
+
+/// Version of the app in result events (pubspec.yaml `version`).
+const String binaaAppVersion = '0.1.0';
+
+/// Pseudonymous child ID of the demo profile in result events: events
+/// need a UUID (docs/04 §2.5) and the demo child has none yet.
+/// Fictional; no real child data.
+const String demoChildRefUuid = '00000000-0000-4000-8000-00000000d3e0';
+
+/// One activity ready to play: config, content and texts of each locale.
+class LoadedActivity {
+  const LoadedActivity({
+    required this.config,
+    required this.content,
+    required this.strings,
+    required this.preset,
+  });
+
+  final ActivityConfig config;
+  final ContentSet content;
+  final Map<ContentLocale, ContentStrings> strings;
+  final EnginePreset<Trial> preset;
+
+  /// Texts of [locale], or of the first locale the activity has.
+  ContentStrings stringsFor(ContentLocale locale) =>
+      strings[locale] ?? strings[config.locales.first]!;
+}
+
+/// The gap engines #26–#28 (BK-086) are not played by children: D29
+/// adds them after the pilot, with the clinical owner's approval. Until
+/// then the child app does not register them, so an activity of theirs is
+/// never offered (docs/12 §8.2) [pending D6].
+const bool gapEngineDraftsInChildApp = false;
+
+/// Engines of this app version (docs/12 §8.2): the seven families of the
+/// catalog (§5.1).
+final engineRegistryProvider = Provider<EngineRegistry>((ref) {
+  final registry = EngineRegistry();
+  registerChoiceFamily(registry, gapDrafts: gapEngineDraftsInChildApp);
+  registerPairingFamily(registry);
+  registerSlotsFamily(registry, gapDrafts: gapEngineDraftsInChildApp);
+  registerRecallFamily(registry);
+  registerSceneFamily(registry);
+  registerStoryFamily(registry);
+  registerPathFamily(registry);
+  return registry;
+});
+
+/// Where result events go: the encrypted outbox on the device (BK-050,
+/// D72). Nothing is sent to a server yet (D7); nothing is logged
+/// (CLAUDE.md §10).
+final resultSinkProvider = Provider<ResultSink>(
+  (ref) => OutboxResultSink(ref.watch(outboxProvider)),
+);
+
+/// Reads files of the bundled content.
+typedef ContentReader = Future<String> Function(String path);
+
+final contentReaderProvider = Provider<ContentReader>(
+  (ref) =>
+      (path) => rootBundle.loadString('$contentAssetRoot$path'),
+);
+
+/// Loads and checks an activity (docs/12 §8.4 "device" step). Throws
+/// [ActivityDataException] or [UnsupportedActivityException].
+final activityProvider = FutureProvider.family<LoadedActivity, String>((
+  ref,
+  activityId,
+) async {
+  final read = ref.watch(contentReaderProvider);
+  final config = ActivityConfig.fromJson(
+    jsonDecode(await read('shared/activities/$activityId.json')),
+  );
+  final setId = config.contentRef.contentSetId.value;
+  final content = ContentSet.fromJson(
+    jsonDecode(await read('shared/content-sets/$setId.json')),
+  );
+  final strings = <ContentLocale, ContentStrings>{};
+  for (final locale in config.locales) {
+    final activityTexts = jsonDecode(
+      await read('${locale.wire}/activities/$activityId.json'),
+    ) as Map<String, Object?>;
+    final itemTexts = jsonDecode(
+      await read('${locale.wire}/content-sets/$setId.json'),
+    ) as Map<String, Object?>;
+    // Same merge rule as a published bundle (ActivityBundle, BK-060).
+    strings[locale] = mergeContentStrings(
+      locale,
+      contentSetTexts: itemTexts,
+      activityTexts: activityTexts,
+    );
+  }
+  final preset = ref.watch(engineRegistryProvider).resolve(config, content);
+  return LoadedActivity(
+    config: config,
+    content: content,
+    strings: strings,
+    preset: preset,
+  );
+});

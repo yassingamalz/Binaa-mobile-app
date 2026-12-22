@@ -128,7 +128,7 @@ jobs:
           PGUSER: postgres
           PGPASSWORD: postgres
           PGDATABASE: postgres
-          BENAA_TEST_EXISTING: "1"
+          BINAA_TEST_EXISTING: "1"
         run: |
           sudo apt-get install -y -q postgresql-client
           bash backend/supabase/tests/run_local.sh

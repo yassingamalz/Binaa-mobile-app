@@ -5,7 +5,7 @@ library;
 
 import 'dart:math';
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 
 /// Receives the result events of a play session (the app's outbox later,
 /// BK-050; a fake in tests and previews).

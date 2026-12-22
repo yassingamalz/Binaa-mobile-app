@@ -9,7 +9,7 @@
 /// **[Assumption – pending D6]**. Nothing here is a diagnosis (D19).
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:flutter/foundation.dart';
 
 /// Text in both content languages (parent-facing texts, guidance, titles).

@@ -1,6 +1,6 @@
-import 'package:benaa_dashboard/src/app.dart';
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
-import 'package:benaa_dashboard/src/config.dart';
+import 'package:binaa_dashboard/src/app.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_dashboard/src/config.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';

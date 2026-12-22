@@ -28,7 +28,7 @@ The user still owns the decisions: style, approval of the first image of a famil
 ## 3. Generating one asset
 
 ```powershell
-powershell -File tool/assets/codex_generate.ps1 -RequestId AR-028 -FileName banana.png -Subject "a single ripe yellow banana." -Refs apps/benaa_app/assets/illustrations/worlds/world_learning.png,apps/benaa_app/assets/illustrations/worlds/world_emotions.png
+powershell -File tool/assets/codex_generate.ps1 -RequestId AR-028 -FileName banana.png -Subject "a single ripe yellow banana." -Refs apps/binaa_app/assets/illustrations/worlds/world_learning.png,apps/binaa_app/assets/illustrations/worlds/world_emotions.png
 ```
 
 - `-Subject` is the part of the ChatGPT prompt in the asset request that follows the style block.

@@ -15,7 +15,7 @@
 /// applies to a locked assignment").
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:flutter/foundation.dart';
 
 import '../backend/backend.dart';

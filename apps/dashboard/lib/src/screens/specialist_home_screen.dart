@@ -1,5 +1,5 @@
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -83,10 +83,10 @@ class _SpecialistHomeScreenState extends State<SpecialistHomeScreen> {
               return LayoutBuilder(
                 builder: (context, constraints) {
                   const padding = EdgeInsets.fromLTRB(
-                    BenaaSpacing.lg,
+                    BinaaSpacing.lg,
                     0,
-                    BenaaSpacing.lg,
-                    BenaaSpacing.lg,
+                    BinaaSpacing.lg,
+                    BinaaSpacing.lg,
                   );
                   if (constraints.maxWidth < 1000) {
                     return ListView(
@@ -94,7 +94,7 @@ class _SpecialistHomeScreenState extends State<SpecialistHomeScreen> {
                       padding: padding,
                       children: [
                         review,
-                        const SizedBox(height: BenaaSpacing.md),
+                        const SizedBox(height: BinaaSpacing.md),
                         kids,
                       ],
                     );
@@ -106,7 +106,7 @@ class _SpecialistHomeScreenState extends State<SpecialistHomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(flex: 5, child: review),
-                        const SizedBox(width: BenaaSpacing.md),
+                        const SizedBox(width: BinaaSpacing.md),
                         Expanded(flex: 6, child: kids),
                       ],
                     ),
@@ -130,7 +130,7 @@ class _ReviewList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return SectionCard(
       key: const Key('reviewList'),
       title: l.dashReadyForReview,
@@ -141,7 +141,7 @@ class _ReviewList extends StatelessWidget {
       ),
       child: items.isEmpty
           ? Padding(
-              padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.md),
+              padding: const EdgeInsets.symmetric(vertical: BinaaSpacing.md),
               child: Text(
                 l.dashReviewListEmpty,
                 key: const Key('reviewListEmpty'),
@@ -169,7 +169,7 @@ class _ReviewTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final (icon, tone, kind, detail) = switch (item.kind) {
       ReviewItemKind.criteriaMet => (
@@ -216,16 +216,16 @@ class _ReviewTile extends StatelessWidget {
     };
     return Container(
       key: Key('item_${item.key}'),
-      margin: const EdgeInsets.only(bottom: BenaaSpacing.sm),
-      padding: const EdgeInsets.all(BenaaSpacing.sm),
+      margin: const EdgeInsets.only(bottom: BinaaSpacing.sm),
+      padding: const EdgeInsets.all(BinaaSpacing.sm),
       decoration: BoxDecoration(
         color: tokens.surfaceTint,
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.sm)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.sm)),
       ),
       child: Row(
         children: [
           Icon(icon, color: tokens.primary),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           Expanded(
             child: InkWell(
               key: item.kind == ReviewItemKind.newHomeResults
@@ -239,15 +239,15 @@ class _ReviewTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Wrap(
-                    spacing: BenaaSpacing.sm,
-                    runSpacing: BenaaSpacing.xxs,
+                    spacing: BinaaSpacing.sm,
+                    runSpacing: BinaaSpacing.xxs,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
                         item.childName,
                         style: theme.textTheme.titleSmall?.copyWith(
                           color: tokens.ink,
-                          fontWeight: BenaaFonts.bold,
+                          fontWeight: BinaaFonts.bold,
                         ),
                       ),
                       StatusChip(kind, tone: tone),
@@ -278,7 +278,7 @@ class _ChildrenTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final head = theme.textTheme.labelMedium?.copyWith(color: tokens.inkMuted);
     Widget cell(String text, {int flex = 2, Key? key}) => Expanded(
@@ -324,7 +324,7 @@ class _ChildrenTable extends StatelessWidget {
                     onTap: () => context.go(DashRoutes.child(c.childId)),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
-                        vertical: BenaaSpacing.sm,
+                        vertical: BinaaSpacing.sm,
                       ),
                       child: Row(
                         children: [
@@ -333,7 +333,7 @@ class _ChildrenTable extends StatelessWidget {
                             child: Row(
                               children: [
                                 InitialsAvatar(c.childName, radius: 14),
-                                const SizedBox(width: BenaaSpacing.sm),
+                                const SizedBox(width: BinaaSpacing.sm),
                                 Flexible(
                                   child: Text(
                                     c.childName,

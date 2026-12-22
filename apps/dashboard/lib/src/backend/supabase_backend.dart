@@ -13,7 +13,7 @@ library;
 
 import 'dart:convert';
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'backend.dart';

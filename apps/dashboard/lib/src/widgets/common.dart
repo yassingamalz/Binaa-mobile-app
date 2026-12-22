@@ -3,9 +3,9 @@
 /// date formats. Colours, spacing and fonts come from the design system.
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -115,7 +115,7 @@ Future<bool> confirm(
   bool destructive = false,
 }) async {
   final l = AppLocalizations.of(context);
-  final tokens = BenaaTokens.of(context);
+  final tokens = BinaaTokens.of(context);
   final result = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
@@ -161,19 +161,19 @@ class PageHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
-        BenaaSpacing.lg,
-        BenaaSpacing.lg,
-        BenaaSpacing.lg,
-        BenaaSpacing.md,
+        BinaaSpacing.lg,
+        BinaaSpacing.lg,
+        BinaaSpacing.lg,
+        BinaaSpacing.md,
       ),
       child: Row(
         children: [
           if (leading != null) ...[
             leading!,
-            const SizedBox(width: BenaaSpacing.sm),
+            const SizedBox(width: BinaaSpacing.sm),
           ],
           Expanded(
             child: Column(
@@ -183,7 +183,7 @@ class PageHeader extends StatelessWidget {
                   title,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     color: tokens.ink,
-                    fontWeight: BenaaFonts.bold,
+                    fontWeight: BinaaFonts.bold,
                   ),
                 ),
                 if (subtitle != null)
@@ -197,7 +197,7 @@ class PageHeader extends StatelessWidget {
             ),
           ),
           for (final a in actions) ...[
-            const SizedBox(width: BenaaSpacing.sm),
+            const SizedBox(width: BinaaSpacing.sm),
             a,
           ],
         ],
@@ -224,15 +224,15 @@ class SectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return DecoratedBox(
-      decoration: tokens.cardDecoration(radius: BenaaRadius.md),
+      decoration: tokens.cardDecoration(radius: BinaaRadius.md),
       // Ink of list tiles inside the card paints on this layer, above the
       // card background.
       child: Material(
         type: MaterialType.transparency,
         child: Padding(
-          padding: const EdgeInsets.all(BenaaSpacing.md),
+          padding: const EdgeInsets.all(BinaaSpacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
@@ -240,22 +240,22 @@ class SectionCard extends StatelessWidget {
               Row(
                 children: [
                   if (icon != null) ...[
-                    Icon(icon, color: tokens.primary, size: BenaaSizes.icon),
-                    const SizedBox(width: BenaaSpacing.sm),
+                    Icon(icon, color: tokens.primary, size: BinaaSizes.icon),
+                    const SizedBox(width: BinaaSpacing.sm),
                   ],
                   Expanded(
                     child: Text(
                       title,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: tokens.ink,
-                        fontWeight: BenaaFonts.bold,
+                        fontWeight: BinaaFonts.bold,
                       ),
                     ),
                   ),
                   ?trailing,
                 ],
               ),
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               child,
             ],
           ),
@@ -283,7 +283,7 @@ class StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final color = switch (tone) {
       ChipTone.positive => tokens.success,
       ChipTone.neutral => tokens.inkMuted,
@@ -293,12 +293,12 @@ class StatusChip extends StatelessWidget {
     };
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: BenaaSpacing.sm,
-        vertical: BenaaSpacing.xxs,
+        horizontal: BinaaSpacing.sm,
+        vertical: BinaaSpacing.xxs,
       ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.1),
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.sm)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.sm)),
         border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Row(
@@ -306,7 +306,7 @@ class StatusChip extends StatelessWidget {
         children: [
           if (icon != null) ...[
             Icon(icon, size: 14, color: color),
-            const SizedBox(width: BenaaSpacing.xs),
+            const SizedBox(width: BinaaSpacing.xs),
           ],
           Flexible(
             child: Text(
@@ -315,7 +315,7 @@ class StatusChip extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                 color: tone == ChipTone.attention ? tokens.ink : color,
-                fontWeight: BenaaFonts.semiBold,
+                fontWeight: BinaaFonts.semiBold,
               ),
             ),
           ),
@@ -340,15 +340,15 @@ class EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(BenaaSpacing.xl),
+        padding: const EdgeInsets.all(BinaaSpacing.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, size: 48, color: tokens.outlineStrong),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             Text(
               message,
               textAlign: TextAlign.center,
@@ -356,7 +356,7 @@ class EmptyState extends StatelessWidget {
                   ?.copyWith(color: tokens.inkMuted),
             ),
             if (action != null) ...[
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               action!,
             ],
           ],
@@ -432,14 +432,14 @@ class InitialsAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return CircleAvatar(
       radius: radius,
       backgroundColor: tokens.surfaceTint,
       child: Text(
         initialsOf(name),
         style: Theme.of(context).textTheme.labelLarge
-            ?.copyWith(color: tokens.primary, fontWeight: BenaaFonts.bold),
+            ?.copyWith(color: tokens.primary, fontWeight: BinaaFonts.bold),
       ),
     );
   }

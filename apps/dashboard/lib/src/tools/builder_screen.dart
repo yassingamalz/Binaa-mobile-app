@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -209,7 +209,7 @@ class _BuilderScreenState extends State<BuilderScreen> {
             children: [
               Text(l.dashBuilderFilesNote),
               for (final e in files.entries) ...[
-                const SizedBox(height: BenaaSpacing.sm),
+                const SizedBox(height: BinaaSpacing.sm),
                 CodeChip('content/${e.key}', tone: ChipTone.neutral),
                 Directionality(
                   textDirection: TextDirection.ltr,
@@ -322,14 +322,14 @@ class _BuilderScreenState extends State<BuilderScreen> {
             child: ListView(
               key: const Key('builderScreen'),
               padding: const EdgeInsets.fromLTRB(
-                BenaaSpacing.lg,
+                BinaaSpacing.lg,
                 0,
-                BenaaSpacing.lg,
-                BenaaSpacing.lg,
+                BinaaSpacing.lg,
+                BinaaSpacing.lg,
               ),
               children: [
                 _form(context, data),
-                const SizedBox(height: BenaaSpacing.md),
+                const SizedBox(height: BinaaSpacing.md),
                 _versionsCard(context),
               ],
             ),
@@ -341,7 +341,7 @@ class _BuilderScreenState extends State<BuilderScreen> {
 
   Widget _form(BuildContext context, _Loaded data) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final d = _draft;
     if (d == null) {
@@ -353,14 +353,14 @@ class _BuilderScreenState extends State<BuilderScreen> {
     final ai = AiSupportScope.of(context);
     final bank = _bank(data);
     final skills = {...data.skills, d.primarySkill}.toList()..sort();
-    const gap = SizedBox(height: BenaaSpacing.md);
+    const gap = SizedBox(height: BinaaSpacing.md);
     final wide = MediaQuery.sizeOf(context).width >= 840;
     Widget pair(Widget a, Widget b) => wide
         ? Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(child: a),
-              const SizedBox(width: BenaaSpacing.md),
+              const SizedBox(width: BinaaSpacing.md),
               Expanded(child: b),
             ],
           )
@@ -368,7 +368,7 @@ class _BuilderScreenState extends State<BuilderScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               a,
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               b,
             ],
           );
@@ -499,10 +499,10 @@ class _BuilderScreenState extends State<BuilderScreen> {
           ),
           gap,
           Text(l.dashBuilderSettings, style: theme.textTheme.titleSmall),
-          const SizedBox(height: BenaaSpacing.xs),
+          const SizedBox(height: BinaaSpacing.xs),
           for (final e in _params.entries)
             Padding(
-              padding: const EdgeInsets.only(bottom: BenaaSpacing.sm),
+              padding: const EdgeInsets.only(bottom: BinaaSpacing.sm),
               child: TextField(
                 key: Key('builderParam_${e.key}'),
                 controller: e.value,
@@ -512,10 +512,10 @@ class _BuilderScreenState extends State<BuilderScreen> {
             ),
           gap,
           Text(l.dashBuilderTexts, style: theme.textTheme.titleSmall),
-          const SizedBox(height: BenaaSpacing.xs),
+          const SizedBox(height: BinaaSpacing.xs),
           Wrap(
-            spacing: BenaaSpacing.sm,
-            runSpacing: BenaaSpacing.xs,
+            spacing: BinaaSpacing.sm,
+            runSpacing: BinaaSpacing.xs,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               OutlinedButton.icon(
@@ -540,10 +540,10 @@ class _BuilderScreenState extends State<BuilderScreen> {
                 ),
             ],
           ),
-          const SizedBox(height: BenaaSpacing.sm),
+          const SizedBox(height: BinaaSpacing.sm),
           for (final e in _text.entries)
             Padding(
-              padding: const EdgeInsets.only(bottom: BenaaSpacing.sm),
+              padding: const EdgeInsets.only(bottom: BinaaSpacing.sm),
               child: TextField(
                 key: Key('builderText_${e.key}'),
                 controller: e.value,
@@ -570,18 +570,18 @@ class _BuilderScreenState extends State<BuilderScreen> {
               ),
               for (final i in _issues!)
                 Padding(
-                  padding: const EdgeInsets.only(top: BenaaSpacing.xxs),
+                  padding: const EdgeInsets.only(top: BinaaSpacing.xxs),
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: CodeChip('$i', tone: ChipTone.negative),
                   ),
                 ),
             ],
-            const SizedBox(height: BenaaSpacing.sm),
+            const SizedBox(height: BinaaSpacing.sm),
           ],
           if (_error != null)
             Padding(
-              padding: const EdgeInsets.only(bottom: BenaaSpacing.sm),
+              padding: const EdgeInsets.only(bottom: BinaaSpacing.sm),
               child: Text(
                 _error!,
                 key: const Key('builderError'),
@@ -589,8 +589,8 @@ class _BuilderScreenState extends State<BuilderScreen> {
               ),
             ),
           Wrap(
-            spacing: BenaaSpacing.sm,
-            runSpacing: BenaaSpacing.sm,
+            spacing: BinaaSpacing.sm,
+            runSpacing: BinaaSpacing.sm,
             children: [
               OutlinedButton.icon(
                 key: const Key('builderCheck'),
@@ -622,11 +622,11 @@ class _BuilderScreenState extends State<BuilderScreen> {
             gap,
             Container(
               key: const Key('builderSavedBanner'),
-              padding: const EdgeInsets.all(BenaaSpacing.sm),
+              padding: const EdgeInsets.all(BinaaSpacing.sm),
               decoration: BoxDecoration(
                 color: tokens.surfaceTint,
                 borderRadius: const BorderRadius.all(
-                  Radius.circular(BenaaRadius.sm),
+                  Radius.circular(BinaaRadius.sm),
                 ),
               ),
               child: Row(
@@ -661,7 +661,7 @@ class _BuilderScreenState extends State<BuilderScreen> {
 
   Widget _versionsCard(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return SectionCard(
       key: const Key('builderVersions'),
@@ -700,8 +700,8 @@ class _BuilderScreenState extends State<BuilderScreen> {
                     ),
                   ),
                   subtitle: Wrap(
-                    spacing: BenaaSpacing.xs,
-                    runSpacing: BenaaSpacing.xxs,
+                    spacing: BinaaSpacing.xs,
+                    runSpacing: BinaaSpacing.xxs,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       CodeChip(

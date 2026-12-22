@@ -12,7 +12,7 @@ library;
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:flutter/foundation.dart';
 
 import 'backend.dart';
@@ -24,7 +24,7 @@ part 'demo_builder.dart';
 part 'demo_specialist.dart';
 
 /// Password of every demo account (fictional, demo mode only).
-const String demoPassword = 'benaa-demo';
+const String demoPassword = 'binaa-demo';
 
 /// E-mail addresses of the demo accounts (reserved domain example.test).
 abstract final class DemoAccounts {

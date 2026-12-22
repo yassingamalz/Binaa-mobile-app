@@ -1,9 +1,9 @@
 # 12 – Technical architecture
 
 - Backlog: BK-021 · Phase 1 · Batch 04
-- Product: **Benaa – بناء** (D9). One modular Flutter app (D10) + a separate Flutter Web dashboard (D2) + Supabase backend (D1, D14).
+- Product: **Binaa – بناء** (D9). One modular Flutter app (D10) + a separate Flutter Web dashboard (D2) + Supabase backend (D1, D14).
 - Status: **Draft for user review.** Nothing here is a decision unless it quotes `docs/project/DECISIONS.md`.
-- Sources: `docs/brief-center.md` §14 (suggested stack) and §§7–13; `docs/brief.md` (repo structure, risks); `docs/project/DECISIONS.md` (D1–D4, D7, D8, D10, D11, D14–D17, D19, D21, D22, D26–D33); `docs/project/USER_INPUT.md` (2026-12-06 core principle); `docs/04-game-engine-catalog.md` (CAT); `docs/07-sitemap.md` (SITE); `docs/09-non-functional-requirements.md` (NFR); `docs/01-market-analysis.md` §5 (store rules); current repository (`pubspec.yaml`, `apps/benaa_app/lib`, `packages/*`, `.github/workflows/ci.yml`).
+- Sources: `docs/brief-center.md` §14 (suggested stack) and §§7–13; `docs/brief.md` (repo structure, risks); `docs/project/DECISIONS.md` (D1–D4, D7, D8, D10, D11, D14–D17, D19, D21, D22, D26–D33); `docs/project/USER_INPUT.md` (2026-12-06 core principle); `docs/04-game-engine-catalog.md` (CAT); `docs/07-sitemap.md` (SITE); `docs/09-non-functional-requirements.md` (NFR); `docs/01-market-analysis.md` §5 (store rules); current repository (`pubspec.yaml`, `apps/binaa_app/lib`, `packages/*`, `.github/workflows/ci.yml`).
 
 Markers (CLAUDE.md §10):
 
@@ -20,7 +20,7 @@ Package names (`riverpod`, `go_router`, `drift`, …) are proposals. Their curre
 | Topic | Choice | Status |
 | --- | --- | --- |
 | Backend | Supabase: PostgreSQL + Auth + Row-Level Security + Storage + Edge Functions | Decided (D1, D14) |
-| Child/parent/specialist app | One Flutter app, `apps/benaa_app`, modules by feature and role | Decided (D10) |
+| Child/parent/specialist app | One Flutter app, `apps/binaa_app`, modules by feature and role | Decided (D10) |
 | Dashboard | Flutter Web, `apps/dashboard` | Decided (D2) |
 | Game engines | Plain Flutter for most engines; Flame only for real-time engines (trace, maze) | Decided (D3) |
 | Engine build | About 7 code families; the 25 engines are presets | Decided (D15) |
@@ -32,7 +32,7 @@ Package names (`riverpod`, `go_router`, `drift`, …) are proposals. Their curre
 | Hosting region, legal | – | **Open (D7)** |
 | Store category | – | **Open (D30)**, options in §15 |
 | Crash reporting | – | **Open (D31)**, options in §14.3 |
-| Bundle identifier | `com.benaacenter.benaa_app` | **Open (D21)**, [Assumption – pending D21] |
+| Bundle identifier | `com.binaacenter.mobile` | Decided (D21, 2026-12-22) |
 
 Architectural drivers, from the NFRs:
 
@@ -84,9 +84,9 @@ flowchart TB
     admin(["Admin<br/>account, role admin"])
     author(["Content author / developer<br/>edits JSON in content/"])
 
-    subgraph benaa["Benaa platform"]
-        app["Benaa app<br/>Flutter, iOS + Android"]
-        dash["Benaa dashboard<br/>Flutter Web"]
+    subgraph binaa["Binaa platform"]
+        app["Binaa app<br/>Flutter, iOS + Android"]
+        dash["Binaa dashboard<br/>Flutter Web"]
         be[("Supabase backend<br/>region pending D7")]
     end
 
@@ -117,7 +117,7 @@ flowchart TB
 ```mermaid
 flowchart LR
     subgraph device["Phone / tablet"]
-        subgraph appc["Benaa app (Flutter)"]
+        subgraph appc["Binaa app (Flutter)"]
             ui["Feature modules<br/>auth, child mode, parent,<br/>specialist tools"]
             ge["game_engine runtime<br/>+ engines (Flutter / Flame)"]
             data["data package<br/>repositories, sync worker"]
@@ -163,7 +163,7 @@ flowchart LR
 
 | Container | Responsibility | Holds child data? |
 | --- | --- | --- |
-| Benaa app | All app roles (SITE §2.1–2.4); plays engines; caches assigned content; queues results | Yes, cached: only children linked to the signed-in account, only what is needed for play (NFR-OFF-01) |
+| Binaa app | All app roles (SITE §2.1–2.4); plays engines; caches assigned content; queues results | Yes, cached: only children linked to the signed-in account, only what is needed for play (NFR-OFF-01) |
 | Local SQLite + asset cache | Offline cache and event outbox | Yes, encrypted (NFR-OFF-02, NFR-SEC-08) |
 | Dashboard | Specialist and admin screens (SITE §2.5) | No persistent cache in the browser [Suggestion]; online-only |
 | PostgreSQL | System of record for accounts, children, plans, assignments, activity versions, result_events, audit_log | Yes, RLS on every child table (NFR-SEC-02) |
@@ -179,12 +179,12 @@ The data model itself is in `docs/11-database-model.md` (BK-020). Table and func
 
 ### 5.1 Layout
 
-Current repository: Melos 8 with pub workspaces (`pubspec.yaml`), `apps/benaa_app`, `packages/design_system` and `packages/l10n` implemented; `core_models`, `data`, `game_engine`, `engines` exist as README only. Target layout [Suggestion]:
+Current repository: Melos 8 with pub workspaces (`pubspec.yaml`), `apps/binaa_app`, `packages/design_system` and `packages/l10n` implemented; `core_models`, `data`, `game_engine`, `engines` exist as README only. Target layout [Suggestion]:
 
 ```
-benaa/
+binaa/
 ├── apps/
-│   ├── benaa_app/                 # one modular app (D10)
+│   ├── binaa_app/                 # one modular app (D10)
 │   │   └── lib/
 │   │       ├── main_dev.dart      # flavor entry points (§11)
 │   │       ├── main_staging.dart
@@ -231,7 +231,7 @@ Notes:
 
 ```mermaid
 flowchart TD
-    app["apps/benaa_app"]
+    app["apps/binaa_app"]
     dash["apps/dashboard"]
     eng["packages/engines/*<br/>(7 families)"]
     ge["packages/game_engine"]
@@ -317,7 +317,7 @@ No layer is created "just in case": simple screens call a repository directly th
 | --- | --- | --- |
 | A) Riverpod [Suggestion] | State + DI in one tool; providers can be overridden in tests and goldens (fake repositories, fixed locale, fake clock); no `BuildContext` needed in logic; supports async loading states | Extra concepts to learn; code generation optional but common [Unverified] |
 | B) Bloc / Cubit | Explicit events and states; widely used | More boilerplate per feature; needs a separate DI tool |
-| C) Built-in `ChangeNotifier` / `InheritedWidget` (current code: `BenaaLocaleScope`) | No dependency | Wiring and test overrides become manual as the app grows |
+| C) Built-in `ChangeNotifier` / `InheritedWidget` (current code: `BinaaLocaleScope`) | No dependency | Wiring and test overrides become manual as the app grows |
 
 [Suggestion] A. The engine runtime keeps its own small state machine (§8.3) inside `game_engine` and does not depend on Riverpod, so engines stay framework-neutral; the app exposes the runner through a provider.
 
@@ -510,7 +510,7 @@ sequenceDiagram
     participant Fn as Edge Function publish
     participant DB as Postgres + Storage
     participant Dash as Dashboard W05/W06
-    participant App as Benaa app
+    participant App as Binaa app
 
     Au->>Repo: add shared config + ar/en text and audio (no Dart code)
     Repo->>CI: commit / PR
@@ -735,7 +735,7 @@ The user moves code to GitHub manually (CLAUDE.md §1), so CI runs on GitHub aft
 | Unit | `core_models` (serialization, event schema), `game_engine` (state machine, hint ladder, scoring, item picker, direction helper), `data` (outbox, conflict rules, merge of overrides), formatters (numerals D16) | `test`, fake clock | High coverage on `game_engine` and `data` sync (NFR-MAINT-06) |
 | Contract | Every engine preset (§8.7) | shared suite | All presets |
 | Widget | Screens with fake repositories; adult gate; child switching clears state; tap alternatives; semantics labels | `flutter_test`, Riverpod overrides | Every screen |
-| Golden | Every screen and every engine state × **ar/en** × device matrix (`phone_small`, `iphone`, `tablet_android`, `ipad11`, `ipad13`) × supported orientations; plus low-stimulation, high-contrast, text scale 1.0/1.5/2.0 for adult screens | Existing harness in `apps/benaa_app/test/helpers` (`devices.dart`, `pump_app.dart`, test fonts); file names `<BK-id>_<screen>_<ar|en>_<device>_<orientation>.png` (CLAUDE.md §6) | NFR-L10N-09, NFR-DEV-01, NFR-A11Y-03/05/06 |
+| Golden | Every screen and every engine state × **ar/en** × device matrix (`phone_small`, `iphone`, `tablet_android`, `ipad11`, `ipad13`) × supported orientations; plus low-stimulation, high-contrast, text scale 1.0/1.5/2.0 for adult screens | Existing harness in `apps/binaa_app/test/helpers` (`devices.dart`, `pump_app.dart`, test fonts); file names `<BK-id>_<screen>_<ar|en>_<device>_<orientation>.png` (CLAUDE.md §6) | NFR-L10N-09, NFR-DEV-01, NFR-A11Y-03/05/06 |
 | Integration | Airplane-mode play, kill-and-restart with pending queue, resend after lost reply, conflict scenarios, G3 JSON-only exercise | `integration_test` on emulator; local Supabase | NFR-OFF-*, NFR-MAINT-03 |
 | Backend | Migrations, RLS per role, idempotent ingest, D26 visibility, audit triggers | SQL tests on local Supabase | NFR-SEC-02/03, NFR-OFF-04 |
 | Content | Validator over the whole `content/` | Dart CLI | NFR-MAINT-04 |
@@ -782,8 +782,8 @@ Policy text (quoted from the official pages, read 2026-12-06):
 
 | Option | What it means | Pros | Cons |
 | --- | --- | --- | --- |
-| **A) Kids / Families listing** (Apple Kids Category with an age band; Play target audience = children only) | The store treats Benaa as a children's app | Matches the main user (the child); the rules match what Benaa already requires (no ads, no third-party analytics, parental gate – NFR-PRIV-05, NFR-SAFE-07, NFR-SEC-05); trust signal for parents; can use "for kids" wording | Adult areas (parent area, specialist tools with PIN) must sit behind the gate; how App Review treats a kids app whose adult users sign in with center-issued accounts is **[Unverified]**; Apple says the Kids requirements continue even after deselecting; every SDK must qualify (affects D31 options B/C); Play "children only" may conflict with the adult roles in the same app [Unverified] |
-| **B) General listing (e.g. Education or Medical) with a protected child mode** (Play target audience includes children and adults) | Benaa presents itself as the center's app for families and staff | Fits the account-based, invitation-only app with adult roles (D10, D22); fewer category-specific rules on Apple | Apple 2.3.8: metadata may not imply that children are the main audience, which conflicts with the honest description of the child mode [Unverified – how strictly reviewers apply it to mixed apps]; Apple 5.1.4 still applies if the app is "intended primarily for kids" or collects minors' data; on Play, choosing an audience that includes children still brings the Families policy into play; "only select ... both adults and children if you truly have designed your app for all ages" |
+| **A) Kids / Families listing** (Apple Kids Category with an age band; Play target audience = children only) | The store treats Binaa as a children's app | Matches the main user (the child); the rules match what Binaa already requires (no ads, no third-party analytics, parental gate – NFR-PRIV-05, NFR-SAFE-07, NFR-SEC-05); trust signal for parents; can use "for kids" wording | Adult areas (parent area, specialist tools with PIN) must sit behind the gate; how App Review treats a kids app whose adult users sign in with center-issued accounts is **[Unverified]**; Apple says the Kids requirements continue even after deselecting; every SDK must qualify (affects D31 options B/C); Play "children only" may conflict with the adult roles in the same app [Unverified] |
+| **B) General listing (e.g. Education or Medical) with a protected child mode** (Play target audience includes children and adults) | Binaa presents itself as the center's app for families and staff | Fits the account-based, invitation-only app with adult roles (D10, D22); fewer category-specific rules on Apple | Apple 2.3.8: metadata may not imply that children are the main audience, which conflicts with the honest description of the child mode [Unverified – how strictly reviewers apply it to mixed apps]; Apple 5.1.4 still applies if the app is "intended primarily for kids" or collects minors' data; on Play, choosing an audience that includes children still brings the Families policy into play; "only select ... both adults and children if you truly have designed your app for all ages" |
 | **C) Private / unlisted distribution for the pilot** (Apple unlisted app distribution or Apple Business Manager custom app; Play private/closed testing track) [Unverified – current availability, eligibility and review rules of each channel] | Only invited families and staff can install | Matches the invitation-only model and the pilot scale (D20); delays the public category choice until after legal check (D7) and pilot learnings | Not a long-term answer if the center wants public discovery; each channel has its own review and eligibility rules [Unverified]; families need a link or an invitation process |
 
 **[Suggestion]** Build the app to **Option A rules regardless of the listing** (no third-party analytics/ads SDKs, parental gate on every exit and link, privacy policy, minimal data): the architecture above already does this, so the listing decision does not change the code. For the **pilot, consider C**; for public release choose **A or B after the legal check (D7)** and after confirming with current store documentation how a single app with adult roles is reviewed in each category. Store-review behaviour beyond the quoted policy text is **[Unverified]**.
@@ -799,7 +799,7 @@ Impact on architecture: none if the "build to A" suggestion is accepted; otherwi
 | Android | Minimum API level as set by the pinned Flutter version's default, raised only if a dependency requires it [Unverified – current Flutter default] | Older small phones are a persona (NFR-DEV-07) |
 | iOS / iPadOS | Minimum as required by the pinned Flutter version [Unverified] | – |
 | Dashboard browsers | Current and previous major of Chrome, Edge, Safari, Firefox (NFR-DEV-06) | Flutter Web renderer choice checked in a benchmark (NFR-PERF-08) |
-| App on the web | `apps/benaa_app/web` exists from the template; not a target for child mode (offline/encryption on web differ) [Suggestion] | Open question Q5 |
+| App on the web | `apps/binaa_app/web` exists from the template; not a target for child mode (offline/encryption on web differ) [Suggestion] | Open question Q5 |
 
 ---
 
@@ -829,13 +829,13 @@ Impact on architecture: none if the "build to A" suggestion is accepted; otherwi
 | Q2 | Accept the proposed package choices (Riverpod, go_router, drift + SQLCipher) as an ADR, or prefer alternatives? | All code |
 | Q3 | On a shared center tablet, may queued events recorded by specialist A be uploaded under specialist B's session (same center, both assigned to the child), or only under A's? (§9.5) | Sync, RLS |
 | Q4 | Content publish: from the dashboard (W10 → Edge Function) only, or also automatically from CI on tagged commits? (§8.4) | CI, dashboard scope |
-| Q5 | Is the Benaa app also needed as a web build (e.g. for parents on a laptop), or mobile/tablet only? (§16) | Platforms, offline design |
+| Q5 | Is the Binaa app also needed as a web build (e.g. for parents on a laptop), or mobile/tablet only? (§16) | Platforms, offline design |
 | Q6 | Local development backend: local Supabase in Docker, or a hosted dev project? (§7.1) | Dev setup |
 
 ## 19. Assumptions
 
 - **[Assumption – pending D7]** No real child data in any Supabase project before the legal check; region, self-hosting and backups depend on D7.
-- **[Assumption – pending D21]** Bundle ID `com.benaacenter.benaa_app` with `.dev` / `.staging` suffixes for flavors.
+- Bundle ID (D21, 2026-12-22) `com.binaacenter.mobile` with `.dev` / `.staging` suffixes for flavors.
 - **[Assumption – pending D30]** The app follows Kids/Families rules in any case (§15).
 - **[Assumption – pending D31]** First-party error reporting into Supabase is used in development builds until D31 is decided.
 - Table names follow BK-020 (`docs/11-database-model.md`); where this document differs, BK-020 wins.

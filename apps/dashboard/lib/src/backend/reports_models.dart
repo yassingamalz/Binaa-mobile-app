@@ -252,6 +252,6 @@ class ChildExport {
 
   /// File name of the download, without names (NFR-PRIV-04).
   String get fileName =>
-      'benaa-export-${childId.length > 8 ? childId.substring(0, 8) : childId}-'
+      'binaa-export-${childId.length > 8 ? childId.substring(0, 8) : childId}-'
       '${exportedAt.toUtc().toIso8601String().substring(0, 10)}.json';
 }

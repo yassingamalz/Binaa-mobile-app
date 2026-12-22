@@ -2,7 +2,7 @@
 ///
 /// [Suggestion – pending BK-019 approval] Values follow the common Material
 /// 4/8 dp grid. See `docs/10-design-system.md` section 5.
-abstract final class BenaaSpacing {
+abstract final class BinaaSpacing {
   static const double xxs = 2;
   static const double xs = 4;
   static const double sm = 8;
@@ -18,7 +18,7 @@ abstract final class BenaaSpacing {
 /// Soft, rounded shapes as in the references: chips and small controls
 /// [sm], inner tiles [md], cards and world tiles [lg], hero cards and pill
 /// buttons [xl] (pill = height / 2).
-abstract final class BenaaRadius {
+abstract final class BinaaRadius {
   static const double xs = 4;
   static const double sm = 8;
   static const double md = 16;

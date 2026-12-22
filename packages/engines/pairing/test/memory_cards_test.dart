@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_engine_pairing/benaa_engine_pairing.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_engine_pairing/binaa_engine_pairing.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -450,13 +450,13 @@ void main() {
       double targetSize = 120,
       TextDirection direction = TextDirection.ltr,
       ContentStrings? texts,
-      BenaaThemeMode mode = BenaaThemeMode.standard,
+      BinaaThemeMode mode = BinaaThemeMode.standard,
       List<String>? chosen,
     }) async {
       final out = chosen ?? <String>[];
       await tester.pumpWidget(
         MaterialApp(
-          theme: BenaaTheme.forMode(mode),
+          theme: BinaaTheme.forMode(mode),
           home: Directionality(
             textDirection: direction,
             child: Center(
@@ -684,7 +684,7 @@ void main() {
 
     testWidgets('low-stimulation: the turn is instant', (tester) async {
       final a = trials.first.board.cards.first;
-      await pump(tester, mode: BenaaThemeMode.lowStimulation);
+      await pump(tester, mode: BinaaThemeMode.lowStimulation);
       await tester.tap(card(a));
       await tester.pump();
       expect(tester.hasRunningAnimations, isFalse);
@@ -709,7 +709,7 @@ void main() {
     });
 
     testWidgets('high contrast draws without errors', (tester) async {
-      await pump(tester, mode: BenaaThemeMode.highContrast, hint: 2);
+      await pump(tester, mode: BinaaThemeMode.highContrast, hint: 2);
       expect(tester.takeException(), isNull);
     });
 

@@ -1,5 +1,5 @@
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -91,7 +91,7 @@ class DashboardShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = DashboardScope.of(context);
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return ListenableBuilder(
       listenable: scope.session,
       builder: (context, _) {
@@ -136,9 +136,9 @@ class DashboardShell extends StatelessWidget {
                       : NavigationRailLabelType.all,
                   leading: Padding(
                     padding: const EdgeInsets.symmetric(
-                      vertical: BenaaSpacing.md,
+                      vertical: BinaaSpacing.md,
                     ),
-                    child: BenaaMark(showTitle: wide),
+                    child: BinaaMark(showTitle: wide),
                   ),
                   selectedIndex: selected < 0 ? null : selected,
                   onDestinationSelected: (i) => context.go(items[i].route),
@@ -176,11 +176,11 @@ class _TopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = DashboardScope.of(context);
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     return Container(
       height: 64,
-      padding: const EdgeInsets.symmetric(horizontal: BenaaSpacing.lg),
+      padding: const EdgeInsets.symmetric(horizontal: BinaaSpacing.lg),
       decoration: BoxDecoration(
         color: tokens.surfaceCard,
         border: Border(bottom: BorderSide(color: tokens.outline)),
@@ -188,7 +188,7 @@ class _TopBar extends StatelessWidget {
       child: Row(
         children: [
           Icon(Icons.apartment_outlined, color: tokens.primary),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           Expanded(
             child: Text(
               user.centerName,
@@ -196,7 +196,7 @@ class _TopBar extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.titleMedium?.copyWith(
                 color: tokens.ink,
-                fontWeight: BenaaFonts.semiBold,
+                fontWeight: BinaaFonts.semiBold,
               ),
             ),
           ),
@@ -206,12 +206,12 @@ class _TopBar extends StatelessWidget {
               tone: ChipTone.attention,
               icon: Icons.science_outlined,
             ),
-            const SizedBox(width: BenaaSpacing.md),
+            const SizedBox(width: BinaaSpacing.md),
           ],
           const LanguageSwitch(),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           InitialsAvatar(user.displayName),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 200),
             child: Column(
@@ -236,7 +236,7 @@ class _TopBar extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: BenaaSpacing.sm),
+          const SizedBox(width: BinaaSpacing.sm),
           IconButton(
             key: const Key('signOut'),
             tooltip: l.dashSignOut,

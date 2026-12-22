@@ -11,9 +11,9 @@
 /// from the design tokens, never literals.
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -116,7 +116,7 @@ String childReportHtml(
   ChildReportData d,
   AppLocalizations l, {
   required String languageCode,
-  required BenaaTokens tokens,
+  required BinaaTokens tokens,
 }) {
   final rtl = languageCode == 'ar';
   final r = d.results;

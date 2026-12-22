@@ -1,11 +1,11 @@
 // BK-049: W03 assessments, observations and staff-only suggestions
 // (FR-CP-05, FR-CP-07, FR-CP-08, D19, D26, D32).
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_dashboard/src/backend/backend.dart';
-import 'package:benaa_dashboard/src/backend/demo_backend.dart';
-import 'package:benaa_dashboard/src/backend/models.dart';
-import 'package:benaa_dashboard/src/widgets/labels.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_dashboard/src/backend/backend.dart';
+import 'package:binaa_dashboard/src/backend/demo_backend.dart';
+import 'package:binaa_dashboard/src/backend/models.dart';
+import 'package:binaa_dashboard/src/widgets/labels.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

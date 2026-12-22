@@ -4,7 +4,7 @@
 #
 # Runs on a push to a branch other than main whose last commit message
 # contains [update-goldens], or by hand (Actions → Update goldens → Run).
-# Covers apps/benaa_app and apps/dashboard. Only the test files given in
+# Covers apps/binaa_app and apps/dashboard. Only the test files given in
 # `tests` are regenerated (default: every test file whose golden PNGs are
 # missing), and the PNGs are committed back to the same branch. A commit made with GITHUB_TOKEN does not start CI again: push
 # any later commit (or re-run CI) to check the branch.
@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       tests:
-        description: "Test files as <app>/test/<file>.dart, e.g. benaa_app/test/bk109_golden_test.dart, space separated (empty = tests with missing goldens)"
+        description: "Test files as <app>/test/<file>.dart, e.g. binaa_app/test/bk109_golden_test.dart, space separated (empty = tests with missing goldens)"
         required: false
         default: ""
 permissions:
@@ -54,7 +54,7 @@ jobs:
           fi
           # Test files that reference a golden PNG that does not exist yet.
           files=""
-          for app in benaa_app dashboard; do
+          for app in binaa_app dashboard; do
             for f in "$app"/test/*_test.dart; do
               [ -f "$f" ] || continue
               grep -q matchesGoldenFile "$f" || continue
@@ -74,7 +74,7 @@ jobs:
         env:
           FILES: ${{ steps.pick.outputs.files }}
         run: |
-          for app in benaa_app dashboard; do
+          for app in binaa_app dashboard; do
             list=""
             for f in $FILES; do
               case "$f" in "$app"/*) list="$list ${f#"$app"/}" ;; esac
@@ -89,7 +89,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- 'apps/benaa_app/test/goldens/*.png' 'apps/dashboard/test/goldens/*.png'
+          git add -- 'apps/binaa_app/test/goldens/*.png' 'apps/dashboard/test/goldens/*.png'
           if git diff --cached --quiet; then
             echo "No golden changes."
           else

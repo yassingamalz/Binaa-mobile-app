@@ -1,4 +1,4 @@
-// Same tolerant golden comparator as apps/benaa_app/test (0.05 %).
+// Same tolerant golden comparator as apps/binaa_app/test (0.05 %).
 
 import 'dart:async';
 

@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:benaa_data/benaa_data.dart';
-import 'package:benaa_data/testing.dart';
+import 'package:binaa_data/binaa_data.dart';
+import 'package:binaa_data/testing.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite;
 import 'package:test/test.dart';
 
@@ -36,7 +36,7 @@ void main() {
         'a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90';
 
     test('fails closed when the SQLite library has no cipher', () async {
-      final dir = await Directory.systemTemp.createTemp('benaa_enc_');
+      final dir = await Directory.systemTemp.createTemp('binaa_enc_');
       addTearDown(() => dir.delete(recursive: true));
       final file = File('${dir.path}/local.sqlite');
       final db = LocalDatabase(
@@ -66,7 +66,7 @@ void main() {
     test(
       'drift round trip through the encrypted opener (background isolate)',
       () async {
-        final dir = await Directory.systemTemp.createTemp('benaa_enc_');
+        final dir = await Directory.systemTemp.createTemp('binaa_enc_');
         addTearDown(() => dir.delete(recursive: true));
         final file = File('${dir.path}/local.sqlite');
         final keys = DatabaseKeyProvider(MemoryKeyStore());
@@ -88,7 +88,7 @@ void main() {
     test(
       'encrypts the file; a wrong key cannot open it',
       () async {
-        final dir = await Directory.systemTemp.createTemp('benaa_enc_');
+        final dir = await Directory.systemTemp.createTemp('binaa_enc_');
         addTearDown(() => dir.delete(recursive: true));
         final path = '${dir.path}/local.sqlite';
         final raw = sqlite.sqlite3.open(path);

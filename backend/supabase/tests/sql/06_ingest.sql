@@ -136,9 +136,9 @@ select tests.ok(exists (select 1 from public.audit_log where action = 'ingest.re
                         and not details ? 'payload'), 'rejections audited as counts, without payload');
 select tests.throws($$update public.result_events set payload = '{}'$$, '42501', 'result events are append-only');
 select tests.throws($$delete from public.result_events$$, '42501', 'result events cannot be deleted outside the deletion workflow');
-select tests.lives($$set local benaa.maintenance = 'on'; delete from public.result_events where event_id = '00000000-0000-4000-6000-000000000004'$$,
+select tests.lives($$set local binaa.maintenance = 'on'; delete from public.result_events where event_id = '00000000-0000-4000-6000-000000000004'$$,
   'deletion workflow (service side) can remove events');
-reset benaa.maintenance;
+reset binaa.maintenance;
 
 -- Consent withdrawn -> new events rejected.
 insert into public.consent_records (center_id, child_id, guardian_user_id, consent_text_id, action, recorded_by)

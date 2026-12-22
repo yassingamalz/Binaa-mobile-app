@@ -1,4 +1,4 @@
-import 'package:benaa_data/benaa_data.dart';
+import 'package:binaa_data/binaa_data.dart';
 import 'package:drift/native.dart';
 import 'package:test/test.dart';
 

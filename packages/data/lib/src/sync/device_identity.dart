@@ -11,7 +11,7 @@ class DeviceIdentity {
     : _random = random ?? Random.secure();
 
   /// Name of the value in the [KeyStore].
-  static const storageName = 'benaa_device_id_v1';
+  static const storageName = 'binaa_device_id_v1';
 
   static final _uuid = RegExp(
     r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',

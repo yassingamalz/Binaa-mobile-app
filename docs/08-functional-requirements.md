@@ -1,7 +1,7 @@
 # 08 – Functional requirements
 
 - Backlog: BK-017 · Phase 1 · Batch 03 · Visual: no
-- Product: **Benaa – بناء** (D9): one modular Flutter app (Skill Building module, parent area, specialist tablet tools; D10) and a separate Flutter Web dashboard (D2)
+- Product: **Binaa – بناء** (D9): one modular Flutter app (Skill Building module, parent area, specialist tablet tools; D10) and a separate Flutter Web dashboard (D2)
 - Sources: `docs/brief-center.md` (sections 6–13), `docs/project/DECISIONS.md`, `docs/project/USER_INPUT.md`, `docs/07-sitemap.md` (route IDs), `docs/04-game-engine-catalog.md` (engine contract, result events), `docs/02-curriculum.md`, `docs/03-skill-taxonomy.md`, `docs/05-personas.md`, `docs/20-prd-review.md` (section 5, gaps for BK-017)
 - Non-functional requirements (privacy, security, offline mechanics, accessibility, performance, localisation quality) live in `docs/09-non-functional-requirements.md` and are referenced here by ID (`NFR-…`), not repeated.
 

@@ -14,7 +14,7 @@ library;
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -373,7 +373,7 @@ class _ScanTargetState extends State<ScanTarget> {
   Widget build(BuildContext context) {
     final access = MotorAccessScope.of(context);
     if (!access.scanning) return widget.child;
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final enabled = widget.onActivate != null;
     return FocusableActionDetector(
       enabled: enabled,

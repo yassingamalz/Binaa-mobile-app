@@ -1,10 +1,10 @@
-# Benaa – Claude Code instructions (orchestrator + batches)
+# Binaa – Claude Code instructions (orchestrator + batches)
 
 Read this file at the start of every session and follow it.
 
 ## 1. Context
 
-- Product: **Benaa – بناء**, a bilingual (Arabic RTL default + English LTR) Flutter app for Benaa Center (children with developmental, learning and communication difficulties). Logo: the Benaa Center logo.
+- Product: **Binaa – بناء**, a bilingual (Arabic RTL default + English LTR) Flutter app for Binaa Center (children with developmental, learning and communication difficulties). Logo: the Binaa Center logo.
 - One single **modular** app (decided 2026-12-06, D10). The games are one module, named **تنمية المهارات / Skill Building** (D9). Further modules may follow (e.g. communication with parents). Features depend on the role (child, parent, specialist); the specialist/admin dashboard stays a separate web app (D2).
 - Source brief: `docs/brief-center.md` (center brief, the project objectives) and `docs/brief.md` (project plan). Logo: `assets/brand/logo.jpg`.
 - Core principle: about 25 reusable, data-driven **game engines**; new exercises come from JSON config and content, not new code.
@@ -12,7 +12,7 @@ Read this file at the start of every session and follow it.
 
 ## 2. Repository discipline (nothing may be lost)
 
-Treat `benaa/` as the real, production repository from the first minute.
+Treat `binaa/` as the real, production repository from the first minute.
 
 - `git init` in Batch 01; `.gitignore` for Flutter build folders, IDE files, secrets and `out/`.
 - Commit after every completed task (not only at batch end). Never leave work uncommitted at the end of a session.
@@ -102,7 +102,7 @@ The user must see and approve anything visual before it is `Done`. Send screensh
 
 **Needs screenshots**
 - Design system: colour tokens, typography (Arabic and English), buttons, cards, icons, spacing.
-- Every new or changed screen in the Benaa app (every module and role) and in the dashboard.
+- Every new or changed screen in the Binaa app (every module and role) and in the dashboard.
 - Every game engine: start, play, hint, correct and wrong feedback, end/reward states.
 - Avatars, rewards, badges, animations (key frames), splash screen and app icon.
 - Low-stimulation mode and high-contrast mode.
@@ -227,4 +227,4 @@ Never leave questions only as plain text at the end of a reply. Write the answer
 
 ## 12. Kickoff prompt (paste in the first session)
 
-> Read CLAUDE.md. You are the orchestrator. Set up the local repository `benaa/` with git, copy the brief to `docs/brief.md` and the logo to `assets/brand/logo.jpg`, then propose the scope of Batch 01 and wait for my OK.
+> Read CLAUDE.md. You are the orchestrator. Set up the local repository `binaa/` with git, copy the brief to `docs/brief.md` and the logo to `assets/brand/logo.jpg`, then propose the scope of Batch 01 and wait for my OK.

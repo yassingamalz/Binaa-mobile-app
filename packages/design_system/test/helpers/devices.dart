@@ -1,4 +1,4 @@
-// Copy of apps/benaa_app/test/helpers/devices.dart (BK-019): the package
+// Copy of apps/binaa_app/test/helpers/devices.dart (BK-019): the package
 // tests cannot import test helpers of the app.
 import 'package:flutter/widgets.dart';
 

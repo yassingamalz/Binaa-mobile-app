@@ -6,9 +6,9 @@ import 'colors.dart';
 ///
 /// Only two levels: one low, diffuse shadow keeps the calm look of the
 /// references. Low-stimulation and high-contrast modes use [none] (see
-/// `BenaaTokens.cardShadow`). Shadow colour is [BenaaColors.primaryDark] at
+/// `BinaaTokens.cardShadow`). Shadow colour is [BinaaColors.primaryDark] at
 /// 8 % / 16 % opacity, never black.
-abstract final class BenaaShadows {
+abstract final class BinaaShadows {
   /// Flat (level 0): low-stimulation and high-contrast modes.
   static const List<BoxShadow> none = [];
 
@@ -24,27 +24,27 @@ abstract final class BenaaShadows {
 }
 
 /// Gradients of buttons, backgrounds and decorative waves.
-abstract final class BenaaGradients {
+abstract final class BinaaGradients {
   /// Primary button fill (purple to dark purple).
   static const LinearGradient primaryButton = LinearGradient(
-    colors: [BenaaColors.primary, BenaaColors.primaryDark],
+    colors: [BinaaColors.primary, BinaaColors.primaryDark],
   );
 
   /// Calm background of the child and welcome screens.
   static const LinearGradient background = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [BenaaColors.surfaceLavender, BenaaColors.surfaceWarm],
+    colors: [BinaaColors.surfaceLavender, BinaaColors.surfaceWarm],
   );
 
   /// Main decorative wave (purple to magenta).
   static const LinearGradient wavePurple = LinearGradient(
-    colors: [BenaaColors.primary, BenaaColors.secondary],
+    colors: [BinaaColors.primary, BinaaColors.secondary],
   );
 
   /// Secondary decorative wave (orange to light orange).
   static const LinearGradient waveOrange = LinearGradient(
-    colors: [BenaaColors.tertiary, BenaaColors.tertiaryLight],
+    colors: [BinaaColors.tertiary, BinaaColors.tertiaryLight],
   );
 
   /// Faint lilac wave behind content.

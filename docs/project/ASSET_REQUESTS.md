@@ -5,20 +5,20 @@ Images and references the user provides. ChatGPT prompts start with the style bl
 Content pictures in the app (BK-117, 2026-12-21): the 1024 px PNGs of AR-028 – AR-034 and the AR-030 faces are bundled as 512 px WebP (`content/shared/images/…/*.webp`, ffmpeg, quality 90, alpha kept); the originals stay in `design/originals/content-images/` with the same folders. New content pictures follow the same rule: generate at 1024 px, keep the original there, bundle the WebP.
 
 ### AR-001 – Logo vector file
-- For: BK-019 (design system) · Status: Requested – still missing; current file `assets/brand/logo.jpg` is a JPG with a black background (cause of "Logo su riquadro nero"). Provisional `apps/benaa_app/assets/brand/logo_transparent.png` derived from it on 2026-12-06 (D36). 2026-12-21: not generated with Codex CLI (raster only, and it would change the Center's real logo); user answer "Chiedo il file al Centro (Recommended)": the original vector comes from the Center
-- Files needed: original Benaa logo as SVG or AI (or PDF/EPS)
+- For: BK-019 (design system) · Status: Requested – still missing; current file `assets/brand/logo.jpg` is a JPG with a black background (cause of "Logo su riquadro nero"). Provisional `apps/binaa_app/assets/brand/logo_transparent.png` derived from it on 2026-12-06 (D36). 2026-12-21: not generated with Codex CLI (raster only, and it would change the Center's real logo); user answer "Chiedo il file al Centro (Recommended)": the original vector comes from the Center
+- Files needed: original Binaa logo as SVG or AI (or PDF/EPS)
 - Format: vector; if possible also the official colour codes
 - Destination: assets/brand/
-- ChatGPT prompt: not applicable – original file from Benaa Center, not to be generated.
+- ChatGPT prompt: not applicable – original file from Binaa Center, not to be generated.
 - Acceptance: confirms or corrects the estimated hex values (#8E24AA, #6A1B9A, #E91E8C, #F7941D, #FBE3DE)
 
 ### AR-002 – Home screen reference (ChatGPT)
 - For: BK-032 (home redesign) · Status: Received (2026-12-06, 9 images in design/references/BK-032/)
-- Files needed: one or more images of the Benaa home screen, Arabic version first; ideally phone landscape and tablet landscape (D8: Skill Building in landscape)
+- Files needed: one or more images of the Binaa home screen, Arabic version first; ideally phone landscape and tablet landscape (D8: Skill Building in landscape)
 - Format: PNG or JPG, any size
 - Destination: design/references/BK-032/
 - ChatGPT prompt (paste as is; style guide `design/asset-style.md` does not exist yet, so the style is written out):
-  "Design a mobile app home screen for 'Benaa' (بناء), an Arabic-first app of a center for children with developmental, learning and communication difficulties. Arabic right-to-left layout, tablet landscape. Colours from the logo: deep purple #8E24AA, magenta #E91E8C, orange #F7941D, soft blush #FBE3DE background, white cards. Calm, premium, friendly and child-oriented but professional; soft colours, minimal distractions, large touch targets, rounded shapes, original flat 2D illustration style. Show: the Benaa logo area, a greeting, one large main card for the module 'تنمية المهارات' (Skill Building) and a small language switch. No real photos, no known characters or brands."
+  "Design a mobile app home screen for 'Binaa' (بناء), an Arabic-first app of a center for children with developmental, learning and communication difficulties. Arabic right-to-left layout, tablet landscape. Colours from the logo: deep purple #8E24AA, magenta #E91E8C, orange #F7941D, soft blush #FBE3DE background, white cards. Calm, premium, friendly and child-oriented but professional; soft colours, minimal distractions, large touch targets, rounded shapes, original flat 2D illustration style. Show: the Binaa logo area, a greeting, one large main card for the module 'تنمية المهارات' (Skill Building) and a small language switch. No real photos, no known characters or brands."
 - Acceptance: shows layout and style; text in the image is only a guide (all UI text comes from ARB files, CLAUDE.md section 7)
 
 > AR-003 – AR-006: every prompt starts with the **style block** from `design/asset-style.md` (draft, pending your approval). Paste the style block first, then the asset text. Generate one file per prompt; ask ChatGPT for a **transparent background PNG**.
@@ -82,11 +82,11 @@ Content pictures in the app (BK-117, 2026-12-21): the 1024 px PNGs of AR-028 –
 > AR-010 – AR-012 (BK-099): screen references, not app assets. AR-010/011 prompts replaced on 2026-12-08 (below); the old ones are in git history. Paste the prompt as is (style block A is already included). Text in the images is only a guide: all UI text comes from ARB files. Ask ChatGPT for **landscape, 20:9 (phone)**; if possible a second image in **4:3 (tablet)**.
 
 ### AR-010 – Child home (C01) reference, landscape – new family
-- For: BK-099 · Status: Integrated (2026-12-08) – received: BK-099_01 phone, BK-099_01b tablet, BK-099_01c without text (design/references/BK-099/). Card picture cropped from 01c, blank button painted over → apps/benaa_app/assets/illustrations/scenes/child_home_training.jpg (1200 × 390). Note: 01c still had a blank button and two blank counter pills (not fully text-free)
+- For: BK-099 · Status: Integrated (2026-12-08) – received: BK-099_01 phone, BK-099_01b tablet, BK-099_01c without text (design/references/BK-099/). Card picture cropped from 01c, blank button painted over → apps/binaa_app/assets/illustrations/scenes/child_home_training.jpg (1200 × 390). Note: 01c still had a blank button and two blank counter pills (not fully text-free)
 - Files needed: BK-099_01_child_home_reference.png (phone 20:9); BK-099_01b_child_home_tablet_reference.png (tablet 4:3); BK-099_01c_child_home_no_text.png (phone, no text – I crop the card picture from it)
 - Format: PNG or JPG, any size, landscape
 - Destination: design/references/BK-099/
-- Attach in ChatGPT: design/references/BK-103/BK-103_01_welcome_portrait_reference.png; design/references/BK-103/BK-103_02_picker_portrait_reference.png; design/references/BK-101/BK-101_01_rail_and_coming_soon_reference.png; apps/benaa_app/assets/illustrations/characters/boy_cheer.png
+- Attach in ChatGPT: design/references/BK-103/BK-103_01_welcome_portrait_reference.png; design/references/BK-103/BK-103_02_picker_portrait_reference.png; design/references/BK-101/BK-101_01_rail_and_coming_soon_reference.png; apps/binaa_app/assets/illustrations/characters/boy_cheer.png
 - ChatGPT prompt 1/3 (paste as is):
   "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
 
@@ -150,7 +150,7 @@ Content pictures in the app (BK-117, 2026-12-21): the 1024 px PNGs of AR-028 –
 - Destination: design/references/BK-102/
 - ChatGPT prompt (paste as is):
   "<same Style paragraph as AR-010>
-  Design the SPLASH screen of the same children's app 'Benaa', phone in PORTRAIT (9:19.5). Lively and playful but in the app style: light blush-to-lilac gradient background, soft purple–magenta and orange waves in the corners, a large plain rounded area in the centre for the logo (do not draw a logo, leave it empty), a few soft clouds, stars and plants around, the cheerful boy (curly brown hair, mustard-yellow hoodie, blue trousers, purple backpack) jumping happily near the bottom, a small soft loading indicator. No text, no letters. Full screen, no phone status bar."
+  Design the SPLASH screen of the same children's app 'Binaa', phone in PORTRAIT (9:19.5). Lively and playful but in the app style: light blush-to-lilac gradient background, soft purple–magenta and orange waves in the corners, a large plain rounded area in the centre for the logo (do not draw a logo, leave it empty), a few soft clouds, stars and plants around, the cheerful boy (curly brown hair, mustard-yellow hoodie, blue trousers, purple backpack) jumping happily near the bottom, a small soft loading indicator. No text, no letters. Full screen, no phone status bar."
 - Acceptance: lively, brand colours, empty logo area, matches docs/21
 
 ### AR-015 – Welcome reference, portrait
@@ -179,11 +179,11 @@ Content pictures in the app (BK-117, 2026-12-21): the 1024 px PNGs of AR-028 –
 > AR-018 – AR-027 (proposed 2026-12-08, review page «Binaa – screens and pictures to generate»): order of need 1–12 together with AR-010/011. AR-018 – AR-020 are needed now (BK-110, BK-101); AR-021 – AR-027 are for later screens (C03–C09). Status stays Proposed until the user ticks «will generate / later / skip».
 
 ### AR-018 – Girl character matching the boy – 3 poses + avatar
-- For: BK-110 (boy/girl choice), later every child screen · Status: Integrated (2026-12-09) – cleaned by tool/assets/clean_ar018.py (halo removed, opaque, 1024² framed like boy_*.png) into apps/benaa_app/assets/illustrations/characters/girl_*.png; delivered files kept in design/references/BK-110/; before/after in design/explorations/2026-12-09_bk110_girl_cleanup/. (Received 2026-12-08: avatar 1254² RGBA; the 3 poses 1024 × 1536 with a glow halo and no fully opaque alpha.)
+- For: BK-110 (boy/girl choice), later every child screen · Status: Integrated (2026-12-09) – cleaned by tool/assets/clean_ar018.py (halo removed, opaque, 1024² framed like boy_*.png) into apps/binaa_app/assets/illustrations/characters/girl_*.png; delivered files kept in design/references/BK-110/; before/after in design/explorations/2026-12-09_bk110_girl_cleanup/. (Received 2026-12-08: avatar 1254² RGBA; the 3 poses 1024 × 1536 with a glow halo and no fully opaque alpha.)
 - Files needed: girl_wave.png (waving hello); girl_cheer.png (fist raised, happy); girl_point.png (pointing to the side, excited); girl_avatar.png (head and shoulders, smiling)
 - Format: PNG, transparent background, 1024 × 1024, centred, 10 % padding
-- Destination: apps/benaa_app/assets/illustrations/characters/
-- Attach in ChatGPT: apps/benaa_app/assets/illustrations/characters/boy_wave.png; apps/benaa_app/assets/illustrations/characters/boy_cheer.png
+- Destination: apps/binaa_app/assets/illustrations/characters/
+- Attach in ChatGPT: apps/binaa_app/assets/illustrations/characters/boy_wave.png; apps/binaa_app/assets/illustrations/characters/boy_cheer.png
 - ChatGPT prompt 1/4 (paste as is):
   "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs. No text, no letters, no numbers, no logos, no watermark.
 
@@ -201,7 +201,7 @@ Content pictures in the app (BK-117, 2026-12-21): the 1024 px PNGs of AR-028 –
 - Files needed: BK-110_01_gender_choice_reference.png; BK-110_01b_gender_choice_no_text.png (I crop the two card pictures from it)
 - Format: PNG or JPG, portrait 9:19.5
 - Destination: design/references/BK-110/
-- Attach in ChatGPT: design/references/BK-103/BK-103_02_picker_portrait_reference.png; apps/benaa_app/assets/illustrations/characters/boy_wave.png; girl_wave.png (from AR-018)
+- Attach in ChatGPT: design/references/BK-103/BK-103_02_picker_portrait_reference.png; apps/binaa_app/assets/illustrations/characters/boy_wave.png; girl_wave.png (from AR-018)
 - ChatGPT prompt 1/2 (paste as is):
   "Style: soft, friendly 2D digital illustration for an Arabic children's development app. Rounded shapes, gentle gradients and soft shading, warm and calm, premium but child-friendly. Palette based on deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5, with soft complementary pastels (mint, sky blue, butter yellow, lilac). Child characters have large expressive eyes, rosy cheeks and are about 3 heads tall. Clean, uncluttered composition, child-appropriate, suitable for a low-stimulation mode. Original design: no known characters, brands or copyrighted designs.
 
@@ -213,11 +213,11 @@ Content pictures in the app (BK-117, 2026-12-21): the 1024 px PNGs of AR-028 –
 - Acceptance: Two cards only, same size as the picker cards; logo place as welcome/picker (D62); neutral card colours.
 
 ### AR-020 – Coming-soon scene with an EMPTY sign
-- For: BK-101 (English shows the Arabic word «قريباً» today) – follow-up of AR-013 · Status: Closed (2026-12-09, user, interactive answer word for word: "Close AR-020 (Recommended)"). Not delivered; workaround 2026-12-09: the sign was painted out in code (coming_soon_scene_blank.png) and the word is written in Flutter; the flag keeps the Benaa logo. The user decides whether AR-020 is still needed
+- For: BK-101 (English shows the Arabic word «قريباً» today) – follow-up of AR-013 · Status: Closed (2026-12-09, user, interactive answer word for word: "Close AR-020 (Recommended)"). Not delivered; workaround 2026-12-09: the sign was painted out in code (coming_soon_scene_blank.png) and the word is written in Flutter; the flag keeps the Binaa logo. The user decides whether AR-020 is still needed
 - Files needed: coming_soon_scene.png (replaces the current file)
 - Format: PNG, transparent background, same size as today (1448 × 1062)
-- Destination: apps/benaa_app/assets/illustrations/scenes/
-- Attach in ChatGPT: apps/benaa_app/assets/illustrations/scenes/coming_soon_scene.png
+- Destination: apps/binaa_app/assets/illustrations/scenes/
+- Attach in ChatGPT: apps/binaa_app/assets/illustrations/scenes/coming_soon_scene.png
 - ChatGPT prompt 1/1 (paste as is):
   "Same illustration as the attached one, identical in every detail, but the wooden sign is blank (no letters, no text) and the purple flag is plain (no logo). Keep the transparent background."
 - Acceptance: Identical scene; empty sign and plain flag; I place «قريبًا / Soon» on the sign in Flutter.
@@ -327,7 +327,7 @@ Content pictures in the app (BK-117, 2026-12-21): the 1024 px PNGs of AR-028 –
 - Files needed: fruit: apple_red.png, banana.png, orange.png, grapes.png, strawberry.png, pear.png; animals: cat.png, dog.png, fish.png, bird.png, rabbit.png, cow.png
 - Format: PNG, transparent background, 1024 × 1024, centred, 10% padding, family B (soft 3D glossy icon)
 - Destination: content/shared/images/fruit/ and content/shared/images/animals/ (the content set CS-OBJECTS-01 will use them; until then the cards show the drawn shapes)
-- Attach in ChatGPT: apps/benaa_app/assets/illustrations/worlds/ (any two world icons, so the family matches; Codex run used world_learning.png and world_emotions.png)
+- Attach in ChatGPT: apps/binaa_app/assets/illustrations/worlds/ (any two world icons, so the family matches; Codex run used world_learning.png and world_emotions.png)
 - ChatGPT prompts (one per file, paste as is; ask for the next one in the same chat so they stay one family):
   1. `apple_red.png` – "Style: soft 3D glossy icon for an Arabic children's development app. One single rounded object, toy-like clay look with smooth glossy highlights and a soft shadow, saturated but soft colours that harmonise with deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5 plus soft pastels (mint, sky blue, butter yellow, lilac). Three-quarter front view, centred, no outline, no background scene. Child-appropriate, calm, readable at small size. Original design: no known characters, brands or copyrighted designs. No text, no letters, no numbers, no logos, no watermark. Transparent background. a shiny red apple with one green leaf."
   2. `banana.png` – "Style: soft 3D glossy icon for an Arabic children's development app. One single rounded object, toy-like clay look with smooth glossy highlights and a soft shadow, saturated but soft colours that harmonise with deep purple #7B0192, magenta #FA17A2, orange #FA9507 and blush #FCD6D5 plus soft pastels (mint, sky blue, butter yellow, lilac). Three-quarter front view, centred, no outline, no background scene. Child-appropriate, calm, readable at small size. Original design: no known characters, brands or copyrighted designs. No text, no letters, no numbers, no logos, no watermark. Transparent background. a single ripe yellow banana."
@@ -365,7 +365,7 @@ Content pictures in the app (BK-117, 2026-12-21): the 1024 px PNGs of AR-028 –
 - Files needed: boy_happy.png, boy_sad.png, boy_angry.png, boy_scared.png, boy_surprised.png, boy_calm.png, girl_happy.png, girl_sad.png, girl_angry.png, girl_scared.png, girl_surprised.png, girl_calm.png
 - Format: PNG, transparent background, 1024 × 1024, head and shoulders (avatar framing), reframed to 10% padding (L40), family A (2D soft illustration)
 - Destination: content/shared/images/emotions/ (bundled with tool/content/bundle.py)
-- References for Codex: boy – apps/benaa_app/assets/illustrations/characters/boy_avatar.png, boy_cheer.png; girl – apps/benaa_app/assets/illustrations/characters/girl_avatar.png, boy_avatar.png
+- References for Codex: boy – apps/binaa_app/assets/illustrations/characters/boy_avatar.png, boy_cheer.png; girl – apps/binaa_app/assets/illustrations/characters/girl_avatar.png, boy_avatar.png
 - Subject (style block A from design/asset-style.md is added by tool/assets/codex_generate.ps1; <character> = <MASCOT BOY> or <GIRL>, <expression> per emotion below):
   "Head-and-shoulders portrait (avatar framing, like the attached avatar) of <character>. Same character, same face, hair and clothes as the attached picture; only the facial expression changes. Facial expression, clearly readable by a 4-year-old even at 96 px: <expression> Front view, looking at the viewer, one character only, no hands holding objects, no background, no props."
   - happy: "HAPPY: a big open smile showing the top teeth, eyes bright and slightly squeezed by the smile, eyebrows raised and relaxed."
@@ -434,10 +434,10 @@ Content pictures in the app (BK-117, 2026-12-21): the 1024 px PNGs of AR-028 –
 
 ### AR-035 – Effort badges for the child (BK-067, C07): eight icons
 - For: BK-067 (C07 badges) · Status: Integrated (2026-12-21, generated by Claude with Codex CLI, D73; work ID AR-B2-BADGES; PR #15) · User: visual approval at the final test
-- Files: badge_star, badge_thinking, badge_focus, badge_puzzle, badge_reading, badge_listening, badge_building, badge_challenge (.png) in `apps/benaa_app/assets/illustrations/badges/`
+- Files: badge_star, badge_thinking, badge_focus, badge_puzzle, badge_reading, badge_listening, badge_building, badge_challenge (.png) in `apps/binaa_app/assets/illustrations/badges/`
 - Style block B; 1 attempt each; all pass tool/assets/check_asset.ps1 with -Reframe 10; resized to 512 px.
 
 ### AR-036 – Rewards for the child (BK-067, C08): six icons
 - For: BK-067 (C08 rewards, unlocked by star milestones, D24) · Status: Integrated (2026-12-21, generated by Claude with Codex CLI, D73; work ID AR-B2-REWARDS; PR #15) · User: visual approval at the final test
-- Files: reward_headphones, reward_books, reward_puzzle, reward_trophy, reward_rocket, reward_kite (.png) in `apps/benaa_app/assets/illustrations/rewards/`
+- Files: reward_headphones, reward_books, reward_puzzle, reward_trophy, reward_rocket, reward_kite (.png) in `apps/binaa_app/assets/illustrations/rewards/`
 - Style block B; 1 attempt each; all pass check_asset with -Reframe 10; resized to 512 px. Note: in the C08 goldens the pictures look small inside their cards (check at the final test).

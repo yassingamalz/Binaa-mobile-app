@@ -12,12 +12,12 @@ import 'tokens.dart';
 /// The values were sampled from the reference. [Suggestion – pending
 /// BK-103 approval]
 ///
-/// One palette per [BenaaThemeMode]: low stimulation mutes every tint,
+/// One palette per [BinaaThemeMode]: low stimulation mutes every tint,
 /// high contrast uses a white background, dark solid waves and black
-/// texts. Read it with [BenaaWelcomePalette.of].
+/// texts. Read it with [BinaaWelcomePalette.of].
 @immutable
-class BenaaWelcomePalette {
-  const BenaaWelcomePalette({
+class BinaaWelcomePalette {
+  const BinaaWelcomePalette({
     required this.backgroundEdge,
     required this.backgroundCenter,
     required this.backgroundEdgeOpposite,
@@ -48,7 +48,7 @@ class BenaaWelcomePalette {
   });
 
   /// Standard mode: the colours of the reference.
-  static const BenaaWelcomePalette standard = BenaaWelcomePalette(
+  static const BinaaWelcomePalette standard = BinaaWelcomePalette(
     backgroundEdge: Color(0xFFF5D9F6),
     backgroundCenter: Color(0xFFFCEEF5),
     backgroundEdgeOpposite: Color(0xFFFAE2F4),
@@ -79,7 +79,7 @@ class BenaaWelcomePalette {
   );
 
   /// Low-stimulation mode: muted tints of the same layout.
-  static const BenaaWelcomePalette lowStimulation = BenaaWelcomePalette(
+  static const BinaaWelcomePalette lowStimulation = BinaaWelcomePalette(
     backgroundEdge: Color(0xFFF2EDF3),
     backgroundCenter: Color(0xFFF8F5F3),
     backgroundEdgeOpposite: Color(0xFFF5F0F3),
@@ -108,7 +108,7 @@ class BenaaWelcomePalette {
   );
 
   /// High-contrast mode: white background, dark solid waves, black texts.
-  static const BenaaWelcomePalette highContrast = BenaaWelcomePalette(
+  static const BinaaWelcomePalette highContrast = BinaaWelcomePalette(
     backgroundEdge: Color(0xFFFFFFFF),
     backgroundCenter: Color(0xFFFFFFFF),
     backgroundEdgeOpposite: Color(0xFFFFFFFF),
@@ -137,14 +137,14 @@ class BenaaWelcomePalette {
   );
 
   /// Palette of one [mode].
-  static BenaaWelcomePalette forMode(BenaaThemeMode mode) => switch (mode) {
-    BenaaThemeMode.standard => standard,
-    BenaaThemeMode.lowStimulation => lowStimulation,
-    BenaaThemeMode.highContrast => highContrast,
+  static BinaaWelcomePalette forMode(BinaaThemeMode mode) => switch (mode) {
+    BinaaThemeMode.standard => standard,
+    BinaaThemeMode.lowStimulation => lowStimulation,
+    BinaaThemeMode.highContrast => highContrast,
   };
 
   /// Palette that matches the mode of [tokens].
-  static BenaaWelcomePalette of(BenaaTokens tokens) => forMode(tokens.mode);
+  static BinaaWelcomePalette of(BinaaTokens tokens) => forMode(tokens.mode);
 
   /// Background: lilac at the edge under the corner wave, light blush in
   /// the centre, pink lilac at the opposite edge.
@@ -233,8 +233,8 @@ class BenaaWelcomePalette {
 /// and the back button. Values sampled from the reference. [Suggestion –
 /// pending BK-103 approval]
 @immutable
-class BenaaPickerPalette {
-  const BenaaPickerPalette({
+class BinaaPickerPalette {
+  const BinaaPickerPalette({
     required this.waves,
     required this.backgroundEdge,
     required this.backgroundCenter,
@@ -257,8 +257,8 @@ class BenaaPickerPalette {
   });
 
   /// Standard mode: the colours of the reference.
-  static const BenaaPickerPalette standard = BenaaPickerPalette(
-    waves: BenaaWelcomePalette.standard,
+  static const BinaaPickerPalette standard = BinaaPickerPalette(
+    waves: BinaaWelcomePalette.standard,
     backgroundEdge: Color(0xFFF7E0FC),
     backgroundCenter: Color(0xFFFBEFFD),
     backgroundEdgeOpposite: Color(0xFFF0D7FC),
@@ -280,8 +280,8 @@ class BenaaPickerPalette {
   );
 
   /// Low-stimulation mode: muted tints of the same layout.
-  static const BenaaPickerPalette lowStimulation = BenaaPickerPalette(
-    waves: BenaaWelcomePalette.lowStimulation,
+  static const BinaaPickerPalette lowStimulation = BinaaPickerPalette(
+    waves: BinaaWelcomePalette.lowStimulation,
     backgroundEdge: Color(0xFFF3EEF4),
     backgroundCenter: Color(0xFFF8F5F6),
     backgroundEdgeOpposite: Color(0xFFF0ECF3),
@@ -304,8 +304,8 @@ class BenaaPickerPalette {
 
   /// High-contrast mode: white background, black outlines and texts, a
   /// white panel behind the card titles.
-  static const BenaaPickerPalette highContrast = BenaaPickerPalette(
-    waves: BenaaWelcomePalette.highContrast,
+  static const BinaaPickerPalette highContrast = BinaaPickerPalette(
+    waves: BinaaWelcomePalette.highContrast,
     backgroundEdge: Color(0xFFFFFFFF),
     backgroundCenter: Color(0xFFFFFFFF),
     backgroundEdgeOpposite: Color(0xFFFFFFFF),
@@ -327,17 +327,17 @@ class BenaaPickerPalette {
   );
 
   /// Palette of one [mode].
-  static BenaaPickerPalette forMode(BenaaThemeMode mode) => switch (mode) {
-    BenaaThemeMode.standard => standard,
-    BenaaThemeMode.lowStimulation => lowStimulation,
-    BenaaThemeMode.highContrast => highContrast,
+  static BinaaPickerPalette forMode(BinaaThemeMode mode) => switch (mode) {
+    BinaaThemeMode.standard => standard,
+    BinaaThemeMode.lowStimulation => lowStimulation,
+    BinaaThemeMode.highContrast => highContrast,
   };
 
   /// Palette that matches the mode of [tokens].
-  static BenaaPickerPalette of(BenaaTokens tokens) => forMode(tokens.mode);
+  static BinaaPickerPalette of(BinaaTokens tokens) => forMode(tokens.mode);
 
   /// The shared wave colours (welcome palette of the same mode).
-  final BenaaWelcomePalette waves;
+  final BinaaWelcomePalette waves;
 
   /// Background: lilac pink under the corner wave, light blush in the
   /// middle, lilac at the opposite edge.

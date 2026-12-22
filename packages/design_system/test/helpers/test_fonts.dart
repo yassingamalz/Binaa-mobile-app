@@ -1,8 +1,8 @@
 // Font loading for the specimen goldens (BK-019), adapted from
-// apps/benaa_app/test/helpers/test_fonts.dart.
+// apps/binaa_app/test/helpers/test_fonts.dart.
 import 'dart:convert';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:flutter/services.dart';
 
 bool _loaded = false;
@@ -12,7 +12,7 @@ bool _loaded = false;
 ///
 /// In this package's own tests Cairo is declared by the root package, so the
 /// manifest lists it as `Cairo`; the theme asks for the package-qualified
-/// family (`packages/benaa_design_system/Cairo`), so it is registered under
+/// family (`packages/binaa_design_system/Cairo`), so it is registered under
 /// both names.
 Future<void> loadTestFonts() async {
   if (_loaded) return;
@@ -26,7 +26,7 @@ Future<void> loadTestFonts() async {
         .cast<Map<String, Object?>>();
     final names = {
       family,
-      if (family == BenaaFonts.family) BenaaFonts.qualifiedFamily,
+      if (family == BinaaFonts.family) BinaaFonts.qualifiedFamily,
     };
     for (final name in names) {
       final loader = FontLoader(name);
@@ -37,9 +37,9 @@ Future<void> loadTestFonts() async {
       families.add(name);
     }
   }
-  if (!families.contains(BenaaFonts.qualifiedFamily)) {
+  if (!families.contains(BinaaFonts.qualifiedFamily)) {
     throw StateError(
-      '${BenaaFonts.qualifiedFamily} missing from FontManifest.json: $families',
+      '${BinaaFonts.qualifiedFamily} missing from FontManifest.json: $families',
     );
   }
   _loaded = true;

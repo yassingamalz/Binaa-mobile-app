@@ -1,5 +1,5 @@
-name: benaa_core_models
-description: Shared pure-Dart domain models for the Benaa apps, engines and tools (BK-035). No Flutter imports.
+name: binaa_core_models
+description: Shared pure-Dart domain models for the Binaa apps, engines and tools (BK-035). No Flutter imports.
 publish_to: none
 version: 0.1.0
 resolution: workspace

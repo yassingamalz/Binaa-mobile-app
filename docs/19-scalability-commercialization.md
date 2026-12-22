@@ -12,7 +12,7 @@ Labels (CLAUDE.md §10): **[Suggestion]** = Claude's proposal · **[Unverified]*
 
 ## 1. Position
 
-- The MVP serves **one center** (Benaa Center). Multi-center use and subscriptions are explicitly later (B§7, brief.md MVP table, FR-AD-07).
+- The MVP serves **one center** (Binaa Center). Multi-center use and subscriptions are explicitly later (B§7, brief.md MVP table, FR-AD-07).
 - The data model already keeps a **center boundary** so a second center does not need a redesign (DB§14, NFR-SEC-04).
 - Nothing in this document is a commitment to sell the product. It describes what must be true before other centers can use it, and options for later.
 - **Main limit today is people, not technology:** one builder (D5) and one clinical owner (D6, open). Every growth step below is checked against that.
@@ -43,10 +43,10 @@ Hybrid [Suggestion]: shared project per country/region for small centers (S1/S2)
 
 ### 2.3 Things to decide before S1 [Suggestion]
 
-- **Content ownership:** the global library stays owned by Benaa Center; other centers use it under licence and may add their own (center-specific) content, which only they see.
-- **Clinical review per center:** a center's own content needs its own clinical approver (`docs/18-specialist-review.md`); global content keeps Benaa's approval.
+- **Content ownership:** the global library stays owned by Binaa Center; other centers use it under licence and may add their own (center-specific) content, which only they see.
+- **Clinical review per center:** a center's own content needs its own clinical approver (`docs/18-specialist-review.md`); global content keeps Binaa's approval.
 - **Locale and dialect:** the schema allows only `ar` and `en` (`check (locale in ('ar','en'))`, DB§11.4). A center in another Arab country may need its own dialect audio (MKT§2a, A2 lists dialects as a feature). Moving to locale codes such as `ar-EG` would be a schema and content change; it is cheaper to decide before the library grows [Suggestion].
-- **Platform operator access:** who at Benaa (or a future company) may see which data of another center; default none, audited.
+- **Platform operator access:** who at Binaa (or a future company) may see which data of another center; default none, audited.
 
 ---
 
@@ -54,16 +54,16 @@ Hybrid [Suggestion]: shared project per country/region for small centers (S1/S2)
 
 | Step | Owner | Notes |
 | --- | --- | --- |
-| 1. Legal | Center + Benaa + legal consultant | Data processing agreement; controller/processor roles; local data protection licence or registration as required (NFR-PRIV-09) [Assumption – pending D7] |
+| 1. Legal | Center + Binaa + legal consultant | Data processing agreement; controller/processor roles; local data protection licence or registration as required (NFR-PRIV-09) [Assumption – pending D7] |
 | 2. Hosting choice | Platform operator | Shared project or dedicated (2.2); region per D7 |
 | 3. Create center | Platform operator | `centers`, `center_settings` (locale, numeral style D16, thresholds) through an audited function |
 | 4. First admin | Platform operator | Invitation (DB `invitations`); the center admin invites its specialists and families |
 | 5. Consent texts | Center + consultant | Per-center consent versions (DB§16) in Arabic and English |
 | 6. Content | Center clinical lead | Access to global library; local review of anything the center adds |
 | 7. Devices | Center | Center tablets set up for shared use (D11 PIN), install via the chosen distribution channel (D30) |
-| 8. Training | Benaa | Short guides for specialists and parents (Arabic first); the "practice data, not a diagnosis" message (NFR-SAFE-05) |
+| 8. Training | Binaa | Short guides for specialists and parents (Arabic first); the "practice data, not a diagnosis" message (NFR-SAFE-05) |
 | 9. Go-live check | Both | Checklist: consent recorded for every child before play, RLS two-center test passed, backups and support contact agreed |
-| 10. Support | Benaa | Channel, hours and response times agreed (NFR-REL-03: business hours, no 24/7 while one person runs it) |
+| 10. Support | Binaa | Channel, hours and response times agreed (NFR-REL-03: business hours, no 24/7 while one person runs it) |
 
 No import of existing child records from other systems in the first version [Suggestion]; children are added through the normal flow with consent.
 
@@ -73,14 +73,14 @@ No import of existing child records from other systems in the first version [Sug
 
 | Option | Description | Pro | Con |
 | --- | --- | --- | --- |
-| **A – One Benaa app, center branding inside** [Suggestion] | Same store app; after login the center's name and logo appear in the parent and staff areas; child mode keeps the Benaa look | One build, one store listing, one review process; tokens already central (`packages/design_system`) | Centers do not get "their own app" |
+| **A – One Binaa app, center branding inside** [Suggestion] | Same store app; after login the center's name and logo appear in the parent and staff areas; child mode keeps the Binaa look | One build, one store listing, one review process; tokens already central (`packages/design_system`) | Centers do not get "their own app" |
 | B – Themed app per center | Separate builds with own name, icon, palette and bundle ID (D21) | Strong center identity | N store listings, N reviews and releases for one person (D5); Apple 4.3(a): "Don't create multiple Bundle IDs of the same app" and 4.2.6: "Apps created from a commercialized template or app generation service will be rejected unless they are submitted directly by the provider of the app's content" ([App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), read 2026-12-06). How these apply to per-center builds would need checking **[Unverified]** |
 | C – Center-owned listing | Each center publishes the app under its own developer account | Center controls distribution | Same as B, plus code licensing and update coordination |
 
 Design rules that keep options open [Suggestion]:
 - Center logo and display name are data (`center_settings`), never compiled in.
 - Palette overrides, if ever offered, change only tokens and are checked for contrast (NFR-A11Y-04); child-mode calm and low-stimulation rules stay fixed.
-- The product name "Benaa – بناء" (D9) and the Benaa Center logo belong to Benaa Center; any use by other centers needs a brand agreement.
+- The product name "Binaa – بناء" (D9) and the Binaa Center logo belong to Binaa Center; any use by other centers needs a brand agreement.
 
 ---
 
@@ -101,9 +101,9 @@ These are US or other storefront prices and say nothing about what Egyptian cent
 
 ### 5.2 Options [Suggestion]
 
-| Model | Who pays | Fits Benaa because | Watch out |
+| Model | Who pays | Fits Binaa because | Watch out |
 | --- | --- | --- | --- |
-| **Center licence (B2B)** per center per year, tiers by active children or specialist seats | Center | Benaa's value is the specialist link, not games alone (MKT§6 risk 3); centers already pay for tools (MKT C1, C4) | Needs contracts, support, invoicing (after pilot, D20) |
+| **Center licence (B2B)** per center per year, tiers by active children or specialist seats | Center | Binaa's value is the specialist link, not games alone (MKT§6 risk 3); centers already pay for tools (MKT C1, C4) | Needs contracts, support, invoicing (after pilot, D20) |
 | Per active child per month | Center (may pass to families) | Scales with use | Must never push play time (B§11, NFR-SAFE-04); "active" defined by plan, not minutes |
 | Content library licence | Center | Reuses the reviewed library | Library quality and reviews are the asset |
 | Family subscription (B2C) | Parent | – | Purchases in a kids app must sit behind a parental gate and follow store kids rules (Apple 1.3; Google Play Families, MKT§5); conflicts with the center-led model; **not recommended** for now |
@@ -129,7 +129,7 @@ Payment collection in Egypt (local gateways, invoicing rules, taxes) is not rese
 | B – Self-hosted Supabase in Egypt | Supabase documents self-hosting with Docker ([self-hosting](https://supabase.com/docs/guides/self-hosting), read 2026-12-06) | The page states that self-hosting runs as a single project and that managed backups and point-in-time recovery, branching and advanced metrics are not available; local hosting providers and their certifications **[Unverified]**; much more operations work for one person (D5) |
 | C – Per-country deployments (S3) | One project per country for later centers abroad | Each country's data protection law must be checked separately **[Unverified]**; GDPR where EU residents are involved (B§13) |
 
-[Suggestion] Decide D7 for Benaa first (pilot), then treat other countries case by case. Keep the code deployment-neutral (no region-specific features), so A → B or B → A stays a migration, not a rewrite.
+[Suggestion] Decide D7 for Binaa first (pilot), then treat other countries case by case. Keep the code deployment-neutral (no region-specific features), so A → B or B → A stays a migration, not a rewrite.
 
 ---
 
@@ -169,13 +169,13 @@ The child counts and play patterns are placeholders, not forecasts. Row size of 
 | Sync bursts (all tablets reconnect after a center Wi-Fi outage) | Batched `ingest_events` RPC, idempotent, client backoff (NFR-OFF-03/04) |
 | Many projects in S3 | Migrations and content publish scripted per project in CI |
 | **One maintainer (D5)** | The biggest limit: automation, runbooks, a second maintainer or vendor before S2 [Suggestion] |
-| **Clinical review capacity** | Per-center reviewers for local content; global library review stays with Benaa |
+| **Clinical review capacity** | Per-center reviewers for local content; global library review stays with Binaa |
 
 ---
 
-## 8. Readiness gates before offering Benaa to other centers [Suggestion]
+## 8. Readiness gates before offering Binaa to other centers [Suggestion]
 
-1. Pilot at Benaa Center completed with product metrics reviewed (`docs/16-testing-strategy.md` §6) – product, not clinical, evidence.
+1. Pilot at Binaa Center completed with product metrics reviewed (`docs/16-testing-strategy.md` §6) – product, not clinical, evidence.
 2. D7 decided; hosting, consent texts, licences and processing records in place.
 3. Security review and restore drill done (NFR-SEC-14, NFR-REL-02).
 4. Two-center RLS tests green in CI.

@@ -7,7 +7,7 @@
 /// and by the demo mode when no backend is configured).
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 
 import 'builder_backend.dart';
 import 'models.dart';

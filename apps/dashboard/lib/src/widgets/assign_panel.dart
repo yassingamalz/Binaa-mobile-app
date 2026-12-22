@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/backend.dart';
@@ -229,7 +229,7 @@ class _AssignPanelState extends State<AssignPanel> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final a = widget.activity;
     final locale = widget.childLocale;
@@ -238,9 +238,9 @@ class _AssignPanelState extends State<AssignPanel> {
       for (final g in widget.plan?.goals ?? const <PlanGoal>[])
         if (g.status != GoalStatus.closed) g,
     ];
-    const gap = SizedBox(height: BenaaSpacing.md);
+    const gap = SizedBox(height: BinaaSpacing.md);
     Widget label(String text) => Padding(
-      padding: const EdgeInsets.only(bottom: BenaaSpacing.xs),
+      padding: const EdgeInsets.only(bottom: BinaaSpacing.xs),
       child: Text(text, style: theme.textTheme.titleSmall),
     );
     return Scaffold(
@@ -265,7 +265,7 @@ class _AssignPanelState extends State<AssignPanel> {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(BenaaSpacing.lg),
+        padding: const EdgeInsets.all(BinaaSpacing.lg),
         children: [
           Row(
             children: [
@@ -274,7 +274,7 @@ class _AssignPanelState extends State<AssignPanel> {
                   activityTitle(context, a.title, a.activityId),
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: tokens.ink,
-                    fontWeight: BenaaFonts.bold,
+                    fontWeight: BinaaFonts.bold,
                   ),
                 ),
               ),
@@ -283,7 +283,7 @@ class _AssignPanelState extends State<AssignPanel> {
           ),
           if (localeMissing)
             Padding(
-              padding: const EdgeInsets.only(top: BenaaSpacing.sm),
+              padding: const EdgeInsets.only(top: BinaaSpacing.sm),
               child: StatusChip(
                 l.dashLocaleWarning,
                 key: const Key('localeWarning'),
@@ -356,8 +356,8 @@ class _AssignPanelState extends State<AssignPanel> {
             ],
           ),
           Wrap(
-            spacing: BenaaSpacing.xs,
-            runSpacing: BenaaSpacing.xs,
+            spacing: BinaaSpacing.xs,
+            runSpacing: BinaaSpacing.xs,
             children: [
               for (final d in const [6, 7, 1, 2, 3, 4, 5])
                 FilterChip(
@@ -398,7 +398,7 @@ class _AssignPanelState extends State<AssignPanel> {
               ),
             ],
           ),
-          const SizedBox(height: BenaaSpacing.sm),
+          const SizedBox(height: BinaaSpacing.sm),
           // FR-AS-05: `fixed` (default) or `recommend` (W07 shows
           // suggestions; the specialist decides, BK-089). No automatic
           // changes **[Assumption – pending D6]**.
@@ -419,7 +419,7 @@ class _AssignPanelState extends State<AssignPanel> {
           ),
           if (_mode == DifficultyMode.recommend)
             Padding(
-              padding: const EdgeInsets.only(top: BenaaSpacing.xs),
+              padding: const EdgeInsets.only(top: BinaaSpacing.xs),
               child: Text(
                 _locked ? l.dashModeRecommendLocked : l.dashModeRecommendHint,
                 key: const Key('assignModeHint'),
@@ -493,7 +493,7 @@ class _AssignPanelState extends State<AssignPanel> {
           ],
           if (_error != null)
             Padding(
-              padding: const EdgeInsets.only(top: BenaaSpacing.sm),
+              padding: const EdgeInsets.only(top: BinaaSpacing.sm),
               child: Text(
                 _error!,
                 key: const Key('assignError'),
@@ -509,7 +509,7 @@ class _AssignPanelState extends State<AssignPanel> {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(BenaaSpacing.md),
+          padding: const EdgeInsets.all(BinaaSpacing.md),
           child: FilledButton.icon(
             key: const Key('assignSave'),
             icon: const Icon(Icons.check),

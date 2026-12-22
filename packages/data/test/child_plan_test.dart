@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:benaa_data/benaa_data.dart';
+import 'package:binaa_data/binaa_data.dart';
 import 'package:test/test.dart';
 
 import 'support/plan_fixtures.dart';

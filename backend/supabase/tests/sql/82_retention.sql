@@ -38,7 +38,7 @@ select tests.ok(not exists (select 1 from public.guardian_notifications where gu
 select tests.ok(exists (select 1 from public.audit_log where action = 'retention.executed'
                           and center_id = tests.u('center_a') and details ? 'counts'),
   'the real run is audited with counts only');
-select tests.is(coalesce(current_setting('benaa.maintenance', true), ''), '', 'maintenance mode is off again');
+select tests.is(coalesce(current_setting('binaa.maintenance', true), ''), '', 'maintenance mode is off again');
 rollback;
 
 ------------------------------------------------------------------------------

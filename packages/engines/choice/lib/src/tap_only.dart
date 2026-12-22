@@ -1,7 +1,7 @@
 import 'dart:math';
 
-import 'package:benaa_game_engine/benaa_game_engine.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'choice_util.dart';

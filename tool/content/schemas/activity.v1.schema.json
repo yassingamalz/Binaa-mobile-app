@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://benaa.invalid/schemas/activity.v1.schema.json",
-  "title": "Benaa activity configuration, schemaVersion 1",
+  "$id": "https://binaa.invalid/schemas/activity.v1.schema.json",
+  "title": "Binaa activity configuration, schemaVersion 1",
   "description": "Locale-neutral config of one exercise: content/shared/activities/<activityId>.json (docs/04 §2.2, D17, D28). Mirrors ActivityConfig.fromJson in packages/game_engine. Texts are keys of content/<locale>/activities/<activityId>.json, never text.",
   "type": "object",
   "required": ["schemaVersion", "activityId", "version", "engineId", "locales", "domain", "targetSkills", "instructions", "questionCount", "engineParams", "contentRef"],

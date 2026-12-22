@@ -9,7 +9,7 @@ import 'spacing.dart';
 
 /// Visual mode of the app (NFR-A11Y-05, NFR-A11Y-06; D33: guardians may
 /// switch the comfort settings).
-enum BenaaThemeMode {
+enum BinaaThemeMode {
   /// Default look of the references (gradients, soft waves, shadows).
   standard,
 
@@ -25,16 +25,16 @@ enum BenaaThemeMode {
 /// Mode-dependent design tokens, attached to the theme as a
 /// [ThemeExtension].
 ///
-/// Read with [BenaaTokens.of]. Static token classes ([BenaaColors],
-/// [BenaaShadows], [BenaaGradients]) hold the standard-mode values; widgets
+/// Read with [BinaaTokens.of]. Static token classes ([BinaaColors],
+/// [BinaaShadows], [BinaaGradients]) hold the standard-mode values; widgets
 /// that must follow the low-stimulation and high-contrast modes read the
 /// same roles from here.
 ///
 /// [Suggestion – pending BK-019 approval] Brand values are estimates until
 /// the vector logo (AR-001) arrives.
 @immutable
-class BenaaTokens extends ThemeExtension<BenaaTokens> {
-  const BenaaTokens({
+class BinaaTokens extends ThemeExtension<BinaaTokens> {
+  const BinaaTokens({
     required this.mode,
     required this.primary,
     required this.onPrimary,
@@ -72,51 +72,51 @@ class BenaaTokens extends ThemeExtension<BenaaTokens> {
     required this.durationMedium,
   });
 
-  /// Standard mode: the values of [BenaaColors], [BenaaShadows] and
-  /// [BenaaGradients].
-  static const BenaaTokens standard = BenaaTokens(
-    mode: BenaaThemeMode.standard,
-    primary: BenaaColors.primary,
-    onPrimary: BenaaColors.white,
-    primaryDark: BenaaColors.primaryDark,
-    secondary: BenaaColors.secondary,
-    secondaryDeep: BenaaColors.secondaryDeep,
-    tertiary: BenaaColors.tertiary,
-    onTertiary: BenaaColors.ink,
-    surface: BenaaColors.surfaceBlush,
-    surfaceCard: BenaaColors.white,
-    surfaceTint: BenaaColors.surfaceLilac,
-    backgroundTop: BenaaColors.surfaceLavender,
-    backgroundBottom: BenaaColors.surfaceWarm,
-    ink: BenaaColors.ink,
-    inkMuted: BenaaColors.inkMuted,
-    outline: BenaaColors.outlineSoft,
-    outlineStrong: BenaaColors.outlineStrong,
+  /// Standard mode: the values of [BinaaColors], [BinaaShadows] and
+  /// [BinaaGradients].
+  static const BinaaTokens standard = BinaaTokens(
+    mode: BinaaThemeMode.standard,
+    primary: BinaaColors.primary,
+    onPrimary: BinaaColors.white,
+    primaryDark: BinaaColors.primaryDark,
+    secondary: BinaaColors.secondary,
+    secondaryDeep: BinaaColors.secondaryDeep,
+    tertiary: BinaaColors.tertiary,
+    onTertiary: BinaaColors.ink,
+    surface: BinaaColors.surfaceBlush,
+    surfaceCard: BinaaColors.white,
+    surfaceTint: BinaaColors.surfaceLilac,
+    backgroundTop: BinaaColors.surfaceLavender,
+    backgroundBottom: BinaaColors.surfaceWarm,
+    ink: BinaaColors.ink,
+    inkMuted: BinaaColors.inkMuted,
+    outline: BinaaColors.outlineSoft,
+    outlineStrong: BinaaColors.outlineStrong,
     outlineWidth: 1,
-    progress: BenaaColors.progress,
-    progressTrack: BenaaColors.progressTrack,
-    star: BenaaColors.star,
-    success: BenaaColors.success,
-    error: BenaaColors.error,
-    focus: BenaaColors.focus,
+    progress: BinaaColors.progress,
+    progressTrack: BinaaColors.progressTrack,
+    star: BinaaColors.star,
+    success: BinaaColors.success,
+    error: BinaaColors.error,
+    focus: BinaaColors.focus,
     focusWidth: 3,
-    placeholder: BenaaColors.placeholder,
-    onPlaceholder: BenaaColors.onPlaceholder,
-    cardShadow: BenaaShadows.soft,
-    buttonShadow: BenaaShadows.button,
-    primaryButtonGradient: BenaaGradients.primaryButton,
+    placeholder: BinaaColors.placeholder,
+    onPlaceholder: BinaaColors.onPlaceholder,
+    cardShadow: BinaaShadows.soft,
+    buttonShadow: BinaaShadows.button,
+    primaryButtonGradient: BinaaGradients.primaryButton,
     decorativeWaves: true,
     idleAnimations: true,
     celebrationEffects: true,
-    durationShort: BenaaMotion.short,
-    durationMedium: BenaaMotion.medium,
+    durationShort: BinaaMotion.short,
+    durationMedium: BinaaMotion.medium,
   );
 
   /// Low-stimulation mode [Suggestion]: muted brand colours, one flat warm
   /// background, no shadows, gradients, waves, idle animations or
   /// celebration effects. Text contrast stays at least AA.
-  static const BenaaTokens lowStimulation = BenaaTokens(
-    mode: BenaaThemeMode.lowStimulation,
+  static const BinaaTokens lowStimulation = BinaaTokens(
+    mode: BinaaThemeMode.lowStimulation,
     primary: Color(0xFF6D3A7E),
     onPrimary: Color(0xFFFFFFFF),
     primaryDark: Color(0xFF57305F),
@@ -143,21 +143,21 @@ class BenaaTokens extends ThemeExtension<BenaaTokens> {
     focusWidth: 3,
     placeholder: Color(0xFFE2DFE4),
     onPlaceholder: Color(0xFF55505C),
-    cardShadow: BenaaShadows.none,
-    buttonShadow: BenaaShadows.none,
+    cardShadow: BinaaShadows.none,
+    buttonShadow: BinaaShadows.none,
     primaryButtonGradient: null,
     decorativeWaves: false,
     idleAnimations: false,
     celebrationEffects: false,
-    durationShort: BenaaMotion.fade,
-    durationMedium: BenaaMotion.fade,
+    durationShort: BinaaMotion.fade,
+    durationMedium: BinaaMotion.fade,
   );
 
   /// High-contrast mode [Suggestion]: black text on white, dark brand
   /// fills with white text, 2 dp black outlines, no gradients or waves.
   /// Text targets WCAG AAA (7:1).
-  static const BenaaTokens highContrast = BenaaTokens(
-    mode: BenaaThemeMode.highContrast,
+  static const BinaaTokens highContrast = BinaaTokens(
+    mode: BinaaThemeMode.highContrast,
     primary: Color(0xFF4A0060),
     onPrimary: Color(0xFFFFFFFF),
     primaryDark: Color(0xFF2E003C),
@@ -184,48 +184,48 @@ class BenaaTokens extends ThemeExtension<BenaaTokens> {
     focusWidth: 4,
     placeholder: Color(0xFFE0E0E0),
     onPlaceholder: Color(0xFF000000),
-    cardShadow: BenaaShadows.none,
-    buttonShadow: BenaaShadows.none,
+    cardShadow: BinaaShadows.none,
+    buttonShadow: BinaaShadows.none,
     primaryButtonGradient: null,
     decorativeWaves: false,
     idleAnimations: true,
     celebrationEffects: true,
-    durationShort: BenaaMotion.short,
-    durationMedium: BenaaMotion.medium,
+    durationShort: BinaaMotion.short,
+    durationMedium: BinaaMotion.medium,
   );
 
   /// Token set of one [mode].
-  static BenaaTokens forMode(BenaaThemeMode mode) => switch (mode) {
-    BenaaThemeMode.standard => standard,
-    BenaaThemeMode.lowStimulation => lowStimulation,
-    BenaaThemeMode.highContrast => highContrast,
+  static BinaaTokens forMode(BinaaThemeMode mode) => switch (mode) {
+    BinaaThemeMode.standard => standard,
+    BinaaThemeMode.lowStimulation => lowStimulation,
+    BinaaThemeMode.highContrast => highContrast,
   };
 
   /// Combines the two comfort settings (they are independent toggles):
   /// high contrast decides the colours and outlines, low stimulation
   /// decides decoration and motion.
-  static BenaaTokens resolve({
+  static BinaaTokens resolve({
     required bool lowStimulation,
     required bool highContrast,
   }) {
     if (highContrast && lowStimulation) {
-      return BenaaTokens.highContrast.copyWith(
+      return BinaaTokens.highContrast.copyWith(
         idleAnimations: false,
         celebrationEffects: false,
-        durationShort: BenaaMotion.fade,
-        durationMedium: BenaaMotion.fade,
+        durationShort: BinaaMotion.fade,
+        durationMedium: BinaaMotion.fade,
       );
     }
-    if (highContrast) return BenaaTokens.highContrast;
-    if (lowStimulation) return BenaaTokens.lowStimulation;
-    return BenaaTokens.standard;
+    if (highContrast) return BinaaTokens.highContrast;
+    if (lowStimulation) return BinaaTokens.lowStimulation;
+    return BinaaTokens.standard;
   }
 
   /// Tokens of the nearest theme; standard tokens when the theme has none.
-  static BenaaTokens of(BuildContext context) =>
-      Theme.of(context).extension<BenaaTokens>() ?? standard;
+  static BinaaTokens of(BuildContext context) =>
+      Theme.of(context).extension<BinaaTokens>() ?? standard;
 
-  final BenaaThemeMode mode;
+  final BinaaThemeMode mode;
 
   /// Main brand fill (buttons, selected rail item).
   final Color primary;
@@ -297,7 +297,7 @@ class BenaaTokens extends ThemeExtension<BenaaTokens> {
   /// Gradient of the primary button; `null` means a flat [primary] fill.
   final Gradient? primaryButtonGradient;
 
-  /// Whether the decorative waves are painted (`BenaaWaveBackground`).
+  /// Whether the decorative waves are painted (`BinaaWaveBackground`).
   final bool decorativeWaves;
 
   /// Whether looping idle animations (breathing mascot, floating icons)
@@ -319,7 +319,7 @@ class BenaaTokens extends ThemeExtension<BenaaTokens> {
   );
 
   /// Decoration of a card or tile in this mode.
-  BoxDecoration cardDecoration({double radius = BenaaRadius.lg}) =>
+  BoxDecoration cardDecoration({double radius = BinaaRadius.lg}) =>
       BoxDecoration(
         color: surfaceCard,
         borderRadius: BorderRadius.all(Radius.circular(radius)),
@@ -328,20 +328,20 @@ class BenaaTokens extends ThemeExtension<BenaaTokens> {
       );
 
   /// Decoration of the primary (gradient) button in this mode.
-  BoxDecoration primaryButtonDecoration({double radius = BenaaRadius.xl}) =>
+  BoxDecoration primaryButtonDecoration({double radius = BinaaRadius.xl}) =>
       BoxDecoration(
         color: primaryButtonGradient == null ? primary : null,
         gradient: primaryButtonGradient,
         borderRadius: BorderRadius.all(Radius.circular(radius)),
-        border: mode == BenaaThemeMode.highContrast
+        border: mode == BinaaThemeMode.highContrast
             ? Border.all(color: ink, width: outlineWidth)
             : null,
         boxShadow: buttonShadow,
       );
 
   @override
-  BenaaTokens copyWith({
-    BenaaThemeMode? mode,
+  BinaaTokens copyWith({
+    BinaaThemeMode? mode,
     Color? primary,
     Color? onPrimary,
     Color? primaryDark,
@@ -378,7 +378,7 @@ class BenaaTokens extends ThemeExtension<BenaaTokens> {
     Duration? durationShort,
     Duration? durationMedium,
   }) {
-    return BenaaTokens(
+    return BinaaTokens(
       mode: mode ?? this.mode,
       primary: primary ?? this.primary,
       onPrimary: onPrimary ?? this.onPrimary,
@@ -420,11 +420,11 @@ class BenaaTokens extends ThemeExtension<BenaaTokens> {
   }
 
   @override
-  BenaaTokens lerp(BenaaTokens? other, double t) {
+  BinaaTokens lerp(BinaaTokens? other, double t) {
     if (other == null) return this;
     Color c(Color a, Color b) => Color.lerp(a, b, t)!;
     final step = t < 0.5 ? this : other;
-    return BenaaTokens(
+    return BinaaTokens(
       mode: step.mode,
       primary: c(primary, other.primary),
       onPrimary: c(onPrimary, other.onPrimary),

@@ -1,5 +1,5 @@
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,7 +17,7 @@ class DashboardApp extends StatefulWidget {
     super.key,
     required this.backend,
     this.config = const DashboardConfig(),
-    this.initialLocale = benaaDefaultLocale,
+    this.initialLocale = binaaDefaultLocale,
     this.initialLocation,
     this.now,
     this.followUserLocale = true,
@@ -115,10 +115,10 @@ class _DashboardAppState extends State<DashboardApp> {
               onGenerateTitle: (context) =>
                   AppLocalizations.of(context).dashAppTitle,
               debugShowCheckedModeBanner: false,
-              theme: BenaaTheme.light(),
+              theme: BinaaTheme.light(),
               locale: locale,
-              supportedLocales: benaaSupportedLocales,
-              localizationsDelegates: benaaLocalizationsDelegates,
+              supportedLocales: binaaSupportedLocales,
+              localizationsDelegates: binaaLocalizationsDelegates,
               routerConfig: _router,
             ),
           ),

@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 
 SRC = Path('design/references/BK-110')
-DST = Path('apps/benaa_app/assets/illustrations/characters')
+DST = Path('apps/binaa_app/assets/illustrations/characters')
 LOW, HIGH = 16, 240
 SIZE = 1024
 # Framing measured on boy_*.png (alpha > 128): top ~14-29, bottom ~1001-1018.

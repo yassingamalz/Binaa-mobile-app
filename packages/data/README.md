@@ -1,4 +1,4 @@
-# benaa_data
+# binaa_data
 
 Local data, the result outbox and the sync worker (BK-050; docs/12-architecture.md §9; D4 option C "play offline, sync later"; D39 drift + SQLCipher; D40).
 
@@ -43,7 +43,7 @@ Triggers are hooks the app calls (docs/12 §9.2): `onAppForeground()`, `onConnec
 
 The production `RemoteResultApi`. It calls two backend RPCs through an `RpcTransport`:
 
-1. `register_device(p_device_id, p_platform, p_app_version, p_kind, p_center)` (migration `20261219300001_register_device.sql`), once per session before the first upload. The device ID is a random UUID v4 kept in the platform key store (`DeviceIdentity`, name `benaa_device_id_v1`); it identifies the installation, not a person. The center comes from the caller's membership; `kind` defaults to `center_tablet` for staff and `home` for guardians. A colleague on a shared tablet gets `shared` (D40); a revoked device gets `revoked` and nothing is uploaded.
+1. `register_device(p_device_id, p_platform, p_app_version, p_kind, p_center)` (migration `20261219300001_register_device.sql`), once per session before the first upload. The device ID is a random UUID v4 kept in the platform key store (`DeviceIdentity`, name `binaa_device_id_v1`); it identifies the installation, not a person. The center comes from the caller's membership; `kind` defaults to `center_tablet` for staff and `home` for guardians. A colleague on a shared tablet gets `shared` (D40); a revoked device gets `revoked` and nothing is uploaded.
 2. `ingest_events(p_device_id, p_events, p_pending_after)` with `p_events = [ResultEvent.toJson(), …]` (at most `SyncWorker.batchSize`).
 
 | Reply | Result |
@@ -58,7 +58,7 @@ The production `RemoteResultApi`. It calls two backend RPCs through an `RpcTrans
 | other 4xx | `unknown` |
 | no reply | `offline` / `timeout` |
 
-`HttpRpcTransport` posts to `<url>/rest/v1/rpc/<function>` with `apikey` and `Authorization: Bearer <access token>`, over `dart:io` (no extra package). URL and anon key come from the app's build configuration (`BENAA_BACKEND_URL`, `BENAA_BACKEND_ANON_KEY`); none is in the repository. Nothing is logged; exceptions carry a category only.
+`HttpRpcTransport` posts to `<url>/rest/v1/rpc/<function>` with `apikey` and `Authorization: Bearer <access token>`, over `dart:io` (no extra package). URL and anon key come from the app's build configuration (`BINAA_BACKEND_URL`, `BINAA_BACKEND_ANON_KEY`); none is in the repository. Nothing is logged; exceptions carry a category only.
 
 ## Sync service and status: `SyncService` (BK-050 triggers, BK-051)
 
@@ -70,7 +70,7 @@ Wraps the worker for the app:
 - **No backend:** without a remote the phase is `localOnly`; nothing is sent.
 - **Sign-out purge (FR-ID-10, NFR-OFF-10):** `purgeAll({keepPending})` waits for a running upload, deletes the outbox rows (with `keepPending: true` only sent and rejected rows, for a shared center tablet, D40) and resets the device check. Warn first when `current.pending > 0` and offer `syncNow()`.
 
-Test doubles in `package:benaa_data/testing.dart`: `FakeIngestRpc` (both RPCs in memory: registered devices, idempotent store, expired tokens, lost replies, HTTP failures), `FakeSessionTokens`, `inMemoryDatabase()`.
+Test doubles in `package:binaa_data/testing.dart`: `FakeIngestRpc` (both RPCs in memory: registered devices, idempotent store, expired tokens, lost replies, HTTP failures), `FakeSessionTokens`, `inMemoryDatabase()`.
 
 ## Encryption
 
@@ -125,7 +125,7 @@ final localDatabaseProvider = Provider<LocalDatabase>((ref) {
   final db = LocalDatabase(
     EncryptedDatabaseOpener.lazy(
       resolveFile: () async => File(p.join(
-          (await getApplicationSupportDirectory()).path, 'benaa_local.sqlite')),
+          (await getApplicationSupportDirectory()).path, 'binaa_local.sqlite')),
       keys: DatabaseKeyProvider(const SecureKeyStore(FlutterSecureStorage())),
     ).open(),
   );
@@ -136,7 +136,7 @@ final localDatabaseProvider = Provider<LocalDatabase>((ref) {
 final outboxProvider = Provider((ref) => Outbox(ref.watch(localDatabaseProvider)));
 
 // RemoteResultApi: Supabase RPC ingest_events once D7 is decided; until then
-// the fake from package:benaa_data/testing.dart (debug/preview only).
+// the fake from package:binaa_data/testing.dart (debug/preview only).
 final remoteResultApiProvider = Provider<RemoteResultApi>((ref) => FakeRemoteResultApi());
 
 final syncWorkerProvider = Provider((ref) => SyncWorker(

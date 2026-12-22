@@ -1,5 +1,5 @@
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -44,10 +44,10 @@ class _NotConfiguredApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-    theme: BenaaTheme.light(),
-    locale: benaaDefaultLocale,
-    supportedLocales: benaaSupportedLocales,
-    localizationsDelegates: benaaLocalizationsDelegates,
+    theme: BinaaTheme.light(),
+    locale: binaaDefaultLocale,
+    supportedLocales: binaaSupportedLocales,
+    localizationsDelegates: binaaLocalizationsDelegates,
     home: Builder(
       builder: (context) => Scaffold(
         body: Center(

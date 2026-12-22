@@ -1,4 +1,4 @@
-name: benaa_engine_recall
+name: binaa_engine_recall
 description: Engine family F6 Recall (catalog §5.1) - presets ENG.REPEAT_SEQUENCE and ENG.WHAT_IS_MISSING (BK-085).
 publish_to: none
 version: 0.1.0
@@ -12,9 +12,9 @@ dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.12.0
-  benaa_design_system: any
-  benaa_game_engine: any
-  benaa_l10n: any
+  binaa_design_system: any
+  binaa_game_engine: any
+  binaa_l10n: any
 
 dev_dependencies:
   flutter_lints: ^6.0.0

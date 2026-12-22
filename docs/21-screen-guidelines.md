@@ -1,9 +1,9 @@
 # 21 – Screen guidelines (rules for every screen)
 
 Status: v1, 2026-12-06. Source: user instructions of 2026-12-06 (quoted in `docs/project/USER_INPUT.md`), decisions D53–D55, the visual references in `design/references/`, and `docs/10-design-system.md`.
-Every screen of the Benaa app follows these rules. A screen that breaks one of them is not `Done`.
+Every screen of the Binaa app follows these rules. A screen that breaks one of them is not `Done`.
 
-## 1. Look: playful and lively, inside the Benaa style
+## 1. Look: playful and lively, inside the Binaa style
 
 User (verbatim): "Le schermate devono essere playful [...] sono playful e molto vivaci. Giustamente dobbiamo avere lo scheletro del colore proprio di tutto [...] Quindi sì che sono vivaci, ma devono comunque corrispondere allo stile dell'app."
 

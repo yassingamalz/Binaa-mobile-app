@@ -18,7 +18,7 @@
 /// D7]**. A provider is plugged in by wrapping the app in [AiSupportScope].
 library;
 
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/backend.dart';

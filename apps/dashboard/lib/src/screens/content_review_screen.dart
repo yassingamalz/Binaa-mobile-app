@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -69,14 +69,14 @@ class _ContentReviewScreenState extends State<ContentReviewScreen> {
         ),
         Padding(
           padding: const EdgeInsets.fromLTRB(
-            BenaaSpacing.lg,
+            BinaaSpacing.lg,
             0,
-            BenaaSpacing.lg,
-            BenaaSpacing.md,
+            BinaaSpacing.lg,
+            BinaaSpacing.md,
           ),
           child: Wrap(
-            spacing: BenaaSpacing.xs,
-            runSpacing: BenaaSpacing.xs,
+            spacing: BinaaSpacing.xs,
+            runSpacing: BinaaSpacing.xs,
             children: [
               ChoiceChip(
                 key: const Key('statusAll'),
@@ -112,14 +112,14 @@ class _ContentReviewScreenState extends State<ContentReviewScreen> {
               return ListView.separated(
                 key: const Key('contentList'),
                 padding: const EdgeInsets.fromLTRB(
-                  BenaaSpacing.lg,
+                  BinaaSpacing.lg,
                   0,
-                  BenaaSpacing.lg,
-                  BenaaSpacing.lg,
+                  BinaaSpacing.lg,
+                  BinaaSpacing.lg,
                 ),
                 itemCount: shown.length,
                 separatorBuilder: (_, _) =>
-                    const SizedBox(height: BenaaSpacing.sm),
+                    const SizedBox(height: BinaaSpacing.sm),
                 itemBuilder: (context, i) =>
                     _VersionRow(version: shown[i], onOpen: _open),
               );
@@ -140,21 +140,21 @@ class _VersionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final a = version.activity;
     return Material(
       color: tokens.surfaceCard,
       shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.md)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.md)),
         side: BorderSide(color: tokens.outline),
       ),
       child: InkWell(
         key: Key('content_${a.key}'),
-        borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.md)),
+        borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.md)),
         onTap: () => onOpen(version),
         child: Padding(
-          padding: const EdgeInsets.all(BenaaSpacing.md),
+          padding: const EdgeInsets.all(BinaaSpacing.md),
           child: Row(
             children: [
               Expanded(
@@ -165,13 +165,13 @@ class _VersionRow extends StatelessWidget {
                       activityTitle(context, a.title, a.activityId),
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: tokens.ink,
-                        fontWeight: BenaaFonts.bold,
+                        fontWeight: BinaaFonts.bold,
                       ),
                     ),
-                    const SizedBox(height: BenaaSpacing.xxs),
+                    const SizedBox(height: BinaaSpacing.xxs),
                     Wrap(
-                      spacing: BenaaSpacing.xs,
-                      runSpacing: BenaaSpacing.xxs,
+                      spacing: BinaaSpacing.xs,
+                      runSpacing: BinaaSpacing.xxs,
                       children: [
                         CodeChip(
                           '${a.activityId} v${a.version}',
@@ -268,7 +268,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final user = DashboardScope.of(context).session.user;
     final v = widget.version;
@@ -299,8 +299,8 @@ class _ReviewDialogState extends State<_ReviewDialog> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Wrap(
-                spacing: BenaaSpacing.xs,
-                runSpacing: BenaaSpacing.xxs,
+                spacing: BinaaSpacing.xs,
+                runSpacing: BinaaSpacing.xxs,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   StatusChip(
@@ -350,7 +350,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
               ),
               if (blocked)
                 Padding(
-                  padding: const EdgeInsets.only(top: BenaaSpacing.sm),
+                  padding: const EdgeInsets.only(top: BinaaSpacing.sm),
                   child: Column(
                     key: const Key('blockers'),
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -366,7 +366,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                   ),
                 ),
               if (canReview) ...[
-                const SizedBox(height: BenaaSpacing.md),
+                const SizedBox(height: BinaaSpacing.md),
                 Text(l.dashChecklist, style: theme.textTheme.titleSmall),
                 for (final s in sections)
                   Row(
@@ -404,7 +404,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
               ],
               if (canReview ||
                   (reviewer && status == ReviewStatus.approved)) ...[
-                const SizedBox(height: BenaaSpacing.sm),
+                const SizedBox(height: BinaaSpacing.sm),
                 TextField(
                   key: const Key('reviewComment'),
                   controller: _comment,
@@ -415,7 +415,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
                   decoration: InputDecoration(labelText: l.dashReviewComment),
                 ),
               ],
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               Text(l.dashHistory, style: theme.textTheme.titleSmall),
               FutureBuilder<List<ContentReviewEntry>>(
                 future: _history,

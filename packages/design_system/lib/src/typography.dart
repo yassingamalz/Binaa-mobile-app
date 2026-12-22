@@ -4,12 +4,12 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// [Suggestion – pending BK-019 approval] Cairo (SIL Open Font License 1.1)
 /// covers Arabic and Latin in one family, so mixed text looks consistent.
-abstract final class BenaaFonts {
+abstract final class BinaaFonts {
   /// Family name declared in this package's pubspec.yaml.
   static const String family = 'Cairo';
 
   /// Package that bundles the font files.
-  static const String package = 'benaa_design_system';
+  static const String package = 'binaa_design_system';
 
   /// Fully qualified family name, as used by the engine for package fonts.
   static const String qualifiedFamily = 'packages/$package/$family';
@@ -45,10 +45,10 @@ abstract final class BenaaFonts {
 ///
 /// Sizes are the Material 3 defaults, so existing layouts keep their
 /// metrics; text styles use the bundled 400 / 600 / 700 (900 only for big
-/// display titles, [BenaaFonts.black]). Cairo has
+/// display titles, [BinaaFonts.black]). Cairo has
 /// tall Arabic ascenders and descenders, so the line height comes from the
 /// font (no fixed `height`), which keeps diacritics unclipped.
-abstract final class BenaaTypeScale {
+abstract final class BinaaTypeScale {
   static const double displaySmall = 36;
   static const double headlineMedium = 28;
   static const double headlineSmall = 24;

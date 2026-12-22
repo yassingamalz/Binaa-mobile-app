@@ -1,4 +1,4 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:test/test.dart';
 
 /// Wire values copied from docs/11-database-model.md (Postgres enums and

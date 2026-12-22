@@ -1,7 +1,7 @@
 # 00 – Product vision and scope
 
 - Backlog: BK-009 · Phase 1 · Batch 02
-- Product: **Benaa – بناء** (D9). One modular app; the games module is **تنمية المهارات / Skill Building** (D9, D10). Specialist/admin web dashboard is a separate app (D10; Flutter Web, D2).
+- Product: **Binaa – بناء** (D9). One modular app; the games module is **تنمية المهارات / Skill Building** (D9, D10). Specialist/admin web dashboard is a separate app (D10; Flutter Web, D2).
 - **Update 2026-12-06:** after this document was written the user decided D2 (Flutter Web), D3 (Flutter + Flame where needed), D4 (cache + sync later), D8, D11 (parental gate + specialist PIN), D14 (Supabase), D15–D18, D20, D22, D23. Where the text below calls these open or pending, `docs/project/DECISIONS.md` prevails.
 - Sources: `docs/brief-center.md` (center brief), `docs/brief.md` (project plan), `docs/project/DECISIONS.md`, `docs/project/USER_INPUT.md`, `docs/01-market-analysis.md`, `docs/03-skill-taxonomy.md`
 - Status: Draft for user review
@@ -13,19 +13,19 @@ No Facebook page analysis was done (D12).
 
 ## 1. Vision
 
-**Vision statement.** Benaa is a structured, bilingual (Arabic first, English) developmental platform for Benaa Center that connects children, specialists and parents around each child's individual development plan. Specialists assign skill activities, children practise them in the center and at home under parental supervision, and every result is tracked per skill so the specialist can review progress and update the plan. It is "not simply a collection of children's games" but "a structured developmental platform" (center brief, section 2), and it should later be able to serve other rehabilitation centers (center brief, section 2).
+**Vision statement.** Binaa is a structured, bilingual (Arabic first, English) developmental platform for Binaa Center that connects children, specialists and parents around each child's individual development plan. Specialists assign skill activities, children practise them in the center and at home under parental supervision, and every result is tracked per skill so the specialist can review progress and update the plan. It is "not simply a collection of children's games" but "a structured developmental platform" (center brief, section 2), and it should later be able to serve other rehabilitation centers (center brief, section 2).
 
-**Context – the center's slogan:** «احنا بنبني مع بعض» (Egyptian Arabic, roughly "we build together"; center brief, section 1). The product name Benaa / بناء ("building") and the slogan describe the same idea: the child, the family and the specialist build skills together. [Suggestion] Use this as the product's tone of voice: collaborative, encouraging, never clinical or competitive.
+**Context – the center's slogan:** «احنا بنبني مع بعض» (Egyptian Arabic, roughly "we build together"; center brief, section 1). The product name Binaa / بناء ("building") and the slogan describe the same idea: the child, the family and the specialist build skills together. [Suggestion] Use this as the product's tone of voice: collaborative, encouraging, never clinical or competitive.
 
 ---
 
 ## 2. Problem and opportunity
 
-**Problem (from the center brief).** Benaa Center serves children with developmental delays, learning disabilities, attention difficulties, autism spectrum disorder, speech and language difficulties and intellectual disabilities (center brief, sections 1 and 3). Practice between sessions happens at home, but the center has no structured digital way to assign activities by skill and level, collect performance data from home practice, and review it against the child's individual plan (center brief, sections 7–9).
+**Problem (from the center brief).** Binaa Center serves children with developmental delays, learning disabilities, attention difficulties, autism spectrum disorder, speech and language difficulties and intellectual disabilities (center brief, sections 1 and 3). Practice between sessions happens at home, but the center has no structured digital way to assign activities by skill and level, collect performance data from home practice, and review it against the child's individual plan (center brief, sections 7–9).
 
 **Opportunity (from `docs/01-market-analysis.md`, section 4; all points there are marked [Suggestion] interpretations of the cited sources):**
 
-| Finding in 01-market-analysis.md | What it means for Benaa |
+| Finding in 01-market-analysis.md | What it means for Binaa |
 | --- | --- |
 | No special-needs app checked states Egyptian Arabic audio (point 1) | Egyptian Arabic voice instructions are a clear point of difference |
 | No Arabic product found that joins the whole loop: plan → play → per-skill data → specialist review → home plan (point 2) | The full loop for an Arabic-speaking center is the main opportunity |
@@ -58,7 +58,7 @@ What this means for the product (interpretation recorded in USER_INPUT.md, still
 | Role | Who | Main needs (center brief, section 7) | Where |
 | --- | --- | --- | --- |
 | **Child** | Ages about 3–12 (brief calls this "suggested initial"); activities assigned by functional and developmental level, not age alone (section 3) | Avatar, daily activities, individual plan, skill paths, games with audio instructions, feedback, rewards, low-stimulation mode | Center sessions with a specialist; home under parental supervision |
-| **Parent / guardian** | The child's family | Progress overview, assigned home activities, daily/weekly plan, specialist recommendations, reports, guidance, notifications, later communication with specialists | Home, on the same Benaa app (parent area) |
+| **Parent / guardian** | The child's family | Progress overview, assigned home activities, daily/weekly plan, specialist recommendations, reports, guidance, notifications, later communication with specialists | Home, on the same Binaa app (parent area) |
 | **Specialist** | Speech, cognitive, behavioural and learning-difficulty specialists at the center | Child profiles, assessments, individual plans and goals, activity assignment and configuration, session management, per-skill analytics, observations, reports; manual override of difficulty | Center; web dashboard (and [Suggestion] a fast child-switching mode on center tablets, D11) |
 | **Admin** | Center management | Accounts (specialist, child, parent), role-based permissions, activity library and content management, reporting; multi-center and subscriptions later | Web dashboard |
 
@@ -73,7 +73,7 @@ What this means for the product (interpretation recorded in USER_INPUT.md, still
 Decided by the user (D9, D10, 2026-12-06):
 
 ```
-Benaa – بناء  (one Flutter app, Arabic RTL default + English)
+Binaa – بناء  (one Flutter app, Arabic RTL default + English)
 ├── Module: تنمية المهارات / Skill Building   (child role: game engines, plan, rewards)
 ├── Parent area                                (parent role: progress, home plan, recommendations)
 └── Future modules, e.g. communication with parents (D9: "potrebbe essere che in futuro lo utilizziamo anche per comunicare con i parenti")
@@ -83,7 +83,7 @@ Backend: BaaS (D1); Supabase (D14)
 ```
 
 - Features shown depend on the role (child, parent, specialist).
-- **Change from the brief:** the center brief lists a separate child application and parent application and the name "Benaa Kids – بناء كيدز" (sections 2 and 7). The user decided on the name **Benaa – بناء** (D9) and **one modular app** (D10: "Un'unica app Benaa a moduli"). The brief is kept unchanged; the decisions take precedence.
+- **Change from the brief:** the center brief lists a separate child application and parent application and the name "Binaa Kids – بناء كيدز" (sections 2 and 7). The user decided on the name **Binaa – بناء** (D9) and **one modular app** (D10: "Un'unica app Binaa a moduli"). The brief is kept unchanged; the decisions take precedence.
 - The brief's suggested stack (Spring Boot + PostgreSQL, section 14) is replaced for the MVP by a BaaS (D1: "Supabase/Firebase (BaaS)").
 
 ---
@@ -111,7 +111,7 @@ Goals are taken from the brief. **All indicators and targets below are [Suggesti
 ### 6.3 Business goals
 | Goal (source) | Indicator [Suggestion] | Target [Suggestion] |
 | --- | --- | --- |
-| Adoption inside Benaa Center (pilot, PLAN.md P5) | Number of children with an active plan in the app; number of specialists using the dashboard weekly | To be set by the user |
+| Adoption inside Binaa Center (pilot, PLAN.md P5) | Number of children with an active plan in the app; number of specialists using the dashboard weekly | To be set by the user |
 | Family engagement at home | Share of families with at least one completed home activity per week | To be set by the user |
 | Scalable to other centers later (brief section 2) | Architecture keeps a center/tenant boundary in the data model even if MVP has one center | Decided in BK-020/BK-021 |
 | Trust | Zero third-party ad or tracking SDKs; consent recorded for every child | Always |
@@ -132,7 +132,7 @@ From the center brief and CLAUDE.md section 10:
 6. **Egyptian Arabic audio instructions** for children (brief section 12).
 7. **AI supports specialists.** AI never replaces diagnosis or clinical decisions; AI-generated rehabilitation content is reviewed by a specialist before it is assigned (brief section 10).
 8. **Digital complements physical practice**, especially for motor skills (brief section 4F).
-9. **Child-first design,** not a generic school-management dashboard (brief section 12); visual identity from the Benaa Center logo (D12).
+9. **Child-first design,** not a generic school-management dashboard (brief section 12); visual identity from the Binaa Center logo (D12).
 10. **Avoid unnecessary architectural complexity in the MVP** (brief section 14).
 
 ---
@@ -140,7 +140,7 @@ From the center brief and CLAUDE.md section 10:
 ## 8. Scope
 
 ### 8.1 In scope (overall product)
-- The Benaa app with the Skill Building module (child) and parent area; specialist/admin web dashboard (D10).
+- The Binaa app with the Skill Building module (child) and parent area; specialist/admin web dashboard (D10).
 - A library of about 25 reusable, data-driven game engines (brief section 5) with configurable activity metadata (section 6).
 - The 9 developmental domains of the brief (section 4); 64 skills defined in `docs/03-skill-taxonomy.md`.
 - Individual development plan workflow: assessment → profile → strengths/difficulties → goals → assignment → sessions → measurement → specialist review → updated plan (brief section 8).
@@ -156,7 +156,7 @@ From the center brief and CLAUDE.md section 10:
 - Competitive features between children, ads, public profiles (brief sections 11 and 13).
 - A generic school-management system as the child experience (brief section 12).
 - Facebook page analysis (D12).
-- Separate child and parent apps; the name "Benaa Kids" (D9, D10).
+- Separate child and parent apps; the name "Binaa Kids" (D9, D10).
 - Copying protected content from external programmes (Portage, VB-MAPP, ABLLS, PECS); mapping only, after a licence check (01-market-analysis.md, point 4).
 - [Suggestion] Own Spring Boot backend in the MVP (replaced by BaaS, D1).
 
@@ -245,5 +245,5 @@ The center brief asks to "challenge the proposed requirements, identify missing 
 | **Skill ID** | Stable identifier of a skill in the taxonomy, format `DOMAIN.SKILL` (for example `COG.MEM`), the same in every language (`docs/03-skill-taxonomy.md`). Activities, goals, results and reports refer to it. |
 | **Session** | A period of practice: [Suggestion] either a specialist-led session at the center or a home practice session under parental supervision; results are linked to the session and its context (center or home). |
 | **Result event** | One recorded data point from play, stored with the activity's skill ID(s): correct or incorrect, response time, attempts, independent or assisted response, hints used, completion (brief section 9). Practice data, not a diagnosis. |
-| **Module** | A part of the Benaa app with its own features, shown by role (Skill Building now; communication later) (D10). |
+| **Module** | A part of the Binaa app with its own features, shown by role (Skill Building now; communication later) (D10). |
 | **Specialist review** | A specialist checks activities (including AI-generated content) before they are assigned, and reviews results to update the plan (brief sections 8 and 10). |

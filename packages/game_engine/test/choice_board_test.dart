@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -65,7 +65,7 @@ void main() {
     final chosen = <String>[];
     await tester.pumpWidget(
       MaterialApp(
-        theme: BenaaTheme.light(),
+        theme: BinaaTheme.light(),
         home: Center(
           child: SizedBox(
             width: 760,

@@ -1,4 +1,4 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
 
 import '../outbox/outbox.dart';
 import 'remote_result_api.dart';

@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:benaa_game_engine/benaa_game_engine.dart';
+import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'match_identical.dart';

@@ -1,11 +1,11 @@
 {
-    "name": "Benaa Dashboard",
-    "short_name": "Benaa Dashboard",
+    "name": "Binaa Dashboard",
+    "short_name": "Binaa Dashboard",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Benaa – بناء dashboard (Benaa Center)",
+    "description": "Binaa – بناء dashboard (Binaa Center)",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [

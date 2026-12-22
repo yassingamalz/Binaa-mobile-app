@@ -104,7 +104,7 @@ Scope = MVP or Later [Suggestion]. Size = relative effort (S < M < L) [Suggestio
 | BK-079 | Privacy policy and consent texts ar/en | E13 | P4 | S | MVP | yes | A05, A06 | – (NFR-PRIV-10) |
 | BK-080 | Pilot hardening: security review, backups, error reporting | E13 | P4 | M | MVP | no | – | – (NFR-SEC-14, NFR-REL-02 – 04) |
 | BK-081 | Pilot builds, distribution, performance check | E13 | P5 | M | MVP | no | – | – (NFR-DEV-06, NFR-PERF) |
-| BK-082 | Pilot at Benaa Center: run and feedback | E13 | P5 | M | MVP | no | – | – |
+| BK-082 | Pilot at Binaa Center: run and feedback | E13 | P5 | M | MVP | no | – | – |
 | BK-083 | "Recognize facial emotions" (Choice preset) | E14 | P5 | S | Later* | yes | C05 | FR-LIB-03 |
 | BK-084 | Remaining presets on Choice, Pairing, Slots | E14 | P5 | L | Later | yes | C05 | FR-LIB-03 |
 | BK-085 | Remaining families: Recall, Scene, Story, Path | E14 | P5 | L | Later | yes | C05 | FR-LIB-03 |

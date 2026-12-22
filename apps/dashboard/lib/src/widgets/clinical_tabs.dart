@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/backend.dart';
@@ -66,10 +66,10 @@ class _TabListState<T> extends State<_TabList<T>> {
 }
 
 const _padding = EdgeInsets.fromLTRB(
-  BenaaSpacing.lg,
+  BinaaSpacing.lg,
   0,
-  BenaaSpacing.lg,
-  BenaaSpacing.lg,
+  BinaaSpacing.lg,
+  BinaaSpacing.lg,
 );
 
 Widget _row(
@@ -81,16 +81,16 @@ Widget _row(
   List<Widget> chips = const [],
   List<Widget> actions = const [],
 }) {
-  final tokens = BenaaTokens.of(context);
+  final tokens = BinaaTokens.of(context);
   final theme = Theme.of(context);
   return Container(
     key: key,
-    margin: const EdgeInsets.only(bottom: BenaaSpacing.sm),
-    padding: const EdgeInsets.all(BenaaSpacing.md),
+    margin: const EdgeInsets.only(bottom: BinaaSpacing.sm),
+    padding: const EdgeInsets.all(BinaaSpacing.md),
     decoration: BoxDecoration(
       color: tokens.surfaceCard,
       border: Border.all(color: tokens.outline),
-      borderRadius: const BorderRadius.all(Radius.circular(BenaaRadius.md)),
+      borderRadius: const BorderRadius.all(Radius.circular(BinaaRadius.md)),
     ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,15 +100,15 @@ Widget _row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Wrap(
-                spacing: BenaaSpacing.xs,
-                runSpacing: BenaaSpacing.xxs,
+                spacing: BinaaSpacing.xs,
+                runSpacing: BinaaSpacing.xxs,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
                     title,
                     style: theme.textTheme.titleSmall?.copyWith(
                       color: tokens.ink,
-                      fontWeight: BenaaFonts.bold,
+                      fontWeight: BinaaFonts.bold,
                     ),
                   ),
                   ...chips,
@@ -116,7 +116,7 @@ Widget _row(
               ),
               if (body != null && body.isNotEmpty)
                 Padding(
-                  padding: const EdgeInsets.only(top: BenaaSpacing.xxs),
+                  padding: const EdgeInsets.only(top: BinaaSpacing.xxs),
                   child: Text(
                     body,
                     style: theme.textTheme.bodyMedium?.copyWith(
@@ -141,13 +141,13 @@ Widget _row(
 }
 
 Widget _toolbar(BuildContext context, String note, List<Widget> actions) {
-  final tokens = BenaaTokens.of(context);
+  final tokens = BinaaTokens.of(context);
   return Padding(
     padding: const EdgeInsets.fromLTRB(
-      BenaaSpacing.lg,
+      BinaaSpacing.lg,
       0,
-      BenaaSpacing.lg,
-      BenaaSpacing.md,
+      BinaaSpacing.lg,
+      BinaaSpacing.md,
     ),
     child: Row(
       children: [
@@ -503,7 +503,7 @@ class _ObservationDialogState extends State<_ObservationDialog> {
                   if (picked != null) setState(() => _date = picked);
                 },
               ),
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               SegmentedButton<ObservationContext>(
                 key: const Key('observationContext'),
                 segments: [
@@ -516,7 +516,7 @@ class _ObservationDialogState extends State<_ObservationDialog> {
                 selected: {_context},
                 onSelectionChanged: (s) => setState(() => _context = s.first),
               ),
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               FutureBuilder<List<String>>(
                 future: _skills,
                 builder: (context, snap) => DropdownButtonFormField<String?>(
@@ -812,7 +812,7 @@ class _ReleaseDialogState extends State<_ReleaseDialog> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(l.dashReleaseHelp),
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               if (!fromObservation)
                 DropdownButtonFormField<ReleaseKind>(
                   key: const Key('releaseKind'),

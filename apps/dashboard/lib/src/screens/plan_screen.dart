@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -221,7 +221,7 @@ class _PlanScreenState extends State<PlanScreen> {
               readOnly: !edit,
               onChanged: _reload,
             ),
-            const SizedBox(height: BenaaSpacing.md),
+            const SizedBox(height: BinaaSpacing.md),
             _VersionsCard(childId: widget.childId, versions: plan.versions),
           ],
         );
@@ -264,10 +264,10 @@ class _PlanScreenState extends State<PlanScreen> {
             if (_conflict)
               Padding(
                 padding: const EdgeInsets.fromLTRB(
-                  BenaaSpacing.lg,
+                  BinaaSpacing.lg,
                   0,
-                  BenaaSpacing.lg,
-                  BenaaSpacing.md,
+                  BinaaSpacing.lg,
+                  BinaaSpacing.md,
                 ),
                 child: MaterialBanner(
                   key: const Key('planConflict'),
@@ -286,10 +286,10 @@ class _PlanScreenState extends State<PlanScreen> {
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   const padding = EdgeInsets.fromLTRB(
-                    BenaaSpacing.lg,
+                    BinaaSpacing.lg,
                     0,
-                    BenaaSpacing.lg,
-                    BenaaSpacing.lg,
+                    BinaaSpacing.lg,
+                    BinaaSpacing.lg,
                   );
                   final header = _PlanCard(
                     status: _status ?? plan.status,
@@ -298,7 +298,7 @@ class _PlanScreenState extends State<PlanScreen> {
                     onStatus: (s) => _edit(() => _status = s),
                     onReviewDate: (d) => _edit(() => _reviewDate = d),
                   );
-                  const gap = SizedBox(height: BenaaSpacing.md);
+                  const gap = SizedBox(height: BinaaSpacing.md);
                   if (constraints.maxWidth < 1000) {
                     return ListView(
                       key: const Key('planView'),
@@ -333,7 +333,7 @@ class _PlanScreenState extends State<PlanScreen> {
                             ],
                           ),
                         ),
-                        const SizedBox(width: BenaaSpacing.md),
+                        const SizedBox(width: BinaaSpacing.md),
                         Expanded(flex: 2, child: side),
                       ],
                     ),
@@ -371,8 +371,8 @@ class _PlanCard extends StatelessWidget {
       title: l.dashPlanSection,
       icon: Icons.flag_outlined,
       child: Wrap(
-        spacing: BenaaSpacing.lg,
-        runSpacing: BenaaSpacing.sm,
+        spacing: BinaaSpacing.lg,
+        runSpacing: BinaaSpacing.sm,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           SizedBox(
@@ -445,7 +445,7 @@ class _GoalsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final lang = uiLanguage(context);
     return SectionCard(
@@ -475,12 +475,12 @@ class _GoalsCard extends StatelessWidget {
                   if (goals[i].status != GoalStatus.closed)
                     Container(
                       key: Key('goal_${goals[i].id ?? 'new$i'}'),
-                      margin: const EdgeInsets.only(bottom: BenaaSpacing.sm),
-                      padding: const EdgeInsets.all(BenaaSpacing.sm),
+                      margin: const EdgeInsets.only(bottom: BinaaSpacing.sm),
+                      padding: const EdgeInsets.all(BinaaSpacing.sm),
                       decoration: BoxDecoration(
                         border: Border.all(color: tokens.outline),
                         borderRadius: const BorderRadius.all(
-                          Radius.circular(BenaaRadius.sm),
+                          Radius.circular(BinaaRadius.sm),
                         ),
                       ),
                       child: Column(
@@ -490,8 +490,8 @@ class _GoalsCard extends StatelessWidget {
                             children: [
                               Expanded(
                                 child: Wrap(
-                                  spacing: BenaaSpacing.sm,
-                                  runSpacing: BenaaSpacing.xxs,
+                                  spacing: BinaaSpacing.sm,
+                                  runSpacing: BinaaSpacing.xxs,
                                   children: [
                                     CodeChip(goals[i].skillId),
                                     StatusChip(
@@ -533,7 +533,7 @@ class _GoalsCard extends StatelessWidget {
                           if (goals[i].clinicalText.isNotEmpty)
                             Padding(
                               padding: const EdgeInsets.only(
-                                top: BenaaSpacing.xs,
+                                top: BinaaSpacing.xs,
                               ),
                               child: Text(
                                 goals[i].clinicalText,
@@ -574,10 +574,10 @@ class _GoalsCard extends StatelessWidget {
                                   GoalStatus.criteriaMetPendingReview)
                             Padding(
                               padding: const EdgeInsets.only(
-                                top: BenaaSpacing.xs,
+                                top: BinaaSpacing.xs,
                               ),
                               child: Wrap(
-                                spacing: BenaaSpacing.sm,
+                                spacing: BinaaSpacing.sm,
                                 children: [
                                   FilledButton.tonal(
                                     key: Key('keepGoal_$i'),
@@ -680,7 +680,7 @@ class _GoalDialogState extends State<GoalDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final draft = _draft;
     final canSave = draft?.canSave ?? false;
     final theme = Theme.of(context);
@@ -744,7 +744,7 @@ class _GoalDialogState extends State<GoalDialog> {
                 onChanged: (_) => changed(),
                 decoration: InputDecoration(labelText: l.dashParentTextEn),
               ),
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               Text(l.dashCriteriaSection, style: theme.textTheme.titleSmall),
               Text(
                 l.dashCriteriaHelp,
@@ -787,7 +787,7 @@ class _GoalDialogState extends State<GoalDialog> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: BenaaSpacing.md),
+                    const SizedBox(width: BinaaSpacing.md),
                     Expanded(
                       child: TextField(
                         key: const Key('criteriaSessions'),
@@ -801,9 +801,9 @@ class _GoalDialogState extends State<GoalDialog> {
                     ),
                   ],
                 ),
-                const SizedBox(height: BenaaSpacing.sm),
+                const SizedBox(height: BinaaSpacing.sm),
                 Wrap(
-                  spacing: BenaaSpacing.sm,
+                  spacing: BinaaSpacing.sm,
                   children: [
                     for (final c in PlayContext.values)
                       FilterChip(
@@ -820,7 +820,7 @@ class _GoalDialogState extends State<GoalDialog> {
               ],
               if (!canSave)
                 Padding(
-                  padding: const EdgeInsets.only(top: BenaaSpacing.sm),
+                  padding: const EdgeInsets.only(top: BinaaSpacing.sm),
                   child: Text(
                     l.dashGoalIncomplete,
                     key: const Key('goalIncomplete'),
@@ -1017,7 +1017,7 @@ class _AssignmentsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final open = [
       for (final a in plan.assignments)
@@ -1057,12 +1057,12 @@ class _AssignmentsCard extends StatelessWidget {
                 for (final a in open)
                   Container(
                     key: Key('assignment_${a.id}'),
-                    margin: const EdgeInsets.only(bottom: BenaaSpacing.sm),
-                    padding: const EdgeInsets.all(BenaaSpacing.sm),
+                    margin: const EdgeInsets.only(bottom: BinaaSpacing.sm),
+                    padding: const EdgeInsets.all(BinaaSpacing.sm),
                     decoration: BoxDecoration(
                       color: tokens.surfaceTint,
                       borderRadius: const BorderRadius.all(
-                        Radius.circular(BenaaRadius.sm),
+                        Radius.circular(BinaaRadius.sm),
                       ),
                     ),
                     child: Row(
@@ -1072,8 +1072,8 @@ class _AssignmentsCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Wrap(
-                                spacing: BenaaSpacing.sm,
-                                runSpacing: BenaaSpacing.xxs,
+                                spacing: BinaaSpacing.sm,
+                                runSpacing: BinaaSpacing.xxs,
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
                                   Text(
@@ -1084,7 +1084,7 @@ class _AssignmentsCard extends StatelessWidget {
                                     ),
                                     style: theme.textTheme.titleSmall?.copyWith(
                                       color: tokens.ink,
-                                      fontWeight: BenaaFonts.bold,
+                                      fontWeight: BinaaFonts.bold,
                                     ),
                                   ),
                                   StatusChip(
@@ -1247,7 +1247,7 @@ class _FreePracticeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return SectionCard(
       key: const Key('freePracticeCard'),
       title: l.dashFreePractice,
@@ -1275,8 +1275,8 @@ class _FreePracticeCard extends StatelessWidget {
           ),
           if (value.enabled)
             Wrap(
-              spacing: BenaaSpacing.xs,
-              runSpacing: BenaaSpacing.xs,
+              spacing: BinaaSpacing.xs,
+              runSpacing: BinaaSpacing.xs,
               children: [
                 for (final d in _domains)
                   FilterChip(
@@ -1298,7 +1298,7 @@ class _FreePracticeCard extends StatelessWidget {
               ],
             ),
           Padding(
-            padding: const EdgeInsets.only(top: BenaaSpacing.xs),
+            padding: const EdgeInsets.only(top: BinaaSpacing.xs),
             child: Text(
               l.dashPendingDecision('D27'),
               style: Theme.of(context).textTheme.bodySmall
@@ -1389,7 +1389,7 @@ class _VersionsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return SectionCard(
       key: const Key('versionsCard'),
       title: l.dashVersionsSection,

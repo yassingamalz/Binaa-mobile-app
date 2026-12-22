@@ -1,5 +1,5 @@
-name: benaa_dashboard
-description: "Benaa – بناء: web dashboard for specialists and admins (D2, BK-045 – BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074)."
+name: binaa_dashboard
+description: "Binaa – بناء: web dashboard for specialists and admins (D2, BK-045 – BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074)."
 publish_to: none
 version: 0.1.0+1
 resolution: workspace
@@ -14,17 +14,17 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   material_ui: ^1.12.0
-  benaa_design_system: any
-  benaa_l10n: any
-  benaa_core_models: any
-  benaa_game_engine: any
-  benaa_engine_choice: any
-  benaa_engine_pairing: any
-  benaa_engine_path: any
-  benaa_engine_recall: any
-  benaa_engine_scene: any
-  benaa_engine_slots: any
-  benaa_engine_story: any
+  binaa_design_system: any
+  binaa_l10n: any
+  binaa_core_models: any
+  binaa_game_engine: any
+  binaa_engine_choice: any
+  binaa_engine_pairing: any
+  binaa_engine_path: any
+  binaa_engine_recall: any
+  binaa_engine_scene: any
+  binaa_engine_slots: any
+  binaa_engine_story: any
   go_router: ^18.1.5
   intl: any
   supabase_flutter: ^2.10.0

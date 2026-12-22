@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://benaa.invalid/schemas/parent-guidance.v1.schema.json",
-  "title": "Benaa general parent guidance (locale-neutral)",
+  "$id": "https://binaa.invalid/schemas/parent-guidance.v1.schema.json",
+  "title": "Binaa general parent guidance (locale-neutral)",
   "description": "content/shared/parent-guidance/<guideId>.json (BK-090, FR-PA-10): general how-to-help content per domain, shown in P02 for the domains of the child's home assignments.",
   "type": "object",
   "required": [

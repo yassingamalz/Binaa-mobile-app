@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_data/benaa_data.dart';
-import 'package:benaa_data/testing.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_data/binaa_data.dart';
+import 'package:binaa_data/testing.dart';
 import 'package:test/test.dart';
 
 import 'support/fixtures.dart';

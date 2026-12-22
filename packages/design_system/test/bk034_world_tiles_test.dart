@@ -1,6 +1,6 @@
 // Unit tests of the world-tile tokens (BK-034): one pastel per skill world,
 // desaturated in low-stimulation mode, white in high contrast.
-import 'package:benaa_design_system/benaa_design_system.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,8 +9,8 @@ import 'helpers/specimens.dart';
 void main() {
   group('BK-034 world-tile tokens', () {
     test('nine distinct pastels', () {
-      final backgrounds = BenaaWorldColors.all.map((w) => w.background);
-      expect(BenaaWorldColors.all, hasLength(9));
+      final backgrounds = BinaaWorldColors.all.map((w) => w.background);
+      expect(BinaaWorldColors.all, hasLength(9));
       expect(backgrounds.toSet(), hasLength(9));
       // Neighbouring tiles differ clearly (hue at least 10 degrees apart or
       // a visible lightness step).
@@ -29,13 +29,13 @@ void main() {
     });
 
     test('tile text (ink) reaches AA on every tile in every mode', () {
-      for (final mode in BenaaThemeMode.values) {
-        final t = BenaaTokens.forMode(mode);
-        for (final world in BenaaWorldColors.all) {
+      for (final mode in BinaaThemeMode.values) {
+        final t = BinaaTokens.forMode(mode);
+        for (final world in BinaaWorldColors.all) {
           final background = world.adaptTo(t).background;
           expect(
             contrast(t.ink, background),
-            greaterThanOrEqualTo(mode == BenaaThemeMode.highContrast ? 7 : 4.5),
+            greaterThanOrEqualTo(mode == BinaaThemeMode.highContrast ? 7 : 4.5),
             reason: '$mode ${hex(background)}',
           );
         }
@@ -43,9 +43,9 @@ void main() {
     });
 
     test('accent is visible against its tile (3:1)', () {
-      for (final mode in BenaaThemeMode.values) {
-        final t = BenaaTokens.forMode(mode);
-        for (final world in BenaaWorldColors.all) {
+      for (final mode in BinaaThemeMode.values) {
+        final t = BinaaTokens.forMode(mode);
+        for (final world in BinaaWorldColors.all) {
           final c = world.adaptTo(t);
           expect(
             contrast(c.accent, c.background),
@@ -57,8 +57,8 @@ void main() {
     });
 
     test('low stimulation is less saturated than standard', () {
-      for (final world in BenaaWorldColors.all) {
-        final calm = world.adaptTo(BenaaTokens.lowStimulation);
+      for (final world in BinaaWorldColors.all) {
+        final calm = world.adaptTo(BinaaTokens.lowStimulation);
         expect(
           HSLColor.fromColor(calm.background).saturation,
           lessThan(HSLColor.fromColor(world.background).saturation),
@@ -73,10 +73,10 @@ void main() {
     });
 
     test('high contrast tiles are white', () {
-      for (final world in BenaaWorldColors.all) {
+      for (final world in BinaaWorldColors.all) {
         expect(
-          world.adaptTo(BenaaTokens.highContrast).background,
-          BenaaTokens.highContrast.surfaceCard,
+          world.adaptTo(BinaaTokens.highContrast).background,
+          BinaaTokens.highContrast.surfaceCard,
         );
       }
     });

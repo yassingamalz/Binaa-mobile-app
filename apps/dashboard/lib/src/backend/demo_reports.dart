@@ -296,7 +296,7 @@ mixin _DemoReports on _DemoResults {
     String day(DateTime d) => d.toUtc().toIso8601String().substring(0, 10);
     final data = <String, Object?>{
       'exportId': id,
-      'format': 'benaa-child-export-1',
+      'format': 'binaa-child-export-1',
       'exportedAt': now.toUtc().toIso8601String(),
       'expiresAt': expires.toUtc().toIso8601String(),
       'notice': 'practice data, not a diagnosis',

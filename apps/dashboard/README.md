@@ -23,7 +23,7 @@ flutter run -d chrome --dart-define-from-file=config/dev.json
 flutter build web --dart-define-from-file=config/prod.json
 ```
 
-- `config/*.json` holds only non-secret values and stays empty in the repository. The backend URL and publishable key are given at build/run time (`BENAA_BACKEND_URL`, `BENAA_BACKEND_ANON_KEY`) **[Assumption – pending D7]**.
+- `config/*.json` holds only non-secret values and stays empty in the repository. The backend URL and publishable key are given at build/run time (`BINAA_BACKEND_URL`, `BINAA_BACKEND_ANON_KEY`) **[Assumption – pending D7]**.
 - Without a backend, `dev` and `staging` start in **demo mode** with fictional data (`lib/src/backend/demo_backend.dart`; accounts on `example.test`, password shown on the sign-in page). `prod` without a backend shows a "not configured" page.
 - With a backend, `SupabaseDashboardBackend` uses RLS plus the RPCs of `backend/supabase/migrations/20261219200000_dashboard_accounts.sql` **[Unverified – no live project yet]**.
 

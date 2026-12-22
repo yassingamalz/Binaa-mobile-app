@@ -5,9 +5,9 @@ import 'package:material_ui/material_ui.dart';
 /// Animations are short, calm and optional (brief section 12). Every
 /// animation also honours `MediaQuery.disableAnimationsOf(context)` (the OS
 /// reduced-motion setting, NFR-A11Y-07) and the mode flags in
-/// `BenaaTokens` (low-stimulation mode turns off idle animations and
+/// `BinaaTokens` (low-stimulation mode turns off idle animations and
 /// celebration effects, NFR-A11Y-06).
-abstract final class BenaaMotion {
+abstract final class BinaaMotion {
   /// Small state changes: pressed, selected, toggles.
   static const Duration short = Duration(milliseconds: 150);
 

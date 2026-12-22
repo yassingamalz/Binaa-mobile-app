@@ -5,39 +5,39 @@ import 'spacing.dart';
 import 'tokens.dart';
 import 'typography.dart';
 
-/// Builds the Benaa Material 3 themes from the design tokens.
+/// Builds the Binaa Material 3 themes from the design tokens.
 ///
 /// One builder ([fromTokens]) serves the three modes, so every component
-/// follows the same rules; [BenaaTokens] is attached as a theme extension
-/// for custom widgets (`BenaaTokens.of(context)`).
-abstract final class BenaaTheme {
+/// follows the same rules; [BinaaTokens] is attached as a theme extension
+/// for custom widgets (`BinaaTokens.of(context)`).
+abstract final class BinaaTheme {
   /// Standard (default) theme.
-  static ThemeData light() => fromTokens(BenaaTokens.standard);
+  static ThemeData light() => fromTokens(BinaaTokens.standard);
 
   /// Low-stimulation theme (NFR-A11Y-06).
-  static ThemeData lowStimulation() => fromTokens(BenaaTokens.lowStimulation);
+  static ThemeData lowStimulation() => fromTokens(BinaaTokens.lowStimulation);
 
   /// High-contrast theme (NFR-A11Y-05).
-  static ThemeData highContrast() => fromTokens(BenaaTokens.highContrast);
+  static ThemeData highContrast() => fromTokens(BinaaTokens.highContrast);
 
   /// Theme of one [mode].
-  static ThemeData forMode(BenaaThemeMode mode) =>
-      fromTokens(BenaaTokens.forMode(mode));
+  static ThemeData forMode(BinaaThemeMode mode) =>
+      fromTokens(BinaaTokens.forMode(mode));
 
   /// Theme for the two independent comfort settings (D33).
   static ThemeData resolve({
     required bool lowStimulation,
     required bool highContrast,
   }) => fromTokens(
-    BenaaTokens.resolve(
+    BinaaTokens.resolve(
       lowStimulation: lowStimulation,
       highContrast: highContrast,
     ),
   );
 
   /// Builds a theme from any token set.
-  static ThemeData fromTokens(BenaaTokens t) {
-    final highContrast = t.mode == BenaaThemeMode.highContrast;
+  static ThemeData fromTokens(BinaaTokens t) {
+    final highContrast = t.mode == BinaaThemeMode.highContrast;
     final colorScheme = ColorScheme.fromSeed(
       seedColor: t.primary,
       contrastLevel: highContrast ? 1 : 0,
@@ -63,8 +63,8 @@ abstract final class BenaaTheme {
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      fontFamily: BenaaFonts.family,
-      package: BenaaFonts.package,
+      fontFamily: BinaaFonts.family,
+      package: BinaaFonts.package,
       scaffoldBackgroundColor: t.surface,
       materialTapTargetSize: MaterialTapTargetSize.padded,
       visualDensity: VisualDensity.standard,
@@ -83,70 +83,70 @@ abstract final class BenaaTheme {
     final textTheme = b.copyWith(
       displaySmall: style(
         b.displaySmall,
-        BenaaTypeScale.displaySmall,
-        BenaaFonts.extraBold,
+        BinaaTypeScale.displaySmall,
+        BinaaFonts.extraBold,
         t.primaryDark,
       ),
       headlineMedium: style(
         b.headlineMedium,
-        BenaaTypeScale.headlineMedium,
-        BenaaFonts.extraBold,
+        BinaaTypeScale.headlineMedium,
+        BinaaFonts.extraBold,
         t.primaryDark,
       ),
       headlineSmall: style(
         b.headlineSmall,
-        BenaaTypeScale.headlineSmall,
-        BenaaFonts.extraBold,
+        BinaaTypeScale.headlineSmall,
+        BinaaFonts.extraBold,
         t.primaryDark,
       ),
       titleLarge: style(
         b.titleLarge,
-        BenaaTypeScale.titleLarge,
-        BenaaFonts.semiBold,
+        BinaaTypeScale.titleLarge,
+        BinaaFonts.semiBold,
         t.primaryDark,
       ),
       titleMedium: style(
         b.titleMedium,
-        BenaaTypeScale.titleMedium,
-        BenaaFonts.semiBold,
+        BinaaTypeScale.titleMedium,
+        BinaaFonts.semiBold,
         t.ink,
       ),
       titleSmall: style(
         b.titleSmall,
-        BenaaTypeScale.titleSmall,
-        BenaaFonts.semiBold,
+        BinaaTypeScale.titleSmall,
+        BinaaFonts.semiBold,
         t.ink,
       ),
       bodyLarge: style(
         b.bodyLarge,
-        BenaaTypeScale.bodyLarge,
-        BenaaFonts.regular,
+        BinaaTypeScale.bodyLarge,
+        BinaaFonts.regular,
         t.inkMuted,
       ),
       bodyMedium: style(
         b.bodyMedium,
-        BenaaTypeScale.bodyMedium,
-        BenaaFonts.regular,
+        BinaaTypeScale.bodyMedium,
+        BinaaFonts.regular,
         t.inkMuted,
       ),
       bodySmall: style(
         b.bodySmall,
-        BenaaTypeScale.bodySmall,
-        BenaaFonts.regular,
+        BinaaTypeScale.bodySmall,
+        BinaaFonts.regular,
         t.inkMuted,
       ),
       labelLarge: b.labelLarge?.copyWith(
-        fontSize: BenaaTypeScale.labelLarge,
-        fontWeight: BenaaFonts.extraBold,
+        fontSize: BinaaTypeScale.labelLarge,
+        fontWeight: BinaaFonts.extraBold,
       ),
       // Material's default w500 is not bundled; use the bundled 600.
       labelMedium: b.labelMedium?.copyWith(
-        fontSize: BenaaTypeScale.labelMedium,
-        fontWeight: BenaaFonts.semiBold,
+        fontSize: BinaaTypeScale.labelMedium,
+        fontWeight: BinaaFonts.semiBold,
       ),
       labelSmall: b.labelSmall?.copyWith(
-        fontSize: BenaaTypeScale.labelSmall,
-        fontWeight: BenaaFonts.semiBold,
+        fontSize: BinaaTypeScale.labelSmall,
+        fontWeight: BinaaFonts.semiBold,
       ),
     );
 
@@ -155,10 +155,10 @@ abstract final class BenaaTheme {
       width: t.outlineWidth,
     );
     const buttonMinimum = Size(
-      BenaaSizes.minTouchTarget,
-      BenaaSizes.buttonHeight,
+      BinaaSizes.minTouchTarget,
+      BinaaSizes.buttonHeight,
     );
-    const buttonPadding = EdgeInsets.symmetric(horizontal: BenaaSpacing.lg);
+    const buttonPadding = EdgeInsets.symmetric(horizontal: BinaaSpacing.lg);
     final hcButtonSide = highContrast
         ? BorderSide(color: t.ink, width: t.outlineWidth)
         : BorderSide.none;
@@ -173,15 +173,15 @@ abstract final class BenaaTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(BenaaRadius.lg),
+          borderRadius: BorderRadius.circular(BinaaRadius.lg),
           side: BorderSide(color: t.outline, width: t.outlineWidth),
         ),
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: t.progress,
         linearTrackColor: t.progressTrack,
-        linearMinHeight: BenaaSizes.progressBarHeight,
-        borderRadius: BorderRadius.circular(BenaaRadius.sm),
+        linearMinHeight: BinaaSizes.progressBarHeight,
+        borderRadius: BorderRadius.circular(BinaaRadius.sm),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
@@ -223,8 +223,8 @@ abstract final class BenaaTheme {
         style: TextButton.styleFrom(
           foregroundColor: t.primaryDark,
           minimumSize: const Size(
-            BenaaSizes.minTouchTarget,
-            BenaaSizes.minTouchTarget,
+            BinaaSizes.minTouchTarget,
+            BinaaSizes.minTouchTarget,
           ),
           textStyle: textTheme.titleSmall,
         ),
@@ -233,8 +233,8 @@ abstract final class BenaaTheme {
         style: IconButton.styleFrom(
           foregroundColor: t.primaryDark,
           minimumSize: const Size(
-            BenaaSizes.minTouchTarget,
-            BenaaSizes.minTouchTarget,
+            BinaaSizes.minTouchTarget,
+            BinaaSizes.minTouchTarget,
           ),
         ),
       ),
@@ -244,13 +244,13 @@ abstract final class BenaaTheme {
         checkmarkColor: t.primaryDark,
         labelStyle: textTheme.labelLarge?.copyWith(
           color: t.ink,
-          fontWeight: BenaaFonts.semiBold,
+          fontWeight: BinaaFonts.semiBold,
         ),
         side: outlineSide,
         shape: const StadiumBorder(),
         padding: const EdgeInsets.symmetric(
-          horizontal: BenaaSpacing.sm,
-          vertical: BenaaSpacing.xs,
+          horizontal: BinaaSpacing.sm,
+          vertical: BinaaSpacing.xs,
         ),
       ),
       dialogTheme: DialogThemeData(
@@ -258,7 +258,7 @@ abstract final class BenaaTheme {
         surfaceTintColor: Colors.transparent,
         elevation: highContrast ? 0 : 6,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(BenaaRadius.xl),
+          borderRadius: BorderRadius.circular(BinaaRadius.xl),
           side: highContrast ? outlineSide : BorderSide.none,
         ),
         titleTextStyle: textTheme.titleLarge,
@@ -269,30 +269,30 @@ abstract final class BenaaTheme {
         indicatorColor: t.primary,
         selectedIconTheme: IconThemeData(
           color: t.onPrimary,
-          size: BenaaSizes.iconChild,
+          size: BinaaSizes.iconChild,
         ),
         unselectedIconTheme: IconThemeData(
           color: t.tertiary,
-          size: BenaaSizes.iconChild,
+          size: BinaaSizes.iconChild,
         ),
         selectedLabelTextStyle: textTheme.labelMedium?.copyWith(
           color: t.primaryDark,
-          fontWeight: BenaaFonts.extraBold,
+          fontWeight: BinaaFonts.extraBold,
         ),
         unselectedLabelTextStyle: textTheme.labelMedium?.copyWith(
           color: t.ink,
-          fontWeight: BenaaFonts.semiBold,
+          fontWeight: BinaaFonts.semiBold,
         ),
-        minWidth: BenaaSizes.railWidthCompact,
+        minWidth: BinaaSizes.railWidthCompact,
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
           minimumSize: const WidgetStatePropertyAll(
-            Size(BenaaSizes.minTouchTarget, BenaaSizes.minTouchTarget),
+            Size(BinaaSizes.minTouchTarget, BinaaSizes.minTouchTarget),
           ),
           side: WidgetStatePropertyAll(outlineSide),
           textStyle: WidgetStatePropertyAll(
-            textTheme.labelLarge?.copyWith(fontWeight: BenaaFonts.semiBold),
+            textTheme.labelLarge?.copyWith(fontWeight: BinaaFonts.semiBold),
           ),
         ),
       ),

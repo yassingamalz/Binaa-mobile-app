@@ -1,13 +1,13 @@
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Benaa Center logo (assets/brand, the user's file).
+/// Binaa Center logo (assets/brand, the user's file).
 const String dashLogoAsset = 'assets/brand/logo_transparent.png';
 
 /// Logo with the dashboard title, at the top of the rail and the sign-in card.
-class BenaaMark extends StatelessWidget {
-  const BenaaMark({super.key, this.showTitle = true, this.size = 40});
+class BinaaMark extends StatelessWidget {
+  const BinaaMark({super.key, this.showTitle = true, this.size = 40});
 
   final bool showTitle;
   final double size;
@@ -15,10 +15,10 @@ class BenaaMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final logo = Image.asset(
       dashLogoAsset,
-      key: const Key('benaaLogo'),
+      key: const Key('binaaLogo'),
       width: size,
       height: size,
       fit: BoxFit.contain,
@@ -29,7 +29,7 @@ class BenaaMark extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         logo,
-        const SizedBox(width: BenaaSpacing.sm),
+        const SizedBox(width: BinaaSpacing.sm),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -38,7 +38,7 @@ class BenaaMark extends StatelessWidget {
               l.dashBrandName,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                 color: tokens.primary,
-                fontWeight: BenaaFonts.extraBold,
+                fontWeight: BinaaFonts.extraBold,
                 height: 1.1,
               ),
             ),

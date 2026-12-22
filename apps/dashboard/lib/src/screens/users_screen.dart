@@ -1,6 +1,6 @@
-import 'package:benaa_core_models/benaa_core_models.dart';
-import 'package:benaa_design_system/benaa_design_system.dart';
-import 'package:benaa_l10n/benaa_l10n.dart';
+import 'package:binaa_core_models/binaa_core_models.dart';
+import 'package:binaa_design_system/binaa_design_system.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -79,18 +79,18 @@ class _UsersScreenState extends State<UsersScreen> {
                   ticket.email,
                 ),
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               SelectableText(
                 link,
                 key: const Key('inviteLink'),
                 textDirection: TextDirection.ltr,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               Text(
                 l.dashInviteEmailPending,
                 style: Theme.of(context).textTheme.bodySmall
-                    ?.copyWith(color: BenaaTokens.of(context).inkMuted),
+                    ?.copyWith(color: BinaaTokens.of(context).inkMuted),
               ),
             ],
           ),
@@ -197,10 +197,10 @@ class _UsersScreenState extends State<UsersScreen> {
             onRetry: _reload,
             builder: (context, data) => ListView(
               padding: const EdgeInsets.fromLTRB(
-                BenaaSpacing.lg,
+                BinaaSpacing.lg,
                 0,
-                BenaaSpacing.lg,
-                BenaaSpacing.lg,
+                BinaaSpacing.lg,
+                BinaaSpacing.lg,
               ),
               children: [
                 SectionCard(
@@ -217,7 +217,7 @@ class _UsersScreenState extends State<UsersScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: BenaaSpacing.md),
+                const SizedBox(height: BinaaSpacing.md),
                 SectionCard(
                   title: l.dashInvitationsSection,
                   icon: Icons.mark_email_unread_outlined,
@@ -257,17 +257,17 @@ class _AccountRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final me =
         DashboardScope.of(context).session.user?.userId == account.userId;
     return Padding(
       key: Key('account_${account.userId}'),
-      padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.xs),
+      padding: const EdgeInsets.symmetric(vertical: BinaaSpacing.xs),
       child: Row(
         children: [
           InitialsAvatar(account.displayName),
-          const SizedBox(width: BenaaSpacing.md),
+          const SizedBox(width: BinaaSpacing.md),
           Expanded(
             flex: 3,
             child: Column(
@@ -280,7 +280,7 @@ class _AccountRow extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodyLarge?.copyWith(
                     color: tokens.ink,
-                    fontWeight: BenaaFonts.semiBold,
+                    fontWeight: BinaaFonts.semiBold,
                   ),
                 ),
                 if (account.email != null)
@@ -298,8 +298,8 @@ class _AccountRow extends StatelessWidget {
           Expanded(
             flex: 3,
             child: Wrap(
-              spacing: BenaaSpacing.xs,
-              runSpacing: BenaaSpacing.xs,
+              spacing: BinaaSpacing.xs,
+              runSpacing: BinaaSpacing.xs,
               children: [
                 for (final r in AppRole.values)
                   if (account.roles.contains(r))
@@ -349,7 +349,7 @@ class _InvitationRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final state = invitation.stateAt(nowOf(context));
     final (label, tone) = switch (state) {
@@ -359,11 +359,11 @@ class _InvitationRow extends StatelessWidget {
     };
     return Padding(
       key: Key('invitation_${invitation.id}'),
-      padding: const EdgeInsets.symmetric(vertical: BenaaSpacing.xs),
+      padding: const EdgeInsets.symmetric(vertical: BinaaSpacing.xs),
       child: Row(
         children: [
           Icon(Icons.mail_outline, color: tokens.outlineStrong),
-          const SizedBox(width: BenaaSpacing.md),
+          const SizedBox(width: BinaaSpacing.md),
           Expanded(
             flex: 3,
             child: Column(
@@ -468,7 +468,7 @@ class _InviteDialogState extends State<_InviteDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return AlertDialog(
       key: const Key('inviteDialog'),
       title: Text(l.dashInviteDialogTitle),
@@ -493,12 +493,12 @@ class _InviteDialogState extends State<_InviteDialog> {
                     ? null
                     : l.dashEmailInvalid,
               ),
-              const SizedBox(height: BenaaSpacing.md),
+              const SizedBox(height: BinaaSpacing.md),
               Text(
                 l.dashInviteRoleLabel,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
-              const SizedBox(height: BenaaSpacing.xs),
+              const SizedBox(height: BinaaSpacing.xs),
               SegmentedButton<AppRole>(
                 key: const Key('inviteRole'),
                 segments: [
@@ -514,14 +514,14 @@ class _InviteDialogState extends State<_InviteDialog> {
                 selected: {_role},
                 onSelectionChanged: (s) => setState(() => _role = s.first),
               ),
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               Text(
                 l.dashRolesFixedNote,
                 style: Theme.of(context).textTheme.bodySmall
                     ?.copyWith(color: tokens.inkMuted),
               ),
               if (_error != null) ...[
-                const SizedBox(height: BenaaSpacing.sm),
+                const SizedBox(height: BinaaSpacing.sm),
                 Text(
                   _error!,
                   key: const Key('inviteDialogError'),
@@ -585,7 +585,7 @@ class _RolesDialogState extends State<_RolesDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final tokens = BenaaTokens.of(context);
+    final tokens = BinaaTokens.of(context);
     return AlertDialog(
       key: const Key('rolesDialog'),
       title: Text(l.dashRolesDialogTitle(widget.account.displayName)),
@@ -609,7 +609,7 @@ class _RolesDialogState extends State<_RolesDialog> {
                   ?.copyWith(color: tokens.inkMuted),
             ),
             if (_error != null) ...[
-              const SizedBox(height: BenaaSpacing.sm),
+              const SizedBox(height: BinaaSpacing.sm),
               Text(
                 _error!,
                 key: const Key('rolesError'),

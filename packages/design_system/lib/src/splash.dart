@@ -11,12 +11,12 @@ import 'tokens.dart';
 /// the scene, the sky and hills on its sides. The values were sampled from
 /// the reference. [Suggestion – pending BK-102 approval]
 ///
-/// One palette per [BenaaThemeMode]: low stimulation mutes every tint and
+/// One palette per [BinaaThemeMode]: low stimulation mutes every tint and
 /// drops the shadow, high contrast uses dark solid fills, a white track and
-/// a black outline around the bar. Read it with [BenaaSplashPalette.of].
+/// a black outline around the bar. Read it with [BinaaSplashPalette.of].
 @immutable
-class BenaaSplashPalette {
-  const BenaaSplashPalette({
+class BinaaSplashPalette {
+  const BinaaSplashPalette({
     required this.skyTop,
     required this.skyMiddle,
     required this.skyLow,
@@ -40,7 +40,7 @@ class BenaaSplashPalette {
   });
 
   /// Standard mode: the colours of the reference.
-  static const BenaaSplashPalette standard = BenaaSplashPalette(
+  static const BinaaSplashPalette standard = BinaaSplashPalette(
     skyTop: Color(0xFFDDAAFB),
     skyMiddle: Color(0xFFF3E3FC),
     skyLow: Color(0xFFF1E4FC),
@@ -64,7 +64,7 @@ class BenaaSplashPalette {
   );
 
   /// Low-stimulation mode: muted tints, flat bar, no shadow.
-  static const BenaaSplashPalette lowStimulation = BenaaSplashPalette(
+  static const BinaaSplashPalette lowStimulation = BinaaSplashPalette(
     skyTop: Color(0xFFEDE4F1),
     skyMiddle: Color(0xFFF5F0F6),
     skyLow: Color(0xFFF5F1F5),
@@ -88,7 +88,7 @@ class BenaaSplashPalette {
   );
 
   /// High-contrast mode: dark solid fills, white track, black outline.
-  static const BenaaSplashPalette highContrast = BenaaSplashPalette(
+  static const BinaaSplashPalette highContrast = BinaaSplashPalette(
     skyTop: Color(0xFFFFFFFF),
     skyMiddle: Color(0xFFFFFFFF),
     skyLow: Color(0xFFFFFFFF),
@@ -112,14 +112,14 @@ class BenaaSplashPalette {
   );
 
   /// Palette of one [mode].
-  static BenaaSplashPalette forMode(BenaaThemeMode mode) => switch (mode) {
-    BenaaThemeMode.standard => standard,
-    BenaaThemeMode.lowStimulation => lowStimulation,
-    BenaaThemeMode.highContrast => highContrast,
+  static BinaaSplashPalette forMode(BinaaThemeMode mode) => switch (mode) {
+    BinaaThemeMode.standard => standard,
+    BinaaThemeMode.lowStimulation => lowStimulation,
+    BinaaThemeMode.highContrast => highContrast,
   };
 
   /// Palette that matches the mode of [tokens].
-  static BenaaSplashPalette of(BenaaTokens tokens) => forMode(tokens.mode);
+  static BinaaSplashPalette of(BinaaTokens tokens) => forMode(tokens.mode);
 
   /// Sky beside the scene on wide screens: top (purple-lilac corner), the
   /// light middle and the low sky just above the hills.
