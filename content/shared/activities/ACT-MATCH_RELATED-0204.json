@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-MATCH_RELATED-0204",
+  "version": 1,
+  "engineId": "ENG.MATCH_RELATED",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.REL",
+    "secondary": [
+      "COG.LOG"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D3",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_match_related.mp3",
+      "audioGirl": "ar/audio/instr/instr_match_related_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_match_related.mp3"
+    }
+  },
+  "questionCount": 8,
+  "distractorCount": 3,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "relation": "goes_with",
+    "itemsPerTrial": 4,
+    "pairs": [
+      {
+        "item": "source_hen",
+        "related": "food_egg"
+      },
+      {
+        "item": "animal_cow",
+        "related": "food_milk"
+      },
+      {
+        "item": "source_bee",
+        "related": "food_honey"
+      },
+      {
+        "item": "source_tree",
+        "related": "fruit_apple"
+      },
+      {
+        "item": "thing_mobile",
+        "related": "thing_charger"
+      },
+      {
+        "item": "thing_tv",
+        "related": "thing_remote"
+      },
+      {
+        "item": "thing_notebook",
+        "related": "thing_pen"
+      },
+      {
+        "item": "thing_toothpaste",
+        "related": "household_toothbrush"
+      }
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-RELATIONS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Both kinds of relation together and the other way round, four answers. BK-141, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
+  }
+}
