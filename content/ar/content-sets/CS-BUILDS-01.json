@@ -31,5 +31,15 @@
   "part_trousers": "البنطلون",
   "part_coat": "المعطف",
   "part_boots": "الحذاء الطويل",
-  "part_wool_hat": "القبعة الصوف"
+  "part_wool_hat": "القبعة الصوف",
+  "build_feet": "الجورب ثم الحذاء",
+  "build_top": "التيشيرت ثم الجاكيت",
+  "build_bedtime": "ملابس النوم",
+  "clothes_shoes": "حذاء",
+  "part_socks": "الجورب",
+  "part_shoes": "الحذاء",
+  "part_open_jacket": "الجاكيت",
+  "part_pyjama_trousers": "بنطلون البيجاما",
+  "part_pyjama_top": "قميص البيجاما",
+  "part_slippers": "الشبشب"
 }

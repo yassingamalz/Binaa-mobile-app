@@ -90,6 +90,30 @@ const List<String> demoActivityIds = [
   'ACT-COLORING-0002',
   'ACT-BUILD_STEPS-0002',
   'ACT-BUILD_STEPS-0003',
+  // BK-131: at least five games in every world (drafts, D6), a spread of
+  // easy and hard. No two neighbours of one world.
+  'ACT-AUDIO_INSTRUCTIONS-0002',
+  'ACT-ROUTINE_ORDER-0002',
+  'ACT-SOUND_WORD-0003',
+  'ACT-EMOTION_FACE-0003',
+  'ACT-TRACE-0004',
+  'ACT-BUBBLES-0003',
+  'ACT-COMPARE_SIZE-0002',
+  'ACT-SOUND_WORD-0004',
+  'ACT-BUILD_STEPS-0004',
+  'ACT-SENTENCE_BUILDER-0002',
+  'ACT-COLORING-0004',
+  'ACT-SPOT_DIFFERENCE-0003',
+  'ACT-AUDIO_INSTRUCTIONS-0004',
+  'ACT-TRACE-0003',
+  'ACT-EMOTION_FACE-0004',
+  'ACT-ROUTINE_ORDER-0003',
+  'ACT-OBJECT_FUNCTION-0002',
+  'ACT-AUDIO_INSTRUCTIONS-0003',
+  'ACT-BUILD_STEPS-0005',
+  'ACT-COUNTING-0003',
+  'ACT-SOUND_WORD-0005',
+  'ACT-TRACE-0005',
 ];
 
 /// Version of the app in result events (pubspec.yaml `version`).

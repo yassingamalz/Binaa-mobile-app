@@ -1,0 +1,603 @@
+{
+  "contentSetId": "CS-WASHING-01",
+  "version": 1,
+  "items": [
+    {
+      "itemId": "wash_soap",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "bottle",
+            "fixed": true,
+            "color": "magenta",
+            "tint": 0.25,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 22,
+                "y": 40,
+                "w": 44,
+                "h": 56,
+                "r": 10
+              }
+            ]
+          },
+          {
+            "partId": "neck",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 38,
+                "y": 28,
+                "w": 12,
+                "h": 13,
+                "r": 2
+              }
+            ]
+          },
+          {
+            "partId": "pump",
+            "fixed": true,
+            "color": "purple",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 34,
+                "y": 16,
+                "w": 20,
+                "h": 13,
+                "r": 4
+              },
+              {
+                "kind": "rect",
+                "x": 50,
+                "y": 17,
+                "w": 28,
+                "h": 7,
+                "r": 3
+              }
+            ]
+          },
+          {
+            "partId": "label",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 44,
+                "cy": 68,
+                "rx": 14,
+                "ry": 14
+              }
+            ]
+          },
+          {
+            "partId": "drop",
+            "fixed": true,
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 44 57 Q 54 70 52 74 Q 44 82 36 74 Q 34 70 44 57 Z"
+              }
+            ]
+          },
+          {
+            "partId": "soap_drop",
+            "fixed": true,
+            "color": "magenta",
+            "tint": 0.25,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 74 30 Q 82 42 80 46 Q 74 52 68 46 Q 66 42 74 30 Z"
+              }
+            ]
+          }
+        ]
+      },
+      "label": "wash_soap",
+      "tags": {
+        "step": "soap"
+      }
+    },
+    {
+      "itemId": "wash_rub",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "sleeve",
+            "fixed": true,
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 2,
+                "y": 50,
+                "w": 24,
+                "h": 34,
+                "r": 6
+              }
+            ]
+          },
+          {
+            "partId": "hand",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.5,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 50,
+                "w": 60,
+                "h": 34,
+                "r": 16
+              },
+              {
+                "kind": "rect",
+                "x": 66,
+                "y": 54,
+                "w": 30,
+                "h": 11,
+                "r": 5.5
+              },
+              {
+                "kind": "rect",
+                "x": 66,
+                "y": 64.5,
+                "w": 33,
+                "h": 11,
+                "r": 5.5
+              },
+              {
+                "kind": "rect",
+                "x": 64,
+                "y": 75,
+                "w": 28,
+                "h": 10,
+                "r": 5
+              },
+              {
+                "kind": "path",
+                "d": "M 34 54 Q 44 38 60 40 Q 66 44 58 50 L 48 58 Z"
+              }
+            ]
+          },
+          {
+            "partId": "bubbles",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.75,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 36,
+                "cy": 42,
+                "rx": 13,
+                "ry": 13
+              },
+              {
+                "kind": "ellipse",
+                "cx": 56,
+                "cy": 34,
+                "rx": 11,
+                "ry": 11
+              },
+              {
+                "kind": "ellipse",
+                "cx": 74,
+                "cy": 46,
+                "rx": 12,
+                "ry": 12
+              },
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 54,
+                "rx": 12,
+                "ry": 12
+              },
+              {
+                "kind": "ellipse",
+                "cx": 82,
+                "cy": 66,
+                "rx": 9,
+                "ry": 9
+              },
+              {
+                "kind": "ellipse",
+                "cx": 30,
+                "cy": 64,
+                "rx": 9,
+                "ry": 9
+              },
+              {
+                "kind": "ellipse",
+                "cx": 66,
+                "cy": 72,
+                "rx": 9,
+                "ry": 9
+              }
+            ]
+          },
+          {
+            "partId": "shine",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 32,
+                "cy": 38,
+                "rx": 3.2,
+                "ry": 3.2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 53,
+                "cy": 30,
+                "rx": 2.8,
+                "ry": 2.8
+              },
+              {
+                "kind": "ellipse",
+                "cx": 70,
+                "cy": 42,
+                "rx": 3,
+                "ry": 3
+              },
+              {
+                "kind": "ellipse",
+                "cx": 46,
+                "cy": 50,
+                "rx": 3,
+                "ry": 3
+              },
+              {
+                "kind": "ellipse",
+                "cx": 79,
+                "cy": 63,
+                "rx": 2.2,
+                "ry": 2.2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 27,
+                "cy": 61,
+                "rx": 2.2,
+                "ry": 2.2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 63,
+                "cy": 69,
+                "rx": 2.2,
+                "ry": 2.2
+              }
+            ]
+          },
+          {
+            "partId": "small_bubbles",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.75,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 22,
+                "cy": 22,
+                "rx": 5,
+                "ry": 5
+              },
+              {
+                "kind": "ellipse",
+                "cx": 42,
+                "cy": 14,
+                "rx": 4,
+                "ry": 4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 76,
+                "cy": 20,
+                "rx": 6,
+                "ry": 6
+              }
+            ]
+          }
+        ]
+      },
+      "label": "wash_rub",
+      "tags": {
+        "step": "rub"
+      }
+    },
+    {
+      "itemId": "wash_rinse",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "tap",
+            "fixed": true,
+            "color": "purple",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 98 8 L 60 8 Q 44 8 44 24 L 44 30 L 58 30 L 58 24 Q 58 22 61 22 L 98 22 Z"
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 0,
+                "w": 16,
+                "h": 10,
+                "r": 3
+              }
+            ]
+          },
+          {
+            "partId": "water",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.35,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 45 31 L 57 31 L 60 62 L 42 62 Z"
+              }
+            ]
+          },
+          {
+            "partId": "sleeve",
+            "fixed": true,
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 2,
+                "y": 58,
+                "w": 24,
+                "h": 34,
+                "r": 6
+              }
+            ]
+          },
+          {
+            "partId": "hand",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.5,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 58,
+                "w": 60,
+                "h": 34,
+                "r": 16
+              },
+              {
+                "kind": "rect",
+                "x": 66,
+                "y": 62,
+                "w": 30,
+                "h": 11,
+                "r": 5.5
+              },
+              {
+                "kind": "rect",
+                "x": 66,
+                "y": 72.5,
+                "w": 33,
+                "h": 11,
+                "r": 5.5
+              },
+              {
+                "kind": "rect",
+                "x": 64,
+                "y": 83,
+                "w": 28,
+                "h": 10,
+                "r": 5
+              },
+              {
+                "kind": "path",
+                "d": "M 34 62 Q 44 46 60 48 Q 66 52 58 58 L 48 66 Z"
+              }
+            ]
+          },
+          {
+            "partId": "drops",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.2,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 40 87 Q 45 95 44 97 Q 40 100 36 97 Q 35 95 40 87 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 56 88 Q 61 96 60 98 Q 56 101 52 98 Q 51 96 56 88 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 72 86 Q 77 94 76 96 Q 72 99 68 96 Q 67 94 72 86 Z"
+              }
+            ]
+          },
+          {
+            "partId": "splash",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.6,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 51,
+                "cy": 60,
+                "rx": 13,
+                "ry": 4
+              }
+            ]
+          }
+        ]
+      },
+      "label": "wash_rinse",
+      "tags": {
+        "step": "rinse"
+      }
+    },
+    {
+      "itemId": "wash_dry",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "rail",
+            "fixed": true,
+            "color": "ink",
+            "tint": 0.4,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 6,
+                "y": 10,
+                "w": 88,
+                "h": 5,
+                "r": 2.5
+              }
+            ]
+          },
+          {
+            "partId": "towel",
+            "fixed": true,
+            "color": "green",
+            "tint": 0.25,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 8,
+                "w": 60,
+                "h": 78,
+                "r": 5
+              }
+            ]
+          },
+          {
+            "partId": "fold",
+            "fixed": true,
+            "color": "green",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 8,
+                "w": 60,
+                "h": 12,
+                "r": 5
+              }
+            ]
+          },
+          {
+            "partId": "stripes",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 60,
+                "w": 60,
+                "h": 5
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 69,
+                "w": 60,
+                "h": 5
+              }
+            ]
+          },
+          {
+            "partId": "fringe",
+            "fixed": true,
+            "color": "green",
+            "tint": 0.25,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 22,
+                "y": 85,
+                "w": 5,
+                "h": 9,
+                "r": 2
+              },
+              {
+                "kind": "rect",
+                "x": 32,
+                "y": 85,
+                "w": 5,
+                "h": 9,
+                "r": 2
+              },
+              {
+                "kind": "rect",
+                "x": 42,
+                "y": 85,
+                "w": 5,
+                "h": 9,
+                "r": 2
+              },
+              {
+                "kind": "rect",
+                "x": 52,
+                "y": 85,
+                "w": 5,
+                "h": 9,
+                "r": 2
+              },
+              {
+                "kind": "rect",
+                "x": 62,
+                "y": 85,
+                "w": 5,
+                "h": 9,
+                "r": 2
+              },
+              {
+                "kind": "rect",
+                "x": 72,
+                "y": 85,
+                "w": 5,
+                "h": 9,
+                "r": 2
+              }
+            ]
+          }
+        ]
+      },
+      "label": "wash_dry",
+      "tags": {
+        "step": "dry"
+      }
+    }
+  ]
+}

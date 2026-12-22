@@ -105,7 +105,7 @@ void main() {
       await loadChild(tester);
       expect(_key('activityDetailsScreen'), findsOneWidget);
       expect(_key('detailsGoal'), findsOneWidget);
-      expect(find.text('لوّن كما تحب، ثم اضغط على علامة الصح'), findsOneWidget);
+      expect(find.text('لوّن كما تحب، ثم المس علامة الصح'), findsOneWidget);
       await tester.tap(_key('detailsStart'));
       await loadChild(tester);
       expect(find.byType(ActivityPlayerScreen), findsOneWidget);

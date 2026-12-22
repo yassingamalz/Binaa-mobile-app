@@ -18,5 +18,16 @@
   "part_wheels": "العجلات",
   "part_big_sail": "الشراع الكبير",
   "part_small_sail": "الشراع الصغير",
-  "part_hull": "جسم المركب"
+  "part_hull": "جسم المركب",
+  "picture_butterfly": "فراشة",
+  "picture_rocket": "صاروخ",
+  "picture_ice_cream": "آيس كريم",
+  "part_low_wings": "الجناحان الصغيران",
+  "part_big_wings": "الجناحان الكبيران",
+  "part_fins": "جناحا الصاروخ",
+  "part_rocket_body": "جسم الصاروخ",
+  "part_nose": "مقدمة الصاروخ",
+  "part_ice_cone": "البسكويت",
+  "part_scoop": "الكرة الكبيرة",
+  "part_top_scoop": "الكرة الصغيرة"
 }

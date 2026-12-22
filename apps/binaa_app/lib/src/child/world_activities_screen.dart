@@ -11,6 +11,7 @@ import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
 import '../common/portrait_backdrop.dart' show PortraitBackButton;
 import '../play/activity_catalog.dart';
+import 'path_card_picture.dart';
 import 'skill_world.dart';
 import 'world_activities.dart';
 
@@ -28,8 +29,8 @@ import 'world_activities.dart';
 ///   locked items (FR-CM-03, D27).
 ///
 /// D61: text, buttons and the back button have fixed sizes
-/// ([BinaaFixedSizes.factor], as C02); the cards take the room left, at most
-/// three side by side, more scroll sideways.
+/// ([BinaaFixedSizes.factor], as C02); the cards take the room left: one row
+/// on phones, two on tablets for more than four games, more scroll sideways.
 class WorldActivitiesScreen extends ConsumerWidget {
   const WorldActivitiesScreen({
     super.key,
@@ -82,7 +83,7 @@ class WorldActivitiesScreen extends ConsumerWidget {
               _Header(world: world, m: m, onBack: onBack),
               SizedBox(height: m.gapHeader),
               SizedBox(
-                height: m.cardHeight,
+                height: m.listHeight,
                 child: switch (activities) {
                   AsyncData(:final value) when value.isEmpty => _EmptyWorld(
                     world: world,
@@ -136,20 +137,41 @@ class _WorldSizes {
     titleBox = scaler.scale(cardTitleFont) * 1.25 * 2;
     final width = content.width - 2 * padSide;
     final height = content.height - 2 * padVertical - headerHeight - gapHeader;
+    // Many games on a tablet: two rows, so the child sees more of them at
+    // once (BK-131). A phone keeps one row of large cards. The rows leave
+    // some height free, so the centred title stays below the corner waves.
+    final half = (height - gap - 2 * 16 * f) / 2;
+    rows = cards > 4 && half >= minHalfCard * f ? 2 : 1;
+    final rowHeight = rows == 2 ? half : height;
+    final columns = (cards / rows).ceil();
     // Three cards side by side when the room allows; a card is about as
-    // tall as the reference card (0.75 : 1), never taller than the room.
-    cardWidth = math.max(
-      0,
-      [
+    // tall as the reference card (0.75 : 1), never taller than the room; in
+    // two rows it is wider, so the titles keep their two lines.
+    final widest = math.max(
+      1.0,
+      math.min(
         BinaaChildSizes.activityCardMaxWidth * f,
-        // More than three: the next card shows its edge, so the child sees
-        // that the row goes on.
-        if (cards > 3) (width - 3 * gap) / 3.35 else (width - 2 * gap) / 3,
-        height * 0.8,
-      ].reduce(math.min),
+        math.min(rowHeight * (rows == 2 ? 0.95 : 0.8), (width - 2 * gap) / 3),
+      ),
     );
-    cardHeight = math.max(0, math.min(height, cardWidth / 0.75));
+    if (columns * (widest + gap) - gap <= width + 0.01) {
+      cardWidth = widest;
+    } else {
+      // More than fit: the next card shows its edge, so the child sees that
+      // the row goes on.
+      const edge = 0.35;
+      var full = math.max(1, ((width + gap) / (widest + gap)).floor());
+      // In two rows the cards may be wider than [widest] instead: the
+      // titles need the width.
+      if (rows == 1 && (width - full * gap) / (full + edge) > widest) full++;
+      cardWidth = math.max(0, (width - full * gap) / (full + edge));
+    }
+    cardHeight = math.max(0, math.min(rowHeight, cardWidth / 0.75));
+    listHeight = rows * cardHeight + (rows - 1) * gap;
   }
+
+  /// Least height of a card for two rows, before [f].
+  static const double minHalfCard = 170;
 
   final double f;
   final bool compact;
@@ -158,6 +180,10 @@ class _WorldSizes {
   late final double titleBox;
   late final double cardWidth;
   late final double cardHeight;
+
+  /// Rows of cards, and their height together.
+  late final int rows;
+  late final double listHeight;
 
   double get padSide => BinaaChildSizes.pageSide(compact: compact);
   double get padVertical => BinaaChildSizes.pageVertical(compact: compact);
@@ -250,7 +276,8 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// The cards side by side, centred; more than fit scroll sideways.
+/// The cards side by side, centred, in one or two rows ([_WorldSizes.rows],
+/// column by column); more than fit scroll sideways.
 class _CardRow extends StatelessWidget {
   const _CardRow({
     required this.activities,
@@ -279,25 +306,38 @@ class _CardRow extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              for (final (i, a) in activities.indexed) ...[
+              for (var i = 0; i < activities.length; i += m.rows) ...[
                 if (i > 0) SizedBox(width: m.gap),
-                SizedBox(
-                  width: m.cardWidth,
-                  height: m.cardHeight,
-                  child: _ActivityCard(
-                    activity: a,
-                    playedToday: playedToday.contains(
-                      a.config.activityId.value,
-                    ),
-                    world: world,
-                    m: m,
-                    onPlay: () => onPlay(a.config.activityId.value),
-                  ),
+                Column(
+                  children: [
+                    for (var k = i; k < i + m.rows; k++) ...[
+                      if (k > i) SizedBox(height: m.gap),
+                      if (k < activities.length)
+                        _card(activities[k])
+                      else
+                        SizedBox(width: m.cardWidth, height: m.cardHeight),
+                    ],
+                  ],
                 ),
               ],
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _card(LoadedActivity a) {
+    final id = a.config.activityId.value;
+    return SizedBox(
+      width: m.cardWidth,
+      height: m.cardHeight,
+      child: _ActivityCard(
+        activity: a,
+        playedToday: playedToday.contains(id),
+        world: world,
+        m: m,
+        onPlay: () => onPlay(id),
       ),
     );
   }
@@ -482,7 +522,8 @@ class _PlayedTodayBadge extends StatelessWidget {
 }
 
 /// Items of the activity's content set in a row, drawn by the engines'
-/// [ItemPicture] (no new image assets).
+/// [ItemPicture] (no new image assets); a path game shows its path
+/// ([PathCardPicture]).
 class ActivityCardPicture extends StatelessWidget {
   const ActivityCardPicture({super.key, required this.activity});
 
@@ -490,6 +531,9 @@ class ActivityCardPicture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (PathCardPicture.handles(activity)) {
+      return PathCardPicture(activity: activity);
+    }
     final items = activityPreviewItems(activity);
     return LayoutBuilder(
       builder: (context, box) {

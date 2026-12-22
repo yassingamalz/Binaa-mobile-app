@@ -31,5 +31,15 @@
   "part_trousers": "trousers",
   "part_coat": "coat",
   "part_boots": "boots",
-  "part_wool_hat": "woolly hat"
+  "part_wool_hat": "woolly hat",
+  "build_feet": "socks, then shoes",
+  "build_top": "T-shirt, then jacket",
+  "build_bedtime": "clothes for bed",
+  "clothes_shoes": "shoes",
+  "part_socks": "socks",
+  "part_shoes": "shoes",
+  "part_open_jacket": "jacket",
+  "part_pyjama_trousers": "pyjama trousers",
+  "part_pyjama_top": "pyjama top",
+  "part_slippers": "slippers"
 }

@@ -278,10 +278,13 @@ final todayActivitiesProvider = FutureProvider<List<TodayItem>>((ref) async {
         ),
   ];
   if (!demo) return items;
+  // Awaited: the first answer is the session of the whole day (BK-129).
+  final runs = await ref.watch(runsBeforeTodayProvider.future);
   final session = dailySession(
     [for (final i in items) i.activity],
     now,
     size: _demoTodayCount(ref),
+    runs: runs,
   );
   return [for (final a in session) TodayItem(activity: a)];
 });

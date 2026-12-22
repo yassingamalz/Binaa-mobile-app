@@ -113,6 +113,9 @@ void main() {
 
   test('today and the next activity skip it', () async {
     final c = _container();
+    // Listened to, as the screen does: the child's stored gender arrives
+    // while the session is made and starts it anew (BK-129).
+    c.listen(todayActivitiesProvider, (_, _) {});
     final today = await c.read(todayActivitiesProvider.future);
     expect(today, isNotEmpty);
     expect([for (final t in today) t.activityId], isNot(contains(_emotion)));

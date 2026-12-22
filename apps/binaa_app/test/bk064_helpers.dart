@@ -215,16 +215,32 @@ Future<void> openWorldWithResults(
   await settle(tester);
 }
 
-/// [layoutProblems] of the shapes world: its row has more than three
-/// games, and the fourth card shows only its edge on purpose (BK-127), so
-/// its title and button may be cut (the caller scrolls to every button and
-/// checks it whole). Everything else counts.
-List<String> worldLayoutProblems(WidgetTester tester) => [
-  for (final p in layoutProblems(tester))
-    if (!(p.startsWith('cut or outside the screen: "') &&
-        (p.contains('الصورة المطابقة') ||
-            p.contains('The same picture') ||
-            p.contains('"العب"') ||
-            p.contains('"Play"'))))
-      p,
-];
+/// [layoutProblems] of a world with more games than fit: the next card
+/// shows only its edge on purpose (BK-127, BK-131), so the title and the
+/// button of a card at the edge of the row may be cut (the caller scrolls
+/// to every button and checks it whole). Everything else counts.
+List<String> worldLayoutProblems(WidgetTester tester) {
+  final list = find.byKey(const Key('worldActivitiesList'));
+  if (list.evaluate().isEmpty) return layoutProblems(tester);
+  final row = tester.getRect(list);
+  final cut = <String>{};
+  for (final e
+      in find
+          .byWidgetPredicate((w) => '${w.key}'.contains("activityCard_"))
+          .evaluate()) {
+    final card = find.byKey(e.widget.key!);
+    final r = tester.getRect(card);
+    if (r.left >= row.left - 0.5 && r.right <= row.right + 0.5) continue;
+    for (final t in tester.widgetList<Text>(
+      find.descendant(of: card, matching: find.byType(Text)),
+    )) {
+      if (t.data case final text?) cut.add(text);
+    }
+  }
+  return [
+    for (final p in layoutProblems(tester))
+      if (!(p.startsWith('cut or outside the screen: "') &&
+          cut.any((t) => p.contains(t))))
+        p,
+  ];
+}

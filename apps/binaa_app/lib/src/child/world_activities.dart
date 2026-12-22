@@ -4,11 +4,12 @@ import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../app/providers.dart' show localeProvider;
+import '../app/providers.dart' show currentChildProvider, localeProvider;
 import '../choice/child_gender.dart';
 import '../data/local_results.dart';
 import '../features/child/child_data.dart';
 import '../play/activity_catalog.dart';
+import 'fitting_games.dart';
 import 'skill_world.dart';
 
 /// Activities assigned to the current child (BK-064).
@@ -93,20 +94,102 @@ final worldActivitiesProvider =
       ];
     });
 
+/// The games played on this device by a child without a specialist's plan,
+/// oldest first (BK-129); empty for a child with an account, whose plan is
+/// never changed. Read again every time. Without readable results the games
+/// come as they always did.
+Future<List<PlayRun>> _playRuns(Ref ref, {DateTime? before}) async {
+  if (isAccountChild(ref.watch(currentChildProvider).childRef)) return const [];
+  final childRef = ref.watch(childResultRefProvider);
+  final now = ref.watch(clockProvider)();
+  final events = <ResultEvent>[];
+  // Only a sink the player already made (no database opened for this).
+  if (ref.read(resultSinkProvider.exists)) {
+    final sink = ref.read(resultSinkProvider);
+    if (sink is OutboxResultSink) events.addAll(sink.unsaved);
+  }
+  try {
+    // Read, not watched: a store that cannot open is tried again and again
+    // (Riverpod), and every try would start this one anew.
+    final read = ref.read(storedResultsReaderProvider);
+    events.addAll(
+      await _inTime(
+        ref,
+        read(childRef, now.subtract(Duration(days: FitRules.placeholder.days))),
+      ),
+    );
+  } on Object {
+    // No readable store: only this session's.
+  }
+  return playRunsOf([
+    for (final e in events)
+      if (e.childRef == childRef &&
+          (before == null || e.deviceTime.isBefore(before)))
+        e,
+  ]);
+}
+
+/// How long the results may take: the child never waits for them longer.
+const Duration playRunsTimeout = Duration(seconds: 2);
+
+/// [read], or an error after [playRunsTimeout].
+Future<List<ResultEvent>> _inTime(Ref ref, Future<List<ResultEvent>> read) {
+  final done = Completer<List<ResultEvent>>();
+  final timer = Timer(playRunsTimeout, () {
+    if (!done.isCompleted) {
+      done.completeError(TimeoutException('results', playRunsTimeout));
+    }
+  });
+  ref.onDispose(timer.cancel);
+  read.then(
+    (events) {
+      timer.cancel();
+      if (!done.isCompleted) done.complete(events);
+    },
+    onError: (Object e, StackTrace s) {
+      timer.cancel();
+      if (!done.isCompleted) done.completeError(e, s);
+    },
+  );
+  return done.future;
+}
+
+/// The runs today's session is made from: those before today, so the
+/// session stays the same all day.
+final runsBeforeTodayProvider = FutureProvider<List<PlayRun>>((ref) {
+  final now = ref.watch(clockProvider)().toLocal();
+  return _playRuns(ref, before: DateTime(now.year, now.month, now.day));
+});
+
 /// The game after [activityId] in the same world, round robin, so a child
 /// who chose a world stays in it (BK-127); [activityId] itself when it is
-/// the only one.
-final nextInWorldProvider =
-    FutureProvider.family<String, ({SkillWorld world, String activityId})>((
-      ref,
-      from,
-    ) async {
-      final list = await ref.watch(worldActivitiesProvider(from.world).future);
-      if (list.isEmpty) return from.activityId;
-      final at = list.indexWhere(
-        (a) => a.config.activityId.value == from.activityId,
-      );
-      return list[(at + 1) % list.length].config.activityId.value;
+/// the only one. Without a specialist's plan the last results may ask for
+/// a harder or an easier game first ([GameFit], BK-129).
+final nextInWorldProvider = FutureProvider.autoDispose
+    .family<String, ({SkillWorld world, String activityId})>((ref, from) async {
+      // Alive until the answer is there, then forgotten: the results are
+      // new after every game.
+      final link = ref.keepAlive();
+      try {
+        final runs = await _playRuns(ref);
+        final list = await ref.watch(
+          worldActivitiesProvider(from.world).future,
+        );
+        if (list.isEmpty) return from.activityId;
+        final at = list.indexWhere(
+          (a) => a.config.activityId.value == from.activityId,
+        );
+        final fit = GameFit(list, runs);
+        final next =
+            (at < 0 ? null : fit.after(list[at])) ??
+            fit.inPlaceOf(
+              list[(at + 1) % list.length],
+              taken: {if (at >= 0) list[at]},
+            );
+        return next.config.activityId.value;
+      } finally {
+        link.close();
+      }
     });
 
 /// Games of one day for a child without a specialist's plan (BK-127): a
@@ -119,10 +202,15 @@ const int dailySessionSize = 5;
 /// (five games come from five worlds when there are that many) and every
 /// time a world has its turn again it gives its next game, so all games
 /// come round. The same day gives the same session. Easier games first.
+///
+/// [runs]: the games played before that day; a kind of game that went well
+/// or was hard gives a harder or an easier one of the same world in its
+/// place ([GameFit], BK-129). Without runs nothing changes.
 List<LoadedActivity> dailySession(
   List<LoadedActivity> all,
   DateTime day, {
   int size = dailySessionSize,
+  List<PlayRun> runs = const [],
 }) {
   if (all.length <= size) return all;
   final perDomain = <String, List<LoadedActivity>>{};
@@ -133,10 +221,12 @@ List<LoadedActivity> dailySession(
   final dayNumber =
       DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/
       Duration.millisecondsPerDay;
+  final fit = GameFit(all, runs);
   final chosen = <LoadedActivity>{};
   for (var turn = dayNumber * size; chosen.length < size; turn++) {
     final pool = pools[turn % pools.length];
-    chosen.add(pool[(turn ~/ pools.length) % pool.length]);
+    final planned = pool[(turn ~/ pools.length) % pool.length];
+    chosen.add(fit.inPlaceOf(planned, taken: chosen));
   }
   final picked = [for (final (i, a) in chosen.indexed) (order: i, activity: a)];
   picked.sort((a, b) {
@@ -249,6 +339,8 @@ String activityCardTitle(
 ///   activity's `basis`, shape or colour);
 /// - match identical and memory cards: a pair of the same item;
 /// - category sort: one item of each bin;
+/// - games that name their items (steps of a routine, things asked for,
+///   pictures to colour, builds, cards of a sentence): the first of them;
 /// - other engines: the first items of the set.
 ///
 /// The choice is fixed per activity (the same picture every time).
@@ -275,6 +367,14 @@ List<ContentItem> activityPreviewItems(LoadedActivity activity) {
     }
     return null;
   }
+
+  // Games whose config names their items: the first of those, in the order
+  // of the game (BK-131).
+  final named = [
+    for (final id in _namedItems(params))
+      ?activity.content.items.where((i) => i.itemId == id).firstOrNull,
+  ];
+  if (named.length > 1) return named.take(3).toList();
 
   switch (activity.config.engineId.value) {
     case 'ENG.ODD_ONE_OUT':
@@ -308,6 +408,22 @@ List<ContentItem> activityPreviewItems(LoadedActivity activity) {
       return _distinct(items, first, 3);
   }
 }
+
+/// Item ids a game lists in its `engineParams`.
+List<String> _namedItems(Map<String, Object?> params) => [
+  for (final (key, field) in const [
+    ('steps', null),
+    ('pictures', null),
+    ('commands', 'target'),
+    ('builds', 'item'),
+    ('sentence', 'item'),
+  ])
+    if (params[key] case final List<Object?> list)
+      for (final e in list)
+        if ((field == null ? e : (e is Map ? e[field] : null))
+            case final String id)
+          id,
+];
 
 /// [count] items starting at [first], in set order.
 List<ContentItem> _distinct(

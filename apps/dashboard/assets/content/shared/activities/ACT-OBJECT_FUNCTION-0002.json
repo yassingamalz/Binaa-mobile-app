@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-OBJECT_FUNCTION-0002",
+  "version": 1,
+  "engineId": "ENG.OBJECT_FUNCTION",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "LNG",
+  "targetSkills": {
+    "primary": "LNG.VOC",
+    "secondary": [
+      "COG.REL"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_object_function.mp3",
+      "audioGirl": "ar/audio/instr/instr_object_function_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_object_function.mp3"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "function_drink": {
+        "audio": "ar/audio/words/function_drink.mp3"
+      },
+      "function_eat": {
+        "audio": "ar/audio/words/function_eat.mp3"
+      },
+      "function_sleep": {
+        "audio": "ar/audio/words/function_sleep.mp3"
+      },
+      "function_sit": {
+        "audio": "ar/audio/words/function_sit.mp3"
+      },
+      "function_brush_teeth": {
+        "audio": "ar/audio/words/function_brush_teeth.mp3"
+      }
+    },
+    "en": {
+      "function_drink": {
+        "audio": "en/audio/words/function_drink.mp3"
+      },
+      "function_eat": {
+        "audio": "en/audio/words/function_eat.mp3"
+      },
+      "function_sleep": {
+        "audio": "en/audio/words/function_sleep.mp3"
+      },
+      "function_sit": {
+        "audio": "en/audio/words/function_sit.mp3"
+      },
+      "function_brush_teeth": {
+        "audio": "en/audio/words/function_brush_teeth.mp3"
+      }
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 3,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "questionMode": "function_to_object",
+    "optionsCount": 4,
+    "functions": [
+      "drink",
+      "eat",
+      "sleep",
+      "sit",
+      "brush_teeth"
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-C3A_OBJECTS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "The word is an action, the answer the thing used for it. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]."
+  }
+}

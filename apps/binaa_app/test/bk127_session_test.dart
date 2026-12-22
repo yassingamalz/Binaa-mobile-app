@@ -24,6 +24,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'bk131_content_test.dart' show bk131Games;
 import 'helpers/devices.dart';
 import 'helpers/layout_checks.dart';
 import 'helpers/pump_app.dart';
@@ -250,6 +251,8 @@ void main() {
     final news = [
       for (final id in demoActivityIds)
         if (id.endsWith('-0002') &&
+            // BK-131 has its own goldens (bk131_content_test.dart).
+            !bk131Games.contains(id) &&
             !id.contains('EMOTION') &&
             !id.contains('SOUND_WORD') &&
             !id.contains('ODD_OBJECT') &&
