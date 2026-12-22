@@ -1,5 +1,10 @@
 # Changelog
 
+## Specialist review list, ready for D6 (2026-12-22, PR from binaa/d6-review-list)
+- `docs/review/specialist-review-list.md`, generated from `content/` by `tool/content/review_list.py`: 36 activities, 8 off-screen tasks and 9 parent guidance pages with empty decision fields.
+- `docs/review/README.md`: review steps, the open clinical questions with today's placeholders, and 10 mismatches found (for example a girl's picture with a question about a male friend in ACT-SOCIAL_CHOICE-0001). Nothing was corrected and no approval status changed.
+- A test fails when the list is out of date: run the script after any change in `content/`, docs/03 skill names or docs/04 engine names.
+
 ## BK-097: design tokens of the child screens (2026-12-22, PR from binaa/bk-097-tokens)
 - Light brand tints, wave and painted-sky gradients are mode tokens (standard, low-stimulation, high-contrast). The D61 scale, a child type scale and child layout metrics moved into the design system; the main child screens use them.
 - The colour audit has no exceptions left. No visible change: 478 goldens identical before and after.

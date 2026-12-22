@@ -7,6 +7,7 @@ Tools for the activity content in `content/` (D17).
 | `bundle.py` | Copies `content/` into the app (`apps/binaa_app/assets/content/`) and prints the asset folders `pubspec.yaml` must list. |
 | `validate.py` | BK-053 / BK-115 content validator. Run it before every content commit. CI job `content` (`.github/workflows/content.yml`) runs it on every pull request and push to `main`. |
 | `manifest.py` | BK-115: writes `content/manifest.json`, one entry per picture and audio file (size, `sha256`, picture size, origin, licence, `aiGenerated`, `audioOrigin`). Run it after adding, changing or removing an asset; then fill in the human fields of new files. |
+| `review_list.py` | D6: writes `docs/review/specialist-review-list.md`, the list the clinical specialist reviews. Run it after a change in `content/`, in the docs/03 skill names or in the docs/04 engine names; `--check` (and a test) fails when the list is out of date. |
 | `publish.py` | BK-060: builds the content bundle of one **approved** activity (`BUNDLE_FORMAT.md`), refuses drafts and TTS audio, optionally writes it as a psql `\set` file. `--regenerate-g3` rebuilds the Gate G3 fixture. |
 | `upload.py` | BK-120: uploads built bundles to Supabase Storage and calls `import_content_bundle` (section "Upload"). |
 | `taxonomy_sync.py` | BK-120: writes the domains and skills of `docs/03-skill-taxonomy.md` and the engines and eligible skills of `ENGINES` as a database migration, and the fixture of the SQL test that compares them. |
