@@ -1,5 +1,11 @@
 # Changelog
 
+## BK-040, BK-044, BK-050: admin card, "Send now" at sign-out, complete purge (2026-12-22, PR from binaa/bk-040-044-050-account)
+- BK-040: people with several roles including admin see an "Admin" card in the picker. It explains that administration is done in the web dashboard and gives no further access. Specialist + admin accounts now start at the picker (FR-ID-04).
+- BK-044: the sign-out dialog has "Send now" for unsent results, with progress and a clear outcome (all sent, N still waiting, refused, not possible). The warning stays until everything is sent; signing out stays possible.
+- BK-050: sign-out also clears the saved parent overviews and the child data held in memory; server answers that arrive after sign-out are no longer stored.
+- Known limits: the warning counts results only, not comfort or avatar edits made offline; with an expired session "Send now" cannot send; the Admin card has an icon, no illustration.
+
 ## BK-112: code names and application ID are now «binaa» (2026-12-22, PR from binaa/bk-112-rename-binaa)
 - `apps/benaa_app` → `apps/binaa_app`; packages, libraries, classes, build defines and storage keys `benaa` / `Benaa` / `BENAA` → `binaa` / `Binaa` / `BINAA`. Android applicationId, namespace and iOS bundle ID: `com.binaacenter.mobile` (D21).
 - English texts that still said "Benaa" (sign-in, settings, parent area, dashboard) now say "Binaa" (D60).

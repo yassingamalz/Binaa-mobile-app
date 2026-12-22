@@ -450,7 +450,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E02 – Identity, access and consent
 
 ### BK-040 – Sign-in by invitation and role-based profile picker
-- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); invitation links `binaa://invite` and acceptance with the dashboard token in the connections PR (2026-12-22); open: admin role card in mixed-role accounts
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); invitation links `binaa://invite` and acceptance with the dashboard token in PR #22, admin card for people with several roles in the PR from binaa/bk-040-044-050-account (2026-12-22)
 - Visual: yes
 - Labels: phase:2, type:feature, area:child, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian or specialist invited by the center, I want to sign in and see only my own roles and linked children, so that I reach the right area without choosing a role I do not have.
@@ -495,7 +495,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-040, BK-036, D11, D40, D42
 
 ### BK-044 – Settings, language and sign-out data purge
-- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); open: "send now" button in the sign-out dialog
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); "Send now" in the sign-out dialog in the PR from binaa/bk-040-044-050-account (2026-12-22)
 - Visual: yes
 - Labels: phase:2, type:feature, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian or specialist, I want to change language and app settings and to sign out safely, so that the app fits me and no child data stays on a device I leave.
@@ -566,7 +566,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E04 – Offline cache and sync
 
 ### BK-050 – Encrypted local cache, outbox and sync worker
-- Phase: P2 · Batch: 2026-12-14 engines · Status: Awaiting visual approval (final test) – remote side PR #8, server pull of the plan and comfort settings PR #15 (2026-12-21); real backend after D7; sign-out does not yet clear the cached plan, progress and avatar
+- Phase: P2 · Batch: 2026-12-14 engines · Status: Awaiting visual approval (final test) – remote side PR #8, server pull of the plan and comfort settings PR #15 (2026-12-21); real backend after D7; sign-out clears every copy of child data, also answers still on their way (2026-12-22)
 - Visual: no
 - Labels: phase:2, type:feature, area:backend, scope:mvp
 - Story: As a child playing at home without internet, I want my assigned activities to work offline and my results to reach the center later, so that home practice is never lost.
