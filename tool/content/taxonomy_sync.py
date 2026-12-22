@@ -55,6 +55,10 @@ FAMILY_OF_PACKAGE = {
     "path": "F5",
     "recall": "F6",
     "story": "F7",
+    # Added after the brief (docs/04 section 4.3, BK-130).
+    "bubbles": "F8",
+    "coloring": "F9",
+    "build_steps": "F10",
 }
 
 
