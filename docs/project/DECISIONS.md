@@ -798,3 +798,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Date decided: 2026-12-22
 - Impact: BK-115 (`BUDGET_BYTES_PER_ACTIVITY` in `tool/content/validate.py`, 2 MiB), BK-061, BK-119
 
+### D80 – UI/UX review 2026-12-22: apply the suggested fixes
+- Status: Decided
+- Question: The review found 24 problems (3 critical, 15 major, 6 minor). Which suggestions are applied? Three change earlier choices: a neutral pose instead of the pointing child in games (D45, D71); a child leaves a game freely, without the adult check (FR-CM-09, D11 unchanged for adult areas); adult pages follow the phone's text size, the child area keeps 1.15 (D58).
+- Options: A) All, with the suggested fix for the three  B) Only a chosen list
+- Claude recommendation [Suggestion]: A, starting with what children meet first. The three points were named to the user as needing their decision.
+- User decision (2026-12-22, chat, word for word): "Okay, proceed with the fixing. If you need, you can also use codex of ChatGPT, CLI, to generate assets that you need, or reference. To improve a whole screen, you can make ChatGPT to generate it as a reference." – read by Claude as option A, the three points included; told to the user at the start of the work
+- Date decided: 2026-12-22
+- Impact: BK-121 to BK-125; D45, D58, D71, FR-CM-09, FR-CM-03
+
