@@ -15,11 +15,12 @@ Trials:
 All plans are deterministic for a given `Random`.
 
 Play area:
+- `fitScene` fills the given area. In a small one it shows fewer other items (never fewer targets), so that touch areas of at least 64 dp never overlap; a touch goes to the nearest place. In a low area (phone in landscape) the strip or the command stands beside the scene, at the start edge.
 - Hidden objects: the target strip (`hiddenStrip`, from the start edge: right in Arabic) above the scene. The current target is framed; found targets keep a tick in the strip and a found mark in the scene and can no longer be tapped. A tap on another item reports `miss_tap` (calm try-again ring, never red); a tap on the empty background does nothing.
 - Audio instructions: the command in a `PromptChip` above the scene, addressed to the child (`{"boy","girl"}` texts). The engine does not play sound; the instruction audio stays with the player.
-- Spot the difference: the original picture at the start edge and the changed one next to it; stacked (original on top) when the area is too narrow. A tap on a place in either picture counts; a missing item's place can still be tapped. Found differences are marked in both pictures.
-Every place is a `ScanTarget` (switch access, reading order) with a hit area of at least 48 dp. Tokens only.
+- Spot the difference: the original picture at the start edge and the changed one next to it; stacked (original on top) when the area is too narrow. A tap on a place in either picture counts; a missing item's place can still be tapped. Found differences are marked in both pictures, and fill one circle each (`differenceCounter`) between them.
+Every place is a `ScanTarget` (switch access, reading order) with a touch area of at least 64 dp. Tokens only.
 
-Hint levels (§2.7): 1 replay (player); 2 the quarter of the scene with the answer is framed (`sceneSpotlight`; in both pictures for spot the difference); 3 a soft ring around the answer (`sceneMark_ring`; changed picture only); 4 the answer glows (`sceneMark_modelled`) and the child taps it.
+Hint levels (§2.7): 1 replay (player); 2 the quarter of the scene with the answer is framed (`sceneSpotlight`; in both pictures for spot the difference); 3 a soft ring around the answer (`sceneMark_ring`; in both pictures for spot the difference); 4 the answer glows (`sceneMark_modelled`) and the child taps it.
 
 [Assumption – pending D6] Engines, parameters, the composed scenes and the hint behaviour still need the specialists' confirmation. No clinical defaults in code: all values come from the activity JSON. Not yet built from the catalog: drawn scenes and hotspot regions, `zoomEnabled`, drag and multi-step commands, `targetAudio`/`instructionAudio`.

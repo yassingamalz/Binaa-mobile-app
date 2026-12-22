@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:binaa_design_system/binaa_design_system.dart';
@@ -259,7 +260,13 @@ class TraceGame extends FlameGame {
   @override
   Future<void> onLoad() async {
     await add(_TraceSurface(this));
+    unawaited(mounted.then((_) => _firstFrame()));
   }
+
+  /// Puts the board in the tree before the first paint. Flame does that on
+  /// an update, and a paused game never gets one: without this the board
+  /// stays empty and takes no touch until something rebuilds the play area.
+  void _firstFrame() => isAttached ? redraw() : update(0);
 
   /// Draws one new frame.
   void redraw() => stepEngine();

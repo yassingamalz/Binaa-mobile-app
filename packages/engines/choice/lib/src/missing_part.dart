@@ -8,7 +8,8 @@ import 'choice_util.dart';
 /// missing; the child taps the piece that completes it. The pieces are
 /// cut at runtime (catalog: "pieces can be cut at runtime by masks"):
 /// the right piece is the missing quarter, the others are the same
-/// quarter of other pictures (`content_lure`). First answer mode: `tap`.
+/// quarter of other pictures (`content_lure`), of the same `category`
+/// first, so the pieces look alike (another animal's ear, not a fruit). First answer mode: `tap`.
 class MissingPartPreset extends ChoiceBoardPreset {
   const MissingPartPreset();
 
@@ -66,14 +67,7 @@ class MissingPartPreset extends ChoiceBoardPreset {
       ];
       final item = from[random.nextInt(from.length)];
       final part = random.nextInt(4);
-      final others = pickDistinct(
-        [
-          for (final i in pool)
-            if (i.itemId != item.itemId) i,
-        ],
-        p.optionsCount - 1,
-        random,
-      );
+      final others = _similarFirst(item, pool, p.optionsCount - 1, random);
       final (cards, index) = placeAnswer(
         ChoiceCard('t${t}_right', PartFace(item.itemId, part)),
         [
@@ -100,5 +94,25 @@ class MissingPartPreset extends ChoiceBoardPreset {
       lastIndex = index;
     }
     return trials;
+  }
+
+  /// [count] other pictures: those of [item]'s category first.
+  static List<ContentItem> _similarFirst(
+    ContentItem item,
+    List<ContentItem> pool,
+    int count,
+    Random random,
+  ) {
+    final category = item.tags['category'];
+    bool alike(ContentItem i) =>
+        category != null && i.tags['category'] == category;
+    final others = [
+      for (final i in pool)
+        if (i.itemId != item.itemId) i,
+    ]..shuffle(random);
+    return [
+      ...others.where(alike),
+      ...others.where((i) => !alike(i)),
+    ].take(count).toList();
   }
 }

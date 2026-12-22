@@ -189,7 +189,35 @@ void main() {
         locale: 'en',
       );
       expect(find.byKey(const Key('storyPage_2')), findsOneWidget);
-      expect(find.text('3 / 4'), findsOneWidget);
+      expect(find.bySemanticsLabel('Page 3 of 4'), findsOneWidget);
+    });
+
+    testWidgets('progress is dots, from the right in Arabic (U22)', (
+      tester,
+    ) async {
+      for (final locale in ['ar', 'en']) {
+        await pumpArea(
+          tester,
+          (context) =>
+              area(props(trials[1], content, strings(locale, _id, _set), [])),
+          locale: locale,
+        );
+        // Page 3 of 4: three filled circles, then an empty one; no number.
+        final dots = [
+          for (var i = 0; i < 4; i++)
+            centreOf(tester, 'counterDot_${i}_${i < 3 ? 'done' : 'todo'}').dx,
+        ];
+        final sorted = [...dots]..sort();
+        expect(dots, locale == 'ar' ? sorted.reversed.toList() : sorted);
+        expect(find.textContaining(' / '), findsNothing);
+        final l10n = AppLocalizations.of(
+          tester.element(find.byKey(const Key('storyNext'))),
+        );
+        expect(
+          tester.getSemantics(find.byKey(const Key('storyPageDots'))).label,
+          l10n.playPageOf('3', '4'),
+        );
+      }
     });
 
     testWidgets('hint level 2 goes back to the answer page; next returns to '

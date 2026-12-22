@@ -16,6 +16,7 @@ export 'src/results.dart';
 export 'src/runner.dart';
 export 'src/widgets/answer_card.dart';
 export 'src/widgets/choice_board.dart';
+export 'src/widgets/counter_dots.dart';
 export 'src/widgets/item_picture.dart';
 export 'src/widgets/motor_access.dart';
 export 'src/widgets/play_chrome.dart';

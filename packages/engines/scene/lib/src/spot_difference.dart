@@ -1,6 +1,8 @@
 import 'dart:math';
 
+import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_game_engine/binaa_game_engine.dart';
+import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'scene_board.dart';
@@ -65,8 +67,11 @@ class DifferenceBoard {
       original.firstWhere((p) => p.placementId == id);
 
   /// The changed picture: the same places, with the changes applied.
-  List<ScenePlacement> get changed => [
-    for (final p in original)
+  List<ScenePlacement> get changed => applyChanges(original);
+
+  /// [places] with the changed items (a missing one keeps its place).
+  List<ScenePlacement> applyChanges(List<ScenePlacement> places) => [
+    for (final p in places)
       changes.containsKey(p.placementId) && changes[p.placementId] != null
           ? p.withItem(changes[p.placementId]!)
           : p,
@@ -295,22 +300,33 @@ class SpotDifferencePreset extends EnginePreset<SpotDifferenceTrial> {
 
 /// The original picture at the start edge (right in Arabic) and the
 /// changed one next to it; stacked (original on top) when the area is
-/// too narrow for both side by side. A tap on either picture counts.
+/// too narrow for both side by side. A tap on either picture counts, and
+/// marks and hints show in both. Between them one circle per difference
+/// fills as it is found, so the child sees how many are left.
 class SpotDifferencePlayArea extends StatelessWidget {
   const SpotDifferencePlayArea({super.key, required this.props});
 
   final PlayAreaProps props;
 
-  /// Gap between the pictures, as a share of a picture's width.
-  static const double gapShare = 0.05;
-
-  /// Width of each picture and whether they are side by side.
-  static ({double width, bool sideBySide}) layoutFor(Size area) {
-    final side = min(area.width / (2 + gapShare), area.height * sceneAspect);
-    final stacked = min(area.width, area.height / (2 + gapShare) * sceneAspect);
-    return side >= stacked
-        ? (width: side, sideBySide: true)
-        : (width: stacked, sideBySide: false);
+  /// Size of each picture, whether they are side by side, and the size of
+  /// a counter circle in the gap between them.
+  static ({Size panel, bool sideBySide, double dot, double gap}) layoutFor(
+    Size area,
+  ) {
+    final dot = (area.shortestSide * 0.14).clamp(18.0, 36.0);
+    final gap = dot * 1.8;
+    // The arrangement whose pictures are nearer to a scene's shape wins.
+    final beside = Size(max(0, (area.width - gap) / 2), area.height);
+    final stacked = Size(area.width, max(0, (area.height - gap) / 2));
+    final sideBySide =
+        min(beside.width, beside.height * sceneAspect) >=
+        min(stacked.width, stacked.height * sceneAspect);
+    return (
+      panel: sideBySide ? beside : stacked,
+      sideBySide: sideBySide,
+      dot: dot,
+      gap: gap,
+    );
   }
 
   @override
@@ -322,57 +338,75 @@ class SpotDifferencePlayArea extends StatelessWidget {
     final answer = props.phase == RunnerPhase.feedbackCorrect
         ? trial.placementId
         : (board.unfound.isEmpty ? trial.placementId : board.unfound.first);
-    SceneMark mark(ScenePlacement p, {required bool changed}) {
-      if (board.isFound(p.placementId)) return SceneMark.found;
-      final m = ladderMark(props, p, answer);
-      // The ring and the glow are drawn on the changed picture only.
-      if (!changed && (m == SceneMark.ring || m == SceneMark.modelled)) {
-        return SceneMark.normal;
-      }
-      return m;
-    }
+    SceneMark mark(ScenePlacement p) => board.isFound(p.placementId)
+        ? SceneMark.found
+        : ladderMark(props, p, answer);
 
     VoidCallback? tap(ScenePlacement p) => open && !board.isFound(p.placementId)
         ? () => props.onChoose(p.placementId)
         : null;
-    final spotlight = props.hintLevel >= 2 && open
-        ? board.placement(answer).quadrant
-        : null;
+    final l10n = AppLocalizations.of(context);
+    String number(int n) => formatNumeral(n, eastern: props.easternNumerals);
     return LayoutBuilder(
       builder: (context, constraints) {
         final l = layoutFor(constraints.biggest);
-        final gap = l.width * gapShare;
-        final originalPanel = ScenePanel(
-          key: const Key('differenceOriginal'),
-          props: props,
-          placements: board.original,
-          width: l.width,
-          markOf: (p) => mark(p, changed: false),
-          onTap: tap,
-          spotlightQuadrant: spotlight,
+        // Laid out once: both pictures have every thing in the same place.
+        final fit = fitScene(
+          board.original,
+          panel: l.panel,
+          keep: board.changes.keys.toSet(),
+          comfortable: BinaaSizes.childTouchTarget,
         );
-        final changedPanel = ScenePanel(
-          key: const Key('differenceChanged'),
-          props: props,
-          placements: board.changed,
-          width: l.width,
-          markOf: (p) => mark(p, changed: true),
-          onTap: tap,
-          showItem: (p) =>
-              !(board.isDifference(p.placementId) &&
-                  board.changes[p.placementId] == null),
-          spotlightQuadrant: spotlight,
-        );
+        final spotlight = props.hintLevel >= 2 && open
+            ? fit.placement(answer).quadrant
+            : null;
+        ScenePanel picture(Key key, SceneFit places, {bool changed = false}) =>
+            ScenePanel(
+              key: key,
+              props: props,
+              fit: places,
+              size: l.panel,
+              markOf: mark,
+              onTap: tap,
+              showItem: (p) =>
+                  !changed ||
+                  !board.isDifference(p.placementId) ||
+                  board.changes[p.placementId] != null,
+              spotlightQuadrant: spotlight,
+            );
         final children = [
-          originalPanel,
-          SizedBox(width: gap, height: gap),
-          changedPanel,
+          picture(const Key('differenceOriginal'), fit),
+          SizedBox(
+            width: l.sideBySide ? l.gap : null,
+            height: l.sideBySide ? null : l.gap,
+            child: Center(
+              child: CounterDots(
+                key: const Key('differenceCounter'),
+                total: board.changes.length,
+                done: board.found.length,
+                dotSize: l.dot,
+                axis: l.sideBySide ? Axis.vertical : Axis.horizontal,
+                ticks: true,
+                semanticLabel: l10n.playDifferencesFound(
+                  number(board.found.length),
+                  number(board.changes.length),
+                ),
+              ),
+            ),
+          ),
+          picture(
+            const Key('differenceChanged'),
+            SceneFit(
+              places: board.applyChanges(fit.places),
+              touch: fit.touch,
+              rows: fit.rows,
+            ),
+            changed: true,
+          ),
         ];
-        return Center(
-          child: l.sideBySide
-              ? Row(mainAxisSize: MainAxisSize.min, children: children)
-              : Column(mainAxisSize: MainAxisSize.min, children: children),
-        );
+        return l.sideBySide
+            ? Row(children: children)
+            : Column(children: children);
       },
     );
   }

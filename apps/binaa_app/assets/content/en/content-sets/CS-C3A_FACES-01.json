@@ -1,5 +1,14 @@
 {
   "face_boy_sad": "sad boy",
   "face_girl_scared": "scared girl",
-  "face_girl_happy": "happy girl"
+  "face_girl_happy": "happy girl",
+  "answer_sad_ask": "A child puts a hand on a sad friend's shoulder",
+  "answer_sad_laugh": "A child laughs at a sad friend",
+  "answer_sad_leave": "A child walks away from a sad friend",
+  "answer_scared_stay": "A child stays with a scared friend, the lamp is on",
+  "answer_scared_tease": "A child makes fun of a scared friend",
+  "answer_scared_dark": "A child turns off the lamp, the friend is scared",
+  "answer_drawing_nice": "A child likes a friend's drawing",
+  "answer_drawing_ugly": "A child does not like a friend's drawing",
+  "answer_drawing_ignore": "A child does not look at a friend's drawing"
 }

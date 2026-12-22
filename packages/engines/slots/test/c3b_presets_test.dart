@@ -232,6 +232,35 @@ void main() {
       Finder piece(int p) => find.byKey(Key('puzzlePiece_$p'));
       Finder slot(int s) => find.byKey(Key('puzzleSlot_$s'));
 
+      testWidgets('every piece and place shows its own quarter (U03)', (
+        tester,
+      ) async {
+        await pump(tester);
+        for (var part = 0; part < 4; part++) {
+          for (final at in [piece(part), slot(part)]) {
+            final window = tester.getRect(
+              find.descendant(
+                of: at,
+                matching: find.byWidgetPredicate((w) => w is ClipRect),
+              ),
+            );
+            final picture = tester.getRect(
+              find.descendant(of: at, matching: find.byType(ItemPicture)),
+            );
+            expect(picture.width, moreOrLessEquals(window.width * 2));
+            final corner = switch (part) {
+              0 => window.topLeft - picture.topLeft,
+              1 => window.topRight - picture.topRight,
+              2 => window.bottomLeft - picture.bottomLeft,
+              _ => window.bottomRight - picture.bottomRight,
+            };
+            expect(corner.distance, lessThan(0.01), reason: 'part $part');
+            // The piece fills most of its card.
+            expect(window.width, greaterThan(tester.getSize(at).width * 0.85));
+          }
+        }
+      });
+
       testWidgets('tap a piece then a slot; full board reported once', (
         tester,
       ) async {

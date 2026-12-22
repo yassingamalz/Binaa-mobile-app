@@ -6575,6 +6575,12 @@ abstract class AppLocalizations {
   /// **'الصفحة اللي فاتت'**
   String get playPreviousPage;
 
+  /// UX U22 Story: screen-reader name of the page dots. page, total: numbers in the child's digits.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة {page} من {total}'**
+  String playPageOf(String page, String total);
+
   /// BK-086 gap draft #27: card the child taps when the picture is not the one asked for. Arabic: Egyptian, Codex CLI.
   ///
   /// In ar, this message translates to:
@@ -6628,6 +6634,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الصورة'**
   String get playScenePicture;
+
+  /// UX U17 Spot the difference: screen-reader name of the circles that fill. found, total: numbers in the child's digits.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاختلافات التي وُجدت: {found} من {total}'**
+  String playDifferencesFound(String found, String total);
 
   /// BK-030 parent home P01: tile of the communication module (coming soon).
   ///

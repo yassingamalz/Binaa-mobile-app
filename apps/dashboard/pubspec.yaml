@@ -58,6 +58,7 @@ flutter:
     - assets/content/shared/images/food/
     - assets/content/shared/images/fruit/
     - assets/content/shared/images/household/
+    - assets/content/shared/images/social/
     - assets/content/shared/images/vehicles/
     - assets/content/shared/offscreen-tasks/
     - assets/content/shared/parent-guidance/

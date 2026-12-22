@@ -21,7 +21,12 @@ class SocialScenario {
 
 /// One response card of a scenario.
 class SocialOption {
-  const SocialOption({required this.textKey, required this.fitting, this.tag});
+  const SocialOption({
+    required this.textKey,
+    required this.fitting,
+    this.tag,
+    this.pictureItemId,
+  });
 
   /// The response (content-string key).
   final String textKey;
@@ -33,13 +38,16 @@ class SocialOption {
   /// logged as `errorDetail` of `chose_option` – describes the choice,
   /// never the child.
   final String? tag;
+
+  /// Item showing the response (UX U08); null = a card with only words.
+  final String? pictureItemId;
 }
 
 /// ENG.SOCIAL_CHOICE (catalog §4.2 #19, BK-084): a situation picture and
 /// a question; the child taps the fitting response. No "bad child"
 /// judgement: a response that does not fit gets the calm "try again"
-/// cue. Responses are text cards read by the instruction audio later
-/// [Assumption – pending D6: picture responses need an asset request].
+/// cue. Each response is a picture with a short sentence under it, all in
+/// one text size; the friend's picture is the largest thing (UX U08).
 class SocialChoicePreset extends ChoiceBoardPreset {
   const SocialChoicePreset();
 
@@ -79,8 +87,13 @@ class SocialChoicePreset extends ChoiceBoardPreset {
             textKey: o.string('text'),
             fitting: o.boolean('fitting', defaultValue: false),
             tag: o.optString('tag'),
+            pictureItemId: o.optString('picture'),
           ),
         );
+      }
+      final pictures = options.where((o) => o.pictureItemId != null).length;
+      if (pictures != 0 && pictures != options.length) {
+        throw s.error('options', 'needs a picture for every response or none');
       }
       if (!options.any((o) => o.fitting)) {
         throw s.error('options', 'needs at least one fitting response');
@@ -109,6 +122,16 @@ class SocialChoicePreset extends ChoiceBoardPreset {
           'engineParams.scenarios[$i].picture',
           'no item "${scenarios[i].pictureItemId}" in the content set',
         );
+      }
+      final options = scenarios[i].options;
+      for (var k = 0; k < options.length; k++) {
+        final picture = options[k].pictureItemId;
+        if (picture != null && !ids.contains(picture)) {
+          throw ActivityDataException(
+            'engineParams.scenarios[$i].options[$k].picture',
+            'no item "$picture" in the content set',
+          );
+        }
       }
     }
   }
@@ -143,7 +166,11 @@ class SocialChoicePreset extends ChoiceBoardPreset {
     ]..shuffle(random);
     final cards = [
       for (final (k, o) in shuffled)
-        ChoiceCard('t${t}_r$k', TextFace(o.textKey)),
+        ChoiceCard(
+          't${t}_r$k',
+          TextFace(o.textKey),
+          pictureItemId: o.pictureItemId,
+        ),
     ];
     final fitting = {
       for (final (k, o) in shuffled)
