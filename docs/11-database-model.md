@@ -93,7 +93,7 @@ Scope: **T** = tenant table (has `center_id`), **G** = global table (shared by a
 | Content (authored, D28) | `domains` | G | System | 9 domains (TAX§2) |
 | | `skills` | G | System | Skill and sub-skill IDs (TAX§2, §5) |
 | | `developmental_levels` | G | System | Levels per skill, defined by the clinical owner [Assumption – pending D6] |
-| | `engines` | G | System | 25 engines, family F1–F7 (CAT§4, §5, D15) |
+| | `engines` | G | System | 25 engines, family F1–F7 (CAT§4, §5, D15), and the 3 gap engines (D29) as `planned` |
 | | `engine_skills` | G | System | Eligible skills per engine (FR-LIB-03) |
 | | `content_sets`, `content_set_versions` | T/G | System | Item lists and asset references (CAT§2.3) |
 | | `media_assets` | T/G | System | Image, audio, animation files in Storage, with origin and licence (NFR-CONT-05) |
@@ -386,6 +386,8 @@ engine (ENG.MEMORY_CARDS, family F2)       engines, engine_skills (eligible skil
 - Authoring happens in the repository (`content/`, D17 layout: shared config + per-locale parts), validated in CI against `schemaVersion` (NFR-MAINT-04).
 - **Publishing** (W10, FR-LIB-09) runs a server-side import (Edge Function or CI job with the service role) that writes one immutable `activity_versions` row, its `activity_version_skills`, `activity_version_locales`, and any new `media_assets` and `content_set_versions`. [Suggestion]
 - `activity_versions.config` stores the locale-neutral JSON config of CAT§2.2 as published (`jsonb`). Columns that RLS, filtering or validation need are **extracted** from the JSON into real columns: `engine_id`, `domain_code`, `developmental_level_id`, `difficulty_label`, `locales`, `suitable_for_home`, `review_status`, `ai_generated`. A check at import makes sure the columns match the JSON.
+- Domains, skills, engines and `engine_skills` are written only by generated migrations `*_taxonomy_sync.sql` (`tool/content/taxonomy_sync.py`, BK-120), from `docs/03-skill-taxonomy.md` and `ENGINES` in `tool/content/validate.py`; tests compare the three. Engines that only accept drafts (D29) are `planned`.
+- The import (`import_content_bundle`) refuses an unknown domain, skill or engine, and a primary skill that is not in `engine_skills` for the engine (FR-LIB-03, BK-120). `tool/content/upload.py` stores the files in `content-media` first, then calls it.
 - Review lifecycle: `draft → in_review → approved → retired` (FR-LIB-07). Only `approved` versions can be referenced by an active assignment (enforced by a trigger on `assignments`). A version with `audio_origin = 'tts'` assets or missing licence notes cannot move to `approved` (FR-LIB-10, NFR-CONT-04/05; trigger).
 - `ai_generated = true` versions follow the same approval (NFR-SAFE-08).
 - Immutable: once `approved`, a trigger blocks updates to `config`, skills and locales. A change is a new `version` (FR-LIB-06).

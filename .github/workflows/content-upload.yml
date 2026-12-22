@@ -1,0 +1,77 @@
+# BK-120 – builds the bundles of approved activities (tool/content/publish.py) and
+# uploads them to the Supabase project (tool/content/upload.py): files to the
+# private bucket content-media, then public.import_content_bundle. The imported
+# version is "in review" in the backend; approval and publication stay in the
+# dashboard (W10). Manual only, from main only. [Unverified: no Supabase project
+# exists yet (D7), so this workflow has never run.]
+#
+# Repository secrets (Settings > Secrets and variables > Actions), set by the owner:
+#   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+# Without them the job stops with a message; a dry run does not need them.
+name: Content upload
+on:
+  workflow_dispatch:
+    inputs:
+      activities:
+        description: "Activity IDs, separated by spaces (e.g. ACT-ODD_OBJECT-0002)"
+        required: true
+        type: string
+      dry_run:
+        description: "Dry run: build and check, send nothing"
+        required: true
+        default: true
+        type: boolean
+concurrency:
+  group: content-upload
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch and secrets
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [[ "$DRY_RUN" == "true" ]]; then echo "Dry run: no secrets needed."; exit 0; fi
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Content is uploaded from main only."; exit 1
+          fi
+          missing=""
+          for name in SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY; do
+            [[ -n "${!name}" ]] || missing="$missing $name"
+          done
+          if [[ -n "$missing" ]]; then
+            echo "::error::Repository secret(s) not set:$missing. Nothing was uploaded. See tool/content/README.md, Upload."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build bundles
+        env:
+          ACTIVITIES: ${{ inputs.activities }}
+        run: |
+          read -r -a ids <<< "$ACTIVITIES"
+          [[ ${#ids[@]} -gt 0 ]] || { echo "::error::No activity ID given."; exit 1; }
+          for id in "${ids[@]}"; do
+            [[ "$id" =~ ^ACT-[A-Z0-9_]+-[0-9]{4}$ ]] || { echo "::error::Not an activity ID."; exit 1; }
+            python tool/content/publish.py "$id" --out build/content-bundles
+          done
+
+      - name: Check bundles (nothing is sent)
+        run: python tool/content/upload.py --all --out build/content-bundles --dry-run
+
+      - name: Upload and import
+        if: ${{ !inputs.dry_run }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python tool/content/upload.py --all --out build/content-bundles
