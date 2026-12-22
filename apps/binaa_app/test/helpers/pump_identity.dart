@@ -26,8 +26,15 @@ import 'pump_app.dart';
 /// Child data "on the device" in memory: [events] are result events by
 /// child; [unsent] of them are not sent yet.
 class MemoryDeviceChildData implements DeviceChildData {
-  MemoryDeviceChildData({Map<String, int>? events, this.unsent = 0})
-    : events = events ?? {};
+  MemoryDeviceChildData({
+    Map<String, int>? events,
+    this.unsent = 0,
+    this.onSend,
+  }) : events = events ?? {};
+
+  /// What "send now" does; null = this build cannot send.
+  Future<SendUnsentResult> Function()? onSend;
+  int sends = 0;
 
   final Map<String, int> events;
   int unsent;
@@ -35,6 +42,16 @@ class MemoryDeviceChildData implements DeviceChildData {
 
   @override
   Future<int> unsentCount() async => unsent;
+
+  @override
+  Future<SendUnsentResult> sendUnsent() async {
+    sends++;
+    final result =
+        await (onSend?.call() ??
+            Future.value(const SendUnsentResult.notPossible()));
+    if (result.possible) unsent = result.waiting;
+    return result;
+  }
 
   @override
   Future<void> purge() async {

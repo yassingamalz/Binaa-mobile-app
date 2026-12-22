@@ -279,27 +279,132 @@ Future<void> signOutWithPurge(
   WidgetRef ref,
   VoidCallback onSignedOut,
 ) async {
-  final l10n = AppLocalizations.of(context);
   final data = ref.read(deviceChildDataProvider);
+  final container = ProviderScope.containerOf(context, listen: false);
   final unsent = await data.unsentCount();
   if (!context.mounted) return;
   final confirmed = await showDialog<bool>(
     context: context,
-    builder: (context) => AlertDialog(
+    builder: (context) => _SignOutDialog(data: data, unsent: unsent),
+  );
+  if (confirmed != true) return;
+  await container.read(signOutPurgeProvider)();
+  await container.read(sessionProvider.notifier).signOut();
+  forgetChildDataInMemory(container);
+  onSignedOut();
+}
+
+/// "Sign out?" with, while results wait on this device, the warning and
+/// "send now" (BK-044, FR-ID-10). Signing out and cancelling stay possible
+/// at any time; the warning stays until every result is sent.
+class _SignOutDialog extends StatefulWidget {
+  const _SignOutDialog({required this.data, required this.unsent});
+
+  final DeviceChildData data;
+
+  /// Results not yet sent when the dialog opened.
+  final int unsent;
+
+  @override
+  State<_SignOutDialog> createState() => _SignOutDialogState();
+}
+
+class _SignOutDialogState extends State<_SignOutDialog> {
+  late int _unsent = widget.unsent;
+  bool _sending = false;
+  SendUnsentResult? _result;
+
+  Future<void> _send() async {
+    setState(() {
+      _sending = true;
+      _result = null;
+    });
+    SendUnsentResult result;
+    try {
+      result = await widget.data.sendUnsent();
+    } on Object {
+      // Not known to be sent: the results still count as waiting.
+      result = SendUnsentResult(waiting: _unsent);
+    }
+    if (!mounted) return;
+    setState(() {
+      _sending = false;
+      _result = result;
+      if (result.possible) _unsent = result.waiting;
+    });
+  }
+
+  /// What the last try did, in calm words.
+  String? _outcome(AppLocalizations l10n) {
+    final result = _result;
+    if (result == null) return null;
+    if (!result.possible) return l10n.signOutSendNotPossible;
+    if (result.waiting > 0) return l10n.signOutSendWaiting(result.waiting);
+    if (result.rejected > 0) return l10n.syncStatusRejected(result.rejected);
+    return l10n.syncStatusAllSent;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = BinaaTokens.of(context);
+    final outcome = _outcome(l10n);
+    return AlertDialog(
       key: const Key('signOutDialog'),
+      scrollable: true,
       title: Text(l10n.signOutTitle),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(l10n.signOutBody),
-          if (unsent > 0) ...[
+          if (_unsent > 0) ...[
             const SizedBox(height: BinaaSpacing.sm),
             Text(
-              l10n.signOutUnsentWarning(unsent),
+              l10n.signOutUnsentWarning(_unsent),
               key: const Key('signOutUnsentWarning'),
-              style: TextStyle(color: BinaaTokens.of(context).error),
+              style: TextStyle(color: tokens.error),
             ),
+          ],
+          if (_sending) ...[
+            const SizedBox(height: BinaaSpacing.md),
+            Semantics(
+              liveRegion: true,
+              child: Row(
+                key: const Key('signOutSending'),
+                children: [
+                  const SizedBox.square(
+                    dimension: BinaaSpacing.lg,
+                    child: CircularProgressIndicator(),
+                  ),
+                  const SizedBox(width: BinaaSpacing.sm),
+                  Expanded(child: Text(l10n.syncStatusSending)),
+                ],
+              ),
+            ),
+          ] else ...[
+            if (outcome != null) ...[
+              const SizedBox(height: BinaaSpacing.sm),
+              Semantics(
+                liveRegion: true,
+                child: Text(outcome, key: const Key('signOutSendOutcome')),
+              ),
+            ],
+            if (_unsent > 0 && (_result?.possible ?? true)) ...[
+              const SizedBox(height: BinaaSpacing.sm),
+              TextButton.icon(
+                key: const Key('signOutSendNow'),
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(
+                    BinaaSizes.minTouchTarget,
+                    BinaaSizes.minTouchTarget,
+                  ),
+                ),
+                onPressed: _send,
+                icon: const Icon(Icons.cloud_upload_rounded),
+                label: Text(l10n.syncNowAction),
+              ),
+            ],
           ],
         ],
       ),
@@ -315,12 +420,8 @@ Future<void> signOutWithPurge(
           child: Text(l10n.signOutAction),
         ),
       ],
-    ),
-  );
-  if (confirmed != true) return;
-  await ref.read(signOutPurgeProvider)();
-  await ref.read(sessionProvider.notifier).signOut();
-  onSignedOut();
+    );
+  }
 }
 
 /// One child's consent in A06: status, version, give or withdraw

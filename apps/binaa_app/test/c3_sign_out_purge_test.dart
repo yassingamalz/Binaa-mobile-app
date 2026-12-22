@@ -1,3 +1,4 @@
+import 'package:binaa_app/src/features/parent/parent_repository.dart';
 import 'package:binaa_app/src/features/settings/device_data.dart';
 import 'package:binaa_data/binaa_data.dart';
 import 'package:binaa_data/testing.dart';
@@ -28,7 +29,13 @@ void main() {
     await cache.write('progress:$child', '{"stars": 40}');
     expect(await store.load(child), isNotNull);
 
-    final data = SyncDeviceChildData(sync, outbox, cache);
+    final data = SyncDeviceChildData(
+      sync: sync,
+      outbox: outbox,
+      cache: cache,
+      plans: PlanSync(store: store),
+      parentCache: MemoryParentCacheStore(),
+    );
     await data.purge();
 
     expect(await store.load(child), isNull);

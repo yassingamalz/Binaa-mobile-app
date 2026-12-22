@@ -619,6 +619,12 @@ abstract class AppLocalizations {
   /// **'الأخصائي'**
   String get pickerSpecialist;
 
+  /// BK-040: picker card of the admin role for a person with several roles (FR-ID-04); opens 'use the web dashboard'. Keep it short: it is a card title.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإدارة'**
+  String get pickerAdmin;
+
   /// BK-103 welcome: short label of the language button, the language it switches to (Arabic UI shows EN, English UI shows ع).
   ///
   /// In ar, this message translates to:
@@ -2328,6 +2334,12 @@ abstract class AppLocalizations {
   /// **'حساب المدير يعمل من لوحة التحكم على الويب. هذا التطبيق للأهل والأخصائيين.'**
   String get adminOnlyBody;
 
+  /// BK-040 A04: body of the 'use the web dashboard' page opened from the Admin card by a person who also has other roles (FR-ID-04).
+  ///
+  /// In ar, this message translates to:
+  /// **'أعمال الإدارة تتم من لوحة التحكم على الويب، وليس من هذا التطبيق. ارجع لتختار دورًا آخر من أدوارك.'**
+  String get adminAreaBody;
+
   /// BK-040/BK-044: sign-out button.
   ///
   /// In ar, this message translates to:
@@ -2735,6 +2747,18 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'هناك نتائج لم تُرسل بعد ({count}). إذا خرجت الآن فستُحذف من هذا الجهاز.'**
   String signOutUnsentWarning(int count);
+
+  /// BK-044 A06: outcome of 'send now' in the sign-out dialog when some results could not be sent (calm). count: results still on the device.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{بقيت نتيجة واحدة لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.} =2{بقيت نتيجتان لم تُرسلا. حاول مرة أخرى عند توفر الإنترنت.} few{بقيت {count} نتائج لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.} other{بقيت {count} نتيجة لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.}}'**
+  String signOutSendWaiting(int count);
+
+  /// BK-044 A06: outcome of 'send now' in the sign-out dialog when this build has no connection to the center.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن الإرسال الآن: هذه النسخة من التطبيق غير متصلة بالمركز.'**
+  String get signOutSendNotPossible;
 
   /// BK-043 S01: replace a locked PIN (after the account password, D42).
   ///
