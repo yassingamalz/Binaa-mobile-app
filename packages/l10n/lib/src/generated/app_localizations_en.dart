@@ -5030,7 +5030,313 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parentCommunicationTileHint =>
-      'Soon: messages, appointments and news';
+      'News, messages, appointments and documents';
+
+  @override
+  String commHomeAbout(String name) {
+    return 'About $name';
+  }
+
+  @override
+  String get commAnnouncements => 'News from the center';
+
+  @override
+  String get commMessages => 'Messages';
+
+  @override
+  String get commAppointments => 'Appointments';
+
+  @override
+  String get commDocuments => 'Documents and forms';
+
+  @override
+  String commUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new',
+      one: 'One new',
+      zero: 'Nothing new',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count wait for your answer',
+      one: 'One waits for your answer',
+      zero: 'Nothing waits for your answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commNew => 'New';
+
+  @override
+  String get commRefresh => 'Refresh';
+
+  @override
+  String get commNoChild =>
+      'When the center links your child to your account, you will find everything here.';
+
+  @override
+  String get commAnnouncementsEmpty => 'There is no news right now.';
+
+  @override
+  String get commNotUrgent =>
+      'This page is not for emergencies. Answers come during the working hours of the center. In an emergency, call the emergency services or go to the nearest hospital.';
+
+  @override
+  String commReaders(String names) {
+    return 'Your messages are read by: $names';
+  }
+
+  @override
+  String get commReadersGuardian =>
+      'The other guardian linked to this child reads them too.';
+
+  @override
+  String get commReadersAdmin =>
+      'The management of the center can read them only when needed, and the reason is recorded.';
+
+  @override
+  String get commMessageLabel => 'Write your message';
+
+  @override
+  String get commSend => 'Send';
+
+  @override
+  String get commSent => 'Sent.';
+
+  @override
+  String get commMessagesEmpty => 'No messages yet.';
+
+  @override
+  String get commConversation => 'Conversation (newest first)';
+
+  @override
+  String get commYou => 'You';
+
+  @override
+  String get commOtherGuardian => 'The other guardian';
+
+  @override
+  String get commNoSpecialist =>
+      'The center has not chosen a specialist for your child yet, so messages cannot be sent now.';
+
+  @override
+  String get commBlockedConsent =>
+      'Sending is not possible because consent is not recorded or was withdrawn. You can still read what is here.';
+
+  @override
+  String get commBlockedInactive =>
+      'Your child is not active at the center, so sending is not possible. You can still read what is here.';
+
+  @override
+  String get commOfflineCached =>
+      'No connection. This is the last copy kept on this device.';
+
+  @override
+  String get commErrorOffline =>
+      'No internet connection. Nothing was sent. Try again when you are connected.';
+
+  @override
+  String get commErrorOpenOffline =>
+      'No internet connection. Opening the file needs a connection.';
+
+  @override
+  String get commErrorChanged =>
+      'The center changed this before your answer. Look at the new version, then answer.';
+
+  @override
+  String get commErrorSend => 'It was not sent. Please try again in a moment.';
+
+  @override
+  String get commUpcoming => 'Coming appointments';
+
+  @override
+  String get commPast => 'Past and cancelled appointments';
+
+  @override
+  String get commUpcomingEmpty => 'No coming appointments.';
+
+  @override
+  String get commStatusProposed => 'Waits for your answer';
+
+  @override
+  String get commStatusConfirmed => 'Confirmed';
+
+  @override
+  String get commStatusChange => 'You asked for another time';
+
+  @override
+  String get commStatusCancelled => 'Cancelled';
+
+  @override
+  String get commStatusPast => 'Past';
+
+  @override
+  String commMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commPlaceCenter => 'At the center';
+
+  @override
+  String get commPlacePhone => 'Phone call';
+
+  @override
+  String get commPlaceVideo => 'Video call';
+
+  @override
+  String get commPurposeSession => 'Session';
+
+  @override
+  String get commPurposeFollowUp => 'Follow-up';
+
+  @override
+  String get commPurposeAssessment => 'Assessment visit';
+
+  @override
+  String get commPurposeParentMeeting => 'Meeting with the parent';
+
+  @override
+  String get commPurposeOther => 'Other appointment';
+
+  @override
+  String get commConfirm => 'Confirm';
+
+  @override
+  String get commAskChange => 'Ask for another time';
+
+  @override
+  String get commChangeWhy => 'What suits you better?';
+
+  @override
+  String get commReasonOtherDay => 'Another day';
+
+  @override
+  String get commReasonOtherTime => 'Another hour on the same day';
+
+  @override
+  String get commReasonOtherPlace => 'Another place, or a call';
+
+  @override
+  String get commReasonNotNeeded => 'I do not need this appointment';
+
+  @override
+  String get commNoteOptional => 'Short note (optional)';
+
+  @override
+  String get commSendRequest => 'Send request';
+
+  @override
+  String get commCancel => 'Back';
+
+  @override
+  String get commDocumentsTitle => 'Documents';
+
+  @override
+  String get commDocumentsEmpty =>
+      'The center has not shared any documents yet.';
+
+  @override
+  String get commOpenFile => 'Open the file';
+
+  @override
+  String get commFilePdf => 'PDF file';
+
+  @override
+  String get commFileImage => 'Picture';
+
+  @override
+  String commSizeKb(String size) {
+    return '$size KB';
+  }
+
+  @override
+  String commSizeMb(String size) {
+    return '$size MB';
+  }
+
+  @override
+  String get commFileDemo => 'This is an example, there is no file to open.';
+
+  @override
+  String get commFileError =>
+      'The file did not open. Please try again in a moment.';
+
+  @override
+  String get commFormsTitle => 'Forms';
+
+  @override
+  String get commFormsEmpty => 'There are no forms to fill in.';
+
+  @override
+  String get commFormOpen => 'Waiting for you to fill it in';
+
+  @override
+  String commFormSent(String date) {
+    return 'Sent on $date';
+  }
+
+  @override
+  String get commFormOnce =>
+      'You can send this form once. Check your answers before you send it.';
+
+  @override
+  String get commFormOptional => 'Optional';
+
+  @override
+  String get commFormMissing => 'Please answer the required questions first.';
+
+  @override
+  String get commFormQuestionMissing => 'This question needs an answer.';
+
+  @override
+  String get commFormNoAnswer => 'No answer';
+
+  @override
+  String get commAnswerLabel => 'Your answer';
+
+  @override
+  String get commFormReaders =>
+      'Your child\'s specialist reads your answers. The management of the center can read them after recording a reason.';
+
+  @override
+  String get commYes => 'Yes';
+
+  @override
+  String get commNo => 'No';
+
+  @override
+  String get commNotifAnnouncement =>
+      'The center published a new announcement.';
+
+  @override
+  String get commNotifMessage => 'There is a new message from the center.';
+
+  @override
+  String get commNotifAppointment =>
+      'There is news about an appointment at the center.';
+
+  @override
+  String get commNotifDocument => 'The center shared a new document or form.';
+
+  @override
+  String get commNotifPref =>
+      'News, messages, appointments and documents of the center';
 
   @override
   String get dashInviteOpenApp => 'Open the invitation in the Binaa app';

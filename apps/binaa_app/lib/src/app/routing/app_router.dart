@@ -42,6 +42,12 @@ import '../../features/child/progress_screen.dart';
 import '../../features/child/rewards_screens.dart';
 import '../../features/child/sticker_garden_screen.dart';
 import '../../features/child/today_activities_screen.dart';
+import '../../features/communication/comm_announcements_screen.dart';
+import '../../features/communication/comm_appointments_screen.dart';
+import '../../features/communication/comm_documents_screen.dart';
+import '../../features/communication/comm_form_screen.dart';
+import '../../features/communication/comm_home_screen.dart';
+import '../../features/communication/comm_messages_screen.dart';
 import '../../features/notifications/notification_models.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/parent/parent_activities_screen.dart';
@@ -123,9 +129,16 @@ enum AppRoute {
   /// A08 – Guardian notifications and their settings (BK-087).
   parentNotifications('A08', '/parent/notifications'),
 
-  /// P06 – Communication with the center (BK-030): coming-soon page until
-  /// the module is built (user, 2026-12-22).
+  /// P06 – Communication with the center (BK-030, D81): hub with four
+  /// tiles, and its pages.
   parentCommunication('P06', '/parent/communication'),
+  commAnnouncements('P06-NEWS', '/parent/communication/news'),
+  commMessages('P06-MESSAGES', '/parent/communication/messages'),
+  commAppointments('P06-APPOINTMENTS', '/parent/communication/appointments'),
+  commDocuments('P06-DOCUMENTS', '/parent/communication/documents'),
+
+  /// One form. Path parameter `formId`.
+  commForm('P06-FORM', '/parent/communication/forms/:formId'),
 
   /// P05 – Comfort settings of the selected child (BK-066, FR-PA-06).
   parentChildComfort('P05', '/parent/child-settings'),
@@ -736,6 +749,10 @@ GoRouter createAppRouter({
               NotificationKind.planChanged => AppRoute.parentActivities.id,
               NotificationKind.progressShared => AppRoute.parentProgress.id,
               NotificationKind.noteShared => AppRoute.parentNotes.id,
+              NotificationKind.announcement => AppRoute.commAnnouncements.id,
+              NotificationKind.message => AppRoute.commMessages.id,
+              NotificationKind.appointment => AppRoute.commAppointments.id,
+              NotificationKind.document => AppRoute.commDocuments.id,
             }),
           ),
         ),
@@ -765,11 +782,63 @@ GoRouter createAppRouter({
         path: AppRoute.parentCommunication.path,
         pageBuilder: (context, state) => NoTransitionPage<void>(
           key: state.pageKey,
-          child: PortraitComingSoonScreen(
+          child: CommHomeScreen(
             onBack: () => context.goNamed(AppRoute.parentHome.id),
+            onOpenAnnouncements: () =>
+                context.goNamed(AppRoute.commAnnouncements.id),
+            onOpenMessages: () => context.goNamed(AppRoute.commMessages.id),
+            onOpenAppointments: () =>
+                context.goNamed(AppRoute.commAppointments.id),
+            onOpenDocuments: () => context.goNamed(AppRoute.commDocuments.id),
           ),
         ),
       ),
+      for (final (route, page)
+          in <(AppRoute, Widget Function(BuildContext, GoRouterState))>[
+            (
+              AppRoute.commAnnouncements,
+              (context, _) => CommAnnouncementsScreen(
+                onBack: () => context.goNamed(AppRoute.parentCommunication.id),
+              ),
+            ),
+            (
+              AppRoute.commMessages,
+              (context, _) => CommMessagesScreen(
+                onBack: () => context.goNamed(AppRoute.parentCommunication.id),
+              ),
+            ),
+            (
+              AppRoute.commAppointments,
+              (context, _) => CommAppointmentsScreen(
+                onBack: () => context.goNamed(AppRoute.parentCommunication.id),
+              ),
+            ),
+            (
+              AppRoute.commDocuments,
+              (context, _) => CommDocumentsScreen(
+                onBack: () => context.goNamed(AppRoute.parentCommunication.id),
+                onOpenForm: (id) => context.goNamed(
+                  AppRoute.commForm.id,
+                  pathParameters: {'formId': id},
+                ),
+              ),
+            ),
+            (
+              AppRoute.commForm,
+              (context, state) => CommFormScreen(
+                formId: state.pathParameters['formId']!,
+                onBack: () => context.goNamed(AppRoute.commDocuments.id),
+              ),
+            ),
+          ])
+        GoRoute(
+          name: route.id,
+          path: route.path,
+          pageBuilder: (context, state) => NoTransitionPage<void>(
+            key: state.pageKey,
+            child: page(context, state),
+          ),
+        ),
       GoRoute(
         name: AppRoute.parentChildComfort.id,
         path: AppRoute.parentChildComfort.path,

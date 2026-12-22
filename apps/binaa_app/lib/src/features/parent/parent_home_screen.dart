@@ -55,8 +55,7 @@ class ParentHomeScreen extends ConsumerWidget {
   final VoidCallback? onOpenIdeas;
   final VoidCallback onOpenSettings;
 
-  /// P06 communication with the center (BK-030), coming soon; no tile when
-  /// null.
+  /// P06 communication with the center (BK-030); no tile when null.
   final VoidCallback? onOpenCommunication;
 
   /// A08 notifications (BK-087); no tile when null.

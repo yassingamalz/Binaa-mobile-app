@@ -6587,11 +6587,387 @@
   },
   "parentCommunicationTile": "التواصل مع المركز",
   "@parentCommunicationTile": {
-    "description": "BK-030 parent home P01: tile of the communication module (coming soon)."
+    "description": "BK-030 parent home P01: tile that opens the communication module P06."
   },
-  "parentCommunicationTileHint": "قريبًا: رسائل ومواعيد وإعلانات",
+  "parentCommunicationTileHint": "الإعلانات والرسائل والمواعيد والمستندات",
   "@parentCommunicationTileHint": {
-    "description": "BK-030 parent home P01: hint of the communication tile while the module is not built."
+    "description": "BK-030 parent home P01: hint of the communication tile."
+  },
+  "commHomeAbout": "ما يخص {name}",
+  "@commHomeAbout": {
+    "description": "BK-030 communication P06, parents: subtitle of the hub, name of the child",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commAnnouncements": "إعلانات المركز",
+  "@commAnnouncements": {
+    "description": "BK-030 communication P06, parents: tile and page title of the announcements"
+  },
+  "commMessages": "الرسائل",
+  "@commMessages": {
+    "description": "BK-030 communication P06, parents: tile and page title of the conversation"
+  },
+  "commAppointments": "المواعيد",
+  "@commAppointments": {
+    "description": "BK-030 communication P06, parents: tile and page title"
+  },
+  "commDocuments": "المستندات والنماذج",
+  "@commDocuments": {
+    "description": "BK-030 communication P06, parents: tile and page title"
+  },
+  "commUnread": "{count, plural, =0{لا جديد} =1{واحد جديد} =2{اثنان جديدان} few{{count} جديدة} many{{count} جديدًا} other{{count} جديد}}",
+  "@commUnread": {
+    "description": "BK-030 communication P06, parents: unread count of a tile",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commWaiting": "{count, plural, =0{لا شيء ينتظر ردك} =1{موعد واحد ينتظر ردك} =2{موعدان ينتظران ردك} few{{count} مواعيد تنتظر ردك} many{{count} موعدًا ينتظر ردك} other{{count} موعد ينتظر ردك}}",
+  "@commWaiting": {
+    "description": "BK-030 communication P06, parents: appointments the parent has not answered",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commNew": "جديد",
+  "@commNew": {
+    "description": "BK-030 communication P06, parents: mark of an unread item"
+  },
+  "commRefresh": "تحديث",
+  "@commRefresh": {
+    "description": "BK-030 communication P06, parents: button that reads everything again"
+  },
+  "commNoChild": "عندما يربط المركز طفلك بحسابك، ستجد كل شيء هنا.",
+  "@commNoChild": {
+    "description": "BK-030 communication P06, parents: no linked child"
+  },
+  "commAnnouncementsEmpty": "لا توجد إعلانات الآن.",
+  "@commAnnouncementsEmpty": {
+    "description": "BK-030 communication P06, parents: empty list"
+  },
+  "commNotUrgent": "هذه الصفحة ليست للطوارئ. الردود تصل في ساعات عمل المركز. في الحالات الطارئة اتصل بالطوارئ أو اذهب إلى أقرب مستشفى.",
+  "@commNotUrgent": {
+    "description": "BK-030 communication P06, parents: plain note on top of the messages"
+  },
+  "commReaders": "يقرأ رسائلك: {names}",
+  "@commReaders": {
+    "description": "BK-030 communication P06, parents: who reads: names of the assigned specialists",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "commReadersGuardian": "يقرؤها أيضًا ولي الأمر الآخر المرتبط بالطفل.",
+  "@commReadersGuardian": {
+    "description": "BK-030 communication P06, parents: who reads: another guardian exists"
+  },
+  "commReadersAdmin": "يمكن لإدارة المركز قراءتها عند الحاجة فقط، مع تسجيل السبب.",
+  "@commReadersAdmin": {
+    "description": "BK-030 communication P06, parents: who reads: admin rule D41"
+  },
+  "commMessageLabel": "اكتب رسالتك",
+  "@commMessageLabel": {
+    "description": "BK-030 communication P06, parents: label of the message field"
+  },
+  "commSend": "إرسال",
+  "@commSend": {
+    "description": "BK-030 communication P06, parents: send button"
+  },
+  "commSent": "تم الإرسال.",
+  "@commSent": {
+    "description": "BK-030 communication P06, parents: a message, an answer or a form was sent"
+  },
+  "commMessagesEmpty": "لا توجد رسائل بعد.",
+  "@commMessagesEmpty": {
+    "description": "BK-030 communication P06, parents: empty conversation"
+  },
+  "commConversation": "المحادثة (الأحدث أولًا)",
+  "@commConversation": {
+    "description": "BK-030 communication P06, parents: heading above the messages"
+  },
+  "commYou": "أنت",
+  "@commYou": {
+    "description": "BK-030 communication P06, parents: sender: the signed-in person"
+  },
+  "commOtherGuardian": "ولي الأمر الآخر",
+  "@commOtherGuardian": {
+    "description": "BK-030 communication P06, parents: sender: another guardian of the child"
+  },
+  "commNoSpecialist": "لم يحدد المركز أخصائيًا لطفلك بعد، لذلك لا يمكن إرسال رسائل الآن.",
+  "@commNoSpecialist": {
+    "description": "BK-030 communication P06, parents: no assigned specialist"
+  },
+  "commBlockedConsent": "لا يمكن الإرسال لأن الموافقة غير مسجلة أو تم سحبها. يمكنك قراءة ما سبق.",
+  "@commBlockedConsent": {
+    "description": "BK-030 communication P06, parents: consent missing or withdrawn"
+  },
+  "commBlockedInactive": "ملف طفلك غير نشط في المركز، لذلك لا يمكن الإرسال. يمكنك قراءة ما سبق.",
+  "@commBlockedInactive": {
+    "description": "BK-030 communication P06, parents: child not active"
+  },
+  "commOfflineCached": "لا يوجد اتصال. هذه آخر نسخة محفوظة على هذا الجهاز.",
+  "@commOfflineCached": {
+    "description": "BK-030 communication P06, parents: content from the encrypted copy"
+  },
+  "commErrorOffline": "لا يوجد اتصال بالإنترنت. لم يتم الإرسال. حاول مرة أخرى عند عودة الاتصال.",
+  "@commErrorOffline": {
+    "description": "BK-030 communication P06, parents: sending without a connection"
+  },
+  "commErrorOpenOffline": "لا يوجد اتصال بالإنترنت. فتح الملف يحتاج إلى اتصال.",
+  "@commErrorOpenOffline": {
+    "description": "BK-030 communication P06, parents: opening a file without a connection"
+  },
+  "commErrorChanged": "تغير هذا في المركز قبل ردك. راجع الجديد ثم أجب.",
+  "@commErrorChanged": {
+    "description": "BK-030 communication P06, parents: answer to an old version"
+  },
+  "commErrorSend": "لم يتم الإرسال. حاول مرة أخرى بعد قليل.",
+  "@commErrorSend": {
+    "description": "BK-030 communication P06, parents: sending failed"
+  },
+  "commUpcoming": "المواعيد القادمة",
+  "@commUpcoming": {
+    "description": "BK-030 communication P06, parents: heading"
+  },
+  "commPast": "المواعيد السابقة والملغاة",
+  "@commPast": {
+    "description": "BK-030 communication P06, parents: heading"
+  },
+  "commUpcomingEmpty": "لا توجد مواعيد قادمة.",
+  "@commUpcomingEmpty": {
+    "description": "BK-030 communication P06, parents: empty list"
+  },
+  "commStatusProposed": "ينتظر ردك",
+  "@commStatusProposed": {
+    "description": "BK-030 communication P06, parents: appointment status"
+  },
+  "commStatusConfirmed": "مؤكد",
+  "@commStatusConfirmed": {
+    "description": "BK-030 communication P06, parents: appointment status"
+  },
+  "commStatusChange": "طلبت موعدًا آخر",
+  "@commStatusChange": {
+    "description": "BK-030 communication P06, parents: appointment status"
+  },
+  "commStatusCancelled": "ملغى",
+  "@commStatusCancelled": {
+    "description": "BK-030 communication P06, parents: appointment status"
+  },
+  "commStatusPast": "انتهى",
+  "@commStatusPast": {
+    "description": "BK-030 communication P06, parents: appointment status"
+  },
+  "commMinutes": "{count, plural, few{{count} دقائق} other{{count} دقيقة}}",
+  "@commMinutes": {
+    "description": "BK-030 communication: length of an appointment",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commPlaceCenter": "في المركز",
+  "@commPlaceCenter": {
+    "description": "BK-030 communication: place of an appointment"
+  },
+  "commPlacePhone": "مكالمة هاتفية",
+  "@commPlacePhone": {
+    "description": "BK-030 communication: place of an appointment"
+  },
+  "commPlaceVideo": "مكالمة فيديو",
+  "@commPlaceVideo": {
+    "description": "BK-030 communication: place of an appointment"
+  },
+  "commPurposeSession": "جلسة",
+  "@commPurposeSession": {
+    "description": "BK-030 communication: purpose of an appointment"
+  },
+  "commPurposeFollowUp": "متابعة",
+  "@commPurposeFollowUp": {
+    "description": "BK-030 communication: purpose of an appointment"
+  },
+  "commPurposeAssessment": "تقييم",
+  "@commPurposeAssessment": {
+    "description": "BK-030 communication: purpose of an appointment"
+  },
+  "commPurposeParentMeeting": "لقاء مع ولي الأمر",
+  "@commPurposeParentMeeting": {
+    "description": "BK-030 communication: purpose of an appointment"
+  },
+  "commPurposeOther": "موعد آخر",
+  "@commPurposeOther": {
+    "description": "BK-030 communication: purpose of an appointment"
+  },
+  "commConfirm": "تأكيد الموعد",
+  "@commConfirm": {
+    "description": "BK-030 communication P06, parents: button: confirm the appointment"
+  },
+  "commAskChange": "طلب موعد آخر",
+  "@commAskChange": {
+    "description": "BK-030 communication P06, parents: button: ask for another time"
+  },
+  "commChangeWhy": "ما الذي يناسبك أكثر؟",
+  "@commChangeWhy": {
+    "description": "BK-030 communication P06, parents: question above the fixed reasons"
+  },
+  "commReasonOtherDay": "يوم آخر",
+  "@commReasonOtherDay": {
+    "description": "BK-030 communication: reason for asking for another time"
+  },
+  "commReasonOtherTime": "ساعة أخرى في اليوم نفسه",
+  "@commReasonOtherTime": {
+    "description": "BK-030 communication: reason"
+  },
+  "commReasonOtherPlace": "مكان آخر أو مكالمة",
+  "@commReasonOtherPlace": {
+    "description": "BK-030 communication: reason"
+  },
+  "commReasonNotNeeded": "لا أحتاج إلى هذا الموعد",
+  "@commReasonNotNeeded": {
+    "description": "BK-030 communication: reason"
+  },
+  "commNoteOptional": "ملاحظة قصيرة (اختياري)",
+  "@commNoteOptional": {
+    "description": "BK-030 communication P06, parents: label of the optional note"
+  },
+  "commSendRequest": "إرسال الطلب",
+  "@commSendRequest": {
+    "description": "BK-030 communication P06, parents: button: send the request for another time"
+  },
+  "commCancel": "رجوع",
+  "@commCancel": {
+    "description": "BK-030 communication P06, parents: button: close the request form"
+  },
+  "commDocumentsTitle": "المستندات",
+  "@commDocumentsTitle": {
+    "description": "BK-030 communication P06, parents: heading"
+  },
+  "commDocumentsEmpty": "لم يشارك المركز أي مستندات بعد.",
+  "@commDocumentsEmpty": {
+    "description": "BK-030 communication P06, parents: empty list"
+  },
+  "commOpenFile": "فتح الملف",
+  "@commOpenFile": {
+    "description": "BK-030 communication P06, parents: button"
+  },
+  "commFilePdf": "ملف PDF",
+  "@commFilePdf": {
+    "description": "BK-030 communication: file type"
+  },
+  "commFileImage": "صورة",
+  "@commFileImage": {
+    "description": "BK-030 communication: file type"
+  },
+  "commSizeKb": "{size} كيلوبايت",
+  "@commSizeKb": {
+    "description": "BK-030 communication: file size",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "commSizeMb": "{size} ميجابايت",
+  "@commSizeMb": {
+    "description": "BK-030 communication: file size",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "commFileDemo": "هذا مثال تجريبي، ولا يوجد ملف لفتحه.",
+  "@commFileDemo": {
+    "description": "BK-030 communication P06, parents: demo build"
+  },
+  "commFileError": "لم يفتح الملف. حاول مرة أخرى بعد قليل.",
+  "@commFileError": {
+    "description": "BK-030 communication P06, parents: opening failed"
+  },
+  "commFormsTitle": "النماذج",
+  "@commFormsTitle": {
+    "description": "BK-030 communication P06, parents: heading"
+  },
+  "commFormsEmpty": "لا توجد نماذج لملئها.",
+  "@commFormsEmpty": {
+    "description": "BK-030 communication P06, parents: empty list"
+  },
+  "commFormOpen": "ينتظر أن تملأه",
+  "@commFormOpen": {
+    "description": "BK-030 communication P06, parents: form status"
+  },
+  "commFormSent": "تم إرساله في {date}",
+  "@commFormSent": {
+    "description": "BK-030 communication P06, parents: form status",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "commFormOnce": "يمكنك إرسال هذا النموذج مرة واحدة. راجع إجاباتك قبل الإرسال.",
+  "@commFormOnce": {
+    "description": "BK-030 communication P06, parents: note above the send button"
+  },
+  "commFormOptional": "اختياري",
+  "@commFormOptional": {
+    "description": "BK-030 communication P06, parents: mark of a question that may stay empty"
+  },
+  "commFormMissing": "أجب عن الأسئلة المطلوبة أولًا.",
+  "@commFormMissing": {
+    "description": "BK-030 communication P06, parents: required questions are empty"
+  },
+  "commFormQuestionMissing": "هذا السؤال مطلوب.",
+  "@commFormQuestionMissing": {
+    "description": "BK-030 communication P06, parents: under an empty required question"
+  },
+  "commFormNoAnswer": "بدون إجابة",
+  "@commFormNoAnswer": {
+    "description": "BK-030 communication: a question left empty"
+  },
+  "commAnswerLabel": "إجابتك",
+  "@commAnswerLabel": {
+    "description": "BK-030 communication P06, parents: label of a short text answer"
+  },
+  "commFormReaders": "يقرأ إجاباتك أخصائي طفلك، وتقرؤها إدارة المركز بعد تسجيل السبب.",
+  "@commFormReaders": {
+    "description": "BK-030 communication P06, parents: who reads the answers"
+  },
+  "commYes": "نعم",
+  "@commYes": {
+    "description": "BK-030 communication: answer of a yes/no question"
+  },
+  "commNo": "لا",
+  "@commNo": {
+    "description": "BK-030 communication: answer of a yes/no question"
+  },
+  "commNotifAnnouncement": "نشر المركز إعلانًا جديدًا.",
+  "@commNotifAnnouncement": {
+    "description": "BK-030 notification A08: kind only, no content"
+  },
+  "commNotifMessage": "وصلت رسالة جديدة من المركز.",
+  "@commNotifMessage": {
+    "description": "BK-030 notification A08: kind only, no content"
+  },
+  "commNotifAppointment": "يوجد جديد عن موعد في المركز.",
+  "@commNotifAppointment": {
+    "description": "BK-030 notification A08: kind only, no content"
+  },
+  "commNotifDocument": "شارك المركز مستندًا أو نموذجًا جديدًا.",
+  "@commNotifDocument": {
+    "description": "BK-030 notification A08: kind only, no content"
+  },
+  "commNotifPref": "إعلانات المركز ورسائله ومواعيده ومستنداته",
+  "@commNotifPref": {
+    "description": "BK-030 notification settings A08: one switch for the four kinds"
   },
   "dashInviteOpenApp": "فتح الدعوة في تطبيق بناء",
   "@dashInviteOpenApp": {

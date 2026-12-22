@@ -8573,17 +8573,521 @@ abstract class AppLocalizations {
   /// **'الاختلافات التي وُجدت: {found} من {total}'**
   String playDifferencesFound(String found, String total);
 
-  /// BK-030 parent home P01: tile of the communication module (coming soon).
+  /// BK-030 parent home P01: tile that opens the communication module P06.
   ///
   /// In ar, this message translates to:
   /// **'التواصل مع المركز'**
   String get parentCommunicationTile;
 
-  /// BK-030 parent home P01: hint of the communication tile while the module is not built.
+  /// BK-030 parent home P01: hint of the communication tile.
   ///
   /// In ar, this message translates to:
-  /// **'قريبًا: رسائل ومواعيد وإعلانات'**
+  /// **'الإعلانات والرسائل والمواعيد والمستندات'**
   String get parentCommunicationTileHint;
+
+  /// BK-030 communication P06, parents: subtitle of the hub, name of the child
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يخص {name}'**
+  String commHomeAbout(String name);
+
+  /// BK-030 communication P06, parents: tile and page title of the announcements
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلانات المركز'**
+  String get commAnnouncements;
+
+  /// BK-030 communication P06, parents: tile and page title of the conversation
+  ///
+  /// In ar, this message translates to:
+  /// **'الرسائل'**
+  String get commMessages;
+
+  /// BK-030 communication P06, parents: tile and page title
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد'**
+  String get commAppointments;
+
+  /// BK-030 communication P06, parents: tile and page title
+  ///
+  /// In ar, this message translates to:
+  /// **'المستندات والنماذج'**
+  String get commDocuments;
+
+  /// BK-030 communication P06, parents: unread count of a tile
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا جديد} =1{واحد جديد} =2{اثنان جديدان} few{{count} جديدة} many{{count} جديدًا} other{{count} جديد}}'**
+  String commUnread(int count);
+
+  /// BK-030 communication P06, parents: appointments the parent has not answered
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا شيء ينتظر ردك} =1{موعد واحد ينتظر ردك} =2{موعدان ينتظران ردك} few{{count} مواعيد تنتظر ردك} many{{count} موعدًا ينتظر ردك} other{{count} موعد ينتظر ردك}}'**
+  String commWaiting(int count);
+
+  /// BK-030 communication P06, parents: mark of an unread item
+  ///
+  /// In ar, this message translates to:
+  /// **'جديد'**
+  String get commNew;
+
+  /// BK-030 communication P06, parents: button that reads everything again
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث'**
+  String get commRefresh;
+
+  /// BK-030 communication P06, parents: no linked child
+  ///
+  /// In ar, this message translates to:
+  /// **'عندما يربط المركز طفلك بحسابك، ستجد كل شيء هنا.'**
+  String get commNoChild;
+
+  /// BK-030 communication P06, parents: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إعلانات الآن.'**
+  String get commAnnouncementsEmpty;
+
+  /// BK-030 communication P06, parents: plain note on top of the messages
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصفحة ليست للطوارئ. الردود تصل في ساعات عمل المركز. في الحالات الطارئة اتصل بالطوارئ أو اذهب إلى أقرب مستشفى.'**
+  String get commNotUrgent;
+
+  /// BK-030 communication P06, parents: who reads: names of the assigned specialists
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ رسائلك: {names}'**
+  String commReaders(String names);
+
+  /// BK-030 communication P06, parents: who reads: another guardian exists
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرؤها أيضًا ولي الأمر الآخر المرتبط بالطفل.'**
+  String get commReadersGuardian;
+
+  /// BK-030 communication P06, parents: who reads: admin rule D41
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكن لإدارة المركز قراءتها عند الحاجة فقط، مع تسجيل السبب.'**
+  String get commReadersAdmin;
+
+  /// BK-030 communication P06, parents: label of the message field
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رسالتك'**
+  String get commMessageLabel;
+
+  /// BK-030 communication P06, parents: send button
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get commSend;
+
+  /// BK-030 communication P06, parents: a message, an answer or a form was sent
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الإرسال.'**
+  String get commSent;
+
+  /// BK-030 communication P06, parents: empty conversation
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد رسائل بعد.'**
+  String get commMessagesEmpty;
+
+  /// BK-030 communication P06, parents: heading above the messages
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثة (الأحدث أولًا)'**
+  String get commConversation;
+
+  /// BK-030 communication P06, parents: sender: the signed-in person
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت'**
+  String get commYou;
+
+  /// BK-030 communication P06, parents: sender: another guardian of the child
+  ///
+  /// In ar, this message translates to:
+  /// **'ولي الأمر الآخر'**
+  String get commOtherGuardian;
+
+  /// BK-030 communication P06, parents: no assigned specialist
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يحدد المركز أخصائيًا لطفلك بعد، لذلك لا يمكن إرسال رسائل الآن.'**
+  String get commNoSpecialist;
+
+  /// BK-030 communication P06, parents: consent missing or withdrawn
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن الإرسال لأن الموافقة غير مسجلة أو تم سحبها. يمكنك قراءة ما سبق.'**
+  String get commBlockedConsent;
+
+  /// BK-030 communication P06, parents: child not active
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف طفلك غير نشط في المركز، لذلك لا يمكن الإرسال. يمكنك قراءة ما سبق.'**
+  String get commBlockedInactive;
+
+  /// BK-030 communication P06, parents: content from the encrypted copy
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال. هذه آخر نسخة محفوظة على هذا الجهاز.'**
+  String get commOfflineCached;
+
+  /// BK-030 communication P06, parents: sending without a connection
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت. لم يتم الإرسال. حاول مرة أخرى عند عودة الاتصال.'**
+  String get commErrorOffline;
+
+  /// BK-030 communication P06, parents: opening a file without a connection
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت. فتح الملف يحتاج إلى اتصال.'**
+  String get commErrorOpenOffline;
+
+  /// BK-030 communication P06, parents: answer to an old version
+  ///
+  /// In ar, this message translates to:
+  /// **'تغير هذا في المركز قبل ردك. راجع الجديد ثم أجب.'**
+  String get commErrorChanged;
+
+  /// BK-030 communication P06, parents: sending failed
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم الإرسال. حاول مرة أخرى بعد قليل.'**
+  String get commErrorSend;
+
+  /// BK-030 communication P06, parents: heading
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد القادمة'**
+  String get commUpcoming;
+
+  /// BK-030 communication P06, parents: heading
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد السابقة والملغاة'**
+  String get commPast;
+
+  /// BK-030 communication P06, parents: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مواعيد قادمة.'**
+  String get commUpcomingEmpty;
+
+  /// BK-030 communication P06, parents: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر ردك'**
+  String get commStatusProposed;
+
+  /// BK-030 communication P06, parents: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤكد'**
+  String get commStatusConfirmed;
+
+  /// BK-030 communication P06, parents: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبت موعدًا آخر'**
+  String get commStatusChange;
+
+  /// BK-030 communication P06, parents: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغى'**
+  String get commStatusCancelled;
+
+  /// BK-030 communication P06, parents: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى'**
+  String get commStatusPast;
+
+  /// BK-030 communication: length of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, few{{count} دقائق} other{{count} دقيقة}}'**
+  String commMinutes(int count);
+
+  /// BK-030 communication: place of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'في المركز'**
+  String get commPlaceCenter;
+
+  /// BK-030 communication: place of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'مكالمة هاتفية'**
+  String get commPlacePhone;
+
+  /// BK-030 communication: place of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'مكالمة فيديو'**
+  String get commPlaceVideo;
+
+  /// BK-030 communication: purpose of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة'**
+  String get commPurposeSession;
+
+  /// BK-030 communication: purpose of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get commPurposeFollowUp;
+
+  /// BK-030 communication: purpose of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم'**
+  String get commPurposeAssessment;
+
+  /// BK-030 communication: purpose of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'لقاء مع ولي الأمر'**
+  String get commPurposeParentMeeting;
+
+  /// BK-030 communication: purpose of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد آخر'**
+  String get commPurposeOther;
+
+  /// BK-030 communication P06, parents: button: confirm the appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الموعد'**
+  String get commConfirm;
+
+  /// BK-030 communication P06, parents: button: ask for another time
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب موعد آخر'**
+  String get commAskChange;
+
+  /// BK-030 communication P06, parents: question above the fixed reasons
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي يناسبك أكثر؟'**
+  String get commChangeWhy;
+
+  /// BK-030 communication: reason for asking for another time
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم آخر'**
+  String get commReasonOtherDay;
+
+  /// BK-030 communication: reason
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعة أخرى في اليوم نفسه'**
+  String get commReasonOtherTime;
+
+  /// BK-030 communication: reason
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان آخر أو مكالمة'**
+  String get commReasonOtherPlace;
+
+  /// BK-030 communication: reason
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أحتاج إلى هذا الموعد'**
+  String get commReasonNotNeeded;
+
+  /// BK-030 communication P06, parents: label of the optional note
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة قصيرة (اختياري)'**
+  String get commNoteOptional;
+
+  /// BK-030 communication P06, parents: button: send the request for another time
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الطلب'**
+  String get commSendRequest;
+
+  /// BK-030 communication P06, parents: button: close the request form
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get commCancel;
+
+  /// BK-030 communication P06, parents: heading
+  ///
+  /// In ar, this message translates to:
+  /// **'المستندات'**
+  String get commDocumentsTitle;
+
+  /// BK-030 communication P06, parents: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يشارك المركز أي مستندات بعد.'**
+  String get commDocumentsEmpty;
+
+  /// BK-030 communication P06, parents: button
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الملف'**
+  String get commOpenFile;
+
+  /// BK-030 communication: file type
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف PDF'**
+  String get commFilePdf;
+
+  /// BK-030 communication: file type
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة'**
+  String get commFileImage;
+
+  /// BK-030 communication: file size
+  ///
+  /// In ar, this message translates to:
+  /// **'{size} كيلوبايت'**
+  String commSizeKb(String size);
+
+  /// BK-030 communication: file size
+  ///
+  /// In ar, this message translates to:
+  /// **'{size} ميجابايت'**
+  String commSizeMb(String size);
+
+  /// BK-030 communication P06, parents: demo build
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا مثال تجريبي، ولا يوجد ملف لفتحه.'**
+  String get commFileDemo;
+
+  /// BK-030 communication P06, parents: opening failed
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يفتح الملف. حاول مرة أخرى بعد قليل.'**
+  String get commFileError;
+
+  /// BK-030 communication P06, parents: heading
+  ///
+  /// In ar, this message translates to:
+  /// **'النماذج'**
+  String get commFormsTitle;
+
+  /// BK-030 communication P06, parents: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نماذج لملئها.'**
+  String get commFormsEmpty;
+
+  /// BK-030 communication P06, parents: form status
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر أن تملأه'**
+  String get commFormOpen;
+
+  /// BK-030 communication P06, parents: form status
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرساله في {date}'**
+  String commFormSent(String date);
+
+  /// BK-030 communication P06, parents: note above the send button
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك إرسال هذا النموذج مرة واحدة. راجع إجاباتك قبل الإرسال.'**
+  String get commFormOnce;
+
+  /// BK-030 communication P06, parents: mark of a question that may stay empty
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري'**
+  String get commFormOptional;
+
+  /// BK-030 communication P06, parents: required questions are empty
+  ///
+  /// In ar, this message translates to:
+  /// **'أجب عن الأسئلة المطلوبة أولًا.'**
+  String get commFormMissing;
+
+  /// BK-030 communication P06, parents: under an empty required question
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا السؤال مطلوب.'**
+  String get commFormQuestionMissing;
+
+  /// BK-030 communication: a question left empty
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون إجابة'**
+  String get commFormNoAnswer;
+
+  /// BK-030 communication P06, parents: label of a short text answer
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابتك'**
+  String get commAnswerLabel;
+
+  /// BK-030 communication P06, parents: who reads the answers
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ إجاباتك أخصائي طفلك، وتقرؤها إدارة المركز بعد تسجيل السبب.'**
+  String get commFormReaders;
+
+  /// BK-030 communication: answer of a yes/no question
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم'**
+  String get commYes;
+
+  /// BK-030 communication: answer of a yes/no question
+  ///
+  /// In ar, this message translates to:
+  /// **'لا'**
+  String get commNo;
+
+  /// BK-030 notification A08: kind only, no content
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر المركز إعلانًا جديدًا.'**
+  String get commNotifAnnouncement;
+
+  /// BK-030 notification A08: kind only, no content
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت رسالة جديدة من المركز.'**
+  String get commNotifMessage;
+
+  /// BK-030 notification A08: kind only, no content
+  ///
+  /// In ar, this message translates to:
+  /// **'يوجد جديد عن موعد في المركز.'**
+  String get commNotifAppointment;
+
+  /// BK-030 notification A08: kind only, no content
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك المركز مستندًا أو نموذجًا جديدًا.'**
+  String get commNotifDocument;
+
+  /// BK-030 notification settings A08: one switch for the four kinds
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلانات المركز ورسائله ومواعيده ومستنداته'**
+  String get commNotifPref;
 
   /// BK-046 invitation page: button that opens the invitation in the mobile app.
   ///

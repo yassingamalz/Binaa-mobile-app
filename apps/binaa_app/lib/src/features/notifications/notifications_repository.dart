@@ -107,7 +107,7 @@ class SupabaseNotificationsRepository implements NotificationsRepository {
 }
 
 /// [NotificationsRepository] with FICTIONAL notifications in memory: one of
-/// each kind for the demo guardian's children, the two newest unread.
+/// each kind of the plan and one message (BK-030) for the demo guardian's children, the two newest unread.
 class FakeNotificationsRepository implements NotificationsRepository {
   FakeNotificationsRepository({DateTime Function()? now, this.failWith})
     : _now = now ?? DateTime.now;
@@ -135,6 +135,14 @@ class FakeNotificationsRepository implements NotificationsRepository {
       childRef: FakeParentRepository.sara,
       kind: NotificationKind.noteShared,
       createdAt: now.subtract(const Duration(days: 1, hours: 3)),
+    ),
+    GuardianNotification(
+      id: 'n-demo-0005',
+      childRef: FakeParentRepository.sara,
+      kind: NotificationKind.message,
+      targetId: 'm-demo-0001',
+      createdAt: now.subtract(const Duration(days: 2)),
+      read: true,
     ),
     GuardianNotification(
       id: 'n-demo-0002',
