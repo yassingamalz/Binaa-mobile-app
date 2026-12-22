@@ -1,0 +1,1204 @@
+{
+ "clips": [
+  {
+   "file": "ar/audio/words/cmd_cup.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "المس الكوباية!"
+  },
+  {
+   "file": "ar/audio/words/cmd_cup_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "المسي الكوباية!"
+  },
+  {
+   "file": "ar/audio/words/cmd_car.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "المس العربية!"
+  },
+  {
+   "file": "ar/audio/words/cmd_car_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "المسي العربية!"
+  },
+  {
+   "file": "ar/audio/words/cmd_cat.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "المس القطة!"
+  },
+  {
+   "file": "ar/audio/words/cmd_cat_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "المسي القطة!"
+  },
+  {
+   "file": "en/audio/words/cmd_cup.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Touch the cup"
+  },
+  {
+   "file": "en/audio/words/cmd_car.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Touch the car"
+  },
+  {
+   "file": "en/audio/words/cmd_cat.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Touch the cat"
+  },
+  {
+   "file": "ar/audio/words/cause_bed.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "الولد راح سريره الدافي. حاسس بإيه؟"
+  },
+  {
+   "file": "ar/audio/words/cause_strawberry.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "البنت خدت فاكهتها المفضلة. حاسّة بإيه؟"
+  },
+  {
+   "file": "ar/audio/words/cause_dog.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "كلب كبير بيهوهو بصوت عالي على الولد. حاسس بإيه؟"
+  },
+  {
+   "file": "ar/audio/words/cause_airplane.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "طيارة طارت فجأة قريب فوق البنت. حاسّة بإيه؟"
+  },
+  {
+   "file": "en/audio/words/cause_bed.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "The boy goes to his warm bed. How does he feel?"
+  },
+  {
+   "file": "en/audio/words/cause_strawberry.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "The girl gets her favourite fruit. How does she feel?"
+  },
+  {
+   "file": "en/audio/words/cause_dog.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "A big dog barks loudly at the boy. How does he feel?"
+  },
+  {
+   "file": "en/audio/words/cause_airplane.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "A plane suddenly flies low over the girl. How does she feel?"
+  },
+  {
+   "file": "ar/audio/words/colour_purple.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنفسجي"
+  },
+  {
+   "file": "ar/audio/words/colour_orange.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "برتقالي"
+  },
+  {
+   "file": "ar/audio/words/colour_green.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "أخضر"
+  },
+  {
+   "file": "ar/audio/words/colour_blue.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "أزرق"
+  },
+  {
+   "file": "en/audio/words/colour_purple.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "purple"
+  },
+  {
+   "file": "en/audio/words/colour_orange.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "orange"
+  },
+  {
+   "file": "en/audio/words/colour_green.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "green"
+  },
+  {
+   "file": "en/audio/words/colour_blue.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "blue"
+  },
+  {
+   "file": "ar/audio/words/emotion_happy.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "سعيد"
+  },
+  {
+   "file": "ar/audio/words/emotion_happy_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "سعيدة"
+  },
+  {
+   "file": "ar/audio/words/emotion_sad.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "حزين"
+  },
+  {
+   "file": "ar/audio/words/emotion_sad_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "حزينة"
+  },
+  {
+   "file": "ar/audio/words/emotion_angry.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "غاضب"
+  },
+  {
+   "file": "ar/audio/words/emotion_angry_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "غاضبة"
+  },
+  {
+   "file": "ar/audio/words/emotion_scared.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "خايف"
+  },
+  {
+   "file": "ar/audio/words/emotion_scared_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "خايفة"
+  },
+  {
+   "file": "ar/audio/words/emotion_surprised.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "متفاجئ"
+  },
+  {
+   "file": "ar/audio/words/emotion_surprised_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "متفاجئة"
+  },
+  {
+   "file": "ar/audio/words/emotion_calm.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "هادي"
+  },
+  {
+   "file": "ar/audio/words/emotion_calm_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "هادية"
+  },
+  {
+   "file": "en/audio/words/emotion_happy.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "happy"
+  },
+  {
+   "file": "en/audio/words/emotion_sad.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "sad"
+  },
+  {
+   "file": "en/audio/words/emotion_angry.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "angry"
+  },
+  {
+   "file": "en/audio/words/emotion_scared.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "scared"
+  },
+  {
+   "file": "en/audio/words/emotion_surprised.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "surprised"
+  },
+  {
+   "file": "en/audio/words/emotion_calm.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "calm"
+  },
+  {
+   "file": "ar/audio/words/function_drink.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنشرب من إيه؟"
+  },
+  {
+   "file": "ar/audio/words/function_eat.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بناكل بإيه؟"
+  },
+  {
+   "file": "ar/audio/words/function_sleep.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بننام على إيه؟"
+  },
+  {
+   "file": "ar/audio/words/function_sit.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنقعد على إيه؟"
+  },
+  {
+   "file": "ar/audio/words/function_brush_teeth.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنغسل سناننا بإيه؟"
+  },
+  {
+   "file": "en/audio/words/function_drink.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Which one do we drink from?"
+  },
+  {
+   "file": "en/audio/words/function_eat.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Which one do we eat with?"
+  },
+  {
+   "file": "en/audio/words/function_sleep.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Which one do we sleep on?"
+  },
+  {
+   "file": "en/audio/words/function_sit.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Which one do we sit on?"
+  },
+  {
+   "file": "en/audio/words/function_brush_teeth.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Which one do we brush our teeth with?"
+  },
+  {
+   "file": "ar/audio/words/social_sad_prompt.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "صاحبك زعلان. هتعمل إيه؟"
+  },
+  {
+   "file": "ar/audio/words/social_sad_prompt_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "صاحبك زعلان. هتعملي إيه؟"
+  },
+  {
+   "file": "ar/audio/words/social_sad_ask.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بسأله: مالك؟"
+  },
+  {
+   "file": "ar/audio/words/social_sad_laugh.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بضحك عليه."
+  },
+  {
+   "file": "ar/audio/words/social_sad_leave.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بسيبه وبمشي."
+  },
+  {
+   "file": "ar/audio/words/social_scared_prompt.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "صاحبتك خايفة من الضلمة. هتعمل إيه؟"
+  },
+  {
+   "file": "ar/audio/words/social_scared_prompt_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "صاحبتك خايفة من الضلمة. هتعملي إيه؟"
+  },
+  {
+   "file": "ar/audio/words/social_scared_stay.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بقعد معاها."
+  },
+  {
+   "file": "ar/audio/words/social_scared_tease.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بتريق عليها."
+  },
+  {
+   "file": "ar/audio/words/social_scared_dark.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بطفي النور."
+  },
+  {
+   "file": "ar/audio/words/social_drawing_prompt.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "صاحبتك بتوريك رسمتها. هتعمل إيه؟"
+  },
+  {
+   "file": "ar/audio/words/social_drawing_prompt_girl.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "صاحبتك بتوريكي رسمتها. هتعملي إيه؟"
+  },
+  {
+   "file": "ar/audio/words/social_drawing_nice.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بقول: حلوة!"
+  },
+  {
+   "file": "ar/audio/words/social_drawing_ugly.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بقول: وحشة!"
+  },
+  {
+   "file": "ar/audio/words/social_drawing_ignore.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "مش ببص لها."
+  },
+  {
+   "file": "en/audio/words/social_sad_prompt.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Your friend is sad. What do you do?"
+  },
+  {
+   "file": "en/audio/words/social_sad_ask.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "I ask him why"
+  },
+  {
+   "file": "en/audio/words/social_sad_laugh.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "I laugh at him"
+  },
+  {
+   "file": "en/audio/words/social_sad_leave.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "I walk away"
+  },
+  {
+   "file": "en/audio/words/social_scared_prompt.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Your friend is scared of the dark. What do you do?"
+  },
+  {
+   "file": "en/audio/words/social_scared_stay.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "I stay with her"
+  },
+  {
+   "file": "en/audio/words/social_scared_tease.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "I tease her"
+  },
+  {
+   "file": "en/audio/words/social_scared_dark.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "I make it dark"
+  },
+  {
+   "file": "en/audio/words/social_drawing_prompt.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Your friend shows you her drawing. What do you do?"
+  },
+  {
+   "file": "en/audio/words/social_drawing_nice.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "I say: \"Nice!\""
+  },
+  {
+   "file": "en/audio/words/social_drawing_ugly.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "I say: \"Ugly!\""
+  },
+  {
+   "file": "en/audio/words/social_drawing_ignore.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "I look away"
+  },
+  {
+   "file": "ar/audio/instr/instr_audio_instructions.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اسمع والمس الصورة الصح!",
+   "activities": [
+    "AUDIO_INSTRUCTIONS-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_audio_instructions_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اسمعي والمسي الصورة الصح!",
+   "activities": [
+    "AUDIO_INSTRUCTIONS-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_audio_instructions.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Listen and touch the right thing",
+   "activities": [
+    "AUDIO_INSTRUCTIONS-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_cause_effect.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "بُصّ، واختار إيه اللي هيحصل بعد كده!",
+   "activities": [
+    "CAUSE_EFFECT-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_cause_effect_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "بُصّي، واختاري إيه اللي هيحصل بعد كده!",
+   "activities": [
+    "CAUSE_EFFECT-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_cause_effect.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Look, and choose what happens next",
+   "activities": [
+    "CAUSE_EFFECT-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_color_find.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّر على اللون ده!",
+   "activities": [
+    "COLOR_FIND-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_color_find_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّري على اللون ده!",
+   "activities": [
+    "COLOR_FIND-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_color_find.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Find this colour",
+   "activities": [
+    "COLOR_FIND-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_compare_size.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "المس أكبر واحدة!",
+   "activities": [
+    "COMPARE_SIZE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_compare_size_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "المسي أكبر واحدة!",
+   "activities": [
+    "COMPARE_SIZE-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_compare_size.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Tap the biggest one",
+   "activities": [
+    "COMPARE_SIZE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_counting.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "عِدّ، وبعدين المس الرقم!",
+   "activities": [
+    "COUNTING-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_counting_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "عِدّي، وبعدين المسي الرقم!",
+   "activities": [
+    "COUNTING-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_counting.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Count, then tap the number",
+   "activities": [
+    "COUNTING-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_drag_puzzle.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "ركّب القطع عشان تكمّل الصورة!",
+   "activities": [
+    "DRAG_PUZZLE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_drag_puzzle_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "ركّبي القطع عشان تكمّلي الصورة!",
+   "activities": [
+    "DRAG_PUZZLE-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_drag_puzzle.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Put the pieces together to make the picture",
+   "activities": [
+    "DRAG_PUZZLE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_emotion_face.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اختار الوش المناسب!",
+   "activities": [
+    "EMOTION_FACE-0001",
+    "EMOTION_FACE-0002"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_emotion_face_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اختاري الوش المناسب!",
+   "activities": [
+    "EMOTION_FACE-0001",
+    "EMOTION_FACE-0002"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_emotion_face.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Pick the matching face",
+   "activities": [
+    "EMOTION_FACE-0001",
+    "EMOTION_FACE-0002"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_hidden_objects.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّر في الصورة على الحاجات اللي في الشريط!",
+   "activities": [
+    "HIDDEN_OBJECTS-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_hidden_objects_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّري في الصورة على الحاجات اللي في الشريط!",
+   "activities": [
+    "HIDDEN_OBJECTS-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_hidden_objects.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Find the things from the strip in the picture",
+   "activities": [
+    "HIDDEN_OBJECTS-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_match_object.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّر على الصورة اللي زيّها بالظبط!",
+   "activities": [
+    "MATCH_OBJECT-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_match_object_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّري على الصورة اللي زيّها بالظبط!",
+   "activities": [
+    "MATCH_OBJECT-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_match_object.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Find the same picture",
+   "activities": [
+    "MATCH_OBJECT-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_match_related.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اختار الحاجة اللي بتمشي مع الصورة دي!",
+   "activities": [
+    "MATCH_RELATED-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_match_related_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اختاري الحاجة اللي بتمشي مع الصورة دي!",
+   "activities": [
+    "MATCH_RELATED-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_match_related.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Match it with what goes with it",
+   "activities": [
+    "MATCH_RELATED-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_maze.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "خُد الأرنب للجزرة!",
+   "activities": [
+    "MAZE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_maze_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "خُدي الأرنب للجزرة!",
+   "activities": [
+    "MAZE-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_maze.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Take the rabbit to the carrot",
+   "activities": [
+    "MAZE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_memory.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّر على كل اتنين زي بعض!",
+   "activities": [
+    "MEMORY_ANIMAL-0001",
+    "MEMORY_FRUIT-0001",
+    "MEMORY_SHAPE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_memory_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّري على كل اتنين زي بعض!",
+   "activities": [
+    "MEMORY_ANIMAL-0001",
+    "MEMORY_FRUIT-0001",
+    "MEMORY_SHAPE-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_memory.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Find the matching pairs",
+   "activities": [
+    "MEMORY_ANIMAL-0001",
+    "MEMORY_FRUIT-0001",
+    "MEMORY_SHAPE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_missing_part.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّر على القطعة اللي بتكمّل الصورة!",
+   "activities": [
+    "MISSING_PART-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_missing_part_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّري على القطعة اللي بتكمّل الصورة!",
+   "activities": [
+    "MISSING_PART-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_missing_part.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Find the piece that completes the picture",
+   "activities": [
+    "MISSING_PART-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_object_function.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "المس الصورة الصح!",
+   "activities": [
+    "OBJECT_FUNCTION-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_object_function_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "المسي الصورة الصح!",
+   "activities": [
+    "OBJECT_FUNCTION-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_object_function.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Tap the right thing",
+   "activities": [
+    "OBJECT_FUNCTION-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_repeat_sequence.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "بُصّ على الصور وهي بتنوّر، وبعدين المسها بنفس الترتيب!",
+   "activities": [
+    "REPEAT_SEQUENCE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_repeat_sequence_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "بُصّي على الصور وهي بتنوّر، وبعدين المسيها بنفس الترتيب!",
+   "activities": [
+    "REPEAT_SEQUENCE-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_repeat_sequence.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Watch the pictures light up, then tap them in the same order",
+   "activities": [
+    "REPEAT_SEQUENCE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_routine_order.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "رتّب خطوات الصبح، وابدأ بأول خطوة!",
+   "activities": [
+    "ROUTINE_ORDER-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_routine_order_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "رتّبي خطوات الصبح، وابدئي بأول خطوة!",
+   "activities": [
+    "ROUTINE_ORDER-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_routine_order.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Put the morning steps in order, starting with the first",
+   "activities": [
+    "ROUTINE_ORDER-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_rule_switch.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "رتّب حسب القاعدة اللي فوق. القاعدة هتتغيّر!",
+   "activities": [
+    "RULE_SWITCH-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_rule_switch_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "رتّبي حسب القاعدة اللي فوق. القاعدة هتتغيّر!",
+   "activities": [
+    "RULE_SWITCH-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_rule_switch.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Sort by the rule at the top. The rule will change!",
+   "activities": [
+    "RULE_SWITCH-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_sentence_builder.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "رتّب الكروت عشان تعمل الجملة!",
+   "activities": [
+    "SENTENCE_BUILDER-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_sentence_builder_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "رتّبي الكروت عشان تعملي الجملة!",
+   "activities": [
+    "SENTENCE_BUILDER-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_sentence_builder.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Put the cards in order to make the sentence",
+   "activities": [
+    "SENTENCE_BUILDER-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_sequence_complete.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اختار الشكل اللي ييجي بعد كده!",
+   "activities": [
+    "SEQUENCE_COMPLETE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_sequence_complete_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اختاري الشكل اللي ييجي بعد كده!",
+   "activities": [
+    "SEQUENCE_COMPLETE-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_sequence_complete.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Choose the shape that comes next",
+   "activities": [
+    "SEQUENCE_COMPLETE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_social_choice.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اختار التصرّف المناسب!",
+   "activities": [
+    "SOCIAL_CHOICE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_social_choice_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اختاري التصرّف المناسب!",
+   "activities": [
+    "SOCIAL_CHOICE-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_social_choice.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Choose what fits",
+   "activities": [
+    "SOCIAL_CHOICE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_sort_basket.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "حُطّ كل صورة في السَّلّة بتاعتها!",
+   "activities": [
+    "SORT_CLOTHES_HOME-0001",
+    "SORT_FRUIT_ANIMAL-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_sort_basket_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "حُطّي كل صورة في السَّلّة بتاعتها!",
+   "activities": [
+    "SORT_CLOTHES_HOME-0001",
+    "SORT_FRUIT_ANIMAL-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_sort_basket.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Put each picture in its basket",
+   "activities": [
+    "SORT_CLOTHES_HOME-0001",
+    "SORT_FRUIT_ANIMAL-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_spot_difference.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّر على تلات اختلافات بين الصورتين!",
+   "activities": [
+    "SPOT_DIFFERENCE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_spot_difference_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "دوّري على تلات اختلافات بين الصورتين!",
+   "activities": [
+    "SPOT_DIFFERENCE-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_spot_difference.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Find 3 differences between the two pictures",
+   "activities": [
+    "SPOT_DIFFERENCE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_story.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اسمع الحكاية، وبعدين جاوب!",
+   "activities": [
+    "STORY-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_story_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اسمعي الحكاية، وبعدين جاوبي!",
+   "activities": [
+    "STORY-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_story.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Listen to the story, then answer",
+   "activities": [
+    "STORY-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_tap_only.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "المس الحيوانات بس!",
+   "activities": [
+    "TAP_ONLY-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_tap_only_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "المسي الحيوانات بس!",
+   "activities": [
+    "TAP_ONLY-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_tap_only.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Tap only the animals",
+   "activities": [
+    "TAP_ONLY-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_trace.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "حُطّ صباعك على النقطة الخضرا، وامشي على الخط!",
+   "activities": [
+    "TRACE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_trace_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "حُطّي صباعك على النقطة الخضرا، وامشي على الخط!",
+   "activities": [
+    "TRACE-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_trace.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Put your finger on the green dot and follow the line",
+   "activities": [
+    "TRACE-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_what_is_missing.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "بُصّ على الصور. لما تبقى جاهز، دوّر على الصورة اللي اختفت!",
+   "activities": [
+    "WHAT_IS_MISSING-0001"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_what_is_missing_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "بُصّي على الصور. لما تبقي جاهزة، دوّري على الصورة اللي اختفت!",
+   "activities": [
+    "WHAT_IS_MISSING-0001"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_what_is_missing.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Look at the pictures. When you are ready, find the one that went away",
+   "activities": [
+    "WHAT_IS_MISSING-0001"
+   ]
+  }
+ ],
+ "reuse": {
+  "instr_odd_one_out": [
+   "ODD_OBJECT-0001",
+   "ODD_OBJECT-0002"
+  ]
+ }
+}

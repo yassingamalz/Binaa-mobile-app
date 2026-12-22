@@ -364,11 +364,11 @@
   "@comingSoonExplore": {
     "description": "BK-101: secondary button of the coming-soon page; opens the skills world (C02). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
-  "comingSoonUpdateBadge": "تحديث جديد قريباً",
+  "comingSoonUpdateBadge": "تحديث جديد قريبًا",
   "@comingSoonUpdateBadge": {
     "description": "BK-101: small pill with a bell above the title of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
-  "comingSoonLookForward": "ترقب تحديثات ممتعة قريباً",
+  "comingSoonLookForward": "ترقب تحديثات ممتعة قريبًا",
   "@comingSoonLookForward": {
     "description": "BK-101: soft pill with sparkles under the explanation of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Binaa Center."
   },
@@ -445,7 +445,7 @@
   "@rotatePhoneSemanticLabel": {
     "description": "BK-109: screen-reader label of the turning-phone animation."
   },
-  "rotatePhoneReplayHint": "اضغط للاستماع مرة أخرى",
+  "rotatePhoneReplayHint": "المس للاستماع مرة أخرى",
   "@rotatePhoneReplayHint": {
     "description": "BK-109: screen-reader hint of the turning phone: a tap plays the spoken sentence again."
   },
@@ -3260,11 +3260,11 @@
   "@parentHomeTitle": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): Parent area"
   },
-  "parentChildSwitcherLabel": "اختر طفلا",
+  "parentChildSwitcherLabel": "اختر طفلًا",
   "@parentChildSwitcherLabel": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): Choose a child"
   },
-  "parentWeekSummary": "{count, plural, =0{لم يتم عمل أي نشاط منزلي هذا الأسبوع بعد} =1{تم عمل نشاط منزلي واحد هذا الأسبوع} =2{تم عمل نشاطين منزليين هذا الأسبوع} few{تم عمل {count} أنشطة منزلية هذا الأسبوع} many{تم عمل {count} نشاطا منزليا هذا الأسبوع} other{تم عمل {count} نشاط منزلي هذا الأسبوع}}",
+  "parentWeekSummary": "{count, plural, =0{لم يتم عمل أي نشاط منزلي هذا الأسبوع بعد} =1{تم عمل نشاط منزلي واحد هذا الأسبوع} =2{تم عمل نشاطين منزليين هذا الأسبوع} few{تم عمل {count} أنشطة منزلية هذا الأسبوع} many{تم عمل {count} نشاطًا منزليًا هذا الأسبوع} other{تم عمل {count} نشاط منزلي هذا الأسبوع}}",
   "@parentWeekSummary": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): (count, plural, =0(No home activities done yet this week) =1(One home activity d",
     "placeholders": {
@@ -3282,7 +3282,7 @@
       }
     }
   },
-  "parentWeekEncourage": "كل محاولة صغيرة مهمة. تدربوا معا في وقت هادئ.",
+  "parentWeekEncourage": "كل محاولة صغيرة مهمة. تدربوا معًا في وقت هادئ.",
   "@parentWeekEncourage": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): Every small try counts. Practise together at a calm moment."
   },
@@ -3402,7 +3402,7 @@
   "@parentGuidanceFrustrated": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): If your child gets upset"
   },
-  "parentOffscreenTask": "نشاط بعيدا عن الشاشة",
+  "parentOffscreenTask": "نشاط بعيدًا عن الشاشة",
   "@parentOffscreenTask": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): Activity away from the screen"
   },
@@ -3414,11 +3414,11 @@
   "@parentTaskNotToday": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): Not today"
   },
-  "parentTaskDoneMarked": "تم تسجيل النشاط كمكتمل اليوم. شكرا لك!",
+  "parentTaskDoneMarked": "تم تسجيل النشاط كمكتمل اليوم. شكرًا لك!",
   "@parentTaskDoneMarked": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): Marked as done today. Thank you!"
   },
-  "parentTaskNotDoneMarked": "تم تسجيل النشاط كغير مكتمل اليوم. يمكنك المحاولة غدا.",
+  "parentTaskNotDoneMarked": "تم تسجيل النشاط كغير مكتمل اليوم. يمكنك المحاولة غدًا.",
   "@parentTaskNotDoneMarked": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): Marked as not done today. You can try tomorrow."
   },
@@ -3476,7 +3476,7 @@
   "@parentSharedEmpty": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): When the specialist shares a summary, you will find it here."
   },
-  "parentNotDiagnosis": "هذه ملاحظات عن التدريب في المنزل والمركز. ليست اختبارا ولا تشخيصا.",
+  "parentNotDiagnosis": "هذه ملاحظات عن التدريب في المنزل والمركز. ليست اختبارًا ولا تشخيصًا.",
   "@parentNotDiagnosis": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): These are notes about practice at home and at the center. They are not a test an"
   },
@@ -3921,7 +3921,7 @@
       }
     }
   },
-  "childTodayDoneTitle": "{gender, select, female{خلّصتي!} other{خلّصت!}}",
+  "childTodayDoneTitle": "{gender, select, female{أنهيتِ!} other{أنهيت!}}",
   "@childTodayDoneTitle": {
     "description": "C03 (BK-063): title when every activity of today is done (NFR-SAFE-04). Egyptian Arabic via Codex CLI. gender: female or other.",
     "placeholders": {
@@ -3930,7 +3930,7 @@
       }
     }
   },
-  "childTodayDoneBody": "{gender, select, female{برافو عليكي! نشوفك تاني.} other{برافو عليك! نشوفك تاني.}}",
+  "childTodayDoneBody": "{gender, select, female{أحسنتِ! نراكِ قريبًا.} other{أحسنت! نراك قريبًا.}}",
   "@childTodayDoneBody": {
     "description": "C03: calm line under the done title; does not push the child to keep playing. gender.",
     "placeholders": {
@@ -3939,7 +3939,7 @@
       }
     }
   },
-  "childTodayEmpty": "{gender, select, female{مفيش لعب النهارده. ارتاحي شوية!} other{مفيش لعب النهارده. ارتاح شوية!}}",
+  "childTodayEmpty": "{gender, select, female{لا توجد ألعاب اليوم. استريحي قليلًا!} other{لا توجد ألعاب اليوم. استرح قليلًا!}}",
   "@childTodayEmpty": {
     "description": "C03: no activity planned today. gender.",
     "placeholders": {
@@ -3948,11 +3948,11 @@
       }
     }
   },
-  "childTodayGoHome": "يلا نرجع",
+  "childTodayGoHome": "لنرجع",
   "@childTodayGoHome": {
     "description": "C03 / C06: button back to the child home C01."
   },
-  "childDetailsStart": "يلا نبدأ",
+  "childDetailsStart": "هيا نبدأ",
   "@childDetailsStart": {
     "description": "C04 (BK-065): big start button of the activity details."
   },
@@ -3965,7 +3965,7 @@
       }
     }
   },
-  "childDayCompletedPraise": "{gender, select, female{خلّصتي لعب النهارده كله!} other{خلّصت لعب النهارده كله!}}",
+  "childDayCompletedPraise": "{gender, select, female{أنهيتِ كل ألعاب اليوم!} other{أنهيت كل ألعاب اليوم!}}",
   "@childDayCompletedPraise": {
     "description": "C06 day-completed variant (FR-CM-02): ribbon after the last activity of today. gender.",
     "placeholders": {
@@ -3974,7 +3974,7 @@
       }
     }
   },
-  "childBadgeNotYet": "{gender, select, female{العبي وخليها بتاعتك} other{العب وخليها بتاعتك}}",
+  "childBadgeNotYet": "{gender, select, female{العبي ليصبح لكِ} other{العب ليصبح لك}}",
   "@childBadgeNotYet": {
     "description": "C07 (BK-067): label of a badge not reached yet; no pressure. gender.",
     "placeholders": {
@@ -3983,7 +3983,7 @@
       }
     }
   },
-  "childBadgeGot": "{gender, select, female{خَدتيها!} other{خَدتها!}}",
+  "childBadgeGot": "{gender, select, female{حصلتِ عليه!} other{حصلت عليه!}}",
   "@childBadgeGot": {
     "description": "C07: label of a reached badge. gender.",
     "placeholders": {
@@ -4001,7 +4001,7 @@
       }
     }
   },
-  "childRewardOpensAt": "{count, plural, =1{بتتفتح عند نجمة واحدة} =2{بتتفتح عند نجمتين} few{بتتفتح عند {count} نجوم} many{بتتفتح عند {count} نجمة} other{بتتفتح عند {count} نجمة}}",
+  "childRewardOpensAt": "{count, plural, =1{تُفتح عند نجمة واحدة} =2{تُفتح عند نجمتين} few{تُفتح عند {count} نجوم} many{تُفتح عند {count} نجمة} other{تُفتح عند {count} نجمة}}",
   "@childRewardOpensAt": {
     "description": "C08 (BK-067, D24): label of a reward not unlocked yet; the number is a milestone, never a price.",
     "placeholders": {
@@ -4010,7 +4010,7 @@
       }
     }
   },
-  "childRewardYours": "بقت بتاعتك!",
+  "childRewardYours": "أصبحت لك!",
   "@childRewardYours": {
     "description": "C08: label of an unlocked reward."
   },
@@ -4036,7 +4036,7 @@
       }
     }
   },
-  "childProgressPlayed": "{gender, select, female{{world}: إنتي لعبتي هنا} other{{world}: إنت لعبت هنا}}",
+  "childProgressPlayed": "{gender, select, female{{world}: لعبتِ هنا} other{{world}: لعبت هنا}}",
   "@childProgressPlayed": {
     "description": "C09 (BK-067): label of a world the child visited; no numbers (D23). gender, world.",
     "placeholders": {
@@ -4048,7 +4048,7 @@
       }
     }
   },
-  "childProgressNotYet": "{gender, select, female{{world}: هتروحي له في رحلتك} other{{world}: هتروحه في رحلتك}}",
+  "childProgressNotYet": "{gender, select, female{{world}: ستصلين إليه في رحلتك} other{{world}: ستصل إليه في رحلتك}}",
   "@childProgressNotYet": {
     "description": "C09: world not visited yet. gender, world.",
     "placeholders": {
@@ -4060,7 +4060,7 @@
       }
     }
   },
-  "childProgressYouAreHere": "{gender, select, female{إنتي هنا!} other{إنت هنا!}}",
+  "childProgressYouAreHere": "{gender, select, female{أنتِ هنا!} other{أنت هنا!}}",
   "@childProgressYouAreHere": {
     "description": "C09: label of the child on the journey path. gender.",
     "placeholders": {
@@ -5132,7 +5132,7 @@
       }
     }
   },
-  "playWatchLabel": "{gender, select, female{بصي} other{بص}}",
+  "playWatchLabel": "{gender, select, female{انظري} other{انظر}}",
   "@playWatchLabel": {
     "description": "BK-085 Recall: chip while the game shows the sequence. gender: female or other (D70). Arabic: Egyptian, Codex CLI.",
     "placeholders": {
@@ -5145,15 +5145,15 @@
   "@playYourTurnLabel": {
     "description": "BK-085 Recall: chip when the child repeats the sequence. Arabic: Egyptian, Codex CLI."
   },
-  "playShowAgain": "وريني تاني",
+  "playShowAgain": "أرني مرة أخرى",
   "@playShowAgain": {
     "description": "BK-085 Recall: button that shows the sequence again. Arabic: Egyptian, Codex CLI."
   },
-  "playNextPage": "الصفحة الجاية",
+  "playNextPage": "الصفحة التالية",
   "@playNextPage": {
     "description": "BK-085 Story: page button (screen-reader name). Arabic: Egyptian, Codex CLI."
   },
-  "playPreviousPage": "الصفحة اللي فاتت",
+  "playPreviousPage": "الصفحة السابقة",
   "@playPreviousPage": {
     "description": "BK-085 Story: page button (screen-reader name). Arabic: Egyptian, Codex CLI."
   },
@@ -5169,19 +5169,19 @@
       }
     }
   },
-  "playNotThisOne": "مش دي",
+  "playNotThisOne": "ليست هذه",
   "@playNotThisOne": {
     "description": "BK-086 gap draft #27: card the child taps when the picture is not the one asked for. Arabic: Egyptian, Codex CLI."
   },
-  "playMoveUp": "فوق",
+  "playMoveUp": "أعلى",
   "@playMoveUp": {
     "description": "BK-085 Maze: arrow button (screen-reader name). Arabic: Egyptian, Codex CLI."
   },
-  "playMoveDown": "تحت",
+  "playMoveDown": "أسفل",
   "@playMoveDown": {
     "description": "BK-085 Maze: arrow button (screen-reader name). Arabic: Egyptian, Codex CLI."
   },
-  "playMoveLeft": "شمال",
+  "playMoveLeft": "يسار",
   "@playMoveLeft": {
     "description": "BK-085 Maze: arrow button; the child's real left, never mirrored (catalog 2.8). Arabic: Egyptian, Codex CLI."
   },
@@ -5202,7 +5202,7 @@
   "@playStartHere": {
     "description": "BK-085 Trace: screen-reader name of the start dot. Arabic: Egyptian, Codex CLI."
   },
-  "playFindItem": "دور على {item}",
+  "playFindItem": "ابحث عن {item}",
   "@playFindItem": {
     "description": "BK-085 Scene: screen-reader name of a picture to find. item: the thing's name. Arabic: Egyptian, Codex CLI.",
     "placeholders": {

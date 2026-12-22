@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-COUNTING-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.COUNTING",
   "locales": [
     "ar",

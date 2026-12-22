@@ -21,9 +21,9 @@
   "animal_dog": "كلب",
   "animal_rabbit": "أرنب",
   "animal_fish": "سمكة",
-  "function_drink": "بنشرب من ايه؟",
-  "function_eat": "بناكل بايه؟",
-  "function_sleep": "بننام على ايه؟",
-  "function_sit": "بنقعد على ايه؟",
-  "function_brush_teeth": "بنفرش سناننا بايه؟"
+  "function_drink": "من أي شيء نشرب؟",
+  "function_eat": "بأي شيء نأكل؟",
+  "function_sleep": "على أي شيء ننام؟",
+  "function_sit": "على أي شيء نجلس؟",
+  "function_brush_teeth": "بأي شيء ننظف أسناننا؟"
 }

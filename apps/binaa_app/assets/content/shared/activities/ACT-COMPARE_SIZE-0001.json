@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-COMPARE_SIZE-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.COMPARE",
   "locales": [
     "ar",

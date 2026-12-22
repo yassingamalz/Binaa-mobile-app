@@ -1,5 +1,12 @@
 # Changelog
 
+## BK-125: one Arabic wording in the app and the games (2026-12-22, PR from binaa/ux-arabic)
+- Everything written on a screen is simple Modern Standard Arabic (D64): 21 games, their questions and answers, and the child, game and parent pages. One word per action ("المس" for touch), hamza and tanwin corrected. Rule in `docs/21-screen-guidelines.md`.
+- Voices stay Egyptian Arabic (D18, D49); advice for parents stays plain Egyptian.
+- Changed activities and content sets have a new version number; they stay draft.
+- Voice script for the cloud session (BK-119): 158 clips with exact texts and steps in `design/explorations/2026-12-22_question_voices/`.
+- Open: the dashboard texts (with BK-124) and the reading by an Arabic editor.
+
 ## BK-121: child area after the UI/UX review (2026-12-22, PR from binaa/ux-child)
 - Every question that depends on a word names its own recording; it plays after the sentence and again with the speaker button. "Find this colour" also shows a colour patch.
 - While such a recording is missing, the activity is not offered to a child playing alone; it stays available in center sessions, where an adult reads the word. Today this hides the feelings games: only the worlds "Thinking" and "Shapes and colours" have games for a child alone. Recorded words bring the games back without a code change (BK-119).

@@ -313,10 +313,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get comingSoonExplore => 'استكشف الأنشطة الحالية';
 
   @override
-  String get comingSoonUpdateBadge => 'تحديث جديد قريباً';
+  String get comingSoonUpdateBadge => 'تحديث جديد قريبًا';
 
   @override
-  String get comingSoonLookForward => 'ترقب تحديثات ممتعة قريباً';
+  String get comingSoonLookForward => 'ترقب تحديثات ممتعة قريبًا';
 
   @override
   String get splashSemanticLabel => 'بناء، جارٍ التحميل';
@@ -368,7 +368,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get rotatePhoneSemanticLabel => 'صورة هاتف يدور إلى الوضع الأفقي';
 
   @override
-  String get rotatePhoneReplayHint => 'اضغط للاستماع مرة أخرى';
+  String get rotatePhoneReplayHint => 'المس للاستماع مرة أخرى';
 
   @override
   String childHomeHello(String gender) {
@@ -2482,7 +2482,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parentHomeTitle => 'مساحة الأهل';
 
   @override
-  String get parentChildSwitcherLabel => 'اختر طفلا';
+  String get parentChildSwitcherLabel => 'اختر طفلًا';
 
   @override
   String parentWeekSummary(int count) {
@@ -2490,7 +2490,7 @@ class AppLocalizationsAr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'تم عمل $count نشاط منزلي هذا الأسبوع',
-      many: 'تم عمل $count نشاطا منزليا هذا الأسبوع',
+      many: 'تم عمل $count نشاطًا منزليًا هذا الأسبوع',
       few: 'تم عمل $count أنشطة منزلية هذا الأسبوع',
       two: 'تم عمل نشاطين منزليين هذا الأسبوع',
       one: 'تم عمل نشاط منزلي واحد هذا الأسبوع',
@@ -2516,7 +2516,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get parentWeekEncourage =>
-      'كل محاولة صغيرة مهمة. تدربوا معا في وقت هادئ.';
+      'كل محاولة صغيرة مهمة. تدربوا معًا في وقت هادئ.';
 
   @override
   String parentNeedsConsent(String name) {
@@ -2621,7 +2621,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parentGuidanceFrustrated => 'إذا انزعج طفلك';
 
   @override
-  String get parentOffscreenTask => 'نشاط بعيدا عن الشاشة';
+  String get parentOffscreenTask => 'نشاط بعيدًا عن الشاشة';
 
   @override
   String get parentTaskDoneToday => 'عملناه اليوم';
@@ -2630,11 +2630,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parentTaskNotToday => 'ليس اليوم';
 
   @override
-  String get parentTaskDoneMarked => 'تم تسجيل النشاط كمكتمل اليوم. شكرا لك!';
+  String get parentTaskDoneMarked => 'تم تسجيل النشاط كمكتمل اليوم. شكرًا لك!';
 
   @override
   String get parentTaskNotDoneMarked =>
-      'تم تسجيل النشاط كغير مكتمل اليوم. يمكنك المحاولة غدا.';
+      'تم تسجيل النشاط كغير مكتمل اليوم. يمكنك المحاولة غدًا.';
 
   @override
   String get parentNoActivities =>
@@ -2676,7 +2676,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get parentNotDiagnosis =>
-      'هذه ملاحظات عن التدريب في المنزل والمركز. ليست اختبارا ولا تشخيصا.';
+      'هذه ملاحظات عن التدريب في المنزل والمركز. ليست اختبارًا ولا تشخيصًا.';
 
   @override
   String parentSharedOn(String date) {
@@ -2986,8 +2986,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String childTodayDoneTitle(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'خلّصتي!',
-      'other': 'خلّصت!',
+      'female': 'أنهيتِ!',
+      'other': 'أنهيت!',
     });
     return '$_temp0';
   }
@@ -2995,8 +2995,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String childTodayDoneBody(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'برافو عليكي! نشوفك تاني.',
-      'other': 'برافو عليك! نشوفك تاني.',
+      'female': 'أحسنتِ! نراكِ قريبًا.',
+      'other': 'أحسنت! نراك قريبًا.',
     });
     return '$_temp0';
   }
@@ -3004,17 +3004,17 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String childTodayEmpty(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'مفيش لعب النهارده. ارتاحي شوية!',
-      'other': 'مفيش لعب النهارده. ارتاح شوية!',
+      'female': 'لا توجد ألعاب اليوم. استريحي قليلًا!',
+      'other': 'لا توجد ألعاب اليوم. استرح قليلًا!',
     });
     return '$_temp0';
   }
 
   @override
-  String get childTodayGoHome => 'يلا نرجع';
+  String get childTodayGoHome => 'لنرجع';
 
   @override
-  String get childDetailsStart => 'يلا نبدأ';
+  String get childDetailsStart => 'هيا نبدأ';
 
   @override
   String childDetailsListen(String gender) {
@@ -3028,8 +3028,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String childDayCompletedPraise(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'خلّصتي لعب النهارده كله!',
-      'other': 'خلّصت لعب النهارده كله!',
+      'female': 'أنهيتِ كل ألعاب اليوم!',
+      'other': 'أنهيت كل ألعاب اليوم!',
     });
     return '$_temp0';
   }
@@ -3037,8 +3037,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String childBadgeNotYet(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'العبي وخليها بتاعتك',
-      'other': 'العب وخليها بتاعتك',
+      'female': 'العبي ليصبح لكِ',
+      'other': 'العب ليصبح لك',
     });
     return '$_temp0';
   }
@@ -3046,8 +3046,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String childBadgeGot(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'خَدتيها!',
-      'other': 'خَدتها!',
+      'female': 'حصلتِ عليه!',
+      'other': 'حصلت عليه!',
     });
     return '$_temp0';
   }
@@ -3073,17 +3073,17 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'بتتفتح عند $count نجمة',
-      many: 'بتتفتح عند $count نجمة',
-      few: 'بتتفتح عند $count نجوم',
-      two: 'بتتفتح عند نجمتين',
-      one: 'بتتفتح عند نجمة واحدة',
+      other: 'تُفتح عند $count نجمة',
+      many: 'تُفتح عند $count نجمة',
+      few: 'تُفتح عند $count نجوم',
+      two: 'تُفتح عند نجمتين',
+      one: 'تُفتح عند نجمة واحدة',
     );
     return '$_temp0';
   }
 
   @override
-  String get childRewardYours => 'بقت بتاعتك!';
+  String get childRewardYours => 'أصبحت لك!';
 
   @override
   String get childAvatarTitle => 'صورتي';
@@ -3112,8 +3112,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String childProgressPlayed(String gender, String world) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': '$world: إنتي لعبتي هنا',
-      'other': '$world: إنت لعبت هنا',
+      'female': '$world: لعبتِ هنا',
+      'other': '$world: لعبت هنا',
     });
     return '$_temp0';
   }
@@ -3121,8 +3121,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String childProgressNotYet(String gender, String world) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': '$world: هتروحي له في رحلتك',
-      'other': '$world: هتروحه في رحلتك',
+      'female': '$world: ستصلين إليه في رحلتك',
+      'other': '$world: ستصل إليه في رحلتك',
     });
     return '$_temp0';
   }
@@ -3130,8 +3130,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String childProgressYouAreHere(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'إنتي هنا!',
-      'other': 'إنت هنا!',
+      'female': 'أنتِ هنا!',
+      'other': 'أنت هنا!',
     });
     return '$_temp0';
   }
@@ -3916,8 +3916,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String playWatchLabel(String gender) {
     String _temp0 = intl.Intl.selectLogic(gender, {
-      'female': 'بصي',
-      'other': 'بص',
+      'female': 'انظري',
+      'other': 'انظر',
     });
     return '$_temp0';
   }
@@ -3926,13 +3926,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get playYourTurnLabel => 'دورك';
 
   @override
-  String get playShowAgain => 'وريني تاني';
+  String get playShowAgain => 'أرني مرة أخرى';
 
   @override
-  String get playNextPage => 'الصفحة الجاية';
+  String get playNextPage => 'الصفحة التالية';
 
   @override
-  String get playPreviousPage => 'الصفحة اللي فاتت';
+  String get playPreviousPage => 'الصفحة السابقة';
 
   @override
   String playPageOf(String page, String total) {
@@ -3940,16 +3940,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get playNotThisOne => 'مش دي';
+  String get playNotThisOne => 'ليست هذه';
 
   @override
-  String get playMoveUp => 'فوق';
+  String get playMoveUp => 'أعلى';
 
   @override
-  String get playMoveDown => 'تحت';
+  String get playMoveDown => 'أسفل';
 
   @override
-  String get playMoveLeft => 'شمال';
+  String get playMoveLeft => 'يسار';
 
   @override
   String get playMoveRight => 'يمين';
@@ -3968,7 +3968,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String playFindItem(String item) {
-    return 'دور على $item';
+    return 'ابحث عن $item';
   }
 
   @override

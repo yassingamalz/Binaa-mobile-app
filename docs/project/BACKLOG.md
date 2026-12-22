@@ -1436,6 +1436,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Every clip checked with the phonetic transcription (L23) and its duration; `audio` paths in CS-OBJECTS-01; demo activities ACT-SOUND_WORD-0001/0002 in the app
   - [ ] Instruction voices for the activities that have none yet (memory, emotions, BK-061 slice, ACT-ODD_OBJECT-0002)
   - [ ] Recorded voice before release (D18)
+  - [ ] In a cloud session with `GEMINI_API_KEY` (user, 2026-12-22: "LE VOCE LI FACCIAMO DAL CLOUD ENV"): 158 clips, texts and steps in `design/explorations/2026-12-22_question_voices/`
   - [ ] The 80 question words declared by BK-121 (`promptAudio`, paths `content/<ar|en>/audio/words/`): `python3 tool/content/validate.py` lists the missing ones. Record them after BK-125 has corrected the Arabic texts. Then add the two `audio/words/` folders to `apps/binaa_app/pubspec.yaml` and bundle again; the hidden games come back by themselves
   - [ ] Story (ENG.STORY): voices for its pages and questions; the engine needs page-by-page playback first
 - Depends on: BK-056, BK-061, BK-125, D6, D18
@@ -1509,14 +1510,15 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D80
 
 ### BK-125 – UX review: one Arabic wording
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: TBD · Status: In progress – app and games done; dashboard texts with BK-124
 - Visual: yes
 - Labels: phase:3, type:content, lang:ar, needs-specialist-review, scope:mvp
 - Story: As a child or parent, I want the same correct Arabic words everywhere, so that I am not confused.
 - Origin: UI/UX review 2026-12-22 (D80), finding U12
 - Acceptance criteria:
-  - [ ] Style rule written: Modern Standard Arabic on screen (D64); spoken voices keep their own rule
-  - [ ] One word for "touch"; hamza corrected; all ARB and content texts checked in one pass
+  - [x] Style rule written (`docs/21-screen-guidelines.md`, "Arabic wording"): Modern Standard Arabic on screen (D64), Egyptian Arabic voices (D18, D49), plain Egyptian advice for parents (docs/02)
+  - [x] One word for "touch"; hamza corrected; app and content texts checked in one pass
+  - [ ] Dashboard texts checked
   - [ ] Read by an Arabic editor before release
 - Depends on: BK-121, BK-122, BK-123, BK-124
 

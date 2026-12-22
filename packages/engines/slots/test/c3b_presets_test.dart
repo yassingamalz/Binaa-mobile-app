@@ -435,7 +435,7 @@ void main() {
         );
         expect(find.byKey(Key('ruleCue_${t.rule}')), findsOneWidget);
         expect(
-          find.text(t.rule == 'color' ? 'رتبي حسب اللون' : 'رتبي حسب الشكل'),
+          find.text(t.rule == 'color' ? 'صنّفي حسب اللون' : 'صنّفي حسب الشكل'),
           findsOneWidget,
         );
         final bin = find.byKey(Key('answerCard_${t.rightOptionId}'));

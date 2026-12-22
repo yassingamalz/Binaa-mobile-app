@@ -322,7 +322,7 @@ void main() {
           tester.getCenter(pad(0)).dx,
           greaterThan(tester.getCenter(pad(3)).dx),
         );
-        expect(find.text('بص'), findsOneWidget);
+        expect(find.text('انظر'), findsOneWidget);
         await watchAll(tester);
         expect(find.text('دورك'), findsOneWidget);
       });

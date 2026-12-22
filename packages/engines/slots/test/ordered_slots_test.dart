@@ -430,7 +430,7 @@ void main() {
         ),
         rtl: true,
       );
-      expect(find.text('بتشرب'), findsOneWidget);
+      expect(find.text('تشرب'), findsOneWidget);
       for (final id in ['c1', 'c2', 'c3']) {
         await tester.tap(find.byKey(Key('slotCard_$id')));
         await tester.pump();
