@@ -234,3 +234,9 @@ Written into: BACKLOG BK-126 – BK-136, docs/23-critica-app.md, docs/07, docs/0
 
 Interpretation: the user heard the new voices and approves them. The open backlog items are built by subagents, at most three at a time, managed by the orchestrator. One PR to `main` (it includes #33 and #34), merged by Claude when CI is green.
 Written into: DECISIONS D81, D82, BACKLOG BK-030, BK-124, BK-129 – BK-136.
+
+## 2026-12-22 – New content topics for the backlog
+> حُط في الbacklog إن إحنا محتاجين أكلات الحيوانات، طعام الحيوانات الأليفة، طعام الحيوانات الأليفة، طعام الحيوانات المفترسة، ومكان معيشة الحيوانات الأليفة ومكان معيشة الحيوانات المفترسة، والطيور وطعامها، والفرق بين الطيور والفرق بين الحيوانات، وأجزاء جسم الطيور وأجزاء جسم الحيوانات، وأجزاء المواصلات وأماكن سير المواصلات، العلاقات بين الأشياء اللي هي مصادر الأشياء، العلاقة بين الفرخة والبيضة، العلاقة بين البقرة واللبن، العلاقة بين النحلة والعسل، العلاقة بين الشاحن والموبايل، العلاقة بين الريموت والتلفزيون، العلاقة بين القلم والكراسة، أساء الأشياء ووظايفها، محتويات المنزل الوظايف بتاعت كل حاجة، الأجهزة الكهربائية من تصنيفها من الأجهزة اللي مش كهربائية، محتويات الحمام ووظايفها، محتويات المنزل، محتويات الحجرات، الحاجات دي موجودة في أوضة ايه، وكل حاجة ووظيفة الحاجة دي.
+
+Interpretation: content topics to add to the backlog, not a request to build them now ("أساء الأشياء" read as "أسماء الأشياء", names of things).
+Written into: BACKLOG BK-138 – BK-142.

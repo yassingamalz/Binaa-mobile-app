@@ -1668,3 +1668,76 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] The deletion of a child also covers the `comm_*` tables and their files (security review G12)
   - [ ] Upload, signed link and storage policies are tried on a real Supabase project
 - Depends on: BK-030, D7
+
+### BK-138 – Animals and birds: food, homes, differences
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:content, area:content, area:child, lang:ar, lang:en
+- Story: As a child, I want games about what animals and birds eat, where they live and how they differ, so that I know the world around me.
+- Source: user, 2026-12-22 (Arabic text word for word in `USER_INPUT.md`)
+- Engines [Suggestion]: existing ones – match related, category sort, odd one out. No new code expected.
+- Acceptance criteria:
+  - [ ] Food of pets (الحيوانات الأليفة) and food of predators (الحيوانات المفترسة): match the animal with its food
+  - [ ] Where pets live and where predators live: match and sort
+  - [ ] Birds and their food
+  - [ ] Differences between animals: pet or predator, and other visible differences
+  - [ ] Differences between birds, and between birds and animals: sort and odd one out
+  - [ ] New pictures through an asset request (Codex CLI, D73), Egyptian Arabic and English recordings, several levels of difficulty, draft until the specialist review
+- Depends on: BK-058, BK-059, D6
+
+### BK-139 – Body parts of animals and birds
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:content, area:content, area:child, lang:ar, lang:en
+- Story: As a child, I want to name and place the parts of an animal and of a bird, so that I look at the whole and its parts.
+- Source: user, 2026-12-22 (Arabic text word for word in `USER_INPUT.md`)
+- Engines [Suggestion]: existing ones – missing part, build in steps, listen and touch. No new code expected.
+- Acceptance criteria:
+  - [ ] Parts of the body of animals (head, ears, legs, tail…)
+  - [ ] Parts of the body of birds (beak, wings, feathers, legs…)
+  - [ ] Find the missing part, build the animal or bird from its parts, touch the part you hear
+  - [ ] New pictures through an asset request (Codex CLI, D73), Egyptian Arabic and English recordings, several levels of difficulty, draft until the specialist review
+- Depends on: BK-130, D6
+
+### BK-140 – Transport: parts and where it moves
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:content, area:content, area:child, lang:ar, lang:en
+- Story: As a child, I want to know the parts of vehicles and where each one moves, so that I understand the street around me.
+- Source: user, 2026-12-22 (Arabic text word for word in `USER_INPUT.md`)
+- Engines [Suggestion]: existing ones – missing part, build in steps, category sort, match related. No new code expected.
+- Acceptance criteria:
+  - [ ] Parts of vehicles (wheel, door, steering wheel, wing, sail…)
+  - [ ] Where each one moves: road, rails, water, air: sort and match
+  - [ ] New pictures through an asset request (Codex CLI, D73), Egyptian Arabic and English recordings, several levels of difficulty, draft until the specialist review
+- Depends on: BK-130, D6
+
+### BK-141 – Things that belong together and where things come from
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:content, area:content, area:child, lang:ar, lang:en
+- Story: As a child, I want to connect two things that belong together, so that I learn relations.
+- Source: user, 2026-12-22 (Arabic text word for word in `USER_INPUT.md`)
+- Engines [Suggestion]: existing ones – match related, memory cards with related pairs. No new code expected.
+- Acceptance criteria:
+  - [ ] Where things come from: hen and egg, cow and milk, bee and honey
+  - [ ] Things used together: charger and mobile phone, remote control and television, pen and notebook
+  - [ ] More pairs of both kinds proposed for the specialist review
+  - [ ] New pictures through an asset request (Codex CLI, D73), Egyptian Arabic and English recordings, several levels of difficulty, draft until the specialist review
+- Depends on: BK-058, D6
+
+### BK-142 – The home: names, functions, rooms, electrical devices
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:content, area:content, area:child, lang:ar, lang:en
+- Story: As a child, I want to know the things of my home, what each is for and which room it is in, so that I become more independent.
+- Source: user, 2026-12-22 (Arabic text word for word in `USER_INPUT.md`)
+- Engines [Suggestion]: existing ones – object function, category sort, match related, sounds with pictures. No new code expected.
+- Acceptance criteria:
+  - [ ] Names of things and what each one is for
+  - [ ] Contents of the home and the function of each thing
+  - [ ] Contents of the bathroom and their functions
+  - [ ] Contents of each room; "which room is this in?"
+  - [ ] Electrical devices sorted from things that are not electrical, with a safety word reviewed by the specialist
+  - [ ] New pictures through an asset request (Codex CLI, D73), Egyptian Arabic and English recordings, several levels of difficulty, draft until the specialist review
+- Depends on: BK-059, D6
