@@ -22,7 +22,7 @@ This list is made by a script from the content files of the app. It shows what i
 | … filled with a computer test voice, for drafts only (D18) | 159 |
 | Picture sets | 13 (202 items, 61 different picture files) |
 | … items without a spoken name | 166 |
-| Off-screen tasks | 8 |
+| Off-screen tasks | 37 |
 | Parent guidance pages | 9 |
 
 The instruction, the item names and the questions (commands, questions, answers) have a place for a voice in the files. All other texts (story pages, cards, baskets) have none.
@@ -3075,6 +3075,454 @@ Notes:
 
 Tasks for parents and child away from the screen.
 
+<a id="ost-aca-0001"></a>
+
+### Counting the stairs – <span dir="rtl">نعدّ السلم</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ACA-0001`, version 1 |
+| Primary skill | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نعدّ السلم</span> | Counting the stairs |
+| Task | <span dir="rtl">وإنتوا طالعين السلم، عدّوا كل سلمة مع بعض بصوت عالي.</span> | On the way up the stairs, count each step together out loud. |
+| What it trains | <span dir="rtl">عدّ الحاجات واحدة واحدة.</span> | Counting things one by one. |
+| How to help | <span dir="rtl">امسكوا إيد طفلك طول الوقت. قولوا رقم مع كل خطوة، وابدأوا بـ 3 سلالم بس. لو مفيش سلم، عدّوا خطواتكم في الصالة.</span> | Hold your child's hand all the time. Say one number with each step and start with only three steps. No stairs? Count your steps in the living room. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">عدّوا إنتوا، وخلّوا طفلك يقول آخر رقم بس.</span> | You count, and let your child say only the last number. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aca-0002"></a>
+
+### Number hunt – <span dir="rtl">ندوّر على الأرقام</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ACA-0002`, version 1 |
+| Primary skill | Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">ندوّر على الأرقام</span> | Number hunt |
+| Task | <span dir="rtl">لفّوا في البيت ودوّروا على الأرقام: على الساعة، والنتيجة، والريموت، وباب الشقة.</span> | Walk around the home and look for numbers: on the clock, the calendar, the remote control and the front door. |
+| What it trains | <span dir="rtl">معرفة شكل الأرقام وأسمائها.</span> | Knowing what numbers look like and what they are called. |
+| How to help | <span dir="rtl">اختاروا رقم واحد النهارده، زي 2، ودوّروا عليه في كل حتة. شاوروا عليه وقولوا اسمه.</span> | Choose one number for today, like 2, and look for it everywhere. Point to it and say its name. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">شاوروا على الرقم بنفسكم، وخلّوا طفلك يحط صباعه عليه.</span> | Point to the number yourself and let your child put a finger on it. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aca-0003"></a>
+
+### More or fewer? – <span dir="rtl">أكتر ولا أقل؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ACA-0003`, version 1 |
+| Primary skill | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">أكتر ولا أقل؟</span> | More or fewer? |
+| Task | <span dir="rtl">حطوا معلقتين في طبق و5 معالق في طبق تاني، وشوفوا مع بعض أنهي طبق فيه أكتر.</span> | Put two spoons on one plate and five on another, and see together which plate has more. |
+| What it trains | <span dir="rtl">معرفة الأكتر والأقل.</span> | Knowing more and fewer. |
+| How to help | <span dir="rtl">اسألوا: "فين الأكتر؟" واستنوا طفلك يشاور. بعدها انقلوا معالق من طبق للتاني واسألوا تاني.</span> | Ask "Which one has more?" and wait for your child to point. Then move some spoons to the other plate and ask again. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">خلّوا الفرق كبير وواضح: معلقة واحدة قدام معالق كتير.</span> | Make the difference big and clear: one spoon next to many spoons. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aca-0004"></a>
+
+### Drawing in flour – <span dir="rtl">نرسم في الدقيق</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ACA-0004`, version 1 |
+| Primary skill | Writing readiness / <span dir="rtl">الاستعداد للكتابة</span> (`ACA.WRR`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نرسم في الدقيق</span> | Drawing in flour |
+| Task | <span dir="rtl">افردوا شوية دقيق في صينية، وارسموا فيها خطوط ودواير بالصباع.</span> | Spread a little flour on a tray and draw lines and circles in it with a finger. |
+| What it trains | <span dir="rtl">الاستعداد للكتابة بحركة الصباع.</span> | Getting ready to write by moving a finger. |
+| How to help | <span dir="rtl">ارسموا خط الأول، وخلّوا طفلك يمشي عليه بصباعه، وبعدها يرسم لوحده. هزّوا الصينية وابدأوا من جديد. خليكم جنبه عشان الدقيق ما يروحش في العين أو البق.</span> | Draw a line first, let your child follow it with a finger, then draw alone. Shake the tray and start again. Stay close so that the flour stays away from eyes and mouth. |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">سيبوا طفلك يلعب بالدقيق زي ما يحب، وارسموا إنتوا خط واحد جنبه.</span> | Let your child play with the flour freely, and draw one line next to them. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-att-0001"></a>
+
+### Move and stop – <span dir="rtl">نمشي ونقف</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ATT-0001`, version 1 |
+| Primary skill | Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نمشي ونقف</span> | Move and stop |
+| Task | <span dir="rtl">شغّلوا أغنية واتحركوا مع بعض. لما الأغنية تقف، كله يقف زي التمثال.</span> | Play a song and move together. When the song stops, everybody stands still like a statue. |
+| What it trains | <span dir="rtl">إنه يوقّف حركته لما يسمع العلامة.</span> | Stopping a movement when there is a signal. |
+| How to help | <span dir="rtl">فضّوا مكان على الأرض الأول. العبوا مع طفلك وقفوا إنتوا كمان. قولوا "نقف!" مع وقوف الأغنية.</span> | Clear a space on the floor first. Play along and stop too. Say "stop!" when the song stops. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">امسكوا إيد طفلك وقفوا مع بعض، وخلّوا وقت الوقوف ثانية واحدة.</span> | Hold your child's hand, stop together, and keep the stop only one second long. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-att-0002"></a>
+
+### Where is the toy? – <span dir="rtl">فين اللعبة؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ATT-0002`, version 1 |
+| Primary skill | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">فين اللعبة؟</span> | Where is the toy? |
+| Task | <span dir="rtl">حطوا لعبة بيحبها طفلك في مكان باين وسط حاجات الأوضة، وخلّوه يدوّر عليها بعينيه.</span> | Put a toy your child likes in plain sight among the things in the room, and let your child look for it. |
+| What it trains | <span dir="rtl">التدوير بالعين على حاجة وسط حاجات كتير.</span> | Searching with the eyes among many things. |
+| How to help | <span dir="rtl">خلّوا اللعبة باينة ومش عالية، عشان طفلك ما يطلعش على حاجة. قولوا "قرّبت" لما يقرّب. بدّلوا: طفلك يحطها وإنتوا تدوّروا.</span> | Keep the toy visible and low, so that nobody climbs. Say "getting close" when your child is near. Then swap: your child places it and you look. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">حطوا اللعبة وسط 3 حاجات بس، وشاوروا ناحيتها.</span> | Put the toy among only three things and point towards it. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-att-0003"></a>
+
+### Folding towels – <span dir="rtl">نطبّق الفوط</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ATT-0003`, version 1 |
+| Primary skill | Sustained attention / <span dir="rtl">الانتباه المستمر</span> (`ATT.SUS`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نطبّق الفوط</span> | Folding towels |
+| Task | <span dir="rtl">بعد الغسيل، طبّقوا 4 فوط صغيرة مع بعض لحد ما تخلص.</span> | After the laundry, fold four small towels together until they are all done. |
+| What it trains | <span dir="rtl">إنه يكمّل حاجة واحدة لحد آخرها.</span> | Staying with one thing until it is finished. |
+| How to help | <span dir="rtl">حطوا الفوط الأربعة قدام طفلك عشان يشوف فاضل كام. اقعدوا جنبه واقفلوا التليفزيون. لما تخلصوا، قولوا "خلصنا!"</span> | Put all four towels in front of your child to show how many are left. Sit close and turn the TV off. When you finish, say "all done!" |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">طبّقوا فوطة واحدة بس، وخلّوا طفلك يعمل آخر طبقة.</span> | Fold only one towel and let your child do the last fold. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-att-0004"></a>
+
+### Change the move – <span dir="rtl">نبدّل الحركة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ATT-0004`, version 1 |
+| Primary skill | Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نبدّل الحركة</span> | Change the move |
+| Task | <span dir="rtl">قولوا أسماء حيوانات، وطفلك يسقّف مع كل اسم. بعد شوية بدّلوا: بدل التسقيف يرفع إيده.</span> | Say names of animals; your child claps at each one. After a while, change: raise a hand instead of clapping. |
+| What it trains | <span dir="rtl">إنه يبدّل من طريقة لطريقة تانية.</span> | Changing from one way of playing to another. |
+| How to help | <span dir="rtl">قولوا بوضوح: "دلوقتي هنبدّل!" ووروا الحركة الجديدة مرتين قبل ما تبدأوا.</span> | Say clearly "Now we change!" and show the new move twice before you start. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">خلّيكم على حركة واحدة النهارده، وجربوا التبديل يوم تاني.</span> | Keep one move for today and try the change another day. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aud-0001"></a>
+
+### Sounds of our home – <span dir="rtl">أصوات بيتنا</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-AUD-0001`, version 1 |
+| Primary skill | Identifying environmental sounds / <span dir="rtl">التعرّف على أصوات البيئة</span> (`AUD.ENV`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">أصوات بيتنا</span> | Sounds of our home |
+| Task | <span dir="rtl">اقعدوا ساكتين دقيقة، واسمعوا مع بعض أصوات البيت والشارع، وبعدها قولوا سمعتوا إيه.</span> | Sit quietly for a minute, listen to the sounds of the home and the street together, then say what you heard. |
+| What it trains | <span dir="rtl">معرفة الأصوات اللي حوالينا.</span> | Knowing the sounds around us. |
+| How to help | <span dir="rtl">اقفلوا التليفزيون. لما تسمعوا صوت، زي التلاجة أو الأسانسير أو عربية، اسألوا: "إيه ده؟" لو هتقفوا جنب الشباك، يكون مقفول وإنتوا جنبه.</span> | Turn the TV off. When you hear a sound, like the fridge, the lift or a car, ask "What is that?" If you stand by a window, keep it closed and stay close. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">اعملوا إنتوا صوت واحد معروف، زي خبط الباب، وخلّوا طفلك يعرفه.</span> | Make one well-known sound yourself, like a knock on the door, and let your child guess it. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aud-0002"></a>
+
+### Bring it, put it – <span dir="rtl">هات وحطّ</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-AUD-0002`, version 1 |
+| Primary skill | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">هات وحطّ</span> | Bring it, put it |
+| Task | <span dir="rtl">اطلبوا من طفلك طلب قصير بالكلام بس: "هات المخدة"، وبعدها "حطها على الكنبة".</span> | Ask for something short with words only: "Bring the pillow", then "Put it on the sofa". |
+| What it trains | <span dir="rtl">إنه يسمع الطلب ويعمله.</span> | Listening to a request and doing it. |
+| How to help | <span dir="rtl">قولوا الطلب مرة واحدة بهدوء واستنوا شوية. لما ينجح طلب واحد، جربوا طلبين ورا بعض. اختاروا حاجات خفيفة وما بتتكسرش.</span> | Say it once, calmly, and wait a little. When one request works, try two in a row. Choose light things that do not break. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">شاوروا على الحاجة وإنتوا بتتكلموا، وروحوا مع بعض تجيبوها.</span> | Point to the thing while you speak and fetch it together. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aud-0003"></a>
+
+### Shopping list – <span dir="rtl">طلبات السوبرماركت</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-AUD-0003`, version 1 |
+| Primary skill | Auditory memory / <span dir="rtl">الذاكرة السمعية</span> (`AUD.MEM`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">طلبات السوبرماركت</span> | Shopping list |
+| Task | <span dir="rtl">العبوا سوبرماركت في المطبخ: قولوا حاجتين، زي "عيش وخيار"، وطفلك يفتكرهم ويجيبهم.</span> | Play shop in the kitchen: name two things, like "bread and cucumber", and your child remembers and brings them. |
+| What it trains | <span dir="rtl">إنه يفتكر الكلام اللي سمعه.</span> | Remembering words that were heard. |
+| How to help | <span dir="rtl">حطوا 5 حاجات خفيفة على الترابيزة، بعيد عن البوتاجاز والسكاكين. قولوا الحاجتين وخلّوا طفلك يكررهم قبل ما يروح.</span> | Put five light things on the table, away from the cooker and knives. Name the two things and let your child repeat them before going. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">ابدأوا بحاجة واحدة، وقولوها تاني لما يطلب.</span> | Start with one thing and say it again when asked. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aud-0004"></a>
+
+### Tap like me – <span dir="rtl">خبّط زيي</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-AUD-0004`, version 1 |
+| Primary skill | Sound sequencing / <span dir="rtl">ترتيب الأصوات</span> (`AUD.SEQ`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">خبّط زيي</span> | Tap like me |
+| Task | <span dir="rtl">خبّطوا على الترابيزة بإيديكم خبطتين، وطفلك يخبّط زيكم. بعدها غيّروا الخبطات.</span> | Tap twice on the table with your hands and let your child tap the same. Then change the taps. |
+| What it trains | <span dir="rtl">إنه يفتكر ترتيب الأصوات ويعيده.</span> | Remembering the order of sounds and repeating it. |
+| How to help | <span dir="rtl">ابدأوا بخبطتين هاديين، وبعدها خبطة عالية وخبطة واطية. خلّوا طفلك يعمل هو كمان خبطات وإنتوا تقلّدوه.</span> | Start with two soft taps, then one loud and one soft. Let your child make taps too, and copy them. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">ارجعوا لخبطة واحدة، وخبّطوا مع بعض في نفس الوقت.</span> | Go back to one tap and tap together at the same time. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-cog-0001"></a>
+
+### What is missing? – <span dir="rtl">إيه اللي اختفى؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-COG-0001`, version 1 |
+| Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">إيه اللي اختفى؟</span> | What is missing? |
+| Task | <span dir="rtl">حطوا 3 حاجات من البيت تحت فوطة، زي كوباية بلاستيك ومعلقة ولعبة. شيلوا واحدة من غير ما طفلك يشوف، واسألوا: "إيه اللي اختفى؟"</span> | Put three things from home under a towel, like a plastic cup, a spoon and a toy. Take one away secretly and ask "What is missing?" |
+| What it trains | <span dir="rtl">إنه يفتكر حاجات شافها.</span> | Remembering things that were seen. |
+| How to help | <span dir="rtl">سمّوا الحاجات التلاتة مع بعض الأول. ادّوا طفلك وقت يفكّر. بدّلوا الأدوار: طفلك يخبّي وإنتوا تعرفوا.</span> | Name the three things together first. Give your child time to think. Swap roles: your child hides and you guess. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">استخدموا حاجتين بس، أو ورّوا طرف الحاجة المستخبية.</span> | Use only two things, or show a corner of the hidden one. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-cog-0002"></a>
+
+### Vegetable or fruit? – <span dir="rtl">خضار ولا فاكهة؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-COG-0002`, version 1 |
+| Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">خضار ولا فاكهة؟</span> | Vegetable or fruit? |
+| Task | <span dir="rtl">وإنتوا بتفضّوا شنطة السوق، حطوا الخضار في طبق والفاكهة في طبق تاني.</span> | While you empty the shopping bag, put the vegetables in one bowl and the fruit in another. |
+| What it trains | <span dir="rtl">تقسيم الحاجات لمجموعات.</span> | Putting things into groups. |
+| How to help | <span dir="rtl">امسكوا حاجة وقولوا اسمها واسألوا: "دي تروح فين؟" ابدأوا بنوعين بس: طماطم وبرتقان. خليكم جنب طفلك، والحاجات الصغيرة زي العنب تتشال بعيد.</span> | Hold one thing, say its name and ask "Where does it go?" Start with only two kinds: tomatoes and oranges. Stay close and keep small things such as grapes away. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">حطوا إنتوا أول حاجة في كل طبق، وخلّوا طفلك يكمّل الباقي.</span> | Put the first one in each bowl yourself and let your child do the rest. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-cog-0003"></a>
+
+### A sandwich in order – <span dir="rtl">ساندوتش بالترتيب</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-COG-0003`, version 1 |
+| Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">ساندوتش بالترتيب</span> | A sandwich in order |
+| Task | <span dir="rtl">اعملوا ساندوتش جبنة مع بعض، وقولوا الخطوات: الأول العيش، بعدين الجبنة، وفي الآخر نقفله.</span> | Make a cheese sandwich together and say the steps: first the bread, then the cheese, and last we close it. |
+| What it trains | <span dir="rtl">ترتيب خطوات حاجة بيعملها كل يوم.</span> | Putting the steps of an everyday thing in order. |
+| How to help | <span dir="rtl">جهّزوا العيش مفتوح، وخلّوا طفلك يفرد الجبنة بضهر المعلقة، من غير سكينة. اسألوا قبل كل خطوة: "وبعدين؟"</span> | Open the bread yourself and let your child spread the cheese with the back of a spoon, no knife. Before each step ask "And then?" |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">اعملوا إنتوا أول خطوتين، وخلّوا طفلك يقفل الساندوتش.</span> | Do the first two steps yourself and let your child close the sandwich. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-cog-0004"></a>
+
+### Float or sink? – <span dir="rtl">يعوم ولا يغرق؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-COG-0004`, version 1 |
+| Primary skill | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">يعوم ولا يغرق؟</span> | Float or sink? |
+| Task | <span dir="rtl">املوا طبق غويط بشوية مية، وجربوا: المعلقة تعوم ولا تغرق؟ والكوباية البلاستيك؟</span> | Put a little water in a deep dish and try: does the spoon float or sink? And the plastic cup? |
+| What it trains | <span dir="rtl">معرفة إن كل حاجة بنعملها بيحصل بعدها حاجة.</span> | Seeing that what we do makes something happen. |
+| How to help | <span dir="rtl">اسألوا قبل كل مرة: "هيحصل إيه؟" وبعدها جربوا. استخدموا حاجات كبيرة ما تتبلعش. ما تسيبوش طفلك لوحده مع المية ولا دقيقة، وفضّوا الطبق أول ما تخلصوا.</span> | Before each try ask "What will happen?", then test it. Use big things that cannot be swallowed. Never leave your child alone with the water, not even for a minute, and empty the dish as soon as you finish. |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">سيبوا طفلك يحط الحاجات بنفسه من غير أسئلة، وقولوا إنتوا اللي حصل.</span> | Let your child drop the things in without questions, and say what happened yourself. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
 <a id="ost-dls-0001"></a>
 
 ### Washing hands step by step – <span dir="rtl">غسل الإيدين خطوة خطوة</span>
@@ -3159,6 +3607,62 @@ Notes:
 
 ---
 
+<a id="ost-dls-0004"></a>
+
+### Steps before sleep – <span dir="rtl">خطوات قبل النوم</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-DLS-0004`, version 1 |
+| Primary skill | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) |
+| Times per week | 5 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">خطوات قبل النوم</span> | Steps before sleep |
+| Task | <span dir="rtl">اعملوا نفس الـ 3 خطوات كل ليلة: البيجاما، غسيل السنان، وبعدها الحدوتة.</span> | Do the same three steps every night: pyjamas, brushing teeth, then the story. |
+| What it trains | <span dir="rtl">معرفة ترتيب خطوات اليوم.</span> | Knowing the order of the day. |
+| How to help | <span dir="rtl">قولوا قبل كل خطوة: "الأول البيجاما، وبعدين السنان". بعد كام يوم اسألوا طفلك: "وبعدين إيه؟" خليكم جنبه في الحمام.</span> | Before each step say "First pyjamas, then teeth". After a few days ask your child "And then?" Stay close in the bathroom. |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، 5 مرات في الأسبوع.</span> | About 10 minutes, five times a week. |
+| If the child gets frustrated | <span dir="rtl">ساعدوا في الخطوة اللي مش حابّها، وخلّوا الحدوتة دايمًا في الآخر.</span> | Help with the step your child does not like, and always keep the story for the end. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-dls-0005"></a>
+
+### Setting the table – <span dir="rtl">نجهّز السفرة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-DLS-0005`, version 1 |
+| Primary skill | Independence / <span dir="rtl">الاستقلالية</span> (`DLS.IND`) |
+| Times per week | 5 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نجهّز السفرة</span> | Setting the table |
+| Task | <span dir="rtl">قبل الغدا، خلّوا طفلك يحط طبق بلاستيك ومعلقة لكل واحد في العيلة.</span> | Before lunch, let your child put a plastic plate and a spoon for everybody in the family. |
+| What it trains | <span dir="rtl">إنه يعمل حاجات في البيت بمساعدة أقل.</span> | Doing things at home with less help. |
+| How to help | <span dir="rtl">ادّوا طفلك حاجة واحدة كل مرة، وقولوا: "دي لبابا". السكاكين والإزاز والأكل السخن عليكم إنتوا.</span> | Give your child one thing at a time and say "This is for Daddy". You take care of knives, glasses and hot food. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 5 مرات في الأسبوع.</span> | About 5 to 10 minutes, five times a week. |
+| If the child gets frustrated | <span dir="rtl">خلّوا طفلك يحط طبقه هو بس، واشكروه.</span> | Let your child put only their own plate, and say thank you. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
 <a id="ost-lng-0001"></a>
 
 ### Naming things at home – <span dir="rtl">تسمية حاجات البيت</span>
@@ -3187,13 +3691,97 @@ Notes:
 
 ---
 
+<a id="ost-lng-0002"></a>
+
+### Family photos – <span dir="rtl">صور العيلة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-LNG-0002`, version 1 |
+| Primary skill | Describing pictures / <span dir="rtl">وصف الصور</span> (`LNG.DES`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">صور العيلة</span> | Family photos |
+| Task | <span dir="rtl">اتفرجوا على صورة من صور العيلة، واحكوا مع بعض: مين ده؟ وبيعمل إيه؟</span> | Look at a family photo and talk about it together: who is this? What are they doing? |
+| What it trains | <span dir="rtl">إنه يوصف اللي شايفه في الصورة.</span> | Telling what is in a picture. |
+| How to help | <span dir="rtl">قولوا جملة قصيرة الأول: "تيتة بتضحك"، وبعدها استنوا طفلك يقول حاجة. الكلمة الواحدة كويسة، والإشارة كمان كويسة.</span> | Say a short sentence first, like "Grandma is laughing", then wait for your child to say something. One word is good, and pointing is good too. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">اسألوا "فين بابا؟" وخلّوا طفلك يشاور بس.</span> | Ask "Where is Daddy?" and let your child only point. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-lng-0003"></a>
+
+### Bedtime story – <span dir="rtl">حدوتة قبل النوم</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-LNG-0003`, version 1 |
+| Primary skill | Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">حدوتة قبل النوم</span> | Bedtime story |
+| Task | <span dir="rtl">احكوا حدوتة قصيرة قبل النوم، وبعدها اسألوا سؤال واحد: "مين كان في الحدوتة؟"</span> | Tell a short story before sleep, then ask one question: "Who was in the story?" |
+| What it trains | <span dir="rtl">فهم الحدوتة.</span> | Understanding a story. |
+| How to help | <span dir="rtl">احكوا بهدوء وبجُمل قصيرة، واحكوا نفس الحدوتة كذا يوم ورا بعض. وقّفوا شوية قبل الآخر، وخلّوا طفلك يقول إيه اللي هيحصل.</span> | Speak calmly in short sentences, and tell the same story a few days in a row. Pause before the end and let your child say what will happen. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">قصّروا الحدوتة، وجاوبوا على السؤال مع بعض.</span> | Make the story shorter and answer the question together. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-lng-0004"></a>
+
+### Which one would you like? – <span dir="rtl">تحب إيه؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-LNG-0004`, version 1 |
+| Primary skill | Expressive language / <span dir="rtl">اللغة التعبيرية</span> (`LNG.EXP`) |
+| Times per week | 5 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">تحب إيه؟</span> | Which one would you like? |
+| Task | <span dir="rtl">قبل الأكل أو اللبس، ورّوا طفلك حاجتين واسألوا: "عايز ده ولا ده؟" واستنوا يختار.</span> | Before eating or dressing, show your child two things and ask "This one or this one?", then wait for a choice. |
+| What it trains | <span dir="rtl">إنه يعبّر عن اللي عايزه.</span> | Showing what one wants. |
+| How to help | <span dir="rtl">امسكوا الحاجتين قدام عينيه وقولوا اسم كل واحدة. اقبلوا الكلمة أو الإشارة أو البصّة، وقولوا إنتوا الكلمة: "عايز موز!"</span> | Hold both things at eye level and name each one. Accept a word, a point or a look, and say the word yourself: "You want the banana!" |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 5 مرات في الأسبوع.</span> | About 5 to 10 minutes, five times a week. |
+| If the child gets frustrated | <span dir="rtl">قدّموا الحاجة اللي بيحبها وحاجة تانية مش بيحبها، عشان الاختيار يبقى سهل.</span> | Offer something your child loves and something your child does not like, so that choosing is easy. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
 <a id="ost-mot-0001"></a>
 
 ### Threading big beads – <span dir="rtl">خرز كبير في خيط</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `OST-MOT-0001`, version 1 |
+| ID and version | `OST-MOT-0001`, version 2 |
 | Primary skill | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) |
 | Times per week | 3 |
 | Age and level | not in the files (there is no field for them) |
@@ -3206,7 +3794,7 @@ Notes:
 | Name | <span dir="rtl">خرز كبير في خيط</span> | Threading big beads |
 | Task | <span dir="rtl">خرّزوا خرز كبير أو مكرونة في رباط جزمة مع بعض.</span> | Thread big beads or pasta onto a shoelace together. |
 | What it trains | <span dir="rtl">استخدام عضلات الإيد والصوابع الصغيرة.</span> | Using the small muscles of the hands and fingers. |
-| How to help | <span dir="rtl">ثبّتوا الرباط عشان طفلك بس يزق الخرزة. ابدأوا بخرز كبير.</span> | Hold the lace still so your child only pushes the bead. Use big beads first. |
+| How to help | <span dir="rtl">ثبّتوا الرباط عشان طفلك بس يزق الخرزة. ابدأوا بخرز كبير. خليكم جنب طفلك: الخرز والمكرونة ما يتحطوش في البق.</span> | Hold the lace still so your child only pushes the bead. Use big beads first. Stay close: beads and pasta do not go in the mouth. |
 | How long and how often | <span dir="rtl">حوالي 10 دقايق، 3 مرات في الأسبوع.</span> | About 10 minutes, three times a week. |
 | If the child gets frustrated | <span dir="rtl">استخدموا خرز أقل وأكبر، أو حطوا إيدكم فوق إيد طفلك في أول كام خرزة.</span> | Use fewer and bigger beads, or put your hand over your child's hand for the first ones. |
 
@@ -3237,6 +3825,62 @@ Notes:
 | How to help | <span dir="rtl">ورّوا طفلك شكل واحد، وبعدها خلّوه يقلّده. سمّوا كل شكل بتعملوه.</span> | Show one shape, then let your child copy it. Name each shape you make. |
 | How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
 | If the child gets frustrated | <span dir="rtl">خلّوا العجين أنعم، واكتفوا بشكل واحد: الكورة.</span> | Make the dough softer and keep only one shape, the ball. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-mot-0003"></a>
+
+### Pillow path – <span dir="rtl">طريق المخدات</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-MOT-0003`, version 1 |
+| Primary skill | Motor planning / <span dir="rtl">التخطيط الحركي</span> (`MOT.PLN`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">طريق المخدات</span> | Pillow path |
+| Task | <span dir="rtl">اعملوا طريق على الأرض بالمخدات: نمشي عليها، ونلف حوالين الكرسي، ونزحف تحت الترابيزة.</span> | Make a path on the floor with pillows: step on them, walk around the chair and crawl under the table. |
+| What it trains | <span dir="rtl">إنه يخطّط حركته وينفّذها.</span> | Planning a movement and doing it. |
+| How to help | <span dir="rtl">اعملوا الطريق قدام طفلك وهو يتفرج، وبعدها يجرّب. خلّوا المخدات على سجادة ما بتزحلقش، بعيد عن الحروف الحادة والبلكونة، وخليكم جنبه.</span> | Go through the path while your child watches, then let your child try. Put the pillows on a rug that does not slip, away from sharp corners and the balcony, and stay close. |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">خلّوها خطوتين بس، وامسكوا إيد طفلك.</span> | Keep only two steps and hold your child's hand. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-mot-0004"></a>
+
+### Tearing paper – <span dir="rtl">نقطّع ورق بإيدينا</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-MOT-0004`, version 1 |
+| Primary skill | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نقطّع ورق بإيدينا</span> | Tearing paper |
+| Task | <span dir="rtl">قطّعوا ورق جرايد قديم بإيديكم حتت كبيرة، من غير مقص، واعملوا منها كورة.</span> | Tear old newspaper into big pieces with your hands, no scissors, and make a ball out of them. |
+| What it trains | <span dir="rtl">تقوية استخدام الصوابع.</span> | Using the fingers with more practice. |
+| How to help | <span dir="rtl">ابدأوا القطع بنفسكم من طرف الورقة، وخلّوا طفلك يكمّل الشد. اغسلوا إيديكم بعدها، وخلّوا الورق بعيد عن البق.</span> | Start the tear at the edge of the paper and let your child pull it further. Wash hands afterwards and keep the paper away from the mouth. |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">استخدموا ورق مناديل، بيتقطع أسهل.</span> | Use paper tissues; they tear more easily. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -3293,6 +3937,174 @@ Notes:
 | How to help | <span dir="rtl">اتدرّبوا وطفلك هادي، مش وهو متضايق. اعملوها مع بعض وببطء.</span> | Practise when your child is calm, not during an upset. Do it together, slowly. |
 | How long and how often | <span dir="rtl">حوالي 3 إلى 5 دقايق، 3 مرات في الأسبوع.</span> | About 3 to 5 minutes, three times a week. |
 | If the child gets frustrated | <span dir="rtl">وقفوا وجربوا يوم تاني. نفس أو اتنين كفاية في الأول.</span> | Stop and try another day. One or two breaths are enough at first. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-soc-0003"></a>
+
+### Faces in the mirror – <span dir="rtl">وشوش في المراية</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-SOC-0003`, version 1 |
+| Primary skill | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">وشوش في المراية</span> | Faces in the mirror |
+| Task | <span dir="rtl">اقفوا قدام المراية مع بعض، واعملوا وش فرحان، وبعدها زعلان، وبعدها مستغرب.</span> | Stand in front of the mirror together and make a happy face, then a sad one, then a surprised one. |
+| What it trains | <span dir="rtl">معرفة المشاعر من الوش.</span> | Knowing feelings from a face. |
+| How to help | <span dir="rtl">سمّوا كل وش: "أنا فرحان!" وخلّوا طفلك يقلّده، وبعدها يعمل هو وش وإنتوا تعرفوه.</span> | Name each face: "I am happy!" Let your child copy it, then make a face for you to guess. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">اكتفوا بالوش الفرحان، واضحكوا مع بعض.</span> | Keep only the happy face and laugh together. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-soc-0004"></a>
+
+### Hello and goodbye – <span dir="rtl">نسلّم ونقول باي</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-SOC-0004`, version 1 |
+| Primary skill | Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نسلّم ونقول باي</span> | Hello and goodbye |
+| Task | <span dir="rtl">اتدرّبوا على السلام بالعروسة أو الدبدوب: نخبّط على الباب، نقول "أهلًا"، وفي الآخر "باي".</span> | Practise greetings with a doll or teddy: knock on the door, say "hello", and at the end "goodbye". |
+| What it trains | <span dir="rtl">معرفة نقول إيه لما نقابل حد ولما يمشي.</span> | Knowing what to say when we meet somebody and when they leave. |
+| How to help | <span dir="rtl">خلّوا الدبدوب يسلّم على طفلك الأول. شاوروا بإيديكم وإنتوا بتتكلموا. بعدها جربوا مع حد من العيلة.</span> | Let the teddy greet your child first. Wave while you speak. Later, try it with someone from the family. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">التلويح بالإيد كفاية. ما تضغطوش على طفلك يسلّم على حد.</span> | A wave of the hand is enough. Do not push your child to greet anybody. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-vis-0001"></a>
+
+### Colour of the day – <span dir="rtl">لون النهارده</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-VIS-0001`, version 1 |
+| Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">لون النهارده</span> | Colour of the day |
+| Task | <span dir="rtl">اختاروا لون، زي الأحمر، ولمّوا 3 حاجات من البيت بنفس اللون في صندوق.</span> | Choose a colour, like red, and collect three things of that colour from the home in a box. |
+| What it trains | <span dir="rtl">معرفة الألوان.</span> | Knowing colours. |
+| How to help | <span dir="rtl">البسوا أو امسكوا حاجة باللون ده عشان طفلك يقارن. قولوا اسم اللون مع كل حاجة: "كوباية حمرا". اختاروا حاجات ما بتتكسرش.</span> | Wear or hold something of that colour so that your child can compare. Say the colour with each thing: "a red cup". Choose things that do not break. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">حطوا قدام طفلك حاجتين بس، واسألوا: "فين الأحمر؟"</span> | Put only two things in front of your child and ask "Which one is red?" |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-vis-0002"></a>
+
+### Pairs of socks – <span dir="rtl">كل شراب وأخوه</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-VIS-0002`, version 1 |
+| Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">كل شراب وأخوه</span> | Pairs of socks |
+| Task | <span dir="rtl">بعد الغسيل، حطوا الشرابات على السرير، ودوّروا مع بعض على كل شراب وأخوه.</span> | After the laundry, put the socks on the bed and find the two that go together. |
+| What it trains | <span dir="rtl">إنه يلاقي الحاجات اللي زي بعض.</span> | Finding things that are the same. |
+| How to help | <span dir="rtl">ابدأوا بـ 3 أجواز مختلفين خالص. ارفعوا شراب واسألوا: "فين اللي زيه؟"</span> | Start with three pairs that look very different. Hold up a sock and ask "Where is the same one?" |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">حطوا قدام طفلك شرابين بس، أو قرّبوا الاتنين الصح من بعض.</span> | Show only two socks, or move the right two closer together. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-vis-0003"></a>
+
+### Where is the pillow? – <span dir="rtl">المخدة فين؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-VIS-0003`, version 1 |
+| Primary skill | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">المخدة فين؟</span> | Where is the pillow? |
+| Task | <span dir="rtl">العبوا بمخدة صغيرة: حطوها فوق الكرسي، تحت الترابيزة، جنب الباب، وقولوا المكان مع بعض.</span> | Play with a small pillow: put it on the chair, under the table, next to the door, and say the place together. |
+| What it trains | <span dir="rtl">معرفة فوق وتحت وجنب.</span> | Knowing on, under and next to. |
+| How to help | <span dir="rtl">خلّوا طفلك يحطها مرة وإنتوا تقولوا المكان، وبعدها بدّلوا. الأماكن تكون واطية عشان محدش يطلع على كرسي.</span> | Let your child place it while you say where it is, then swap. Keep the places low so that nobody climbs on a chair. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">العبوا بكلمتين بس: فوق وتحت.</span> | Play with only two words: on and under. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-vis-0004"></a>
+
+### Shapes at home – <span dir="rtl">أشكال في بيتنا</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-VIS-0004`, version 1 |
+| Primary skill | Shape recognition / <span dir="rtl">التعرّف على الأشكال</span> (`VIS.SHP`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">أشكال في بيتنا</span> | Shapes at home |
+| Task | <span dir="rtl">لفّوا في البيت ودوّروا على حاجات مدوّرة، زي الطبق والساعة، وبعدها حاجات مربّعة، زي المخدة.</span> | Walk around the home and look for round things, like a plate or a clock, then square things, like a cushion. |
+| What it trains | <span dir="rtl">معرفة الأشكال.</span> | Knowing shapes. |
+| How to help | <span dir="rtl">مشّوا صباعكم مع بعض حوالين الشكل وقولوا اسمه. اختاروا شكل واحد كل مرة.</span> | Run a finger around the shape together and say its name. Choose one shape each time. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">ورّوا طفلك طبق، ودوّروا على حاجة واحدة بس زيه.</span> | Show your child a plate and look for only one thing like it. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
