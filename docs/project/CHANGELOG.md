@@ -1,5 +1,15 @@
 # Changelog
 
+## BK-121: child area after the UI/UX review (2026-12-22, PR from binaa/ux-child)
+- Every question that depends on a word names its own recording; it plays after the sentence and again with the speaker button. "Find this colour" also shows a colour patch.
+- While such a recording is missing, the activity is not offered to a child playing alone; it stays available in center sessions, where an adult reads the word. Today this hides the feelings games: only the worlds "Thinking" and "Shapes and colours" have games for a child alone. Recorded words bring the games back without a code change (BK-119).
+- The character listens during a question and cheers after a right answer; it no longer points at the cards (AR-037). No character beside picture searches, so the scene gets the full width.
+- Leaving a game goes straight back to the child's own page, without the adult check; both pause choices have a picture. Answers so far are kept and the activity is recorded as not completed. The adult check stays on the way out of the child area (FR-CM-09 updated).
+- Calm mode has a plain background without waves on all child screens, and on welcome, picker, choice and rotate.
+- Skills world: worlds with games first and large, the others in a small row "We play here later".
+- Rewards in two rows of large tiles with a filling bar; "My progress" with large coloured pictures.
+- Not verified: a real device, sound on a device.
+
 ## BK-123: adult pages of the app after the UI/UX review (2026-12-22, PR from binaa/ux-adult)
 - Sign-out: the main button sends the waiting results and signs out only when all arrived; "sign out and delete N results" is set apart.
 - Consent: short points instead of one paragraph. Builds for real families refuse consent while the legal text is a draft. When the text is signed off, `consentSummaryVersion` and the consent texts change together (D7).
