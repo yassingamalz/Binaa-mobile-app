@@ -15,6 +15,7 @@ import '../common/illustrations.dart';
 import '../common/orientation_lock.dart';
 import '../common/voice_prompts.dart';
 import '../features/child/child_data.dart';
+import '../features/child/child_progress.dart' show RewardStep;
 import 'activity_catalog.dart';
 import 'center_session.dart';
 import 'completed_view.dart';
@@ -25,6 +26,18 @@ const Duration praiseDuration = Duration(milliseconds: 1700);
 
 /// How long the calm "try again" cue stays before the question reopens.
 const Duration tryAgainDuration = Duration(milliseconds: 1300);
+
+/// Longest wait for a feedback voice: a player that never says "finished"
+/// does not hold the game.
+const Duration feedbackVoiceLimit = Duration(seconds: 4);
+
+/// Recorded feedback sentences per language: `praise`, `praise_2`, … One
+/// after the other, so a child who plays often does not hear the same
+/// sentence each time (BK-126).
+const Map<String, Map<String, int>> feedbackVoiceVariants = {
+  'praise': {'ar': 3, 'en': 2},
+  'try_again': {'ar': 2, 'en': 2},
+};
 
 /// Sizes of the game screens (D61): the 393-dp phone size on every phone
 /// (a little less on narrower ones) and ×1.5 on tablets.
@@ -72,6 +85,8 @@ class ActivityPlayerScreen extends ConsumerWidget {
     this.random,
     this.assignmentId,
     this.lastOfToday = false,
+    this.session,
+    this.nextActivityId,
   });
 
   final String activityId;
@@ -82,6 +97,14 @@ class ActivityPlayerScreen extends ConsumerWidget {
   /// This is the last open activity of today's list (FR-CM-02): the end
   /// screen is the "day completed" variant without «نشاط جديد».
   final bool lastOfToday;
+
+  /// Games of today finished (this one included) and planned, shown on the
+  /// end screen (BK-127); null outside today's list.
+  final ({int done, int total})? session;
+
+  /// The game [onNewActivity] opens, shown as a picture on the end screen;
+  /// null when it is not known.
+  final String? nextActivityId;
 
   /// Back to the child's own page the game was opened from (end screen
   /// «العودة», or leaving early). A child page needs no adult gate
@@ -112,6 +135,8 @@ class ActivityPlayerScreen extends ConsumerWidget {
               random: random,
               assignmentId: assignmentId,
               lastOfToday: lastOfToday,
+              session: session,
+              nextActivityId: nextActivityId,
             ),
             AsyncError() => _LoadError(onExit: onExit),
             _ => const SizedBox.shrink(),
@@ -160,6 +185,8 @@ class _Player extends ConsumerStatefulWidget {
     this.random,
     this.assignmentId,
     this.lastOfToday = false,
+    this.session,
+    this.nextActivityId,
   });
 
   final LoadedActivity activity;
@@ -168,6 +195,8 @@ class _Player extends ConsumerStatefulWidget {
   final math.Random? random;
   final String? assignmentId;
   final bool lastOfToday;
+  final ({int done, int total})? session;
+  final String? nextActivityId;
 
   @override
   ConsumerState<_Player> createState() => _PlayerState();
@@ -180,6 +209,12 @@ class _PlayerState extends ConsumerState<_Player> {
     OrientationLock.landscape,
   );
   Timer? _feedbackTimer;
+
+  /// Number of the feedback shown now; an older one no longer continues.
+  int _feedbackRound = 0;
+
+  /// How often each feedback sentence was needed in this game.
+  final Map<String, int> _feedbackCount = {};
   bool _continueOnResume = false;
   RunnerPhase _lastPhase = RunnerPhase.ready;
   int _lastHint = 0;
@@ -288,9 +323,19 @@ class _PlayerState extends ConsumerState<_Player> {
       ? ContentLocale.en
       : ContentLocale.ar;
 
-  void _voice(String name) {
+  Future<void> _voice(String name) {
     final girl = _gender == ChildGender.girl ? '_girl' : '';
-    _voices.play('$name$girl', Localizations.localeOf(context));
+    return _voices.play('$name$girl', Localizations.localeOf(context));
+  }
+
+  /// The next recorded sentence of [name] ([feedbackVoiceVariants]).
+  String _nextVariant(String name) {
+    final language = Localizations.localeOf(context).languageCode;
+    final variants = feedbackVoiceVariants[name]?[language] ?? 1;
+    final used = _feedbackCount[name] ?? 0;
+    _feedbackCount[name] = used + 1;
+    final variant = used % variants + 1;
+    return variant == 1 ? name : '${name}_$variant';
   }
 
   /// Asset of the spoken instruction for this child, if any.
@@ -341,11 +386,9 @@ class _PlayerState extends ConsumerState<_Player> {
       _lastPhase = phase;
       switch (phase) {
         case RunnerPhase.feedbackCorrect:
-          _voice('praise');
-          _scheduleContinue(praiseDuration);
+          _feedback('praise', praiseDuration);
         case RunnerPhase.feedbackTryAgain:
-          _voice('try_again');
-          _scheduleContinue(tryAgainDuration);
+          _feedback('try_again', tryAgainDuration);
         case RunnerPhase.ended:
           _voice('activity_done');
           _recordCompletion();
@@ -366,10 +409,17 @@ class _PlayerState extends ConsumerState<_Player> {
     if (mounted) setState(() {});
   }
 
+  /// The way to the next sticker, for the end screen.
+  RewardStep? _reward;
+
   /// BK-067: stars, badges and the journey count a completed activity;
   /// the "done today" checks read the new result.
   void _recordCompletion() {
     final domain = widget.activity.config.domain.value;
+    final before = ref.read(childProgressProvider).value;
+    if (before != null) {
+      _reward = RewardStep.between(before, before.withCompletion(domain));
+    }
     unawaited(
       ref
           .read(childProgressProvider.notifier)
@@ -379,15 +429,38 @@ class _PlayerState extends ConsumerState<_Player> {
     ref.invalidate(playedTodayProvider);
   }
 
-  void _scheduleContinue(Duration after) {
-    _feedbackTimer?.cancel();
-    _feedbackTimer = Timer(after, () {
-      if (!mounted) return;
+  /// Says the feedback [name] and goes on when it has been on screen for
+  /// [atLeast] and the voice has finished, so the next question never cuts
+  /// the sentence (BK-126).
+  void _feedback(String name, Duration atLeast) {
+    final round = ++_feedbackRound;
+    var shown = false;
+    var spoken = false;
+    void goOn() {
+      if (!mounted || round != _feedbackRound || !shown || !spoken) return;
+      _feedbackRound++;
+      _feedbackTimer?.cancel();
       if (_runner.paused) {
         _continueOnResume = true;
       } else {
         _runner.continueAfterFeedback();
       }
+    }
+
+    void voiceEnded() {
+      spoken = true;
+      goOn();
+    }
+
+    _voice(_nextVariant(name))
+        .then((_) => voiceEnded(), onError: (Object _) => voiceEnded());
+    _feedbackTimer?.cancel();
+    _feedbackTimer = Timer(atLeast, () {
+      shown = true;
+      if (!spoken) {
+        _feedbackTimer = Timer(feedbackVoiceLimit - atLeast, voiceEnded);
+      }
+      goOn();
     });
   }
 
@@ -414,6 +487,9 @@ class _PlayerState extends ConsumerState<_Player> {
   Widget build(BuildContext context) {
     // Rebuild when the boy / girl choice is read from the device.
     ref.watch(childGenderProvider);
+    // Read from the start, so the end screen knows the stars before and
+    // after this game.
+    ref.watch(childProgressProvider);
     final f = HomeSizes.factor(MediaQuery.sizeOf(context));
     final m = PlaySizes(f);
     final ended = _runner.phase == RunnerPhase.ended;
@@ -433,6 +509,13 @@ class _PlayerState extends ConsumerState<_Player> {
                               .childDayCompletedPraise(_genderArg)
                         : AppLocalizations.of(context).playPraise(_genderArg),
                     showNewActivity: !widget.lastOfToday,
+                    session: widget.session,
+                    reward: _reward,
+                    next: switch (widget.nextActivityId) {
+                      final id? when !widget.lastOfToday =>
+                        ref.watch(activityProvider(id)).value,
+                      _ => null,
+                    },
                     gender: _gender,
                     sizes: m,
                     onNewActivity: widget.onNewActivity,
@@ -521,15 +604,45 @@ class _PlayerState extends ConsumerState<_Player> {
                     child: Column(
                       children: [
                         SizedBox(height: m.gap * 1.6),
-                        PromptBar(
-                          text: applyNumerals(
-                            strings.text(instruction, addressee: addressee),
-                            eastern: eastern,
+                        // The feedback takes the place of the sentence, so
+                        // the games get the rest of the height (BK-127).
+                        SizedBox(
+                          height: m.prompt * 1.12,
+                          child: Center(
+                            child: switch (phase) {
+                              RunnerPhase.feedbackCorrect => FeedbackBanner(
+                                kind: FeedbackKind.praise,
+                                text: l10n.playPraise(_genderArg),
+                                height: m.banner,
+                                textStyle: boldStyle.copyWith(
+                                  fontSize: m.bannerFont,
+                                ),
+                              ),
+                              RunnerPhase.feedbackTryAgain => FeedbackBanner(
+                                kind: FeedbackKind.tryAgain,
+                                text: l10n.playTryAgain(_genderArg),
+                                height: m.banner,
+                                textStyle: boldStyle.copyWith(
+                                  fontSize: m.bannerFont,
+                                ),
+                              ),
+                              _ => PromptBar(
+                                text: applyNumerals(
+                                  strings.text(
+                                    instruction,
+                                    addressee: addressee,
+                                  ),
+                                  eastern: eastern,
+                                ),
+                                onReplay: _playInstruction,
+                                replayLabel: l10n.playReplayInstruction,
+                                height: m.prompt,
+                                textStyle: boldStyle.copyWith(
+                                  fontSize: m.promptFont,
+                                ),
+                              ),
+                            },
                           ),
-                          onReplay: _playInstruction,
-                          replayLabel: l10n.playReplayInstruction,
-                          height: m.prompt,
-                          textStyle: boldStyle.copyWith(fontSize: m.promptFont),
                         ),
                         SizedBox(height: m.gap * 1.6),
                         Expanded(
@@ -561,32 +674,7 @@ class _PlayerState extends ConsumerState<_Player> {
                             ),
                           ),
                         ),
-                        SizedBox(height: m.gap),
-                        SizedBox(
-                          height: m.banner,
-                          child: Center(
-                            child: switch (phase) {
-                              RunnerPhase.feedbackCorrect => FeedbackBanner(
-                                kind: FeedbackKind.praise,
-                                text: l10n.playPraise(_genderArg),
-                                height: m.banner,
-                                textStyle: boldStyle.copyWith(
-                                  fontSize: m.bannerFont,
-                                ),
-                              ),
-                              RunnerPhase.feedbackTryAgain => FeedbackBanner(
-                                kind: FeedbackKind.tryAgain,
-                                text: l10n.playTryAgain(_genderArg),
-                                height: m.banner,
-                                textStyle: boldStyle.copyWith(
-                                  fontSize: m.bannerFont,
-                                ),
-                              ),
-                              _ => const SizedBox.shrink(),
-                            },
-                          ),
-                        ),
-                        SizedBox(height: m.gap * 1.2),
+                        SizedBox(height: m.gap * 1.6),
                       ],
                     ),
                   ),

@@ -68,10 +68,11 @@ Future<PlayerHarness> pumpPlayer(
   ContentReader? reader,
   String? assignmentId,
   bool lastOfToday = false,
+  RecordingVoice? withVoice,
   List<Override> overrides = const [],
 }) async {
   final sink = MemoryResultSink();
-  final voice = RecordingVoice();
+  final voice = withVoice ?? RecordingVoice();
   final exits = <String>[];
   final newActivities = <String>[];
   await tester.pumpWidget(

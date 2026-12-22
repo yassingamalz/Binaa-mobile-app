@@ -1,0 +1,257 @@
+{
+ "app/ar/praise_girl.mp3": {
+  "text": "برافو عليكي! شاطرة!",
+  "attempts": [
+   {
+    "take": "praise_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.61,
+    "words": [
+     "برافو عليكي، شاطرة.",
+     "برافو عليكي شاطرة."
+    ],
+    "latin": "brāvo ʿalēki, šāṭra.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "app/ar/praise_2_girl.mp3": {
+  "text": "ممتازة! إجابة صح!",
+  "attempts": [
+   {
+    "take": "praise_2_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.85,
+    "words": [
+     "ممتازة، إجابة صح.",
+     "ممتازة، إجابة صح."
+    ],
+    "latin": "mumtāza, ʾijāba ṣaḥ",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "ar/audio/instr/instr_odd_one_out.mp3": {
+  "text": "دوّر على الحاجة المختلفة، ودوس عليها!",
+  "attempts": [
+   {
+    "take": "instr_odd_one_out.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.93,
+    "words": [
+     "دور على الحاجة المختلفة ودوس عليها.",
+     "دور على الحاجة المختلفة ودوس عليها."
+    ],
+    "latin": "dawwar ʿal-ḥāga l-mukhtalifa wi-dūs ʿalēha",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "app/ar/praise.mp3": {
+  "text": "برافو عليك! شاطر!",
+  "attempts": [
+   {
+    "take": "praise.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.61,
+    "words": [
+     "برافو عليك، شاطر.",
+     "برافو عليك، شاطر."
+    ],
+    "latin": "Brāvo ʿalēk, shāṭer.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "ar/audio/instr/instr_match_identical.mp3": {
+  "text": "دوّر على الشكل اللي زيّه بالظبط، ودوس عليه!",
+  "attempts": [
+   {
+    "take": "instr_match_identical.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.38,
+    "words": [
+     "دور على الشكل اللي زيه بالضبط، ودوس عليه.",
+     "دور على الشكل اللي زيه بالضبط ودوس عليه."
+    ],
+    "latin": "dawwar ʿala š-šakl illi zayyu biẓ-ẓabṭ, wi dūs ʿalēh",
+    "match": 0.97,
+    "result": "DIFF"
+   }
+  ]
+ },
+ "ar/audio/instr/instr_sort_color.mp3": {
+  "text": "حطّ كل شكل في السَّلّة اللي بلونه!",
+  "attempts": [
+   {
+    "take": "instr_sort_color.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.74,
+    "words": [
+     "حط كل شكل في السلة اللي بلونه.",
+     "حط كل شكل في السلة اللي بلونه."
+    ],
+    "latin": "ḥuṭṭ kull šakl fis-salla lli bi-lōno",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "ar/audio/instr/instr_sort_color_girl.mp3": {
+  "text": "حُطّي كل شكل في السَّلّة اللي بلونه!",
+  "attempts": [
+   {
+    "take": "instr_sort_color_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.11,
+    "words": [
+     "هاتي كل شكل في السلة اللي بلونه.",
+     "حطي كل شكل في السلة اللي بلونه."
+    ],
+    "latin": "ḥuṭṭi kulli šakl fi s-salla lli bilōnu",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "app/ar/try_again_2.mp3": {
+  "text": "مش مشكلة، جرّب مرة كمان!",
+  "attempts": [
+   {
+    "take": "try_again_2.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.04,
+    "words": [
+     "مش مشكلة، جرب مرة كمان.",
+     "مش مشكلة، جرب مرة كمان."
+    ],
+    "latin": "mish mushkila, garrab marra kamān",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "app/ar/praise_2.mp3": {
+  "text": "ممتاز! إجابة صح!",
+  "attempts": [
+   {
+    "take": "praise_2.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.97,
+    "words": [
+     "ممتاز، إجابة صح.",
+     "ممتاز، إجابة صح."
+    ],
+    "latin": "mumtāz, ʾijāba ṣaḥḥ",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "app/ar/praise_3_girl.mp3": {
+  "text": "الله عليكي يا بطلة!",
+  "attempts": [
+   {
+    "take": "praise_3_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.51,
+    "words": [
+     "الله عليك يا بطلة.",
+     "الله عليكي يا بطلة."
+    ],
+    "latin": "Allāh ʿalēki yā baṭala",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "app/ar/praise_3.mp3": {
+  "text": "الله عليك يا بطل!",
+  "attempts": [
+   {
+    "take": "praise_3.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.73,
+    "words": [
+     "الله عليك يا بطل",
+     "الله عليك يا بطل."
+    ],
+    "latin": "Allāh ʿalayk yā baṭal",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "app/ar/try_again_2_girl.mp3": {
+  "text": "مش مشكلة، جرّبي مرة كمان!",
+  "attempts": [
+   {
+    "take": "try_again_2_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.33,
+    "words": [
+     "مش مشكلة. جربي مرة كمان.",
+     "مش مشكلة، جربي مرة كمان."
+    ],
+    "latin": "mish mushkila, garrabi marra kamān",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "app/en/praise_2.mp3": {
+  "text": "Great job! That's right!",
+  "attempts": [
+   {
+    "take": "praise_2.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.46,
+    "words": [
+     "Great job. That's right.",
+     "Great job. That's right."
+    ],
+    "latin": "Great job! That's right!",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ },
+ "ar/audio/instr/instr_match_identical_girl.mp3": {
+  "text": "دوّري على الشكل اللي زيّه بالظبط، ودوسي عليه!",
+  "attempts": [
+   {
+    "take": "instr_match_identical_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.93,
+    "words": [
+     "دوري على الشكل اللي زيه بالضبط وادوسي عليه",
+     "دوري على الشكل اللي زيه بالضبط ودوسي عليه."
+    ],
+    "latin": "dawwari ʿala š-šakl illi zayyu biẓ-ẓabṭ wi dūsi ʿalēh",
+    "match": 0.98,
+    "result": "DIFF"
+   }
+  ]
+ },
+ "app/en/try_again_2.mp3": {
+  "text": "No problem, let's try again!",
+  "attempts": [
+   {
+    "take": "try_again_2.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.9,
+    "words": [
+     "No problem, let's try again.",
+     "No problem."
+    ],
+    "latin": "No problem. Let's try again.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ]
+ }
+}

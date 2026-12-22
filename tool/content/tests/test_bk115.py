@@ -211,9 +211,9 @@ class TtsOnlyInDraft(Fixture):
 
 class Budget(Fixture):
     def test_activity_over_budget(self):
-        with mock.patch.object(v, "BUDGET_BYTES_PER_ACTIVITY", 100_000):
+        with mock.patch.object(v, "BUDGET_BYTES_PER_ACTIVITY", 50_000):
             report = run(self.root)
-        self.assertTrue(has(report, "error", f"{ODD}.json", "", "more than the budget of 100000 bytes"))
+        self.assertTrue(has(report, "error", f"{ODD}.json", "", "more than the budget of 50000 bytes"))
 
     def test_selection_follows_item_tags(self):
         a = _load(self.path("shared/activities/ACT-ODD_OBJECT-0002.json"))
