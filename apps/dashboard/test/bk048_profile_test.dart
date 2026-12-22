@@ -79,7 +79,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('entrySkill')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('LAN.VOC').last);
+    await tester.tap(find.text('تنمية الحصيلة اللغوية').last);
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const Key('entryNote')),
@@ -90,7 +90,7 @@ void main() {
     expect(find.byKey(const Key('addEntryDialog')), findsNothing);
     expect(find.byKey(const Key('profileEmpty')), findsNothing);
     final profile = await backend.openChildProfile(youssef);
-    expect(profile.entries.single.skillId, 'LAN.VOC');
+    expect(profile.entries.single.skillId, 'LNG.VOC');
   });
 
   testWidgets('comfort settings change is saved and audited', (tester) async {

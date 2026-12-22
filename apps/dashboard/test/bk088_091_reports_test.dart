@@ -223,12 +223,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('retentionPending')), findsOneWidget);
       await tester.ensureVisible(find.byKey(const Key('retentionDryRun')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('retentionDryRun')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('retentionRunDone')), findsOneWidget);
 
       await tester.enterText(find.byKey(const Key('retention_auditLog')), '0');
       await tester.ensureVisible(find.byKey(const Key('retentionSave')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('retentionSave')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('retentionInvalid')), findsOneWidget);
