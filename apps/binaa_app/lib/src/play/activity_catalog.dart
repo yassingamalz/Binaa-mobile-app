@@ -36,6 +36,9 @@ const List<String> demoActivityIds = [
   'ACT-EMOTION_FACE-0002',
   // BK-116: different members of one kind.
   'ACT-ODD_OBJECT-0002',
+  // BK-119: spoken words and their pictures.
+  'ACT-SOUND_WORD-0001',
+  'ACT-SOUND_WORD-0002',
 ];
 
 /// Version of the app in result events (pubspec.yaml `version`).

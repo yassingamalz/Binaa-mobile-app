@@ -146,7 +146,7 @@ Found while making the list. Only number 1 was corrected: each of the others nee
 5. **Two registers:** some instructions are in Modern Standard Arabic (اختر الصورة المطابقة), others in Egyptian colloquial (دور على اللون ده).
 6. **No entry has a learning objective or specialist notes**, although docs/04 lists them for every activity.
 7. **"Suitable for home" and "made with AI"** are on the docs/18 checklist, but the activity files have no field for them.
-8. **`ENG.SOUND_PICTURE` is one of the five first games but has no activity**, because it needs recorded voices (BK-119).
+8. **`ENG.SOUND_PICTURE` has two activities since 2026-12-22** (`ACT-SOUND_WORD-0001`, `0002`), with draft text-to-speech words (BK-119).
 9. **The two lists of words to avoid differ** (4.7).
 10. **The same measure has two names:** `accuracy_independent` in the activities and `independent_accuracy` in the goals.
 

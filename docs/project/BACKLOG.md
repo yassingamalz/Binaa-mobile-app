@@ -600,7 +600,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Results leave only through a `ResultSink` interface (no dependency on `data`); events of FR-RA-01
   - [x] Shared contract test suite that every preset must pass (docs/12-architecture.md 8.7); golden harness for engine states × ar/en × devices
 - Progress (2026-12-09, D71): `packages/game_engine` built: ActivityConfig/ContentSet readers, EnginePreset contract, EngineRegistry (engine, schema, eligible skill, content set checks), ActivityRunner state machine (hints, modelling, pause, early exit), ResultSink with FR-RA-01 events (`MemoryResultSink` only; the outbox comes with BK-050). 14 runner tests. Open: shared contract test suite for every preset, difficulty hook.
-- Progress (2026-12-21, PR #20): `apps/binaa_app/test/engine_contract_test.dart` runs every activity in `content/` (no list in the code) through the app registry and the dashboard preview registry: planned trials = questionCount with a fixed seed, `answerOf` correct, every wrong option incorrect, a full run into a `MemoryResultSink` with the FR-RA-01 events in order; every registered engine has an activity (exception ENG.SOUND_PICTURE until BK-119); gap drafts refused by the child app. 75 tests. Engine golden harness: the goldens per engine and device already in the app. The first two criteria were met in D71 and wave C3.
+- Progress (2026-12-21, PR #20): `apps/binaa_app/test/engine_contract_test.dart` runs every activity in `content/` (no list in the code) through the app registry and the dashboard preview registry: planned trials = questionCount with a fixed seed, `answerOf` correct, every wrong option incorrect, a full run into a `MemoryResultSink` with the FR-RA-01 events in order; every registered engine has an activity (ENG.SOUND_PICTURE since BK-119); gap drafts refused by the child app. 75 tests. Engine golden harness: the goldens per engine and device already in the app. The first two criteria were met in D71 and wave C3.
 - Depends on: BK-035, D3, D15
 
 ### BK-053 – Activity schema, content validator and CI content job
@@ -653,7 +653,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Preset `ENG.SOUND_PICTURE` on F1 (catalog #6): audio prompt, replay, picture options
   - [x] Works with sound off only through a visible notice to the adult, never as a failure for the child [Suggestion]
   - [x] Contract suite and goldens as in BK-055
-  - [ ] Demo activities on CS-OBJECTS-01 with the recorded words (BK-119)
+  - [x] Demo activities with the recorded words (BK-119; own set CS-WORDS-01)
 - Progress (PR binaa/bk-056-116-117-sound-odd-webp, 2026-12-21): user answers (interactive questions) block "BK-056 + BK-116 + BK-117 (Recommended)", sound "Parola parlata (Recommended)". Mode `soundType: "spoken_word"` with `optionsCount` 2–4, `showTextLabel`, `distractors` (`any` | `same_group`); error codes `semantic_lure` (same group) and `unrelated`, chosen item in `errorDetail`; `acoustic_lure`, `replayLimit` and `autoplay` not yet. Content items get per-locale `audio` (already in the content-set schema); presets get `promptAudio`; the player plays instruction + word on the first trial, the word on each next trial, instruction + word on replay and hint 1; the round «listen» button replays the word; with sound off it shows a muted speaker and the word for the adult. On a short phone play area the button sits beside the cards, on tablets above them [Suggestion]. Validator mirrors the preset (`ENGINES`). Egyptian Arabic words and the instruction written with Codex CLI (`design/explorations/2026-12-21_bk056_words/words.json`), with the Gemini TTS script; the voices come later (user: "in una chat futura faremo tutte le voci"), so no sound activity is bundled yet. Goldens BK-056_sound_word_* (8, Linux CI) from a demo activity served in the test.
 - Depends on: BK-055, D6, D18
 
@@ -1426,14 +1426,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-073, D78
 
 ### BK-119 – Voices of the content: sound–picture words and the missing instructions
-- Phase: P3 · Batch: TBD (a later chat, user: "in una chat futura faremo tutte le voci") · Status: In progress – all 158 clips in the app (2026-12-22, PR #33); open: the 36 picture words, the story, listening by a person
+- Phase: P3 · Batch: TBD (a later chat, user: "in una chat futura faremo tutte le voci") · Status: In progress – 158 clips (PR #33) and 33 of the 36 picture words with their game (PR binaa/bk-119-picture-words), 2026-12-22; open: Arabic voices of cat, train and airplane, the story, recorded voices, listening by a person
 - Visual: no
 - Labels: phase:3, type:content, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a child who cannot read, I want to hear every word and instruction, so that I can play the games on my own.
 - Origin: BK-056 (2026-12-21): the engine is ready but has no recorded words; memory, emotions and the BK-061 activities have no instruction voice either.
 - Acceptance criteria:
   - [ ] Draft TTS (D18) with GEMINI_API_KEY from the environment, never in a file: the 36 CS-OBJECTS-01 words in Egyptian Arabic and English and the ENG.SOUND_PICTURE instruction (boy, girl, English) from `design/explorations/2026-12-21_bk056_words/` (`generate.py`, `check.py`, text by Codex CLI)
-  - [ ] Every clip checked with the phonetic transcription (L23) and its duration; `audio` paths in CS-OBJECTS-01; demo activities ACT-SOUND_WORD-0001/0002 in the app
+  - [x] Every clip checked with the phonetic transcription (L23) and its duration; demo activities ACT-SOUND_WORD-0001/0002 in the app. The `audio` paths are in a new set CS-WORDS-01, not in CS-OBJECTS-01: draft voices there would block the approval of every game that uses the pictures (D18)
   - [ ] Instruction voices for the activities that have none yet (memory, emotions, BK-061 slice, ACT-ODD_OBJECT-0002)
   - [ ] Recorded voice before release (D18)
   - [ ] In a cloud session with `GEMINI_API_KEY` (user, 2026-12-22: "LE VOCE LI FACCIAMO DAL CLOUD ENV"): 158 clips, texts and steps in `design/explorations/2026-12-22_question_voices/`

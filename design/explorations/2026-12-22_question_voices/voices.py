@@ -143,6 +143,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("out")
     p.add_argument("files", nargs="*")
+    p.add_argument("--plan", default=os.path.join(HERE, "voices.json"), help="the list of clips")
     p.add_argument("--jobs", type=int, default=6)
     p.add_argument("--tts", default=TTS, help="another voice model, e.g. when the daily limit is reached")
     p.add_argument("--redo", action="store_true")
@@ -150,7 +151,7 @@ def main():
     if args.redo and not args.files:
         p.error("--redo needs the names of the clips")
     os.makedirs(args.out, exist_ok=True)
-    with open(os.path.join(HERE, "voices.json"), encoding="utf-8") as f:
+    with open(args.plan, encoding="utf-8") as f:
         clips = json.load(f)["clips"]
     unknown = set(args.files) - {c["file"] for c in clips}
     if unknown:

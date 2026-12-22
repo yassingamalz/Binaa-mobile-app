@@ -4,7 +4,7 @@ version of each changed activity by one. Question words are already declared.
 An activity is changed only when all its
 instruction clips exist (Arabic boy and girl, English). Running it twice changes nothing.
 
-Usage, from the repository root: python apply.py <output folder of voices.py>
+Usage, from the repository root: python apply.py <output folder of voices.py> [list of clips]
 The accepted take of each clip is `accepted` in report.json (a file name).
 """
 import json, os, shutil, sys
@@ -19,7 +19,8 @@ def load(path):
 
 def main():
     out = sys.argv[1]
-    plan, report = load(os.path.join(HERE, "voices.json")), load(os.path.join(out, "report.json"))
+    plan = load(sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "voices.json"))
+    report = load(os.path.join(out, "report.json"))
     copied = 0
     for file, entry in report.items():
         if entry.get("accepted"):

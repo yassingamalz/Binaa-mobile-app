@@ -10,17 +10,17 @@ This list is made by a script from the content files of the app. It shows what i
 
 | What | Number |
 | --- | --- |
-| Activities | 36 |
-| … with status draft | 36 |
+| Activities | 38 |
+| … with status draft | 38 |
 | … of the gap engines, not shown to children | 3 |
-| … without a developmental level | 36 |
-| … without a value for the pass criterion | 36 |
+| … without a developmental level | 38 |
+| … without a value for the pass criterion | 38 |
 | … with an instruction voice missing | 0 |
-| Texts of the activities | 133 (322 wordings: Arabic to a boy, Arabic to a girl, English) |
-| Instruction voices needed | 108 |
+| Texts of the activities | 137 (332 wordings: Arabic to a boy, Arabic to a girl, English) |
+| Instruction voices needed | 114 |
 | … missing | 0 |
-| … filled with a computer test voice, for drafts only (D18) | 108 |
-| Picture sets | 10 (151 items, 61 different picture files) |
+| … filled with a computer test voice, for drafts only (D18) | 114 |
+| Picture sets | 11 (184 items, 61 different picture files) |
 | … items without a spoken name | 151 |
 | Off-screen tasks | 8 |
 | Parent guidance pages | 9 |
@@ -33,13 +33,13 @@ The instruction, the item names and the questions (commands, questions, answers)
 | Attention and concentration / <span dir="rtl">الانتباه والتركيز</span> (`ATT`) | 3 |
 | Visual perception / <span dir="rtl">الإدراك البصري</span> (`VIS`) | 9 |
 | Auditory perception / <span dir="rtl">الإدراك السمعي</span> (`AUD`) | 1 |
-| Speech and language / <span dir="rtl">الكلام واللغة</span> (`LNG`) | 2 |
+| Speech and language / <span dir="rtl">الكلام واللغة</span> (`LNG`) | 4 |
 | Motor skills / <span dir="rtl">المهارات الحركية</span> (`MOT`) | 1 |
 | Social and emotional skills / <span dir="rtl">المهارات الاجتماعية والانفعالية</span> (`SOC`) | 3 |
 | Academic readiness / <span dir="rtl">الاستعداد الأكاديمي</span> (`ACA`) | 2 |
 | Daily living skills / <span dir="rtl">مهارات الحياة اليومية</span> (`DLS`) | 1 |
 
-Games that are built but have no activity: Match sounds with pictures (`ENG.SOUND_PICTURE`).
+Games that are built but have no activity: none.
 
 ### All activities
 
@@ -76,6 +76,8 @@ Games that are built but have no activity: Match sounds with pictures (`ENG.SOUN
 | [`ACT-SORT_CLOTHES_HOME-0001`](#act-sort_clothes_home-0001) | Clothes or home things? | <span dir="rtl">ملابس أم أشياء البيت؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
 | [`ACT-SORT_COLOR-0001`](#act-sort_color-0001) | Sort the colours | <span dir="rtl">صنّف الألوان</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
 | [`ACT-SORT_FRUIT_ANIMAL-0001`](#act-sort_fruit_animal-0001) | Fruit or animal? | <span dir="rtl">فواكه أم حيوانات؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
+| [`ACT-SOUND_WORD-0001`](#act-sound_word-0001) | Hear the word | <span dir="rtl">اسمع الكلمة</span> | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`) | not set | D1 | not set | computer test voice |
+| [`ACT-SOUND_WORD-0002`](#act-sound_word-0002) | Words that belong together | <span dir="rtl">كلمات متقاربة</span> | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) | not set | D2 | not set | computer test voice |
 | [`ACT-SPOT_DIFFERENCE-0001`](#act-spot_difference-0001) | Spot the difference | <span dir="rtl">الاختلافات</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D1 | not set | computer test voice |
 | [`ACT-STORY-0001`](#act-story-0001) | The picnic | <span dir="rtl">النزهة</span> | Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`) | not set | D1 | not set | computer test voice |
 | [`ACT-TAP_ONLY-0001`](#act-tap_only-0001) | Only animals | <span dir="rtl">الحيوانات فقط</span> | Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`) | not set | D1 | not set | computer test voice |
@@ -1886,6 +1888,129 @@ Notes:
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">اتبع الخط</span> | same | Draw along the line |
 | Instruction | <span dir="rtl">ضع إصبعك على النقطة الخضراء واتبع الخط</span> | <span dir="rtl">ضعي إصبعك على النقطة الخضراء واتبعي الخط</span> | Put your finger on the green dot and follow the line |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+### Picture set `CS-WORDS-01` (version 1, 33 items, 2 activities)
+
+Item names are read by the screen reader; some games also show them as text.
+
+| Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| <img src="../../content/shared/images/fruit/apple_red.webp" width="64" alt=""> | <span dir="rtl">تفاحة</span> | apple | group: fruit, kind: food, name: apple | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/banana.webp" width="64" alt=""> | <span dir="rtl">موزة</span> | banana | group: fruit, kind: food, name: banana | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/orange.webp" width="64" alt=""> | <span dir="rtl">برتقالة</span> | orange | group: fruit, kind: food, name: orange | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/grapes.webp" width="64" alt=""> | <span dir="rtl">عنب</span> | grapes | group: fruit, kind: food, name: grapes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/strawberry.webp" width="64" alt=""> | <span dir="rtl">فراولة</span> | strawberry | group: fruit, kind: food, name: strawberry | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/pear.webp" width="64" alt=""> | <span dir="rtl">كمثرى</span> | pear | group: fruit, kind: food, name: pear | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/carrot.webp" width="64" alt=""> | <span dir="rtl">جزرة</span> | carrot | group: food, kind: food, name: carrot | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/tomato.webp" width="64" alt=""> | <span dir="rtl">طماطم</span> | tomato | group: food, kind: food, name: tomato | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/bread.webp" width="64" alt=""> | <span dir="rtl">خبز</span> | bread | group: food, kind: food, name: bread | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/milk.webp" width="64" alt=""> | <span dir="rtl">حليب</span> | milk | group: food, kind: food, name: milk | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/egg.webp" width="64" alt=""> | <span dir="rtl">بيضة</span> | egg | group: food, kind: food, name: egg | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/cheese.webp" width="64" alt=""> | <span dir="rtl">جبنة</span> | cheese | group: food, kind: food, name: cheese | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/dog.webp" width="64" alt=""> | <span dir="rtl">كلب</span> | dog | group: animal, kind: animal, name: dog | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/fish.webp" width="64" alt=""> | <span dir="rtl">سمكة</span> | fish | group: animal, kind: animal, name: fish | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/bird.webp" width="64" alt=""> | <span dir="rtl">عصفور</span> | bird | group: animal, kind: animal, name: bird | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/rabbit.webp" width="64" alt=""> | <span dir="rtl">أرنب</span> | rabbit | group: animal, kind: animal, name: rabbit | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/cow.webp" width="64" alt=""> | <span dir="rtl">بقرة</span> | cow | group: animal, kind: animal, name: cow | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/tshirt.webp" width="64" alt=""> | <span dir="rtl">تي شيرت</span> | T-shirt | group: clothes, kind: clothes, name: tshirt | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/trousers.webp" width="64" alt=""> | <span dir="rtl">بنطلون</span> | trousers | group: clothes, kind: clothes, name: trousers | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/shoes.webp" width="64" alt=""> | <span dir="rtl">حذاء</span> | shoes | group: clothes, kind: clothes, name: shoes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/hat.webp" width="64" alt=""> | <span dir="rtl">قبعة</span> | hat | group: clothes, kind: clothes, name: hat | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/socks.webp" width="64" alt=""> | <span dir="rtl">جوارب</span> | socks | group: clothes, kind: clothes, name: socks | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/jacket.webp" width="64" alt=""> | <span dir="rtl">جاكيت</span> | jacket | group: clothes, kind: clothes, name: jacket | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/cup.webp" width="64" alt=""> | <span dir="rtl">كوب</span> | cup | group: household, kind: household, name: cup | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/spoon.webp" width="64" alt=""> | <span dir="rtl">ملعقة</span> | spoon | group: household, kind: household, name: spoon | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/chair.webp" width="64" alt=""> | <span dir="rtl">كرسي</span> | chair | group: household, kind: household, name: chair | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/bed.webp" width="64" alt=""> | <span dir="rtl">سرير</span> | bed | group: household, kind: household, name: bed | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/lamp.webp" width="64" alt=""> | <span dir="rtl">مصباح</span> | lamp | group: household, kind: household, name: lamp | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | group: household, kind: household, name: toothbrush | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/car.webp" width="64" alt=""> | <span dir="rtl">سيارة</span> | car | group: vehicle, kind: vehicle, name: car | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/bus.webp" width="64" alt=""> | <span dir="rtl">حافلة</span> | bus | group: vehicle, kind: vehicle, name: bus | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/bicycle.webp" width="64" alt=""> | <span dir="rtl">دراجة</span> | bicycle | group: vehicle, kind: vehicle, name: bicycle | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/boat.webp" width="64" alt=""> | <span dir="rtl">قارب</span> | boat | group: vehicle, kind: vehicle, name: boat | yes | ☐ | ☐ | ☐ |   |
+
+<a id="act-sound_word-0001"></a>
+
+#### Hear the word – <span dir="rtl">اسمع الكلمة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SOUND_WORD-0001`, version 1 |
+| Game (engine) | Match sounds with pictures (`ENG.SOUND_PICTURE`) |
+| Primary skill | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`) |
+| Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`)<br>Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 2 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Kind of sound | spoken word |
+| Setting: Answers to choose from | 3 |
+| Pictures | the game picks from all 33 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Demo activity of BK-119 (spoken words of CS-WORDS-01, text-to-speech drafts, D18), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">اسمع الكلمة</span> | same | Hear the word |
+| Instruction | <span dir="rtl">اسمع الكلمة، ثم المس صورتها</span> | <span dir="rtl">اسمعي الكلمة، ثم المسي صورتها</span> | Listen to the word, then tap its picture |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-sound_word-0002"></a>
+
+#### Words that belong together – <span dir="rtl">كلمات متقاربة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SOUND_WORD-0002`, version 1 |
+| Game (engine) | Match sounds with pictures (`ENG.SOUND_PICTURE`) |
+| Primary skill | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
+| Other skills | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`)<br>Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 3 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Kind of sound | spoken word |
+| Setting: Answers to choose from | 4 |
+| Setting: Wrong answers come from | same group |
+| Pictures | the game picks from all 33 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Demo activity of BK-119 (spoken words of CS-WORDS-01, text-to-speech drafts, D18), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">كلمات متقاربة</span> | same | Words that belong together |
+| Instruction | <span dir="rtl">اسمع الكلمة، ثم المس صورتها</span> | <span dir="rtl">اسمعي الكلمة، ثم المسي صورتها</span> | Listen to the word, then tap its picture |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  

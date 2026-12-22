@@ -1,0 +1,1484 @@
+{
+ "ar/audio/words/fruit_apple.mp3": {
+  "text": "تُفّاحة",
+  "attempts": [
+   {
+    "take": "fruit_apple.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.74,
+    "words": [
+     "туфли",
+     "تفاحة"
+    ],
+    "latin": "tuffāḥa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "fruit_apple.take1.mp3"
+ },
+ "ar/audio/words/fruit_orange.mp3": {
+  "text": "برتقانة",
+  "attempts": [
+   {
+    "take": "fruit_orange.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.15,
+    "words": [
+     "بورتغانا",
+     "portuguesa"
+    ],
+    "latin": "burtuqāla",
+    "match": 0.67,
+    "result": "DIFF"
+   },
+   {
+    "take": "fruit_orange.take2.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 1.18,
+    "words": [
+     "برتقانة",
+     "bortugana"
+    ],
+    "latin": "burtuqāna",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "fruit_orange.take2.mp3"
+ },
+ "en/audio/words/fruit_grapes.mp3": {
+  "text": "grapes",
+  "attempts": [
+   {
+    "take": "fruit_grapes.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.53,
+    "words": [
+     "grapes",
+     "grapes"
+    ],
+    "latin": "grapes",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "fruit_grapes.take1.mp3"
+ },
+ "ar/audio/words/fruit_grapes.mp3": {
+  "text": "عنب",
+  "attempts": [
+   {
+    "take": "fruit_grapes.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.6,
+    "words": [
+     "aindeft",
+     "eine"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 0.0,
+    "result": "DIFF"
+   },
+   {
+    "take": "fruit_grapes.take2.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.89,
+    "words": [
+     "عنب",
+     "عنب"
+    ],
+    "latin": "ʿaynab",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "fruit_grapes.take2.mp3"
+ },
+ "ar/audio/words/fruit_banana.mp3": {
+  "text": "موزة",
+  "attempts": [
+   {
+    "take": "fruit_banana.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.58,
+    "words": [
+     "موزة",
+     "muza"
+    ],
+    "latin": "mōza",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "fruit_banana.take1.mp3"
+ },
+ "en/audio/words/fruit_orange.mp3": {
+  "text": "orange",
+  "attempts": [
+   {
+    "take": "fruit_orange.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.65,
+    "words": [
+     "orange",
+     "orange"
+    ],
+    "latin": "orinj",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "fruit_orange.take1.mp3"
+ },
+ "en/audio/words/fruit_banana.mp3": {
+  "text": "banana",
+  "attempts": [
+   {
+    "take": "fruit_banana.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.58,
+    "words": [
+     "banana",
+     "banana"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "fruit_banana.take1.mp3"
+ },
+ "en/audio/words/fruit_apple.mp3": {
+  "text": "apple",
+  "attempts": [
+   {
+    "take": "fruit_apple.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.41,
+    "words": [
+     "Apple",
+     "apple"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "fruit_apple.take1.mp3"
+ },
+ "ar/audio/words/fruit_strawberry.mp3": {
+  "text": "فراولة",
+  "attempts": [
+   {
+    "take": "fruit_strawberry.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.91,
+    "words": [
+     "فراولة",
+     "فراولة"
+    ],
+    "latin": "farāwla",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "fruit_strawberry.take1.mp3"
+ },
+ "en/audio/words/food_tomato.mp3": {
+  "text": "tomato",
+  "attempts": [
+   {
+    "take": "food_tomato.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.6,
+    "words": [
+     "Tomaten",
+     "tomato"
+    ],
+    "latin": "tomato",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_tomato.take1.mp3"
+ },
+ "en/audio/words/fruit_strawberry.mp3": {
+  "text": "strawberry",
+  "attempts": [
+   {
+    "take": "fruit_strawberry.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.94,
+    "words": [
+     "strawberry",
+     "strawberry"
+    ],
+    "latin": "strawberry",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "fruit_strawberry.take1.mp3"
+ },
+ "en/audio/words/food_carrot.mp3": {
+  "text": "carrot",
+  "attempts": [
+   {
+    "take": "food_carrot.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.53,
+    "words": [
+     "carrot",
+     "carrot"
+    ],
+    "latin": "caret",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_carrot.take1.mp3"
+ },
+ "en/audio/words/fruit_pear.mp3": {
+  "text": "pear",
+  "attempts": [
+   {
+    "take": "fruit_pear.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.48,
+    "words": [
+     "بير",
+     "pear"
+    ],
+    "latin": "pair",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "fruit_pear.take1.mp3"
+ },
+ "ar/audio/words/food_carrot.mp3": {
+  "text": "جَزَرة",
+  "attempts": [
+   {
+    "take": "food_carrot.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.7,
+    "words": [
+     "جزر",
+     "جذرة"
+    ],
+    "latin": "jadhruhu",
+    "match": 0.86,
+    "result": "DIFF"
+   },
+   {
+    "take": "food_carrot.take2.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.96,
+    "words": [
+     "جزرة",
+     "جذرة"
+    ],
+    "latin": "gazar",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_carrot.take2.mp3"
+ },
+ "ar/audio/words/food_tomato.mp3": {
+  "text": "طماطماية",
+  "attempts": [
+   {
+    "take": "food_tomato.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.82,
+    "words": [
+     "تمام مايا",
+     "طماطماية"
+    ],
+    "latin": "ṭamaṭmāya",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_tomato.take1.mp3"
+ },
+ "ar/audio/words/food_milk.mp3": {
+  "text": "لبن",
+  "attempts": [
+   {
+    "take": "food_milk.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.53,
+    "words": [
+     "ليباً",
+     "لبن"
+    ],
+    "latin": "laban",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_milk.take1.mp3"
+ },
+ "ar/audio/words/food_cheese.mp3": {
+  "text": "جبنة",
+  "attempts": [
+   {
+    "take": "food_cheese.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.6,
+    "words": [
+     "جبنة",
+     "جبنة"
+    ],
+    "latin": "gibna",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_cheese.take1.mp3"
+ },
+ "en/audio/words/food_milk.mp3": {
+  "text": "milk",
+  "attempts": [
+   {
+    "take": "food_milk.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.46,
+    "words": [
+     "milk",
+     "milk"
+    ],
+    "latin": "milk",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_milk.take1.mp3"
+ },
+ "ar/audio/words/animal_dog.mp3": {
+  "text": "كلب",
+  "attempts": [
+   {
+    "take": "animal_dog.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.6,
+    "words": [
+     "كلب",
+     "كلب"
+    ],
+    "latin": "kalb",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "animal_dog.take1.mp3"
+ },
+ "ar/audio/words/food_bread.mp3": {
+  "text": "رغيف",
+  "attempts": [
+   {
+    "take": "food_bread.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.72,
+    "words": [
+     "رغيف",
+     "rief"
+    ],
+    "latin": "raġīf",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_bread.take1.mp3"
+ },
+ "ar/audio/words/fruit_pear.mp3": {
+  "text": "كمثرى",
+  "attempts": [
+   {
+    "take": "fruit_pear.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.7,
+    "words": [
+     "كممثرى",
+     "commerà"
+    ],
+    "latin": "kommithrā",
+    "match": 0.91,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "fruit_pear.take1.mp3"
+ },
+ "en/audio/words/food_bread.mp3": {
+  "text": "bread",
+  "attempts": [
+   {
+    "take": "food_bread.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.48,
+    "words": [
+     "bread",
+     "bread"
+    ],
+    "latin": "bred",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_bread.take1.mp3"
+ },
+ "en/audio/words/food_cheese.mp3": {
+  "text": "cheese",
+  "attempts": [
+   {
+    "take": "food_cheese.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.72,
+    "words": [
+     "cheese",
+     "cheese"
+    ],
+    "latin": "chīz",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_cheese.take1.mp3"
+ },
+ "en/audio/words/animal_dog.mp3": {
+  "text": "dog",
+  "attempts": [
+   {
+    "take": "animal_dog.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.5,
+    "words": [
+     "dog",
+     "dog"
+    ],
+    "latin": "dog",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "animal_dog.take1.mp3"
+ },
+ "ar/audio/words/food_egg.mp3": {
+  "text": "بيضة",
+  "attempts": [
+   {
+    "take": "food_egg.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.48,
+    "words": [
+     "بيضة",
+     "بيضاء"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_egg.take1.mp3"
+ },
+ "ar/audio/words/animal_rabbit.mp3": {
+  "text": "أرنب",
+  "attempts": [
+   {
+    "take": "animal_rabbit.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.65,
+    "words": [
+     "ارنب",
+     "أرنب"
+    ],
+    "latin": "arnab",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "animal_rabbit.take1.mp3"
+ },
+ "ar/audio/words/animal_bird.mp3": {
+  "text": "عصفورة",
+  "attempts": [
+   {
+    "take": "animal_bird.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.74,
+    "words": [
+     "Ausfuhrra",
+     "Ausführer"
+    ],
+    "latin": "ʿuṣfūra",
+    "match": 0.0,
+    "result": "FOREIGN"
+   }
+  ],
+  "accepted": "animal_bird.take1.mp3"
+ },
+ "ar/audio/words/animal_fish.mp3": {
+  "text": "سمكة",
+  "attempts": [
+   {
+    "take": "animal_fish.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.62,
+    "words": [
+     "sommerka",
+     "samica"
+    ],
+    "latin": "samaka",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "animal_fish.take1.mp3"
+ },
+ "ar/audio/words/animal_cow.mp3": {
+  "text": "بقرة",
+  "attempts": [
+   {
+    "take": "animal_cow.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.48,
+    "words": [
+     "باؤرة",
+     "بقرة"
+    ],
+    "latin": "baʾara",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "animal_cow.take1.mp3"
+ },
+ "en/audio/words/animal_bird.mp3": {
+  "text": "bird",
+  "attempts": [
+   {
+    "take": "animal_bird.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.53,
+    "words": [
+     "bird",
+     "bird"
+    ],
+    "latin": "bird",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "animal_bird.take1.mp3"
+ },
+ "en/audio/words/household_cup.mp3": {
+  "text": "cup",
+  "attempts": [
+   {
+    "take": "household_cup.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.31,
+    "words": [
+     "cup",
+     "cup"
+    ],
+    "latin": "kap",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "household_cup.take1.mp3"
+ },
+ "ar/audio/words/clothes_tshirt.mp3": {
+  "text": "تي شيرت",
+  "attempts": [
+   {
+    "take": "clothes_tshirt.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.77,
+    "words": [
+     "تي شيرت",
+     "t-shirt"
+    ],
+    "latin": "tīširt",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "clothes_tshirt.take1.mp3"
+ },
+ "en/audio/words/clothes_jacket.mp3": {
+  "text": "jacket",
+  "attempts": [
+   {
+    "take": "clothes_jacket.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.5,
+    "words": [
+     "jacket",
+     "jacket"
+    ],
+    "latin": "jākēt",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "clothes_jacket.take1.mp3"
+ },
+ "en/audio/words/household_chair.mp3": {
+  "text": "chair",
+  "attempts": [
+   {
+    "take": "household_chair.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.53,
+    "words": [
+     "chair",
+     "chair"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "household_chair.take1.mp3"
+ },
+ "en/audio/words/household_bed.mp3": {
+  "text": "bed",
+  "attempts": [
+   {
+    "take": "household_bed.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.53,
+    "words": [
+     "Bad",
+     "bad"
+    ],
+    "latin": "bad",
+    "match": 0.67,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "household_bed.take1.mp3"
+ },
+ "ar/audio/words/vehicle_train.mp3": {
+  "text": "قطر",
+  "attempts": [
+   {
+    "take": "vehicle_train.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.48,
+    "words": [
+     "قطر",
+     "قطر"
+    ],
+    "latin": "qaṭar",
+    "match": 1.0,
+    "result": "same"
+   },
+   {
+    "take": "vehicle_train.take2.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.77,
+    "words": [
+     "Qatar",
+     "خطر"
+    ],
+    "latin": "qaṭar",
+    "match": 0.67,
+    "result": "DIFF"
+   },
+   {
+    "take": "vehicle_train.take3.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.74,
+    "words": [
+     "خطر",
+     "خطر"
+    ],
+    "latin": "khaṭar",
+    "match": 0.67,
+    "result": "DIFF"
+   }
+  ],
+  "redo": "3 of 3 attempts: sounds like Qatar or khatar (danger)"
+ },
+ "ar/audio/words/vehicle_car.mp3": {
+  "text": "عربية",
+  "attempts": [
+   {
+    "take": "vehicle_car.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.67,
+    "words": [
+     "اربعين",
+     "عربية"
+    ],
+    "latin": "ʿarabī",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "vehicle_car.take1.mp3"
+ },
+ "en/audio/words/animal_cow.mp3": {
+  "text": "cow",
+  "attempts": [
+   {
+    "take": "animal_cow.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.89,
+    "words": [
+     "cow",
+     "cow"
+    ],
+    "latin": "kaw",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "animal_cow.take1.mp3"
+ },
+ "en/audio/words/animal_cat.mp3": {
+  "text": "cat",
+  "attempts": [
+   {
+    "take": "animal_cat.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.84,
+    "words": [
+     "cat",
+     "cat"
+    ],
+    "latin": "cat",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "animal_cat.take1.mp3"
+ },
+ "en/audio/words/animal_fish.mp3": {
+  "text": "fish",
+  "attempts": [
+   {
+    "take": "animal_fish.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.96,
+    "words": [
+     "fish",
+     "fish"
+    ],
+    "latin": "fish",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "animal_fish.take1.mp3"
+ },
+ "en/audio/words/animal_rabbit.mp3": {
+  "text": "rabbit",
+  "attempts": [
+   {
+    "take": "animal_rabbit.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.96,
+    "words": [
+     "rabbit",
+     "rabbit"
+    ],
+    "latin": "rabbit",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "animal_rabbit.take1.mp3"
+ },
+ "en/audio/words/food_egg.mp3": {
+  "text": "egg",
+  "attempts": [
+   {
+    "take": "food_egg.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.7,
+    "words": [
+     "egg",
+     "egg"
+    ],
+    "latin": "egg",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "food_egg.take1.mp3"
+ },
+ "ar/audio/words/clothes_trousers.mp3": {
+  "text": "بنطلون",
+  "attempts": [
+   {
+    "take": "clothes_trousers.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 1.08,
+    "words": [
+     "بنتلون",
+     "بنطلون"
+    ],
+    "latin": "banṭalōn",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "clothes_trousers.take1.mp3"
+ },
+ "ar/audio/words/clothes_shoes.mp3": {
+  "text": "جزم",
+  "attempts": [
+   {
+    "take": "clothes_shoes.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.96,
+    "words": [
+     "جسم",
+     "gism"
+    ],
+    "latin": "gizem",
+    "match": 0.67,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "clothes_shoes.take1.mp3"
+ },
+ "en/audio/words/clothes_tshirt.mp3": {
+  "text": "t-shirt",
+  "attempts": [
+   {
+    "take": "clothes_tshirt.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.98,
+    "words": [
+     "t-shirt",
+     "T-shirt"
+    ],
+    "latin": "tīshərt",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "clothes_tshirt.take1.mp3"
+ },
+ "ar/audio/words/animal_cat.mp3": {
+  "text": "قطة",
+  "attempts": [
+   {
+    "take": "animal_cat.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.72,
+    "words": [
+     "Setto",
+     "tutto"
+    ],
+    "latin": "sitto",
+    "match": 0.0,
+    "result": "DIFF"
+   },
+   {
+    "take": "animal_cat.take2.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.77,
+    "words": [
+     "سته",
+     "gato"
+    ],
+    "latin": "qiṭṭa",
+    "match": 0.33,
+    "result": "DIFF"
+   },
+   {
+    "take": "animal_cat.take3.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.79,
+    "words": [
+     "خطه",
+     "خط"
+    ],
+    "latin": "qiṭṭa",
+    "match": 0.67,
+    "result": "DIFF"
+   }
+  ],
+  "redo": "3 of 3 attempts: sounds like sitta (six) or qitta"
+ },
+ "en/audio/words/clothes_shoes.mp3": {
+  "text": "shoes",
+  "attempts": [
+   {
+    "take": "clothes_shoes.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.98,
+    "words": [
+     "shoes",
+     "shoes"
+    ],
+    "latin": "shūz",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "clothes_shoes.take1.mp3"
+ },
+ "en/audio/words/clothes_socks.mp3": {
+  "text": "socks",
+  "attempts": [
+   {
+    "take": "clothes_socks.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.94,
+    "words": [
+     "socks",
+     "socks"
+    ],
+    "latin": "soks",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "clothes_socks.take1.mp3"
+ },
+ "en/audio/words/clothes_trousers.mp3": {
+  "text": "trousers",
+  "attempts": [
+   {
+    "take": "clothes_trousers.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 1.15,
+    "words": [
+     "trousers",
+     "trousers"
+    ],
+    "latin": "trousers",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "clothes_trousers.take1.mp3"
+ },
+ "ar/audio/words/clothes_hat.mp3": {
+  "text": "كاب",
+  "attempts": [
+   {
+    "take": "clothes_hat.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.77,
+    "words": [
+     "كب",
+     "cab"
+    ],
+    "latin": "kaʿb",
+    "match": 0.8,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "clothes_hat.take1.mp3"
+ },
+ "ar/audio/words/household_cup.mp3": {
+  "text": "كباية",
+  "attempts": [
+   {
+    "take": "household_cup.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.96,
+    "words": [
+     "cubella",
+     "cubella"
+    ],
+    "latin": "kubbāya",
+    "match": 0.0,
+    "result": "DIFF"
+   },
+   {
+    "take": "household_cup.take2.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.91,
+    "words": [
+     "كعبة يا",
+     "cabeya"
+    ],
+    "latin": "kabiya",
+    "match": 0.5,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "household_cup.take1.mp3"
+ },
+ "en/audio/words/clothes_hat.mp3": {
+  "text": "hat",
+  "attempts": [
+   {
+    "take": "clothes_hat.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.74,
+    "words": [
+     "حت",
+     "hat"
+    ],
+    "latin": "hat",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "clothes_hat.take1.mp3"
+ },
+ "ar/audio/words/clothes_socks.mp3": {
+  "text": "شرابات",
+  "attempts": [
+   {
+    "take": "clothes_socks.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 1.13,
+    "words": [
+     "شربات",
+     "szarabat"
+    ],
+    "latin": "sharabāt",
+    "match": 0.91,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "clothes_socks.take1.mp3"
+ },
+ "ar/audio/words/household_chair.mp3": {
+  "text": "كرسي",
+  "attempts": [
+   {
+    "take": "household_chair.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.91,
+    "words": [
+     "كرسي",
+     "kursi"
+    ],
+    "latin": "kursī",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "household_chair.take1.mp3"
+ },
+ "en/audio/words/household_spoon.mp3": {
+  "text": "spoon",
+  "attempts": [
+   {
+    "take": "household_spoon.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.91,
+    "words": [
+     "spoon",
+     "spoon"
+    ],
+    "latin": "spūn",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "household_spoon.take1.mp3"
+ },
+ "en/audio/words/household_lamp.mp3": {
+  "text": "lamp",
+  "attempts": [
+   {
+    "take": "household_lamp.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.86,
+    "words": [
+     "lamp",
+     "lamp"
+    ],
+    "latin": "lamp",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "household_lamp.take1.mp3"
+ },
+ "en/audio/words/household_toothbrush.mp3": {
+  "text": "toothbrush",
+  "attempts": [
+   {
+    "take": "household_toothbrush.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 1.1,
+    "words": [
+     "toothbrush",
+     "toothbrush"
+    ],
+    "latin": "toothbrush",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "household_toothbrush.take1.mp3"
+ },
+ "ar/audio/words/household_bed.mp3": {
+  "text": "سرير",
+  "attempts": [
+   {
+    "take": "household_bed.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 1.1,
+    "words": [
+     "serir",
+     "سرير"
+    ],
+    "latin": "sarīr",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "household_bed.take1.mp3"
+ },
+ "ar/audio/words/household_toothbrush.mp3": {
+  "text": "فرشة أسنان",
+  "attempts": [
+   {
+    "take": "household_toothbrush.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 1.3,
+    "words": [
+     "فرشاة أسنان",
+     "فرشاة أسنان"
+    ],
+    "latin": "furšat ʾasnān",
+    "match": 0.95,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "household_toothbrush.take1.mp3"
+ },
+ "ar/audio/words/household_lamp.mp3": {
+  "text": "لمبة",
+  "attempts": [
+   {
+    "take": "household_lamp.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.77,
+    "words": [
+     "Lomba",
+     "lampa"
+    ],
+    "latin": "lamba",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "household_lamp.take1.mp3"
+ },
+ "ar/audio/words/vehicle_bicycle.mp3": {
+  "text": "عجلة",
+  "attempts": [
+   {
+    "take": "vehicle_bicycle.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.89,
+    "words": [
+     "Águila",
+     "águila"
+    ],
+    "latin": "ʿagala",
+    "match": 0.0,
+    "result": "DIFF"
+   },
+   {
+    "take": "vehicle_bicycle.take2.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.96,
+    "words": [
+     "عجلَة",
+     "عجلة"
+    ],
+    "latin": "ʿajala",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "vehicle_bicycle.take1.mp3"
+ },
+ "en/audio/words/vehicle_car.mp3": {
+  "text": "car",
+  "attempts": [
+   {
+    "take": "vehicle_car.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.82,
+    "words": [
+     "car",
+     "car"
+    ],
+    "latin": "kār",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "vehicle_car.take1.mp3"
+ },
+ "en/audio/words/vehicle_bus.mp3": {
+  "text": "bus",
+  "attempts": [
+   {
+    "take": "vehicle_bus.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.96,
+    "words": [
+     "bus",
+     "bus"
+    ],
+    "latin": "bas",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "vehicle_bus.take1.mp3"
+ },
+ "ar/audio/words/clothes_jacket.mp3": {
+  "text": "جاكت",
+  "attempts": [
+   {
+    "take": "clothes_jacket.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.94,
+    "words": [
+     "veste",
+     "jaquette"
+    ],
+    "latin": "žaket",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "clothes_jacket.take1.mp3"
+ },
+ "ar/audio/words/vehicle_airplane.mp3": {
+  "text": "طيارة",
+  "attempts": [
+   {
+    "take": "vehicle_airplane.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.91,
+    "words": [
+     "طويورو",
+     "zorro"
+    ],
+    "latin": "toyoro",
+    "match": 0.55,
+    "result": "DIFF"
+   },
+   {
+    "take": "vehicle_airplane.take2.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.96,
+    "words": [
+     "Soy llora.",
+     "سيارة"
+    ],
+    "latin": "ṣayyāra",
+    "match": 0.8,
+    "result": "FOREIGN"
+   },
+   {
+    "take": "vehicle_airplane.take3.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.96,
+    "words": [
+     "toyota",
+     "تطورا"
+    ],
+    "latin": "ṭayyāra",
+    "match": 0.4,
+    "result": "DIFF"
+   }
+  ],
+  "redo": "3 of 3 attempts: not clear; one take sounds like sayyara (car)"
+ },
+ "en/audio/words/vehicle_bicycle.mp3": {
+  "text": "bicycle",
+  "attempts": [
+   {
+    "take": "vehicle_bicycle.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.94,
+    "words": [
+     "bicycle",
+     "bicycle"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "vehicle_bicycle.take1.mp3"
+ },
+ "en/audio/words/vehicle_train.mp3": {
+  "text": "train",
+  "attempts": [
+   {
+    "take": "vehicle_train.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.82,
+    "words": [
+     "train",
+     "train"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "vehicle_train.take1.mp3"
+ },
+ "en/audio/words/vehicle_airplane.mp3": {
+  "text": "airplane",
+  "attempts": [
+   {
+    "take": "vehicle_airplane.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.94,
+    "words": [
+     "airplane",
+     "airplane"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "vehicle_airplane.take1.mp3"
+ },
+ "ar/audio/words/vehicle_boat.mp3": {
+  "text": "مركب",
+  "attempts": [
+   {
+    "take": "vehicle_boat.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.96,
+    "words": [
+     "مركب",
+     "مركب"
+    ],
+    "latin": "merkeb",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "vehicle_boat.take1.mp3"
+ },
+ "en/audio/words/vehicle_boat.mp3": {
+  "text": "boat",
+  "attempts": [
+   {
+    "take": "vehicle_boat.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.79,
+    "words": [
+     "boat",
+     "boat"
+    ],
+    "latin": "(no phonetic transcription returned)",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "vehicle_boat.take1.mp3"
+ },
+ "ar/audio/instr/instr_sound_picture_girl.mp3": {
+  "text": "اسمعي الكلمة، وبعدين دوسي على صورتها!",
+  "attempts": [
+   {
+    "take": "instr_sound_picture_girl.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 3.14,
+    "words": [
+     "اسمع الكلمه وبعدين دوسي على صورتها.",
+     "اسمع الكلمة وبعدين دوس على صورتها."
+    ],
+    "latin": "ismaʿi l-kalima, we baʿdēn dūsi ʿala ṣūretha",
+    "match": 0.99,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_sound_picture_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_sound_picture.mp3": {
+  "text": "اسمع الكلمة، وبعدين دوس على صورتها!",
+  "attempts": [
+   {
+    "take": "instr_sound_picture.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 3.31,
+    "words": [
+     "اسمع الكلمه وبعدين دوس على صورتها.",
+     "اسمع الكلمة وبعدين دوس على صورتها."
+    ],
+    "latin": "ismaʿ il-kalima u baʿdēn dūs ʿala ṣūretha",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sound_picture.take1.mp3"
+ },
+ "ar/audio/words/vehicle_bus.mp3": {
+  "text": "أتوبيس",
+  "attempts": [
+   {
+    "take": "vehicle_bus.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 1.06,
+    "words": [
+     "autobus",
+     "autobús"
+    ],
+    "latin": "ʾotobīs",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "vehicle_bus.take1.mp3"
+ },
+ "ar/audio/words/household_spoon.mp3": {
+  "text": "معلقة",
+  "attempts": [
+   {
+    "take": "household_spoon.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 0.91,
+    "words": [
+     "معلقة",
+     "معلقة"
+    ],
+    "latin": "maʿlaʾa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "household_spoon.take1.mp3"
+ },
+ "en/audio/instr/instr_sound_picture.mp3": {
+  "text": "Listen to the word, then tap its picture!",
+  "attempts": [
+   {
+    "take": "instr_sound_picture.take1.mp3",
+    "voice": "gemini-3.1-flash-tts-preview",
+    "seconds": 2.98,
+    "words": [
+     "Listen to the word, then tap its picture.",
+     "Listen to the word, then tap its picture."
+    ],
+    "latin": "bāb",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sound_picture.take1.mp3"
+ }
+}
