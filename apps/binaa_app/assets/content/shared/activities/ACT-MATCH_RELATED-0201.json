@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-MATCH_RELATED-0201",
+  "version": 1,
+  "engineId": "ENG.MATCH_RELATED",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.REL",
+    "secondary": [
+      "VIS.CLO"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_match_related.mp3",
+      "audioGirl": "ar/audio/instr/instr_match_related_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_match_related.mp3"
+    }
+  },
+  "questionCount": 5,
+  "distractorCount": 2,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "relation": "goes_with",
+    "itemsPerTrial": 3,
+    "pairs": [
+      {
+        "item": "part_sail",
+        "related": "vehicle_boat"
+      },
+      {
+        "item": "part_wing",
+        "related": "vehicle_airplane"
+      },
+      {
+        "item": "part_rotor",
+        "related": "vehicle_helicopter"
+      },
+      {
+        "item": "part_handlebar",
+        "related": "vehicle_bicycle"
+      },
+      {
+        "item": "part_steering_wheel",
+        "related": "vehicle_car"
+      }
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-TRANSPORT-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "One part of a vehicle, the answer is the whole vehicle. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
+  }
+}
