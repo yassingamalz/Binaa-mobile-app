@@ -15,6 +15,7 @@ import 'data/sync.dart';
 import 'demo/demo_child_profile.dart';
 import 'features/auth/session.dart';
 import 'features/child/child_data.dart' show effectiveSoundOnProvider;
+import 'features/common/adult_text_scale.dart';
 
 /// First screen of the app: the splash (A01, BK-102) in the real app;
 /// tests may start directly on the welcome or a child screen.
@@ -147,7 +148,8 @@ class BinaaApp extends StatelessWidget {
 /// seconda anche del cambiamento di schermo, cambiamento di fonte"). The
 /// screens are drawn from references at a fixed proportion; a larger
 /// system font enlarges the text by at most 15 % and the layout stays the
-/// same. Smaller system fonts are followed as they are.
+/// same. Smaller system fonts are followed as they are. Adult pages follow
+/// the phone further (UX U13, features/common/adult_text_scale.dart).
 const double binaaMaxTextScale = 1.15;
 
 /// The [MaterialApp] with the router, locale and theme from the providers.
@@ -172,11 +174,14 @@ class BinaaRouterApp extends ConsumerWidget {
         final animationsOn = ref.watch(
           appPreferencesProvider.select((p) => p.animationsOn),
         );
-        final framed = MediaQuery.withClampedTextScaling(
-          maxScaleFactor: binaaMaxTextScale,
-          // Result sync (BK-050): starts only when a backend is configured.
-          child: SyncHost(
-            child: BinaaFullScreen(child: child ?? const SizedBox.shrink()),
+        final framed = PhoneTextScale(
+          scaler: MediaQuery.textScalerOf(context),
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: binaaMaxTextScale,
+            // Result sync (BK-050): starts only when a backend is configured.
+            child: SyncHost(
+              child: BinaaFullScreen(child: child ?? const SizedBox.shrink()),
+            ),
           ),
         );
         if (animationsOn) return framed;

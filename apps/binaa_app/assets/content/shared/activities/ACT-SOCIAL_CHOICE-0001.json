@@ -145,14 +145,17 @@
         "options": [
           {
             "text": "social_sad_ask",
+            "picture": "answer_sad_ask",
             "fitting": true
           },
           {
             "text": "social_sad_laugh",
+            "picture": "answer_sad_laugh",
             "tag": "unkind"
           },
           {
             "text": "social_sad_leave",
+            "picture": "answer_sad_leave",
             "tag": "ignores"
           }
         ]
@@ -163,14 +166,17 @@
         "options": [
           {
             "text": "social_scared_stay",
+            "picture": "answer_scared_stay",
             "fitting": true
           },
           {
             "text": "social_scared_tease",
+            "picture": "answer_scared_tease",
             "tag": "unkind"
           },
           {
             "text": "social_scared_dark",
+            "picture": "answer_scared_dark",
             "tag": "unhelpful"
           }
         ]
@@ -181,14 +187,17 @@
         "options": [
           {
             "text": "social_drawing_nice",
+            "picture": "answer_drawing_nice",
             "fitting": true
           },
           {
             "text": "social_drawing_ugly",
+            "picture": "answer_drawing_ugly",
             "tag": "unkind"
           },
           {
             "text": "social_drawing_ignore",
+            "picture": "answer_drawing_ignore",
             "tag": "ignores"
           }
         ]

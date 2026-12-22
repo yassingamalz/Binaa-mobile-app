@@ -1,6 +1,6 @@
 {
   "contentSetId": "CS-C3A_FACES-01",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "itemId": "face_boy_sad",
@@ -36,6 +36,105 @@
       "tags": {
         "emotion": "happy",
         "character": "girl"
+      }
+    },
+    {
+      "itemId": "answer_sad_ask",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/social/social_sad_ask.webp"
+      },
+      "label": "answer_sad_ask",
+      "tags": {
+        "scene": "answer"
+      }
+    },
+    {
+      "itemId": "answer_sad_laugh",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/social/social_sad_laugh.webp"
+      },
+      "label": "answer_sad_laugh",
+      "tags": {
+        "scene": "answer"
+      }
+    },
+    {
+      "itemId": "answer_sad_leave",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/social/social_sad_leave.webp"
+      },
+      "label": "answer_sad_leave",
+      "tags": {
+        "scene": "answer"
+      }
+    },
+    {
+      "itemId": "answer_scared_stay",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/social/social_scared_stay.webp"
+      },
+      "label": "answer_scared_stay",
+      "tags": {
+        "scene": "answer"
+      }
+    },
+    {
+      "itemId": "answer_scared_tease",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/social/social_scared_tease.webp"
+      },
+      "label": "answer_scared_tease",
+      "tags": {
+        "scene": "answer"
+      }
+    },
+    {
+      "itemId": "answer_scared_dark",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/social/social_scared_dark.webp"
+      },
+      "label": "answer_scared_dark",
+      "tags": {
+        "scene": "answer"
+      }
+    },
+    {
+      "itemId": "answer_drawing_nice",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/social/social_drawing_nice.webp"
+      },
+      "label": "answer_drawing_nice",
+      "tags": {
+        "scene": "answer"
+      }
+    },
+    {
+      "itemId": "answer_drawing_ugly",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/social/social_drawing_ugly.webp"
+      },
+      "label": "answer_drawing_ugly",
+      "tags": {
+        "scene": "answer"
+      }
+    },
+    {
+      "itemId": "answer_drawing_ignore",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/social/social_drawing_ignore.webp"
+      },
+      "label": "answer_drawing_ignore",
+      "tags": {
+        "scene": "answer"
       }
     }
   ]

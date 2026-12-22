@@ -122,7 +122,17 @@ def _social_scenarios(params: dict) -> list[dict]:
             fitting = o.get("fitting", False)
             if not isinstance(fitting, bool):
                 raise ParamError(f"{op}.fitting", "expected true or false")
-            parsed.append({"text": _str(o, "text", op), "fitting": fitting, "tag": _opt_str(o, "tag", op)})
+            parsed.append(
+                {
+                    "text": _str(o, "text", op),
+                    "fitting": fitting,
+                    "tag": _opt_str(o, "tag", op),
+                    "picture": _opt_str(o, "picture", op),
+                }
+            )
+        pictures = sum(1 for o in parsed if o["picture"] is not None)
+        if pictures not in (0, len(parsed)):
+            raise ParamError(f"{path}.options", "needs a picture for every response or none")
         if not any(o["fitting"] for o in parsed):
             raise ParamError(f"{path}.options", "needs at least one fitting response")
         if all(o["fitting"] for o in parsed):
@@ -153,7 +163,15 @@ def _social_item_refs(params: dict) -> list[tuple[str, str]]:
         scenarios = _social_scenarios(params)
     except ParamError:
         return []
-    return [(f"engineParams.scenarios[{i}].picture", s["picture"]) for i, s in enumerate(scenarios)]
+    refs = []
+    for i, s in enumerate(scenarios):
+        refs.append((f"engineParams.scenarios[{i}].picture", s["picture"]))
+        refs += [
+            (f"engineParams.scenarios[{i}].options[{k}].picture", o["picture"])
+            for k, o in enumerate(s["options"])
+            if o["picture"] is not None
+        ]
+    return refs
 
 
 # -- ENG.OBJECT_FUNCTION (#21) ------------------------------------------------------

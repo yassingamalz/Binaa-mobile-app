@@ -35,17 +35,20 @@ class ParentProgressScreen extends ConsumerWidget {
     final tokens = BinaaTokens.of(context);
     final text = Theme.of(context).textTheme;
     final child = ref.watch(parentChildProvider);
-    return AdultPage(
+    final overview = child == null
+        ? null
+        : ref.watch(parentOverviewProvider(child.childRef));
+    return AdultPage.twoColumns(
       key: const Key('parentProgressScreen'),
       title: l10n.parentProgressTitle,
       subtitle: child?.displayName,
       onBack: onBack,
-      showLogo: false,
-      children: [
+      picture: AdultPicture.girl,
+      first: [
         if (child == null)
           AdultMessage(l10n.parentNoChildren)
         else
-          ...switch (ref.watch(parentOverviewProvider(child.childRef))) {
+          ...switch (overview!) {
             AsyncData(:final value) => [
               ParentFreshness(overview: value),
               ParentSectionTitle(l10n.parentProgressWeek),
@@ -74,21 +77,6 @@ class ParentProgressScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
-              ParentSectionTitle(l10n.parentSharedTitle),
-              if (value.progressReleases.isEmpty)
-                AdultMessage(
-                  key: const Key('parentSharedEmpty'),
-                  l10n.parentSharedEmpty,
-                )
-              else
-                for (final r in value.progressReleases) ReleaseCard(item: r),
-              const _NotDiagnosis(),
-              if (onExport case final export? when value.releases.isNotEmpty)
-                AdultLink(
-                  key: const Key('parentExportOpen'),
-                  label: l10n.parentExportAction,
-                  onPressed: export,
-                ),
             ],
             AsyncError() => [
               ParentLoadError(
@@ -98,6 +86,25 @@ class ParentProgressScreen extends ConsumerWidget {
             ],
             _ => [const ParentLoading()],
           },
+      ],
+      second: [
+        if (overview case AsyncData(:final value)) ...[
+          ParentSectionTitle(l10n.parentSharedTitle),
+          if (value.progressReleases.isEmpty)
+            AdultMessage(
+              key: const Key('parentSharedEmpty'),
+              l10n.parentSharedEmpty,
+            )
+          else
+            for (final r in value.progressReleases) ReleaseCard(item: r),
+          const _NotDiagnosis(),
+          if (onExport case final export? when value.releases.isNotEmpty)
+            AdultLink(
+              key: const Key('parentExportOpen'),
+              label: l10n.parentExportAction,
+              onPressed: export,
+            ),
+        ],
       ],
     );
   }
@@ -118,7 +125,7 @@ class ParentNotesScreen extends ConsumerWidget {
       title: l10n.parentNotesTitle,
       subtitle: child?.displayName,
       onBack: onBack,
-      showLogo: false,
+      picture: AdultPicture.girl,
       children: [
         if (child == null)
           AdultMessage(l10n.parentNoChildren)

@@ -3,8 +3,6 @@
 // coming-soon page of the parent and specialist cards, waves at a fixed
 // phase:
 // - picker: 2 languages x 5 devices x portrait = 10 (phones portrait, D53)
-// - picker page 2 (Specialist card, free slot below): iphone and ipad11
-//   portrait, 2 languages = 4
 // - picker on tablets in landscape (free, D53): tablet_android, ipad13,
 //   2 languages = 4
 // - picker in low-stimulation and high-contrast mode: iphone portrait,
@@ -31,7 +29,6 @@ void main() {
     required Orientation orientation,
     required String languageCode,
     BinaaThemeMode themeMode = BinaaThemeMode.standard,
-    bool secondPage = false,
   }) async {
     setDevice(tester, device, orientation);
     await pumpBinaaApp(
@@ -42,10 +39,6 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.byKey(const Key('pickerScreen')), findsOneWidget);
-    if (secondPage) {
-      await showPickerCard(tester, 'specialist');
-      expect(tester.takeException(), isNull);
-    }
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/$name.png'),
@@ -83,22 +76,6 @@ void main() {
   }
 
   final iphone = testDevices.firstWhere((d) => d.id == 'iphone');
-  for (final languageCode in ['ar', 'en']) {
-    for (final id in ['iphone', 'ipad11']) {
-      final name = 'BK-103_picker_page2_${languageCode}_${id}_portrait';
-      testWidgets(
-        name,
-        (tester) => golden(
-          tester,
-          name: name,
-          device: testDevices.firstWhere((d) => d.id == id),
-          orientation: Orientation.portrait,
-          languageCode: languageCode,
-          secondPage: true,
-        ),
-      );
-    }
-  }
   const modes = {
     'lowstim': BinaaThemeMode.lowStimulation,
     'highcontrast': BinaaThemeMode.highContrast,

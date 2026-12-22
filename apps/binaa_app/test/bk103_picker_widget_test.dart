@@ -5,15 +5,10 @@
 // tablet landscape (no overlaps of texts with the waves or the characters
 // of the pictures, nothing cut except at the scroll edge, the first card
 // fully visible, 48 dp targets, text scale 1.5), RTL / LTR mirroring
-// (D46), semantics and the comfort modes. Review 2026-12-07: the cards
-// are a swipeable carousel (the dots follow it, a tap on a dot shows its
-// card), the painted background is back, bigger logo and bolder title,
-// no empty band over 6 % of the height (R6). Review 2 (2026-12-07): the
-// wide cards of the reference, two per page one above the other (page 1:
-// Skill Building, Parent; page 2: Specialist and a free slot), a swipe
-// shows the other page, two dots.
-import 'dart:ui' show Tristate;
-
+// (D46), semantics and the comfort modes. Review 2026-12-07: bigger logo
+// and bolder title, no empty band over 6 % of the height (R6), the wide
+// cards of the reference. UX U24: all cards on one page, one above the
+// other, no swipe and no dots; the Specialist card says who it is for.
 import 'package:binaa_app/src/app.dart';
 import 'package:binaa_app/src/app/config/app_config.dart';
 import 'package:binaa_app/src/app/routing/app_router.dart';
@@ -57,48 +52,16 @@ Future<void> _tapCard(
   String area, {
   bool wait = true,
 }) async {
-  // Swipe to the page of the card first.
   await showPickerCard(tester, area);
   await tester.tap(find.byKey(Key('pickerCard_$area')));
   // Child mode: the phone turns to landscape before the next frame.
   if (wait) await settle(tester);
 }
 
-/// Index of the orange (current) dot under the cards.
-int _activeDot(WidgetTester tester) {
-  final dots = tester
-      .widgetList<Container>(
-        find.descendant(
-          of: find.byKey(const Key('pickerPageDots')),
-          matching: find.byType(Container),
-        ),
-      )
-      .toList();
-  final active = [
-    for (var i = 0; i < dots.length; i++)
-      if ((dots[i].decoration! as BoxDecoration).color ==
-          BinaaPickerPalette.standard.dotActive)
-        i,
-  ];
-  expect(active, hasLength(1));
-  return active.single;
-}
-
 Rect _cardRect(WidgetTester tester, String area) =>
     tester.getRect(find.byKey(Key('pickerCard_$area'), skipOffstage: false));
 
 const _areas = ['skillBuilding', 'parent', 'specialist'];
-
-void _expectSameRect(Rect actual, Rect expected) {
-  for (final (a, e) in [
-    (actual.left, expected.left),
-    (actual.top, expected.top),
-    (actual.right, expected.right),
-    (actual.bottom, expected.bottom),
-  ]) {
-    expect(a, closeTo(e, 0.5), reason: '$actual vs $expected');
-  }
-}
 
 void main() {
   setUpAll(loadTestFonts);
@@ -109,8 +72,8 @@ void main() {
     expect(AppRoute.pickerComingSoon.id, 'A-COMING');
   });
 
-  testWidgets('Arabic: the texts of the reference, two cards per page in '
-      'order', (tester) async {
+  testWidgets('Arabic: the texts of the reference, all cards on one page '
+      'in order', (tester) async {
     setDevice(tester, _iphone, Orientation.portrait);
     await pumpBinaaApp(
       tester,
@@ -123,6 +86,7 @@ void main() {
       'تنمية المهارات',
       'ولي الأمر',
       'الأخصائي',
+      'أعمل في المركز',
     ]) {
       expect(
         find.text(text, skipOffstage: false),
@@ -133,7 +97,7 @@ void main() {
     // No "continue" button (D56).
     expect(find.text('متابعة'), findsNothing);
     expect(find.byType(IllustrationPlaceholder), findsNothing);
-    // Top to bottom: logo, title, subtitle, the carousel, dots.
+    // Top to bottom: logo, title, subtitle, the cards.
     // The logo box ends with a transparent strip (8 % of its height).
     final logo = _rect(tester, 'binaaLogo');
     final order = [
@@ -145,16 +109,14 @@ void main() {
       ),
       _rect(tester, 'pickerTitle'),
       _rect(tester, 'pickerSubtitle'),
-      _rect(tester, 'pickerCard_skillBuilding'),
-      _rect(tester, 'pickerPageDots'),
+      for (final a in _areas) _cardRect(tester, a),
     ];
     for (var i = 1; i < order.length; i++) {
       expect(order[i].top, greaterThanOrEqualTo(order[i - 1].bottom - 0.5));
     }
-    // Page 1: the two cards of the reference, one above the other, same
-    // size and shape (BK-103_02), in the middle of the screen; the
-    // Specialist card on page 2, off the screen on the left (RTL).
-    expect(find.byType(PageView), findsOneWidget);
+    // The cards of the reference, one above the other, same size and shape
+    // (BK-103_02), in the middle of the screen; no pages (UX U24).
+    expect(find.byType(PageView), findsNothing);
     final first = _cardRect(tester, 'skillBuilding');
     final second = _cardRect(tester, 'parent');
     expect(first.center.dx, closeTo(_iphone.portraitSize.width / 2, 1));
@@ -168,14 +130,6 @@ void main() {
       expect(size.height, closeTo(first.height, 0.01), reason: a);
     }
     expect(first.width / first.height, closeTo(pickerCardAspect, 0.01));
-    expect(_cardRect(tester, 'specialist').right, lessThanOrEqualTo(0));
-    // Two dots, the first one current.
-    final dots = find.descendant(
-      of: find.byKey(const Key('pickerPageDots')),
-      matching: find.byType(Container),
-    );
-    expect(dots, findsNWidgets(2));
-    expect(_activeDot(tester), 0);
     // The welcome background (user choice A, 2026-12-08): no painted
     // picture of its own.
     expect(find.byKey(const Key('pickerBackgroundImage')), findsNothing);
@@ -197,6 +151,7 @@ void main() {
       'Skill Building',
       'Parent',
       'Specialist',
+      'I work at the center',
     ]) {
       expect(
         find.text(text, skipOffstage: false),
@@ -208,7 +163,7 @@ void main() {
 
   for (final code in ['ar', 'en']) {
     testWidgets('D46 mirroring ($code): back button on the start side, '
-        'page 2 on the end side, pictures flipped only in English, titles '
+        'pictures flipped only in English, titles '
         'on the empty side of the pictures', (tester) async {
       setDevice(tester, _iphone, Orientation.portrait);
       await pumpBinaaApp(
@@ -224,15 +179,6 @@ void main() {
           : expect(back.center.dx, lessThan(mid));
       expect(_rect(tester, 'binaaLogo').center.dx, closeTo(mid, 1));
       expect(back.top, closeTo(_rect(tester, 'binaaLogo').top, 1));
-      final next = _cardRect(tester, 'specialist');
-      rtl
-          ? expect(next.right, lessThanOrEqualTo(0))
-          : expect(next.left, greaterThanOrEqualTo(mid * 2));
-      // First dot (current) on the start side.
-      final dots = [for (var i = 0; i < 2; i++) _rect(tester, 'pickerDot_$i')];
-      rtl
-          ? expect(dots[0].center.dx, greaterThan(dots[1].center.dx))
-          : expect(dots[0].center.dx, lessThan(dots[1].center.dx));
       for (final a in _areas) {
         final picture = tester.widget<BinaaIllustration>(
           find.byKey(Key('pickerPicture_$a'), skipOffstage: false),
@@ -246,85 +192,6 @@ void main() {
             ? expect(title.center.dx, greaterThan(card.center.dx), reason: a)
             : expect(title.center.dx, lessThan(card.center.dx), reason: a);
       }
-    });
-
-    testWidgets('pages ($code): a swipe shows page 2 (Specialist on top, '
-        'the slot below free) and moves the orange dot; a tap on a dot '
-        'shows its page', (tester) async {
-      setDevice(tester, _iphone, Orientation.portrait);
-      await pumpBinaaApp(
-        tester,
-        Locale(code),
-        startScreen: BinaaStartScreen.picker,
-      );
-      final rtl = code == 'ar';
-      final width = _iphone.portraitSize.width;
-      final carousel = find.byKey(const Key('pickerCarousel'));
-      final top = _cardRect(tester, 'skillBuilding');
-      final below = _cardRect(tester, 'parent');
-      expect(_activeDot(tester), 0);
-      // The natural direction: in Arabic the next page comes from the
-      // left (drag to the right), in English from the right.
-      final drag = Offset(rtl ? width * 0.6 : -width * 0.6, 0);
-      await tester.drag(carousel, drag);
-      await settle(tester);
-      expect(_activeDot(tester), 1);
-      // Specialist in the top slot, same size and place as the top card
-      // of page 1; the slot below is free: nothing drawn there.
-      _expectSameRect(_cardRect(tester, 'specialist'), top);
-      _expectSameRect(_rect(tester, 'pickerFreeSlot_1_1'), below);
-      expect(
-        find.descendant(
-          of: find.byKey(const Key('pickerFreeSlot_1_1')),
-          matching: find.byWidgetPredicate((_) => true),
-        ),
-        findsNothing,
-      );
-      for (final a in ['skillBuilding', 'parent']) {
-        final r = _cardRect(tester, a);
-        expect(r.right <= 0 || r.left >= width, isTrue, reason: a);
-      }
-      // Last page: a further swipe stays there.
-      await tester.drag(carousel, drag);
-      await settle(tester);
-      expect(_activeDot(tester), 1);
-      // Swiping back.
-      await tester.drag(carousel, -drag);
-      await settle(tester);
-      expect(_activeDot(tester), 0);
-      _expectSameRect(_cardRect(tester, 'skillBuilding'), top);
-      // Dots: a tap shows that page.
-      await tester.tap(find.byKey(const Key('pickerDot_1')));
-      await settle(tester);
-      expect(_activeDot(tester), 1);
-      _expectSameRect(_cardRect(tester, 'specialist'), top);
-      await tester.tap(find.byKey(const Key('pickerDot_0')));
-      await settle(tester);
-      expect(_activeDot(tester), 0);
-      _expectSameRect(_cardRect(tester, 'skillBuilding'), top);
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('pages ($code): a short drag snaps back and opens nothing; '
-        'a tap on the lower card opens it', (tester) async {
-      setDevice(tester, _iphone, Orientation.portrait);
-      await pumpBinaaApp(
-        tester,
-        Locale(code),
-        startScreen: BinaaStartScreen.picker,
-      );
-      await tester.drag(
-        find.byKey(const Key('pickerCarousel')),
-        const Offset(40, 0),
-      );
-      await settle(tester);
-      expect(find.byKey(const Key('pickerScreen')), findsOneWidget);
-      expect(_activeDot(tester), 0);
-      expect(_routeId(tester, 'pickerScreen'), 'A04');
-      await tester.tap(find.byKey(const Key('pickerCard_parent')));
-      await settle(tester);
-      // The parent card opens the parent home P01 (BK-075).
-      expect(find.byKey(const Key('parentHomeScreen')), findsOneWidget);
     });
   }
 
@@ -345,32 +212,14 @@ void main() {
     }
 
     button('Back');
-    // The dots: one button per page, the shown one selected.
-    for (var i = 1; i <= 2; i++) {
-      button('Page $i of 2');
-    }
-    expect(
-      tester
-          .getSemantics(find.bySemanticsLabel('Page 1 of 2'))
-          .flagsCollection
-          .isSelected,
-      Tristate.isTrue,
-    );
     for (final (area, label) in [
       ('skillBuilding', 'Skill Building'),
       ('parent', 'Parent'),
-      ('specialist', 'Specialist'),
+      ('specialist', 'Specialist. I work at the center'),
     ]) {
       await showPickerCard(tester, area);
       button(label);
     }
-    expect(
-      tester
-          .getSemantics(find.bySemanticsLabel('Page 2 of 2'))
-          .flagsCollection
-          .isSelected,
-      Tristate.isTrue,
-    );
     handle.dispose();
   });
 
@@ -502,30 +351,20 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(layoutProblems(tester), isEmpty);
       final screen = Offset.zero & device.sizeFor(orientation);
-      // Header and the first card fully visible without scrolling, above
+      // Header and every card fully visible without scrolling, above
       // the bottom waves.
       for (final key in [
         'binaaLogo',
         'pickerBackButton',
         'pickerTitle',
         'pickerSubtitle',
-        'pickerCard_skillBuilding',
-        if (orientation == Orientation.portrait) 'pickerCard_parent',
+        for (final a in _areas) 'pickerCard_$a',
       ]) {
         expect(_inside(_rect(tester, key), screen), isTrue, reason: key);
       }
-      final first = _rect(
-        tester,
-        orientation == Orientation.portrait
-            ? 'pickerCard_parent'
-            : 'pickerCard_skillBuilding',
-      );
-      final band = WelcomeWaves.bandHeight(
-        screen.size,
-        first.left,
-        first.right,
-      );
-      expect(first.bottom, lessThanOrEqualTo(screen.height - band));
+      final last = _rect(tester, 'pickerCard_specialist');
+      final band = WelcomeWaves.bandHeight(screen.size, last.left, last.right);
+      expect(last.bottom, lessThanOrEqualTo(screen.height - band));
       // Every card title inside its card, off the characters.
       for (final a in _areas) {
         final title = _rect(tester, 'pickerCardTitle_$a');
@@ -539,26 +378,9 @@ void main() {
       for (final key in [
         'pickerBackButton',
         for (final a in _areas) 'pickerCard_$a',
-        if (orientation == Orientation.portrait)
-          for (var i = 0; i < 2; i++) 'pickerDot_$i',
       ]) {
         final r = _rect(tester, key);
         expect(r.shortestSide, greaterThanOrEqualTo(47.99), reason: key);
-      }
-      // Page 2: the Specialist card in the top slot, fully visible, no
-      // overlap or cut either.
-      if (orientation == Orientation.portrait) {
-        final top = _rect(tester, 'pickerCard_skillBuilding');
-        await showPickerCard(tester, 'specialist');
-        expect(tester.takeException(), isNull);
-        expect(layoutProblems(tester), isEmpty);
-        final specialist = _rect(tester, 'pickerCard_specialist');
-        _expectSameRect(specialist, top);
-        expect(_inside(specialist, screen), isTrue);
-        expect(
-          _inside(_rect(tester, 'pickerCardTitle_specialist'), specialist),
-          isTrue,
-        );
       }
     }
 
@@ -627,13 +449,11 @@ void main() {
         );
         expect(tester.takeException(), isNull);
         expect(layoutProblems(tester), isEmpty);
-        // Scrolled to the end: the card and the dots can be reached and
-        // are fully shown (the header then passes under the waves).
-        await tester.ensureVisible(find.byKey(const Key('pickerPageDots')));
-        await settle(tester);
+        // Every card can be reached and is fully shown.
         final screen = Offset.zero & _phoneSmall.portraitSize;
-        for (final key in ['pickerCard_skillBuilding', 'pickerPageDots']) {
-          expect(_inside(_rect(tester, key), screen), isTrue, reason: key);
+        for (final a in _areas) {
+          await showPickerCard(tester, a);
+          expect(_inside(_cardRect(tester, a), screen), isTrue, reason: a);
         }
       });
 
@@ -815,8 +635,9 @@ void main() {
       // (R6) asked for a bigger logo and title and bigger cards, so the
       // check is now "not smaller than the reference" (see
       // expectNotSmallerThanReference). Cards: the shape of the reference
-      // cards (834 px wide, 457 and 401 px tall: one common shape), a
-      // little wider on tall phones.
+      // cards (834 px wide, 457 and 401 px tall: one common shape); UX
+      // U24 puts three of them on one page, so they are smaller than the
+      // two of the reference.
       setDevice(tester, device, Orientation.portrait);
       await pumpBinaaApp(
         tester,
@@ -855,14 +676,7 @@ void main() {
         lessThanOrEqualTo(device.portraitInsets.top + BinaaSpacing.md),
       );
       final card = _rect(tester, 'pickerCard_skillBuilding');
-      expectNotSmallerThanReference(
-        'card',
-        card.width,
-        w,
-        834,
-        refW,
-        maxRatio: 1.07,
-      );
+      expect(card.width / w, inInclusiveRange(834 / refW * 0.6, 834 / refW));
       expect(card.width / card.height, closeTo(pickerCardAspect, 0.01));
       expect(pickerCardAspect, inInclusiveRange(834 / 457, 834 / 401));
       // Card title: about 70 px for a 834 px card (± 5 %).
@@ -890,16 +704,7 @@ void main() {
         final size = device.portraitSize;
         final logo = _rect(tester, 'binaaLogo');
         final card = _rect(tester, 'pickerCard_skillBuilding');
-        final lower = _rect(tester, 'pickerCard_parent');
         final band = WelcomeWaves.bandHeight(size, card.left, card.right);
-        final dots = tester
-            .widgetList<Container>(
-              find.descendant(
-                of: find.byKey(const Key('pickerPageDots')),
-                matching: find.byType(Container),
-              ),
-            )
-            .map((d) => tester.getRect(find.byWidget(d)));
         final groups = [
           Rect.fromLTRB(0, 0, size.width, device.portraitInsets.top),
           _rect(tester, 'pickerBackButton'),
@@ -911,9 +716,7 @@ void main() {
           ),
           _rect(tester, 'pickerTitle'),
           _rect(tester, 'pickerSubtitle'),
-          card,
-          lower,
-          ...dots,
+          for (final a in _areas) _cardRect(tester, a),
           Rect.fromLTRB(0, size.height - band, size.width, size.height),
         ];
         final largest = largestEmptyBand(groups);
@@ -927,23 +730,11 @@ void main() {
     }
   }
 
-  test('the cards follow D54 / D57 and leave room for more modules (D10)', () {
+  test('the cards follow D54 / D57', () {
     // Admin only for accounts with that role (BK-040), never in the demo.
     expect(
       [...PickerEntry.all, PickerEntry.admin].map((e) => e.area),
       PickerArea.values,
-    );
-    // Two cards per page: page 1 Skill Building and Parent, page 2
-    // Specialist (and a free slot for a later module).
-    expect(
-      [
-        for (final p in pickerPages(PickerEntry.all))
-          [for (final e in p) e.area],
-      ],
-      [
-        [PickerArea.skillBuilding, PickerArea.parent],
-        [PickerArea.specialist],
-      ],
     );
     for (final e in [...PickerEntry.all, PickerEntry.admin]) {
       for (final f in [...e.figures, e.titleArea]) {

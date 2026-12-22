@@ -396,6 +396,10 @@
   "@pickerSpecialist": {
     "description": "BK-103: picker card of the specialist area (D57)."
   },
+  "pickerSpecialistHint": "أعمل في المركز",
+  "@pickerSpecialistHint": {
+    "description": "UX U24: small second line on the Specialist card of the picker A04, so a parent does not open it by mistake."
+  },
   "pickerAdmin": "الإدارة",
   "@pickerAdmin": {
     "description": "BK-040: picker card of the admin role for a person with several roles (FR-ID-04); opens 'use the web dashboard'. Keep it short: it is a card title."
@@ -1734,9 +1738,53 @@
   "@consentPlaceholderNotice": {
     "description": "BK-041 A05: notice that the consent text is a placeholder [Assumption – pending D7]."
   },
-  "consentBody": "يحتفظ بناء بالاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته ونتائج الأنشطة، حتى يتابع الأخصائيون تقدمه ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا. لا صور ولا صوت ولا فيديو ولا موقع. يرى الأخصائيون وإدارة المركز البيانات، ويُسجَّل كل اطلاع لمسؤولي المركز عليها. يمكنك سحب الموافقة في أي وقت من الإعدادات.",
-  "@consentBody": {
-    "description": "BK-041 A05: PLACEHOLDER consent text until the legal check [Assumption – pending D7]. Must be replaced by the approved text."
+  "consentSummaryVersion": "2027-01-draft-1",
+  "@consentSummaryVersion": {
+    "description": "UX U18: NOT shown. Version of docs/legal/processing_play_data whose summary the points consentKeep… – consentWithdraw… below give (docs/legal/in_app_summary.md). Change it together with those texts, only after the legal sign-off: in the prod flavor consent opens only when the version published on the server is this one and is not a draft."
+  },
+  "consentNotOpen": "لا يمكن إعطاء الموافقة في التطبيق بعد، لأن نصها ما زال قيد الإعداد. لم يُسجَّل أي شيء. إذا كان لديك سؤال، تواصل مع مركز بناء.",
+  "@consentNotOpen": {
+    "description": "UX U18: A05 and A06 while the legal text is not signed off (prod flavor). Calm, no promise of a date."
+  },
+  "consentKeepTitle": "ما الذي نحتفظ به",
+  "@consentKeepTitle": {
+    "description": "UX U18: first point of A05."
+  },
+  "consentKeepBody": "الاسم المستعار لطفلك، وسنة وشهر ميلاده، وإعداداته، ونتائج الأنشطة.",
+  "@consentKeepBody": {
+    "description": "UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7]."
+  },
+  "consentWhyTitle": "لماذا",
+  "@consentWhyTitle": {
+    "description": "UX U18: point of A05."
+  },
+  "consentWhyBody": "حتى يتابع الأخصائيون تقدم طفلك ويخططوا للتدريب. النتائج تدريب وليست تشخيصًا.",
+  "@consentWhyBody": {
+    "description": "UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7]."
+  },
+  "consentWhoTitle": "من يراها",
+  "@consentWhoTitle": {
+    "description": "UX U18: point of A05."
+  },
+  "consentWhoBody": "الأخصائيون وإدارة المركز. ويُسجَّل كل اطلاع لمسؤولي المركز عليها.",
+  "@consentWhoBody": {
+    "description": "UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7]."
+  },
+  "consentNeverTitle": "ما الذي لا نسجله أبدًا",
+  "@consentNeverTitle": {
+    "description": "UX U18: point of A05."
+  },
+  "consentNeverBody": "لا صور ولا صوت ولا فيديو ولا موقع.",
+  "@consentNeverBody": {
+    "description": "UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7]."
+  },
+  "consentWithdrawPointTitle": "كيف تسحب موافقتك",
+  "@consentWithdrawPointTitle": {
+    "description": "UX U18: last point of A05."
+  },
+  "consentWithdrawPointBody": "يمكنك سحب الموافقة في أي وقت من الإعدادات.",
+  "@consentWithdrawPointBody": {
+    "description": "UX U18: from docs/legal/in_app_summary.md [Assumption – pending D7]."
   },
   "consentForChild": "الموافقة الخاصة بـ {name}",
   "@consentForChild": {
@@ -2007,14 +2055,35 @@
   "@signOutBody": {
     "description": "BK-044 A06: sign-out purges cached child data (FR-ID-10)."
   },
-  "signOutUnsentWarning": "هناك نتائج لم تُرسل بعد ({count}). إذا خرجت الآن فستُحذف من هذا الجهاز.",
+  "signOutUnsentWarning": "{count, plural, =1{نتيجة واحدة لم تصل إلى المركز بعد.} =2{نتيجتان لم تصلا إلى المركز بعد.} few{{count} نتائج لم تصل إلى المركز بعد.} many{{count} نتيجة لم تصل إلى المركز بعد.} other{{count} نتيجة لم تصل إلى المركز بعد.}}",
   "@signOutUnsentWarning": {
-    "description": "BK-044 A06: warning about unsent results before sign-out (FR-ID-10).",
+    "description": "BK-044, UX U09: sign-out dialog while results wait on this device. count: number of results.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
+  },
+  "signOutSendFirstAction": "إرسال النتائج ثم تسجيل الخروج",
+  "@signOutSendFirstAction": {
+    "description": "UX U09: main button of the sign-out dialog while results wait: sends them and signs out only when all have arrived."
+  },
+  "signOutStayAction": "البقاء في الحساب",
+  "@signOutStayAction": {
+    "description": "UX U09: second button of the sign-out dialog: closes it, nothing changes."
+  },
+  "signOutDeleteAction": "{count, plural, =1{تسجيل الخروج وحذف نتيجة واحدة} =2{تسجيل الخروج وحذف نتيجتين} few{تسجيل الخروج وحذف {count} نتائج} many{تسجيل الخروج وحذف {count} نتيجة} other{تسجيل الخروج وحذف {count} نتيجة}}",
+  "@signOutDeleteAction": {
+    "description": "UX U09: the risky choice of the sign-out dialog, set apart. count: results not sent yet that are deleted.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signOutKeptNote": "ما زلت داخل حسابك ولم يُحذف أي شيء.",
+  "@signOutKeptNote": {
+    "description": "UX U09: after a try to send that did not send everything."
   },
   "signOutSendWaiting": "{count, plural, =1{بقيت نتيجة واحدة لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.} =2{بقيت نتيجتان لم تُرسلا. حاول مرة أخرى عند توفر الإنترنت.} few{بقيت {count} نتائج لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.} other{بقيت {count} نتيجة لم تُرسل. حاول مرة أخرى عند توفر الإنترنت.}}",
   "@signOutSendWaiting": {
@@ -3364,6 +3433,10 @@
   "parentStartChildModeHint": "أعط الهاتف لطفلك ليلعب بأنشطة الخطة.",
   "@parentStartChildModeHint": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): Give the phone to your child to play the activities of the plan."
+  },
+  "parentStartPlaying": "ابدأ اللعب",
+  "@parentStartPlaying": {
+    "description": "P01 parent home (UX U15): button that opens the child area for the selected child."
   },
   "parentPlanReadOnly": "الأخصائي وحده يمكنه تغيير الخطة.",
   "@parentPlanReadOnly": {
@@ -5084,6 +5157,18 @@
   "@playPreviousPage": {
     "description": "BK-085 Story: page button (screen-reader name). Arabic: Egyptian, Codex CLI."
   },
+  "playPageOf": "الصفحة {page} من {total}",
+  "@playPageOf": {
+    "description": "UX U22 Story: screen-reader name of the page dots. page, total: numbers in the child's digits.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "playNotThisOne": "مش دي",
   "@playNotThisOne": {
     "description": "BK-086 gap draft #27: card the child taps when the picture is not the one asked for. Arabic: Egyptian, Codex CLI."
@@ -5129,6 +5214,18 @@
   "playScenePicture": "الصورة",
   "@playScenePicture": {
     "description": "BK-085 Scene: screen-reader name of the big scene picture. Arabic: Egyptian, Codex CLI."
+  },
+  "playDifferencesFound": "الاختلافات التي وُجدت: {found} من {total}",
+  "@playDifferencesFound": {
+    "description": "UX U17 Spot the difference: screen-reader name of the circles that fill. found, total: numbers in the child's digits.",
+    "placeholders": {
+      "found": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
   },
   "parentCommunicationTile": "التواصل مع المركز",
   "@parentCommunicationTile": {

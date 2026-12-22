@@ -20,8 +20,8 @@ This list is made by a script from the content files of the app. It shows what i
 | Instruction voices needed | 108 |
 | … missing | 96 |
 | … filled with a computer test voice, for drafts only (D18) | 12 |
-| Picture sets | 10 (142 items, 52 different picture files) |
-| … items without a spoken name | 142 |
+| Picture sets | 10 (151 items, 61 different picture files) |
+| … items without a spoken name | 151 |
 | Off-screen tasks | 8 |
 | Parent guidance pages | 9 |
 
@@ -205,7 +205,7 @@ Notes:
 
 ---
 
-### Picture set `CS-C3A_FACES-01` (version 1, 3 items, 1 activity)
+### Picture set `CS-C3A_FACES-01` (version 2, 12 items, 1 activity)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -214,6 +214,15 @@ Item names are read by the screen reader; some games also show them as text.
 | <img src="../../content/shared/images/emotions/boy_sad.webp" width="64" alt=""> | <span dir="rtl">ولد حزين</span> | sad boy | emotion: sad, character: boy | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/emotions/girl_scared.webp" width="64" alt=""> | <span dir="rtl">بنت خائفة</span> | scared girl | emotion: scared, character: girl | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/emotions/girl_happy.webp" width="64" alt=""> | <span dir="rtl">بنت سعيدة</span> | happy girl | emotion: happy, character: girl | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/social/social_sad_ask.webp" width="64" alt=""> | <span dir="rtl">طفل يضع يده على كتف صديقه الحزين</span> | A child puts a hand on a sad friend's shoulder | scene: answer | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/social/social_sad_laugh.webp" width="64" alt=""> | <span dir="rtl">طفل يضحك على صديقه الحزين</span> | A child laughs at a sad friend | scene: answer | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/social/social_sad_leave.webp" width="64" alt=""> | <span dir="rtl">طفل يترك صديقه الحزين ويمشي</span> | A child walks away from a sad friend | scene: answer | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/social/social_scared_stay.webp" width="64" alt=""> | <span dir="rtl">طفل يبقى مع صديقته الخائفة والمصباح مضاء</span> | A child stays with a scared friend, the lamp is on | scene: answer | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/social/social_scared_tease.webp" width="64" alt=""> | <span dir="rtl">طفل يسخر من صديقته الخائفة</span> | A child makes fun of a scared friend | scene: answer | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/social/social_scared_dark.webp" width="64" alt=""> | <span dir="rtl">طفل يطفئ المصباح وصديقته خائفة</span> | A child turns off the lamp, the friend is scared | scene: answer | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/social/social_drawing_nice.webp" width="64" alt=""> | <span dir="rtl">طفل تعجبه رسمة صديقته</span> | A child likes a friend's drawing | scene: answer | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/social/social_drawing_ugly.webp" width="64" alt=""> | <span dir="rtl">طفل لا تعجبه رسمة صديقته</span> | A child does not like a friend's drawing | scene: answer | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/social/social_drawing_ignore.webp" width="64" alt=""> | <span dir="rtl">طفل لا ينظر إلى رسمة صديقته</span> | A child does not look at a friend's drawing | scene: answer | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-social_choice-0001"></a>
 
@@ -236,8 +245,8 @@ Item names are read by the screen reader; some games also show them as text.
 | Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
 | Automatic change of difficulty | fixed |
 | Reward | type: stars, animation: gentle, sound: soft |
-| Setting: Situations | 1. picture: sad boy (picture), prompt: “Your friend is sad. What do you do?”, options: (1) text: “I ask him what is wrong”, fitting: yes; (2) text: “I laugh at him”, tag: unkind; (3) text: “I walk away”, tag: ignores<br>2. picture: scared girl (picture), prompt: “Your friend is scared of the dark. What do you do?”, options: (1) text: “I stay with her and turn on the light”, fitting: yes; (2) text: “I make fun of her”, tag: unkind; (3) text: “I turn off the light”, tag: unhelpful<br>3. picture: happy girl (picture), prompt: “Your friend shows you her new drawing. What do you say?”, options: (1) text: “It's beautiful!”, fitting: yes; (2) text: “It's ugly”, tag: unkind; (3) text: “I say nothing and look away”, tag: ignores |
-| Pictures | only these 3: sad boy, scared girl, happy girl |
+| Setting: Situations | 1. picture: sad boy (picture), prompt: “Your friend is sad. What do you do?”, options: (1) text: “I ask him why”, picture: A child puts a hand on a sad friend's shoulder (picture), fitting: yes; (2) text: “I laugh at him”, picture: A child laughs at a sad friend (picture), tag: unkind; (3) text: “I walk away”, picture: A child walks away from a sad friend (picture), tag: ignores<br>2. picture: scared girl (picture), prompt: “Your friend is scared of the dark. What do you do?”, options: (1) text: “I stay with her”, picture: A child stays with a scared friend, the lamp is on (picture), fitting: yes; (2) text: “I tease her”, picture: A child makes fun of a scared friend (picture), tag: unkind; (3) text: “I make it dark”, picture: A child turns off the lamp, the friend is scared (picture), tag: unhelpful<br>3. picture: happy girl (picture), prompt: “Your friend shows you her drawing. What do you do?”, options: (1) text: “I say: "Nice!"”, picture: A child likes a friend's drawing (picture), fitting: yes; (2) text: “I say: "Ugly!"”, picture: A child does not like a friend's drawing (picture), tag: unkind; (3) text: “I look away”, picture: A child does not look at a friend's drawing (picture), tag: ignores |
+| Pictures | only these 12: sad boy, A child puts a hand on a sad friend's shoulder, A child laughs at a sad friend, A child walks away from a sad friend, scared girl, A child stays with a scared friend, the lamp is on, A child makes fun of a scared friend, A child turns off the lamp, the friend is scared, happy girl, A child likes a friend's drawing, A child does not like a friend's drawing, A child does not look at a friend's drawing |
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
@@ -247,18 +256,18 @@ Item names are read by the screen reader; some games also show them as text.
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">اعمل ايه؟</span> | same | What do I do? |
 | Instruction | <span dir="rtl">اختار اللي ينفع</span> | <span dir="rtl">اختاري اللي ينفع</span> | Choose what fits |
-| Situation 1 | <span dir="rtl">صاحبك زعلان. هتعمل ايه؟</span> | <span dir="rtl">صاحبك زعلان. هتعملي ايه؟</span> | Your friend is sad. What do you do? |
-| Situation 1, answer 1 | <span dir="rtl">بسأله: مالك؟</span> | same | I ask him what is wrong |
-| Situation 1, answer 2 | <span dir="rtl">بضحك عليه</span> | same | I laugh at him |
-| Situation 1, answer 3 | <span dir="rtl">بمشي وبسيبه</span> | same | I walk away |
-| Situation 2 | <span dir="rtl">صاحبك خايف من الضلمة. هتعمل ايه؟</span> | <span dir="rtl">صاحبك خايف من الضلمة. هتعملي ايه؟</span> | Your friend is scared of the dark. What do you do? |
-| Situation 2, answer 1 | <span dir="rtl">بقعد معاها وانور النور</span> | same | I stay with her and turn on the light |
-| Situation 2, answer 2 | <span dir="rtl">بتريق عليها</span> | same | I make fun of her |
-| Situation 2, answer 3 | <span dir="rtl">بطفي النور</span> | same | I turn off the light |
-| Situation 3 | <span dir="rtl">صاحبتك بتوريك رسمة جديدة. هتقول ايه؟</span> | <span dir="rtl">صاحبتك بتوريكي رسمة جديدة. هتقولي ايه؟</span> | Your friend shows you her new drawing. What do you say? |
-| Situation 3, answer 1 | <span dir="rtl">حلوة اوي!</span> | same | It's beautiful! |
-| Situation 3, answer 2 | <span dir="rtl">وحشة</span> | same | It's ugly |
-| Situation 3, answer 3 | <span dir="rtl">مابقولش حاجة وببص الناحية التانية</span> | same | I say nothing and look away |
+| Situation 1 | <span dir="rtl">صديقك حزين. ماذا تفعل؟</span> | <span dir="rtl">صديقك حزين. ماذا تفعلين؟</span> | Your friend is sad. What do you do? |
+| Situation 1, answer 1 | <span dir="rtl">أسأله: ما بك؟</span> | same | I ask him why |
+| Situation 1, answer 2 | <span dir="rtl">أضحك عليه</span> | same | I laugh at him |
+| Situation 1, answer 3 | <span dir="rtl">أتركه وأمشي</span> | same | I walk away |
+| Situation 2 | <span dir="rtl">صديقتك خائفة من الظلام. ماذا تفعل؟</span> | <span dir="rtl">صديقتك خائفة من الظلام. ماذا تفعلين؟</span> | Your friend is scared of the dark. What do you do? |
+| Situation 2, answer 1 | <span dir="rtl">أبقى معها</span> | same | I stay with her |
+| Situation 2, answer 2 | <span dir="rtl">أسخر منها</span> | same | I tease her |
+| Situation 2, answer 3 | <span dir="rtl">أطفئ النور</span> | same | I make it dark |
+| Situation 3 | <span dir="rtl">صديقتك تريك رسمتها. ماذا تفعل؟</span> | <span dir="rtl">صديقتك تريك رسمتها. ماذا تفعلين؟</span> | Your friend shows you her drawing. What do you do? |
+| Situation 3, answer 1 | <span dir="rtl">أقول: جميلة!</span> | same | I say: "Nice!" |
+| Situation 3, answer 2 | <span dir="rtl">أقول: قبيحة!</span> | same | I say: "Ugly!" |
+| Situation 3, answer 3 | <span dir="rtl">لا أنظر إليها</span> | same | I look away |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -267,34 +276,34 @@ Notes:
 
 ---
 
-### Picture set `CS-C3A_OBJECTS-01` (version 1, 22 items, 6 activities)
+### Picture set `CS-C3A_OBJECTS-01` (version 2, 22 items, 6 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <img src="../../content/shared/images/fruit/apple_red.webp" width="64" alt=""> | <span dir="rtl">تفاحة</span> | apple | category: fruit | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/apple_red.webp" width="64" alt=""> | <span dir="rtl">تفاحة</span> | apple | category: fruit, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/fruit/banana.webp" width="64" alt=""> | <span dir="rtl">موزة</span> | banana | category: fruit | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/fruit/orange.webp" width="64" alt=""> | <span dir="rtl">برتقالة</span> | orange | category: fruit | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/fruit/strawberry.webp" width="64" alt=""> | <span dir="rtl">فراولة</span> | strawberry | category: fruit | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/food/milk.webp" width="64" alt=""> | <span dir="rtl">حليب</span> | milk | category: food | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/food/bread.webp" width="64" alt=""> | <span dir="rtl">خبز</span> | bread | category: food | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/food/cheese.webp" width="64" alt=""> | <span dir="rtl">جبنة</span> | cheese | category: food | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/food/carrot.webp" width="64" alt=""> | <span dir="rtl">جزرة</span> | carrot | category: food | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/household/cup.webp" width="64" alt=""> | <span dir="rtl">كوب</span> | cup | category: household, function: drink, group: kitchen | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/orange.webp" width="64" alt=""> | <span dir="rtl">برتقالة</span> | orange | category: fruit, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/strawberry.webp" width="64" alt=""> | <span dir="rtl">فراولة</span> | strawberry | category: fruit, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/milk.webp" width="64" alt=""> | <span dir="rtl">حليب</span> | milk | category: food, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/bread.webp" width="64" alt=""> | <span dir="rtl">خبز</span> | bread | category: food, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/cheese.webp" width="64" alt=""> | <span dir="rtl">جبنة</span> | cheese | category: food, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/carrot.webp" width="64" alt=""> | <span dir="rtl">جزرة</span> | carrot | category: food, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/cup.webp" width="64" alt=""> | <span dir="rtl">كوب</span> | cup | category: household, function: drink, group: kitchen, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/spoon.webp" width="64" alt=""> | <span dir="rtl">ملعقة</span> | spoon | category: household, function: eat, group: kitchen | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/household/bed.webp" width="64" alt=""> | <span dir="rtl">سرير</span> | bed | category: household, function: sleep, group: bedroom | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/household/chair.webp" width="64" alt=""> | <span dir="rtl">كرسي</span> | chair | category: household, function: sit, group: living\_room | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/bed.webp" width="64" alt=""> | <span dir="rtl">سرير</span> | bed | category: household, function: sleep, group: bedroom, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/chair.webp" width="64" alt=""> | <span dir="rtl">كرسي</span> | chair | category: household, function: sit, group: living\_room, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | category: household, function: brush\_teeth, group: bathroom | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/clothes/socks.webp" width="64" alt=""> | <span dir="rtl">جوارب</span> | socks | category: clothes | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/clothes/shoes.webp" width="64" alt=""> | <span dir="rtl">حذاء</span> | shoes | category: clothes | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/vehicles/car.webp" width="64" alt=""> | <span dir="rtl">سيارة</span> | car | category: vehicle | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/vehicles/bus.webp" width="64" alt=""> | <span dir="rtl">حافلة</span> | bus | category: vehicle | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/vehicles/airplane.webp" width="64" alt=""> | <span dir="rtl">طائرة</span> | aeroplane | category: vehicle | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/cat.webp" width="64" alt=""> | <span dir="rtl">قطة</span> | cat | category: animal | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/dog.webp" width="64" alt=""> | <span dir="rtl">كلب</span> | dog | category: animal | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/rabbit.webp" width="64" alt=""> | <span dir="rtl">أرنب</span> | rabbit | category: animal | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/fish.webp" width="64" alt=""> | <span dir="rtl">سمكة</span> | fish | category: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/socks.webp" width="64" alt=""> | <span dir="rtl">جوارب</span> | socks | category: clothes, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/shoes.webp" width="64" alt=""> | <span dir="rtl">حذاء</span> | shoes | category: clothes, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/car.webp" width="64" alt=""> | <span dir="rtl">سيارة</span> | car | category: vehicle, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/bus.webp" width="64" alt=""> | <span dir="rtl">حافلة</span> | bus | category: vehicle, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/airplane.webp" width="64" alt=""> | <span dir="rtl">طائرة</span> | aeroplane | category: vehicle, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/cat.webp" width="64" alt=""> | <span dir="rtl">قطة</span> | cat | category: animal, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/dog.webp" width="64" alt=""> | <span dir="rtl">كلب</span> | dog | category: animal, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/rabbit.webp" width="64" alt=""> | <span dir="rtl">أرنب</span> | rabbit | category: animal, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/fish.webp" width="64" alt=""> | <span dir="rtl">سمكة</span> | fish | category: animal, quarters: full | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-compare_size-0001"></a>
 
@@ -431,7 +440,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MISSING_PART-0001`, version 1 |
+| ID and version | `ACT-MISSING_PART-0001`, version 2 |
 | Game (engine) | Complete the missing picture (`ENG.MISSING_PART`) |
 | Primary skill | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
@@ -448,7 +457,7 @@ Notes:
 | Reward | type: stars, animation: gentle, sound: soft |
 | Setting: How the child answers | tap |
 | Setting: Answers to choose from | 3 |
-| Pictures | the game picks from all 22 pictures of the set: apple, banana, orange, strawberry, milk, bread, cheese, carrot, cup, spoon, bed, chair, toothbrush, socks, shoes, car, bus, aeroplane, cat, dog, rabbit, fish |
+| Pictures | the game picks from 19 of the 22 pictures of the set: apple, orange, strawberry, milk, bread, cheese, carrot, cup, bed, chair, socks, shoes, car, bus, aeroplane, cat, dog, rabbit, fish |
 | Instruction voice | **no voice** |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
@@ -1806,7 +1815,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SPOT_DIFFERENCE-0001`, version 1 |
+| ID and version | `ACT-SPOT_DIFFERENCE-0001`, version 2 |
 | Game (engine) | Spot the differences (`ENG.SPOT_DIFFERENCE`) |
 | Primary skill | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
 | Other skills | Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -1833,7 +1842,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">الاختلافات</span> | same | Spot the difference |
-| Instruction | <span dir="rtl">دور على الحاجة المختلفة في الصورة التانية</span> | <span dir="rtl">دوري على الحاجة المختلفة في الصورة التانية</span> | Find what is different in the second picture |
+| Instruction | <span dir="rtl">ابحث عن ثلاثة اختلافات بين الصورتين</span> | <span dir="rtl">ابحثي عن ثلاثة اختلافات بين الصورتين</span> | Find 3 differences between the two pictures |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  

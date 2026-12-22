@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-MISSING_PART-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.MISSING_PART",
   "locales": [
     "ar",
@@ -63,7 +63,9 @@
   "contentRef": {
     "contentSetId": "CS-C3A_OBJECTS-01",
     "selection": "random",
-    "itemTags": {}
+    "itemTags": {
+      "quarters": "full"
+    }
   },
   "review": {
     "status": "draft",

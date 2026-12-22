@@ -1450,3 +1450,71 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] `import_content_bundle` also checks that the engine accepts the primary skill (`engine_skills`)
 - Depends on: BK-060, D7
 
+### BK-121 – UX review: child area
+- Phase: P4 · Batch: TBD · Status: In progress
+- Visual: yes
+- Labels: phase:4, type:feature, area:child, lang:ar, lang:en, scope:mvp
+- Story: As a child who cannot read, I want to hear what is asked, stop when I need to and see calm, clear screens, so that I can play without an adult explaining every step.
+- Origin: UI/UX review 2026-12-22 (D80), findings U01, U04, U05, U06, U14, U19
+- Acceptance criteria:
+  - [ ] U01 every question that depends on a word has its own voice key; without its clip the activity is not offered to a child playing alone
+  - [ ] U04 the character never points at an answer card
+  - [ ] U05 leaving a game needs no adult; adult areas still do
+  - [ ] U06 calm mode is calm on every child screen
+  - [ ] U14 worlds with games come first
+  - [ ] U19 large rewards and progress that can be read without numbers
+- Depends on: D80, BK-119 (voices)
+
+### BK-122 – UX review: draft games
+- Phase: P3 · Batch: TBD · Status: Awaiting visual approval (final test)
+- Visual: yes
+- Labels: phase:3, type:bug, area:engine, needs-specialist-review, scope:mvp
+- Story: As a child, I want games whose pictures match what is asked, so that I can solve them by looking.
+- Origin: UI/UX review 2026-12-22 (D80), findings U02, U03, U07, U08, U16, U17, U22
+- Acceptance criteria:
+  - [x] U02 line and maze are drawn, with a test that fails on an empty board
+  - [x] U03 puzzle pieces show their own part
+  - [x] U07 objects are large enough and touch areas do not overlap
+  - [x] U08 "what would you do" has a picture for each answer
+  - [x] U16, U17, U22 fixed
+- Depends on: D80, D6
+
+### BK-123 – UX review: adult pages of the app
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test)
+- Visual: yes
+- Labels: phase:4, type:feature, area:parent, area:specialist, lang:ar, lang:en, scope:mvp
+- Story: As a parent, I want pages that are easy to read and hard to get wrong, so that I trust the app with my child's results.
+- Origin: UI/UX review 2026-12-22 (D80), findings U09, U13, U15, U18 (app), U20, U23, U24
+- Acceptance criteria:
+  - [x] U09 the safe choice is the main button at sign-out
+  - [x] U13 adult pages work at 200% text
+  - [x] U15 menu and new messages visible on the first screen of the parent home
+  - [x] U18 no real consent while the legal text is a placeholder
+  - [x] U20, U23, U24 fixed
+- Depends on: D80, D7
+
+### BK-124 – UX review: dashboard
+- Phase: P4 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
+- Story: As a specialist, I want names instead of codes and an activity builder without code, so that I can work without a technical person.
+- Origin: UI/UX review 2026-12-22 (D80), findings U10, U11, U18 (dashboard), U21
+- Acceptance criteria:
+  - [ ] U10 names of skills, games and events in the chosen language, also in the printed report
+  - [ ] U11 no programming text in the activity builder
+  - [ ] U18 no internal notes on the pages
+  - [ ] U21 text sizes and contrast at the project minimum
+- Depends on: D80
+
+### BK-125 – UX review: one Arabic wording
+- Phase: P3 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: phase:3, type:content, lang:ar, needs-specialist-review, scope:mvp
+- Story: As a child or parent, I want the same correct Arabic words everywhere, so that I am not confused.
+- Origin: UI/UX review 2026-12-22 (D80), finding U12
+- Acceptance criteria:
+  - [ ] Style rule written: Modern Standard Arabic on screen (D64); spoken voices keep their own rule
+  - [ ] One word for "touch"; hamza corrected; all ARB and content texts checked in one pass
+  - [ ] Read by an Arabic editor before release
+- Depends on: BK-121, BK-122, BK-123, BK-124
+

@@ -64,7 +64,7 @@ void main() {
     'pickerTitle',
     'pickerCard_skillBuilding',
     'pickerCard_parent',
-    'pickerPageDots',
+    'pickerCard_specialist',
   ];
   for (final device in testDevices) {
     for (final textScale in const [1.0, 2.0]) {

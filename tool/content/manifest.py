@@ -78,6 +78,7 @@ SEED: tuple[tuple[str, frozenset[str] | None, dict], ...] = (
     ("shared/images/animals/", frozenset({"cat.webp", "dog.webp", "fish.webp", "bird.webp", "rabbit.webp", "cow.webp"}), _codex("AR-028")),
     ("shared/images/animals/", frozenset({"lion.webp", "elephant.webp", "turtle.webp", "butterfly.webp"}), _codex("AR-029")),
     ("shared/images/emotions/", None, _codex("AR-030")),
+    ("shared/images/social/", None, _codex("AR-038")),
     ("shared/images/clothes/", None, _codex("AR-031")),
     ("shared/images/household/", None, _codex("AR-032")),
     ("shared/images/food/", None, _codex("AR-033")),

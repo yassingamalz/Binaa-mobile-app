@@ -276,13 +276,32 @@ class _DragPuzzlePlayAreaState extends State<DragPuzzlePlayArea> {
     return props.strings.has(key) ? props.strings.text(key) : trial.itemId;
   }
 
+  /// Share of a card its piece covers.
+  static const double _pieceShare = 0.92;
+
   Widget _piece(int part, double size) => ExcludeSemantics(
-    child: FaceView(
-      face: PartFace(trial.itemId, part),
-      size: size,
-      props: props,
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.14),
+      child: FaceView(
+        face: PartFace(trial.itemId, part),
+        size: size,
+        props: props,
+      ),
     ),
   );
+
+  /// The piece over the whole card (past the card's own padding), so the
+  /// parts on the board read as one picture.
+  Widget _onCard(int part, double card) {
+    final side = card * _pieceShare;
+    return OverflowBox(
+      minWidth: side,
+      maxWidth: side,
+      minHeight: side,
+      maxHeight: side,
+      child: _piece(part, side),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -332,7 +351,7 @@ class _DragPuzzlePlayAreaState extends State<DragPuzzlePlayArea> {
         selected: _selected == part,
         label: _label,
         onTap: enabled ? () => _tapPiece(part) : null,
-        child: _piece(part, size * 0.86),
+        child: _onCard(part, size),
       );
       if (!enabled) return card;
       return Draggable<int>(
@@ -380,9 +399,9 @@ class _DragPuzzlePlayAreaState extends State<DragPuzzlePlayArea> {
           next == s && (level >= 3 || _modelling) && _open && part == null;
       final Widget content;
       if (part != null) {
-        content = _piece(part, size);
+        content = _onCard(part, size);
       } else {
-        content = Opacity(opacity: ghost, child: _piece(s, size));
+        content = Opacity(opacity: ghost, child: _onCard(s, size));
       }
       final state = part == null
           ? (outlined ? AnswerCardState.modelled : AnswerCardState.normal)

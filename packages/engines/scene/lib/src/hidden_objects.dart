@@ -153,7 +153,8 @@ class HiddenObjectsPreset extends EnginePreset<HiddenObjectsTrial> {
       HiddenObjectsPlayArea(props: props);
 }
 
-/// The target strip (from the start edge) above the scene. Found targets
+/// The target strip (from the start edge) above the scene, or as a column
+/// at its start edge when the area is low (a phone in landscape). Found targets
 /// keep a tick in the strip and in the scene and can no longer be
 /// tapped; the current target is framed in the strip.
 class HiddenObjectsPlayArea extends StatelessWidget {
@@ -176,34 +177,48 @@ class HiddenObjectsPlayArea extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final area = constraints.biggest;
-        final strip = min(area.height * stripShare, props.targetSize * 0.6);
-        final gap = strip * 0.2;
-        final panelHeight = max(0.0, area.height - strip - gap);
-        final width = min(area.width, panelHeight * sceneAspect);
-        return Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _Strip(props: props, height: strip, found: found),
-              SizedBox(height: gap),
-              ScenePanel(
-                key: const Key('hiddenScene'),
-                props: props,
-                placements: scene.placements,
-                width: width,
-                markOf: (p) => found.contains(p.placementId)
-                    ? SceneMark.found
-                    : ladderMark(props, p, trial.targetPlacementId),
-                onTap: (p) => open && !found.contains(p.placementId)
-                    ? () => props.onChoose(p.placementId)
-                    : null,
-                spotlightQuadrant: props.hintLevel >= 2 && open
-                    ? scene.placement(trial.targetPlacementId).quadrant
-                    : null,
-              ),
-            ],
-          ),
+        final low = sceneIsLow(area);
+        final targets = scene.targetPlacementIds.length;
+        final strip = low
+            ? min(
+                area.height / (targets + (targets - 1) * _Strip.gapShare),
+                BinaaSizes.childTouchTarget,
+              )
+            : min(area.height * stripShare, props.targetSize * 0.6);
+        final gap = max(8.0, strip * 0.2);
+        final panel = low
+            ? Size(max(0, area.width - strip - gap), area.height)
+            : Size(area.width, max(0, area.height - strip - gap));
+        final fit = fitScene(
+          scene.placements,
+          panel: panel,
+          keep: scene.targetPlacementIds.toSet(),
         );
+        final children = [
+          _Strip(
+            props: props,
+            height: strip,
+            found: found,
+            axis: low ? Axis.vertical : Axis.horizontal,
+          ),
+          SizedBox(width: gap, height: gap),
+          ScenePanel(
+            key: const Key('hiddenScene'),
+            props: props,
+            fit: fit,
+            size: panel,
+            markOf: (p) => found.contains(p.placementId)
+                ? SceneMark.found
+                : ladderMark(props, p, trial.targetPlacementId),
+            onTap: (p) => open && !found.contains(p.placementId)
+                ? () => props.onChoose(p.placementId)
+                : null,
+            spotlightQuadrant: props.hintLevel >= 2 && open
+                ? fit.placement(trial.targetPlacementId).quadrant
+                : null,
+          ),
+        ];
+        return low ? Row(children: children) : Column(children: children);
       },
     );
   }
@@ -214,11 +229,18 @@ class _Strip extends StatelessWidget {
     required this.props,
     required this.height,
     required this.found,
+    required this.axis,
   });
 
   final PlayAreaProps props;
+
+  /// Side of one target tile.
   final double height;
   final Set<String> found;
+  final Axis axis;
+
+  /// Gap between tiles, as a share of a tile.
+  static const double gapShare = 0.2;
 
   @override
   Widget build(BuildContext context) {
@@ -227,12 +249,14 @@ class _Strip extends StatelessWidget {
     final palette = BinaaPlayPalette.of(tokens);
     final l10n = AppLocalizations.of(context);
     final ids = trial.scene.targetPlacementIds;
-    return Row(
+    return Flex(
+      direction: axis,
       key: const Key('hiddenStrip'),
       mainAxisSize: MainAxisSize.min,
       children: [
         for (var i = 0; i < ids.length; i++) ...[
-          if (i > 0) SizedBox(width: height * 0.2),
+          if (i > 0)
+            SizedBox(width: height * gapShare, height: height * gapShare),
           Builder(
             builder: (context) {
               final p = trial.scene.placement(ids[i]);

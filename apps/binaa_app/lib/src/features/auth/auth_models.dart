@@ -8,6 +8,8 @@ library;
 
 import 'package:flutter/foundation.dart';
 
+import '../../app/config/app_config.dart' show BinaaFlavor;
+
 /// The adult roles of an account (D20, D22). The child profile is not a
 /// role: it has no login.
 enum AdultRole {
@@ -183,6 +185,23 @@ class ConsentText {
 
   /// Text version recorded with each consent.
   final String version;
+
+  /// Whether the text is not signed off yet: placeholder and draft versions
+  /// say so in their id (docs/legal/README.md, "Versioning"). An empty
+  /// version counts as a draft.
+  bool get isDraft {
+    final v = version.trim().toLowerCase();
+    return v.isEmpty || v.contains('draft') || v.contains('placeholder');
+  }
+
+  /// Whether consent to this text may be collected in a build of [flavor]
+  /// (UX U18). Dev and staging hold fictional data only: always. Prod has
+  /// real families: only a signed-off text, and only when it is the one
+  /// this build shows ([shownVersion], `consentSummaryVersion` in the ARB
+  /// files). Closed whenever something is missing.
+  bool isOpenIn(BinaaFlavor flavor, {required String shownVersion}) =>
+      flavor != BinaaFlavor.prod ||
+      (!isDraft && version.trim() == shownVersion.trim());
 }
 
 /// Why sign-in, invitation or PIN failed. The UI maps each to a calm,
@@ -211,6 +230,9 @@ enum AuthFailure {
 
   /// The account may not do this.
   notAllowed,
+
+  /// Consent cannot be given yet: no signed-off text (UX U18, D7).
+  consentNotOpen,
 
   /// Anything else.
   unknown,

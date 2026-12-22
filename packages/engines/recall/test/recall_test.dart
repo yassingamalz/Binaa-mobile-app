@@ -10,6 +10,37 @@ import 'recall_helpers.dart';
 const _repeat = 'ACT-REPEAT_SEQUENCE-0001';
 const _missing = 'ACT-WHAT_IS_MISSING-0001';
 
+/// Play areas in landscape: 360x800 phone (with the character, and at full
+/// width), iPhone, tablets.
+const _playAreas = <String, Size>{
+  '360x800 phone': Size(556, 141),
+  '360x800 phone, full width': Size(730, 141),
+  'iPhone': Size(527, 159),
+  'Android tablet': Size(927, 433),
+  'iPad 11': Size(862, 471),
+};
+
+/// All [parts] lie inside the play area and do not cover each other; the
+/// buttons keep their 64 dp.
+void _expectInside(WidgetTester tester, Size size, List<Finder> parts) {
+  final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
+  final area = Rect.fromCenter(
+    center: screen.center(Offset.zero),
+    width: size.width,
+    height: size.height,
+  ).inflate(0.01);
+  final rects = [for (final p in parts) tester.getRect(p)];
+  for (var i = 0; i < rects.length; i++) {
+    expect(area.contains(rects[i].topLeft), isTrue, reason: '${parts[i]}');
+    expect(area.contains(rects[i].bottomRight), isTrue, reason: '${parts[i]}');
+    for (var k = i + 1; k < rects.length; k++) {
+      expect(rects[i].deflate(0.1).overlaps(rects[k]), isFalse);
+    }
+  }
+  final button = find.byType(RecallActionButton);
+  expect(tester.getRect(button).height, greaterThanOrEqualTo(63.9));
+}
+
 void main() {
   final objects = contentSet('CS-OBJECTS-01');
 
@@ -177,6 +208,33 @@ void main() {
         expect(chosen, ['p3>p1>p4']);
         expect(tester.takeException(), isNull);
       });
+
+      for (final MapEntry(key: name, value: size) in _playAreas.entries) {
+        testWidgets('$name: everything fits without scrolling (U16)', (
+          tester,
+        ) async {
+          for (final rtl in [true, false]) {
+            await tester.pumpWidget(const SizedBox());
+            await pumpArea(
+              tester,
+              (_) => area([], rtl: rtl),
+              rtl: rtl,
+              size: size,
+            );
+            await watchAll(tester);
+            expect(tester.takeException(), isNull);
+            expect(find.byType(Scrollable), findsNothing);
+            _expectInside(tester, size, [
+              find.byKey(const Key('recallYourTurn')),
+              find.byKey(const Key('recallReplay')),
+              for (var i = 0; i < 4; i++) pad(i),
+            ]);
+            for (var i = 0; i < 4; i++) {
+              expect(tester.getRect(pad(i)).width, greaterThanOrEqualTo(63.9));
+            }
+          }
+        });
+      }
 
       testWidgets('show me again replays and clears the taps', (tester) async {
         final chosen = <String>[];
@@ -388,6 +446,17 @@ void main() {
         expect(chosen, [trial.answerOptionId]);
         expect(tester.takeException(), isNull);
       });
+
+      for (final MapEntry(key: name, value: size) in _playAreas.entries) {
+        testWidgets('$name: pictures and button fit (U16)', (tester) async {
+          await pumpArea(tester, (_) => area([]), size: size);
+          expect(tester.takeException(), isNull);
+          _expectInside(tester, size, [
+            find.byKey(const Key('recallStudy')),
+            ready,
+          ]);
+        });
+      }
 
       testWidgets('studySeconds moves on by itself', (tester) async {
         final timed = preset

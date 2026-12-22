@@ -647,7 +647,11 @@ class WelcomeWavesPainter extends CustomPainter {
     required this.mirror,
     this.picker,
     this.outlineWidth = 2,
+    this.band = true,
   });
+
+  /// False: only the top corner wave, no bottom band (adult pages, UX U20).
+  final bool band;
 
   final BinaaWelcomePalette palette;
   final double phase;
@@ -749,6 +753,7 @@ class WelcomeWavesPainter extends CustomPainter {
       mirror: mirror,
       set: set,
     )) {
+      if (!band && layer.index > WelcomeWaveLayer.cornerPurple.index) continue;
       final bounds = path.getBounds().intersect(Offset.zero & size);
       if (bounds.isEmpty) continue;
       canvas.drawPath(
@@ -774,5 +779,6 @@ class WelcomeWavesPainter extends CustomPainter {
       oldDelegate.mirror != mirror ||
       oldDelegate.palette != palette ||
       oldDelegate.picker != picker ||
-      oldDelegate.outlineWidth != outlineWidth;
+      oldDelegate.outlineWidth != outlineWidth ||
+      oldDelegate.band != band;
 }

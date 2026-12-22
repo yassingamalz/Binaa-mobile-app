@@ -3,7 +3,6 @@ import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/providers.dart';
 import '../../common/gradient_button.dart';
 import '../../common/secondary_button.dart';
 import '../common/adult_widgets.dart';
@@ -37,6 +36,7 @@ class AdminOnlyScreen extends StatelessWidget {
       title: l10n.adminOnlyTitle,
       subtitle: onBack == null ? l10n.adminOnlyBody : l10n.adminAreaBody,
       onBack: onBack,
+      picture: AdultPicture.specialist,
       children: [
         Icon(Icons.computer_rounded, size: 64, color: tokens.primary),
         if (onSignOut case final signOut?) ...[
@@ -172,6 +172,7 @@ class GuardianChildrenScreen extends ConsumerWidget {
       title: l10n.childrenTitle,
       subtitle: l10n.childrenSubtitle,
       onBack: onBack,
+      picture: AdultPicture.girl,
       children: [
         if (children.isEmpty) AdultMessage(l10n.childrenEmpty),
         for (final child in children)
@@ -188,11 +189,16 @@ class GuardianChildrenScreen extends ConsumerWidget {
 
 /// A05 – Consent / الموافقة (BK-041; FR-ID-09, NFR-PRIV-01).
 ///
-/// One card per child without consent (or the one [childRef]): the
-/// PLACEHOLDER text, clearly marked, until the legal check
-/// **[Assumption – pending D7]**; "I agree" records consent with the text
+/// What the center keeps, why, who sees it, what is never recorded and how
+/// to withdraw, as short points (UX U18), then one card per child without
+/// consent (or the one [childRef]). "I agree" records consent with the text
 /// version and date on the server; "Not now" leaves child mode closed for
 /// that child.
+///
+/// A draft text **[Assumption – pending D7]** is marked as such in builds
+/// with fictional data and not offered at all to real families: the page
+/// then only says that consent is not open yet
+/// ([SessionController.openConsentText]).
 class ConsentScreen extends ConsumerStatefulWidget {
   const ConsentScreen({super.key, required this.onDone, this.childRef});
 
@@ -219,23 +225,30 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
   ];
   final Set<String> _busy = {};
   String? _error;
-  String? _version;
+  ConsentText? _text;
+  AuthFailure? _loadFailure;
 
   @override
   void initState() {
     super.initState();
-    _loadVersion();
+    _load();
   }
 
-  Future<void> _loadVersion() async {
+  Future<void> _load() async {
+    ConsentText? text;
+    AuthFailure? failure;
     try {
-      final text = await ref
-          .read(authRepositoryProvider)
-          .consentText(ref.read(localeProvider).languageCode);
-      if (mounted) setState(() => _version = text.version);
+      text = await ref.read(sessionProvider.notifier).openConsentText();
+    } on AuthException catch (e) {
+      failure = e.failure;
     } on Object {
-      // The version shows once the text can be read.
+      failure = AuthFailure.unknown;
     }
+    if (!mounted) return;
+    setState(() {
+      _text = text;
+      _loadFailure = failure;
+    });
   }
 
   Future<void> _agree(LinkedChild child) async {
@@ -268,40 +281,117 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
               const <LinkedChild>[])
         c.childRef: c,
     };
-    return AdultPage(
+    final consent = _text;
+    if (consent == null) {
+      return AdultPage(
+        key: const Key('consentScreen'),
+        title: l10n.consentTitle,
+        onBack: widget.onDone,
+        picture: AdultPicture.family,
+        children: switch (_loadFailure) {
+          null => const [Center(child: CircularProgressIndicator())],
+          AuthFailure.consentNotOpen => [
+            AdultCard(
+              key: const Key('consentNotOpen'),
+              child: Text(
+                l10n.consentNotOpen,
+                style: text.bodyLarge?.copyWith(color: tokens.ink),
+              ),
+            ),
+            GradientButton(
+              key: const Key('consentDone'),
+              label: l10n.backAction,
+              centerLabel: true,
+              onPressed: widget.onDone,
+            ),
+          ],
+          final failure => [
+            AdultMessage(authFailureMessage(l10n, failure), error: true),
+            GradientButton(
+              key: const Key('consentRetry'),
+              label: l10n.parentRetry,
+              centerLabel: true,
+              onPressed: () {
+                setState(() => _loadFailure = null);
+                _load();
+              },
+            ),
+            const SizedBox(height: BinaaSpacing.sm),
+            SecondaryButton(
+              key: const Key('consentDone'),
+              label: l10n.consentLaterAction,
+              centerLabel: true,
+              onPressed: widget.onDone,
+            ),
+          ],
+        },
+      );
+    }
+    return AdultPage.twoColumns(
       key: const Key('consentScreen'),
       title: l10n.consentTitle,
       onBack: widget.onDone,
-      children: [
-        Container(
-          key: const Key('consentPlaceholderNotice'),
-          padding: const EdgeInsets.all(BinaaSpacing.sm),
-          margin: const EdgeInsets.only(bottom: BinaaSpacing.md),
-          decoration: BoxDecoration(
-            color: tokens.placeholder,
-            borderRadius: BorderRadius.circular(BinaaRadius.sm),
-          ),
-          child: Text(
-            l10n.consentPlaceholderNotice,
-            textAlign: TextAlign.center,
-            style: text.titleSmall?.copyWith(
-              color: tokens.onPlaceholder,
-              fontWeight: FontWeight.w700,
+      picture: AdultPicture.family,
+      first: [
+        if (consent.isDraft)
+          Container(
+            key: const Key('consentPlaceholderNotice'),
+            padding: const EdgeInsets.all(BinaaSpacing.sm),
+            margin: const EdgeInsets.only(bottom: BinaaSpacing.md),
+            decoration: BoxDecoration(
+              color: tokens.placeholder,
+              borderRadius: BorderRadius.circular(BinaaRadius.sm),
+            ),
+            child: Text(
+              l10n.consentPlaceholderNotice,
+              textAlign: TextAlign.center,
+              style: text.titleSmall?.copyWith(
+                color: tokens.onPlaceholder,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
-        ),
-        Text(
-          l10n.consentBody,
-          style: text.bodyLarge?.copyWith(color: tokens.ink),
-        ),
-        if (_version != null) ...[
-          const SizedBox(height: BinaaSpacing.sm),
-          Text(
-            l10n.consentVersion(_version!),
-            style: text.bodySmall?.copyWith(color: tokens.inkMuted),
+        AdultCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (icon, title, body) in [
+                (
+                  Icons.folder_open_rounded,
+                  l10n.consentKeepTitle,
+                  l10n.consentKeepBody,
+                ),
+                (
+                  Icons.insights_rounded,
+                  l10n.consentWhyTitle,
+                  l10n.consentWhyBody,
+                ),
+                (
+                  Icons.groups_rounded,
+                  l10n.consentWhoTitle,
+                  l10n.consentWhoBody,
+                ),
+                (
+                  Icons.no_photography_rounded,
+                  l10n.consentNeverTitle,
+                  l10n.consentNeverBody,
+                ),
+                (
+                  Icons.undo_rounded,
+                  l10n.consentWithdrawPointTitle,
+                  l10n.consentWithdrawPointBody,
+                ),
+              ])
+                _ConsentPoint(icon: icon, title: title, body: body),
+              Text(
+                l10n.consentVersion(consent.version),
+                style: text.bodySmall?.copyWith(color: tokens.inkMuted),
+              ),
+            ],
           ),
-        ],
-        const SizedBox(height: BinaaSpacing.lg),
+        ),
+      ],
+      second: [
         if (_error != null) AdultMessage(_error!, error: true),
         for (final asked in _asked)
           AdultCard(
@@ -322,10 +412,12 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
                     children: [
                       Icon(Icons.check_circle_rounded, color: tokens.success),
                       const SizedBox(width: BinaaSpacing.sm),
-                      Text(
-                        l10n.consentGivenStatus,
-                        key: Key('consentGiven_${asked.childRef}'),
-                        style: text.bodyLarge?.copyWith(color: tokens.ink),
+                      Expanded(
+                        child: Text(
+                          l10n.consentGivenStatus,
+                          key: Key('consentGiven_${asked.childRef}'),
+                          style: text.bodyLarge?.copyWith(color: tokens.ink),
+                        ),
                       ),
                     ],
                   )
@@ -351,6 +443,51 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
           onPressed: widget.onDone,
         ),
       ],
+    );
+  }
+}
+
+/// One short point of the consent text: icon, heading, one or two
+/// sentences.
+class _ConsentPoint extends StatelessWidget {
+  const _ConsentPoint({
+    required this.icon,
+    required this.title,
+    required this.body,
+  });
+
+  final IconData icon;
+  final String title;
+  final String body;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BinaaTokens.of(context);
+    final text = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: BinaaSpacing.md),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: tokens.primaryDark, size: BinaaSizes.icon),
+          const SizedBox(width: BinaaSpacing.sm + BinaaSpacing.xs),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  title,
+                  style: text.titleMedium?.copyWith(
+                    color: tokens.ink,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(body, style: text.bodyLarge?.copyWith(color: tokens.ink)),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

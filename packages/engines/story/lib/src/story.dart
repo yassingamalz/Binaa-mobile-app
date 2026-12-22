@@ -340,6 +340,8 @@ class _StoryPlayAreaState extends State<StoryPlayArea> {
         );
         final body = max(0.0, area.height - button - gap);
         final l10n = AppLocalizations.of(context);
+        String number(int n) =>
+            formatNumeral(n, eastern: props.easternNumerals);
         final canPrevious = page == null ? trial.afterPage > 0 : page > 0;
         return Column(
           children: [
@@ -391,12 +393,18 @@ class _StoryPlayAreaState extends State<StoryPlayArea> {
                     child: Center(
                       child: page == null
                           ? const SizedBox.shrink()
-                          : Text(
-                              '${formatNumeral(page + 1, eastern: props.easternNumerals)}'
-                              ' / '
-                              '${formatNumeral(trial.pages.length, eastern: props.easternNumerals)}',
-                              key: const Key('storyPageNumber'),
-                              style: Theme.of(context).textTheme.titleMedium,
+                          : FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: CounterDots(
+                                key: const Key('storyPageDots'),
+                                total: trial.pages.length,
+                                done: page + 1,
+                                dotSize: button * 0.3,
+                                semanticLabel: l10n.playPageOf(
+                                  number(page + 1),
+                                  number(trial.pages.length),
+                                ),
+                              ),
                             ),
                     ),
                   ),

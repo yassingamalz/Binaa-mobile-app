@@ -70,23 +70,24 @@ class NotificationsScreen extends ConsumerWidget {
       for (final c in ref.watch(parentChildrenProvider))
         c.childRef: c.displayName,
     };
-    return AdultPage(
+    return AdultPage.twoColumns(
       key: const Key('notificationsScreen'),
       title: l10n.parentNotifTitle,
       onBack: onBack,
-      showLogo: false,
-      children: [
+      picture: AdultPicture.family,
+      first: [
         ...switch (ref.watch(guardianNotificationsProvider)) {
           AsyncData(:final value) => [
-            Row(
+            // Below each other when the text is large.
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Expanded(
-                  child: Text(
-                    l10n.parentNotifUnread(value.where((n) => !n.read).length),
-                    key: const Key('notifUnreadCount'),
-                    style: Theme.of(context).textTheme.titleMedium
-                        ?.copyWith(color: BinaaTokens.of(context).ink),
-                  ),
+                Text(
+                  l10n.parentNotifUnread(value.where((n) => !n.read).length),
+                  key: const Key('notifUnreadCount'),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(color: BinaaTokens.of(context).ink),
                 ),
                 if (value.any((n) => !n.read))
                   TextButton(
@@ -123,6 +124,8 @@ class NotificationsScreen extends ConsumerWidget {
           ],
           _ => [const ParentLoading()],
         },
+      ],
+      second: [
         ParentSectionTitle(l10n.parentNotifSettings),
         const _PrefsSection(),
       ],

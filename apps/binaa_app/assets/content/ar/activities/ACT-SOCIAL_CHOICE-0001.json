@@ -5,24 +5,24 @@
     "girl": "اختاري اللي ينفع"
   },
   "social_sad_prompt": {
-    "boy": "صاحبك زعلان. هتعمل ايه؟",
-    "girl": "صاحبك زعلان. هتعملي ايه؟"
+    "boy": "صديقك حزين. ماذا تفعل؟",
+    "girl": "صديقك حزين. ماذا تفعلين؟"
   },
-  "social_sad_ask": "بسأله: مالك؟",
-  "social_sad_laugh": "بضحك عليه",
-  "social_sad_leave": "بمشي وبسيبه",
+  "social_sad_ask": "أسأله: ما بك؟",
+  "social_sad_laugh": "أضحك عليه",
+  "social_sad_leave": "أتركه وأمشي",
   "social_scared_prompt": {
-    "boy": "صاحبك خايف من الضلمة. هتعمل ايه؟",
-    "girl": "صاحبك خايف من الضلمة. هتعملي ايه؟"
+    "boy": "صديقتك خائفة من الظلام. ماذا تفعل؟",
+    "girl": "صديقتك خائفة من الظلام. ماذا تفعلين؟"
   },
-  "social_scared_stay": "بقعد معاها وانور النور",
-  "social_scared_tease": "بتريق عليها",
-  "social_scared_dark": "بطفي النور",
+  "social_scared_stay": "أبقى معها",
+  "social_scared_tease": "أسخر منها",
+  "social_scared_dark": "أطفئ النور",
   "social_drawing_prompt": {
-    "boy": "صاحبتك بتوريك رسمة جديدة. هتقول ايه؟",
-    "girl": "صاحبتك بتوريكي رسمة جديدة. هتقولي ايه؟"
+    "boy": "صديقتك تريك رسمتها. ماذا تفعل؟",
+    "girl": "صديقتك تريك رسمتها. ماذا تفعلين؟"
   },
-  "social_drawing_nice": "حلوة اوي!",
-  "social_drawing_ugly": "وحشة",
-  "social_drawing_ignore": "مابقولش حاجة وببص الناحية التانية"
+  "social_drawing_nice": "أقول: جميلة!",
+  "social_drawing_ugly": "أقول: قبيحة!",
+  "social_drawing_ignore": "لا أنظر إليها"
 }
