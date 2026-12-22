@@ -1,6 +1,6 @@
 {
   "contentSetId": "CS-C3A_OBJECTS-01",
-  "version": 1,
+  "version": 2,
   "items": [
     {
       "itemId": "fruit_apple",
@@ -10,7 +10,8 @@
       },
       "label": "fruit_apple",
       "tags": {
-        "category": "fruit"
+        "category": "fruit",
+        "quarters": "full"
       }
     },
     {
@@ -32,7 +33,8 @@
       },
       "label": "fruit_orange",
       "tags": {
-        "category": "fruit"
+        "category": "fruit",
+        "quarters": "full"
       }
     },
     {
@@ -43,7 +45,8 @@
       },
       "label": "fruit_strawberry",
       "tags": {
-        "category": "fruit"
+        "category": "fruit",
+        "quarters": "full"
       }
     },
     {
@@ -54,7 +57,8 @@
       },
       "label": "food_milk",
       "tags": {
-        "category": "food"
+        "category": "food",
+        "quarters": "full"
       }
     },
     {
@@ -65,7 +69,8 @@
       },
       "label": "food_bread",
       "tags": {
-        "category": "food"
+        "category": "food",
+        "quarters": "full"
       }
     },
     {
@@ -76,7 +81,8 @@
       },
       "label": "food_cheese",
       "tags": {
-        "category": "food"
+        "category": "food",
+        "quarters": "full"
       }
     },
     {
@@ -87,7 +93,8 @@
       },
       "label": "food_carrot",
       "tags": {
-        "category": "food"
+        "category": "food",
+        "quarters": "full"
       }
     },
     {
@@ -100,7 +107,8 @@
       "tags": {
         "category": "household",
         "function": "drink",
-        "group": "kitchen"
+        "group": "kitchen",
+        "quarters": "full"
       }
     },
     {
@@ -126,7 +134,8 @@
       "tags": {
         "category": "household",
         "function": "sleep",
-        "group": "bedroom"
+        "group": "bedroom",
+        "quarters": "full"
       }
     },
     {
@@ -139,7 +148,8 @@
       "tags": {
         "category": "household",
         "function": "sit",
-        "group": "living_room"
+        "group": "living_room",
+        "quarters": "full"
       }
     },
     {
@@ -163,7 +173,8 @@
       },
       "label": "clothes_socks",
       "tags": {
-        "category": "clothes"
+        "category": "clothes",
+        "quarters": "full"
       }
     },
     {
@@ -174,7 +185,8 @@
       },
       "label": "clothes_shoes",
       "tags": {
-        "category": "clothes"
+        "category": "clothes",
+        "quarters": "full"
       }
     },
     {
@@ -185,7 +197,8 @@
       },
       "label": "vehicle_car",
       "tags": {
-        "category": "vehicle"
+        "category": "vehicle",
+        "quarters": "full"
       }
     },
     {
@@ -196,7 +209,8 @@
       },
       "label": "vehicle_bus",
       "tags": {
-        "category": "vehicle"
+        "category": "vehicle",
+        "quarters": "full"
       }
     },
     {
@@ -207,7 +221,8 @@
       },
       "label": "vehicle_airplane",
       "tags": {
-        "category": "vehicle"
+        "category": "vehicle",
+        "quarters": "full"
       }
     },
     {
@@ -218,7 +233,8 @@
       },
       "label": "animal_cat",
       "tags": {
-        "category": "animal"
+        "category": "animal",
+        "quarters": "full"
       }
     },
     {
@@ -229,7 +245,8 @@
       },
       "label": "animal_dog",
       "tags": {
-        "category": "animal"
+        "category": "animal",
+        "quarters": "full"
       }
     },
     {
@@ -240,7 +257,8 @@
       },
       "label": "animal_rabbit",
       "tags": {
-        "category": "animal"
+        "category": "animal",
+        "quarters": "full"
       }
     },
     {
@@ -251,7 +269,8 @@
       },
       "label": "animal_fish",
       "tags": {
-        "category": "animal"
+        "category": "animal",
+        "quarters": "full"
       }
     }
   ]

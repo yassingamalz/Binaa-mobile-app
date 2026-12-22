@@ -125,6 +125,41 @@ void main() {
     expect(stateOf(tester, 'o0'), AnswerCardState.correct);
   });
 
+  testWidgets('a part shows only its own quarter of the picture (U03)', (
+    tester,
+  ) async {
+    for (var part = 0; part < 4; part++) {
+      await pump(
+        tester,
+        ChoiceBoardTrial(
+          itemId: 'shape_heart_green',
+          options: [
+            ChoiceCard('p0', PartFace('shape_heart_green', part)),
+            ChoiceCard('p1', PartFace('shape_star_blue', part)),
+          ],
+          answerOptionId: 'p0',
+          defaultErrorType: 'shape_lure',
+        ),
+      );
+      final card = find.byKey(const Key('answerCard_p0'));
+      Rect rect(Type type) => tester.getRect(
+        find.descendant(of: card, matching: find.byType(type)),
+      );
+      final window = rect(ClipRect);
+      final picture = rect(ItemPicture);
+      expect(picture.width, moreOrLessEquals(window.width * 2));
+      expect(picture.height, moreOrLessEquals(window.height * 2));
+      // Window and picture share the corner of this quarter.
+      final corner = switch (part) {
+        0 => (window.topLeft, picture.topLeft),
+        1 => (window.topRight, picture.topRight),
+        2 => (window.bottomLeft, picture.bottomLeft),
+        _ => (window.bottomRight, picture.bottomRight),
+      };
+      expect((corner.$1 - corner.$2).distance, lessThan(0.01));
+    }
+  });
+
   testWidgets('parts and holes draw without errors', (tester) async {
     await pump(
       tester,

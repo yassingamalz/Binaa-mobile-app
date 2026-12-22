@@ -78,6 +78,37 @@ void main() {
       }
     });
 
+    test('wrong pieces look alike: the same category first (U03)', () {
+      final size = <String?, int>{};
+      for (final i in objects.items) {
+        if (!i.matches(config.contentRef.itemTags)) continue;
+        size.update(i.tags['category'], (n) => n + 1, ifAbsent: () => 1);
+      }
+      for (var seed = 0; seed < 30; seed++) {
+        for (final t in preset.planTrials(config, objects, Random(seed))) {
+          final category = objects.item(t.itemId).tags['category'];
+          final same = t.distractors
+              .map((o) => objects.item((o.face as PartFace).itemId))
+              .where((i) => i.tags['category'] == category);
+          expect(same.length, min(2, size[category]! - 1), reason: t.itemId);
+        }
+      }
+    });
+
+    test('no picture with an empty quarter (nothing to look at, U03)', () {
+      for (final id in [
+        'fruit_banana',
+        'household_spoon',
+        'household_toothbrush',
+      ]) {
+        expect(
+          objects.item(id).matches(config.contentRef.itemTags),
+          isFalse,
+          reason: id,
+        );
+      }
+    });
+
     test('a piece of another picture is a content_lure', () {
       final t = preset.planTrials(config, objects, Random(3)).first;
       final r = preset.evaluate(t, t.distractors.first.optionId);

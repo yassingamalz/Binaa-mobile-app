@@ -416,12 +416,23 @@ class FaceView extends StatelessWidget {
           ),
         ),
       ),
-      PartFace() => ClipRect(
-        child: Align(
-          alignment: _partAlignment(f.part),
-          widthFactor: 0.5,
-          heightFactor: 0.5,
-          child: picture(f.itemId, size * 2),
+      // The picture is drawn at double size and only its quarter shows. It
+      // needs an [OverflowBox]: inside tight constraints a plain child is
+      // shrunk back and the whole picture shows (UX U03). The [FittedBox]
+      // keeps the cut right when the card gives less room than [size].
+      PartFace() => FittedBox(
+        child: SizedBox.square(
+          dimension: size,
+          child: ClipRect(
+            child: OverflowBox(
+              alignment: _partAlignment(f.part),
+              minWidth: size * 2,
+              maxWidth: size * 2,
+              minHeight: size * 2,
+              maxHeight: size * 2,
+              child: picture(f.itemId, size * 2),
+            ),
+          ),
         ),
       ),
       HoleFace() => Stack(
