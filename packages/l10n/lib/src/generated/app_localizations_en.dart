@@ -3970,4 +3970,79 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dashInviteOpenAppFailed =>
       'The app did not open. Install the Binaa app on this device, then try again.';
+
+  @override
+  String get playNextGame => 'Next game';
+
+  @override
+  String playSessionProgress(int done, int total) {
+    return '$done of $total games today';
+  }
+
+  @override
+  String playNewSticker(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'A new sticker for you!',
+      'other': 'A new sticker for you!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String parentTodayTitle(String name) {
+    return 'Today with $name';
+  }
+
+  @override
+  String get parentTodayPlay => 'Play now';
+
+  @override
+  String get parentTodayDone =>
+      'Nothing left for today. Thank you for the time together!';
+
+  @override
+  String parentTodayTimesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more times this week',
+      two: 'Twice more this week',
+      one: 'Once more this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get parentWeekDays => 'Practice days';
+
+  @override
+  String get parentWeekWorlds => 'This week your child practised';
+
+  @override
+  String get parentWeekPrevious => 'Previous week';
+
+  @override
+  String get parentWeekNext => 'Next week';
+
+  @override
+  String get parentIdeasTile => 'Ideas to play together';
+
+  @override
+  String get parentIdeasTileHint => 'Short games without a screen';
+
+  @override
+  String get parentIdeasTitle => 'Ideas to play together';
+
+  @override
+  String get parentIdeasSubtitle => 'Without a screen, with things from home';
+
+  @override
+  String get parentIdeaToday => 'Idea of the day';
+
+  @override
+  String get parentIdeaMore => 'All ideas';
+
+  @override
+  String get parentIdeasNote =>
+      'These are general ideas, not part of your child\'s plan.';
 }

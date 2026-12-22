@@ -26,7 +26,7 @@ import '../../child/coming_soon_screen.dart';
 import '../../child/skill_world.dart';
 import '../../child/skills_world_screen.dart';
 import '../../child/world_activities.dart'
-    show nextDemoActivityProvider, playedTodayProvider;
+    show nextDemoActivityProvider, nextInWorldProvider, playedTodayProvider;
 import '../../child/world_activities_screen.dart';
 import '../../choice/child_choice_screen.dart';
 import '../../common/feedback.dart';
@@ -46,6 +46,7 @@ import '../../features/notifications/notifications_screen.dart';
 import '../../features/parent/parent_activities_screen.dart';
 import '../../features/parent/parent_export_screen.dart';
 import '../../features/parent/parent_home_screen.dart';
+import '../../features/parent/parent_ideas.dart';
 import '../../features/parent/parent_progress_screens.dart';
 import '../../features/parent/parent_providers.dart' show parentChildProvider;
 import '../../features/settings/settings_screen.dart';
@@ -111,6 +112,9 @@ enum AppRoute {
 
   /// P04 – Recommendations and notes (BK-077, D26).
   parentNotes('P04', '/parent/notes'),
+
+  /// P07 – Ideas to play together, away from the screen (BK-128).
+  parentIdeas('P07', '/parent/ideas'),
 
   /// P03 summary to keep or share (BK-088, FR-RP-03).
   parentExport('P03-EXPORT', '/parent/progress/export'),
@@ -660,6 +664,7 @@ GoRouter createAppRouter({
                 context.goNamed(AppRoute.parentActivities.id),
             onOpenProgress: () => context.goNamed(AppRoute.parentProgress.id),
             onOpenNotes: () => context.goNamed(AppRoute.parentNotes.id),
+            onOpenIdeas: () => context.goNamed(AppRoute.parentIdeas.id),
             onOpenCommunication: () =>
                 context.goNamed(AppRoute.parentCommunication.id),
             onOpenNotifications: () =>
@@ -734,6 +739,16 @@ GoRouter createAppRouter({
         pageBuilder: (context, state) => NoTransitionPage<void>(
           key: state.pageKey,
           child: ParentNotesScreen(
+            onBack: () => context.goNamed(AppRoute.parentHome.id),
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.parentIdeas.id,
+        path: AppRoute.parentIdeas.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: ParentIdeasScreen(
             onBack: () => context.goNamed(AppRoute.parentHome.id),
           ),
         ),
@@ -861,18 +876,16 @@ GoRouter createAppRouter({
             final assignment = state.uri.queryParameters[assignmentParameter];
             final fromToday =
                 state.uri.queryParameters[playerFromParameter] == 'today';
+            final container = ProviderScope.containerOf(context, listen: false);
             // Today's list (BK-063): the next open item, or none when
             // this is the last one (C06 "day completed").
+            List<TodayItem> todayItems() =>
+                container.read(todayActivitiesProvider).value ?? const [];
+            Set<String> doneToday() =>
+                container.read(playedTodayProvider).value ?? const {};
             TodayItem? nextOfToday() {
-              final container = ProviderScope.containerOf(
-                context,
-                listen: false,
-              );
-              final items =
-                  container.read(todayActivitiesProvider).value ?? const [];
-              final done =
-                  container.read(playedTodayProvider).value ?? const {};
-              for (final item in items) {
+              final done = doneToday();
+              for (final item in todayItems()) {
                 if (item.activityId != activityId &&
                     !done.contains(item.activityId)) {
                   return item;
@@ -886,6 +899,8 @@ GoRouter createAppRouter({
               pathParameters: {'childRef': ref},
             );
             if (fromToday) {
+              final items = todayItems();
+              final done = {...doneToday(), activityId};
               return NoTransitionPage<void>(
                 key: state.pageKey,
                 child: ChildComfortScope(
@@ -893,17 +908,29 @@ GoRouter createAppRouter({
                     activityId: activityId,
                     assignmentId: assignment,
                     lastOfToday: nextOfToday() == null,
+                    nextActivityId: nextOfToday()?.activityId,
+                    session: items.length < 2
+                        ? null
+                        : (
+                            done: items
+                                .where((i) => done.contains(i.activityId))
+                                .length,
+                            total: items.length,
+                          ),
                     onExit: toToday,
                     onNewActivity: () {
                       final next = nextOfToday();
                       if (next == null) return toToday();
+                      // Straight into the next game (BK-127): the child
+                      // asked for it, one tap is enough.
                       context.goNamed(
-                        AppRoute.activityDetails.id,
+                        AppRoute.activityPlayer.id,
                         pathParameters: {
                           'childRef': ref,
                           'activityId': next.activityId,
                         },
                         queryParameters: {
+                          playerFromParameter: 'today',
                           if (next.assignmentId case final a? when a.isNotEmpty)
                             assignmentParameter: a,
                         },
@@ -931,10 +958,16 @@ GoRouter createAppRouter({
                           },
                         ),
                   onNewActivity: () async {
-                    final next = await ProviderScope.containerOf(
-                      context,
-                      listen: false,
-                    ).read(nextDemoActivityProvider(activityId).future);
+                    final next = await (world == null
+                        ? container.read(
+                            nextDemoActivityProvider(activityId).future,
+                          )
+                        : container.read(
+                            nextInWorldProvider((
+                              world: world,
+                              activityId: activityId,
+                            )).future,
+                          ));
                     if (!context.mounted) return;
                     context.goNamed(
                       AppRoute.activityPlayer.id,

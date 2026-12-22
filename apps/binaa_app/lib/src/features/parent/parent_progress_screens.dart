@@ -15,6 +15,8 @@ import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/local_results.dart' show clockProvider;
+import '../auth/auth_models.dart';
 import '../common/adult_widgets.dart';
 import 'parent_models.dart';
 import 'parent_providers.dart';
@@ -32,8 +34,6 @@ class ParentProgressScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final tokens = BinaaTokens.of(context);
-    final text = Theme.of(context).textTheme;
     final child = ref.watch(parentChildProvider);
     final overview = child == null
         ? null
@@ -51,32 +51,7 @@ class ParentProgressScreen extends ConsumerWidget {
           ...switch (overview!) {
             AsyncData(:final value) => [
               ParentFreshness(overview: value),
-              ParentSectionTitle(l10n.parentProgressWeek),
-              if (value.assignments.isEmpty)
-                AdultMessage(l10n.parentNoActivities)
-              else
-                for (final a in value.assignments)
-                  AdultCard(
-                    key: Key('parentProgressWeek_${a.id}'),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        AssignmentTitle(
-                          assignment: a,
-                          style: text.titleMedium?.copyWith(
-                            color: tokens.ink,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        Text(
-                          l10n.parentDoneThisWeek(value.doneDays(a.id)),
-                          style: text.bodyLarge?.copyWith(color: tokens.ink),
-                        ),
-                        const SizedBox(height: BinaaSpacing.sm),
-                        ParentWeekMarks(overview: value, assignmentId: a.id),
-                      ],
-                    ),
-                  ),
+              _WeekBrowser(child: child),
             ],
             AsyncError() => [
               ParentLoadError(
@@ -105,6 +80,119 @@ class ParentProgressScreen extends ConsumerWidget {
               onPressed: export,
             ),
         ],
+      ],
+    );
+  }
+}
+
+/// Done and not done per home activity, week by week (BK-128): this week
+/// first, back up to [parentWeeksBack] weeks. Marks only: no totals over
+/// weeks, no comparison between them.
+class _WeekBrowser extends ConsumerStatefulWidget {
+  const _WeekBrowser({required this.child});
+
+  final LinkedChild child;
+
+  @override
+  ConsumerState<_WeekBrowser> createState() => _WeekBrowserState();
+}
+
+class _WeekBrowserState extends ConsumerState<_WeekBrowser> {
+  int _back = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = BinaaTokens.of(context);
+    final text = Theme.of(context).textTheme;
+    final week = (childRef: widget.child.childRef, weeksBack: _back);
+    final now = ref.watch(clockProvider)();
+    final from = weekStart(DateTime(now.year, now.month, now.day - 7 * _back));
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            IconButton(
+              key: const Key('parentWeekPrevious'),
+              tooltip: l10n.parentWeekPrevious,
+              onPressed: _back < parentWeeksBack
+                  ? () => setState(() => _back++)
+                  : null,
+              icon: const Icon(Icons.arrow_back_rounded),
+              color: tokens.primaryDark,
+            ),
+            Expanded(
+              child: Column(
+                children: [
+                  if (_back == 0)
+                    Text(
+                      l10n.parentProgressWeek,
+                      textAlign: TextAlign.center,
+                      style: text.titleLarge?.copyWith(
+                        color: tokens.ink,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  Text(
+                    l10n.parentWeekRange(
+                      formatDayMonth(from),
+                      formatDayMonth(weekEnd(from)),
+                    ),
+                    key: const Key('parentWeekShown'),
+                    textAlign: TextAlign.center,
+                    style: text.bodyLarge?.copyWith(color: tokens.inkMuted),
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              key: const Key('parentWeekNext'),
+              tooltip: l10n.parentWeekNext,
+              onPressed: _back > 0 ? () => setState(() => _back--) : null,
+              icon: const Icon(Icons.arrow_forward_rounded),
+              color: tokens.primaryDark,
+            ),
+          ],
+        ),
+        const SizedBox(height: BinaaSpacing.sm),
+        ...switch (ref.watch(parentWeekProvider(week))) {
+          AsyncData(:final value) when value.assignments.isEmpty => [
+            AdultMessage(l10n.parentNoActivities),
+          ],
+          AsyncData(:final value) => [
+            for (final a in value.assignments)
+              AdultCard(
+                key: Key('parentProgressWeek_${a.id}'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    AssignmentTitle(
+                      assignment: a,
+                      style: text.titleMedium?.copyWith(
+                        color: tokens.ink,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    // "This week" words only for this week.
+                    if (_back == 0)
+                      Text(
+                        l10n.parentDoneThisWeek(value.doneDays(a.id)),
+                        style: text.bodyLarge?.copyWith(color: tokens.ink),
+                      ),
+                    const SizedBox(height: BinaaSpacing.sm),
+                    ParentWeekMarks(overview: value, assignmentId: a.id),
+                  ],
+                ),
+              ),
+          ],
+          AsyncError() => [
+            ParentLoadError(
+              onRetry: () => ref.invalidate(parentWeekProvider(week)),
+            ),
+          ],
+          _ => [const ParentLoading()],
+        },
       ],
     );
   }

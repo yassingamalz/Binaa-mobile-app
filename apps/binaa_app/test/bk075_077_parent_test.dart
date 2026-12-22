@@ -21,6 +21,8 @@ import 'package:binaa_app/src/features/parent/parent_models.dart';
 import 'package:binaa_app/src/features/parent/parent_providers.dart';
 import 'package:binaa_app/src/features/parent/parent_repository.dart';
 import 'package:binaa_app/src/features/settings/device_data.dart';
+import 'package:binaa_app/src/play/activity_catalog.dart'
+    show contentReaderProvider;
 import 'package:binaa_data/binaa_data.dart';
 import 'package:binaa_data/testing.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -31,6 +33,7 @@ import 'package:material_ui/material_ui.dart';
 import 'helpers/devices.dart';
 import 'helpers/pump_app.dart';
 import 'helpers/pump_identity.dart';
+import 'helpers/pump_player.dart' show readBundledContent;
 import 'helpers/test_fonts.dart';
 
 /// Wednesday 3 February 2027: the week is Saturday 30/1 – Friday 5/2.
@@ -73,6 +76,7 @@ Future<ParentHarness> pumpParent(
         initialLocaleProvider.overrideWithValue(locale),
         initialLocationProvider.overrideWithValue(location),
         clockProvider.overrideWithValue(() => _now),
+        contentReaderProvider.overrideWithValue(readBundledContent),
         syncServiceProvider.overrideWithValue(h.sync),
         parentRepositoryProvider.overrideWithValue(
           CachedParentRepository(h.repository, h.cache),

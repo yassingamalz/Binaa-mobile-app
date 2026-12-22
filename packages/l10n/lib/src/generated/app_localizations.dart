@@ -6676,6 +6676,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لم يُفتح التطبيق. ثبّت تطبيق بناء على هذا الجهاز ثم حاول مرة أخرى.'**
   String get dashInviteOpenAppFailed;
+
+  /// BK-127 C06: main button of the end screen inside today's list: opens the next game.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللعبة التالية'**
+  String get playNextGame;
+
+  /// BK-127 C06: screen-reader label of the dots: games of today finished.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {total} من ألعاب اليوم'**
+  String playSessionProgress(int done, int total);
+
+  /// BK-127 C06: this game opened a reward (D24: a milestone, no price). gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ملصق جديد لكِ!} other{ملصق جديد لك!}}'**
+  String playNewSticker(String gender);
+
+  /// BK-128 P01: title of the card with the home activities still open today.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم مع {name}'**
+  String parentTodayTitle(String name);
+
+  /// BK-128 P01: button beside an open game: opens child mode.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ اللعب الآن'**
+  String get parentTodayPlay;
+
+  /// BK-128 P01: every home activity is done, answered for today, or complete for the week.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء متبقٍ لليوم. شكرًا على وقتكم معًا!'**
+  String get parentTodayDone;
+
+  /// BK-128 P01: times an activity is still planned this week.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{باقي مرة واحدة هذا الأسبوع} =2{باقي مرتان هذا الأسبوع} few{باقي {count} مرات هذا الأسبوع} other{باقي {count} مرة هذا الأسبوع}}'**
+  String parentTodayTimesLeft(int count);
+
+  /// BK-128 P01: heading above the seven day marks (days are marked, never counted in a row, D23).
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام التدريب'**
+  String get parentWeekDays;
+
+  /// BK-128 P01: heading above the skill worlds with a home activity done this week.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدرّب طفلك هذا الأسبوع على'**
+  String get parentWeekWorlds;
+
+  /// BK-128 P03: button, one week back.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع السابق'**
+  String get parentWeekPrevious;
+
+  /// BK-128 P03: button, one week forward.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع التالي'**
+  String get parentWeekNext;
+
+  /// BK-128 P01: tile that opens P07.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفكار للعب معًا'**
+  String get parentIdeasTile;
+
+  /// BK-128 P01: hint of the ideas tile.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألعاب قصيرة بدون شاشة'**
+  String get parentIdeasTileHint;
+
+  /// BK-128 P07: title.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفكار للعب معًا'**
+  String get parentIdeasTitle;
+
+  /// BK-128 P07: subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون شاشة، بأشياء من البيت'**
+  String get parentIdeasSubtitle;
+
+  /// BK-128 P01: label of the idea card.
+  ///
+  /// In ar, this message translates to:
+  /// **'فكرة اليوم'**
+  String get parentIdeaToday;
+
+  /// BK-128 P01: link to P07.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الأفكار'**
+  String get parentIdeaMore;
+
+  /// BK-128 P07: note under the list.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه أفكار عامة، وليست جزءًا من خطة طفلك.'**
+  String get parentIdeasNote;
 }
 
 class _AppLocalizationsDelegate

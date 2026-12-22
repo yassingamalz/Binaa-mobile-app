@@ -3995,4 +3995,78 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get dashInviteOpenAppFailed =>
       'لم يُفتح التطبيق. ثبّت تطبيق بناء على هذا الجهاز ثم حاول مرة أخرى.';
+
+  @override
+  String get playNextGame => 'اللعبة التالية';
+
+  @override
+  String playSessionProgress(int done, int total) {
+    return '$done من $total من ألعاب اليوم';
+  }
+
+  @override
+  String playNewSticker(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'ملصق جديد لكِ!',
+      'other': 'ملصق جديد لك!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String parentTodayTitle(String name) {
+    return 'اليوم مع $name';
+  }
+
+  @override
+  String get parentTodayPlay => 'ابدأ اللعب الآن';
+
+  @override
+  String get parentTodayDone => 'لا شيء متبقٍ لليوم. شكرًا على وقتكم معًا!';
+
+  @override
+  String parentTodayTimesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'باقي $count مرة هذا الأسبوع',
+      few: 'باقي $count مرات هذا الأسبوع',
+      two: 'باقي مرتان هذا الأسبوع',
+      one: 'باقي مرة واحدة هذا الأسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get parentWeekDays => 'أيام التدريب';
+
+  @override
+  String get parentWeekWorlds => 'تدرّب طفلك هذا الأسبوع على';
+
+  @override
+  String get parentWeekPrevious => 'الأسبوع السابق';
+
+  @override
+  String get parentWeekNext => 'الأسبوع التالي';
+
+  @override
+  String get parentIdeasTile => 'أفكار للعب معًا';
+
+  @override
+  String get parentIdeasTileHint => 'ألعاب قصيرة بدون شاشة';
+
+  @override
+  String get parentIdeasTitle => 'أفكار للعب معًا';
+
+  @override
+  String get parentIdeasSubtitle => 'بدون شاشة، بأشياء من البيت';
+
+  @override
+  String get parentIdeaToday => 'فكرة اليوم';
+
+  @override
+  String get parentIdeaMore => 'كل الأفكار';
+
+  @override
+  String get parentIdeasNote => 'هذه أفكار عامة، وليست جزءًا من خطة طفلك.';
 }

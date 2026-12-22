@@ -5246,5 +5246,100 @@
   "dashInviteOpenAppFailed": "لم يُفتح التطبيق. ثبّت تطبيق بناء على هذا الجهاز ثم حاول مرة أخرى.",
   "@dashInviteOpenAppFailed": {
     "description": "BK-046 invitation page: the mobile app could not be opened."
+  },
+  "playNextGame": "اللعبة التالية",
+  "@playNextGame": {
+    "description": "BK-127 C06: main button of the end screen inside today's list: opens the next game."
+  },
+  "playSessionProgress": "{done} من {total} من ألعاب اليوم",
+  "@playSessionProgress": {
+    "description": "BK-127 C06: screen-reader label of the dots: games of today finished.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "playNewSticker": "{gender, select, female{ملصق جديد لكِ!} other{ملصق جديد لك!}}",
+  "@playNewSticker": {
+    "description": "BK-127 C06: this game opened a reward (D24: a milestone, no price). gender: female or other.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "parentTodayTitle": "اليوم مع {name}",
+  "@parentTodayTitle": {
+    "description": "BK-128 P01: title of the card with the home activities still open today.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "parentTodayPlay": "ابدأ اللعب الآن",
+  "@parentTodayPlay": {
+    "description": "BK-128 P01: button beside an open game: opens child mode."
+  },
+  "parentTodayDone": "لا شيء متبقٍ لليوم. شكرًا على وقتكم معًا!",
+  "@parentTodayDone": {
+    "description": "BK-128 P01: every home activity is done, answered for today, or complete for the week."
+  },
+  "parentTodayTimesLeft": "{count, plural, =1{باقي مرة واحدة هذا الأسبوع} =2{باقي مرتان هذا الأسبوع} few{باقي {count} مرات هذا الأسبوع} other{باقي {count} مرة هذا الأسبوع}}",
+  "@parentTodayTimesLeft": {
+    "description": "BK-128 P01: times an activity is still planned this week.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "parentWeekDays": "أيام التدريب",
+  "@parentWeekDays": {
+    "description": "BK-128 P01: heading above the seven day marks (days are marked, never counted in a row, D23)."
+  },
+  "parentWeekWorlds": "تدرّب طفلك هذا الأسبوع على",
+  "@parentWeekWorlds": {
+    "description": "BK-128 P01: heading above the skill worlds with a home activity done this week."
+  },
+  "parentWeekPrevious": "الأسبوع السابق",
+  "@parentWeekPrevious": {
+    "description": "BK-128 P03: button, one week back."
+  },
+  "parentWeekNext": "الأسبوع التالي",
+  "@parentWeekNext": {
+    "description": "BK-128 P03: button, one week forward."
+  },
+  "parentIdeasTile": "أفكار للعب معًا",
+  "@parentIdeasTile": {
+    "description": "BK-128 P01: tile that opens P07."
+  },
+  "parentIdeasTileHint": "ألعاب قصيرة بدون شاشة",
+  "@parentIdeasTileHint": {
+    "description": "BK-128 P01: hint of the ideas tile."
+  },
+  "parentIdeasTitle": "أفكار للعب معًا",
+  "@parentIdeasTitle": {
+    "description": "BK-128 P07: title."
+  },
+  "parentIdeasSubtitle": "بدون شاشة، بأشياء من البيت",
+  "@parentIdeasSubtitle": {
+    "description": "BK-128 P07: subtitle."
+  },
+  "parentIdeaToday": "فكرة اليوم",
+  "@parentIdeaToday": {
+    "description": "BK-128 P01: label of the idea card."
+  },
+  "parentIdeaMore": "كل الأفكار",
+  "@parentIdeaMore": {
+    "description": "BK-128 P01: link to P07."
+  },
+  "parentIdeasNote": "هذه أفكار عامة، وليست جزءًا من خطة طفلك.",
+  "@parentIdeasNote": {
+    "description": "BK-128 P07: note under the list."
   }
 }

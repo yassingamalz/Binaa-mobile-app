@@ -102,6 +102,23 @@ final parentChildProvider = Provider<LinkedChild?>((ref) {
   );
 });
 
+/// How many past weeks P03 goes back (BK-128) [Suggestion].
+const int parentWeeksBack = 8;
+
+/// The week [weeksBack] weeks ago of [childRef] (0 = this week): done and
+/// not done only, the same read as this week's.
+final parentWeekProvider = FutureProvider.autoDispose
+    .family<ParentOverview, ({String childRef, int weeksBack})>((ref, week) {
+      if (week.weeksBack == 0) {
+        return ref.watch(parentOverviewProvider(week.childRef).future);
+      }
+      final now = ref.watch(clockProvider)();
+      final day = DateTime(now.year, now.month, now.day - 7 * week.weeksBack);
+      return ref
+          .watch(parentRepositoryProvider)
+          .overview(week.childRef, from: weekStart(day), to: weekEnd(day));
+    }, retry: (_, _) => null);
+
 /// This week (Saturday – Friday) of [childRef].
 final parentOverviewProvider = FutureProvider.autoDispose
     .family<ParentOverview, String>(
