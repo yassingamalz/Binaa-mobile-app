@@ -318,12 +318,13 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-006, BK-007; scheduled in Batch 02 by the user on 2026-12-06 ("Subito, nella Batch 02")
 
 ### BK-030 – Communication module (parents)
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Postponed by the user (2026-12-22: "parents comunication for now leave it under build") – "Soon" tile and page P06 in the parent home
 - Visual: yes
 - Labels: type:feature, area:parent, lang:ar, lang:en
 - Story: As the center, I want to communicate different things to parents in the Benaa app, so that one app serves the center and families.
 - Acceptance criteria:
-  - [ ] Scope defined with the user (future module, D10)
+  - [x] Scope defined with the user (2026-12-22): center announcements, parent–specialist messages, appointments, documents and forms
+  - [ ] Module built
 - Depends on: D10, BK-023
 
 ### BK-031 – Critical review of the ChatGPT PRD
@@ -449,7 +450,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 ## Epic E02 – Identity, access and consent
 
 ### BK-040 – Sign-in by invitation and role-based profile picker
-- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); open: invitation deep links on the platforms, admin role card in mixed-role accounts
+- Phase: P2 · Batch: TBD · Status: Awaiting visual approval (final test) – built in PR #9 (2026-12-19); invitation links `binaa://invite` and acceptance with the dashboard token in the connections PR (2026-12-22); open: admin role card in mixed-role accounts
 - Visual: yes
 - Labels: phase:2, type:feature, area:child, area:parent, lang:ar, lang:en, scope:mvp
 - Story: As a guardian or specialist invited by the center, I want to sign in and see only my own roles and linked children, so that I reach the right area without choosing a role I do not have.
@@ -578,7 +579,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-035, BK-036, D4, D39, D40
 
 ### BK-051 – Sync status for families and staff
-- Phase: P4 · Batch: TBD · Status: In progress – status model and card done (PR #8, 2026-12-19); to place in P01, S01, A06 and the dashboard when those screens exist
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – card in P01, S01 and A06, last sync and stale warning in the dashboard (W01 – W03) (2026-12-22)
 - Visual: yes
 - Labels: phase:4, type:feature, area:parent, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want to see when a child's device last synced and whether results are pending, so that I know whether "no home activity" means no play or no sync.
@@ -1057,7 +1058,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-062, BK-082, D28
 
 ### BK-093 – Multi-center and subscriptions
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Out of scope for now (user, 2026-12-22: "Only our center")
 - Visual: yes
 - Labels: phase:5, type:feature, area:dashboard, area:backend, lang:ar, lang:en, scope:later
 - Story: As the Benaa team, I want other centers to use the platform with their own data, so that Benaa can grow beyond one center.
@@ -1438,7 +1439,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-056, BK-061, D6, D18
 
 ### BK-120 – Taxonomy and engines in the database; upload of published bundles
-- Phase: P3 · Batch: TBD · Status: To do
+- Phase: P3 · Batch: TBD · Status: To do – unblocked by D7 (2026-12-22: Supabase Free, fictional data); needs the project created by the user
 - Visual: no
 - Labels: phase:3, type:feature, area:backend, scope:mvp
 - Story: As the product owner, I want the backend to know every domain, skill and engine of the repository and to store the bundle files, so that an approved activity can be published to the real project.

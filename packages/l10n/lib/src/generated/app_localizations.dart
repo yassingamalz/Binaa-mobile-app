@@ -6502,6 +6502,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الصورة'**
   String get playScenePicture;
+
+  /// BK-030 parent home P01: tile of the communication module (coming soon).
+  ///
+  /// In ar, this message translates to:
+  /// **'التواصل مع المركز'**
+  String get parentCommunicationTile;
+
+  /// BK-030 parent home P01: hint of the communication tile while the module is not built.
+  ///
+  /// In ar, this message translates to:
+  /// **'قريبًا: رسائل ومواعيد وإعلانات'**
+  String get parentCommunicationTileHint;
+
+  /// BK-046 invitation page: button that opens the invitation in the mobile app.
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الدعوة في تطبيق بناء'**
+  String get dashInviteOpenApp;
+
+  /// BK-046 invitation page: text above the button that opens the mobile app.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل أنت ولي أمر؟ افتح الدعوة في التطبيق على هاتفك أو جهازك اللوحي.'**
+  String get dashInviteOpenAppHint;
+
+  /// BK-046 invitation page: the mobile app could not be opened.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يُفتح التطبيق. ثبّت تطبيق بناء على هذا الجهاز ثم حاول مرة أخرى.'**
+  String get dashInviteOpenAppFailed;
 }
 
 class _AppLocalizationsDelegate

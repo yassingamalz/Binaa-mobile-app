@@ -112,6 +112,7 @@ All parent routes: role G; portrait on phone, both on tablet (D8); entered from 
 | P03 | Progress / التقدم | P01 → back | MVP | **[Assumption – pending D26]** option C: activity done / not done shown automatically after sync; per-skill progress and goals only after the specialist releases them. Plain words, no scores to compare |
 | P04 | Recommendations and notes / التوصيات والملاحظات | P01, A08 → back | MVP | Only notes the specialist marks releasable (**[Assumption – pending D26]**) |
 | P05 | Child settings / إعدادات الطفل | P01, child rail Settings via A07 → back | MVP | Child-mode access, sound, animation, low-stimulation, numerals (D16); specialist accommodations read-only [Suggestion] |
+| P06 | Contact with the center / التواصل مع المركز | P01 → back | Later | Coming-soon page until the communication module BK-030 is built (user, 2026-12-22) |
 | – | Messages, appointments, invoices, reports | – | Later | BK-030 (communication), D20 (operations), reports after pilot |
 
 ### 2.4 Benaa app – specialist tablet tools

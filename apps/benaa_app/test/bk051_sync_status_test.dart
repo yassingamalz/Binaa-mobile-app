@@ -11,6 +11,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers/devices.dart';
+import 'helpers/pump_app.dart';
+import 'helpers/pump_identity.dart';
 import 'helpers/state_host.dart';
 
 const _ar = Locale('ar');
@@ -227,6 +230,52 @@ void main() {
     await tester.runAsync(() async {
       await service.dispose();
       await db.close();
+    });
+  });
+
+  group('where the card is shown (FR-SY-04)', () {
+    const status = SyncStatus(
+      phase: SyncPhase.waitingForSignIn,
+      pending: 2,
+      rejected: 1,
+    );
+    final phone = testDevices.firstWhere((d) => d.id == 'iphone');
+
+    testWidgets('S01: pending and refused results for the specialist', (
+      tester,
+    ) async {
+      setDevice(tester, phone, Orientation.portrait);
+      final h = IdentityHarness(syncStatus: status);
+      h.repository.presetPin('u-specialist-1', '5937');
+      await pumpIdentityApp(tester, harness: h);
+      await signInAs(tester, 'specialist@example.test');
+      expect(find.byKey(const Key('syncStatusCard')), findsNothing);
+      await typeDigits(tester, '5937');
+      await tester.tap(find.byKey(const Key('keypad_ok')).last);
+      await settle(tester);
+      expect(find.byKey(const Key('syncStatusCard')), findsOneWidget);
+      expect(find.byKey(const Key('syncRejected')), findsOneWidget);
+    });
+
+    testWidgets('A06: a guardian sees the status, not the refused results', (
+      tester,
+    ) async {
+      setDevice(tester, phone, Orientation.portrait);
+      final h = await pumpIdentityApp(
+        tester,
+        harness: IdentityHarness(syncStatus: status),
+      );
+      await signInAs(tester, 'guardian@example.test');
+      GoRouterLocation.router(tester.element(find.byType(Navigator).first))
+          .go('/settings');
+      await settle(tester);
+      expect(h.syncStatus.pending, 2);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('syncStatusCard')),
+        200,
+      );
+      expect(find.byKey(const Key('syncStatusCard')), findsOneWidget);
+      expect(find.byKey(const Key('syncRejected')), findsNothing);
     });
   });
 }

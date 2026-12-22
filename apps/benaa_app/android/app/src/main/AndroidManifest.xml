@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sign-in, result sync and plans (BK-040, BK-050). The debug and
+         profile manifests of the template have it already; release builds
+         need it here. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"
@@ -23,6 +27,14 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <!-- Invitation links (BK-040, FR-ID-01): binaa://invite?token=…
+                 opened from the invitation page of the dashboard. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="binaa" android:host="invite"/>
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

@@ -150,6 +150,12 @@ void main() {
         await settle(tester);
         expect(find.byKey(const Key('parentHomeScreen')), findsOneWidget);
       }
+      // BK-030: the communication module is "coming soon" for now.
+      await tapVisible(tester, find.byKey(const Key('parentNavCommunication')));
+      expect(find.byKey(const Key('portraitComingSoonScreen')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('portraitBackButton')));
+      await settle(tester);
+      expect(find.byKey(const Key('parentHomeScreen')), findsOneWidget);
       await tapVisible(tester, find.byKey(const Key('parentNavSettings')));
       expect(find.text('Settings'), findsWidgets);
       await tester.tap(find.byKey(const Key('adultBackButton')).first);

@@ -2,6 +2,7 @@ import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:benaa_l10n/benaa_l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../router.dart';
 import '../scope.dart';
@@ -65,6 +66,26 @@ class _AcceptInvitationScreenState extends State<AcceptInvitationScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Opens this invitation in the Binaa app (parents, BK-040); the app
+  /// registers the `binaa` scheme on Android and iOS.
+  Future<void> _openApp() async {
+    final l = AppLocalizations.of(context);
+    var opened = false;
+    try {
+      opened = await launchUrl(
+        Uri(
+          scheme: 'binaa',
+          host: 'invite',
+          queryParameters: {'token': widget.token},
+        ),
+        webOnlyWindowName: '_self',
+      );
+    } on Object {
+      // No app for the link: same message as below.
+    }
+    if (!opened && mounted) showMessage(context, l.dashInviteOpenAppFailed);
   }
 
   @override
@@ -150,6 +171,21 @@ class _AcceptInvitationScreenState extends State<AcceptInvitationScreen> {
                   onPressed: _busy ? null : _accept,
                   child: Text(l.dashInviteAccept),
                 ),
+              ),
+              const SizedBox(height: BenaaSpacing.lg),
+              Text(
+                l.dashInviteOpenAppHint,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: tokens.inkMuted,
+                ),
+              ),
+              const SizedBox(height: BenaaSpacing.sm),
+              OutlinedButton.icon(
+                key: const Key('inviteOpenApp'),
+                icon: const Icon(Icons.phone_iphone_rounded),
+                label: Text(l.dashInviteOpenApp),
+                onPressed: _openApp,
               ),
             ],
           ],

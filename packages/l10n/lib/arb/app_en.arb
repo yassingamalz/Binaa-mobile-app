@@ -1065,5 +1065,10 @@
   "playTraceStep": "{gender, select, female{Draw} other{Draw}}",
   "playStartHere": "Start here",
   "playFindItem": "Find: {item}",
-  "playScenePicture": "The picture"
+  "playScenePicture": "The picture",
+  "parentCommunicationTile": "Contact with the center",
+  "parentCommunicationTileHint": "Soon: messages, appointments and news",
+  "dashInviteOpenApp": "Open the invitation in the Binaa app",
+  "dashInviteOpenAppHint": "Are you a parent? Open the invitation in the app on your phone or tablet.",
+  "dashInviteOpenAppFailed": "The app did not open. Install the Binaa app on this device, then try again."
 }

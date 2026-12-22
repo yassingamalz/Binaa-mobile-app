@@ -28,6 +28,7 @@ class ParentHomeScreen extends ConsumerWidget {
     required this.onOpenProgress,
     required this.onOpenNotes,
     required this.onOpenSettings,
+    this.onOpenCommunication,
     this.onOpenNotifications,
     this.onOpenChildComfort,
     required this.onConsent,
@@ -38,6 +39,10 @@ class ParentHomeScreen extends ConsumerWidget {
   final VoidCallback onOpenProgress;
   final VoidCallback onOpenNotes;
   final VoidCallback onOpenSettings;
+
+  /// P06 communication with the center (BK-030), coming soon; no tile when
+  /// null.
+  final VoidCallback? onOpenCommunication;
 
   /// A08 notifications (BK-087); no tile when null.
   final VoidCallback? onOpenNotifications;
@@ -112,6 +117,14 @@ class ParentHomeScreen extends ConsumerWidget {
               onTap: open,
             ),
         ],
+        if (onOpenCommunication case final open?)
+          ParentNavTile(
+            key: const Key('parentNavCommunication'),
+            icon: Icons.forum_outlined,
+            title: l10n.parentCommunicationTile,
+            hint: l10n.parentCommunicationTileHint,
+            onTap: open,
+          ),
         if (onOpenNotifications case final open?)
           ParentNavTile(
             key: const Key('parentNavNotifications'),

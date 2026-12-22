@@ -10,12 +10,15 @@ import 'package:benaa_app/src/app/providers.dart';
 import 'package:benaa_app/src/app/routing/app_router.dart';
 import 'package:benaa_app/src/child/adult_gate_dialog.dart';
 import 'package:benaa_app/src/choice/child_gender.dart';
+import 'package:benaa_app/src/data/sync.dart';
 import 'package:benaa_app/src/features/auth/fake_auth_repository.dart';
 import 'package:benaa_app/src/features/auth/session.dart';
 import 'package:benaa_app/src/features/settings/device_data.dart';
+import 'package:benaa_data/benaa_data.dart';
 import 'package:benaa_design_system/benaa_design_system.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'pump_app.dart';
@@ -47,6 +50,7 @@ class IdentityHarness {
     FakeAuthRepository? repository,
     MemoryDeviceChildData? deviceData,
     MemoryChildGenderStore? genderStore,
+    this.syncStatus = const SyncStatus(phase: SyncPhase.localOnly),
   }) : repository = repository ?? FakeAuthRepository(),
        deviceData = deviceData ?? MemoryDeviceChildData(),
        genderStore = genderStore ?? MemoryChildGenderStore();
@@ -54,6 +58,9 @@ class IdentityHarness {
   final FakeAuthRepository repository;
   final MemoryDeviceChildData deviceData;
   final MemoryChildGenderStore genderStore;
+
+  /// What the sync card of S01 and A06 shows (BK-051); no database.
+  final SyncStatus syncStatus;
 
   /// The provider container of the pumped app.
   late ProviderContainer container;
@@ -78,6 +85,7 @@ Future<IdentityHarness> pumpIdentityApp(
         deviceChildDataProvider.overrideWithValue(h.deviceData),
         childGenderStoreProvider.overrideWithValue(h.genderStore),
         adultGateRandomProvider.overrideWithValue(Random(7)),
+        syncStatusProvider.overrideWith((ref) => Stream.value(h.syncStatus)),
         initialLocaleProvider.overrideWithValue(locale),
         initialComfortSettingsProvider.overrideWithValue(
           ComfortSettings.forMode(themeMode),
@@ -136,10 +144,11 @@ String location(WidgetTester tester) =>
 
 /// Small wrapper so tests need not import go_router themselves.
 abstract final class GoRouterLocation {
-  static String of(BuildContext context) => ProviderScope.containerOf(
-    context,
-    listen: false,
-  ).read(routerProvider).state.uri.toString();
+  static String of(BuildContext context) =>
+      router(context).state.uri.toString();
+
+  static GoRouter router(BuildContext context) =>
+      ProviderScope.containerOf(context, listen: false).read(routerProvider);
 }
 
 /// Boy on A-GENDER, then C01 (tablet in landscape goes straight in).

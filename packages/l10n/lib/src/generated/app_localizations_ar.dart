@@ -3866,4 +3866,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get playScenePicture => 'الصورة';
+
+  @override
+  String get parentCommunicationTile => 'التواصل مع المركز';
+
+  @override
+  String get parentCommunicationTileHint => 'قريبًا: رسائل ومواعيد وإعلانات';
+
+  @override
+  String get dashInviteOpenApp => 'فتح الدعوة في تطبيق بناء';
+
+  @override
+  String get dashInviteOpenAppHint =>
+      'هل أنت ولي أمر؟ افتح الدعوة في التطبيق على هاتفك أو جهازك اللوحي.';
+
+  @override
+  String get dashInviteOpenAppFailed =>
+      'لم يُفتح التطبيق. ثبّت تطبيق بناء على هذا الجهاز ثم حاول مرة أخرى.';
 }

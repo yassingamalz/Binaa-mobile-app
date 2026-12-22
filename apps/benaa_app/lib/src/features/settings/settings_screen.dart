@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../common/language_switch.dart';
 import '../../common/secondary_button.dart';
+import '../../data/sync_status_card.dart';
 import '../../play/activity_catalog.dart';
 import '../auth/auth_models.dart';
 import '../auth/session.dart';
@@ -203,6 +204,10 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
+        ),
+        // BK-051: whether this device still holds results (FR-SY-04).
+        SyncStatusCard(
+          showRejected: account?.has(AdultRole.specialist) ?? false,
         ),
         if (account != null && account.guardianChildren.isNotEmpty) ...[
           heading(l10n.settingsConsent),
