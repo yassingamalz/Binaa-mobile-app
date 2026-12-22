@@ -302,7 +302,7 @@ void main() {
         await tester.pump();
       }
 
-      // Level 1: replay only (no audio yet), cards unchanged.
+      // Level 1: replay only, cards unchanged.
       await hint();
       expect(tester.takeException(), isNull);
       expect(_state(tester, d0), AnswerCardState.normal);

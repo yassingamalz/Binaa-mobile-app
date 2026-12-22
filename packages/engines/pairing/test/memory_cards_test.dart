@@ -53,7 +53,7 @@ void main() {
       expect(MemoryCardsPreset.id.value, 'ENG.MEMORY_CARDS');
     });
 
-    test('the activity texts exist in both locales; no instruction audio', () {
+    test('the activity texts and voices exist in both locales', () {
       for (final locale in ['ar', 'en']) {
         final texts =
             _json('$locale/activities/$_activityId.json')!
@@ -72,10 +72,12 @@ void main() {
         'girl': 'ابحثي عن الأزواج المتطابقة',
       });
       final config = _activity();
-      for (final i in config.instructions.values) {
-        expect(i.audio, isNull, reason: 'voices postponed');
-        expect(i.audioGirl, isNull);
-      }
+      // Draft voices (BK-119).
+      final spokenAr = config.instructions[ContentLocale.ar]!;
+      expect(spokenAr.audio, 'ar/audio/instr/instr_memory.mp3');
+      expect(spokenAr.audioGirl, 'ar/audio/instr/instr_memory_girl.mp3');
+      final spokenEn = config.instructions[ContentLocale.en]!;
+      expect(spokenEn.audio, 'en/audio/instr/instr_memory.mp3');
     });
 
     for (final n in [2, 4, 6, 8]) {

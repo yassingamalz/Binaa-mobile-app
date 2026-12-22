@@ -19,13 +19,14 @@ void main() {
   final demoParams = activity(_id).engineParams;
 
   group('preset', () {
-    test('the demo activity resolves; no instruction audio', () {
+    test('the demo activity resolves; its instruction is spoken', () {
       final registry = EngineRegistry();
       registerSceneFamily(registry);
       expect(registry.resolve(activity(_id), objects), same(preset));
       expect(preset.familyId, 'F4_SCENE');
+      // Draft voices (BK-119).
       for (final i in activity(_id).instructions.values) {
-        expect(i.audio, isNull);
+        expect(i.audio, endsWith('/audio/instr/instr_audio_instructions.mp3'));
       }
     });
 
