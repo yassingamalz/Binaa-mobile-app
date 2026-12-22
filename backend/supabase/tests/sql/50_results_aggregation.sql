@@ -5,7 +5,7 @@
 begin;
 
 -- Guardian One at home: 3 trials (independent correct, correct with a hint, incorrect), then
--- the activity is completed. Primary COG.MEM, secondary COG.ATT (seed).
+-- the activity is completed. Primary COG.MEM, secondary ATT.VIS (seed).
 select tests.login(tests.u('guardian_one'));
 select tests.is(public.ingest_events(tests.u('dev_home'), jsonb_build_array(
     tests.ev('activity_started', tests.u('nour'), '00000000-0000-4000-7000-000000000051', tests.u('asg_home'), 'home'),
@@ -50,7 +50,7 @@ select tests.is((select activities_completed from home_primary), 1, 'one complet
 select tests.is((select activities_stopped_early from home_primary), 0, 'none stopped early');
 
 select tests.is((select trials from public.skill_summaries
-                 where child_id = tests.u('nour') and skill_id = 'COG.ATT' and skill_role = 'secondary'
+                 where child_id = tests.u('nour') and skill_id = 'ATT.VIS' and skill_role = 'secondary'
                    and context = 'home' and not is_free_practice), 3, 'secondary skill labelled separately (FR-RA-03)');
 select tests.is((select activities_stopped_early from public.skill_summaries
                  where child_id = tests.u('nour') and skill_id = 'COG.MEM' and skill_role = 'primary'
