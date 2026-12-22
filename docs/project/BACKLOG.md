@@ -1466,17 +1466,17 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D80, BK-119 (voices)
 
 ### BK-122 – UX review: draft games
-- Phase: P3 · Batch: TBD · Status: In progress
+- Phase: P3 · Batch: TBD · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: phase:3, type:bug, area:engine, needs-specialist-review, scope:mvp
 - Story: As a child, I want games whose pictures match what is asked, so that I can solve them by looking.
 - Origin: UI/UX review 2026-12-22 (D80), findings U02, U03, U07, U08, U16, U17, U22
 - Acceptance criteria:
-  - [ ] U02 line and maze are drawn, with a test that fails on an empty board
-  - [ ] U03 puzzle pieces show their own part
-  - [ ] U07 objects are large enough and touch areas do not overlap
-  - [ ] U08 "what would you do" has a picture for each answer
-  - [ ] U16, U17, U22 fixed
+  - [x] U02 line and maze are drawn, with a test that fails on an empty board
+  - [x] U03 puzzle pieces show their own part
+  - [x] U07 objects are large enough and touch areas do not overlap
+  - [x] U08 "what would you do" has a picture for each answer
+  - [x] U16, U17, U22 fixed
 - Depends on: D80, D6
 
 ### BK-123 – UX review: adult pages of the app
