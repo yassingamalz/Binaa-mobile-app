@@ -111,7 +111,7 @@ Scope: **T** = tenant table (has `center_id`), **G** = global table (shared by a
 | | `result_events` | T | System (ingest), append-only | Game events, `source = game` (CAT§2.5) |
 | | `trial_facts` | T | System (trigger) | Typed copy of `trial_result` fields for queries |
 | | `parent_reports` | T | Guardian | `source = parent_report` (FR-AS-09) |
-| | `home_feedback` | T | Guardian | Ready answers after a home activity (D82, FR-PA-12); not a measurement |
+| | `home_feedback` | T | Guardian | Ready answers after a home activity (D82, FR-PA-17); not a measurement |
 | | `skill_summaries` | T | System | Per child, skill, day, context, source (FR-RA-03) |
 | Parent visibility | `releases` | T | Specialist | Frozen parent-facing snapshots (D26, FR-PA-05) |
 | Rewards | `reward_definitions` | G | System | Milestone rewards, auto-unlock, no prices (D24) |
@@ -1585,7 +1585,7 @@ Admins read the log for their center (viewer Later, FR-AD-06). Details never con
 | FR-AS-01 – FR-AS-10 | `assignments`, `assignment_history` (9.3, 11.5) |
 | FR-AS-08, FR-CM-03 | `free_practice_settings`, `is_free_practice` (12.4 D27) |
 | FR-AS-09, FR-PA-07 | `parent_reports` (7, 11.6) |
-| FR-PA-12 | `home_feedback` (7, 11.6) |
+| FR-PA-17 | `home_feedback` (7, 11.6) |
 | FR-CM-13 – FR-CM-16 | `reward_definitions`, `child_reward_unlocks`, `child_progress`, `child_avatars` (6.8) |
 | FR-CS-02, FR-CS-03 | `context` derived by role in ingest; `adult_assist` events (7, 10.5) |
 | FR-RA-01 – FR-RA-11 | `result_events`, `trial_facts`, `skill_summaries`, `v_child_evidence`, no cross-skill total (6.7, 7, 10) |

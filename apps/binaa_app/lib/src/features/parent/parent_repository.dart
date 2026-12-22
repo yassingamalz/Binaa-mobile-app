@@ -35,7 +35,7 @@ class ParentDataException implements Exception {
 /// The guardian's read of the parent area. Guardians never write plans,
 /// goals, assignments or difficulty (FR-PA-09): they only write the
 /// done / not-done mark of an off-screen task (FR-PA-07) and the ready
-/// answers after a home activity (D82, FR-PA-12).
+/// answers after a home activity (D82, FR-PA-17).
 abstract interface class ParentRepository {
   /// Home assignments, completion and released items of [childRef] for
   /// the days [from] – [to].

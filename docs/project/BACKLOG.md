@@ -1636,7 +1636,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-126, D18
 
 ### BK-135 – At least 30 ideas without a screen
-- Phase: P4 · Batch: TBD · Status: In progress
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – 37 ideas, drafts (D6)
 - Visual: yes
 - Labels: phase:4, type:content, area:parent, lang:ar, lang:en, needs-specialist-review
 - Story: As a parent, I want many simple ideas, so that I do not read the same one every week.
@@ -1647,7 +1647,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-090, D6
 
 ### BK-136 – Parent: how it went, what a game is for, reminder
-- Phase: P5 · Batch: TBD · Status: In progress – D82 decided
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – D82; reminder not tried on a device
 - Visual: yes
 - Labels: phase:5, type:feature, area:parent, area:specialist, lang:ar, lang:en
 - Story: As a parent, I want to say how it went and know what each game trains, so that the specialist and I work together.

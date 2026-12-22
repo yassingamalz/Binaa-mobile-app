@@ -58,10 +58,10 @@ Questo documento conserva i punti deboli dell'app. Ogni punto aperto ha una voce
 | # | Gravità | Problema | Cosa serve | Voce | Stato |
 |---|---|---|---|---|---|
 | C40 | Alta | **Nessun contatto con il Centro.** Annunci, messaggi, appuntamenti e documenti sono "presto disponibili" | Il modulo di comunicazione. L'utente ha scelto di lasciarlo in costruzione (2026-12-22) | BK-030 | Fatto (D81) |
-| C41 | Alta | **Solo 8 idee senza schermo.** Dopo otto giorni l'idea del giorno si ripete | Almeno 30, distribuite sui nove mondi, riviste dallo specialista | BK-135 | Aperto |
-| C42 | Media | **Il genitore non può raccontare.** Può dire "fatto" o "oggi no", non com'è andata | Risposte pronte ("gli è piaciuto", "era stanco", "troppo difficile") visibili allo specialista; decisione dell'utente, perché aggiunge dati sul bambino | BK-136 | Aperto |
-| C43 | Media | **Il genitore non vede cosa insegna un gioco prima di farlo.** Lo sa solo per le attività assegnate | Una scheda "a cosa serve" per ogni gioco | BK-136 | Aperto |
-| C44 | Media | **Nessun promemoria** scelto dal genitore | Promemoria facoltativo, in un orario scelto, senza serie di giorni (D23) | BK-136 | Aperto |
+| C41 | Alta | **Solo 8 idee senza schermo.** Dopo otto giorni l'idea del giorno si ripete | Almeno 30, distribuite sui nove mondi, riviste dallo specialista | BK-135 | Fatto: 37 idee, bozze |
+| C42 | Media | **Il genitore non può raccontare.** Può dire "fatto" o "oggi no", non com'è andata | Risposte pronte ("gli è piaciuto", "era stanco", "troppo difficile") visibili allo specialista; decisione dell'utente, perché aggiunge dati sul bambino | BK-136 | Fatto (D82) |
+| C43 | Media | **Il genitore non vede cosa insegna un gioco prima di farlo.** Lo sa solo per le attività assegnate | Una scheda "a cosa serve" per ogni gioco | BK-136 | Fatto |
+| C44 | Media | **Nessun promemoria** scelto dal genitore | Promemoria facoltativo, in un orario scelto, senza serie di giorni (D23) | BK-136 | Fatto, da provare su un telefono |
 | C45 | Media | **Consigli solo scritti** | Brevi video o immagini a passi, girati dal Centro | BK-135 | Aperto |
 | C46 | Bassa | Sul telefono la scheda "Oggi" sta sotto il menu | Da rivedere al test finale: prima il menu (scelta U15) o prima "Oggi" | BK-128 | Test finale |
 

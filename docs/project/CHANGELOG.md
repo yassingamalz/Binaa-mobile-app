@@ -1,5 +1,17 @@
 # Changelog
 
+## BK-030, BK-124, BK-125, BK-129 – BK-133, BK-135, BK-136: the open points of the critique (2026-12-22, same branch and PR)
+- Three new kinds of game: pop the bubbles, colouring, build in steps. 30 new activities; every world has at least five. Own card pictures for path games.
+- Without a specialist's plan the next game follows the last results on the device (thresholds **[Assumption – pending D6]**); the child sees no level.
+- Five soft game sounds, a character that greets and cheers, a garden for the stickers.
+- Communication module (D81): announcements, messages, appointments, documents and forms in the app (P06) and the dashboard (W12), with access rules in the database.
+- Parents: 37 ideas without a screen, ready answers after an activity (D82), page P08 "What each game is for", optional reminder on the device.
+- Dashboard: names instead of codes, guided activity builder, plain texts.
+- Android asks for two more permissions, only for the reminder: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`. `compileSdk` 37. The release check allows exactly these.
+- New packages: `flutter_local_notifications`, `timezone`; `url_launcher` also in the app.
+- Everything clinical is a draft (D6). Open: D83, BK-137.
+- Not verified: real devices, iOS build, file upload on a real server, recordings of the ten new instructions (BK-134).
+
 ## BK-126, BK-127, BK-128: voices, continuous play, parents, critique (2026-12-22, branch claude/dreamy-gates-0a2dxy)
 - Voices: eight Arabic clips also said the instruction for the voice model. Seven generated again, one cut. A test compares the length of each clip with its text. The next question waits for the end of the sentence. More sentences for "well done" and "try again".
 - Games: 49 in the list instead of 15 (48 playable): 19 already built but not offered, 15 new variants. All nine worlds have games. All are drafts (D6). `STORY` waits for its recorded pages.

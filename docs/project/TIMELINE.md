@@ -19,3 +19,5 @@ Planned dates come only from the user; until then `TBD`. Actual date = date the 
 | Wave B | P4 | Specialist, child, parent, results and hardening → G4 | TBD | – | Planned |
 | Wave C | P5 | Remaining engines, reports, AI support, builder, multi-center, communication module, release | TBD | – | Planned |
 | BK-126 – BK-128 | P3/P4 | Voices, more games and daily session, parent area, critique (`docs/23-critica-app.md`) | TBD | 2026-12-22 | Delivered on branch claude/dreamy-gates-0a2dxy – awaiting visual approval (final test) |
+| BK-030, BK-124, BK-125, BK-129 – BK-133, BK-135, BK-136 | P3–P5 | Open points of the critique, communication module | TBD | 2026-12-22 | Delivered in one PR – awaiting visual approval (final test) |
+| BK-138 – BK-142 | P5 | New topics: animals, birds, transport, relations, home | TBD | – | Next (user, 2026-12-22) |

@@ -1,5 +1,5 @@
 -- BK-136 · "How it went": the parent's ready answers after a home activity (decision D82,
--- 2026-12-22; docs/08 FR-PA-12; docs/11 §7, §12.3).
+-- 2026-12-22; docs/08 FR-PA-17; docs/11 §7, §12.3).
 --
 --   * Fixed answers only, no free text (data minimisation). Optional. Never a measurement:
 --     nothing here feeds skill_summaries, goal criteria or suggestions.

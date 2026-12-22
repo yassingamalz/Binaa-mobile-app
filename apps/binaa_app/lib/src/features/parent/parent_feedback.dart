@@ -1,4 +1,4 @@
-/// "How did it go?" after a home activity (BK-136, decision D82, FR-PA-12):
+/// "How did it go?" after a home activity (BK-136, decision D82, FR-PA-17):
 /// ready answers, optional, without free text. The child's specialist sees
 /// them in W07 beside the home activity. They can be changed or taken back
 /// on the same day. The parent's words, never a measurement.
