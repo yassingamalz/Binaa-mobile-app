@@ -1,0 +1,143 @@
+# BK-081 – release builds by hand (Actions → Release build → Run workflow):
+# the Android app and the web dashboard, kept as artifacts of the run.
+# Nothing is published or deployed. See docs/release.md.
+#
+# Optional repository settings (all may be missing):
+# - secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+#   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD: the release key. Without them
+#   the APK is signed with a throw-away debug key (tests only), and a prod
+#   app bundle or a "for families" build fails.
+# - variables BINAA_BACKEND_URL_<FLAVOR>, BINAA_BACKEND_ANON_KEY_<FLAVOR>,
+#   BINAA_DASHBOARD_URL_<FLAVOR>: the Supabase project (public values, never
+#   the service-role key). Without them the app starts in the demo mode.
+name: Release build
+on:
+  workflow_dispatch:
+    inputs:
+      flavor:
+        description: "Flavor"
+        type: choice
+        options: [staging, prod, dev]
+        default: staging
+      android:
+        description: "Android file: apk (install directly) or appbundle (Google Play)"
+        type: choice
+        options: [apk, appbundle]
+        default: apk
+      hand_out:
+        description: "Will be handed out or uploaded to a store: fail when the release key is missing"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: release-build-${{ github.ref }}-${{ inputs.flavor }}
+  cancel-in-progress: true
+env:
+  FLAVOR: ${{ inputs.flavor }}
+  BACKEND_URL: ${{ vars[format('BINAA_BACKEND_URL_{0}', inputs.flavor)] }}
+  BACKEND_ANON_KEY: ${{ vars[format('BINAA_BACKEND_ANON_KEY_{0}', inputs.flavor)] }}
+  DASHBOARD_URL: ${{ vars[format('BINAA_DASHBOARD_URL_{0}', inputs.flavor)] }}
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Same version as ci.yml.
+          flutter-version: 3.50.2
+          cache: true
+
+      - name: Packages
+        run: flutter pub get
+
+      - name: Release key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "No release key in the repository secrets."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "BINAA_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build
+        working-directory: apps/binaa_app
+        env:
+          ANDROID_FILE: ${{ inputs.android }}
+          BINAA_STORE_BUILD: ${{ inputs.hand_out }}
+          BINAA_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          BINAA_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          BINAA_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          args=(--release --flavor "$FLAVOR" "--dart-define-from-file=config/$FLAVOR.json")
+          if [ -n "$BACKEND_URL" ]; then
+            args+=("--dart-define=BINAA_BACKEND_URL=$BACKEND_URL"
+                   "--dart-define=BINAA_BACKEND_ANON_KEY=$BACKEND_ANON_KEY")
+          fi
+          flutter build "$ANDROID_FILE" "${args[@]}"
+
+      # Children's app (D30): the finished file asks for no more than this.
+      - name: Check ID and permissions
+        if: inputs.android == 'apk'
+        working-directory: apps/binaa_app
+        run: |
+          aapt2="$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)"
+          "$aapt2" dump badging "build/app/outputs/flutter-apk/app-$FLAVOR-release.apk" > badging.txt
+          grep -E "^package:|^minSdkVersion|^uses-permission" badging.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          if grep "^uses-permission" badging.txt \
+              | grep -vE "'android.permission.(INTERNET|ACCESS_NETWORK_STATE)'|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"; then
+            echo "Unexpected permission (see above)."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binaa-android-${{ inputs.flavor }}-${{ inputs.android }}
+          path: |
+            apps/binaa_app/build/app/outputs/flutter-apk/app-*-release.apk
+            apps/binaa_app/build/app/outputs/bundle/*Release/*.aab
+          if-no-files-found: error
+          retention-days: 14
+
+  dashboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          # Same version as ci.yml.
+          flutter-version: 3.50.2
+          cache: true
+
+      - name: Packages
+        run: flutter pub get
+
+      - name: Build
+        working-directory: apps/dashboard
+        run: |
+          args=(--release "--dart-define-from-file=config/$FLAVOR.json")
+          if [ -n "$BACKEND_URL" ]; then
+            args+=("--dart-define=BINAA_BACKEND_URL=$BACKEND_URL"
+                   "--dart-define=BINAA_BACKEND_ANON_KEY=$BACKEND_ANON_KEY"
+                   "--dart-define=BINAA_DASHBOARD_URL=$DASHBOARD_URL")
+          fi
+          flutter build web "${args[@]}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binaa-dashboard-${{ inputs.flavor }}
+          path: apps/dashboard/build/web/
+          if-no-files-found: error
+          retention-days: 14
