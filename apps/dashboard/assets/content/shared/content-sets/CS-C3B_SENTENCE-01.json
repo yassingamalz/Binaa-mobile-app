@@ -1,6 +1,6 @@
 {
   "contentSetId": "CS-C3B_SENTENCE-01",
-  "version": 2,
+  "version": 3,
   "items": [
     {
       "itemId": "sentence_girl",
@@ -33,6 +33,50 @@
       "label": "sentence_bread",
       "tags": {
         "name": "bread"
+      }
+    },
+    {
+      "itemId": "sentence_boy",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/emotions/boy_happy.webp"
+      },
+      "label": "sentence_boy",
+      "tags": {
+        "name": "boy"
+      }
+    },
+    {
+      "itemId": "sentence_hat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/hat.webp"
+      },
+      "label": "sentence_hat",
+      "tags": {
+        "name": "hat"
+      }
+    },
+    {
+      "itemId": "sentence_jacket",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/jacket.webp"
+      },
+      "label": "sentence_jacket",
+      "tags": {
+        "name": "jacket"
+      }
+    },
+    {
+      "itemId": "sentence_apple",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/apple_red.webp"
+      },
+      "label": "sentence_apple",
+      "tags": {
+        "name": "apple"
       }
     }
   ]

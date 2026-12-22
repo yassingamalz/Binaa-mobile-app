@@ -249,6 +249,8 @@ String activityCardTitle(
 ///   activity's `basis`, shape or colour);
 /// - match identical and memory cards: a pair of the same item;
 /// - category sort: one item of each bin;
+/// - games that name their items (steps of a routine, things asked for,
+///   pictures to colour, builds, cards of a sentence): the first of them;
 /// - other engines: the first items of the set.
 ///
 /// The choice is fixed per activity (the same picture every time).
@@ -275,6 +277,14 @@ List<ContentItem> activityPreviewItems(LoadedActivity activity) {
     }
     return null;
   }
+
+  // Games whose config names their items: the first of those, in the order
+  // of the game (BK-131).
+  final named = [
+    for (final id in _namedItems(params))
+      ?activity.content.items.where((i) => i.itemId == id).firstOrNull,
+  ];
+  if (named.length > 1) return named.take(3).toList();
 
   switch (activity.config.engineId.value) {
     case 'ENG.ODD_ONE_OUT':
@@ -308,6 +318,22 @@ List<ContentItem> activityPreviewItems(LoadedActivity activity) {
       return _distinct(items, first, 3);
   }
 }
+
+/// Item ids a game lists in its `engineParams`.
+List<String> _namedItems(Map<String, Object?> params) => [
+  for (final (key, field) in const [
+    ('steps', null),
+    ('pictures', null),
+    ('commands', 'target'),
+    ('builds', 'item'),
+    ('sentence', 'item'),
+  ])
+    if (params[key] case final List<Object?> list)
+      for (final e in list)
+        if ((field == null ? e : (e is Map ? e[field] : null))
+            case final String id)
+          id,
+];
 
 /// [count] items starting at [first], in set order.
 List<ContentItem> _distinct(

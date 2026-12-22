@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-BUBBLES-0003",
+  "version": 1,
+  "engineId": "ENG.BUBBLES",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "ATT",
+  "targetSkills": {
+    "primary": "ATT.SEL",
+    "secondary": [
+      "ATT.VSR",
+      "LNG.VOC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_bubbles_this_fruit.mp3",
+      "audioGirl": "ar/audio/instr/instr_bubbles_this_fruit_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_bubbles_this_fruit.mp3"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "fruit_apple": {
+        "audio": "ar/audio/words/fruit_apple.mp3"
+      },
+      "fruit_banana": {
+        "audio": "ar/audio/words/fruit_banana.mp3"
+      },
+      "fruit_grapes": {
+        "audio": "ar/audio/words/fruit_grapes.mp3"
+      }
+    },
+    "en": {
+      "fruit_apple": {
+        "audio": "en/audio/words/fruit_apple.mp3"
+      },
+      "fruit_banana": {
+        "audio": "en/audio/words/fruit_banana.mp3"
+      },
+      "fruit_grapes": {
+        "audio": "en/audio/words/fruit_grapes.mp3"
+      }
+    }
+  },
+  "questionCount": 3,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "askTag": "name",
+    "asks": [
+      "apple",
+      "banana",
+      "grapes"
+    ],
+    "askLabels": {
+      "apple": "fruit_apple",
+      "banana": "fruit_banana",
+      "grapes": "fruit_grapes"
+    },
+    "targetCount": 3,
+    "otherCount": 4,
+    "pace": 1
+  },
+  "contentRef": {
+    "contentSetId": "CS-OBJECTS-01",
+    "selection": "random",
+    "itemTags": {
+      "group": "fruit"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Another fruit is asked in every sky. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. The instruction voice is not recorded yet."
+  }
+}

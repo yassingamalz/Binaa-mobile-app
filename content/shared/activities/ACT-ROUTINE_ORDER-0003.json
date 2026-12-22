@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-ROUTINE_ORDER-0003",
+  "version": 1,
+  "engineId": "ENG.ROUTINE_ORDER",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "DLS",
+  "targetSkills": {
+    "primary": "DLS.RTN",
+    "secondary": [
+      "DLS.HYG",
+      "COG.SEQ"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_routine_hands.mp3",
+      "audioGirl": "ar/audio/instr/instr_routine_hands_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_routine_hands.mp3"
+    }
+  },
+  "questionCount": 2,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "steps": [
+      "wash_soap",
+      "wash_rub",
+      "wash_rinse",
+      "wash_dry"
+    ],
+    "prefilledSteps": 0,
+    "layout": "row",
+    "tapToPlace": true
+  },
+  "contentRef": {
+    "contentSetId": "CS-WASHING-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Four drawn steps: soap, rub, rinse, dry. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. The instruction voice is not recorded yet."
+  }
+}
