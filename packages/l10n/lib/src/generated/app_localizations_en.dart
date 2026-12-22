@@ -1510,6 +1510,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSoundHint => 'Spoken guidance';
 
   @override
+  String get settingsGameSounds => 'Game sounds';
+
+  @override
+  String get settingsGameSoundsHint =>
+      'Short, soft tones. In low stimulation they stay off unless you turn them on here';
+
+  @override
   String get settingsAnimation => 'Animation';
 
   @override
@@ -3054,6 +3061,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get childRewardYours => 'It\'s yours!';
 
   @override
+  String get childRewardsAllYours => 'All the stickers are yours!';
+
+  @override
+  String get childRewardsPrevious => 'Earlier stickers';
+
+  @override
+  String get childRewardsNext => 'More stickers';
+
+  @override
+  String get stickersTitle => 'My garden';
+
+  @override
+  String get stickersOpen => 'Open my garden';
+
+  @override
+  String get stickersBack => 'Back to my rewards';
+
+  @override
+  String stickersHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Pick a sticker and put it in the garden',
+      'other': 'Pick a sticker and put it in the garden',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get stickersSoon => 'Your first sticker is coming soon!';
+
+  @override
+  String get stickersGarden => 'The garden';
+
+  @override
+  String get stickersTray => 'Stickers not placed yet';
+
+  @override
+  String stickerName(String sticker) {
+    String _temp0 = intl.Intl.selectLogic(sticker, {
+      'headphones': 'Headphones',
+      'books': 'Books',
+      'puzzle': 'Puzzle',
+      'trophy': 'Trophy',
+      'rocket': 'Rocket',
+      'kite': 'Kite',
+      'cat': 'Cat',
+      'car': 'Car',
+      'butterfly': 'Butterfly',
+      'apple': 'Apple',
+      'boat': 'Boat',
+      'rabbit': 'Rabbit',
+      'train': 'Train',
+      'fish': 'Fish',
+      'strawberry': 'Strawberry',
+      'airplane': 'Airplane',
+      'elephant': 'Elephant',
+      'hat': 'Hat',
+      'bird': 'Bird',
+      'bus': 'Bus',
+      'turtle': 'Turtle',
+      'banana': 'Banana',
+      'bicycle': 'Bicycle',
+      'lion': 'Lion',
+      'other': 'Sticker',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String get childAvatarTitle => 'My picture';
 
   @override
@@ -3984,6 +4059,15 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.selectLogic(gender, {
       'female': 'A new sticker for you!',
       'other': 'A new sticker for you!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playAllStickers(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'All the stickers are yours!',
+      'other': 'All the stickers are yours!',
     });
     return '$_temp0';
   }

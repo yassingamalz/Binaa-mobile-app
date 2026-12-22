@@ -9,6 +9,8 @@ import '../../data/local_results.dart';
 import '../../data/sync.dart';
 import '../child/child_comfort.dart';
 import '../child/child_data.dart';
+import '../child/game_sound_setting.dart';
+import '../child/sticker_board.dart';
 import '../parent/parent_providers.dart';
 import '../parent/parent_repository.dart';
 
@@ -52,7 +54,7 @@ abstract interface class DeviceChildData {
 /// pending uploads first, then empties the local cache of the same
 /// database: cached child plans, comfort and avatar edits, progress and
 /// stars of every child (`plan:`, `comfort_pending:`, `avatar_pending:`,
-/// `progress:` keys; FR-ID-10, NFR-OFF-10) and the last parent overviews
+/// `progress:`, `game_sounds:`, `stickers:` keys; FR-ID-10, NFR-OFF-10) and the last parent overviews
 /// ([ParentCacheStore]). Answers of the server still on their way are not
 /// stored after the purge.
 ///
@@ -124,13 +126,19 @@ final deviceChildDataProvider = Provider<DeviceChildData>(
 );
 
 /// Forgets the child data the app still holds in memory after sign-out:
-/// plan with avatar, progress, comfort settings and the child chosen in the
+/// plan with avatar, progress, stickers, comfort settings and the child chosen in the
 /// parent area. Outside `SessionController.signOut`, because some of these
 /// providers watch the session (circular dependency in Riverpod).
 void forgetChildDataInMemory(ProviderContainer container) {
   container
     ..invalidate(childPlanProvider)
+    // The stores keep a copy in memory: they go first.
+    ..invalidate(childProgressStoreProvider)
+    ..invalidate(gameSoundStoreProvider)
+    ..invalidate(stickerBoardStoreProvider)
     ..invalidate(childProgressProvider)
+    ..invalidate(childGameSoundsProvider)
+    ..invalidate(stickerBoardProvider)
     ..invalidate(childComfortSettingsProvider)
     ..invalidate(selectedParentChildRefProvider);
 }

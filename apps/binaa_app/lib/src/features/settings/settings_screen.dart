@@ -13,6 +13,7 @@ import '../auth/auth_models.dart';
 import '../auth/session.dart';
 import '../auth/sign_in_screen.dart';
 import '../common/adult_text_scale.dart';
+import '../child/game_sound_setting.dart';
 import '../common/adult_widgets.dart';
 import '../specialist/specialist_screen.dart';
 import 'device_data.dart';
@@ -53,6 +54,8 @@ class SettingsScreen extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final comfort = ref.watch(comfortSettingsProvider);
     final prefs = ref.watch(appPreferencesProvider);
+    final gameSounds = ref.watch(appGameSoundsProvider);
+    final calm = comfort.lowStimulation;
     final account = ref.watch(sessionProvider.select((s) => s.account));
 
     Widget heading(String label) => Padding(
@@ -74,7 +77,7 @@ class SettingsScreen extends ConsumerWidget {
       String title,
       String hint,
       bool value,
-      ValueChanged<bool> onChanged,
+      ValueChanged<bool>? onChanged,
     ) => SwitchListTile(
       key: Key(key),
       contentPadding: EdgeInsets.zero,
@@ -133,6 +136,20 @@ class SettingsScreen extends ConsumerWidget {
                 (v) => ref
                     .read(appPreferencesProvider.notifier)
                     .update(prefs.copyWith(soundOn: v)),
+              ),
+              // BK-132: needs the sound switch above.
+              toggle(
+                'settingsGameSounds',
+                l10n.settingsGameSounds,
+                l10n.settingsGameSoundsHint,
+                prefs.soundOn && gameSounds.isOn(lowStimulation: calm),
+                prefs.soundOn
+                    ? (v) => ref
+                          .read(appGameSoundsProvider.notifier)
+                          .update(
+                            gameSounds.withSwitch(on: v, lowStimulation: calm),
+                          )
+                    : null,
               ),
               toggle(
                 'settingsAnimation',

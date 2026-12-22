@@ -2688,6 +2688,18 @@ abstract class AppLocalizations {
   /// **'التعليمات المسموعة'**
   String get settingsSoundHint;
 
+  /// BK-132 A06 and P05: switch of the soft sounds of the games.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصوات اللعب'**
+  String get settingsGameSounds;
+
+  /// BK-132: hint under the game sounds switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'نغمات قصيرة وهادئة. في وضع الهدوء تبقى متوقفة إلا إذا شُغّلت هنا'**
+  String get settingsGameSoundsHint;
+
   /// BK-044 A06: switch of animations.
   ///
   /// In ar, this message translates to:
@@ -5177,6 +5189,72 @@ abstract class AppLocalizations {
   /// **'أصبحت لك!'**
   String get childRewardYours;
 
+  /// BK-133 C08: title when every sticker is open.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الملصقات لك!'**
+  String get childRewardsAllYours;
+
+  /// BK-133 C08: button to the page of stickers before.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملصقات السابقة'**
+  String get childRewardsPrevious;
+
+  /// BK-133 C08 and the garden: button to the next page of stickers.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصقات أخرى'**
+  String get childRewardsNext;
+
+  /// BK-133: the place where the child arranges the stickers (title and button).
+  ///
+  /// In ar, this message translates to:
+  /// **'حديقتي'**
+  String get stickersTitle;
+
+  /// BK-133: screen-reader label of the button to the sticker garden.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح حديقتي'**
+  String get stickersOpen;
+
+  /// BK-133: screen-reader label of the back button of the garden.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى مكافأتي'**
+  String get stickersBack;
+
+  /// BK-133: shown in the garden while it is empty. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري ملصقًا وضعيه في الحديقة} other{اختر ملصقًا وضعه في الحديقة}}'**
+  String stickersHint(String gender);
+
+  /// BK-133: shown in the garden while the child has no sticker yet.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصقك الأول قريب!'**
+  String get stickersSoon;
+
+  /// BK-133: screen-reader label of the garden scene; a tap puts the picked sticker there.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحديقة'**
+  String get stickersGarden;
+
+  /// BK-133: screen-reader label of the tray beside the garden.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصقات لم توضع بعد'**
+  String get stickersTray;
+
+  /// BK-133: name of a sticker for screen readers.
+  ///
+  /// In ar, this message translates to:
+  /// **'{sticker, select, headphones{سماعة} books{كتب} puzzle{أحجية} trophy{كأس} rocket{صاروخ} kite{طائرة ورقية} cat{قطة} car{سيارة} butterfly{فراشة} apple{تفاحة} boat{قارب} rabbit{أرنب} train{قطار} fish{سمكة} strawberry{فراولة} airplane{طائرة} elephant{فيل} hat{قبعة} bird{عصفور} bus{حافلة} turtle{سلحفاة} banana{موزة} bicycle{دراجة} lion{أسد} other{ملصق}}'**
+  String stickerName(String sticker);
+
   /// C08: section where the child picks the avatar and its frame.
   ///
   /// In ar, this message translates to:
@@ -6694,6 +6772,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{gender, select, female{ملصق جديد لكِ!} other{ملصق جديد لك!}}'**
   String playNewSticker(String gender);
+
+  /// BK-133 C06: end screen when the child already has every sticker. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{كل الملصقات لكِ!} other{كل الملصقات لك!}}'**
+  String playAllStickers(String gender);
 
   /// BK-128 P01: title of the card with the home activities still open today.
   ///

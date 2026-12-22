@@ -1962,6 +1962,14 @@
   "@settingsSoundHint": {
     "description": "BK-044 A06: hint under the sound switch."
   },
+  "settingsGameSounds": "أصوات اللعب",
+  "@settingsGameSounds": {
+    "description": "BK-132 A06 and P05: switch of the soft sounds of the games."
+  },
+  "settingsGameSoundsHint": "نغمات قصيرة وهادئة. في وضع الهدوء تبقى متوقفة إلا إذا شُغّلت هنا",
+  "@settingsGameSoundsHint": {
+    "description": "BK-132: hint under the game sounds switch."
+  },
   "settingsAnimation": "الحركة",
   "@settingsAnimation": {
     "description": "BK-044 A06: switch of animations."
@@ -4014,6 +4022,60 @@
   "@childRewardYours": {
     "description": "C08: label of an unlocked reward."
   },
+  "childRewardsAllYours": "كل الملصقات لك!",
+  "@childRewardsAllYours": {
+    "description": "BK-133 C08: title when every sticker is open."
+  },
+  "childRewardsPrevious": "الملصقات السابقة",
+  "@childRewardsPrevious": {
+    "description": "BK-133 C08: button to the page of stickers before."
+  },
+  "childRewardsNext": "ملصقات أخرى",
+  "@childRewardsNext": {
+    "description": "BK-133 C08 and the garden: button to the next page of stickers."
+  },
+  "stickersTitle": "حديقتي",
+  "@stickersTitle": {
+    "description": "BK-133: the place where the child arranges the stickers (title and button)."
+  },
+  "stickersOpen": "افتح حديقتي",
+  "@stickersOpen": {
+    "description": "BK-133: screen-reader label of the button to the sticker garden."
+  },
+  "stickersBack": "العودة إلى مكافأتي",
+  "@stickersBack": {
+    "description": "BK-133: screen-reader label of the back button of the garden."
+  },
+  "stickersHint": "{gender, select, female{اختاري ملصقًا وضعيه في الحديقة} other{اختر ملصقًا وضعه في الحديقة}}",
+  "@stickersHint": {
+    "description": "BK-133: shown in the garden while it is empty. gender: female or other.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "stickersSoon": "ملصقك الأول قريب!",
+  "@stickersSoon": {
+    "description": "BK-133: shown in the garden while the child has no sticker yet."
+  },
+  "stickersGarden": "الحديقة",
+  "@stickersGarden": {
+    "description": "BK-133: screen-reader label of the garden scene; a tap puts the picked sticker there."
+  },
+  "stickersTray": "ملصقات لم توضع بعد",
+  "@stickersTray": {
+    "description": "BK-133: screen-reader label of the tray beside the garden."
+  },
+  "stickerName": "{sticker, select, headphones{سماعة} books{كتب} puzzle{أحجية} trophy{كأس} rocket{صاروخ} kite{طائرة ورقية} cat{قطة} car{سيارة} butterfly{فراشة} apple{تفاحة} boat{قارب} rabbit{أرنب} train{قطار} fish{سمكة} strawberry{فراولة} airplane{طائرة} elephant{فيل} hat{قبعة} bird{عصفور} bus{حافلة} turtle{سلحفاة} banana{موزة} bicycle{دراجة} lion{أسد} other{ملصق}}",
+  "@stickerName": {
+    "description": "BK-133: name of a sticker for screen readers.",
+    "placeholders": {
+      "sticker": {
+        "type": "String"
+      }
+    }
+  },
   "childAvatarTitle": "صورتي",
   "@childAvatarTitle": {
     "description": "C08: section where the child picks the avatar and its frame."
@@ -5266,6 +5328,15 @@
   "playNewSticker": "{gender, select, female{ملصق جديد لكِ!} other{ملصق جديد لك!}}",
   "@playNewSticker": {
     "description": "BK-127 C06: this game opened a reward (D24: a milestone, no price). gender: female or other.",
+    "placeholders": {
+      "gender": {
+        "type": "String"
+      }
+    }
+  },
+  "playAllStickers": "{gender, select, female{كل الملصقات لكِ!} other{كل الملصقات لك!}}",
+  "@playAllStickers": {
+    "description": "BK-133 C06: end screen when the child already has every sticker. gender: female or other.",
     "placeholders": {
       "gender": {
         "type": "String"
