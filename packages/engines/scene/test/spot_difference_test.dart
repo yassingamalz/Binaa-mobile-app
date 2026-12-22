@@ -217,8 +217,8 @@ void main() {
       expect(taps, [next, next]);
     });
 
-    testWidgets('hints: 2 frames a quarter in both, 3 and 4 mark the changed '
-        'picture only', (tester) async {
+    testWidgets('hints: 2 frames a quarter in both, 3 and 4 mark the place '
+        'in both pictures', (tester) async {
       final trial = preset.planTrials(activity(_id), shapes, Random(3)).first;
       Future<void> pumpWith(RunnerPhase phase, int hint) => pumpArea(
         tester,
@@ -237,9 +237,9 @@ void main() {
       await pumpWith(RunnerPhase.play, 2);
       expect(find.byKey(const Key('sceneSpotlight')), findsNWidgets(2));
       await pumpWith(RunnerPhase.play, 3);
-      expect(find.byKey(const Key('sceneMark_ring')), findsOneWidget);
+      expect(find.byKey(const Key('sceneMark_ring')), findsNWidgets(2));
       await pumpWith(RunnerPhase.modelling, 4);
-      expect(find.byKey(const Key('sceneMark_modelled')), findsOneWidget);
+      expect(find.byKey(const Key('sceneMark_modelled')), findsNWidgets(2));
     });
   });
 }

@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:binaa_engine_choice/binaa_engine_choice.dart';
 import 'package:binaa_game_engine/binaa_game_engine.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -75,6 +76,37 @@ void main() {
           expect(hole.itemId, isNot(last));
           last = hole.itemId;
         }
+      }
+    });
+
+    test('wrong pieces look alike: the same category first (U03)', () {
+      final size = <String?, int>{};
+      for (final i in objects.items) {
+        if (!i.matches(config.contentRef.itemTags)) continue;
+        size.update(i.tags['category'], (n) => n + 1, ifAbsent: () => 1);
+      }
+      for (var seed = 0; seed < 30; seed++) {
+        for (final t in preset.planTrials(config, objects, Random(seed))) {
+          final category = objects.item(t.itemId).tags['category'];
+          final same = t.distractors
+              .map((o) => objects.item((o.face as PartFace).itemId))
+              .where((i) => i.tags['category'] == category);
+          expect(same.length, min(2, size[category]! - 1), reason: t.itemId);
+        }
+      }
+    });
+
+    test('no picture with an empty quarter (nothing to look at, U03)', () {
+      for (final id in [
+        'fruit_banana',
+        'household_spoon',
+        'household_toothbrush',
+      ]) {
+        expect(
+          objects.item(id).matches(config.contentRef.itemTags),
+          isFalse,
+          reason: id,
+        );
       }
     });
 
@@ -261,7 +293,115 @@ void main() {
       );
     });
 
-    testWidgets('Arabic: question follows the child, responses are text', (
+    test(
+      'a picture for every response or none, from the content set (U08)',
+      () {
+        Map<String, Object?> scenario(List<String?> pictures) => {
+          'picture': config.engineParams['scenarios'] is List
+              ? ((config.engineParams['scenarios']! as List).first
+                    as Map)['picture']
+              : null,
+          'prompt': 'social_sad_prompt',
+          'options': [
+            for (var i = 0; i < pictures.length; i++)
+              {
+                'text': 'social_sad_ask',
+                'fitting': i == 0,
+                'picture': ?pictures[i],
+              },
+          ],
+        };
+        void check(List<String?> pictures) => preset.validate(
+          withParams(id, {
+            'scenarios': [scenario(pictures)],
+          }),
+          faces,
+        );
+        check(['answer_sad_ask', 'answer_sad_laugh']);
+        check([null, null]);
+        expect(
+          () => check(['answer_sad_ask', null]),
+          throwsAt('engineParams.scenarios[0].options'),
+        );
+        expect(
+          () => check(['answer_sad_ask', 'nothing']),
+          throwsAt('engineParams.scenarios[0].options[1].picture'),
+        );
+      },
+    );
+
+    // Play areas: 360x800 phone (with the character, full width), iPhone,
+    // tablets, and a tall area.
+    for (final size in const [
+      Size(556, 141),
+      Size(730, 141),
+      Size(527, 159),
+      Size(927, 433),
+      Size(862, 471),
+      Size(700, 900),
+    ]) {
+      testWidgets('$size: the friend is the largest, answers are pictures with '
+          'words of one size (U08)', (tester) async {
+        tester.view.physicalSize = const Size(1000, 1000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        for (final locale in [ContentLocale.ar, ContentLocale.en]) {
+          final s = strings(locale, 'CS-C3A_FACES-01', id);
+          for (final t in preset.planTrials(config, faces, Random(3))) {
+            await pumpBoard(
+              tester,
+              preset,
+              t,
+              faces,
+              s,
+              size: size,
+              direction: locale == ContentLocale.ar
+                  ? TextDirection.rtl
+                  : TextDirection.ltr,
+              locale: Locale(locale.name),
+            );
+            expect(tester.takeException(), isNull);
+            final area = Rect.fromCenter(
+              center: const Offset(500, 500),
+              width: size.width,
+              height: size.height,
+            ).inflate(0.01);
+            final friend = tester.getRect(
+              find.byKey(const Key('choiceStimulus')),
+            );
+            expect(area.contains(friend.topLeft), isTrue);
+            expect(area.contains(friend.bottomRight), isTrue);
+            final question = tester.getRect(
+              find.byKey(const Key('choicePrompt')),
+            );
+            expect(area.contains(question.topLeft), isTrue);
+            expect(area.contains(question.bottomRight), isTrue);
+            final sizes = <double?>{};
+            for (final o in t.options) {
+              final card = tester.getRect(
+                find.byKey(Key('answerCard_${o.optionId}')),
+              );
+              expect(area.contains(card.topLeft), isTrue);
+              expect(area.contains(card.bottomRight), isTrue);
+              expect(card.overlaps(friend), isFalse);
+              expect(card.shortestSide, greaterThanOrEqualTo(64));
+              expect(friend.shortestSide, greaterThan(card.longestSide));
+              final words = find.byKey(Key('answerWords_${o.optionId}'));
+              sizes.add(tester.widget<Text>(words).style!.fontSize);
+              final shown = tester.renderObject<RenderParagraph>(words);
+              expect(shown.didExceedMaxLines, isFalse);
+              expect(
+                shown.getMaxIntrinsicWidth(double.infinity),
+                lessThanOrEqualTo(card.width * 0.901),
+              );
+            }
+            expect(sizes, hasLength(1));
+          }
+        }
+      });
+    }
+
+    testWidgets('Arabic: question follows the child, responses have words', (
       tester,
     ) async {
       final t = preset.planTrials(config, faces, Random(2)).first;

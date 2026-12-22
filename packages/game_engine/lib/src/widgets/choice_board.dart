@@ -90,7 +90,12 @@ class CoveredFace extends ChoiceFace {
 
 /// One answer card.
 class ChoiceCard {
-  const ChoiceCard(this.optionId, this.face, {this.labelKey});
+  const ChoiceCard(
+    this.optionId,
+    this.face, {
+    this.labelKey,
+    this.pictureItemId,
+  });
 
   final String optionId;
   final ChoiceFace face;
@@ -98,6 +103,9 @@ class ChoiceCard {
   /// Content-string key read by screen readers; the item's name when
   /// null.
   final String? labelKey;
+
+  /// Content item drawn over the words of a [TextFace] (UX U08).
+  final String? pictureItemId;
 }
 
 /// A trial drawn by [ChoiceBoard].
@@ -145,6 +153,11 @@ class ChoiceBoardTrial extends Trial {
   /// Content detail per wrong card (`errorDetail`).
   final Map<String, String> errorDetails;
   final String defaultErrorType;
+
+  /// True when the answers are pictures with words under them: the
+  /// stimulus is then the largest thing on the board.
+  bool get hasPicturedAnswers =>
+      options.isNotEmpty && options.every((o) => o.pictureItemId != null);
 
   /// Wrong cards, in card order (the hint ladder fades them in order).
   List<ChoiceCard> get distractors => [
@@ -238,6 +251,9 @@ class ChoiceBoard extends StatelessWidget {
         cardsEnabled &&
         (props.phase == RunnerPhase.play ||
             props.phase == RunnerPhase.modelling);
+    if (trial.hasPicturedAnswers && trial.stimulus.isNotEmpty) {
+      return _PicturedAnswers(props: props, open: open);
+    }
     return LayoutBuilder(
       builder: (context, constraints) {
         final area = constraints.biggest;
@@ -329,6 +345,188 @@ class ChoiceBoard extends StatelessWidget {
   }
 }
 
+/// A situation and what to do about it (UX U08): the stimulus as the
+/// largest thing at the start edge (above the rest in a tall area), then
+/// the question and one card per answer, each a picture with a few words.
+/// The words have the same size on every card.
+class _PicturedAnswers extends StatelessWidget {
+  const _PicturedAnswers({required this.props, required this.open});
+
+  final PlayAreaProps props;
+  final bool open;
+
+  /// Largest card, as a share of the stimulus.
+  static const double _cardShare = 0.86;
+
+  /// Parts of a card: the picture, and the words under it.
+  static const double _pictureShare = 0.66;
+  static const double _wordsShare = 0.22;
+  static const double _widthShare = 0.9;
+
+  String _words(ChoiceCard card) => faceLabel(props, card.face);
+
+  @override
+  Widget build(BuildContext context) {
+    final trial = props.trial as ChoiceBoardTrial;
+    final key = trial.promptKey;
+    final question = key != null && props.strings.has(key)
+        ? props.strings.text(
+            key,
+            addressee: trial.promptAddressee ?? props.addressee,
+          )
+        : null;
+    final count = trial.options.length;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final area = constraints.biggest;
+        final gap = min(max(6.0, props.targetSize * 0.12), area.height * 0.06);
+        final beside = area.width > area.height * 1.3;
+        final big = beside
+            ? min(area.height, min(area.width * 0.36, props.targetSize * 1.6))
+            : min(area.width, area.height * 0.42);
+        final width = beside ? area.width - big - gap : area.width;
+        final height = beside ? area.height : area.height - big - gap;
+        final chip = question == null
+            ? 0.0
+            : min(height * 0.22, props.targetSize * 0.42);
+        final card = [
+          big * _cardShare,
+          props.targetSize,
+          width / (count + (count - 1) * ChoiceBoard.gapShare),
+          height - (question == null ? 0 : chip + gap),
+        ].reduce(min);
+        final style = _wordStyle(context, card);
+        final stimulus = StimulusPanel(
+          key: const Key('choiceStimulus'),
+          props: props,
+          faces: trial.stimulus,
+          height: big,
+          maxWidth: beside ? big : area.width,
+        );
+        final answers = Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (question != null) ...[
+              PromptChip(
+                key: const Key('choicePrompt'),
+                text: question,
+                height: chip,
+                maxWidth: width,
+              ),
+              SizedBox(height: gap),
+            ],
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var i = 0; i < count; i++) ...[
+                  if (i > 0) SizedBox(width: card * ChoiceBoard.gapShare),
+                  _card(trial.options[i], card, style),
+                ],
+              ],
+            ),
+          ],
+        );
+        return Center(
+          child: beside
+              ? Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    stimulus,
+                    SizedBox(width: gap),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: width),
+                      child: answers,
+                    ),
+                  ],
+                )
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    stimulus,
+                    SizedBox(height: gap),
+                    answers,
+                  ],
+                ),
+        );
+      },
+    );
+  }
+
+  /// One text style for all cards: the largest at which the longest words
+  /// fit on one line.
+  TextStyle _wordStyle(BuildContext context, double card) {
+    final trial = props.trial as ChoiceBoardTrial;
+    final base = Theme.of(context).textTheme.titleLarge!.copyWith(
+      fontWeight: BinaaFonts.extraBold,
+      height: 1.2,
+      color: BinaaPlayPalette.of(BinaaTokens.of(context)).promptText,
+    );
+    final size = card * 0.16;
+    var widest = 0.0;
+    var highest = 0.0;
+    for (final o in trial.options) {
+      final painter = TextPainter(
+        text: TextSpan(
+          text: _words(o),
+          style: DefaultTextStyle.of(context).style
+              .merge(base.copyWith(fontSize: size)),
+        ),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout();
+      widest = max(widest, painter.width);
+      highest = max(highest, painter.height);
+      painter.dispose();
+    }
+    final fit = [
+      1.0,
+      if (widest > 0) card * _widthShare * 0.98 / widest,
+      if (highest > 0) card * _wordsShare / highest,
+    ].reduce(min);
+    return base.copyWith(fontSize: size * fit);
+  }
+
+  Widget _card(ChoiceCard card, double size, TextStyle style) {
+    final width = size * _widthShare;
+    final height = size * (_pictureShare + _wordsShare);
+    return AnswerCard(
+      key: Key('answerCard_${card.optionId}'),
+      size: size,
+      state: ChoiceBoard.cardState(props, card),
+      semanticLabel: faceLabel(props, card.face, labelKey: card.labelKey),
+      onTap: open ? () => props.onChoose(card.optionId) : null,
+      // Over the card's own padding: the picture needs the room.
+      child: OverflowBox(
+        minWidth: width,
+        maxWidth: width,
+        minHeight: height,
+        maxHeight: height,
+        child: Column(
+          children: [
+            ItemPicture(
+              item: props.content.item(card.pictureItemId!),
+              size: size * _pictureShare,
+              assetRoot: props.assetRoot,
+            ),
+            SizedBox(
+              height: size * _wordsShare,
+              child: Center(
+                child: Text(
+                  _words(card),
+                  key: Key('answerWords_${card.optionId}'),
+                  maxLines: 1,
+                  softWrap: false,
+                  style: style,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// Screen-reader name of [face].
 String faceLabel(PlayAreaProps props, ChoiceFace face, {String? labelKey}) {
   final s = props.strings;
@@ -416,12 +614,23 @@ class FaceView extends StatelessWidget {
           ),
         ),
       ),
-      PartFace() => ClipRect(
-        child: Align(
-          alignment: _partAlignment(f.part),
-          widthFactor: 0.5,
-          heightFactor: 0.5,
-          child: picture(f.itemId, size * 2),
+      // The picture is drawn at double size and only its quarter shows. It
+      // needs an [OverflowBox]: inside tight constraints a plain child is
+      // shrunk back and the whole picture shows (UX U03). The [FittedBox]
+      // keeps the cut right when the card gives less room than [size].
+      PartFace() => FittedBox(
+        child: SizedBox.square(
+          dimension: size,
+          child: ClipRect(
+            child: OverflowBox(
+              alignment: _partAlignment(f.part),
+              minWidth: size * 2,
+              maxWidth: size * 2,
+              minHeight: size * 2,
+              maxHeight: size * 2,
+              child: picture(f.itemId, size * 2),
+            ),
+          ),
         ),
       ),
       HoleFace() => Stack(

@@ -73,6 +73,14 @@ class Params(unittest.TestCase):
         keys = E["ENG.SOCIAL_CHOICE"].derived_text_keys({"scenarios": [scenario]})
         self.assertEqual([k for _, k in keys], ["p", "a", "b"])
         self.assertEqual(E["ENG.SOCIAL_CHOICE"].item_refs({"scenarios": [scenario]}), [("engineParams.scenarios[0].picture", "cat")])
+        pictured = {**scenario, "options": [{"text": "a", "fitting": True, "picture": "dog"}, {"text": "b", "picture": "fish"}]}
+        E["ENG.SOCIAL_CHOICE"].check({"scenarios": [pictured]}, objects(), {})
+        self.assertEqual(
+            [p for p, _ in E["ENG.SOCIAL_CHOICE"].item_refs({"scenarios": [pictured]})],
+            ["engineParams.scenarios[0].picture", "engineParams.scenarios[0].options[0].picture", "engineParams.scenarios[0].options[1].picture"],
+        )
+        half = {**scenario, "options": [{"text": "a", "fitting": True, "picture": "dog"}, {"text": "b"}]}
+        self.err("ENG.SOCIAL_CHOICE", {"scenarios": [half]}, "engineParams.scenarios[0].options")
 
     def test_object_function(self):
         ok = {"optionsCount": 3, "functions": ["drink", "eat", "sleep"]}

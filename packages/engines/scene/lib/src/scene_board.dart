@@ -5,9 +5,11 @@ import 'package:binaa_game_engine/binaa_game_engine.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Width / height of every scene panel. Scenes are composed in code from
-/// content items, so no new pictures are needed (catalog §2.3 `scenes[]`
-/// later replaces this with drawn scenes and hotspot regions).
+/// Width / height of the grid the plan spreads a scene on ([scatterPlaces]).
+/// The panel itself takes the space it is given: [fitScene] lays the items
+/// out again for it. Scenes are composed in code from content items, so no
+/// new pictures are needed (catalog §2.3 `scenes[]` later replaces this
+/// with drawn scenes and hotspot regions).
 const double sceneAspect = 1.6;
 
 /// One item placed in a scene, in picture coordinates: [x], [y] are the
@@ -74,6 +76,117 @@ List<({double x, double y, double size})> scatterPlaces(
   return out;
 }
 
+/// A scene laid out for one panel.
+class SceneFit {
+  const SceneFit({
+    required this.places,
+    required this.touch,
+    required this.rows,
+  });
+
+  /// The items shown, with their places in this panel.
+  final List<ScenePlacement> places;
+
+  /// Side of every (square) touch area, in dp. Touch areas never overlap.
+  final double touch;
+
+  /// Rows of items (one on very low panels).
+  final int rows;
+
+  /// Share of its touch area a picture fills: the rest is the gap to the
+  /// next picture.
+  static const double pictureShare = 0.84;
+
+  ScenePlacement placement(String id) =>
+      places.firstWhere((p) => p.placementId == id);
+}
+
+/// Lays [placements] out in [panel] (dp): every item gets its own cell of a
+/// grid as large as the panel allows, so touch areas never overlap. When
+/// they would be smaller than [comfortable], items outside [keep] are left
+/// out (phones show fewer things), but at least two of them stay. The
+/// order and the small shifts come from the planned places, so the same
+/// scene always looks the same.
+SceneFit fitScene(
+  List<ScenePlacement> placements, {
+  required Size panel,
+  required Set<String> keep,
+  double comfortable = 80,
+}) {
+  ({int rows, double side}) grid(int n) {
+    var best = (rows: n, side: 0.0);
+    for (var cols = 1; cols <= n; cols++) {
+      final rows = (n / cols).ceil();
+      final side = min(panel.width / cols, panel.height / rows);
+      if (side > best.side) best = (rows: rows, side: side);
+    }
+    return best;
+  }
+
+  var n = placements.length;
+  final least = min(n, keep.length + 2);
+  while (n > least && grid(n).side < comfortable) {
+    n--;
+  }
+  final (:rows, side: touch) = grid(n);
+  final others = placements.where((p) => !keep.contains(p.placementId));
+  final shown = [
+    ...placements.where((p) => keep.contains(p.placementId)),
+    ...others.take(n - (placements.length - others.length)),
+  ]..sort((a, b) => a.y != b.y ? a.y.compareTo(b.y) : a.x.compareTo(b.x));
+  // A small shift inside the cell, from the planned place.
+  double shift(double planned, double room) =>
+      ((planned * 97) % 1 - 0.5) * room * 0.8;
+  final places = <ScenePlacement>[];
+  final cellHeight = panel.height / rows;
+  var next = 0;
+  for (var r = 0; r < rows; r++) {
+    final count = n ~/ rows + (r < n % rows ? 1 : 0);
+    final row = shown.skip(next).take(count).toList()
+      ..sort((a, b) => a.x.compareTo(b.x));
+    next += count;
+    final cellWidth = panel.width / count;
+    for (var c = 0; c < count; c++) {
+      final p = row[c];
+      places.add(
+        ScenePlacement(
+          placementId: p.placementId,
+          itemId: p.itemId,
+          x:
+              ((c + 0.5) * cellWidth + shift(p.x, cellWidth - touch)) /
+              panel.width,
+          y:
+              ((r + 0.5) * cellHeight + shift(p.y, cellHeight - touch)) /
+              panel.height,
+          size: touch * SceneFit.pictureShare / panel.height,
+        ),
+      );
+    }
+  }
+  return SceneFit(places: List.unmodifiable(places), touch: touch, rows: rows);
+}
+
+/// The place a touch at [at] (dp in the panel) means: the nearest one, or
+/// null when the touch is farther than one touch area from all of them.
+ScenePlacement? nearestPlace(SceneFit fit, Size panel, Offset at) {
+  ScenePlacement? best;
+  var distance = double.infinity;
+  for (final p in fit.places) {
+    final d = (Offset(p.x * panel.width, p.y * panel.height) - at).distance;
+    if (d < distance) {
+      distance = d;
+      best = p;
+    }
+  }
+  return distance <= fit.touch ? best : null;
+}
+
+/// True when the play area is so low (a phone in landscape) that anything
+/// above the scene would take its height: it goes beside the scene.
+bool sceneIsLow(Size area) =>
+    area.height < 4 * BinaaSizes.childTouchTarget &&
+    area.width > area.height * 2;
+
 /// How a placement looks.
 enum SceneMark {
   /// Nothing special.
@@ -93,14 +206,15 @@ enum SceneMark {
   modelled,
 }
 
-/// A calm panel with the placed items. Each item is a button (≥ 48 dp hit
-/// area) reachable by the switch highlight (BK-094) in reading order.
+/// A calm panel with the items of [fit]. The panel takes the touches: each
+/// goes to the nearest item ([nearestPlace]). Every item is a button for
+/// screen readers and for the switch highlight (BK-094), in reading order.
 class ScenePanel extends StatelessWidget {
   const ScenePanel({
     super.key,
     required this.props,
-    required this.placements,
-    required this.width,
+    required this.fit,
+    required this.size,
     this.markOf,
     this.onTap,
     this.showItem,
@@ -109,10 +223,10 @@ class ScenePanel extends StatelessWidget {
   });
 
   final PlayAreaProps props;
-  final List<ScenePlacement> placements;
 
-  /// Width of the panel; the height follows [sceneAspect].
-  final double width;
+  /// The items, laid out for [size].
+  final SceneFit fit;
+  final Size size;
 
   /// Mark of each placement (normal when null).
   final SceneMark Function(ScenePlacement p)? markOf;
@@ -134,8 +248,12 @@ class ScenePanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = BinaaTokens.of(context);
     final palette = BinaaPlayPalette.of(tokens);
-    final height = width / sceneAspect;
+    final Size(:width, :height) = size;
+    final corner = BorderRadius.circular(min(28, height * 0.12));
     final quadrant = spotlightQuadrant;
+    // One row of items: the hint frames half of the panel, never half of
+    // an item.
+    final oneRow = fit.rows == 1;
     return Semantics(
       label: semanticLabel ?? AppLocalizations.of(context).playScenePicture,
       container: true,
@@ -144,45 +262,57 @@ class ScenePanel extends StatelessWidget {
         height: height,
         decoration: BoxDecoration(
           color: tokens.surfaceTint,
-          borderRadius: BorderRadius.circular(height * 0.06),
+          borderRadius: corner,
+        ),
+        // Painted over the panel: the frame takes no room, so places and
+        // touches are measured from the panel's own corner.
+        foregroundDecoration: BoxDecoration(
+          borderRadius: corner,
           border: Border.all(
             color: palette.outline ?? palette.cardBorder,
             width: palette.outline == null ? 1.5 : 2,
           ),
         ),
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            if (quadrant != null)
-              Positioned(
-                key: const Key('sceneSpotlight'),
-                left: quadrant.isEven ? 0 : width / 2,
-                top: quadrant < 2 ? 0 : height / 2,
-                width: width / 2,
-                height: height / 2,
-                child: IgnorePointer(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: palette.hintGlow.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(height * 0.06),
-                      border: Border.all(
-                        color: palette.hintGlow,
-                        width: max(2, height * 0.012),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          excludeFromSemantics: true,
+          onTapUp: (details) {
+            final p = nearestPlace(fit, size, details.localPosition);
+            if (p != null) onTap?.call(p)?.call();
+          },
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              if (quadrant != null)
+                Positioned(
+                  key: const Key('sceneSpotlight'),
+                  left: quadrant.isEven ? 0 : width / 2,
+                  top: quadrant < 2 || oneRow ? 0 : height / 2,
+                  width: width / 2,
+                  height: oneRow ? height : height / 2,
+                  child: IgnorePointer(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: palette.hintGlow.withValues(alpha: 0.12),
+                        borderRadius: corner,
+                        border: Border.all(
+                          color: palette.hintGlow,
+                          width: max(2, height * 0.012),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            for (final p in placements) _placed(context, p, height),
-          ],
+              for (final p in fit.places) _placed(context, p),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _placed(BuildContext context, ScenePlacement p, double height) {
-    final pic = p.size * height;
-    final hit = max(48.0, pic);
+  Widget _placed(BuildContext context, ScenePlacement p) {
+    final hit = fit.touch;
     final tap = onTap?.call(p);
     final mark = markOf?.call(p) ?? SceneMark.normal;
     final visible = showItem?.call(p) ?? true;
@@ -192,8 +322,8 @@ class ScenePanel extends StatelessWidget {
         : item.itemId;
     return Positioned(
       // Picture coordinates: left/top, never mirrored (catalog §2.8).
-      left: (p.x * width - hit / 2).clamp(0, max(0.0, width - hit)),
-      top: (p.y * height - hit / 2).clamp(0, max(0.0, height - hit)),
+      left: p.x * size.width - hit / 2,
+      top: p.y * size.height - hit / 2,
       width: hit,
       height: hit,
       child: ScanTarget(
@@ -203,11 +333,11 @@ class ScenePanel extends StatelessWidget {
           button: tap != null,
           enabled: tap != null,
           label: visible ? label : '',
+          onTap: tap,
           excludeSemantics: true,
-          child: GestureDetector(
+          child: MetaData(
             key: Key('scenePlace_${p.placementId}'),
             behavior: HitTestBehavior.opaque,
-            onTap: tap,
             child: Stack(
               alignment: Alignment.center,
               clipBehavior: Clip.none,
@@ -215,7 +345,7 @@ class ScenePanel extends StatelessWidget {
                 if (visible)
                   ItemPicture(
                     item: item,
-                    size: pic,
+                    size: hit * SceneFit.pictureShare,
                     assetRoot: props.assetRoot,
                   ),
                 if (mark != SceneMark.normal) _MarkRing(mark: mark, size: hit),
