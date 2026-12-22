@@ -45,42 +45,42 @@ Games that are built but have no activity: Match sounds with pictures (`ENG.SOUN
 
 | Activity | English name | Arabic name | Primary skill | Level | Difficulty | Criterion | Voice |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [`ACT-AUDIO_INSTRUCTIONS-0001`](#act-audio_instructions-0001) | Listen and touch | <span dir="rtl">السماع واللمس</span> | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) | not set | D1 | not set | missing |
-| [`ACT-CAUSE_EFFECT-0001`](#act-cause_effect-0001) | What happens next? | <span dir="rtl">ايه اللي هيحصل بعد كده؟</span> | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) | not set | D1 | not set | missing |
-| [`ACT-COLOR_FIND-0001`](#act-color_find-0001) | Find the colour | <span dir="rtl">دور على اللون</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | missing |
+| [`ACT-AUDIO_INSTRUCTIONS-0001`](#act-audio_instructions-0001) | Listen and touch | <span dir="rtl">اسمع والمس</span> | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) | not set | D1 | not set | missing |
+| [`ACT-CAUSE_EFFECT-0001`](#act-cause_effect-0001) | What happens next? | <span dir="rtl">ماذا يحدث بعد ذلك؟</span> | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) | not set | D1 | not set | missing |
+| [`ACT-COLOR_FIND-0001`](#act-color_find-0001) | Find the colour | <span dir="rtl">ابحث عن اللون</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | missing |
 | [`ACT-COMPARE_SIZE-0001`](#act-compare_size-0001) | Big and small | <span dir="rtl">كبير وصغير</span> | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) | not set | D1 | not set | missing |
-| [`ACT-COUNTING-0001`](#act-counting-0001) | Let's count | <span dir="rtl">يلا نعد</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D1 | not set | missing |
-| [`ACT-DRAG_PUZZLE-0001`](#act-drag_puzzle-0001) | Picture puzzle | <span dir="rtl">بازل الصورة</span> | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) | not set | D1 | not set | missing |
+| [`ACT-COUNTING-0001`](#act-counting-0001) | Let's count | <span dir="rtl">هيا نعدّ</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D1 | not set | missing |
+| [`ACT-DRAG_PUZZLE-0001`](#act-drag_puzzle-0001) | Picture puzzle | <span dir="rtl">أحجية الصورة</span> | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) | not set | D1 | not set | missing |
 | [`ACT-EMOTION_FACE-0001`](#act-emotion_face-0001) | Feelings | <span dir="rtl">المشاعر</span> | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) | not set | D1 | not set | missing |
 | [`ACT-EMOTION_FACE-0002`](#act-emotion_face-0002) | Feelings: four faces | <span dir="rtl">المشاعر: أربعة وجوه</span> | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) | not set | D2 | not set | missing |
-| [`ACT-HIDDEN_OBJECTS-0001`](#act-hidden_objects-0001) | Find the hidden things | <span dir="rtl">الحاجات المستخبية</span> | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) | not set | D1 | not set | missing |
+| [`ACT-HIDDEN_OBJECTS-0001`](#act-hidden_objects-0001) | Find the hidden things | <span dir="rtl">الأشياء المختبئة</span> | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) | not set | D1 | not set | missing |
 | [`ACT-MATCH_OBJECT-0001`](#act-match_object-0001) | The same picture | <span dir="rtl">الصورة المطابقة</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D1 | not set | missing |
-| [`ACT-MATCH_RELATED-0001`](#act-match_related-0001) | What goes together? | <span dir="rtl">ايه مع ايه؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | missing |
+| [`ACT-MATCH_RELATED-0001`](#act-match_related-0001) | What goes together? | <span dir="rtl">ما الذي يناسبه؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | missing |
 | [`ACT-MATCH_SHAPE-0001`](#act-match_shape-0001) | The same shape | <span dir="rtl">الشكل المطابق</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D1 | not set | computer test voice |
 | [`ACT-MAZE-0001`](#act-maze-0001) | Help the rabbit | <span dir="rtl">ساعد الأرنب</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D1 | not set | missing |
 | [`ACT-MEMORY_ANIMAL-0001`](#act-memory_animal-0001) | Memory game | <span dir="rtl">لعبة الذاكرة</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | missing |
 | [`ACT-MEMORY_FRUIT-0001`](#act-memory_fruit-0001) | Fruit memory | <span dir="rtl">ذاكرة الفواكه</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | missing |
 | [`ACT-MEMORY_SHAPE-0001`](#act-memory_shape-0001) | Memory game | <span dir="rtl">لعبة الذاكرة</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | missing |
 | [`ACT-MISSING_PART-0001`](#act-missing_part-0001) | The missing piece | <span dir="rtl">القطعة الناقصة</span> | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) | not set | D1 | not set | missing |
-| [`ACT-OBJECT_FUNCTION-0001`](#act-object_function-0001) | What is it for? | <span dir="rtl">بيستخدم في ايه؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | missing |
+| [`ACT-OBJECT_FUNCTION-0001`](#act-object_function-0001) | What is it for? | <span dir="rtl">فيمَ نستخدمه؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | missing |
 | [`ACT-ODD_COLOR-0001`](#act-odd_color-0001) | The different colour | <span dir="rtl">اللون المختلف</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D1 | not set | computer test voice |
 | [`ACT-ODD_OBJECT-0001`](#act-odd_object-0001) | The odd picture | <span dir="rtl">الصورة المختلفة</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | missing |
 | [`ACT-ODD_OBJECT-0002`](#act-odd_object-0002) | The odd food | <span dir="rtl">الطعام المختلف</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | missing |
 | [`ACT-ODD_SHAPE-0001`](#act-odd_shape-0001) | The different shape | <span dir="rtl">الشكل المختلف</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D1 | not set | computer test voice |
-| [`ACT-REPEAT_SEQUENCE-0001`](#act-repeat_sequence-0001) | Watch and repeat | <span dir="rtl">بص وكرر</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D1 | not set | missing |
-| [`ACT-ROUTINE_ORDER-0001`](#act-routine_order-0001) | My morning | <span dir="rtl">صبحي</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D1 | not set | missing |
-| [`ACT-RULE_SWITCH-0001`](#act-rule_switch-0001) | Colour, then shape | <span dir="rtl">لون، وبعده شكل</span> | Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`) | not set | D1 | not set | missing |
+| [`ACT-REPEAT_SEQUENCE-0001`](#act-repeat_sequence-0001) | Watch and repeat | <span dir="rtl">انظر وكرر</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D1 | not set | missing |
+| [`ACT-ROUTINE_ORDER-0001`](#act-routine_order-0001) | My morning | <span dir="rtl">صباحي</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D1 | not set | missing |
+| [`ACT-RULE_SWITCH-0001`](#act-rule_switch-0001) | Colour, then shape | <span dir="rtl">اللون ثم الشكل</span> | Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`) | not set | D1 | not set | missing |
 | [`ACT-SENTENCE_BUILDER-0001`](#act-sentence_builder-0001) | Build the sentence | <span dir="rtl">تكوين الجملة</span> | Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`) | not set | D1 | not set | missing |
-| [`ACT-SEQUENCE_COMPLETE-0001`](#act-sequence_complete-0001) | What comes next? | <span dir="rtl">إيه اللي بعد كده؟</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D1 | not set | missing |
-| [`ACT-SOCIAL_CHOICE-0001`](#act-social_choice-0001) | What do I do? | <span dir="rtl">اعمل ايه؟</span> | Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`) | not set | D1 | not set | missing |
+| [`ACT-SEQUENCE_COMPLETE-0001`](#act-sequence_complete-0001) | What comes next? | <span dir="rtl">ماذا يأتي بعد ذلك؟</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D1 | not set | missing |
+| [`ACT-SOCIAL_CHOICE-0001`](#act-social_choice-0001) | What do I do? | <span dir="rtl">ماذا أفعل؟</span> | Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`) | not set | D1 | not set | missing |
 | [`ACT-SORT_CLOTHES_HOME-0001`](#act-sort_clothes_home-0001) | Clothes or home things? | <span dir="rtl">ملابس أم أشياء البيت؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | missing |
 | [`ACT-SORT_COLOR-0001`](#act-sort_color-0001) | Sort the colours | <span dir="rtl">صنّف الألوان</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
 | [`ACT-SORT_FRUIT_ANIMAL-0001`](#act-sort_fruit_animal-0001) | Fruit or animal? | <span dir="rtl">فواكه أم حيوانات؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | missing |
 | [`ACT-SPOT_DIFFERENCE-0001`](#act-spot_difference-0001) | Spot the difference | <span dir="rtl">الاختلافات</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D1 | not set | missing |
-| [`ACT-STORY-0001`](#act-story-0001) | The picnic | <span dir="rtl">الفسحة</span> | Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`) | not set | D1 | not set | missing |
-| [`ACT-TAP_ONLY-0001`](#act-tap_only-0001) | Only animals | <span dir="rtl">حيوانات بس</span> | Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`) | not set | D1 | not set | missing |
-| [`ACT-TRACE-0001`](#act-trace-0001) | Draw along the line | <span dir="rtl">امشي على الخط</span> | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) | not set | D1 | not set | missing |
-| [`ACT-WHAT_IS_MISSING-0001`](#act-what_is_missing-0001) | What is missing? | <span dir="rtl">إيه اللي ناقص؟</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D1 | not set | missing |
+| [`ACT-STORY-0001`](#act-story-0001) | The picnic | <span dir="rtl">النزهة</span> | Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`) | not set | D1 | not set | missing |
+| [`ACT-TAP_ONLY-0001`](#act-tap_only-0001) | Only animals | <span dir="rtl">الحيوانات فقط</span> | Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`) | not set | D1 | not set | missing |
+| [`ACT-TRACE-0001`](#act-trace-0001) | Draw along the line | <span dir="rtl">اتبع الخط</span> | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) | not set | D1 | not set | missing |
+| [`ACT-WHAT_IS_MISSING-0001`](#act-what_is_missing-0001) | What is missing? | <span dir="rtl">ما الذي اختفى؟</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D1 | not set | missing |
 
 ## Part 1: activities, by picture set
 
@@ -161,11 +161,11 @@ Item names are read by the screen reader; some games also show them as text.
 
 <a id="act-cause_effect-0001"></a>
 
-#### What happens next? – <span dir="rtl">ايه اللي هيحصل بعد كده؟</span>
+#### What happens next? – <span dir="rtl">ماذا يحدث بعد ذلك؟</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CAUSE_EFFECT-0001`, version 2 |
+| ID and version | `ACT-CAUSE_EFFECT-0001`, version 3 |
 | Game (engine) | What happens next? (gap engine #28) (`ENG.CAUSE_EFFECT`) |
 | Shown to children? | no: gap engine draft, kept out of the child app until the clinical owner approves it (D29) |
 | Primary skill | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) |
@@ -191,12 +191,12 @@ Item names are read by the screen reader; some games also show them as text.
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">ايه اللي هيحصل بعد كده؟</span> | same | What happens next? |
-| Instruction | <span dir="rtl">بص واختار ايه اللي بيحصل بعد كده</span> | <span dir="rtl">بصي واختاري ايه اللي بيحصل بعد كده</span> | Look, and choose what happens next |
-| Question 1 | <span dir="rtl">الولد راح سريره الدافي. حاسس بايه؟</span> | same | The boy goes to his warm bed. How does he feel? |
-| Question 2 | <span dir="rtl">البنت خدت فاكهتها المفضلة. حاسة بايه؟</span> | same | The girl gets her favourite fruit. How does she feel? |
-| Question 3 | <span dir="rtl">كلب كبير بيهوهو بصوت عالي على الولد. حاسس بايه؟</span> | same | A big dog barks loudly at the boy. How does he feel? |
-| Question 4 | <span dir="rtl">طيارة طارت فجاة واطية فوق البنت. حاسة بايه؟</span> | same | A plane suddenly flies low over the girl. How does she feel? |
+| Name | <span dir="rtl">ماذا يحدث بعد ذلك؟</span> | same | What happens next? |
+| Instruction | <span dir="rtl">انظر واختر ما يحدث بعد ذلك</span> | <span dir="rtl">انظري واختاري ما يحدث بعد ذلك</span> | Look, and choose what happens next |
+| Question 1 | <span dir="rtl">ذهب الولد إلى سريره الدافئ. بماذا يشعر؟</span> | same | The boy goes to his warm bed. How does he feel? |
+| Question 2 | <span dir="rtl">أخذت البنت فاكهتها المفضلة. بماذا تشعر؟</span> | same | The girl gets her favourite fruit. How does she feel? |
+| Question 3 | <span dir="rtl">كلب كبير ينبح بصوت عالٍ على الولد. بماذا يشعر؟</span> | same | A big dog barks loudly at the boy. How does he feel? |
+| Question 4 | <span dir="rtl">فجأة طارت طائرة قريبًا فوق البنت. بماذا تشعر؟</span> | same | A plane suddenly flies low over the girl. How does she feel? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -226,11 +226,11 @@ Item names are read by the screen reader; some games also show them as text.
 
 <a id="act-social_choice-0001"></a>
 
-#### What do I do? – <span dir="rtl">اعمل ايه؟</span>
+#### What do I do? – <span dir="rtl">ماذا أفعل؟</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SOCIAL_CHOICE-0001`, version 3 |
+| ID and version | `ACT-SOCIAL_CHOICE-0001`, version 4 |
 | Game (engine) | Identify appropriate social behavior (`ENG.SOCIAL_CHOICE`) |
 | Primary skill | Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`) |
 | Other skills | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |
@@ -254,8 +254,8 @@ Item names are read by the screen reader; some games also show them as text.
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">اعمل ايه؟</span> | same | What do I do? |
-| Instruction | <span dir="rtl">اختار اللي ينفع</span> | <span dir="rtl">اختاري اللي ينفع</span> | Choose what fits |
+| Name | <span dir="rtl">ماذا أفعل؟</span> | same | What do I do? |
+| Instruction | <span dir="rtl">اختر التصرف المناسب</span> | <span dir="rtl">اختاري التصرف المناسب</span> | Choose what fits |
 | Situation 1 | <span dir="rtl">صديقك حزين. ماذا تفعل؟</span> | <span dir="rtl">صديقك حزين. ماذا تفعلين؟</span> | Your friend is sad. What do you do? |
 | Situation 1, answer 1 | <span dir="rtl">أسأله: ما بك؟</span> | same | I ask him why |
 | Situation 1, answer 2 | <span dir="rtl">أضحك عليه</span> | same | I laugh at him |
@@ -276,7 +276,7 @@ Notes:
 
 ---
 
-### Picture set `CS-C3A_OBJECTS-01` (version 2, 22 items, 6 activities)
+### Picture set `CS-C3A_OBJECTS-01` (version 3, 22 items, 6 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -311,7 +311,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COMPARE_SIZE-0001`, version 1 |
+| ID and version | `ACT-COMPARE_SIZE-0001`, version 2 |
 | Game (engine) | Compare sizes and quantities (`ENG.COMPARE`) |
 | Primary skill | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -339,7 +339,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">كبير وصغير</span> | same | Big and small |
-| Instruction | <span dir="rtl">دوس على اكبر واحدة</span> | <span dir="rtl">دوسي على اكبر واحدة</span> | Tap the biggest one |
+| Instruction | <span dir="rtl">المس الصورة الأكبر</span> | <span dir="rtl">المسي الصورة الأكبر</span> | Tap the biggest one |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -350,11 +350,11 @@ Notes:
 
 <a id="act-counting-0001"></a>
 
-#### Let's count – <span dir="rtl">يلا نعد</span>
+#### Let's count – <span dir="rtl">هيا نعدّ</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COUNTING-0001`, version 1 |
+| ID and version | `ACT-COUNTING-0001`, version 2 |
 | Game (engine) | Interactive counting activities (`ENG.COUNTING`) |
 | Primary skill | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) |
 | Other skills | Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`) |
@@ -382,8 +382,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">يلا نعد</span> | same | Let's count |
-| Instruction | <span dir="rtl">عد وبعدين دوس على الرقم</span> | <span dir="rtl">عدي وبعدين دوسي على الرقم</span> | Count, then tap the number |
+| Name | <span dir="rtl">هيا نعدّ</span> | same | Let's count |
+| Instruction | <span dir="rtl">عُدّ ثم المس الرقم</span> | <span dir="rtl">عُدّي ثم المسي الرقم</span> | Count, then tap the number |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -394,11 +394,11 @@ Notes:
 
 <a id="act-match_related-0001"></a>
 
-#### What goes together? – <span dir="rtl">ايه مع ايه؟</span>
+#### What goes together? – <span dir="rtl">ما الذي يناسبه؟</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0001`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0001`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | none |
@@ -424,8 +424,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">ايه مع ايه؟</span> | same | What goes together? |
-| Instruction | <span dir="rtl">وصلها بالحاجة اللي بتمشي معاها</span> | <span dir="rtl">وصليها بالحاجة اللي بتمشي معاها</span> | Match it with what goes with it |
+| Name | <span dir="rtl">ما الذي يناسبه؟</span> | same | What goes together? |
+| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -440,7 +440,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MISSING_PART-0001`, version 2 |
+| ID and version | `ACT-MISSING_PART-0001`, version 3 |
 | Game (engine) | Complete the missing picture (`ENG.MISSING_PART`) |
 | Primary skill | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
@@ -466,7 +466,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">القطعة الناقصة</span> | same | The missing piece |
-| Instruction | <span dir="rtl">دور على القطعة اللي بتكمل الصورة</span> | <span dir="rtl">دوري على القطعة اللي بتكمل الصورة</span> | Find the piece that completes the picture |
+| Instruction | <span dir="rtl">ابحث عن القطعة التي تكمل الصورة</span> | <span dir="rtl">ابحثي عن القطعة التي تكمل الصورة</span> | Find the piece that completes the picture |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -477,11 +477,11 @@ Notes:
 
 <a id="act-object_function-0001"></a>
 
-#### What is it for? – <span dir="rtl">بيستخدم في ايه؟</span>
+#### What is it for? – <span dir="rtl">فيمَ نستخدمه؟</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-OBJECT_FUNCTION-0001`, version 2 |
+| ID and version | `ACT-OBJECT_FUNCTION-0001`, version 3 |
 | Game (engine) | Identify objects by their functions (`ENG.OBJECT_FUNCTION`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -507,13 +507,13 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">بيستخدم في ايه؟</span> | same | What is it for? |
-| Instruction | <span dir="rtl">دوس على الحاجة الصح</span> | <span dir="rtl">دوسي على الحاجة الصح</span> | Tap the right thing |
-| Question 1 | <span dir="rtl">بنشرب من ايه؟</span> | same | Which one do we drink from? |
-| Question 2 | <span dir="rtl">بناكل بايه؟</span> | same | Which one do we eat with? |
-| Question 3 | <span dir="rtl">بننام على ايه؟</span> | same | Which one do we sleep on? |
-| Question 4 | <span dir="rtl">بنقعد على ايه؟</span> | same | Which one do we sit on? |
-| Question 5 | <span dir="rtl">بنفرش سناننا بايه؟</span> | same | Which one do we brush our teeth with? |
+| Name | <span dir="rtl">فيمَ نستخدمه؟</span> | same | What is it for? |
+| Instruction | <span dir="rtl">المس الصورة الصحيحة</span> | <span dir="rtl">المسي الصورة الصحيحة</span> | Tap the right thing |
+| Question 1 | <span dir="rtl">من أي شيء نشرب؟</span> | same | Which one do we drink from? |
+| Question 2 | <span dir="rtl">بأي شيء نأكل؟</span> | same | Which one do we eat with? |
+| Question 3 | <span dir="rtl">على أي شيء ننام؟</span> | same | Which one do we sleep on? |
+| Question 4 | <span dir="rtl">على أي شيء نجلس؟</span> | same | Which one do we sit on? |
+| Question 5 | <span dir="rtl">بأي شيء ننظف أسناننا؟</span> | same | Which one do we brush our teeth with? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -524,11 +524,11 @@ Notes:
 
 <a id="act-tap_only-0001"></a>
 
-#### Only animals – <span dir="rtl">حيوانات بس</span>
+#### Only animals – <span dir="rtl">الحيوانات فقط</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-TAP_ONLY-0001`, version 1 |
+| ID and version | `ACT-TAP_ONLY-0001`, version 2 |
 | Game (engine) | Tap only the … (gap engine #27) (`ENG.TAP_ONLY`) |
 | Shown to children? | no: gap engine draft, kept out of the child app until the clinical owner approves it (D29) |
 | Primary skill | Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`) |
@@ -555,8 +555,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">حيوانات بس</span> | same | Only animals |
-| Instruction | <span dir="rtl">دوس على الحيوانات بس</span> | <span dir="rtl">دوسي على الحيوانات بس</span> | Tap only the animals |
+| Name | <span dir="rtl">الحيوانات فقط</span> | same | Only animals |
+| Instruction | <span dir="rtl">المس الحيوانات فقط</span> | <span dir="rtl">المسي الحيوانات فقط</span> | Tap only the animals |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -565,7 +565,7 @@ Notes:
 
 ---
 
-### Picture set `CS-C3A_SHAPES-01` (version 1, 16 items, 1 activity)
+### Picture set `CS-C3A_SHAPES-01` (version 2, 16 items, 1 activity)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -590,11 +590,11 @@ Item names are read by the screen reader; some games also show them as text.
 
 <a id="act-color_find-0001"></a>
 
-#### Find the colour – <span dir="rtl">دور على اللون</span>
+#### Find the colour – <span dir="rtl">ابحث عن اللون</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COLOR_FIND-0001`, version 2 |
+| ID and version | `ACT-COLOR_FIND-0001`, version 3 |
 | Game (engine) | Identify colors and shapes (`ENG.COLORS_SHAPES`) |
 | Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
 | Other skills | none |
@@ -620,12 +620,12 @@ Item names are read by the screen reader; some games also show them as text.
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">دور على اللون</span> | same | Find the colour |
-| Instruction | <span dir="rtl">دور على اللون ده</span> | <span dir="rtl">دوري على اللون ده</span> | Find this colour |
+| Name | <span dir="rtl">ابحث عن اللون</span> | same | Find the colour |
+| Instruction | <span dir="rtl">ابحث عن هذا اللون</span> | <span dir="rtl">ابحثي عن هذا اللون</span> | Find this colour |
 | Colour word 1 | <span dir="rtl">بنفسجي</span> | same | purple |
 | Colour word 2 | <span dir="rtl">برتقالي</span> | same | orange |
-| Colour word 3 | <span dir="rtl">اخضر</span> | same | green |
-| Colour word 4 | <span dir="rtl">ازرق</span> | same | blue |
+| Colour word 3 | <span dir="rtl">أخضر</span> | same | green |
+| Colour word 4 | <span dir="rtl">أزرق</span> | same | blue |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -634,15 +634,15 @@ Notes:
 
 ---
 
-### Picture set `CS-C3B_SENTENCE-01` (version 1, 3 items, 1 activity)
+### Picture set `CS-C3B_SENTENCE-01` (version 2, 3 items, 1 activity)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <img src="../../content/shared/images/emotions/girl_happy.webp" width="64" alt=""> | <span dir="rtl">بنت</span> | girl | name: girl | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/food/milk.webp" width="64" alt=""> | <span dir="rtl">لبن</span> | milk | name: milk | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/food/bread.webp" width="64" alt=""> | <span dir="rtl">عيش</span> | bread | name: bread | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/milk.webp" width="64" alt=""> | <span dir="rtl">حليب</span> | milk | name: milk | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/bread.webp" width="64" alt=""> | <span dir="rtl">خبز</span> | bread | name: bread | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-sentence_builder-0001"></a>
 
@@ -650,7 +650,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SENTENCE_BUILDER-0001`, version 1 |
+| ID and version | `ACT-SENTENCE_BUILDER-0001`, version 2 |
 | Game (engine) | Build sentences using pictures (`ENG.SENTENCE_BUILDER`) |
 | Primary skill | Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`) |
 | Other skills | none |
@@ -679,11 +679,11 @@ Item names are read by the screen reader; some games also show them as text.
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">تكوين الجملة</span> | same | Build the sentence |
-| Instruction | <span dir="rtl">رتب الكروت عشان تعمل الجملة</span> | <span dir="rtl">رتبي الكروت عشان تعملي الجملة</span> | Put the cards in order to make the sentence |
+| Instruction | <span dir="rtl">رتّب البطاقات لتكوّن الجملة</span> | <span dir="rtl">رتّبي البطاقات لتكوّني الجملة</span> | Put the cards in order to make the sentence |
 | Card 1 | <span dir="rtl">البنت</span> | same | The girl |
-| Card 2 | <span dir="rtl">بتشرب</span> | same | drinks |
-| Card 3 | <span dir="rtl">لبن</span> | same | milk |
-| Extra card 1 | <span dir="rtl">عيش</span> | same | bread |
+| Card 2 | <span dir="rtl">تشرب</span> | same | drinks |
+| Card 3 | <span dir="rtl">الحليب</span> | same | milk |
+| Extra card 1 | <span dir="rtl">الخبز</span> | same | bread |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -709,11 +709,11 @@ Item names are read by the screen reader; some games also show them as text.
 
 <a id="act-story-0001"></a>
 
-#### The picnic – <span dir="rtl">الفسحة</span>
+#### The picnic – <span dir="rtl">النزهة</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-STORY-0001`, version 1 |
+| ID and version | `ACT-STORY-0001`, version 2 |
 | Game (engine) | Interactive educational stories (`ENG.STORY`) |
 | Primary skill | Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`) |
 | Other skills | Understanding questions / <span dir="rtl">فهم الأسئلة</span> (`LNG.QST`)<br>Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`) |
@@ -738,14 +738,14 @@ Item names are read by the screen reader; some games also show them as text.
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">الفسحة</span> | same | The picnic |
-| Instruction | <span dir="rtl">اسمع الحكاية وبعدين جاوب</span> | <span dir="rtl">اسمعي الحكاية وبعدين جاوبي</span> | Listen to the story, then answer |
-| Page 1 | <span dir="rtl">النهارده الولد مبسوط. ده يوم الفسحة!</span> | same | Today the boy is happy. It is picnic day! |
-| Page 2 | <span dir="rtl">حط تفاحة في شنطته.</span> | same | He puts an apple in his bag. |
-| Page 3 | <span dir="rtl">في الجنينة شاف كلب صغير.</span> | same | In the park he sees a little dog. |
-| Page 4 | <span dir="rtl">الكلب جري ناحيته. الولد اتفاجئ وضحك.</span> | same | The dog runs to him. The boy is surprised and laughs. |
-| Question 1 | <span dir="rtl">الولد حط إيه في شنطته؟</span> | same | What did the boy put in his bag? |
-| Question 2 | <span dir="rtl">الولد شاف إيه في الجنينة؟</span> | same | What did the boy see in the park? |
+| Name | <span dir="rtl">النزهة</span> | same | The picnic |
+| Instruction | <span dir="rtl">اسمع القصة ثم أجب</span> | <span dir="rtl">اسمعي القصة ثم أجيبي</span> | Listen to the story, then answer |
+| Page 1 | <span dir="rtl">اليوم الولد سعيد. إنه يوم النزهة!</span> | same | Today the boy is happy. It is picnic day! |
+| Page 2 | <span dir="rtl">وضع تفاحة في حقيبته.</span> | same | He puts an apple in his bag. |
+| Page 3 | <span dir="rtl">في الحديقة رأى كلبًا صغيرًا.</span> | same | In the park he sees a little dog. |
+| Page 4 | <span dir="rtl">جرى الكلب نحوه. تفاجأ الولد وضحك.</span> | same | The dog runs to him. The boy is surprised and laughs. |
+| Question 1 | <span dir="rtl">ماذا وضع الولد في حقيبته؟</span> | same | What did the boy put in his bag? |
+| Question 2 | <span dir="rtl">ماذا رأى الولد في الحديقة؟</span> | same | What did the boy see in the park? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -914,11 +914,11 @@ Item names are read by the screen reader; some games also show them as text.
 
 <a id="act-audio_instructions-0001"></a>
 
-#### Listen and touch – <span dir="rtl">السماع واللمس</span>
+#### Listen and touch – <span dir="rtl">اسمع والمس</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-AUDIO_INSTRUCTIONS-0001`, version 2 |
+| ID and version | `ACT-AUDIO_INSTRUCTIONS-0001`, version 3 |
 | Game (engine) | Follow audio instructions (`ENG.AUDIO_INSTRUCTIONS`) |
 | Primary skill | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) |
 | Other skills | Following instructions / <span dir="rtl">اتباع التعليمات</span> (`LNG.INS`) |
@@ -943,10 +943,10 @@ Item names are read by the screen reader; some games also show them as text.
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">السماع واللمس</span> | same | Listen and touch |
-| Instruction | <span dir="rtl">اسمع والمس الحاجة الصح</span> | <span dir="rtl">اسمعي والمسي الحاجة الصح</span> | Listen and touch the right thing |
-| Command 1 | <span dir="rtl">المس الكوباية</span> | <span dir="rtl">المسي الكوباية</span> | Touch the cup |
-| Command 2 | <span dir="rtl">المس العربية</span> | <span dir="rtl">المسي العربية</span> | Touch the car |
+| Name | <span dir="rtl">اسمع والمس</span> | same | Listen and touch |
+| Instruction | <span dir="rtl">اسمع والمس الصورة الصحيحة</span> | <span dir="rtl">اسمعي والمسي الصورة الصحيحة</span> | Listen and touch the right thing |
+| Command 1 | <span dir="rtl">المس الكوب</span> | <span dir="rtl">المسي الكوب</span> | Touch the cup |
+| Command 2 | <span dir="rtl">المس السيارة</span> | <span dir="rtl">المسي السيارة</span> | Touch the car |
 | Command 3 | <span dir="rtl">المس القطة</span> | <span dir="rtl">المسي القطة</span> | Touch the cat |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -958,11 +958,11 @@ Notes:
 
 <a id="act-drag_puzzle-0001"></a>
 
-#### Picture puzzle – <span dir="rtl">بازل الصورة</span>
+#### Picture puzzle – <span dir="rtl">أحجية الصورة</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-DRAG_PUZZLE-0001`, version 1 |
+| ID and version | `ACT-DRAG_PUZZLE-0001`, version 2 |
 | Game (engine) | Drag and drop puzzles (`ENG.DRAG_PUZZLE`) |
 | Primary skill | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) |
 | Other skills | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
@@ -990,8 +990,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">بازل الصورة</span> | same | Picture puzzle |
-| Instruction | <span dir="rtl">ركب القطع مع بعض عشان تكمل الصورة</span> | <span dir="rtl">ركبي القطع مع بعض عشان تكملي الصورة</span> | Put the pieces together to make the picture |
+| Name | <span dir="rtl">أحجية الصورة</span> | same | Picture puzzle |
+| Instruction | <span dir="rtl">ركّب القطع لتكمل الصورة</span> | <span dir="rtl">ركّبي القطع لتكملي الصورة</span> | Put the pieces together to make the picture |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -1002,11 +1002,11 @@ Notes:
 
 <a id="act-hidden_objects-0001"></a>
 
-#### Find the hidden things – <span dir="rtl">الحاجات المستخبية</span>
+#### Find the hidden things – <span dir="rtl">الأشياء المختبئة</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-HIDDEN_OBJECTS-0001`, version 1 |
+| ID and version | `ACT-HIDDEN_OBJECTS-0001`, version 2 |
 | Game (engine) | Find hidden objects (`ENG.HIDDEN_OBJECTS`) |
 | Primary skill | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) |
 | Other skills | Figure-ground perception / <span dir="rtl">إدراك الشكل والخلفية</span> (`VIS.FGR`) |
@@ -1031,8 +1031,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">الحاجات المستخبية</span> | same | Find the hidden things |
-| Instruction | <span dir="rtl">دور على الحاجات اللي في الشريط جوه الصورة</span> | <span dir="rtl">دوري على الحاجات اللي في الشريط جوه الصورة</span> | Find the things from the strip in the picture |
+| Name | <span dir="rtl">الأشياء المختبئة</span> | same | Find the hidden things |
+| Instruction | <span dir="rtl">ابحث في الصورة عن الأشياء التي في الشريط</span> | <span dir="rtl">ابحثي في الصورة عن الأشياء التي في الشريط</span> | Find the things from the strip in the picture |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -1088,7 +1088,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MAZE-0001`, version 1 |
+| ID and version | `ACT-MAZE-0001`, version 2 |
 | Game (engine) | Visual maze activities (`ENG.MAZE`) |
 | Primary skill | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
 | Other skills | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
@@ -1118,7 +1118,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">ساعد الأرنب</span> | same | Help the rabbit |
-| Instruction | <span dir="rtl">خد الأرنب للجزرة</span> | <span dir="rtl">خدي الأرنب للجزرة</span> | Take the rabbit to the carrot |
+| Instruction | <span dir="rtl">خذ الأرنب إلى الجزرة</span> | <span dir="rtl">خذي الأرنب إلى الجزرة</span> | Take the rabbit to the carrot |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -1256,11 +1256,11 @@ Notes:
 
 <a id="act-repeat_sequence-0001"></a>
 
-#### Watch and repeat – <span dir="rtl">بص وكرر</span>
+#### Watch and repeat – <span dir="rtl">انظر وكرر</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-REPEAT_SEQUENCE-0001`, version 1 |
+| ID and version | `ACT-REPEAT_SEQUENCE-0001`, version 2 |
 | Game (engine) | Remember and repeat sequences (`ENG.REPEAT_SEQUENCE`) |
 | Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
 | Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
@@ -1289,8 +1289,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">بص وكرر</span> | same | Watch and repeat |
-| Instruction | <span dir="rtl">بص على الصور وهي بتنور، وبعد كده اضغط عليها بنفس الترتيب</span> | <span dir="rtl">بصي على الصور وهي بتنور، وبعد كده اضغطي عليها بنفس الترتيب</span> | Watch the pictures light up, then tap them in the same order |
+| Name | <span dir="rtl">انظر وكرر</span> | same | Watch and repeat |
+| Instruction | <span dir="rtl">انظر إلى الصور وهي تضيء، ثم المسها بالترتيب نفسه</span> | <span dir="rtl">انظري إلى الصور وهي تضيء، ثم المسيها بالترتيب نفسه</span> | Watch the pictures light up, then tap them in the same order |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -1301,11 +1301,11 @@ Notes:
 
 <a id="act-routine_order-0001"></a>
 
-#### My morning – <span dir="rtl">صبحي</span>
+#### My morning – <span dir="rtl">صباحي</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ROUTINE_ORDER-0001`, version 1 |
+| ID and version | `ACT-ROUTINE_ORDER-0001`, version 2 |
 | Game (engine) | Arrange daily routines (`ENG.ROUTINE_ORDER`) |
 | Primary skill | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) |
 | Other skills | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
@@ -1332,8 +1332,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">صبحي</span> | same | My morning |
-| Instruction | <span dir="rtl">رتب خطوات الصبح، وابدأ بأول حاجة</span> | <span dir="rtl">رتبي خطوات الصبح، وابدئي بأول حاجة</span> | Put the morning steps in order, starting with the first |
+| Name | <span dir="rtl">صباحي</span> | same | My morning |
+| Instruction | <span dir="rtl">رتّب خطوات الصباح، وابدأ بأول خطوة</span> | <span dir="rtl">رتّبي خطوات الصباح، وابدئي بأول خطوة</span> | Put the morning steps in order, starting with the first |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -1434,11 +1434,11 @@ Notes:
 
 <a id="act-what_is_missing-0001"></a>
 
-#### What is missing? – <span dir="rtl">إيه اللي ناقص؟</span>
+#### What is missing? – <span dir="rtl">ما الذي اختفى؟</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-WHAT_IS_MISSING-0001`, version 1 |
+| ID and version | `ACT-WHAT_IS_MISSING-0001`, version 2 |
 | Game (engine) | Identify missing objects (`ENG.WHAT_IS_MISSING`) |
 | Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
 | Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
@@ -1466,8 +1466,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">إيه اللي ناقص؟</span> | same | What is missing? |
-| Instruction | <span dir="rtl">بص على الصور. لما تبقى جاهز، دور على الصورة اللي اختفت</span> | <span dir="rtl">بصي على الصور. لما تبقي جاهزة، دوري على الصورة اللي اختفت</span> | Look at the pictures. When you are ready, find the one that went away |
+| Name | <span dir="rtl">ما الذي اختفى؟</span> | same | What is missing? |
+| Instruction | <span dir="rtl">انظر إلى الصور. عندما تكون جاهزًا، ابحث عن الصورة التي اختفت</span> | <span dir="rtl">انظري إلى الصور. عندما تكونين جاهزة، ابحثي عن الصورة التي اختفت</span> | Look at the pictures. When you are ready, find the one that went away |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -1675,11 +1675,11 @@ Notes:
 
 <a id="act-rule_switch-0001"></a>
 
-#### Colour, then shape – <span dir="rtl">لون، وبعده شكل</span>
+#### Colour, then shape – <span dir="rtl">اللون ثم الشكل</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-RULE_SWITCH-0001`, version 1 |
+| ID and version | `ACT-RULE_SWITCH-0001`, version 2 |
 | Game (engine) | Sort, then the rule changes (gap engine #26) (`ENG.RULE_SWITCH`) |
 | Shown to children? | no: gap engine draft, kept out of the child app until the clinical owner approves it (D29) |
 | Primary skill | Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`) |
@@ -1707,10 +1707,10 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">لون، وبعده شكل</span> | same | Colour, then shape |
-| Instruction | <span dir="rtl">رتب حسب القاعدة اللي فوق. القاعدة هتتغير!</span> | <span dir="rtl">رتبي حسب القاعدة اللي فوق. القاعدة هتتغير!</span> | Sort by the rule at the top. The rule will change! |
-| Rule text: color | <span dir="rtl">رتب حسب اللون</span> | <span dir="rtl">رتبي حسب اللون</span> | Sort by colour |
-| Rule text: shape | <span dir="rtl">رتب حسب الشكل</span> | <span dir="rtl">رتبي حسب الشكل</span> | Sort by shape |
+| Name | <span dir="rtl">اللون ثم الشكل</span> | same | Colour, then shape |
+| Instruction | <span dir="rtl">صنّف حسب القاعدة في الأعلى. القاعدة ستتغير!</span> | <span dir="rtl">صنّفي حسب القاعدة في الأعلى. القاعدة ستتغير!</span> | Sort by the rule at the top. The rule will change! |
+| Rule text: color | <span dir="rtl">صنّف حسب اللون</span> | <span dir="rtl">صنّفي حسب اللون</span> | Sort by colour |
+| Rule text: shape | <span dir="rtl">صنّف حسب الشكل</span> | <span dir="rtl">صنّفي حسب الشكل</span> | Sort by shape |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -1721,11 +1721,11 @@ Notes:
 
 <a id="act-sequence_complete-0001"></a>
 
-#### What comes next? – <span dir="rtl">إيه اللي بعد كده؟</span>
+#### What comes next? – <span dir="rtl">ماذا يأتي بعد ذلك؟</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SEQUENCE_COMPLETE-0001`, version 1 |
+| ID and version | `ACT-SEQUENCE_COMPLETE-0001`, version 2 |
 | Game (engine) | Complete the sequence (`ENG.SEQUENCE_COMPLETE`) |
 | Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -1755,8 +1755,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">إيه اللي بعد كده؟</span> | same | What comes next? |
-| Instruction | <span dir="rtl">اختار الشكل اللي بييجي بعد كده</span> | <span dir="rtl">اختاري الشكل اللي بييجي بعد كده</span> | Choose the shape that comes next |
+| Name | <span dir="rtl">ماذا يأتي بعد ذلك؟</span> | same | What comes next? |
+| Instruction | <span dir="rtl">اختر الشكل الذي يأتي بعد ذلك</span> | <span dir="rtl">اختاري الشكل الذي يأتي بعد ذلك</span> | Choose the shape that comes next |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -1853,11 +1853,11 @@ Notes:
 
 <a id="act-trace-0001"></a>
 
-#### Draw along the line – <span dir="rtl">امشي على الخط</span>
+#### Draw along the line – <span dir="rtl">اتبع الخط</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-TRACE-0001`, version 1 |
+| ID and version | `ACT-TRACE-0001`, version 2 |
 | Game (engine) | Trace paths and shapes (`ENG.TRACE`) |
 | Primary skill | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) |
 | Other skills | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) |
@@ -1884,8 +1884,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">امشي على الخط</span> | same | Draw along the line |
-| Instruction | <span dir="rtl">حط صباعك على النقطة الخضرا وامشي على الخط</span> | <span dir="rtl">حطي صباعك على النقطة الخضرا وامشي على الخط</span> | Put your finger on the green dot and follow the line |
+| Name | <span dir="rtl">اتبع الخط</span> | same | Draw along the line |
+| Instruction | <span dir="rtl">ضع إصبعك على النقطة الخضراء واتبع الخط</span> | <span dir="rtl">ضعي إصبعك على النقطة الخضراء واتبعي الخط</span> | Put your finger on the green dot and follow the line |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  

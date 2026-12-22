@@ -55,3 +55,18 @@ User (verbatim): "Dipende dalla screen che facciamo e la logica." For each scree
 ## 6. Always valid (from earlier decisions)
 
 Arabic default RTL, full mirroring (D46) · western digits (D43) · no percentages, time or streaks for the child (D23) · no leaderboards, ads or punishment · adult gate on every exit from child mode (D11) · child mode full screen without system bars (BK-098) · touch targets ≥ 48 dp, [Suggestion] ≥ 64 dp for game elements.
+
+## Arabic wording (BK-125, from the UI/UX review of 2026-12-22)
+
+| Where | Language | Source |
+| --- | --- | --- |
+| Everything written on a screen: buttons, titles, game instructions, questions, answers, stories, dashboard | Simple Modern Standard Arabic | D64 |
+| Everything spoken by the app | Egyptian Arabic; it does not have to repeat the written sentence word for word | D18, D49 |
+| Advice for parents (`parent-guidance/`, `offscreen-tasks/` and the page that opens them) | Plain Egyptian Arabic | docs/02 |
+| The center's slogan «احنا بنبني مع بعض» | As the center writes it | docs/00 |
+
+Rules for written texts:
+- One word for one action: المس (touch), اختر (choose), ابحث (find), انظر (look), اسمع (listen), رتّب (put in order), صنّف (sort). Never دوس, اضغط or انقر for a child.
+- Hamza and tanwin are written: أزرق, أخضر, أكبر, قريبًا, معًا.
+- The child is addressed as a boy or a girl (`boy` / `girl`, `gender`); a friend in a question matches the child in the picture.
+- An Arabic editor reads all texts before release.

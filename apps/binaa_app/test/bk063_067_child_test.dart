@@ -131,7 +131,7 @@ void main() {
         stored: [for (final id in todayIds) finishedGame(id, playedTodayNow)],
       );
       expect(_key('todayAllDone'), findsOneWidget);
-      expect(find.text('خلّصت!'), findsOneWidget);
+      expect(find.text('أنهيت!'), findsOneWidget);
       expect(_key('todayPlay_${todayIds.first}'), findsNothing);
       await tester.tap(_key('todayGoHome'));
       await loadChild(tester);
@@ -276,7 +276,7 @@ void main() {
       expect(_key('completedView'), findsOneWidget);
       expect(_key('completedNewActivity'), findsNothing);
       expect(_key('completedBack'), findsOneWidget);
-      expect(find.text('خلّصت لعب النهارده كله!'), findsOneWidget);
+      expect(find.text('أنهيت كل ألعاب اليوم!'), findsOneWidget);
     });
 
     testWidgets('center session: tag and one tap marks the question as '

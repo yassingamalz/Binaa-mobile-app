@@ -574,13 +574,13 @@ abstract class AppLocalizations {
   /// BK-101: small pill with a bell above the title of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
-  /// **'تحديث جديد قريباً'**
+  /// **'تحديث جديد قريبًا'**
   String get comingSoonUpdateBadge;
 
   /// BK-101: soft pill with sparkles under the explanation of the coming-soon page (reference BK-101_01). [Suggestion] Arabic copy to be reviewed by Binaa Center.
   ///
   /// In ar, this message translates to:
-  /// **'ترقب تحديثات ممتعة قريباً'**
+  /// **'ترقب تحديثات ممتعة قريبًا'**
   String get comingSoonLookForward;
 
   /// BK-102: screen-reader label of the splash screen (A01) while the app loads. [Suggestion] Arabic copy to be reviewed by Binaa Center.
@@ -676,7 +676,7 @@ abstract class AppLocalizations {
   /// BK-109: screen-reader hint of the turning phone: a tap plays the spoken sentence again.
   ///
   /// In ar, this message translates to:
-  /// **'اضغط للاستماع مرة أخرى'**
+  /// **'المس للاستماع مرة أخرى'**
   String get rotatePhoneReplayHint;
 
   /// Child home C01 (BK-099): greeting next to the avatar. gender: female or other.
@@ -4352,13 +4352,13 @@ abstract class AppLocalizations {
   /// BK-075 – BK-077 parent area (P01 – P04): Choose a child
   ///
   /// In ar, this message translates to:
-  /// **'اختر طفلا'**
+  /// **'اختر طفلًا'**
   String get parentChildSwitcherLabel;
 
   /// BK-075 – BK-077 parent area (P01 – P04): (count, plural, =0(No home activities done yet this week) =1(One home activity d
   ///
   /// In ar, this message translates to:
-  /// **'{count, plural, =0{لم يتم عمل أي نشاط منزلي هذا الأسبوع بعد} =1{تم عمل نشاط منزلي واحد هذا الأسبوع} =2{تم عمل نشاطين منزليين هذا الأسبوع} few{تم عمل {count} أنشطة منزلية هذا الأسبوع} many{تم عمل {count} نشاطا منزليا هذا الأسبوع} other{تم عمل {count} نشاط منزلي هذا الأسبوع}}'**
+  /// **'{count, plural, =0{لم يتم عمل أي نشاط منزلي هذا الأسبوع بعد} =1{تم عمل نشاط منزلي واحد هذا الأسبوع} =2{تم عمل نشاطين منزليين هذا الأسبوع} few{تم عمل {count} أنشطة منزلية هذا الأسبوع} many{تم عمل {count} نشاطًا منزليًا هذا الأسبوع} other{تم عمل {count} نشاط منزلي هذا الأسبوع}}'**
   String parentWeekSummary(int count);
 
   /// BK-075 – BK-077 parent area (P01 – P04): (count, plural, =0(No home activities planned this week) =1(Planned this week: o
@@ -4370,7 +4370,7 @@ abstract class AppLocalizations {
   /// BK-075 – BK-077 parent area (P01 – P04): Every small try counts. Practise together at a calm moment.
   ///
   /// In ar, this message translates to:
-  /// **'كل محاولة صغيرة مهمة. تدربوا معا في وقت هادئ.'**
+  /// **'كل محاولة صغيرة مهمة. تدربوا معًا في وقت هادئ.'**
   String get parentWeekEncourage;
 
   /// BK-075 – BK-077 parent area (P01 – P04): Child mode opens after you give consent for (name).
@@ -4520,7 +4520,7 @@ abstract class AppLocalizations {
   /// BK-075 – BK-077 parent area (P01 – P04): Activity away from the screen
   ///
   /// In ar, this message translates to:
-  /// **'نشاط بعيدا عن الشاشة'**
+  /// **'نشاط بعيدًا عن الشاشة'**
   String get parentOffscreenTask;
 
   /// BK-075 – BK-077 parent area (P01 – P04): We did it today
@@ -4538,13 +4538,13 @@ abstract class AppLocalizations {
   /// BK-075 – BK-077 parent area (P01 – P04): Marked as done today. Thank you!
   ///
   /// In ar, this message translates to:
-  /// **'تم تسجيل النشاط كمكتمل اليوم. شكرا لك!'**
+  /// **'تم تسجيل النشاط كمكتمل اليوم. شكرًا لك!'**
   String get parentTaskDoneMarked;
 
   /// BK-075 – BK-077 parent area (P01 – P04): Marked as not done today. You can try tomorrow.
   ///
   /// In ar, this message translates to:
-  /// **'تم تسجيل النشاط كغير مكتمل اليوم. يمكنك المحاولة غدا.'**
+  /// **'تم تسجيل النشاط كغير مكتمل اليوم. يمكنك المحاولة غدًا.'**
   String get parentTaskNotDoneMarked;
 
   /// BK-075 – BK-077 parent area (P01 – P04): No home activities for this week yet. The specialist will add them.
@@ -4616,7 +4616,7 @@ abstract class AppLocalizations {
   /// BK-075 – BK-077 parent area (P01 – P04): These are notes about practice at home and at the center. They are not a test an
   ///
   /// In ar, this message translates to:
-  /// **'هذه ملاحظات عن التدريب في المنزل والمركز. ليست اختبارا ولا تشخيصا.'**
+  /// **'هذه ملاحظات عن التدريب في المنزل والمركز. ليست اختبارًا ولا تشخيصًا.'**
   String get parentNotDiagnosis;
 
   /// BK-075 – BK-077 parent area (P01 – P04): Shared on (date)
@@ -5108,31 +5108,31 @@ abstract class AppLocalizations {
   /// C03 (BK-063): title when every activity of today is done (NFR-SAFE-04). Egyptian Arabic via Codex CLI. gender: female or other.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{خلّصتي!} other{خلّصت!}}'**
+  /// **'{gender, select, female{أنهيتِ!} other{أنهيت!}}'**
   String childTodayDoneTitle(String gender);
 
   /// C03: calm line under the done title; does not push the child to keep playing. gender.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{برافو عليكي! نشوفك تاني.} other{برافو عليك! نشوفك تاني.}}'**
+  /// **'{gender, select, female{أحسنتِ! نراكِ قريبًا.} other{أحسنت! نراك قريبًا.}}'**
   String childTodayDoneBody(String gender);
 
   /// C03: no activity planned today. gender.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{مفيش لعب النهارده. ارتاحي شوية!} other{مفيش لعب النهارده. ارتاح شوية!}}'**
+  /// **'{gender, select, female{لا توجد ألعاب اليوم. استريحي قليلًا!} other{لا توجد ألعاب اليوم. استرح قليلًا!}}'**
   String childTodayEmpty(String gender);
 
   /// C03 / C06: button back to the child home C01.
   ///
   /// In ar, this message translates to:
-  /// **'يلا نرجع'**
+  /// **'لنرجع'**
   String get childTodayGoHome;
 
   /// C04 (BK-065): big start button of the activity details.
   ///
   /// In ar, this message translates to:
-  /// **'يلا نبدأ'**
+  /// **'هيا نبدأ'**
   String get childDetailsStart;
 
   /// C04: button that plays the activity goal again. gender.
@@ -5144,19 +5144,19 @@ abstract class AppLocalizations {
   /// C06 day-completed variant (FR-CM-02): ribbon after the last activity of today. gender.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{خلّصتي لعب النهارده كله!} other{خلّصت لعب النهارده كله!}}'**
+  /// **'{gender, select, female{أنهيتِ كل ألعاب اليوم!} other{أنهيت كل ألعاب اليوم!}}'**
   String childDayCompletedPraise(String gender);
 
   /// C07 (BK-067): label of a badge not reached yet; no pressure. gender.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{العبي وخليها بتاعتك} other{العب وخليها بتاعتك}}'**
+  /// **'{gender, select, female{العبي ليصبح لكِ} other{العب ليصبح لك}}'**
   String childBadgeNotYet(String gender);
 
   /// C07: label of a reached badge. gender.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{خَدتيها!} other{خَدتها!}}'**
+  /// **'{gender, select, female{حصلتِ عليه!} other{حصلت عليه!}}'**
   String childBadgeGot(String gender);
 
   /// C07: badge name under the badge picture. badge: the badge id.
@@ -5168,13 +5168,13 @@ abstract class AppLocalizations {
   /// C08 (BK-067, D24): label of a reward not unlocked yet; the number is a milestone, never a price.
   ///
   /// In ar, this message translates to:
-  /// **'{count, plural, =1{بتتفتح عند نجمة واحدة} =2{بتتفتح عند نجمتين} few{بتتفتح عند {count} نجوم} many{بتتفتح عند {count} نجمة} other{بتتفتح عند {count} نجمة}}'**
+  /// **'{count, plural, =1{تُفتح عند نجمة واحدة} =2{تُفتح عند نجمتين} few{تُفتح عند {count} نجوم} many{تُفتح عند {count} نجمة} other{تُفتح عند {count} نجمة}}'**
   String childRewardOpensAt(int count);
 
   /// C08: label of an unlocked reward.
   ///
   /// In ar, this message translates to:
-  /// **'بقت بتاعتك!'**
+  /// **'أصبحت لك!'**
   String get childRewardYours;
 
   /// C08: section where the child picks the avatar and its frame.
@@ -5198,19 +5198,19 @@ abstract class AppLocalizations {
   /// C09 (BK-067): label of a world the child visited; no numbers (D23). gender, world.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{{world}: إنتي لعبتي هنا} other{{world}: إنت لعبت هنا}}'**
+  /// **'{gender, select, female{{world}: لعبتِ هنا} other{{world}: لعبت هنا}}'**
   String childProgressPlayed(String gender, String world);
 
   /// C09: world not visited yet. gender, world.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{{world}: هتروحي له في رحلتك} other{{world}: هتروحه في رحلتك}}'**
+  /// **'{gender, select, female{{world}: ستصلين إليه في رحلتك} other{{world}: ستصل إليه في رحلتك}}'**
   String childProgressNotYet(String gender, String world);
 
   /// C09: label of the child on the journey path. gender.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{إنتي هنا!} other{إنت هنا!}}'**
+  /// **'{gender, select, female{أنتِ هنا!} other{أنت هنا!}}'**
   String childProgressYouAreHere(String gender);
 
   /// S02 (BK-078): tag shown to the specialist over the player in a center session.
@@ -6554,7 +6554,7 @@ abstract class AppLocalizations {
   /// BK-085 Recall: chip while the game shows the sequence. gender: female or other (D70). Arabic: Egyptian, Codex CLI.
   ///
   /// In ar, this message translates to:
-  /// **'{gender, select, female{بصي} other{بص}}'**
+  /// **'{gender, select, female{انظري} other{انظر}}'**
   String playWatchLabel(String gender);
 
   /// BK-085 Recall: chip when the child repeats the sequence. Arabic: Egyptian, Codex CLI.
@@ -6566,19 +6566,19 @@ abstract class AppLocalizations {
   /// BK-085 Recall: button that shows the sequence again. Arabic: Egyptian, Codex CLI.
   ///
   /// In ar, this message translates to:
-  /// **'وريني تاني'**
+  /// **'أرني مرة أخرى'**
   String get playShowAgain;
 
   /// BK-085 Story: page button (screen-reader name). Arabic: Egyptian, Codex CLI.
   ///
   /// In ar, this message translates to:
-  /// **'الصفحة الجاية'**
+  /// **'الصفحة التالية'**
   String get playNextPage;
 
   /// BK-085 Story: page button (screen-reader name). Arabic: Egyptian, Codex CLI.
   ///
   /// In ar, this message translates to:
-  /// **'الصفحة اللي فاتت'**
+  /// **'الصفحة السابقة'**
   String get playPreviousPage;
 
   /// UX U22 Story: screen-reader name of the page dots. page, total: numbers in the child's digits.
@@ -6590,25 +6590,25 @@ abstract class AppLocalizations {
   /// BK-086 gap draft #27: card the child taps when the picture is not the one asked for. Arabic: Egyptian, Codex CLI.
   ///
   /// In ar, this message translates to:
-  /// **'مش دي'**
+  /// **'ليست هذه'**
   String get playNotThisOne;
 
   /// BK-085 Maze: arrow button (screen-reader name). Arabic: Egyptian, Codex CLI.
   ///
   /// In ar, this message translates to:
-  /// **'فوق'**
+  /// **'أعلى'**
   String get playMoveUp;
 
   /// BK-085 Maze: arrow button (screen-reader name). Arabic: Egyptian, Codex CLI.
   ///
   /// In ar, this message translates to:
-  /// **'تحت'**
+  /// **'أسفل'**
   String get playMoveDown;
 
   /// BK-085 Maze: arrow button; the child's real left, never mirrored (catalog 2.8). Arabic: Egyptian, Codex CLI.
   ///
   /// In ar, this message translates to:
-  /// **'شمال'**
+  /// **'يسار'**
   String get playMoveLeft;
 
   /// BK-085 Maze: arrow button; the child's real right, never mirrored (catalog 2.8). Arabic: Egyptian, Codex CLI.
@@ -6632,7 +6632,7 @@ abstract class AppLocalizations {
   /// BK-085 Scene: screen-reader name of a picture to find. item: the thing's name. Arabic: Egyptian, Codex CLI.
   ///
   /// In ar, this message translates to:
-  /// **'دور على {item}'**
+  /// **'ابحث عن {item}'**
   String playFindItem(String item);
 
   /// BK-085 Scene: screen-reader name of the big scene picture. Arabic: Egyptian, Codex CLI.

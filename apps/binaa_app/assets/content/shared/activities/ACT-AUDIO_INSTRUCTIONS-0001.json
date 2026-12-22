@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-AUDIO_INSTRUCTIONS-0001",
-  "version": 2,
+  "version": 3,
   "engineId": "ENG.AUDIO_INSTRUCTIONS",
   "locales": [
     "ar",
