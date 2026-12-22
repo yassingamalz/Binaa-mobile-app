@@ -5,5 +5,39 @@
     "Ask your child to bring two things you name, then three.",
     "Sort things at home together, like spoons and forks.",
     "Talk about the steps of a daily task in order: first, then, last."
-  ]
+  ],
+  "games": {
+    "COG.MEM": {
+      "whatItTrains": "Remembering things after they are hidden.",
+      "howToHelp": "Name each picture while it is showing, and wait a little before you help."
+    },
+    "COG.LOG": {
+      "whatItTrains": "Finding the rule, like which one is different or what comes next.",
+      "howToHelp": "Ask \"What is the same here?\" and let your child point before choosing."
+    },
+    "COG.PRB": {
+      "whatItTrains": "Looking for a way when it is not clear at first.",
+      "howToHelp": "Let your child try once or twice, then show only one step."
+    },
+    "COG.CLS": {
+      "whatItTrains": "Putting things of the same kind together.",
+      "howToHelp": "Say the name of the group: \"This is fruit\". Do the same while you tidy up at home."
+    },
+    "COG.SEQ": {
+      "whatItTrains": "Knowing what comes first and what comes next.",
+      "howToHelp": "Say it together: first, then, last."
+    },
+    "COG.CAE": {
+      "whatItTrains": "Seeing that what we do makes something happen.",
+      "howToHelp": "Before the touch, ask \"What will happen?\""
+    },
+    "COG.PLN": {
+      "whatItTrains": "Thinking about the steps before starting.",
+      "howToHelp": "Before moving, follow the way together with a finger in the air."
+    },
+    "COG.REL": {
+      "whatItTrains": "Knowing which things go together, like a brush and toothpaste.",
+      "howToHelp": "Ask \"What do we use this with?\" and show the real thing at home."
+    }
+  }
 }

@@ -337,7 +337,16 @@ void main() {
     test('the bundled catalogue has the tasks with both languages', () async {
       TestWidgetsFlutterBinding.ensureInitialized();
       final list = await loadOffscreenCatalog();
-      expect(list.length, greaterThanOrEqualTo(8));
+      expect(list.length, greaterThanOrEqualTo(32));
+      // BK-135: at least three for each of the nine worlds, kept together.
+      final worlds = [for (final t in list) t.primarySkill.split('.').first];
+      expect(worlds.toSet(), hasLength(9));
+      for (final w in worlds.toSet()) {
+        expect(worlds.where((x) => x == w).length, greaterThanOrEqualTo(3));
+        final first = worlds.indexOf(w);
+        final last = worlds.lastIndexOf(w);
+        expect(worlds.sublist(first, last + 1).toSet(), {w});
+      }
       final t = list.firstWhere((t) => t.taskId == 'OST-MOT-0001');
       expect(t.primarySkill, 'MOT.FIN');
       expect(t.task.ar, isNotEmpty);
@@ -367,7 +376,17 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       await _tap(tester, const Key('offscreenTemplate'));
-      await tester.tap(find.byKey(const Key('template_OST-DLS-0001')).last);
+      // BK-135: a long list, grouped by world; the menu scrolls.
+      final item = find.byKey(const Key('template_OST-DLS-0001'));
+      await tester.scrollUntilVisible(
+        item,
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.byKey(const Key('templateWorld_DLS')), findsWidgets);
+      await tester.ensureVisible(item.last);
+      await tester.pumpAndSettle();
+      await tester.tap(item.last);
       await tester.pumpAndSettle();
       await _tap(tester, const Key('offscreenSave'));
       final plan = (await backend.childPlan(nour))!;

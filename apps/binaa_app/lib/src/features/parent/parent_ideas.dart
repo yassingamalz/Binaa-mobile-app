@@ -1,7 +1,8 @@
 /// P07 – Ideas to play together / أفكار للعب معًا (BK-128, FR-PA-10).
 ///
 /// Short activities away from the screen that a family can do with things
-/// from home, one of them as the idea of the day on P01. The texts are the
+/// from home, one of them as the idea of the day on P01. The parent can
+/// choose a skill world and keep favourites on the device (BK-135). The texts are the
 /// off-screen tasks of the bundled content (folder
 /// `offscreen-tasks/` of each language, D17), never code. General ideas: not the child's
 /// plan (FR-PA-09), nothing about the child's results, nothing recorded.
@@ -18,12 +19,15 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../child/skill_world.dart';
 import '../../common/illustrations.dart';
+import '../../common/secondary_button.dart';
 import '../../data/local_results.dart' show clockProvider;
 import '../../play/activity_catalog.dart'
     show bundledContentFilesProvider, contentReaderProvider;
 import '../common/adult_widgets.dart';
+import 'parent_device_store.dart';
 import 'parent_general_guidance.dart';
 import 'parent_widgets.dart';
+import 'parent_world_filter.dart';
 
 /// One idea in one language.
 @immutable
@@ -91,13 +95,39 @@ final homeIdeasProvider = FutureProvider.family<List<HomeIdea>, String>((
   return out;
 });
 
-/// The idea of [day]: the next one every day, all in turn.
+/// The ideas of each domain, in the order of the skill worlds.
+List<List<HomeIdea>> _byWorld(List<HomeIdea> ideas) {
+  final groups = <String, List<HomeIdea>>{
+    for (final w in SkillWorld.values) w.domainCode: [],
+  };
+  for (final i in ideas) {
+    groups.putIfAbsent(i.domain, () => []).add(i);
+  }
+  return [...groups.values.where((g) => g.isNotEmpty)];
+}
+
+/// One idea of each world, then the next of each: the list "all" is varied
+/// from the first lines.
+List<HomeIdea> mixedIdeas(List<HomeIdea> ideas) {
+  final groups = _byWorld(ideas);
+  return [
+    for (var i = 0; groups.any((g) => i < g.length); i++)
+      for (final g in groups)
+        if (i < g.length) g[i],
+  ];
+}
+
+/// The idea of [day]: another world every day, and in each world the next
+/// idea when its turn comes again, so that all come round (BK-135). The
+/// same day always gives the same idea.
 HomeIdea? ideaOfTheDay(List<HomeIdea> ideas, DateTime day) {
   if (ideas.isEmpty) return null;
   final n =
       DateTime.utc(day.year, day.month, day.day).millisecondsSinceEpoch ~/
       Duration.millisecondsPerDay;
-  return ideas[n % ideas.length];
+  final groups = _byWorld(ideas);
+  final group = groups[n % groups.length];
+  return group[(n ~/ groups.length) % group.length];
 }
 
 /// P01: the idea of the day, with the way to all of them.
@@ -200,26 +230,82 @@ class WorldBadge extends StatelessWidget {
 }
 
 /// P07.
-class ParentIdeasScreen extends ConsumerWidget {
-  const ParentIdeasScreen({super.key, required this.onBack});
+class ParentIdeasScreen extends ConsumerStatefulWidget {
+  const ParentIdeasScreen({super.key, required this.onBack, this.onOpenGames});
 
   final VoidCallback onBack;
 
+  /// P08, what each game is for (BK-136); no tile when null.
+  final VoidCallback? onOpenGames;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ParentIdeasScreen> createState() => _ParentIdeasScreenState();
+}
+
+class _ParentIdeasScreenState extends ConsumerState<ParentIdeasScreen> {
+  /// Ideas shown at first and added by "more ideas": the tips below stay
+  /// within reach.
+  static const int _step = 9;
+
+  WorldChoice _choice = const WorldChoice.all();
+  int _shown = _step;
+
+  void _choose(WorldChoice choice) => setState(() {
+    _choice = choice;
+    _shown = _step;
+  });
+
+  List<Widget> _ideas(AppLocalizations l10n, List<HomeIdea> all) {
+    final favourites = ref.watch(favouriteIdeasProvider);
+    final world = _choice.world;
+    final list = [
+      for (final i in mixedIdeas(all))
+        if (_choice.isAll ||
+            (_choice.favourites && favourites.contains(i.id)) ||
+            (world != null && worldOfDomain(i.domain) == world))
+          i,
+    ];
+    return [
+      WorldFilterRow(
+        worlds: {for (final i in all) ?worldOfDomain(i.domain)},
+        withFavourites: true,
+        choice: _choice,
+        onChoose: _choose,
+      ),
+      if (list.isEmpty && _choice.favourites)
+        AdultMessage(
+          key: const Key('parentNoFavourites'),
+          l10n.parentIdeasNoFavourites,
+        ),
+      for (final idea in list.take(_shown)) _IdeaCard(idea: idea),
+      if (list.length > _shown)
+        Padding(
+          padding: const EdgeInsets.only(bottom: BinaaSpacing.md),
+          child: SecondaryButton(
+            key: const Key('parentIdeasShowMore'),
+            label: l10n.parentIdeasShowMore,
+            icon: Icons.expand_more_rounded,
+            centerLabel: true,
+            onPressed: () => setState(() => _shown += _step),
+          ),
+        ),
+      AdultMessage(l10n.parentIdeasNote),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final code = Localizations.localeOf(context).languageCode;
+    final world = _choice.world;
     return AdultPage.twoColumns(
       key: const Key('parentIdeasScreen'),
       title: l10n.parentIdeasTitle,
       subtitle: l10n.parentIdeasSubtitle,
-      onBack: onBack,
+      onBack: widget.onBack,
       picture: AdultPicture.family,
       first: switch (ref.watch(homeIdeasProvider(code))) {
-        AsyncData(:final value) => [
-          for (final idea in value) _IdeaCard(idea: idea),
-          AdultMessage(l10n.parentIdeasNote),
-        ],
+        AsyncData(:final value) => _ideas(l10n, value),
         AsyncError() => [
           ParentLoadError(
             onRetry: () => ref.invalidate(homeIdeasProvider(code)),
@@ -228,29 +314,78 @@ class ParentIdeasScreen extends ConsumerWidget {
         _ => [const ParentLoading()],
       },
       second: [
-        // Tips for every skill world, not only those of the plan.
+        if (widget.onOpenGames case final open?) ParentGamesTile(onTap: open),
+        // Tips for every skill world, not only those of the plan; for the
+        // chosen world only when there is one.
         GeneralGuidanceSection(
-          skillIds: [for (final w in SkillWorld.values) w.domainCode],
+          skillIds: [
+            for (final w in SkillWorld.values)
+              if (world == null || w == world) w.domainCode,
+          ],
         ),
       ],
     );
   }
 }
 
-class _IdeaCard extends StatelessWidget {
+/// The way to P08 (BK-136), from P02 and P07.
+class ParentGamesTile extends StatelessWidget {
+  const ParentGamesTile({super.key, required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ParentNavTile(
+      key: const Key('parentGamesOpen'),
+      icon: Icons.extension_outlined,
+      title: l10n.parentGamesTile,
+      hint: l10n.parentGamesTileHint,
+      onTap: onTap,
+    );
+  }
+}
+
+class _IdeaCard extends ConsumerWidget {
   const _IdeaCard({required this.idea});
 
   final HomeIdea idea;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final tokens = BinaaTokens.of(context);
+    final kept = ref.watch(
+      favouriteIdeasProvider.select((f) => f.contains(idea.id)),
+    );
     return AdultCard(
       key: Key('parentIdea_${idea.id}'),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _IdeaHead(idea: idea),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: _IdeaHead(idea: idea)),
+              IconButton(
+                key: Key('parentIdeaKeep_${idea.id}'),
+                tooltip: kept
+                    ? l10n.parentIdeaUnkeep(idea.title)
+                    : l10n.parentIdeaKeep(idea.title),
+                isSelected: kept,
+                constraints: const BoxConstraints(
+                  minWidth: BinaaSizes.minTouchTarget,
+                  minHeight: BinaaSizes.minTouchTarget,
+                ),
+                color: tokens.primaryDark,
+                icon: const Icon(Icons.favorite_border_rounded),
+                selectedIcon: const Icon(Icons.favorite_rounded),
+                onPressed: () =>
+                    ref.read(favouriteIdeasProvider.notifier).toggle(idea.id),
+              ),
+            ],
+          ),
           HowToHelpTile(
             key: Key('parentIdeaHelp_${idea.id}'),
             parts: [

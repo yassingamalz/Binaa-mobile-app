@@ -111,6 +111,7 @@ Scope: **T** = tenant table (has `center_id`), **G** = global table (shared by a
 | | `result_events` | T | System (ingest), append-only | Game events, `source = game` (CAT§2.5) |
 | | `trial_facts` | T | System (trigger) | Typed copy of `trial_result` fields for queries |
 | | `parent_reports` | T | Guardian | `source = parent_report` (FR-AS-09) |
+| | `home_feedback` | T | Guardian | Ready answers after a home activity (D82, FR-PA-12); not a measurement |
 | | `skill_summaries` | T | System | Per child, skill, day, context, source (FR-RA-03) |
 | Parent visibility | `releases` | T | Specialist | Frozen parent-facing snapshots (D26, FR-PA-05) |
 | Rewards | `reward_definitions` | G | System | Milestone rewards, auto-unlock, no prices (D24) |
@@ -330,6 +331,7 @@ Core tables have full DDL in section 11. This section lists the fields of every 
 | `result_events` | see DDL 11.6 | |
 | `trial_facts` | `event_id` (PK, → result_events) · `center_id` · `child_id` · `session_id` · `primary_skill_id` · `context` · `is_free_practice` · `outcome` · `attempts` · `response_ms_first`, `response_ms_final` · `hints_used` · `highest_hint_level` · `assisted`, `independent` · `adult_assisted` · `error_type` · `device_time` | Filled by trigger from `trial_result` payload; same RLS as `result_events` |
 | `parent_reports` | see DDL 11.6 | |
+| `home_feedback` | see DDL 11.6 | One row per assignment, day and guardian; same day only; no free text (D82) |
 | `skill_summaries` | `center_id` · `child_id` · `skill_id` · `skill_role` (`primary`, `secondary`) · `day: date` (device local date) · `context` · `source` · `is_free_practice` · `trials`, `correct_independent`, `correct_assisted`, `incorrect`, `timed_out`, `modelled`, `hints`, `median_response_ms` · `activities_completed`, `activities_stopped_early` · `refreshed_at` | Derived; no cross-skill total column exists (FR-RA-04) |
 
 ### 6.8 Visibility, rewards, privacy operations
@@ -473,6 +475,7 @@ Ordering inside a session uses `device_time`, then `payload.trialIndex`.
 - RPC `ingest_events(device_id uuid, events jsonb)` takes a batch. Per event it returns `accepted`, `duplicate` or `rejected` with a reason code (`no_consent`, `not_linked`, `unknown_assignment`, `invalid_payload`). Accepted and duplicate events are removed from the device queue. Rejected events are kept on the device for a limited time and reported (NFR-OFF-11) [Suggestion].
 - Checks inside `ingest_events` (security definer, see 12.2): caller may open this child (guardian link or case assignment); active consent exists (FR-ID-09); `context` matches the caller's role (guardian → `home`, specialist → `center_session`); `assignment_id` belongs to the child, or `is_free_practice = true`; payload valid for the event type.
 - RPC `push_parent_reports(reports jsonb)` (idempotent on client UUID) and normal `update` on `child_comfort_settings` with `row_version` for comfort settings.
+- RPC `guardian_home_feedback(p_child, p_assignment, p_answers, p_day, p_device_time)` replaces the caller's ready answers of that day; an empty list removes the row (D82). It needs a connection, like the done / not-done mark (`guardian_report_task`).
 - `devices.last_sync_at` and `pending_events_reported` are updated on every push (FR-SY-03, -04).
 
 **Conflicts (NFR-OFF-06)**
@@ -995,6 +998,24 @@ create table public.parent_reports (
   foreign key (center_id, assignment_id) references public.assignments (center_id, id)
 );
 
+create table public.home_feedback (
+  id                  uuid primary key default gen_random_uuid(),
+  center_id           uuid not null,
+  child_id            uuid not null,
+  assignment_id       uuid not null,
+  answers             text[] not null
+                      check (cardinality(answers) between 1 and 5
+                             and answers <@ array['liked','tired','too_easy','too_difficult','needed_help']::text[]
+                             and not (answers @> array['too_easy','too_difficult']::text[])),
+  for_date            date not null,
+  reported_by         uuid not null references public.profiles (id),
+  device_time         timestamptz not null,
+  server_received_at  timestamptz not null default now(),
+  unique (assignment_id, for_date, reported_by),
+  foreign key (center_id, child_id) references public.children (center_id, id),
+  foreign key (center_id, assignment_id) references public.assignments (center_id, id)
+);
+
 create table public.developmental_profile_entries (
   id          uuid primary key default gen_random_uuid(),
   center_id   uuid not null,
@@ -1199,6 +1220,7 @@ Accepted risk [Suggestion]: a guardian with technical skill could send made-up `
 | `devices` | R center | R center tablets + devices of own children | R U own devices | fn `ingest_events` updates |
 | `play_sessions`, `result_events`, `trial_facts`, `skill_summaries` | **fn audit (D32)** | R own | **– (D26)**; completion via fn `guardian_completion` | I via fn `ingest_events` only |
 | `parent_reports` | **fn audit (D32)** | R own | R I own | – |
+| `home_feedback` | **fn audit (D32)** | R own | R own; writes via fn `guardian_home_feedback` | – |
 | `releases` | **fn audit (D32)** | R I U own (release, revoke) | **R own where `revoked_at is null` (D26)** | – |
 | `review_marks` | **fn audit (D32)** | R I own | – | – |
 | `domains`, `skills`, `developmental_levels`, `engines`, `engine_skills` | R | R | R | R (cached) |
@@ -1563,6 +1585,7 @@ Admins read the log for their center (viewer Later, FR-AD-06). Details never con
 | FR-AS-01 – FR-AS-10 | `assignments`, `assignment_history` (9.3, 11.5) |
 | FR-AS-08, FR-CM-03 | `free_practice_settings`, `is_free_practice` (12.4 D27) |
 | FR-AS-09, FR-PA-07 | `parent_reports` (7, 11.6) |
+| FR-PA-12 | `home_feedback` (7, 11.6) |
 | FR-CM-13 – FR-CM-16 | `reward_definitions`, `child_reward_unlocks`, `child_progress`, `child_avatars` (6.8) |
 | FR-CS-02, FR-CS-03 | `context` derived by role in ingest; `adult_assist` events (7, 10.5) |
 | FR-RA-01 – FR-RA-11 | `result_events`, `trial_facts`, `skill_summaries`, `v_child_evidence`, no cross-skill total (6.7, 7, 10) |

@@ -15,6 +15,7 @@ import '../auth/sign_in_screen.dart';
 import '../common/adult_text_scale.dart';
 import '../child/game_sound_setting.dart';
 import '../common/adult_widgets.dart';
+import '../parent/parent_reminder.dart';
 import '../specialist/specialist_screen.dart';
 import 'device_data.dart';
 
@@ -226,6 +227,12 @@ class SettingsScreen extends ConsumerWidget {
                   ],
                 ),
         ),
+        // BK-136: only for families, where the device can remind.
+        if (ref.watch(reminderSchedulerProvider).available &&
+            (account == null || account.has(AdultRole.guardian))) ...[
+          heading(l10n.parentReminderSection),
+          const _ReminderCard(),
+        ],
         // BK-051: whether this device still holds results (FR-SY-04).
         SyncStatusCard(
           showRejected: account?.has(AdultRole.specialist) ?? false,
@@ -310,6 +317,8 @@ Future<void> signOutWithPurge(
   );
   if (confirmed != true) return;
   await container.read(signOutPurgeProvider)();
+  // BK-136: no reminder for whoever uses the device next.
+  await container.read(parentReminderProvider.notifier).turnOff();
   await container.read(sessionProvider.notifier).signOut();
   forgetChildDataInMemory(container);
   onSignedOut();
@@ -475,6 +484,64 @@ class _SignOutDialogState extends State<_SignOutDialog> {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The optional reminder to play together (BK-136): a switch, off at first,
+/// and the time once it is on.
+class _ReminderCard extends ConsumerWidget {
+  const _ReminderCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = BinaaTokens.of(context);
+    final text = Theme.of(context).textTheme;
+    final choice = ref.watch(parentReminderProvider);
+    final reminder = ref.read(parentReminderProvider.notifier);
+    return AdultCard(
+      key: const Key('settingsReminderCard'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SwitchListTile(
+            key: const Key('settingsReminder'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              l10n.parentReminderSwitch,
+              style: text.titleMedium?.copyWith(color: tokens.ink),
+            ),
+            subtitle: Text(
+              l10n.parentReminderHint,
+              style: text.bodyMedium?.copyWith(color: tokens.inkMuted),
+            ),
+            value: choice.on,
+            onChanged: (on) => on ? reminder.turnOn() : reminder.turnOff(),
+          ),
+          if (choice.refused)
+            AdultMessage(
+              key: const Key('settingsReminderRefused'),
+              l10n.parentReminderNotAllowed,
+            ),
+          if (choice.on)
+            SecondaryButton(
+              key: const Key('settingsReminderTime'),
+              label: l10n.parentReminderTime(
+                MaterialLocalizations.of(context).formatTimeOfDay(choice.time),
+              ),
+              icon: Icons.schedule_rounded,
+              centerLabel: true,
+              onPressed: () async {
+                final time = await showTimePicker(
+                  context: context,
+                  initialTime: choice.time,
+                );
+                if (time != null) await reminder.changeTime(time);
+              },
+            ),
+        ],
       ),
     );
   }

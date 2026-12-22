@@ -14,7 +14,7 @@
 Binaa – بناء  (one Flutter app, D10; Arabic RTL default + English LTR)
 ├── Shared / auth            A01–A08   splash, welcome, sign in, profile picker, consent, settings, adult gate
 ├── Module: تنمية المهارات / Skill Building  (child mode, landscape, D8)   C01–C09
-├── Parent area               P01–P07   (portrait on phone, both on tablet, D8)
+├── Parent area               P01–P08   (portrait on phone, both on tablet, D8)
 ├── Specialist tablet tools   S01–S02   (center tablet, PIN, D11)
 ├── [Future] Communication module      messaging, notes to specialist (BK-030; D9)
 └── [Future] Center operations         appointments, sessions, finance, reception (D20: after the pilot)
@@ -80,7 +80,7 @@ Roles: **G** guardian/parent, **Sp** specialist, **Ad** admin, **Ch** child (no 
 | A03 | Sign in / تسجيل الدخول | G, Sp, Ad | Shared | Free | A02 → A05 (first run) or A04; sub-flows: password recovery, accept invitation | MVP | – | [Suggestion] accounts created by the center by invitation; no open self-registration |
 | A04 | Profile picker / اختيار الملف | G, Sp, Ch | Shared | Free | A03 / A01 → P01, S01 or C01 | MVP | BK-032_02 (adapted) | **D22**: shows only the account's roles and linked children; reception, center manager and system-admin cards removed (D20, D2). Picking a child starts child mode |
 | A05 | Consent / الموافقة | G | Shared | Free | First guardian sign-in → A04; later view/withdraw from A06 | MVP | – | Legal text pending D7 |
-| A06 | Settings / الإعدادات | G, Sp | Shared | Free | P01 / S01 menu → back | MVP | – | Language, sound, animation, low-stimulation, high contrast, profile, help, about, sign out |
+| A06 | Settings / الإعدادات | G, Sp | Shared | Free | P01 / S01 menu → back | MVP | – | Language, sound, animation, low-stimulation, high contrast, profile, help, about, sign out; for guardians on phones and tablets an optional reminder, off at first (BK-136) |
 | A07 | Adult gate or specialist PIN (dialog) / بوابة الكبار أو رمز الأخصائي | G, Sp | Shared | Follows host screen | Every exit from child mode and every entry to an adult area → target screen or back to child mode | MVP | – | **D11**: parental gate for guardians, PIN for specialists |
 | A08 | Notifications / الإشعارات | G | Shared | Free | P01 bell → item target | **Candidate** (MVP or later, BK-023) | – | No personal data in previews; content follows D26 |
 
@@ -108,12 +108,13 @@ All parent routes: role G; portrait on phone, both on tablet (D8); entered from 
 | ID | Screen (en / ar) | Entry → exit | Scope | Decision notes |
 | --- | --- | --- | --- | --- |
 | P01 | Parent home / الرئيسية | A04, A07 → P02–P05, A06, A08, child switcher (A04) | MVP | Child summary header with child switcher (siblings) |
-| P02 | Home activities and weekly plan / أنشطة المنزل والخطة الأسبوعية | P01 → "start child mode" → C01 | MVP | "How to help" guidance per activity (curriculum 7); off-screen task feedback |
+| P02 | Home activities and weekly plan / أنشطة المنزل والخطة الأسبوعية | P01 → "start child mode" → C01 | MVP | "How to help" guidance per activity (curriculum 7); off-screen task feedback; after an activity done today, optional ready answers to "How did it go?", also on P01 (D82, BK-136); tile to P08 |
 | P03 | Progress / التقدم | P01 → back | MVP | **[Assumption – pending D26]** option C: activity done / not done shown automatically after sync; per-skill progress and goals only after the specialist releases them. Plain words, no scores to compare |
 | P04 | Recommendations and notes / التوصيات والملاحظات | P01, A08 → back | MVP | Only notes the specialist marks releasable (**[Assumption – pending D26]**) |
 | P05 | Child settings / إعدادات الطفل | P01, child rail Settings via A07 → back | MVP | Child-mode access, sound, animation, low-stimulation, numerals (D16); specialist accommodations read-only [Suggestion] |
 | P06 | Contact with the center / التواصل مع المركز | P01 → its four pages | D81 (BK-030) | Hub with four tiles and what is new. Pages: announcements, messages (with the child's specialists; says it is not for emergencies and who reads), appointments (confirm or ask for another time), documents and forms (a form is filled in once). Not reachable from child mode |
-| P07 | Ideas to play together / أفكار للعب معًا | P01 → back | MVP | Off-screen ideas and general tips for all worlds (BK-128) |
+| P07 | Ideas to play together / أفكار للعب معًا | P01 → P08, back | MVP | Off-screen ideas and general tips for all worlds (BK-128); choose a world; favourites kept on the device (BK-135) |
+| P08 | What each game is for / فائدة كل لعبة | P02, P07 → back | MVP | The games by world, each with what it trains and how to help; general advice, no codes (BK-136) |
 | – | Invoices, reports | – | Later | D20 (operations), reports after pilot |
 
 ### 2.4 Binaa app – specialist tablet tools

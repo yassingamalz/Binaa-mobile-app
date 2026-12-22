@@ -5,5 +5,35 @@
     "Count things together: stairs, spoons, apples.",
     "Point to numbers on clocks, doors and packets.",
     "Say the first letter of your child's name when you see it."
-  ]
+  ],
+  "games": {
+    "ACA.NUM": {
+      "whatItTrains": "Knowing what numbers look like.",
+      "howToHelp": "Point to the same number at home, like on the clock."
+    },
+    "ACA.CNT": {
+      "whatItTrains": "Counting things one by one.",
+      "howToHelp": "Count aloud together, one touch for each thing."
+    },
+    "ACA.MTH": {
+      "whatItTrains": "Knowing big and small, more and fewer.",
+      "howToHelp": "Compare real things: a big cup and a small cup."
+    },
+    "ACA.LET": {
+      "whatItTrains": "Knowing what letters look like.",
+      "howToHelp": "Start with the first letter of your child's name."
+    },
+    "ACA.PHO": {
+      "whatItTrains": "Hearing the sounds inside a word.",
+      "howToHelp": "Say the word slowly and stretch the first sound."
+    },
+    "ACA.RDR": {
+      "whatItTrains": "Getting ready to read.",
+      "howToHelp": "Read together and let your child turn the page and point."
+    },
+    "ACA.WRR": {
+      "whatItTrains": "Getting ready to write.",
+      "howToHelp": "Let your child draw lines and circles on a big sheet of paper."
+    }
+  }
 }

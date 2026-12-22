@@ -158,6 +158,53 @@ void main() {
     }
   });
 
+  testWidgets('BK-136: what the parent said, under the home activity, as the '
+      'view of the family', (tester) async {
+    final backend = await pumpDashboard(
+      tester,
+      signInAs: DemoAccounts.specialist,
+      location: '/children/$nour/results',
+      locale: const Locale('en'),
+    );
+    final said = find.byKey(const Key('parentSaid_asg-nour-1'));
+    await tester.scrollUntilVisible(
+      said,
+      200,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .last,
+    );
+    expect(
+      find.descendant(of: said, matching: find.textContaining('not a measure')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: said,
+        matching: find.textContaining('Too difficult · The child needed help'),
+      ),
+      findsOneWidget,
+    );
+    // Newest first, and never part of the figures.
+    final to = DateTime.utc(testNow.year, testNow.month, testNow.day);
+    final r = await backend.childResults(
+      nour,
+      from: to.subtract(const Duration(days: 60)),
+      to: to,
+    );
+    final days = [
+      for (final f
+          in r.adherence
+              .firstWhere((a) => a.assignment.id == 'asg-nour-1')
+              .feedback)
+        f.day,
+    ];
+    expect(days, hasLength(4));
+    expect(days, [...days]..sort((a, b) => b.compareTo(a)));
+  });
+
   testWidgets('W07 drill-down lists sessions, then trials', (tester) async {
     await pumpDashboard(
       tester,
@@ -213,6 +260,7 @@ void main() {
         l.dashGoalCriteriaMet,
         l.dashGoalCriteriaNotYet,
         l.dashAdherenceHelp,
+        l.dashFeedbackTitle,
         l.dashColIndependent,
         l.dashColAssisted,
       ].join(' ').toLowerCase();

@@ -732,6 +732,15 @@ def home_section(c: Content, kind: str, ident: str, entry: dict, facts: list[lis
                     shown(ar[n] if n < len(ar) else None, "ar"),
                     shown(en[n] if n < len(en) else None, "en"),
                 ])
+        elif key == "games":
+            # BK-136: per skill, what its games train and how to help.
+            for skill in dict.fromkeys([*(ar or {}), *(en or {})]):
+                for part in ("whatItTrains", "howToHelp"):
+                    rows.append([
+                        f"{c.skill(skill)}: {HOME_TEXT_LABELS.get(part, part)}",
+                        shown((ar or {}).get(skill, {}).get(part), "ar"),
+                        shown((en or {}).get(skill, {}).get(part), "en"),
+                    ])
         else:
             rows.append([label, shown(_wording(ar), "ar"), shown(_wording(en), "en")])
     review = entry.get("review") or {}

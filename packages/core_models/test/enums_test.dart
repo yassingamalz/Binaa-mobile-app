@@ -141,6 +141,18 @@ void main() {
       'done',
       'not_done',
     ], ParentReportOutcome.fromWire);
+    expectWire(HomeFeedbackAnswer.values, [
+      'liked',
+      'tired',
+      'too_easy',
+      'too_difficult',
+      'needed_help',
+    ], HomeFeedbackAnswer.fromWire);
+    expect(
+      HomeFeedbackAnswer.parseAll(['needed_help', 'liked', 'from_later']),
+      {HomeFeedbackAnswer.liked, HomeFeedbackAnswer.neededHelp},
+    );
+    expect(HomeFeedbackAnswer.parseAll(null), isEmpty);
     expectWire(ObservationVisibility.values, [
       'private',
       'releasable',

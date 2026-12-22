@@ -5,5 +5,43 @@
     "Name what your child is looking at or doing.",
     "Wait a little after you speak so your child has time to answer.",
     "Read a picture book together and point to the pictures."
-  ]
+  ],
+  "games": {
+    "LNG.REC": {
+      "whatItTrains": "Understanding words and sentences.",
+      "howToHelp": "Speak in short sentences and point while you speak."
+    },
+    "LNG.EXP": {
+      "whatItTrains": "Showing or saying what one wants.",
+      "howToHelp": "Give your child time, and accept a word or a sign."
+    },
+    "LNG.VOC": {
+      "whatItTrains": "Learning new words.",
+      "howToHelp": "Use the new word at home several times that day."
+    },
+    "LNG.NAM": {
+      "whatItTrains": "Knowing the names of things.",
+      "howToHelp": "Say the name together, then show the same thing at home."
+    },
+    "LNG.SEN": {
+      "whatItTrains": "Putting words and pictures together into a sentence.",
+      "howToHelp": "Read the finished sentence aloud and point to each picture."
+    },
+    "LNG.QST": {
+      "whatItTrains": "Understanding questions, like who and where.",
+      "howToHelp": "Ask one question at a time and wait for the answer."
+    },
+    "LNG.INS": {
+      "whatItTrains": "Understanding what is asked and doing it.",
+      "howToHelp": "Say it in few words, one step at a time."
+    },
+    "LNG.STO": {
+      "whatItTrains": "Understanding a story: who, and what they did.",
+      "howToHelp": "Pause after each page and ask \"What happened?\""
+    },
+    "LNG.DES": {
+      "whatItTrains": "Telling what is in a picture.",
+      "howToHelp": "Start with a short sentence yourself and let your child add a word."
+    }
+  }
 }

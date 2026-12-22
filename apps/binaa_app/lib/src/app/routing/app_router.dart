@@ -52,6 +52,7 @@ import '../../features/notifications/notification_models.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/parent/parent_activities_screen.dart';
 import '../../features/parent/parent_export_screen.dart';
+import '../../features/parent/parent_games.dart';
 import '../../features/parent/parent_home_screen.dart';
 import '../../features/parent/parent_ideas.dart';
 import '../../features/parent/parent_progress_screens.dart';
@@ -122,6 +123,10 @@ enum AppRoute {
 
   /// P07 – Ideas to play together, away from the screen (BK-128).
   parentIdeas('P07', '/parent/ideas'),
+
+  /// P08 – What each game is for (BK-136), from P02 and P07. `from=ideas`
+  /// leads back to P07.
+  parentGames('P08', '/parent/games'),
 
   /// P03 summary to keep or share (BK-088, FR-RP-03).
   parentExport('P03-EXPORT', '/parent/progress/export'),
@@ -712,6 +717,7 @@ GoRouter createAppRouter({
           key: state.pageKey,
           child: ParentActivitiesScreen(
             onBack: () => context.goNamed(AppRoute.parentHome.id),
+            onOpenGames: () => context.goNamed(AppRoute.parentGames.id),
             onStartChildMode: (child) => startChildMode(context, child),
           ),
         ),
@@ -774,6 +780,24 @@ GoRouter createAppRouter({
           key: state.pageKey,
           child: ParentIdeasScreen(
             onBack: () => context.goNamed(AppRoute.parentHome.id),
+            onOpenGames: () => context.goNamed(
+              AppRoute.parentGames.id,
+              queryParameters: {fromParameter: 'ideas'},
+            ),
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.parentGames.id,
+        path: AppRoute.parentGames.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: ParentGamesScreen(
+            onBack: () => context.goNamed(
+              state.uri.queryParameters[fromParameter] == 'ideas'
+                  ? AppRoute.parentIdeas.id
+                  : AppRoute.parentActivities.id,
+            ),
           ),
         ),
       ),

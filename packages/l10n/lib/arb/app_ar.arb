@@ -4234,6 +4234,38 @@
       }
     }
   },
+  "dashFeedbackTitle": "ما قاله ولي الأمر عن النشاط",
+  "@dashFeedbackTitle": {
+    "description": "BK-136 W07 (D82): above the ready answers of the parent."
+  },
+  "dashFeedbackHelp": "إجابات جاهزة اختارها ولي الأمر بعد النشاط. هذا رأي الأسرة وليس قياسًا.",
+  "@dashFeedbackHelp": {
+    "description": "BK-136 W07: what the answers are."
+  },
+  "dashFeedbackLiked": "أعجب الطفل",
+  "@dashFeedbackLiked": {
+    "description": "BK-136 W07: ready answer of the parent."
+  },
+  "dashFeedbackTired": "كان الطفل متعبًا",
+  "@dashFeedbackTired": {
+    "description": "BK-136 W07: ready answer of the parent."
+  },
+  "dashFeedbackTooEasy": "سهل جدًا",
+  "@dashFeedbackTooEasy": {
+    "description": "BK-136 W07: ready answer of the parent."
+  },
+  "dashFeedbackTooDifficult": "صعب جدًا",
+  "@dashFeedbackTooDifficult": {
+    "description": "BK-136 W07: ready answer of the parent."
+  },
+  "dashFeedbackNeededHelp": "احتاج الطفل إلى مساعدة",
+  "@dashFeedbackNeededHelp": {
+    "description": "BK-136 W07: ready answer of the parent."
+  },
+  "dashFeedbackAll": "عرض كل الإجابات",
+  "@dashFeedbackAll": {
+    "description": "BK-136 W07: shows the older answers too."
+  },
   "dashObservationsPeriod": "الملاحظات في هذه الفترة",
   "@dashObservationsPeriod": {
     "description": "Wave B4 dashboard (BK-072 W07, BK-118): section"
@@ -7671,5 +7703,128 @@
   "parentIdeasNote": "هذه أفكار عامة، وليست جزءًا من خطة طفلك.",
   "@parentIdeasNote": {
     "description": "BK-128 P07: note under the list."
+  },
+  "parentIdeasFilterLabel": "اختر عالمًا",
+  "@parentIdeasFilterLabel": {
+    "description": "BK-135 P07 and P08: read out before the row of worlds."
+  },
+  "parentIdeasAll": "الكل",
+  "@parentIdeasAll": {
+    "description": "BK-135 P07 and P08: every world."
+  },
+  "parentIdeasFavourites": "المفضلة",
+  "@parentIdeasFavourites": {
+    "description": "BK-135 P07: only the ideas kept as favourites."
+  },
+  "parentIdeasNoFavourites": "لا توجد أفكار مفضلة بعد. المس القلب بجانب أي فكرة لتجدها هنا.",
+  "@parentIdeasNoFavourites": {
+    "description": "BK-135 P07: empty list of favourites."
+  },
+  "parentIdeaKeep": "إضافة إلى المفضلة: {title}",
+  "@parentIdeaKeep": {
+    "description": "BK-135 P07: heart button, not chosen.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "parentIdeaUnkeep": "إزالة من المفضلة: {title}",
+  "@parentIdeaUnkeep": {
+    "description": "BK-135 P07: heart button, chosen.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "parentIdeasShowMore": "أفكار أخرى",
+  "@parentIdeasShowMore": {
+    "description": "BK-135 P07: shows the next ideas of the list."
+  },
+  "parentGamesTile": "فائدة كل لعبة",
+  "@parentGamesTile": {
+    "description": "BK-136: way from P02 and P07 to P08."
+  },
+  "parentGamesTileHint": "ماذا تدرّب الألعاب وكيف تساعد طفلك",
+  "@parentGamesTileHint": {
+    "description": "BK-136: hint of the way to P08."
+  },
+  "parentGamesTitle": "فائدة كل لعبة",
+  "@parentGamesTitle": {
+    "description": "BK-136 P08: page title."
+  },
+  "parentGamesSubtitle": "ماذا تدرّب، وكيف تساعد طفلك",
+  "@parentGamesSubtitle": {
+    "description": "BK-136 P08: subtitle."
+  },
+  "parentGamesNote": "هذه نصائح عامة للعب معًا. خطة طفلك يضعها الأخصائي.",
+  "@parentGamesNote": {
+    "description": "BK-136 P08: note under the list."
+  },
+  "parentFeedbackTitle": "كيف كان النشاط؟",
+  "@parentFeedbackTitle": {
+    "description": "BK-136 (D82): above the ready answers after a home activity."
+  },
+  "parentFeedbackHint": "يمكنك اختيار إجابة أو أكثر. تصل إلى أخصائي طفلك، ويمكنك تغييرها اليوم.",
+  "@parentFeedbackHint": {
+    "description": "BK-136: who sees the answers."
+  },
+  "parentFeedbackLiked": "أعجب طفلي",
+  "@parentFeedbackLiked": {
+    "description": "BK-136: ready answer."
+  },
+  "parentFeedbackTired": "كان طفلي متعبًا",
+  "@parentFeedbackTired": {
+    "description": "BK-136: ready answer."
+  },
+  "parentFeedbackTooEasy": "كان سهلًا جدًا",
+  "@parentFeedbackTooEasy": {
+    "description": "BK-136: ready answer."
+  },
+  "parentFeedbackTooDifficult": "كان صعبًا جدًا",
+  "@parentFeedbackTooDifficult": {
+    "description": "BK-136: ready answer."
+  },
+  "parentFeedbackNeededHelp": "احتاج طفلي إلى مساعدة",
+  "@parentFeedbackNeededHelp": {
+    "description": "BK-136: ready answer."
+  },
+  "parentFeedbackFailed": "لم تُحفظ الإجابة. تحقق من الاتصال وحاول مرة أخرى.",
+  "@parentFeedbackFailed": {
+    "description": "BK-136: saving an answer failed."
+  },
+  "parentReminderSection": "التذكير",
+  "@parentReminderSection": {
+    "description": "BK-136 A06: heading of the reminder."
+  },
+  "parentReminderSwitch": "تذكير بوقت للعب معًا",
+  "@parentReminderSwitch": {
+    "description": "BK-136 A06: switch, off at first."
+  },
+  "parentReminderHint": "رسالة واحدة على هذا الجهاز في الوقت الذي تختاره. يمكنك إيقافها في أي وقت.",
+  "@parentReminderHint": {
+    "description": "BK-136 A06: hint of the reminder switch."
+  },
+  "parentReminderTime": "الوقت: {time}",
+  "@parentReminderTime": {
+    "description": "BK-136 A06: button that changes the time.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "parentReminderNotAllowed": "الجهاز لا يسمح بالتذكير. يمكنك السماح به من إعدادات الجهاز.",
+  "@parentReminderNotAllowed": {
+    "description": "BK-136 A06: permission refused."
+  },
+  "parentReminderMessageTitle": "وقت للعب معًا",
+  "@parentReminderMessageTitle": {
+    "description": "BK-136: title of the reminder on the device. Never a name."
+  },
+  "parentReminderMessageBody": "إذا كان الوقت مناسبًا، ستجد في التطبيق ألعابًا وأفكارًا قصيرة.",
+  "@parentReminderMessageBody": {
+    "description": "BK-136: text of the reminder. No name, no pressure."
   }
 }

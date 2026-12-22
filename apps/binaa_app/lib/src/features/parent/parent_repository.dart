@@ -13,6 +13,8 @@ library;
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:binaa_core_models/binaa_core_models.dart'
+    show HomeFeedbackAnswer;
 import 'package:binaa_data/binaa_data.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -31,8 +33,9 @@ class ParentDataException implements Exception {
 }
 
 /// The guardian's read of the parent area. Guardians never write plans,
-/// goals, assignments or difficulty (FR-PA-09): the only write is the
-/// done / not-done mark of an off-screen task (FR-PA-07).
+/// goals, assignments or difficulty (FR-PA-09): they only write the
+/// done / not-done mark of an off-screen task (FR-PA-07) and the ready
+/// answers after a home activity (D82, FR-PA-12).
 abstract interface class ParentRepository {
   /// Home assignments, completion and released items of [childRef] for
   /// the days [from] – [to].
@@ -48,6 +51,15 @@ abstract interface class ParentRepository {
     required String assignmentId,
     required DateTime day,
     required bool done,
+  });
+
+  /// Replaces the ready [answers] about [assignmentId] on [day] (the same
+  /// day only); an empty set takes them back.
+  Future<void> saveFeedback({
+    required String childRef,
+    required String assignmentId,
+    required DateTime day,
+    required Set<HomeFeedbackAnswer> answers,
   });
 }
 
@@ -138,6 +150,22 @@ class SupabaseParentRepository implements ParentRepository {
       'p_child': childRef,
       'p_assignment': assignmentId,
       'p_outcome': done ? 'done' : 'not_done',
+      'p_day': isoDate(day),
+      'p_device_time': _now().toUtc().toIso8601String(),
+    });
+  }
+
+  @override
+  Future<void> saveFeedback({
+    required String childRef,
+    required String assignmentId,
+    required DateTime day,
+    required Set<HomeFeedbackAnswer> answers,
+  }) async {
+    await _call('guardian_home_feedback', {
+      'p_child': childRef,
+      'p_assignment': assignmentId,
+      'p_answers': [for (final a in answers) a.wire],
       'p_day': isoDate(day),
       'p_device_time': _now().toUtc().toIso8601String(),
     });
@@ -278,6 +306,19 @@ class CachedParentRepository implements ParentRepository {
     assignmentId: assignmentId,
     day: day,
     done: done,
+  );
+
+  @override
+  Future<void> saveFeedback({
+    required String childRef,
+    required String assignmentId,
+    required DateTime day,
+    required Set<HomeFeedbackAnswer> answers,
+  }) => inner.saveFeedback(
+    childRef: childRef,
+    assignmentId: assignmentId,
+    day: day,
+    answers: answers,
   );
 }
 

@@ -8,7 +8,7 @@ How to build the Binaa app and the dashboard, what is ready, and what only the o
 | --- | --- |
 | Android flavors | `dev`, `staging`, `prod` with their own ID and name; they install side by side |
 | Android signing | Reads the release key from outside the repository; a store build without the key fails |
-| Android manifest | Only `INTERNET` and `ACCESS_NETWORK_STATE`, plus an internal AndroidX permission. No advertising ID, no location, no camera, no microphone |
+| Android manifest | Only `INTERNET` and `ACCESS_NETWORK_STATE`, plus an internal AndroidX permission, and for the parent's optional reminder (BK-136) `POST_NOTIFICATIONS` (asked only when it is turned on) and `RECEIVE_BOOT_COMPLETED`. No advertising ID, no location, no camera, no microphone |
 | Local data | Not in cloud backups, not copied to a new phone. Android: checked in the APK. iOS: written, not tested |
 | Minimum versions | Android 7.0 (API 24), iOS / iPadOS 15.0 |
 | iOS schemes, bundle IDs, privacy manifest | Written on Windows. **[Unverified – never built; needs a Mac with Xcode]** |

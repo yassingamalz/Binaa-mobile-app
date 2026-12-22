@@ -87,6 +87,7 @@ jobs:
           flutter build "$ANDROID_FILE" "${args[@]}"
 
       # Children's app (D30): the finished file asks for no more than this.
+      # The last two belong to the parent's optional reminder (BK-136).
       - name: Check ID and permissions
         if: inputs.android == 'apk'
         working-directory: apps/binaa_app
@@ -95,7 +96,7 @@ jobs:
           "$aapt2" dump badging "build/app/outputs/flutter-apk/app-$FLAVOR-release.apk" > badging.txt
           grep -E "^package:|^minSdkVersion|^uses-permission" badging.txt | tee -a "$GITHUB_STEP_SUMMARY"
           if grep "^uses-permission" badging.txt \
-              | grep -vE "'android.permission.(INTERNET|ACCESS_NETWORK_STATE)'|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"; then
+              | grep -vE "'android.permission.(INTERNET|ACCESS_NETWORK_STATE|POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED)'|DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"; then
             echo "Unexpected permission (see above)."
             exit 1
           fi

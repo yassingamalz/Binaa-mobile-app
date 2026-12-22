@@ -5,5 +5,35 @@
     "Practise in a quiet place without a TV on.",
     "Keep activities short and stop before your child gets tired.",
     "Look at your child and say their name before you give an instruction."
-  ]
+  ],
+  "games": {
+    "ATT.VIS": {
+      "whatItTrains": "Keeping the eyes on one thing.",
+      "howToHelp": "Keep the place calm and put other things away."
+    },
+    "ATT.AUD": {
+      "whatItTrains": "Paying attention to what is heard.",
+      "howToHelp": "Turn the TV off and say \"listen\" before the sound."
+    },
+    "ATT.SEL": {
+      "whatItTrains": "Picking the right thing and leaving the others.",
+      "howToHelp": "Remind your child of the target with one word, and do not hurry."
+    },
+    "ATT.SUS": {
+      "whatItTrains": "Staying with one thing until the end.",
+      "howToHelp": "Choose a time when your child is rested, and stop while it is still fun."
+    },
+    "ATT.SHF": {
+      "whatItTrains": "Changing from one way of playing to another.",
+      "howToHelp": "Say clearly \"Now we do something else\", and show the first one."
+    },
+    "ATT.INH": {
+      "whatItTrains": "Waiting before touching.",
+      "howToHelp": "Say \"wait… now!\" together and count to two."
+    },
+    "ATT.VSR": {
+      "whatItTrains": "Searching for one thing among many.",
+      "howToHelp": "Look from top to bottom together, and do not say the place at once."
+    }
+  }
 }

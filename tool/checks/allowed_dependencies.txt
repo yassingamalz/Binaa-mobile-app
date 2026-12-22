@@ -36,3 +36,7 @@ supabase
 supabase_flutter
 # url_launcher: opens an invitation in the Binaa app from the dashboard invitation page (BK-040, BK-046) and a document shared by the center in the phone's own viewer, through a link that works for one minute (BK-030, app and dashboard); BSD-3, flutter.dev, already a transitive dependency of supabase_flutter, no network or analytics.
 url_launcher
+# flutter_local_notifications: the optional reminder a parent turns on (BK-136), shown by the device itself on Android and iOS; BSD-3, maintained (MaikuB); no server, no push, no network or analytics. Permissions: POST_NOTIFICATIONS (asked only when the reminder is turned on) and RECEIVE_BOOT_COMPLETED; no exact alarms. Used only in apps/binaa_app/lib/src/features/parent/parent_reminder_device.dart.
+flutter_local_notifications
+# timezone: time zone data that flutter_local_notifications needs to repeat the reminder at the same hour (BK-136); BSD-2, data in the package, no network or analytics.
+timezone

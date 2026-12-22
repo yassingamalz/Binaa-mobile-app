@@ -952,6 +952,7 @@ class Validator:
         shared_schema, texts_schema = self.home_schemas[kind]
         id_field = HOME_KINDS[kind][2]
         declared: dict[str, list[str]] = {}
+        guide_skills: dict[str, list[str]] = {}
         for path in self._json_files("shared", kind):
             r = rel(self.root, path)
             data = self._load_json(path)
@@ -974,6 +975,7 @@ class Validator:
                 elif skill.split(".")[0] != domain:
                     self.report.error(r, where, f"{skill} is not a skill of domain {domain}")
             declared[stem] = list(data["locales"])
+            guide_skills[stem] = [] if "primarySkill" in data else skills
         texts: dict[tuple[str, str], tuple[str, dict]] = {}
         for loc in LOCALES:
             for path in self._json_files(loc, kind):
@@ -986,6 +988,13 @@ class Validator:
                     self.report.error(r, "", f"no shared/{kind}/{stem}.json for these texts")
                     continue
                 texts[(loc, stem)] = (r, data)
+        # BK-136: P08 explains every game by its skill.
+        for (loc, stem), (r, data) in sorted(texts.items()):
+            if "games" in data and stem in guide_skills:
+                for skill in sorted(set(guide_skills[stem]) - set(data["games"])):
+                    self.report.error(r, f"games.{skill}", "text missing for a skill of this guide")
+                for skill in sorted(set(data["games"]) - set(guide_skills[stem])):
+                    self.report.error(r, f"games.{skill}", "not a skill of this guide")
         for stem, locales in sorted(declared.items()):
             for loc in locales:
                 if (loc, stem) not in texts and not os.path.isfile(os.path.join(self.content, loc, kind, stem + ".json")):

@@ -16,6 +16,7 @@ import '../../data/local_results.dart' show clockProvider;
 import '../auth/auth_models.dart';
 import '../common/adult_widgets.dart';
 import 'parent_activities_screen.dart' show TaskMarks;
+import 'parent_feedback.dart';
 import 'parent_ideas.dart' show WorldBadge;
 import 'parent_models.dart';
 import 'parent_providers.dart';
@@ -52,7 +53,8 @@ class ParentTodayCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final tokens = BinaaTokens.of(context);
     final text = Theme.of(context).textTheme;
-    final open = openToday(overview, dateOnly(ref.watch(clockProvider)()));
+    final today = dateOnly(ref.watch(clockProvider)());
+    final open = openToday(overview, today);
     return AdultCard(
       key: const Key('parentToday'),
       child: Column(
@@ -90,6 +92,19 @@ class ParentTodayCard extends ConsumerWidget {
                 assignment: a,
                 onPlay: onPlay,
               ),
+          // BK-136 (D82): how the activities done today went, if the parent
+          // wants to say it.
+          for (final a in overview.assignments)
+            if (canSayHowItWent(child, overview, a, today)) ...[
+              const SizedBox(height: BinaaSpacing.md),
+              Divider(height: 1, color: tokens.outline),
+              const SizedBox(height: BinaaSpacing.md),
+              AssignmentTitle(
+                assignment: a,
+                style: text.titleMedium?.copyWith(color: tokens.ink),
+              ),
+              HowItWent(child: child, overview: overview, assignment: a),
+            ],
         ],
       ),
     );

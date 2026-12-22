@@ -3246,6 +3246,31 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get dashFeedbackTitle => 'ما قاله ولي الأمر عن النشاط';
+
+  @override
+  String get dashFeedbackHelp =>
+      'إجابات جاهزة اختارها ولي الأمر بعد النشاط. هذا رأي الأسرة وليس قياسًا.';
+
+  @override
+  String get dashFeedbackLiked => 'أعجب الطفل';
+
+  @override
+  String get dashFeedbackTired => 'كان الطفل متعبًا';
+
+  @override
+  String get dashFeedbackTooEasy => 'سهل جدًا';
+
+  @override
+  String get dashFeedbackTooDifficult => 'صعب جدًا';
+
+  @override
+  String get dashFeedbackNeededHelp => 'احتاج الطفل إلى مساعدة';
+
+  @override
+  String get dashFeedbackAll => 'عرض كل الإجابات';
+
+  @override
   String get dashObservationsPeriod => 'الملاحظات في هذه الفترة';
 
   @override
@@ -5914,4 +5939,98 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get parentIdeasNote => 'هذه أفكار عامة، وليست جزءًا من خطة طفلك.';
+
+  @override
+  String get parentIdeasFilterLabel => 'اختر عالمًا';
+
+  @override
+  String get parentIdeasAll => 'الكل';
+
+  @override
+  String get parentIdeasFavourites => 'المفضلة';
+
+  @override
+  String get parentIdeasNoFavourites =>
+      'لا توجد أفكار مفضلة بعد. المس القلب بجانب أي فكرة لتجدها هنا.';
+
+  @override
+  String parentIdeaKeep(String title) {
+    return 'إضافة إلى المفضلة: $title';
+  }
+
+  @override
+  String parentIdeaUnkeep(String title) {
+    return 'إزالة من المفضلة: $title';
+  }
+
+  @override
+  String get parentIdeasShowMore => 'أفكار أخرى';
+
+  @override
+  String get parentGamesTile => 'فائدة كل لعبة';
+
+  @override
+  String get parentGamesTileHint => 'ماذا تدرّب الألعاب وكيف تساعد طفلك';
+
+  @override
+  String get parentGamesTitle => 'فائدة كل لعبة';
+
+  @override
+  String get parentGamesSubtitle => 'ماذا تدرّب، وكيف تساعد طفلك';
+
+  @override
+  String get parentGamesNote =>
+      'هذه نصائح عامة للعب معًا. خطة طفلك يضعها الأخصائي.';
+
+  @override
+  String get parentFeedbackTitle => 'كيف كان النشاط؟';
+
+  @override
+  String get parentFeedbackHint =>
+      'يمكنك اختيار إجابة أو أكثر. تصل إلى أخصائي طفلك، ويمكنك تغييرها اليوم.';
+
+  @override
+  String get parentFeedbackLiked => 'أعجب طفلي';
+
+  @override
+  String get parentFeedbackTired => 'كان طفلي متعبًا';
+
+  @override
+  String get parentFeedbackTooEasy => 'كان سهلًا جدًا';
+
+  @override
+  String get parentFeedbackTooDifficult => 'كان صعبًا جدًا';
+
+  @override
+  String get parentFeedbackNeededHelp => 'احتاج طفلي إلى مساعدة';
+
+  @override
+  String get parentFeedbackFailed =>
+      'لم تُحفظ الإجابة. تحقق من الاتصال وحاول مرة أخرى.';
+
+  @override
+  String get parentReminderSection => 'التذكير';
+
+  @override
+  String get parentReminderSwitch => 'تذكير بوقت للعب معًا';
+
+  @override
+  String get parentReminderHint =>
+      'رسالة واحدة على هذا الجهاز في الوقت الذي تختاره. يمكنك إيقافها في أي وقت.';
+
+  @override
+  String parentReminderTime(String time) {
+    return 'الوقت: $time';
+  }
+
+  @override
+  String get parentReminderNotAllowed =>
+      'الجهاز لا يسمح بالتذكير. يمكنك السماح به من إعدادات الجهاز.';
+
+  @override
+  String get parentReminderMessageTitle => 'وقت للعب معًا';
+
+  @override
+  String get parentReminderMessageBody =>
+      'إذا كان الوقت مناسبًا، ستجد في التطبيق ألعابًا وأفكارًا قصيرة.';
 }

@@ -19,10 +19,13 @@ import 'package:binaa_app/src/features/auth/session.dart';
 import 'package:binaa_app/src/features/parent/fake_parent_repository.dart';
 import 'package:binaa_app/src/features/parent/parent_models.dart';
 import 'package:binaa_app/src/features/parent/parent_providers.dart';
+import 'package:binaa_app/src/features/parent/parent_reminder.dart';
 import 'package:binaa_app/src/features/parent/parent_repository.dart';
 import 'package:binaa_app/src/features/settings/device_data.dart';
 import 'package:binaa_app/src/play/activity_catalog.dart'
     show contentReaderProvider;
+import 'package:binaa_core_models/binaa_core_models.dart'
+    show HomeFeedbackAnswer;
 import 'package:binaa_data/binaa_data.dart';
 import 'package:binaa_data/testing.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -48,6 +51,9 @@ class ParentHarness {
 
   final FakeParentRepository repository;
   final bool accounts;
+
+  /// The device's reminder (BK-136); none when null.
+  ReminderScheduler? reminder;
   final FakeAuthRepository auth = FakeAuthRepository();
   final MemoryParentCacheStore cache = MemoryParentCacheStore();
   final LocalDatabase db = inMemoryDatabase();
@@ -80,6 +86,8 @@ Future<ParentHarness> pumpParent(
         clockProvider.overrideWithValue(() => _now),
         contentReaderProvider.overrideWithValue(readBundledContent),
         syncServiceProvider.overrideWithValue(h.sync),
+        if (h.reminder != null)
+          reminderSchedulerProvider.overrideWithValue(h.reminder!),
         parentRepositoryProvider.overrideWithValue(
           CachedParentRepository(h.repository, h.cache),
         ),
@@ -725,6 +733,20 @@ void main() {
         expect(rpc.calls.last.$1, 'guardian_report_task');
         expect(rpc.calls.last.$2['p_id'], 'id-1');
         expect(rpc.calls.last.$2['p_outcome'], 'done');
+        expect(rpc.calls.last.$2['p_day'], '2027-02-03');
+
+        // BK-136 (D82): the ready answers.
+        rpc.next = [const RpcResponse(200, 'saved')];
+        await repo.saveFeedback(
+          childRef: 'c1',
+          assignmentId: 'a2',
+          day: DateTime(2027, 2, 3),
+          answers: {HomeFeedbackAnswer.liked, HomeFeedbackAnswer.neededHelp},
+        );
+        expect(rpc.calls.last.$1, 'guardian_home_feedback');
+        expect(rpc.calls.last.$2['p_child'], 'c1');
+        expect(rpc.calls.last.$2['p_assignment'], 'a2');
+        expect(rpc.calls.last.$2['p_answers'], ['liked', 'needed_help']);
         expect(rpc.calls.last.$2['p_day'], '2027-02-03');
 
         rpc.offline = true;

@@ -5,5 +5,35 @@
     "Name feelings during the day: you look happy, you look tired.",
     "Play short games where you take turns.",
     "When your child is upset, stay close and calm, and talk later."
-  ]
+  ],
+  "games": {
+    "SOC.EMR": {
+      "whatItTrains": "Knowing feelings from a face.",
+      "howToHelp": "Make the same face together in the mirror and name it."
+    },
+    "SOC.SIT": {
+      "whatItTrains": "Understanding what happens between people.",
+      "howToHelp": "Ask \"How does this person feel? Why?\""
+    },
+    "SOC.RSP": {
+      "whatItTrains": "Choosing a fitting thing to do or say.",
+      "howToHelp": "Talk about something similar that happened at home."
+    },
+    "SOC.TRN": {
+      "whatItTrains": "Waiting for a turn and taking a turn.",
+      "howToHelp": "Play together and say \"my turn\" and \"your turn\"."
+    },
+    "SOC.COM": {
+      "whatItTrains": "Letting people know what is needed.",
+      "howToHelp": "When your child asks in any way, answer and say the word."
+    },
+    "SOC.REG": {
+      "whatItTrains": "Knowing a way to calm down.",
+      "howToHelp": "Try the same way together at a calm moment."
+    },
+    "SOC.DLY": {
+      "whatItTrains": "Knowing what to do in everyday situations.",
+      "howToHelp": "Remind your child of the game before the real thing, like a visit or shopping."
+    }
+  }
 }
