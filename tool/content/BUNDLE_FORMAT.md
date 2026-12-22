@@ -12,6 +12,7 @@ bundled content (`ActivityConfig`, `ContentSet`, `ContentStrings` in `packages/g
 `<out>/bundles/<activityId>@<version>.json`, UTF-8 (`ensure_ascii` false), keys sorted, two-space
 indent, LF, newline at the end. Default `<out>`: `build/content-bundles/` (ignored by git).
 Asset files are copied to `<out>/storage/global/<sha256>.<ext>` (stored by content hash, DB §13).
+`tool/content/upload.py` sends them to the bucket `content-media` under the same path, then calls the import (BK-120).
 
 ```json
 {
@@ -70,6 +71,8 @@ Asset files are copied to `<out>/storage/global/<sha256>.<ext>` (stored by conte
 - The backend import refuses the same two cases again (defence in depth), and refuses a
   different config for an `activityId` + `version` that already exists (versions are
   immutable); importing the identical bundle again changes nothing.
+- The import refuses a primary skill the engine does not accept (`engine_skills`, BK-120) and an engine, domain or
+  skill the backend does not know.
 - The import inserts the version as `in_review`: clinical approval and publication stay the
   W10 steps in the backend (`review_activity`, docs/18).
 

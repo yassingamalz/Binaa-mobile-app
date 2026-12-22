@@ -11,7 +11,7 @@ select tests.throws($$update public.activity_versions set locales = '{ar}' where
   '42501', 'approved version is immutable');
 select tests.throws($$update public.activity_version_locales set texts = '{}' where activity_id = 'ACT-MEM-0001' and version = 1$$,
   '42501', 'locale rows of a published version are immutable');
-select tests.throws($$insert into public.activity_version_skills values ('ACT-MEM-0001', 1, 'LAN.VOC', 'secondary')$$,
+select tests.throws($$insert into public.activity_version_skills values ('ACT-MEM-0001', 1, 'LNG.VOC', 'secondary')$$,
   '42501', 'skills of a published version are immutable');
 select tests.throws($$delete from public.activity_versions where activity_id = 'ACT-MEM-0001' and version = 1$$,
   '42501', 'published version cannot be deleted');

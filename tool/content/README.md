@@ -8,10 +8,12 @@ Tools for the activity content in `content/` (D17).
 | `validate.py` | BK-053 / BK-115 content validator. Run it before every content commit. CI job `content` (`.github/workflows/content.yml`) runs it on every pull request and push to `main`. |
 | `manifest.py` | BK-115: writes `content/manifest.json`, one entry per picture and audio file (size, `sha256`, picture size, origin, licence, `aiGenerated`, `audioOrigin`). Run it after adding, changing or removing an asset; then fill in the human fields of new files. |
 | `publish.py` | BK-060: builds the content bundle of one **approved** activity (`BUNDLE_FORMAT.md`), refuses drafts and TTS audio, optionally writes it as a psql `\set` file. `--regenerate-g3` rebuilds the Gate G3 fixture. |
+| `upload.py` | BK-120: uploads built bundles to Supabase Storage and calls `import_content_bundle` (section "Upload"). |
+| `taxonomy_sync.py` | BK-120: writes the domains and skills of `docs/03-skill-taxonomy.md` and the engines and eligible skills of `ENGINES` as a database migration, and the fixture of the SQL test that compares them. |
 | `BUNDLE_FORMAT.md` | The bundle format shared with the backend import and the Dart G3 test. |
 | `fixtures/g3/` | Gate G3 fixture: a fictional activity overlay (`content/`) and its committed bundle (`bundles/`). |
 | `schemas/` | JSON Schemas: `activity.v1` (`content/shared/activities/`), `content-set.v1` (`content/shared/content-sets/`), `locale-strings.v1` (`content/<locale>/activities/` and `content-sets/`). Editors can use them for autocomplete. A new activity `schemaVersion` gets a new file. |
-| `tests/` | Tests of the validator, the manifest and the publish step (standard `unittest`; about 3 minutes on Windows). |
+| `tests/` | Tests of the validator, the manifest, the publish step, the taxonomy migration and the upload (against a fake server on this machine) (standard `unittest`; about 3 minutes on Windows). |
 
 ## Run
 
@@ -23,11 +25,30 @@ python3 tool/content/validate.py --base origin/main # --base is optional: the ve
 python3 -m unittest discover -s tool/content/tests -v
 python3 tool/content/publish.py ACT-ODD_OBJECT-0002 --out build/content-bundles [--sql FILE]
 python3 tool/content/publish.py --regenerate-g3     # after changing content/ that the G3 activity uses
+python3 tool/content/taxonomy_sync.py --write       # after changing docs/03 section 2-3 or ENGINES (new migration)
 ```
 
 Every finding names the file and the JSON field, for example
 `ERROR content/shared/activities/ACT-ODD_SHAPE-0001.json: engineParams.itemsPerTrial: must be <= 6`.
 Exit code 1 when there is an error. `--warnings-as-errors` also fails on warnings, `--quiet-warnings` prints only errors.
+
+## Upload
+
+[Unverified] There is no Supabase project yet (D7): the upload is tested against a local fake server only.
+
+1. Build the bundle: `python3 tool/content/publish.py ACT-ODD_OBJECT-0002` (approved activities only).
+2. Check it, nothing is sent: `python3 tool/content/upload.py ACT-ODD_OBJECT-0002@1 --dry-run`
+3. Set the two environment variables in the shell (never in a file of the repository, never as an argument):
+   `SUPABASE_URL` (project URL, `https://…`) and `SUPABASE_SERVICE_ROLE_KEY` (server-side key; it bypasses RLS).
+4. `python3 tool/content/upload.py ACT-ODD_OBJECT-0002@1` (several bundles, or `--all` for the whole output folder).
+
+All bundles and file hashes are checked before the first request. Files go to the private bucket `content-media` as
+`global/<sha256>.<ext>`; files already there are skipped, never overwritten. The import runs only after all files of the
+bundle are stored, and leaves the version `in_review`. Temporary errors are retried; running the command again is safe.
+Exit code 1: refused or failed; 2: wrong arguments or missing environment.
+
+On GitHub: workflow "Content upload" (`.github/workflows/content-upload.yml`), started by hand from `main`, dry run by
+default. It needs the repository secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` and stops with a message without them.
 
 ## What is checked
 
@@ -53,4 +74,4 @@ Exit code 1 when there is an error. `--warnings-as-errors` also fails on warning
 
 ## Keeping the rules in step with the app
 
-The engine rules in `validate.py` (`ENGINES`) are a copy of the Dart presets. The tests read the Dart sources and fail when the engine IDs, eligible skills, parameter ranges, drawn shapes, item colours, review statuses, schema version or `bundle.py` file types differ. When an engine is added in `packages/engines`, add it to `ENGINES` in the same pull request.
+The engine rules in `validate.py` (`ENGINES`) are a copy of the Dart presets. The tests read the Dart sources and fail when the engine IDs, eligible skills, parameter ranges, drawn shapes, item colours, review statuses, schema version or `bundle.py` file types differ. When an engine is added in `packages/engines`, add it to `ENGINES` in the same pull request and run `taxonomy_sync.py --write`, so the database knows it too (a test fails otherwise).
