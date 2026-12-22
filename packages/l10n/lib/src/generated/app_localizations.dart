@@ -8615,6 +8615,54 @@ abstract class AppLocalizations {
   /// **'{done} من {total} من ألعاب اليوم'**
   String playSessionProgress(int done, int total);
 
+  /// BK-130 ENG.BUBBLES: screen-reader name of the panel with the pictures to look for; the asked word may follow it. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{فرقعي هذه} other{فرقع هذه}}'**
+  String playPopThese(String gender);
+
+  /// BK-130 ENG.COLORING: screen-reader name of a paint pot. colour: colour name of the content (purple, orange, …).
+  ///
+  /// In ar, this message translates to:
+  /// **'{colour, select, purple{بنفسجي} orange{برتقالي} green{أخضر} blue{أزرق} magenta{وردي} yellow{أصفر} other{لون}}'**
+  String playColourName(String colour);
+
+  /// BK-130 ENG.COLORING: screen-reader name of the small coloured model. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لوّني مثل هذه الصورة} other{لوّن مثل هذه الصورة}}'**
+  String playColourModel(String gender);
+
+  /// BK-130 ENG.COLORING: screen-reader name of a coloured part of the picture, e.g. «السقف: أزرق».
+  ///
+  /// In ar, this message translates to:
+  /// **'{part}: {colour}'**
+  String playPartColoured(String part, String colour);
+
+  /// BK-130 ENG.COLORING: screen-reader name of a part without a colour.
+  ///
+  /// In ar, this message translates to:
+  /// **'{part}: بدون لون'**
+  String playPartBlank(String part);
+
+  /// BK-130 ENG.COLORING: screen-reader name of the tick button that ends free colouring. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{انتهيتُ من التلوين} other{انتهيتُ من التلوين}}'**
+  String playFinished(String gender);
+
+  /// BK-130 ENG.BUILD_STEPS: screen-reader name of the small picture of the finished thing. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{هذا ما ستبنينه} other{هذا ما ستبنيه}}'**
+  String playBuildModel(String gender);
+
+  /// BK-130 ENG.BUILD_STEPS: screen-reader name of the stage; the names of the parts in place follow it.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما بُني حتى الآن'**
+  String get playBuildStage;
+
   /// BK-127 C06: this game opened a reward (D24: a milestone, no price). gender: female or other.
   ///
   /// In ar, this message translates to:

@@ -252,7 +252,11 @@ void main() {
         if (id.endsWith('-0002') &&
             !id.contains('EMOTION') &&
             !id.contains('SOUND_WORD') &&
-            !id.contains('ODD_OBJECT'))
+            !id.contains('ODD_OBJECT') &&
+            // BK-130 has its own goldens (bk130_golden_test.dart).
+            !id.contains('BUBBLES') &&
+            !id.contains('COLORING') &&
+            !id.contains('BUILD_STEPS'))
           id,
     ];
     test('fifteen', () => expect(news, hasLength(15)));

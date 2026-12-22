@@ -68,9 +68,10 @@ class TaxonomyInStep(unittest.TestCase):
         self.assertEqual(sorted(pairs), sorted((i, s) for i, e in v.ENGINES.items() for s in e.eligible_skills))
 
     def test_catalog_agrees_on_family_and_primary_skills(self):
-        """docs/04 section 4.1 is a third source for the 25 engines of the brief."""
-        rows = re.findall(r"^\| [0-9]+ \| [^|]+ \| `(ENG\.[A-Z_]+)` \| (F[1-7])[^|]*\| [^|]+ \| ([^|]+) \|", _read(v.CATALOG_DOC), re.M)
-        self.assertEqual(len(rows), 25)
+        """docs/04 section 4.1 is a third source: the 25 engines of the brief and
+        section 4.3, the three added after it (BK-130)."""
+        rows = re.findall(r"^\| [0-9]+ \| [^|]+ \| `(ENG\.[A-Z_]+)` \| (F[0-9]+)[^|]*\| [^|]+ \| ([^|]+) \|", _read(v.CATALOG_DOC), re.M)
+        self.assertEqual(len(rows), 28)
         ours = {e["id"]: e for e in self.data["engines"]}
         for engine_id, family, primary in rows:
             with self.subTest(engine_id):

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-COLORING-0001",
+  "version": 1,
+  "engineId": "ENG.COLORING",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "VIS",
+  "targetSkills": {
+    "primary": "VIS.COL",
+    "secondary": [
+      "VIS.DSC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_coloring_model.mp3",
+      "audioGirl": "ar/audio/instr/instr_coloring_model_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_coloring_model.mp3"
+    }
+  },
+  "questionCount": 2,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "mode": "model",
+    "pictures": [
+      "picture_fish",
+      "picture_flower"
+    ],
+    "pots": 3
+  },
+  "contentRef": {
+    "contentSetId": "CS-PICTURES-01",
+    "selection": "random",
+    "itemTags": {
+      "level": "easy"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Three parts and only the colours of the model. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. The instruction voice is not recorded yet."
+  }
+}

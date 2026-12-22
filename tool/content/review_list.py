@@ -55,16 +55,22 @@ NAMED_ITEMS_ONLY = frozenset({
     "ENG.ROUTINE_ORDER",
     "ENG.SENTENCE_BUILDER",
     "ENG.STORY",
+    "ENG.COLORING",
+    "ENG.BUILD_STEPS",
 })
 
 # Plain-English labels. A key that is not here is shown as it is in the file.
 PARAM_LABELS = {
     "acceptedOrders": "Other accepted orders",
+    "askLabels": "Word of each question",
+    "asks": "Asked, one per question",
+    "askTag": "Asked by",
     "answerMode": "How the child answers",
     "basis": "Items are compared by",
     "binLabels": "Basket names",
     "bins": "Baskets",
     "binSamples": "Example picture on each basket",
+    "builds": "Things to build",
     "changes": "Kinds of difference",
     "character": "Character",
     "colours": "Colours asked",
@@ -137,11 +143,18 @@ PARAM_LABELS = {
     "targetCount": "Things to find",
     "taskMode": "Task",
     "tolerance": "Tolerance (1 = narrow, 3 = wide)",
+    "mode": "Way of colouring",
+    "otherCount": "Other bubbles",
+    "pace": "Pace (0 = still, 2 = a little faster)",
+    "pictures": "Pictures to colour",
+    "pots": "Colours to choose from",
+    "showPlace": "Shows the place of the next part",
     "visibleLength": "Places in the row, gap included",
 }
 
 # engineParams list -> what one entry is called next to its text.
 TEXT_ROLES = {
+    "askLabels": "Asked word",
     "binLabels": "Basket name",
     "colours": "Colour word",
     "commands": "Command",
@@ -343,7 +356,7 @@ def _role(path: str) -> str:
             out.append(TEXT_ROLES[m[1]] + (f" {int(m[2]) + 1}" if m[2] else ""))
     if not out:
         return esc(path)
-    if parts[0] in ("binLabels", "ruleLabels"):
+    if parts[0] in ("askLabels", "binLabels", "ruleLabels"):
         out[-1] += f": {esc(parts[1])}"
     if parts[0].startswith("emotionSet"):
         # emotion_faces.dart: the word agrees with the face of the question.
@@ -673,6 +686,14 @@ def set_section(c: Content, set_id: str, twins: dict[str, list[str]]) -> list[st
         if visual.get("kind") == "image":
             image = visual["image"]
             picture = f'<img src="../../content/{image}" width="64" alt="">' if c.exists(image) else f"{MISSING}: `{image}`"
+        elif visual.get("kind") == "drawing":
+            parts = [
+                " / ".join(
+                    esc(_wording((c.texts["content-sets"][l].get(set_id) or {}).get(p["label"])) or MISSING) for l in v.LOCALES
+                ) + f": {esc(p['color'])}"
+                for p in visual["parts"] if p.get("label")
+            ]
+            picture = "drawn by the app from parts: " + "; ".join(parts)
         else:
             picture = f"drawn by the app: {esc(visual.get('color'))} {esc(visual.get('shape'))}"
         names = [shown(_wording((c.texts["content-sets"][l].get(set_id) or {}).get(item["label"])), l) for l in v.LOCALES]

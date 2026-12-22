@@ -1,0 +1,22 @@
+{
+  "picture_fish": "سمكة",
+  "picture_flower": "زهرة",
+  "picture_house": "بيت",
+  "picture_car": "سيارة",
+  "picture_boat": "مركب",
+  "part_tail": "الذيل",
+  "part_fin": "الزعنفة",
+  "part_body": "الجسم",
+  "part_leaves": "الأوراق",
+  "part_petals": "البتلات",
+  "part_centre": "وسط الزهرة",
+  "part_sun": "الشمس",
+  "part_wall": "الحائط",
+  "part_roof": "السقف",
+  "part_door": "الباب",
+  "part_cabin": "أعلى السيارة",
+  "part_wheels": "العجلات",
+  "part_big_sail": "الشراع الكبير",
+  "part_small_sail": "الشراع الصغير",
+  "part_hull": "جسم المركب"
+}

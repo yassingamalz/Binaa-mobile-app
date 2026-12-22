@@ -4,7 +4,10 @@
 import 'dart:math';
 
 import 'package:binaa_app/src/play/activity_catalog.dart';
+import 'package:binaa_engine_bubbles/binaa_engine_bubbles.dart';
+import 'package:binaa_engine_build_steps/binaa_engine_build_steps.dart';
 import 'package:binaa_engine_choice/binaa_engine_choice.dart';
+import 'package:binaa_engine_coloring/binaa_engine_coloring.dart';
 import 'package:binaa_engine_pairing/binaa_engine_pairing.dart';
 import 'package:binaa_engine_path/binaa_engine_path.dart';
 import 'package:binaa_engine_recall/binaa_engine_recall.dart';
@@ -35,7 +38,7 @@ EngineRegistry appEngineRegistry() {
 }
 
 /// The registry of the dashboard preview (apps/dashboard
-/// preview_player.dart): the seven families with the gap drafts (BK-086).
+/// preview_player.dart): all families with the gap drafts (BK-086).
 EngineRegistry previewEngineRegistry() {
   final registry = EngineRegistry();
   registerChoiceFamily(registry, gapDrafts: true);
@@ -45,6 +48,10 @@ EngineRegistry previewEngineRegistry() {
   registerSceneFamily(registry);
   registerStoryFamily(registry);
   registerPathFamily(registry);
+  // BK-130: games with another gesture (catalog §4.3).
+  registerBubblesFamily(registry);
+  registerColoringFamily(registry);
+  registerBuildFamily(registry);
   return registry;
 }
 
@@ -92,6 +99,18 @@ List<String> wrongOptionsOf(Trial trial) {
     OrderedSlotsTrial t => _reversedRow(t),
     DragPuzzleTrial _ => const ['1>0>2>3'],
     RepeatSequenceTrial t => _reversedSequence(t.answerOptionId),
+    BubblesTrial t => except(t.bubbles.map((b) => b.bubbleId), t.targetIds),
+    ColoringTrial(mode: ColoringMode.model) && final ColoringTrial t => [
+      // Everything in the colour of the first part.
+      ColoringPreset.optionOf(t, {
+        for (final p in t.drawing.active)
+          p.partId: t.drawing.active.first.color,
+      }),
+    ],
+    BuildStepsTrial t => [
+      ...t.extras,
+      if (!t.anyOrder) BuildStepsTrial.optionOf(t.steps.reversed),
+    ],
     _ => const [],
   };
 }

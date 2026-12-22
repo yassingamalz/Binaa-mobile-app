@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-BUBBLES-0001",
+  "version": 1,
+  "engineId": "ENG.BUBBLES",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "ATT",
+  "targetSkills": {
+    "primary": "ATT.SEL",
+    "secondary": [
+      "VIS.COL"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_bubbles_colour.mp3",
+      "audioGirl": "ar/audio/instr/instr_bubbles_colour_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_bubbles_colour.mp3"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "colour_green": {
+        "audio": "ar/audio/words/colour_green.mp3"
+      },
+      "colour_blue": {
+        "audio": "ar/audio/words/colour_blue.mp3"
+      },
+      "colour_orange": {
+        "audio": "ar/audio/words/colour_orange.mp3"
+      }
+    },
+    "en": {
+      "colour_green": {
+        "audio": "en/audio/words/colour_green.mp3"
+      },
+      "colour_blue": {
+        "audio": "en/audio/words/colour_blue.mp3"
+      },
+      "colour_orange": {
+        "audio": "en/audio/words/colour_orange.mp3"
+      }
+    }
+  },
+  "questionCount": 3,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "askTag": "color",
+    "asks": [
+      "green",
+      "blue",
+      "orange"
+    ],
+    "askLabels": {
+      "green": "colour_green",
+      "blue": "colour_blue",
+      "orange": "colour_orange"
+    },
+    "targetCount": 2,
+    "otherCount": 3,
+    "pace": 1
+  },
+  "contentRef": {
+    "contentSetId": "CS-C3A_SHAPES-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Slow bubbles, one colour at a time. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. The instruction voice is not recorded yet."
+  }
+}

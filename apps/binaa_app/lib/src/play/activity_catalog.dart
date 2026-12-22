@@ -1,6 +1,9 @@
 import 'dart:convert';
 
+import 'package:binaa_engine_bubbles/binaa_engine_bubbles.dart';
+import 'package:binaa_engine_build_steps/binaa_engine_build_steps.dart';
 import 'package:binaa_engine_choice/binaa_engine_choice.dart';
+import 'package:binaa_engine_coloring/binaa_engine_coloring.dart';
 import 'package:binaa_engine_pairing/binaa_engine_pairing.dart';
 import 'package:binaa_engine_path/binaa_engine_path.dart';
 import 'package:binaa_engine_recall/binaa_engine_recall.dart';
@@ -77,6 +80,16 @@ const List<String> demoActivityIds = [
   'ACT-SORT_FRUIT_ANIMAL-0002',
   'ACT-DRAG_PUZZLE-0002',
   'ACT-MATCH_OBJECT-0002',
+  // BK-130: games with another gesture. Their instruction is not recorded
+  // yet; the pictures beside the game show what to do.
+  'ACT-BUBBLES-0001',
+  'ACT-COLORING-0001',
+  'ACT-BUILD_STEPS-0001',
+  'ACT-COLORING-0003',
+  'ACT-BUBBLES-0002',
+  'ACT-COLORING-0002',
+  'ACT-BUILD_STEPS-0002',
+  'ACT-BUILD_STEPS-0003',
 ];
 
 /// Version of the app in result events (pubspec.yaml `version`).
@@ -131,8 +144,8 @@ class LoadedActivity {
 /// never offered (docs/12 §8.2) [pending D6].
 const bool gapEngineDraftsInChildApp = false;
 
-/// Engines of this app version (docs/12 §8.2): the seven families of the
-/// catalog (§5.1).
+/// Engines of this app version (docs/12 §8.2): the families of the
+/// catalog (§5.1, and §4.3 for BK-130).
 final engineRegistryProvider = Provider<EngineRegistry>((ref) {
   final registry = EngineRegistry();
   registerChoiceFamily(registry, gapDrafts: gapEngineDraftsInChildApp);
@@ -142,6 +155,10 @@ final engineRegistryProvider = Provider<EngineRegistry>((ref) {
   registerSceneFamily(registry);
   registerStoryFamily(registry);
   registerPathFamily(registry);
+  // BK-130: games with another gesture (catalog §4.3).
+  registerBubblesFamily(registry);
+  registerColoringFamily(registry);
+  registerBuildFamily(registry);
   return registry;
 });
 
