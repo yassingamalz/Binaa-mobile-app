@@ -31,6 +31,7 @@ import 'package:material_ui/material_ui.dart';
 import 'helpers/devices.dart';
 import 'helpers/pump_app.dart';
 import 'helpers/pump_identity.dart';
+import 'helpers/test_fonts.dart';
 
 /// Wednesday 3 February 2027: the week is Saturday 30/1 – Friday 5/2.
 final DateTime _now = DateTime(2027, 2, 3, 10);
@@ -161,6 +162,101 @@ void main() {
       await tester.tap(find.byKey(const Key('adultBackButton')).first);
       await settle(tester);
       expect(find.byKey(const Key('parentHomeScreen')), findsOneWidget);
+    });
+
+    for (final code in ['ar', 'en']) {
+      testWidgets('the first screen of a small phone shows the news, "start '
+          'playing" and the whole menu; the saved results are one line '
+          '(UX U15, $code)', (tester) async {
+        await loadTestFonts();
+        setDevice(tester, _device('phone_small'), Orientation.portrait);
+        await pumpParent(tester, locale: Locale(code));
+        var last = 0.0;
+        for (final key in [
+          'parentNews',
+          'parentChild_c-demo-0001',
+          'parentStartPlaying',
+          'parentNavActivities',
+          'parentNavNotes',
+          'parentNavChildComfort',
+          'parentNavSettings',
+        ]) {
+          final rect = tester.getRect(find.byKey(Key(key)));
+          expect(rect.top, greaterThan(last), reason: key);
+          last = rect.top;
+        }
+        for (final key in [
+          'parentStartPlaying',
+          'parentNavActivities',
+          'parentNavProgress',
+          'parentNavNotes',
+          'parentNavNotifications',
+          'parentNavChildComfort',
+          'parentNavCommunication',
+          'parentNavSettings',
+        ]) {
+          final rect = tester.getRect(find.byKey(Key(key)));
+          expect(rect.bottom, lessThanOrEqualTo(800), reason: key);
+          expect(rect.height, greaterThanOrEqualTo(48), reason: key);
+        }
+        expect(find.byKey(const Key('syncStatusLine')), findsOneWidget);
+        expect(find.byKey(const Key('syncStatusCard')), findsNothing);
+      });
+    }
+
+    testWidgets('the news show the newest message and open A08; gone when '
+        'all is read (UX U15)', (tester) async {
+      setDevice(tester, _device('iphone'), Orientation.portrait);
+      await pumpParent(tester);
+      final news = find.byKey(const Key('parentNews'));
+      for (final line in [
+        '2 new notifications',
+        'A new home activity was added to the plan.',
+      ]) {
+        expect(
+          find.descendant(of: news, matching: find.text(line)),
+          findsOneWidget,
+        );
+      }
+      await tapVisible(tester, news);
+      expect(find.byKey(const Key('notificationsScreen')), findsOneWidget);
+      await tapVisible(tester, find.byKey(const Key('notifMarkAllRead')));
+      await tester.tap(find.byKey(const Key('adultBackButton')));
+      await settle(tester);
+      expect(find.byKey(const Key('parentHomeScreen')), findsOneWidget);
+      expect(news, findsNothing);
+    });
+
+    testWidgets('"start playing" opens the boy / girl choice for the '
+        'selected child (UX U15)', (tester) async {
+      setDevice(tester, _device('iphone'), Orientation.portrait);
+      final h = await pumpParent(
+        tester,
+        location: '/sign-in',
+        harness: ParentHarness(accounts: true),
+      );
+      await signInAs(tester, 'guardian@example.test');
+      await tapVisible(tester, find.byKey(const Key('consentDone')));
+      await _go(tester, h, '/parent');
+      await tapVisible(tester, find.byKey(const Key('parentStartPlaying')));
+      expect(
+        h.container.read(routerProvider).state.uri.path,
+        AppRoute.childChoice.path,
+      );
+      final session = h.container.read(sessionProvider);
+      expect(session.activeChild?.childRef, FakeParentRepository.sara);
+      expect(session.owner, ChildModeOwner.guardian);
+      expect(find.byKey(const Key('parentHomeScreen')), findsNothing);
+    });
+
+    testWidgets('wide tablets: the menu stands beside the week (UX U15)', (
+      tester,
+    ) async {
+      setDevice(tester, _device('ipad11'), Orientation.landscape);
+      await pumpParent(tester);
+      final week = tester.getRect(find.byKey(const Key('parentWeekSummary')));
+      final menu = tester.getRect(find.byKey(const Key('parentNavActivities')));
+      expect(menu.left, greaterThan(week.right));
     });
 
     testWidgets('offline: the copy on this phone, marked as such; without a '

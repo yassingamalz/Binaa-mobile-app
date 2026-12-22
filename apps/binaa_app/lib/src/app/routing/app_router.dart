@@ -364,6 +364,19 @@ GoRouter createAppRouter({
     );
   }
 
+  // "Start child mode" → C01 for this child (FR-PA-02), through the boy /
+  // girl choice like the picker. From P01 and P02.
+  Future<void> startChildMode(BuildContext context, LinkedChild child) async {
+    if (!childMode) return showComingSoon(context);
+    final router = GoRouter.of(context);
+    if (accounts) {
+      final ok = await controller(context)
+          .startChildMode(child, ChildModeOwner.guardian);
+      if (!ok) return;
+    }
+    router.goNamed(AppRoute.childChoice.id);
+  }
+
   var gateOpen = false;
   Future<void> gate(BuildContext context, ChildGateTarget target) async {
     if (gateOpen) return;
@@ -642,6 +655,7 @@ GoRouter createAppRouter({
           key: state.pageKey,
           child: ParentHomeScreen(
             onBack: () => context.goNamed(AppRoute.picker.id),
+            onStartChildMode: (child) => startChildMode(context, child),
             onOpenActivities: () =>
                 context.goNamed(AppRoute.parentActivities.id),
             onOpenProgress: () => context.goNamed(AppRoute.parentProgress.id),
@@ -673,18 +687,7 @@ GoRouter createAppRouter({
           key: state.pageKey,
           child: ParentActivitiesScreen(
             onBack: () => context.goNamed(AppRoute.parentHome.id),
-            // "Start child mode" → C01 for this child (FR-PA-02), through
-            // the boy / girl choice like the picker.
-            onStartChildMode: (child) async {
-              if (!childMode) return showComingSoon(context);
-              final router = GoRouter.of(context);
-              if (accounts) {
-                final ok = await controller(context)
-                    .startChildMode(child, ChildModeOwner.guardian);
-                if (!ok) return;
-              }
-              router.goNamed(AppRoute.childChoice.id);
-            },
+            onStartChildMode: (child) => startChildMode(context, child),
           ),
         ),
       ),

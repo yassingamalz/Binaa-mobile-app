@@ -4559,6 +4559,12 @@ abstract class AppLocalizations {
   /// **'أعط الهاتف لطفلك ليلعب بأنشطة الخطة.'**
   String get parentStartChildModeHint;
 
+  /// P01 parent home (UX U15): button that opens the child area for the selected child.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ اللعب'**
+  String get parentStartPlaying;
+
   /// BK-075 – BK-077 parent area (P01 – P04): Only the specialist can change the plan.
   ///
   /// In ar, this message translates to:

@@ -2614,6 +2614,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Give the phone to your child to play the activities of the plan.';
 
   @override
+  String get parentStartPlaying => 'Start playing';
+
+  @override
   String get parentPlanReadOnly => 'Only the specialist can change the plan.';
 
   @override

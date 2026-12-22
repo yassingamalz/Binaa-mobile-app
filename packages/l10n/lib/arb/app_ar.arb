@@ -3430,6 +3430,10 @@
   "@parentStartChildModeHint": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): Give the phone to your child to play the activities of the plan."
   },
+  "parentStartPlaying": "ابدأ اللعب",
+  "@parentStartPlaying": {
+    "description": "P01 parent home (UX U15): button that opens the child area for the selected child."
+  },
   "parentPlanReadOnly": "الأخصائي وحده يمكنه تغيير الخطة.",
   "@parentPlanReadOnly": {
     "description": "BK-075 – BK-077 parent area (P01 – P04): Only the specialist can change the plan."

@@ -2644,6 +2644,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get parentStartChildModeHint => 'أعط الهاتف لطفلك ليلعب بأنشطة الخطة.';
 
   @override
+  String get parentStartPlaying => 'ابدأ اللعب';
+
+  @override
   String get parentPlanReadOnly => 'الأخصائي وحده يمكنه تغيير الخطة.';
 
   @override

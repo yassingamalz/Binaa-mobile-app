@@ -233,6 +233,51 @@ void main() {
     });
   });
 
+  for (final (status, line) in [
+    (const SyncStatus(phase: SyncPhase.localOnly), true),
+    (const SyncStatus(phase: SyncPhase.localOnly, pending: 2), true),
+    (const SyncStatus(), true),
+    (const SyncStatus(phase: SyncPhase.syncing, pending: 2), true),
+    (const SyncStatus(phase: SyncPhase.waitingForNetwork), true),
+    (const SyncStatus(phase: SyncPhase.waitingForNetwork, pending: 2), false),
+    (const SyncStatus(phase: SyncPhase.waitingForSignIn, pending: 2), false),
+    (const SyncStatus(phase: SyncPhase.retrying, pending: 2), false),
+  ]) {
+    testWidgets('quiet card (P01, UX U15): ${status.phase.name}, '
+        '${status.pending} waiting is ${line ? 'one line' : 'the card'}', (
+      tester,
+    ) async {
+      final db = inMemoryDatabase();
+      final service = SyncService(outbox: Outbox(db), remote: null);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            syncServiceProvider.overrideWithValue(service),
+            syncStatusProvider.overrideWith((ref) => Stream.value(status)),
+          ],
+          child: stateHost(
+            locale: _en,
+            child: const SyncStatusCard(quiet: true),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(
+        find.byKey(const Key('syncStatusLine')),
+        line ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.byKey(const Key('syncStatusCard')),
+        line ? findsNothing : findsOneWidget,
+      );
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.runAsync(() async {
+        await service.dispose();
+        await db.close();
+      });
+    });
+  }
+
   group('where the card is shown (FR-SY-04)', () {
     const status = SyncStatus(
       phase: SyncPhase.waitingForSignIn,

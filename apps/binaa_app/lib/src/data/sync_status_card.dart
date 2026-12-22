@@ -12,20 +12,80 @@ import 'sync.dart';
 /// The sync status of this device, live, with "send now" when useful.
 /// For P01 (parent home), S01 (specialist tablet) and A06 (settings).
 class SyncStatusCard extends ConsumerWidget {
-  const SyncStatusCard({super.key, this.showRejected = false});
+  const SyncStatusCard({
+    super.key,
+    this.showRejected = false,
+    this.quiet = false,
+  });
 
   /// Staff only: show results the center did not accept.
   final bool showRejected;
+
+  /// One line while all is well (P01, UX U15); the card only when results
+  /// wait for the internet, a sign-in or another try.
+  final bool quiet;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final status = ref.watch(syncStatusProvider).value;
     if (status == null) return const SizedBox.shrink();
+    if (quiet && !_waits(status)) return _SyncStatusLine(status);
     final service = ref.read(syncServiceProvider);
     return SyncStatusView(
       status: status,
       showRejected: showRejected,
       onSyncNow: service.canSync ? service.syncNow : null,
+    );
+  }
+}
+
+bool _waits(SyncStatus s) =>
+    !s.allSent &&
+    switch (s.phase) {
+      SyncPhase.waitingForNetwork ||
+      SyncPhase.waitingForSignIn ||
+      SyncPhase.retrying => true,
+      SyncPhase.localOnly || SyncPhase.idle || SyncPhase.syncing => false,
+    };
+
+class _SyncStatusLine extends StatelessWidget {
+  const _SyncStatusLine(this.status);
+
+  final SyncStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = BinaaTokens.of(context);
+    final local = status.phase == SyncPhase.localOnly;
+    return Semantics(
+      container: true,
+      liveRegion: true,
+      child: Row(
+        key: const Key('syncStatusLine'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            local || !status.allSent
+                ? Icons.smartphone_rounded
+                : Icons.cloud_done_rounded,
+            color: tokens.inkMuted,
+            size: BinaaSizes.icon,
+          ),
+          const SizedBox(width: BinaaSpacing.sm),
+          Expanded(
+            child: Text(
+              !status.allSent
+                  ? l10n.syncStatusPending(status.pending)
+                  : local
+                  ? l10n.syncStatusLocalOnly
+                  : l10n.syncStatusAllSent,
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: tokens.inkMuted),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

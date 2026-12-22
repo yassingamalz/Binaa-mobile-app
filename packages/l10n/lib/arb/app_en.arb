@@ -742,6 +742,7 @@
   "parentNoActivities": "No home activities for this week yet. The specialist will add them.",
   "parentStartChildMode": "Start child mode",
   "parentStartChildModeHint": "Give the phone to your child to play the activities of the plan.",
+  "parentStartPlaying": "Start playing",
   "parentPlanReadOnly": "Only the specialist can change the plan.",
   "parentProgressTitle": "Progress",
   "parentProgressWeek": "This week",
