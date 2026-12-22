@@ -1480,17 +1480,17 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D80, D6
 
 ### BK-123 – UX review: adult pages of the app
-- Phase: P4 · Batch: TBD · Status: In progress
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: phase:4, type:feature, area:parent, area:specialist, lang:ar, lang:en, scope:mvp
 - Story: As a parent, I want pages that are easy to read and hard to get wrong, so that I trust the app with my child's results.
 - Origin: UI/UX review 2026-12-22 (D80), findings U09, U13, U15, U18 (app), U20, U23, U24
 - Acceptance criteria:
-  - [ ] U09 the safe choice is the main button at sign-out
-  - [ ] U13 adult pages work at 200% text
-  - [ ] U15 menu and new messages visible on the first screen of the parent home
-  - [ ] U18 no real consent while the legal text is a placeholder
-  - [ ] U20, U23, U24 fixed
+  - [x] U09 the safe choice is the main button at sign-out
+  - [x] U13 adult pages work at 200% text
+  - [x] U15 menu and new messages visible on the first screen of the parent home
+  - [x] U18 no real consent while the legal text is a placeholder
+  - [x] U20, U23, U24 fixed
 - Depends on: D80, D7
 
 ### BK-124 – UX review: dashboard
