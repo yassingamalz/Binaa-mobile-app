@@ -62,6 +62,7 @@ class ParentHomeScreen extends ConsumerWidget {
       key: const Key('parentHomeScreen'),
       title: l10n.parentHomeTitle,
       onBack: onBack,
+      picture: AdultPicture.family,
       children: [
         if (child == null)
           AdultMessage(l10n.parentNoChildren)

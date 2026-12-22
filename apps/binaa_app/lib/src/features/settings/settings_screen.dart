@@ -86,12 +86,12 @@ class SettingsScreen extends ConsumerWidget {
       onChanged: onChanged,
     );
 
-    return AdultPage(
+    return AdultPage.twoColumns(
       key: const Key('settingsScreen'),
       title: l10n.settingsTitle,
       onBack: onBack,
-      showLogo: false,
-      children: [
+      picture: AdultPicture.family,
+      first: [
         if (fromChildMode) ...[
           SecondaryButton(
             key: const Key('settingsBackToChild'),
@@ -163,6 +163,8 @@ class SettingsScreen extends ConsumerWidget {
             ],
           ),
         ),
+      ],
+      second: [
         heading(l10n.settingsAccount),
         AdultCard(
           key: const Key('settingsProfile'),

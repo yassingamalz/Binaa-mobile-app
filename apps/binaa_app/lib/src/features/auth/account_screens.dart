@@ -36,6 +36,7 @@ class AdminOnlyScreen extends StatelessWidget {
       title: l10n.adminOnlyTitle,
       subtitle: onBack == null ? l10n.adminOnlyBody : l10n.adminAreaBody,
       onBack: onBack,
+      picture: AdultPicture.specialist,
       children: [
         Icon(Icons.computer_rounded, size: 64, color: tokens.primary),
         if (onSignOut case final signOut?) ...[
@@ -171,6 +172,7 @@ class GuardianChildrenScreen extends ConsumerWidget {
       title: l10n.childrenTitle,
       subtitle: l10n.childrenSubtitle,
       onBack: onBack,
+      picture: AdultPicture.girl,
       children: [
         if (children.isEmpty) AdultMessage(l10n.childrenEmpty),
         for (final child in children)
@@ -285,6 +287,7 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
         key: const Key('consentScreen'),
         title: l10n.consentTitle,
         onBack: widget.onDone,
+        picture: AdultPicture.family,
         children: switch (_loadFailure) {
           null => const [Center(child: CircularProgressIndicator())],
           AuthFailure.consentNotOpen => [
@@ -324,11 +327,12 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
         },
       );
     }
-    return AdultPage(
+    return AdultPage.twoColumns(
       key: const Key('consentScreen'),
       title: l10n.consentTitle,
       onBack: widget.onDone,
-      children: [
+      picture: AdultPicture.family,
+      first: [
         if (consent.isDraft)
           Container(
             key: const Key('consentPlaceholderNotice'),
@@ -386,6 +390,8 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
             ],
           ),
         ),
+      ],
+      second: [
         if (_error != null) AdultMessage(_error!, error: true),
         for (final asked in _asked)
           AdultCard(

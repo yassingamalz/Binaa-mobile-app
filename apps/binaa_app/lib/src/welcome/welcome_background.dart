@@ -29,20 +29,7 @@ class WelcomeBackground extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         DecoratedBox(
-          decoration: BoxDecoration(
-            // Lilac on the corner-wave side, blush in the middle.
-            gradient: LinearGradient(
-              begin: rtl ? Alignment.centerLeft : Alignment.centerRight,
-              end: rtl ? Alignment.centerRight : Alignment.centerLeft,
-              colors: [
-                palette.backgroundEdge,
-                palette.backgroundCenter,
-                palette.backgroundCenter,
-                palette.backgroundEdgeOpposite,
-              ],
-              stops: const [0, 0.35, 0.7, 1],
-            ),
-          ),
+          decoration: BoxDecoration(gradient: palette.background(rtl: rtl)),
         ),
         Positioned.fill(
           child: IgnorePointer(
@@ -63,4 +50,21 @@ class WelcomeBackground extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The background gradient of the welcome screen, shared with the picker
+/// and the adult pages.
+extension WelcomeGradient on BinaaWelcomePalette {
+  /// Lilac on the corner-wave side, blush in the middle.
+  LinearGradient background({required bool rtl}) => LinearGradient(
+    begin: rtl ? Alignment.centerLeft : Alignment.centerRight,
+    end: rtl ? Alignment.centerRight : Alignment.centerLeft,
+    colors: [
+      backgroundEdge,
+      backgroundCenter,
+      backgroundCenter,
+      backgroundEdgeOpposite,
+    ],
+    stops: const [0, 0.35, 0.7, 1],
+  );
 }

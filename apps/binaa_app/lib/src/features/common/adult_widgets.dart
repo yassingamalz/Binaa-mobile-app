@@ -1,23 +1,59 @@
 /// Building blocks of the adult screens (A03, A05, A06, S01, admin-only):
-/// a calm page with the logo, a title and one readable column, and the
-/// digit keypad of the adult gate and the specialist PIN.
+/// a calm page with a small logo, a title and one or two readable columns,
+/// and the digit keypad of the adult gate and the specialist PIN.
 ///
 /// Design-system tokens only; the layout follows the text direction (RTL
 /// in Arabic, LTR in English) and fits phones and tablets in both
-/// orientations (one centred column, at most [AdultPage.maxWidth] wide).
+/// orientations (one centred column, two on wide screens).
 /// Phones are held in portrait on these pages, like the welcome screen
 /// and the picker (D53).
 library;
+
+import 'dart:math' as math;
 
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../common/binaa_logo.dart';
+import '../../common/illustrations.dart';
 import '../../common/orientation_lock.dart';
+import '../../common/portrait_backdrop.dart';
+import '../../picker/picker_screen.dart' show pickerCardAspect;
+import '../../welcome/welcome_background.dart';
+import '../../welcome/welcome_waves.dart';
 
-/// A scrolling adult page: back button (optional), logo, title, subtitle
-/// and [children] in one column.
+/// The small existing picture beside the title of an adult page (UX U20).
+/// Decorative: no meaning is lost without it.
+enum AdultPicture {
+  /// Parents (picker card).
+  family(BinaaIllustrations.pickerCardParent, Alignment(-0.62, 0)),
+
+  /// Specialist at the desk (picker card).
+  specialist(BinaaIllustrations.pickerCardSpecialist, Alignment(-0.92, 0)),
+
+  /// Waving boy.
+  boy(BinaaIllustrations.boyWave, Alignment.topCenter),
+
+  /// Waving girl.
+  girl(BinaaIllustrations.girlWave, Alignment.topCenter);
+
+  const AdultPicture(this.spec, this.alignment);
+
+  final IllustrationSpec spec;
+
+  /// Part of the picture shown in the circle.
+  final Alignment alignment;
+}
+
+/// A scrolling adult page (UX U20): the soft gradient and the top corner
+/// wave of the welcome screen (still), the app's square back button and a
+/// small logo, then the title beside a small [picture], the subtitle and
+/// [children] in one column.
+///
+/// On wide screens (tablets in landscape) the page has two columns:
+/// the two parts of [AdultPage.twoColumns], or with [largePicture] the
+/// picture and [children].
 class AdultPage extends StatelessWidget {
   const AdultPage({
     super.key,
@@ -27,26 +63,99 @@ class AdultPage extends StatelessWidget {
     this.onBack,
     this.backKey = const Key('adultBackButton'),
     this.showLogo = true,
-  });
+    this.picture,
+    this.largePicture = false,
+  }) : second = const [];
+
+  /// A page whose content has two parts: side by side on wide screens,
+  /// [second] below [first] elsewhere.
+  const AdultPage.twoColumns({
+    super.key,
+    required this.title,
+    required List<Widget> first,
+    required this.second,
+    this.subtitle,
+    this.onBack,
+    this.backKey = const Key('adultBackButton'),
+    this.showLogo = true,
+    this.picture,
+  }) : children = first,
+       largePicture = false;
 
   final String title;
   final String? subtitle;
   final List<Widget> children;
 
+  /// Second column on wide screens; below [children] elsewhere.
+  final List<Widget> second;
+
   /// Back button (and system back); none when null.
   final VoidCallback? onBack;
   final Key backKey;
   final bool showLogo;
+  final AdultPicture? picture;
 
-  /// Width of the column on tablets.
-  static const double maxWidth = 560;
+  /// Wide screens: [picture] large in a column of its own beside the title
+  /// and [children] (short pages: sign-in, PIN).
+  final bool largePicture;
+
+  /// Width of one readable column on tablets.
+  static const double maxWidth = 680;
+
+  /// Width of the two columns together, and the screen width from which
+  /// they stand side by side.
+  static const double maxWideWidth = 1080;
+  static const double wideFrom = 840;
+
+  /// Text larger than this leaves the title the whole width.
+  static const double _pictureUpToScale = 1.3;
+
+  static const double _headerHeight =
+      BinaaSizes.minTouchTarget + BinaaSpacing.md;
+
+  static bool isWide(BuildContext context) =>
+      MediaQuery.sizeOf(context).width >= wideFrom;
 
   @override
   Widget build(BuildContext context) {
-    final tokens = BinaaTokens.of(context);
-    final text = Theme.of(context).textTheme;
     final back = onBack;
-    final shortScreen = MediaQuery.sizeOf(context).height < 500;
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    final wide = isWide(context);
+    final big = wide && largePicture && picture != null;
+    final columns = wide && second.isNotEmpty;
+    final largeText =
+        MediaQuery.textScalerOf(context).scale(1) > _pictureUpToScale;
+    final head = _PageTitle(
+      title: title,
+      subtitle: subtitle,
+      picture: big || largeText ? null : picture,
+    );
+    Widget column(List<Widget> items) =>
+        Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: items);
+    final Widget body;
+    if (big) {
+      body = Row(
+        children: [
+          Expanded(child: _LargePicture(picture!)),
+          const SizedBox(width: BinaaSpacing.xxl),
+          Expanded(child: column([head, ...children, ...second])),
+        ],
+      );
+    } else if (columns) {
+      body = column([
+        head,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: column(children)),
+            const SizedBox(width: BinaaSpacing.lg),
+            Expanded(child: column(second)),
+          ],
+        ),
+      ]);
+    } else {
+      body = column([head, ...children, ...second]);
+    }
     return _PhonePortrait(
       child: PopScope(
         canPop: false,
@@ -54,86 +163,264 @@ class AdultPage extends StatelessWidget {
           if (!didPop) back?.call();
         },
         child: Scaffold(
-          backgroundColor: tokens.surface,
-          body: SafeArea(
-            child: Column(
-              children: [
-                SizedBox(
-                  height: BinaaSizes.minTouchTarget + BinaaSpacing.sm,
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: back == null
-                        ? null
-                        : Padding(
-                            padding: const EdgeInsetsDirectional.only(
-                              start: BinaaSpacing.sm,
-                            ),
-                            child: IconButton(
-                              key: backKey,
-                              tooltip: AppLocalizations.of(context).backAction,
-                              iconSize: BinaaSizes.icon,
-                              constraints: const BoxConstraints(
-                                minWidth: BinaaSizes.minTouchTarget,
-                                minHeight: BinaaSizes.minTouchTarget,
-                              ),
-                              color: tokens.ink,
-                              onPressed: back,
-                              icon: const Icon(Icons.arrow_back_rounded),
-                            ),
-                          ),
-                  ),
-                ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(
-                      BinaaSpacing.lg,
-                      0,
-                      BinaaSpacing.lg,
-                      BinaaSpacing.xl,
-                    ),
-                    child: Center(
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: maxWidth),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (showLogo && !shortScreen) ...[
-                              const Center(child: BinaaLogo(height: 88)),
-                              const SizedBox(height: BinaaSpacing.md),
-                            ],
-                            Text(
-                              title,
-                              textAlign: TextAlign.center,
-                              style: text.headlineSmall?.copyWith(
-                                color: tokens.ink,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            if (subtitle != null) ...[
-                              const SizedBox(height: BinaaSpacing.sm),
-                              Text(
-                                subtitle!,
-                                textAlign: TextAlign.center,
-                                style: text.bodyLarge?.copyWith(
-                                  color: tokens.inkMuted,
+          backgroundColor: BinaaWelcomePalette.of(BinaaTokens.of(context))
+              .backgroundCenter,
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              const _AdultBackground(),
+              SafeArea(
+                // The content scrolls to the screen edge.
+                bottom: false,
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: _headerHeight,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          if (showLogo) const BinaaLogo(height: 52),
+                          if (back != null)
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Padding(
+                                padding: const EdgeInsetsDirectional.only(
+                                  start: BinaaSpacing.md,
+                                ),
+                                child: PortraitBackButton(
+                                  key: backKey,
+                                  width: BinaaSizes.minTouchTarget,
+                                  onPressed: back,
                                 ),
                               ),
-                            ],
-                            const SizedBox(height: BinaaSpacing.lg),
-                            ...children,
-                          ],
+                            ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        padding: EdgeInsets.fromLTRB(
+                          BinaaSpacing.lg,
+                          BinaaSpacing.sm,
+                          BinaaSpacing.lg,
+                          BinaaSpacing.xl + bottomInset,
+                        ),
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: big || columns
+                                  ? maxWideWidth
+                                  : maxWidth,
+                            ),
+                            child: body,
+                          ),
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
+}
+
+/// Gradient and top corner wave of the welcome screen, still. The wave is
+/// at most as big as on a large phone, so it stays off the reading area.
+class _AdultBackground extends StatelessWidget {
+  const _AdultBackground();
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BinaaTokens.of(context);
+    final palette = BinaaWelcomePalette.of(tokens);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final size = MediaQuery.sizeOf(context);
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(gradient: palette.background(rtl: rtl)),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          height: math.min(size.height, _waveScreenHeight),
+          child: IgnorePointer(
+            child: CustomPaint(
+              key: const Key('adultWave'),
+              painter: WelcomeWavesPainter(
+                palette: palette,
+                phase: 0,
+                mirror: !rtl,
+                outlineWidth: tokens.outlineWidth,
+                band: false,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// The wave is drawn as on a screen of this height
+  /// ([WelcomeWaves.yScale]).
+  static const double _waveScreenHeight = 480;
+}
+
+/// Title (a header for screen readers) and subtitle, beside the round
+/// picture.
+class _PageTitle extends StatelessWidget {
+  const _PageTitle({required this.title, this.subtitle, this.picture});
+
+  final String title;
+  final String? subtitle;
+  final AdultPicture? picture;
+
+  static const double _pictureSize = 72;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = BinaaTokens.of(context);
+    final text = Theme.of(context).textTheme;
+    final align = picture == null ? TextAlign.center : TextAlign.start;
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: WholeWordsText(
+            title,
+            textAlign: align,
+            style: text.headlineSmall?.copyWith(
+              color: tokens.ink,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        if (subtitle case final line?)
+          Padding(
+            padding: const EdgeInsets.only(top: BinaaSpacing.xs),
+            child: Text(
+              line,
+              textAlign: align,
+              style: text.bodyLarge?.copyWith(color: tokens.inkMuted),
+            ),
+          ),
+      ],
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: BinaaSpacing.md),
+      child: picture == null
+          ? words
+          : Row(
+              children: [
+                BinaaIllustration(
+                  picture!.spec,
+                  key: const Key('adultPicture'),
+                  width: _pictureSize,
+                  height: _pictureSize,
+                  circle: true,
+                  fit: BoxFit.cover,
+                  alignment: picture!.alignment,
+                ),
+                const SizedBox(width: BinaaSpacing.md),
+                Expanded(child: words),
+              ],
+            ),
+    );
+  }
+}
+
+/// The picture in a column of its own (wide screens).
+class _LargePicture extends StatelessWidget {
+  const _LargePicture(this.picture);
+
+  final AdultPicture picture;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final width = constraints.maxWidth;
+      final palette = BinaaPickerPalette.of(BinaaTokens.of(context));
+      // Framed like its card on the picker; the picture is a little larger
+      // than the frame, whose own rounded corners would show otherwise.
+      final radius = width * 92 / 834;
+      const frame = BinaaSpacing.xs;
+      final height = width / pickerCardAspect;
+      return Container(
+        width: width,
+        height: height,
+        padding: const EdgeInsets.all(frame),
+        decoration: BoxDecoration(
+          color: palette.cardFrame,
+          borderRadius: BorderRadius.circular(radius),
+          border: palette.cardOutline == null
+              ? null
+              : Border.all(color: palette.cardOutline!),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(radius - frame),
+          child: Transform.scale(
+            scale: 1.04,
+            child: BinaaIllustration(
+              picture.spec,
+              key: const Key('adultPicture'),
+              width: width,
+              height: height,
+              fit: BoxFit.cover,
+              alignment: Alignment.centerLeft,
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+
+/// A text that gets smaller only when its longest word does not fit the
+/// line, so large system text never breaks a word in two.
+class WholeWordsText extends StatelessWidget {
+  const WholeWordsText(this.text, {super.key, this.style, this.textAlign});
+
+  final String text;
+  final TextStyle? style;
+  final TextAlign? textAlign;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final painter = TextPainter(
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      );
+      final base = DefaultTextStyle.of(context).style.merge(style);
+      var widest = 0.0;
+      for (final word in text.split(RegExp(r'\s+'))) {
+        painter
+          ..text = TextSpan(text: word, style: base)
+          ..layout();
+        widest = math.max(widest, painter.width);
+      }
+      painter.dispose();
+      final size = base.fontSize;
+      final fits = widest <= constraints.maxWidth || size == null;
+      return Text(
+        text,
+        textAlign: textAlign,
+        style: fits
+            ? style
+            : base.copyWith(
+                fontSize: size * constraints.maxWidth / widest * 0.98,
+              ),
+      );
+    },
+  );
 }
 
 /// A card of an adult page: rounded surface with an outline.

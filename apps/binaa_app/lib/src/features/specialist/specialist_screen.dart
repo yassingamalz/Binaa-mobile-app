@@ -260,6 +260,8 @@ class _SpecialistScreenState extends ConsumerState<SpecialistScreen> {
         _ => null,
       },
       onBack: widget.onBack,
+      picture: AdultPicture.specialist,
+      largePicture: _step != _Step.children,
       children: switch (_step) {
         _Step.enterPin => [
           PinPad(

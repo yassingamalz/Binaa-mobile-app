@@ -70,12 +70,12 @@ class NotificationsScreen extends ConsumerWidget {
       for (final c in ref.watch(parentChildrenProvider))
         c.childRef: c.displayName,
     };
-    return AdultPage(
+    return AdultPage.twoColumns(
       key: const Key('notificationsScreen'),
       title: l10n.parentNotifTitle,
       onBack: onBack,
-      showLogo: false,
-      children: [
+      picture: AdultPicture.family,
+      first: [
         ...switch (ref.watch(guardianNotificationsProvider)) {
           AsyncData(:final value) => [
             Row(
@@ -123,6 +123,8 @@ class NotificationsScreen extends ConsumerWidget {
           ],
           _ => [const ParentLoading()],
         },
+      ],
+      second: [
         ParentSectionTitle(l10n.parentNotifSettings),
         const _PrefsSection(),
       ],

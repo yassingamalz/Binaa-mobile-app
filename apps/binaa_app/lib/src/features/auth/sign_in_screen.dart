@@ -159,8 +159,12 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       onBack: _mode == SignInMode.signIn
           ? widget.onBack
           : () => _switch(SignInMode.signIn),
+      picture: AdultPicture.family,
+      largePicture: true,
       children: [
-        const Center(child: LanguageSwitch()),
+        const Center(
+          child: FittedBox(fit: BoxFit.scaleDown, child: LanguageSwitch()),
+        ),
         const SizedBox(height: BinaaSpacing.lg),
         if (_error != null)
           AdultMessage(_error!, key: const Key('signInError'), error: true),
