@@ -10,18 +10,18 @@ This list is made by a script from the content files of the app. It shows what i
 
 | What | Number |
 | --- | --- |
-| Activities | 53 |
-| … with status draft | 53 |
+| Activities | 61 |
+| … with status draft | 61 |
 | … of the gap engines, not shown to children | 3 |
-| … without a developmental level | 53 |
-| … without a value for the pass criterion | 53 |
-| … with an instruction voice missing | 0 |
-| Texts of the activities | 178 (429 wordings: Arabic to a boy, Arabic to a girl, English) |
-| Instruction voices needed | 159 |
-| … missing | 0 |
+| … without a developmental level | 61 |
+| … without a value for the pass criterion | 61 |
+| … with an instruction voice missing | 8 |
+| Texts of the activities | 197 (475 wordings: Arabic to a boy, Arabic to a girl, English) |
+| Instruction voices needed | 183 |
+| … missing | 24 |
 | … filled with a computer test voice, for drafts only (D18) | 159 |
-| Picture sets | 11 (187 items, 61 different picture files) |
-| … items without a spoken name | 151 |
+| Picture sets | 13 (202 items, 61 different picture files) |
+| … items without a spoken name | 166 |
 | Off-screen tasks | 8 |
 | Parent guidance pages | 9 |
 
@@ -29,15 +29,15 @@ The instruction, the item names and the questions (commands, questions, answers)
 
 | Skill area | Activities |
 | --- | --- |
-| Cognitive skills / <span dir="rtl">المهارات المعرفية</span> (`COG`) | 20 |
-| Attention and concentration / <span dir="rtl">الانتباه والتركيز</span> (`ATT`) | 4 |
-| Visual perception / <span dir="rtl">الإدراك البصري</span> (`VIS`) | 15 |
+| Cognitive skills / <span dir="rtl">المهارات المعرفية</span> (`COG`) | 22 |
+| Attention and concentration / <span dir="rtl">الانتباه والتركيز</span> (`ATT`) | 6 |
+| Visual perception / <span dir="rtl">الإدراك البصري</span> (`VIS`) | 17 |
 | Auditory perception / <span dir="rtl">الإدراك السمعي</span> (`AUD`) | 1 |
 | Speech and language / <span dir="rtl">الكلام واللغة</span> (`LNG`) | 4 |
-| Motor skills / <span dir="rtl">المهارات الحركية</span> (`MOT`) | 2 |
+| Motor skills / <span dir="rtl">المهارات الحركية</span> (`MOT`) | 3 |
 | Social and emotional skills / <span dir="rtl">المهارات الاجتماعية والانفعالية</span> (`SOC`) | 3 |
 | Academic readiness / <span dir="rtl">الاستعداد الأكاديمي</span> (`ACA`) | 3 |
-| Daily living skills / <span dir="rtl">مهارات الحياة اليومية</span> (`DLS`) | 1 |
+| Daily living skills / <span dir="rtl">مهارات الحياة اليومية</span> (`DLS`) | 2 |
 
 Games that are built but have no activity: none.
 
@@ -46,7 +46,15 @@ Games that are built but have no activity: none.
 | Activity | English name | Arabic name | Primary skill | Level | Difficulty | Criterion | Voice |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [`ACT-AUDIO_INSTRUCTIONS-0001`](#act-audio_instructions-0001) | Listen and touch | <span dir="rtl">اسمع والمس</span> | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) | not set | D1 | not set | computer test voice |
+| [`ACT-BUBBLES-0001`](#act-bubbles-0001) | Colour bubbles | <span dir="rtl">فقاعات الألوان</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D1 | not set | missing |
+| [`ACT-BUBBLES-0002`](#act-bubbles-0002) | Animal bubbles | <span dir="rtl">فقاعات الحيوانات</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D2 | not set | missing |
+| [`ACT-BUILD_STEPS-0001`](#act-build_steps-0001) | Build it step by step | <span dir="rtl">ابنِ خطوة خطوة</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D1 | not set | missing |
+| [`ACT-BUILD_STEPS-0002`](#act-build_steps-0002) | A sandwich and a flower | <span dir="rtl">ساندويتش وزهرة</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D2 | not set | missing |
+| [`ACT-BUILD_STEPS-0003`](#act-build_steps-0003) | Dress for the weather | <span dir="rtl">ملابس مناسبة للجو</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D2 | not set | missing |
 | [`ACT-CAUSE_EFFECT-0001`](#act-cause_effect-0001) | What happens next? | <span dir="rtl">ماذا يحدث بعد ذلك؟</span> | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) | not set | D1 | not set | computer test voice |
+| [`ACT-COLORING-0001`](#act-coloring-0001) | Colour it the same | <span dir="rtl">لوّن مثل الصورة</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | missing |
+| [`ACT-COLORING-0002`](#act-coloring-0002) | Colour the house, car and boat | <span dir="rtl">لوّن البيت والسيارة والمركب</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | missing |
+| [`ACT-COLORING-0003`](#act-coloring-0003) | Colour as you like | <span dir="rtl">لوّن كما تحب</span> | Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`) | not set | D1 | not set | missing |
 | [`ACT-COLOR_FIND-0001`](#act-color_find-0001) | Find the colour | <span dir="rtl">ابحث عن اللون</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | computer test voice |
 | [`ACT-COLOR_FIND-0002`](#act-color_find-0002) | More colours | <span dir="rtl">ألوان أكثر</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | computer test voice |
 | [`ACT-COMPARE_SIZE-0001`](#act-compare_size-0001) | Big and small | <span dir="rtl">كبير وصغير</span> | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) | not set | D1 | not set | computer test voice |
@@ -196,6 +204,146 @@ Notes:
 | Name | <span dir="rtl">الذاكرة: ستة أزواج</span> | same | Memory: six pairs |
 | Instruction | <span dir="rtl">ابحث عن الأزواج المتطابقة</span> | <span dir="rtl">ابحثي عن الأزواج المتطابقة</span> | Find the matching pairs |
 | Card back | <span dir="rtl">بطاقة مقلوبة</span> | same | Face-down card |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+### Picture set `CS-BUILDS-01` (version 1, 10 items, 3 activities)
+
+Item names are read by the screen reader; some games also show them as text.
+
+| Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| drawn by the app from parts: المكعب الطويل / long block: purple; المكعب المتوسط / middle block: blue; المثلث / triangle: orange | <span dir="rtl">برج</span> | tower | level: easy | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: البسكويت / cone: orange; الكرة الكبيرة / big scoop: magenta; الكرة الصغيرة / small scoop: yellow | <span dir="rtl">آيس كريم</span> | ice cream | level: easy | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الخبز السفلي / bottom bread: orange; الخس / lettuce: green; الطماطم / tomato: magenta; الجبن / cheese: yellow; الخبز العلوي / top bread: orange | <span dir="rtl">ساندويتش</span> | sandwich | level: medium | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الأصيص / pot: orange; التراب / soil: orange; الساق والأوراق / stem and leaves: green; الزهرة / flower: magenta | <span dir="rtl">زهرة في أصيص</span> | flower in a pot | level: medium | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الشورت / shorts: blue; التيشيرت / T-shirt: green; الصندل / sandals: purple; قبعة الشمس / sun hat: yellow | <span dir="rtl">ملابس لليوم المشمس</span> | clothes for a sunny day | level: medium, weather: sunny | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: البنطلون / trousers: purple; المعطف / coat: yellow; الحذاء الطويل / boots: blue; القبعة الصوف / woolly hat: magenta | <span dir="rtl">ملابس لليوم الممطر</span> | clothes for a rainy day | level: medium, weather: rainy | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | use: extra | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/spoon.webp" width="64" alt=""> | <span dir="rtl">ملعقة</span> | spoon | use: extra | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/jacket.webp" width="64" alt=""> | <span dir="rtl">جاكيت</span> | jacket | use: extra | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/hat.webp" width="64" alt=""> | <span dir="rtl">قبعة</span> | hat | use: extra | none | ☐ | ☐ | ☐ |   |
+
+<a id="act-build_steps-0001"></a>
+
+#### Build it step by step – <span dir="rtl">ابنِ خطوة خطوة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUILD_STEPS-0001`, version 1 |
+| Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
+| Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Other skills | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Things to build | 1. item: tower (picture)<br>2. item: ice cream (picture) |
+| Setting: Shows the place of the next part | yes |
+| Pictures | only these 2: tower, ice cream |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Three parts; the place of the next one is shown. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">ابنِ خطوة خطوة</span> | same | Build it step by step |
+| Instruction | <span dir="rtl">ابنِ مثل الصورة، ابدأ من تحت</span> | <span dir="rtl">ابني مثل الصورة، ابدئي من تحت</span> | Build it like the picture. Start at the bottom |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-build_steps-0002"></a>
+
+#### A sandwich and a flower – <span dir="rtl">ساندويتش وزهرة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUILD_STEPS-0002`, version 1 |
+| Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
+| Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Other skills | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Things to build | 1. item: flower in a pot (picture), extras: spoon (picture)<br>2. item: sandwich (picture), extras: toothbrush (picture) |
+| Setting: Shows the place of the next part | no |
+| Pictures | only these 4: flower in a pot, spoon, sandwich, toothbrush |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Four or five parts and one thing that does not belong. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">ساندويتش وزهرة</span> | same | A sandwich and a flower |
+| Instruction | <span dir="rtl">ابنِ مثل الصورة، ابدأ من تحت</span> | <span dir="rtl">ابني مثل الصورة، ابدئي من تحت</span> | Build it like the picture. Start at the bottom |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-build_steps-0003"></a>
+
+#### Dress for the weather – <span dir="rtl">ملابس مناسبة للجو</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUILD_STEPS-0003`, version 1 |
+| Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
+| Primary skill | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) |
+| Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Things to build | 1. item: clothes for a sunny day (picture), extras: jacket (picture), anyOrder: yes<br>2. item: clothes for a rainy day (picture), extras: hat (picture), anyOrder: yes |
+| Setting: Shows the place of the next part | no |
+| Pictures | only these 4: clothes for a sunny day, jacket, clothes for a rainy day, hat |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | The clothes can go on in any order; one does not fit the weather. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">ملابس مناسبة للجو</span> | same | Dress for the weather |
+| Instruction | <span dir="rtl">اختر الملابس المناسبة للجو</span> | <span dir="rtl">اختاري الملابس المناسبة للجو</span> | Choose the clothes for the weather |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -386,7 +534,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
 | Automatic change of difficulty | fixed |
 | Reward | type: stars, animation: gentle, sound: soft |
-| Setting: Task | select one |
+| Setting: Way of colouring | select one |
 | Setting: Compared by | size |
 | Setting: Question | bigger |
 | Setting: Items to compare | 3 |
@@ -710,7 +858,7 @@ Notes:
 
 ---
 
-### Picture set `CS-C3A_SHAPES-01` (version 2, 16 items, 2 activities)
+### Picture set `CS-C3A_SHAPES-01` (version 2, 16 items, 3 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -732,6 +880,54 @@ Item names are read by the screen reader; some games also show them as text.
 | drawn by the app: orange star | <span dir="rtl">نجمة برتقالية</span> | orange star | shape: star, color: orange | none | ☐ | ☐ | ☐ |   |
 | drawn by the app: green star | <span dir="rtl">نجمة خضراء</span> | green star | shape: star, color: green | none | ☐ | ☐ | ☐ |   |
 | drawn by the app: blue star | <span dir="rtl">نجمة زرقاء</span> | blue star | shape: star, color: blue | none | ☐ | ☐ | ☐ |   |
+
+<a id="act-bubbles-0001"></a>
+
+#### Colour bubbles – <span dir="rtl">فقاعات الألوان</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUBBLES-0001`, version 1 |
+| Game (engine) | Pop the bubbles (`ENG.BUBBLES`) |
+| Primary skill | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
+| Other skills | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 3 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Asked by | color |
+| Setting: Asked, one per question | green, blue, orange |
+| Setting: Word of each question | green: “green”, blue: “blue”, orange: “orange” |
+| Setting: Things to find | 2 |
+| Setting: Other bubbles | 3 |
+| Setting: Pace (0 = still, 2 = a little faster) | 1 |
+| Pictures | the game picks from all 16 pictures of the set: purple circle, orange circle, green circle, blue circle, purple square, orange square, green square, blue square, purple triangle, orange triangle, green triangle, blue triangle, purple star, orange star, green star, blue star |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Slow bubbles, one colour at a time. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">فقاعات الألوان</span> | same | Colour bubbles |
+| Instruction | <span dir="rtl">فرقع الفقاعات التي بهذا اللون</span> | <span dir="rtl">فرقعي الفقاعات التي بهذا اللون</span> | Pop the bubbles with this colour |
+| Asked word: green | <span dir="rtl">أخضر</span> | same | green |
+| Asked word: blue | <span dir="rtl">أزرق</span> | same | blue |
+| Asked word: orange | <span dir="rtl">برتقالي</span> | same | orange |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
 
 <a id="act-color_find-0001"></a>
 
@@ -1060,7 +1256,7 @@ Notes:
 
 ---
 
-### Picture set `CS-OBJECTS-01` (version 1, 36 items, 20 activities)
+### Picture set `CS-OBJECTS-01` (version 1, 36 items, 21 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -1139,6 +1335,50 @@ Item names are read by the screen reader; some games also show them as text.
 | Command 1 | <span dir="rtl">المس الكوب</span> | <span dir="rtl">المسي الكوب</span> | Touch the cup |
 | Command 2 | <span dir="rtl">المس السيارة</span> | <span dir="rtl">المسي السيارة</span> | Touch the car |
 | Command 3 | <span dir="rtl">المس القطة</span> | <span dir="rtl">المسي القطة</span> | Touch the cat |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-bubbles-0002"></a>
+
+#### Animal bubbles – <span dir="rtl">فقاعات الحيوانات</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUBBLES-0002`, version 1 |
+| Game (engine) | Pop the bubbles (`ENG.BUBBLES`) |
+| Primary skill | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
+| Other skills | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 3 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Asked by | group |
+| Setting: Asked, one per question | animal |
+| Setting: Things to find | 3 |
+| Setting: Other bubbles | 5 |
+| Setting: Pace (0 = still, 2 = a little faster) | 2 |
+| Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | More bubbles, a little faster; the same task in every sky, so the instruction names it. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">فقاعات الحيوانات</span> | same | Animal bubbles |
+| Instruction | <span dir="rtl">فرقع الفقاعات التي فيها حيوانات</span> | <span dir="rtl">فرقعي الفقاعات التي فيها حيوانات</span> | Pop the bubbles with animals |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -1965,6 +2205,144 @@ Notes:
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">أي مركبة اختفت؟</span> | same | Which one left? |
 | Instruction | <span dir="rtl">انظر إلى الصور. عندما تكون جاهزًا، ابحث عن الصورة التي اختفت</span> | <span dir="rtl">انظري إلى الصور. عندما تكونين جاهزة، ابحثي عن الصورة التي اختفت</span> | Look at the pictures. When you are ready, find the one that went away |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+### Picture set `CS-PICTURES-01` (version 1, 5 items, 3 activities)
+
+Item names are read by the screen reader; some games also show them as text.
+
+| Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| drawn by the app from parts: الذيل / tail: purple; الزعنفة / fin: blue; الجسم / body: orange | <span dir="rtl">سمكة</span> | fish | use: coloring, level: easy | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الأوراق / leaves: green; البتلات / petals: magenta; وسط الزهرة / middle of the flower: yellow | <span dir="rtl">زهرة</span> | flower | use: coloring, level: easy | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الشمس / sun: orange; الحائط / wall: yellow; السقف / roof: magenta; الباب / door: blue | <span dir="rtl">بيت</span> | house | use: coloring, level: medium | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الشمس / sun: yellow; أعلى السيارة / top of the car: green; الجسم / body: orange; العجلات / wheels: purple | <span dir="rtl">سيارة</span> | car | use: coloring, level: medium | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الشراع الكبير / big sail: magenta; الشراع الصغير / small sail: yellow; جسم المركب / hull: orange | <span dir="rtl">مركب</span> | boat | use: coloring, level: medium | none | ☐ | ☐ | ☐ |   |
+
+<a id="act-coloring-0001"></a>
+
+#### Colour it the same – <span dir="rtl">لوّن مثل الصورة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COLORING-0001`, version 1 |
+| Game (engine) | Colour the picture (`ENG.COLORING`) |
+| Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
+| Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Way of colouring | model |
+| Setting: Pictures to colour | fish (picture), flower (picture) |
+| Setting: Colours to choose from | 3 |
+| Pictures | only these 2: fish, flower |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Three parts and only the colours of the model. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">لوّن مثل الصورة</span> | same | Colour it the same |
+| Instruction | <span dir="rtl">لوّن الصورة الكبيرة مثل الصغيرة</span> | <span dir="rtl">لوّني الصورة الكبيرة مثل الصغيرة</span> | Colour the big picture like the small one |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-coloring-0002"></a>
+
+#### Colour the house, car and boat – <span dir="rtl">لوّن البيت والسيارة والمركب</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COLORING-0002`, version 1 |
+| Game (engine) | Colour the picture (`ENG.COLORING`) |
+| Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
+| Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 3 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Way of colouring | model |
+| Setting: Pictures to colour | house (picture), car (picture), boat (picture) |
+| Setting: Colours to choose from | 6 |
+| Pictures | only these 3: house, car, boat |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Three or four parts and all six colours. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">لوّن البيت والسيارة والمركب</span> | same | Colour the house, car and boat |
+| Instruction | <span dir="rtl">لوّن الصورة الكبيرة مثل الصغيرة</span> | <span dir="rtl">لوّني الصورة الكبيرة مثل الصغيرة</span> | Colour the big picture like the small one |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-coloring-0003"></a>
+
+#### Colour as you like – <span dir="rtl">لوّن كما تحب</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COLORING-0003`, version 1 |
+| Game (engine) | Colour the picture (`ENG.COLORING`) |
+| Primary skill | Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`) |
+| Other skills | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `participation`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | never |
+| Help (hints) | steps 1, help button: yes, by itself after wrong answers: never, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Way of colouring | free |
+| Setting: Pictures to colour | flower (picture), fish (picture), car (picture), boat (picture), house (picture) |
+| Setting: Colours to choose from | 5 |
+| Pictures | only these 5: flower, fish, car, boat, house |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Free colouring: no right or wrong answer; every result only says that the child took part. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">لوّن كما تحب</span> | same | Colour as you like |
+| Instruction | <span dir="rtl">لوّن كما تحب، ثم اضغط على علامة الصح</span> | <span dir="rtl">لوّني كما تحبين، ثم اضغطي على علامة الصح</span> | Colour as you like, then tap the tick |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
