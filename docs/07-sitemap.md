@@ -143,7 +143,7 @@ Orientation: web and tablet landscape. [Suggestion] MFA for specialist and admin
 | W09 | Admin – children and guardians / الأطفال وأولياء الأمور | Ad | Admin menu | MVP | Create child records, link guardians, assign specialist (reception deferred, D20) |
 | W10 | Admin – content review / مراجعة المحتوى | Ad (Sp reviewers) | Admin menu | MVP | **[Assumption – pending D28]** option A: content is authored as JSON in `content/`, validated in CI; this screen shows review status and publishes approved versions. No builder UI |
 | W11 | Account settings / إعدادات الحساب | Sp, Ad | User menu | MVP | Language, MFA |
-| W12 | Contact with families / التواصل مع العائلات | Sp, Ad | Menu (with unread count) | D81 (BK-030) | Tabs: messages, announcements, appointments, documents, forms. Specialists: families of their assigned children; admins: all families, and conversations and answers only after giving a purpose (D41) |
+| W12 | Contact with families / التواصل مع العائلات | Sp, Ad | Menu (with a count: unread messages for specialists, families waiting for an answer for admins) | D81 (BK-030) | Tabs: messages, announcements, appointments, documents, forms. Specialists: families of their assigned children; admins: all families, and conversations and answers only after giving a purpose (D41) |
 | – | Finance, reception, staff ops, reports workflow, assessment templates, content builder | – | – | Later | D20, D19, D28; see 20-prd-review 4.6 |
 
 ### 2.6 Skills worlds → domains (reference BK-032_03 / _05)
