@@ -79,7 +79,16 @@ void main() {
         for (final a in dailySession(all, DateTime(2026, 12, 22 + d))) _id(a),
       };
       expect(on(0).intersection(on(1)).length, lessThanOrEqualTo(1));
-      final seen = {for (var d = 0; d < 60; d++) ...on(d)};
+      // One whole round: the worlds take turns, so the largest world needs
+      // its number of games times the number of worlds, five turns a day.
+      final perWorld = <String, int>{};
+      for (final a in all) {
+        perWorld.update(a.config.domain.value, (n) => n + 1, ifAbsent: () => 1);
+      }
+      final turns =
+          perWorld.values.reduce((a, b) => a > b ? a : b) * perWorld.length;
+      final days = (turns / dailySessionSize).ceil() + 1;
+      final seen = {for (var d = 0; d < days; d++) ...on(d)};
       expect(seen, {for (final a in all) _id(a)});
     });
 
