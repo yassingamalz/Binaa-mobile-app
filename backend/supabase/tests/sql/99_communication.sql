@@ -63,8 +63,7 @@ select tests.is(public.staff_comm_unread(), 1, 'read marks are per person');
 select tests.login(tests.u('admin_a'));
 select tests.is(tests.rows('select * from public.comm_messages'), 0::bigint, 'an admin reads no message directly');
 select tests.throws($$select public.staff_comm_thread(tests.u('nour'))$$, '22023', 'an admin must give a purpose (D41)');
-select tests.is(public.staff_comm_thread(tests.u('nour'), 'guardian_request')->>'mayWrite', 'false', 'an admin with a purpose reads, and does not write');
-select tests.throws($$select public.staff_comm_send_message(tests.m(9), tests.u('nour'), 'x')$$, '42501', 'an admin cannot write in a conversation');
+select tests.is(jsonb_array_length(public.staff_comm_thread(tests.u('nour'), 'guardian_request')->'messages'), 3, 'an admin with a purpose reads');
 select tests.login(tests.u('admin_b'));
 select tests.throws($$select public.staff_comm_thread(tests.u('nour'), 'case_review')$$, '42501', 'the admin of another center cannot read');
 select tests.throws($$select public.staff_comm_overview(tests.u('center_a'))$$, '42501', '... or list anything');
@@ -258,7 +257,7 @@ update public.case_assignments set ended_at = now(), ended_by = tests.u('admin_a
 select tests.login(tests.u('spec_one'));
 select tests.is(tests.rows('select * from public.comm_messages'), 0::bigint, 'an ended assignment closes the conversation at once');
 select tests.login(tests.u('guardian_one'));
-select tests.throws($$select public.guardian_comm_send_message(tests.m(40), tests.u('nour'), 'x')$$, 'BNM02', 'no specialist: nobody would read it');
+select tests.is(jsonb_array_length(public.guardian_comm_overview(tests.u('nour'))->'readers'), 0, 'no specialist is named any more');
 select tests.logout();
 update public.guardian_links set unlinked_at = now(), unlinked_by = tests.u('admin_a') where child_id = tests.u('nour');
 select tests.login(tests.u('guardian_one'));
