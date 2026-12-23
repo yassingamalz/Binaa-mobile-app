@@ -1,5 +1,13 @@
 # Changelog
 
+## BK-138 – BK-142: animals, birds, transport, relations, home (2026-12-23)
+- 38 new activities on existing engines (all drafts, D6): food, homes and body parts of animals and birds; parts of vehicles and where they move; where things come from and things used together; names, functions and rooms of the things of the home; electrical or not.
+- 33 play now for a child alone; 5 appear when their words are recorded (BK-134).
+- Vector drawings stand in for 100 pictures (AR-039, AR-040; list in `design/prompts/2026-12-23_topics_pictures.md`).
+- A test checks that only one card can be the right answer in the matching questions.
+- The daily session is tested over one whole round instead of 60 days, whatever the size of a world.
+- Open: large worlds need topics (BK-143).
+
 ## BK-030, BK-124, BK-125, BK-129 – BK-133, BK-135, BK-136: the open points of the critique (2026-12-22, same branch and PR)
 - Three new kinds of game: pop the bubbles, colouring, build in steps. 30 new activities; every world has at least five. Own card pictures for path games.
 - Without a specialist's plan the next game follows the last results on the device (thresholds **[Assumption – pending D6]**); the child sees no level.

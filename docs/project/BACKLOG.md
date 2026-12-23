@@ -1670,7 +1670,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-030, D7
 
 ### BK-138 – Animals and birds: food, homes, differences
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – drafts (D6); pictures AR-039 and some recordings (BK-134) open
 - Visual: yes
 - Labels: type:content, area:content, area:child, lang:ar, lang:en
 - Story: As a child, I want games about what animals and birds eat, where they live and how they differ, so that I know the world around me.
@@ -1686,7 +1686,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-058, BK-059, D6
 
 ### BK-139 – Body parts of animals and birds
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – drafts (D6); pictures AR-039 and some recordings (BK-134) open
 - Visual: yes
 - Labels: type:content, area:content, area:child, lang:ar, lang:en
 - Story: As a child, I want to name and place the parts of an animal and of a bird, so that I look at the whole and its parts.
@@ -1700,7 +1700,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-130, D6
 
 ### BK-140 – Transport: parts and where it moves
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – drafts (D6); pictures AR-040 and some recordings (BK-134) open
 - Visual: yes
 - Labels: type:content, area:content, area:child, lang:ar, lang:en
 - Story: As a child, I want to know the parts of vehicles and where each one moves, so that I understand the street around me.
@@ -1713,7 +1713,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-130, D6
 
 ### BK-141 – Things that belong together and where things come from
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – drafts (D6); pictures AR-040 and some recordings (BK-134) open
 - Visual: yes
 - Labels: type:content, area:content, area:child, lang:ar, lang:en
 - Story: As a child, I want to connect two things that belong together, so that I learn relations.
@@ -1727,7 +1727,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-058, D6
 
 ### BK-142 – The home: names, functions, rooms, electrical devices
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – drafts (D6); pictures AR-040 and some recordings (BK-134) open
 - Visual: yes
 - Labels: type:content, area:content, area:child, lang:ar, lang:en
 - Story: As a child, I want to know the things of my home, what each is for and which room it is in, so that I become more independent.
@@ -1741,3 +1741,15 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Electrical devices sorted from things that are not electrical, with a safety word reviewed by the specialist
   - [ ] New pictures through an asset request (Codex CLI, D73), Egyptian Arabic and English recordings, several levels of difficulty, draft until the specialist review
 - Depends on: BK-059, D6
+
+### BK-143 – Large worlds: games grouped by topic
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:feature, area:child, lang:ar, lang:en
+- Story: As a child, I want to find a game quickly in a world with many games, so that I am not lost in a long row.
+- Why: with BK-138 – BK-142 the world "Thinking" has more than 40 games, about 15 screens of sideways scrolling on a small phone.
+- Acceptance criteria:
+  - [ ] Topics with a picture (animals, birds, transport, home, colours…) lead to a few games each; no more than two steps to a game
+  - [ ] Cards are built only when they are visible; opening time measured on a cheap phone
+  - [ ] Phone and tablet, ar and en, calm mode
+- Depends on: BK-131

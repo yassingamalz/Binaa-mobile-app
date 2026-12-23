@@ -29,9 +29,9 @@ The instruction, the item names and the questions (commands, questions, answers)
 
 | Skill area | Activities |
 | --- | --- |
-| Cognitive skills / <span dir="rtl">المهارات المعرفية</span> (`COG`) | 46 |
+| Cognitive skills / <span dir="rtl">المهارات المعرفية</span> (`COG`) | 47 |
 | Attention and concentration / <span dir="rtl">الانتباه والتركيز</span> (`ATT`) | 10 |
-| Visual perception / <span dir="rtl">الإدراك البصري</span> (`VIS`) | 23 |
+| Visual perception / <span dir="rtl">الإدراك البصري</span> (`VIS`) | 22 |
 | Auditory perception / <span dir="rtl">الإدراك السمعي</span> (`AUD`) | 7 |
 | Speech and language / <span dir="rtl">الكلام واللغة</span> (`LNG`) | 11 |
 | Motor skills / <span dir="rtl">المهارات الحركية</span> (`MOT`) | 6 |
@@ -66,7 +66,7 @@ Games that are built but have no activity: none.
 | [`ACT-CATEGORY_SORT-0102`](#act-category_sort-0102) | Where does it live? | <span dir="rtl">أين يعيش؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
 | [`ACT-CATEGORY_SORT-0103`](#act-category_sort-0103) | Who eats meat? | <span dir="rtl">من يأكل اللحم؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
 | [`ACT-CATEGORY_SORT-0104`](#act-category_sort-0104) | What do birds eat? | <span dir="rtl">طعام الطيور</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D3 | not set | computer test voice |
-| [`ACT-CATEGORY_SORT-0105`](#act-category_sort-0105) | Birds that swim | <span dir="rtl">طيور تسبح</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D2 | not set | computer test voice |
+| [`ACT-CATEGORY_SORT-0105`](#act-category_sort-0105) | Birds that swim | <span dir="rtl">طيور تسبح</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
 | [`ACT-CAUSE_EFFECT-0001`](#act-cause_effect-0001) | What happens next? | <span dir="rtl">ماذا يحدث بعد ذلك؟</span> | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) | not set | D1 | not set | computer test voice |
 | [`ACT-COLORING-0001`](#act-coloring-0001) | Colour it the same | <span dir="rtl">لوّن مثل الصورة</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | missing |
 | [`ACT-COLORING-0002`](#act-coloring-0002) | House, car and boat | <span dir="rtl">بيت وسيارة ومركب</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | missing |
@@ -2667,8 +2667,8 @@ Notes:
 | --- | --- |
 | ID and version | `ACT-CATEGORY_SORT-0105`, version 1 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
-| Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
-| Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
+| Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
+| Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
 | Age | not in the files (there is no age field) |
 | Developmental level | **not set** |
 | Difficulty label | D2 (what the label means is not defined yet) |
