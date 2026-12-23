@@ -11,7 +11,7 @@
   "targetSkills": {
     "primary": "COG.REL",
     "secondary": [
-      "VIS.CLO"
+      "COG.LOG"
     ]
   },
   "developmentalLevel": null,
@@ -27,7 +27,7 @@
       "audio": "en/audio/instr/instr_match_related.mp3"
     }
   },
-  "questionCount": 5,
+  "questionCount": 8,
   "distractorCount": 2,
   "timeLimit": null,
   "hints": {
@@ -64,29 +64,41 @@
     "itemsPerTrial": 3,
     "pairs": [
       {
-        "item": "part_sail",
-        "related": "vehicle_boat"
+        "item": "food_egg",
+        "related": "source_hen"
       },
       {
-        "item": "part_wing",
-        "related": "vehicle_airplane"
+        "item": "food_milk",
+        "related": "animal_cow"
       },
       {
-        "item": "part_rotor",
-        "related": "vehicle_helicopter"
+        "item": "food_honey",
+        "related": "source_bee"
       },
       {
-        "item": "part_handlebar",
-        "related": "vehicle_bicycle"
+        "item": "fruit_apple",
+        "related": "source_tree"
       },
       {
-        "item": "part_steering_wheel",
-        "related": "vehicle_car"
+        "item": "thing_charger",
+        "related": "thing_mobile"
+      },
+      {
+        "item": "thing_remote",
+        "related": "thing_tv"
+      },
+      {
+        "item": "thing_pen",
+        "related": "thing_notebook"
+      },
+      {
+        "item": "household_toothbrush",
+        "related": "thing_toothpaste"
       }
     ]
   },
   "contentRef": {
-    "contentSetId": "CS-TRANSPORT-01",
+    "contentSetId": "CS-RELATIONS-01",
     "selection": "random",
     "itemTags": {}
   },
@@ -94,6 +106,6 @@
     "status": "draft",
     "approvedBy": null,
     "date": null,
-    "note": "One part of a vehicle, the answer is the whole vehicle. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
+    "note": "Where things come from (hen and egg, cow and milk, bee and honey, tree and apple) and things used together (charger and mobile phone, remote control and television, pen and notebook, toothbrush and toothpaste): each is asked once. BK-141, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
   }
 }
