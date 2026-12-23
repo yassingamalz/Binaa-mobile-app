@@ -242,8 +242,8 @@ void main() {
       expect(news, findsNothing);
     });
 
-    testWidgets('"start playing" opens the boy / girl choice for the '
-        'selected child (UX U15)', (tester) async {
+    testWidgets('"start playing" opens child mode for the selected '
+        'child, known as a girl (UX U15, D66)', (tester) async {
       setDevice(tester, _device('iphone'), Orientation.portrait);
       final h = await pumpParent(
         tester,
@@ -254,9 +254,10 @@ void main() {
       await tapVisible(tester, find.byKey(const Key('consentDone')));
       await _go(tester, h, '/parent');
       await tapVisible(tester, find.byKey(const Key('parentStartPlaying')));
+      await settleChildMode(tester);
       expect(
         h.container.read(routerProvider).state.uri.path,
-        AppRoute.childChoice.path,
+        AppRoute.rotatePhone.path,
       );
       final session = h.container.read(sessionProvider);
       expect(session.activeChild?.childRef, FakeParentRepository.sara);
@@ -473,14 +474,15 @@ void main() {
     });
 
     testWidgets(
-      '"start child mode" opens the boy / girl choice for this child',
+      '"start child mode" does not ask boy or girl for a known child',
       (tester) async {
         setDevice(tester, _device('iphone'), Orientation.portrait);
         final h = await pumpParent(tester, location: '/parent/activities');
         await tapVisible(tester, find.byKey(const Key('parentStartChildMode')));
+        await settleChildMode(tester);
         expect(
           h.container.read(routerProvider).state.uri.path,
-          AppRoute.childChoice.path,
+          AppRoute.rotatePhone.path,
         );
       },
     );

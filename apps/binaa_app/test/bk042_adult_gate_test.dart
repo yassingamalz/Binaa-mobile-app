@@ -146,7 +146,8 @@ void main() {
     await tester.tap(find.byKey(const Key('pickerCard_skillBuilding')));
     await settle(tester);
     await tapVisible(tester, find.byKey(const Key('child_c-demo-0001')));
-    await chooseBoy(tester);
+    // Sara is a girl: nobody asks (D66, BK-147).
+    await settleChildMode(tester);
     expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
 
     await tester.binding.handlePopRoute();

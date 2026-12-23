@@ -7,10 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../choice/child_gender.dart';
 import '../auth/auth_models.dart';
 import '../common/adult_widgets.dart';
 import 'child_data.dart';
 import 'game_sound_setting.dart';
+import 'known_child_gender.dart';
 
 /// The comfort settings and accommodations of one child for P05, read
 /// from the cached plan of that child and pulled from the server.
@@ -179,6 +181,7 @@ class ChildComfortScreen extends ConsumerWidget {
           const Center(child: CircularProgressIndicator())
         else ...[
           AdultMessage(l10n.childComfortIntro(child.displayName)),
+          _GenderCard(childRef: child.childRef),
           AdultCard(
             child: Column(
               children: [
@@ -302,9 +305,68 @@ class ChildComfortScreen extends ConsumerWidget {
   }
 }
 
+/// Boy or girl (D66, BK-147): how the app speaks to this child and which
+/// character plays. Kept on this device.
+class _GenderCard extends ConsumerWidget {
+  const _GenderCard({required this.childRef});
+
+  final String childRef;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = BinaaTokens.of(context);
+    final text = Theme.of(context).textTheme;
+    final provider = childGenderOfProvider(childRef);
+    final gender = ref.watch(provider).value;
+    return AdultCard(
+      key: const Key('childGenderCard'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            l10n.childGenderSetting,
+            style: text.titleMedium?.copyWith(color: tokens.ink),
+          ),
+          Text(
+            l10n.childGenderSettingHint,
+            style: text.bodyMedium?.copyWith(color: tokens.inkMuted),
+          ),
+          const SizedBox(height: BinaaSpacing.sm),
+          Wrap(
+            spacing: BinaaSpacing.sm,
+            children: [
+              for (final (g, label) in [
+                (ChildGender.boy, l10n.choiceBoy),
+                (ChildGender.girl, l10n.choiceGirl),
+              ])
+                ChoiceChip(
+                  key: Key('childGender_${g.name}'),
+                  label: Text(label),
+                  selected: gender == g,
+                  showCheckmark: true,
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
+                  labelStyle: text.titleMedium?.copyWith(color: tokens.ink),
+                  selectedColor: tokens.surfaceTint,
+                  backgroundColor: tokens.surfaceCard,
+                  side: BorderSide(
+                    color: gender == g ? tokens.primary : tokens.outline,
+                    width: tokens.outlineWidth,
+                  ),
+                  onSelected: (_) => ref.read(provider.notifier).remember(g),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// Applies the child's comfort settings (BK-066, FR-CM-11) to a child-mode
 /// subtree: colours and decoration (low stimulation, high contrast) and
-/// animation. The demo child has none: the adult settings of A06 apply.
+/// animation. A fictional child without own settings follows the adult
+/// settings of A06.
 class ChildComfortScope extends ConsumerWidget {
   const ChildComfortScope({super.key, required this.child});
 

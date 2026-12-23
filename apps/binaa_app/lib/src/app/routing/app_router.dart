@@ -34,6 +34,7 @@ import '../../child/world_activities.dart'
 import '../../child/world_activities_screen.dart';
 import '../../child/world_topics.dart';
 import '../../choice/child_choice_screen.dart';
+import '../../choice/child_gender.dart';
 import '../../common/feedback.dart';
 import '../../common/states/binaa_state_view.dart';
 import '../../features/auth/account_screens.dart';
@@ -43,6 +44,7 @@ import '../../features/auth/sign_in_screen.dart';
 import '../../features/child/activity_details_screen.dart';
 import '../../features/child/child_comfort.dart';
 import '../../features/child/child_data.dart';
+import '../../features/child/known_child_gender.dart';
 import '../../features/child/progress_screen.dart';
 import '../../features/child/rewards_screens.dart';
 import '../../features/child/sticker_garden_screen.dart';
@@ -60,12 +62,14 @@ import '../../features/parent/parent_export_screen.dart';
 import '../../features/parent/parent_games.dart';
 import '../../features/parent/parent_home_screen.dart';
 import '../../features/parent/parent_ideas.dart';
+import '../../features/parent/parent_models.dart';
 import '../../features/parent/parent_progress_screens.dart';
 import '../../features/parent/parent_providers.dart' show parentChildProvider;
 import '../../features/settings/settings_screen.dart';
 import '../../features/specialist/specialist_screen.dart';
 import '../../picker/picker_screen.dart';
 import '../../picker/portrait_coming_soon_screen.dart';
+import '../../play/activity_catalog.dart' show activityProvider;
 import '../../play/activity_player_screen.dart';
 import '../../rotate/rotate_phone_screen.dart';
 import '../../splash/splash_screen.dart';
@@ -254,6 +258,15 @@ const String topicParameter = 'topic';
 /// [AppRoute.activityPlayer] (BK-063): the plan assignment played.
 const String assignmentParameter = 'assignment';
 
+/// Query parameter of [AppRoute.childChoice] and [AppRoute.rotatePhone]
+/// (BK-147): the game to open instead of the child home, chosen by the
+/// parent on P01, with its [assignmentParameter].
+const String playParameter = 'play';
+
+/// Query parameter of [AppRoute.rotatePhone]: `1` when the app knew boy or
+/// girl and did not ask, so "back" does not lead to the question (BK-147).
+const String choiceSkippedParameter = 'known';
+
 /// Query parameter of [AppRoute.activityPlayer]: `today` when opened from
 /// today's list C03 (leaving goes back there).
 const String playerFromParameter = 'from';
@@ -403,17 +416,95 @@ GoRouter createAppRouter({
     );
   }
 
-  // "Start child mode" → C01 for this child (FR-PA-02), through the boy /
-  // girl choice like the picker. From P01 and P02.
-  Future<void> startChildMode(BuildContext context, LinkedChild child) async {
+  // Into child mode after boy or girl is known: the game the parent chose
+  // (BK-147), or C01.
+  void openChildMode(GoRouter router, Map<String, String> query) {
+    final game = query[playParameter];
+    if (game == null) {
+      return router.goNamed(
+        AppRoute.childHome.id,
+        pathParameters: {'childRef': childRef()},
+      );
+    }
+    router.goNamed(
+      AppRoute.activityPlayer.id,
+      pathParameters: {'childRef': childRef(), 'activityId': game},
+      queryParameters: {
+        playerFromParameter: 'today',
+        assignmentParameter: ?query[assignmentParameter],
+      },
+    );
+  }
+
+  // Child mode is landscape (D8, D53): a screen in portrait first asks to
+  // turn the phone (BK-109); tablets already in landscape go straight in.
+  void turnAndOpen(
+    GoRouter router,
+    Orientation orientation,
+    Map<String, String> query,
+  ) => orientation == Orientation.landscape
+      ? openChildMode(router, query)
+      : router.goNamed(AppRoute.rotatePhone.id, queryParameters: query);
+
+  void leaveChoice(BuildContext context, Map<String, String> query) =>
+      context.goNamed(
+        query[fromParameter] == 'parent'
+            ? AppRoute.parentHome.id
+            : current().owner == ChildModeOwner.specialist
+            ? AppRoute.specialist.id
+            : accounts
+            ? AppRoute.guardianChildren.id
+            : AppRoute.picker.id,
+      );
+
+  // "Start child mode" for the child the guardian chose (FR-PA-02): to C01
+  // or straight to [play]. Boy or girl is asked only while the app does not
+  // know it for this child (D66).
+  Future<void> startChildMode(
+    BuildContext context,
+    LinkedChild child, {
+    HomeAssignment? play,
+    String from = 'parent',
+  }) async {
     if (!childMode) return showComingSoon(context);
     final router = GoRouter.of(context);
+    final orientation = MediaQuery.orientationOf(context);
+    final container = ProviderScope.containerOf(context, listen: false);
     if (accounts) {
       final ok = await controller(context)
           .startChildMode(child, ChildModeOwner.guardian);
       if (!ok) return;
+    } else {
+      container.read(demoParentChildProvider.notifier).open(child);
     }
-    router.goNamed(AppRoute.childChoice.id);
+    // A game this version cannot open: the child home instead.
+    var game = play?.activityId;
+    if (game != null) {
+      try {
+        await container.read(activityProvider(game).future);
+      } on Object {
+        game = null;
+      }
+    }
+    final query = {
+      fromParameter: from,
+      playParameter: ?game,
+      // Results carry only real assignment ids; the fictional ones are not.
+      if (game != null && isUuid(play!.id)) assignmentParameter: play.id,
+    };
+    ChildGender? known;
+    try {
+      known = await container.read(
+        childGenderOfProvider(child.childRef).future,
+      );
+    } on Object {
+      known = null;
+    }
+    if (known == null) {
+      return router.goNamed(AppRoute.childChoice.id, queryParameters: query);
+    }
+    container.read(childGenderProvider.notifier).choose(known);
+    turnAndOpen(router, orientation, {...query, choiceSkippedParameter: '1'});
   }
 
   var gateOpen = false;
@@ -574,12 +665,8 @@ GoRouter createAppRouter({
             key: state.pageKey,
             child: GuardianChildrenScreen(
               onBack: () => context.goNamed(AppRoute.picker.id),
-              onPlay: (child) async {
-                final router = GoRouter.of(context);
-                final ok = await controller(context)
-                    .startChildMode(child, ChildModeOwner.guardian);
-                if (ok) router.goNamed(AppRoute.childChoice.id);
-              },
+              onPlay: (child) =>
+                  startChildMode(context, child, from: 'children'),
               onConsent: (child) => context.goNamed(
                 AppRoute.consent.id,
                 queryParameters: {
@@ -664,25 +751,32 @@ GoRouter createAppRouter({
               _ => PickerEntry.all,
             },
             onBack: () => context.goNamed(AppRoute.welcome.id),
-            onSelected: (area) => switch (area) {
-              // First boy or girl (BK-110), then Skill Building. With
-              // accounts: first which linked child (D22, BK-040).
-              PickerArea.skillBuilding =>
-                !childMode
-                    ? showComingSoon(context)
-                    : accounts
-                    ? context.goNamed(AppRoute.guardianChildren.id)
-                    : context.goNamed(AppRoute.childChoice.id),
-              PickerArea.specialist when accounts => context.goNamed(
-                AppRoute.specialist.id,
-              ),
-              PickerArea.parent => context.goNamed(AppRoute.parentHome.id),
-              // Only an explanation: administration is in the dashboard.
-              PickerArea.admin => context.goNamed(AppRoute.adminOnly.id),
-              PickerArea.specialist => context.goNamed(
-                AppRoute.pickerComingSoon.id,
-                queryParameters: {pickerAreaParameter: area.name},
-              ),
+            onSelected: (area) {
+              // The demo child of the picker, not the one of the parent area.
+              ProviderScope.containerOf(
+                context,
+                listen: false,
+              ).read(demoParentChildProvider.notifier).open(null);
+              return switch (area) {
+                // First boy or girl (BK-110), then Skill Building. With
+                // accounts: first which linked child (D22, BK-040).
+                PickerArea.skillBuilding =>
+                  !childMode
+                      ? showComingSoon(context)
+                      : accounts
+                      ? context.goNamed(AppRoute.guardianChildren.id)
+                      : context.goNamed(AppRoute.childChoice.id),
+                PickerArea.specialist when accounts => context.goNamed(
+                  AppRoute.specialist.id,
+                ),
+                PickerArea.parent => context.goNamed(AppRoute.parentHome.id),
+                // Only an explanation: administration is in the dashboard.
+                PickerArea.admin => context.goNamed(AppRoute.adminOnly.id),
+                PickerArea.specialist => context.goNamed(
+                  AppRoute.pickerComingSoon.id,
+                  queryParameters: {pickerAreaParameter: area.name},
+                ),
+              };
             },
           ),
         ),
@@ -695,6 +789,8 @@ GoRouter createAppRouter({
           child: ParentHomeScreen(
             onBack: () => context.goNamed(AppRoute.picker.id),
             onStartChildMode: (child) => startChildMode(context, child),
+            onPlay: (child, assignment) =>
+                startChildMode(context, child, play: assignment),
             onOpenActivities: () =>
                 context.goNamed(AppRoute.parentActivities.id),
             onOpenProgress: () => context.goNamed(AppRoute.parentProgress.id),
@@ -907,23 +1003,26 @@ GoRouter createAppRouter({
           pageBuilder: (context, state) => _entryPage(
             state,
             ChildChoiceScreen(
-              onBack: () => context.goNamed(
-                current().owner == ChildModeOwner.specialist
-                    ? AppRoute.specialist.id
-                    : accounts
-                    ? AppRoute.guardianChildren.id
-                    : AppRoute.picker.id,
-              ),
-              // Child mode is landscape (D8, D53): a screen in portrait
-              // first asks to turn the phone (BK-109); tablets already in
-              // landscape go straight in.
-              onChosen: (_) =>
-                  MediaQuery.orientationOf(context) == Orientation.landscape
-                  ? context.goNamed(
-                      AppRoute.childHome.id,
-                      pathParameters: {'childRef': childRef()},
-                    )
-                  : context.goNamed(AppRoute.rotatePhone.id),
+              onBack: () => leaveChoice(context, state.uri.queryParameters),
+              onChosen: (gender) {
+                // The guardian's child: asked once (D66, BK-147). The demo
+                // child and a specialist's tablet ask every time (D70).
+                final container = ProviderScope.containerOf(
+                  context,
+                  listen: false,
+                );
+                if (current().owner == ChildModeOwner.guardian ||
+                    container.read(demoParentChildProvider) != null) {
+                  container
+                      .read(childGenderOfProvider(childRef()).notifier)
+                      .remember(gender);
+                }
+                turnAndOpen(
+                  GoRouter.of(context),
+                  MediaQuery.orientationOf(context),
+                  state.uri.queryParameters,
+                );
+              },
             ),
           ),
         ),
@@ -934,10 +1033,18 @@ GoRouter createAppRouter({
           pageBuilder: (context, state) => _entryPage(
             state,
             RotatePhoneScreen(
-              onBack: () => context.goNamed(AppRoute.childChoice.id),
-              onDone: () => context.goNamed(
-                AppRoute.childHome.id,
-                pathParameters: {'childRef': childRef()},
+              onBack: () {
+                final query = state.uri.queryParameters;
+                query[choiceSkippedParameter] == '1'
+                    ? leaveChoice(context, query)
+                    : context.goNamed(
+                        AppRoute.childChoice.id,
+                        queryParameters: query,
+                      );
+              },
+              onDone: () => openChildMode(
+                GoRouter.of(context),
+                state.uri.queryParameters,
               ),
             ),
           ),

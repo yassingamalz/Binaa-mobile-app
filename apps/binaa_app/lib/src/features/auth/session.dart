@@ -332,7 +332,10 @@ class SessionController extends Notifier<SessionState> {
 
 /// The child-mode profile of a [LinkedChild]: the nickname from the
 /// center; journey numbers start at zero until results sync (D23).
-DemoChildProfile childProfileFor(LinkedChild child) => DemoChildProfile(
+DemoChildProfile childProfileFor(
+  LinkedChild child, {
+  int todayActivityCount = dailySessionSize,
+}) => DemoChildProfile(
   childRef: child.childRef,
   nameAr: child.displayName,
   nameEn: child.displayName,
@@ -342,5 +345,5 @@ DemoChildProfile childProfileFor(LinkedChild child) => DemoChildProfile(
   activitiesCompleted: 0,
   stars: 0,
   badges: 0,
-  todayActivityCount: dailySessionSize,
+  todayActivityCount: todayActivityCount,
 );

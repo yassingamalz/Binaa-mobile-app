@@ -3670,8 +3670,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get childComfortTitle => 'إعدادات الراحة';
 
   @override
+  String get childGenderSetting => 'ولد أم بنت؟';
+
+  @override
+  String get childGenderSettingHint =>
+      'هكذا يخاطب التطبيق طفلك ويختار شخصية الألعاب. يبقى هذا الاختيار على هذا الجهاز.';
+
+  @override
   String childComfortIntro(String name) {
-    return 'تُطبَّق هذه الإعدادات على كل شاشات $name وألعابه، على كل أجهزته.';
+    return 'تنطبق هذه الإعدادات على جميع الشاشات والألعاب الخاصة بـ $name، وعلى كل الأجهزة.';
   }
 
   @override
@@ -4375,15 +4382,15 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get parentGeneralGuidanceTitle => 'إزاي تساعدوا طفلك في البيت';
+  String get parentGeneralGuidanceTitle => 'كيف تساعدون طفلك في البيت';
 
   @override
   String get parentGeneralGuidanceIntro =>
-      'نصايح عامة للمهارات اللي طفلك بيتمرن عليها. افتحوا أي موضوع واقروه.';
+      'نصائح عامة للمهارات التي يتدرب عليها طفلك. افتحوا أي موضوع واقرؤوه.';
 
   @override
   String get parentGeneralGuidanceNote =>
-      'دي نصايح عامة من مركز بناء، ومش عن نتائج طفلك.';
+      'هذه نصائح عامة من مركز بناء، وليست عن نتائج طفلك.';
 
   @override
   String get dashOffscreenTask => 'نشاط بعيد عن الشاشة';

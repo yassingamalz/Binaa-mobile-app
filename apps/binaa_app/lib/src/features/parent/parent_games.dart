@@ -108,7 +108,7 @@ class _ParentGamesScreenState extends ConsumerState<ParentGamesScreen> {
       title: l10n.parentGamesTitle,
       subtitle: l10n.parentGamesSubtitle,
       onBack: widget.onBack,
-      picture: AdultPicture.boy,
+      picture: childPictureOf(ref, ref.watch(parentChildProvider)?.childRef),
       first: games == null
           ? const [ParentLoading()]
           : [

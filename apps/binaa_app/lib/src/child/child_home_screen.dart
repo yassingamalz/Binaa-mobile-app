@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app/providers.dart';
+import '../choice/child_choice_screen.dart' show ChoiceScenePainter;
 import '../choice/child_gender.dart';
 import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
@@ -52,6 +53,7 @@ class ChildHomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Reads the games now, so the skills world opens complete (U14).
     ref.listen(worldsWithGamesProvider, (_, _) {});
+    final girl = ref.watch(childGenderProvider) == ChildGender.girl;
     final DemoChildProfile base = profile ?? ref.watch(currentChildProvider);
     // BK-067: the child's own stars and badges once known (the demo
     // child's progress starts from the demo numbers).
@@ -96,7 +98,7 @@ class ChildHomeScreen extends ConsumerWidget {
                     height: m.cardHeight,
                     child: _TrainingCard(
                       m: m,
-                      girl: ref.watch(childGenderProvider) == ChildGender.girl,
+                      girl: girl,
                       onStart: onStartTraining,
                     ),
                   ),
@@ -175,7 +177,7 @@ class HomeSizes {
 
 /// Avatar with the lilac ring and «أهلًا يا بطل» (C01, reference
 /// BK-099_01); also the header of the coming-soon page (BK-101).
-class ChildGreeting extends StatelessWidget {
+class ChildGreeting extends ConsumerWidget {
   const ChildGreeting({
     super.key,
     required this.profile,
@@ -187,15 +189,16 @@ class ChildGreeting extends StatelessWidget {
   final DemoChildProfile profile;
   final HomeSizes m;
 
-  /// The avatar chosen in C08 (BK-067); the boy in the lilac ring when
-  /// null.
+  /// The avatar chosen in C08 (BK-067); without one, the boy or the girl
+  /// in the lilac ring.
   final AvatarChoice? avatar;
 
   /// Space before the avatar; the card padding of C01 when null.
   final double? startPadding;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final girl = ref.watch(childGenderProvider) == ChildGender.girl;
     final tokens = BinaaTokens.of(context);
     final l10n = AppLocalizations.of(context);
     final highContrast = tokens.mode == BinaaThemeMode.highContrast;
@@ -234,7 +237,7 @@ class ChildGreeting extends StatelessWidget {
                 ),
               ),
               child: BinaaIllustration(
-                avatar?.character == 'girl'
+                (avatar?.character ?? (girl ? 'girl' : 'boy')) == 'girl'
                     ? BinaaIllustrations.girlAvatar
                     : BinaaIllustrations.boyAvatar,
                 circle: true,
@@ -247,7 +250,7 @@ class ChildGreeting extends StatelessWidget {
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
               child: Text(
-                l10n.childHomeHello(profile.gender),
+                l10n.childHomeHello(girl ? 'female' : profile.gender),
                 key: const Key('childHomeHello'),
                 maxLines: 1,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
@@ -378,6 +381,10 @@ class _TrainingCard extends StatelessWidget {
                   ),
                 ),
               )
+            else if (girl)
+              // The painted scene shows the boy (AR-041 asks for the girl):
+              // the girl stands in the drawn scene of the choice screen.
+              _GirlScene(mirror: ltr)
             else
               BinaaIllustration(
                 BinaaIllustrations.childHomeTraining,
@@ -413,7 +420,7 @@ class _TrainingCard extends StatelessWidget {
       ),
     );
 
-    if (tokens.calm) return card;
+    if (tokens.calm || girl) return card;
     // As in the reference, the boy comes out of the card: his hair and the
     // golden sparks by his raised fist rise over the top edge.
     return LayoutBuilder(
@@ -457,6 +464,34 @@ class _TrainingCard extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// The girl in the drawn scene of the choice screen, on the end half of the
+/// card (left in Arabic, right in English).
+class _GirlScene extends StatelessWidget {
+  const _GirlScene({required this.mirror});
+
+  final bool mirror;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = BinaaChoicePalette.of(BinaaTokens.of(context));
+    return CustomPaint(
+      painter: ChoiceScenePainter(palette: palette, mirror: mirror),
+      child: Align(
+        alignment: AlignmentDirectional.bottomEnd,
+        child: FractionallySizedBox(
+          widthFactor: 0.5,
+          heightFactor: 0.96,
+          child: BinaaIllustration(
+            BinaaIllustrations.girlCheer,
+            key: const Key('trainingPicture'),
+            mirrorInLtr: true,
+          ),
+        ),
+      ),
     );
   }
 }

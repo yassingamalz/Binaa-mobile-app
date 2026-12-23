@@ -43,7 +43,7 @@ class ParentProgressScreen extends ConsumerWidget {
       title: l10n.parentProgressTitle,
       subtitle: child?.displayName,
       onBack: onBack,
-      picture: AdultPicture.girl,
+      picture: childPictureOf(ref, child?.childRef),
       first: [
         if (child == null)
           AdultMessage(l10n.parentNoChildren)
@@ -213,7 +213,7 @@ class ParentNotesScreen extends ConsumerWidget {
       title: l10n.parentNotesTitle,
       subtitle: child?.displayName,
       onBack: onBack,
-      picture: AdultPicture.girl,
+      picture: childPictureOf(ref, child?.childRef),
       children: [
         if (child == null)
           AdultMessage(l10n.parentNoChildren)

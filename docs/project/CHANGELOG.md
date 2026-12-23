@@ -1,5 +1,12 @@
 # Changelog
 
+## BK-147: what the parent chooses reaches the child (2026-12-23)
+- Group C of the independent critique: "play now" opens that game for that child; the calm, contrast and sound settings of a fictional child now apply to its games too.
+- A girl sees the girl and «أهلًا يا بطلة» on the home. "Boy or girl?" is asked once per child; the parent can change it in the child's settings. The parent pages show the girl or the boy.
+- The 37 ideas and 9 guides for parents are in simple Standard Arabic (D84).
+- New: decision D86 (open), asset request AR-041.
+- Not verified: real accounts (D7), a real phone; the Arabic texts wait for the specialist (D6).
+
 ## BK-146: right answers and clear questions (2026-12-23)
 - Group B of the independent critique: in Arabic the sentence may start with the verb; soap and the bathtub no longer answer the same question; the odd-food game uses only fruit, bread, cheese and egg; the cat left "tame or predator".
 - Washing hands starts with wetting them (new drawing); rinsing shows the foam running off.

@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../demo/demo_child_profile.dart';
+import '../features/auth/auth_models.dart';
 import '../features/auth/session.dart';
 import 'config/app_config.dart';
 import 'errors/crash_reporter.dart';
@@ -126,10 +127,29 @@ final demoChildProvider = Provider<DemoChildProfile>((ref) => demoChildProfile);
 /// (A04 or S01, D22), otherwise the demo child.
 final currentChildProvider = Provider<DemoChildProfile>((ref) {
   final active = ref.watch(sessionProvider.select((s) => s.activeChild));
-  return active == null
-      ? ref.watch(demoChildProvider)
-      : childProfileFor(active);
+  if (active != null) return childProfileFor(active);
+  final demo = ref.watch(demoChildProvider);
+  final fromParent = ref.watch(demoParentChildProvider);
+  return fromParent == null
+      ? demo
+      : childProfileFor(
+          fromParent,
+          todayActivityCount: demo.todayActivityCount,
+        );
 });
+
+/// Demo build without accounts: the fictional child the parent area opened
+/// child mode for (BK-147), or null for the demo child of the picker.
+final demoParentChildProvider = NotifierProvider<DemoParentChild, LinkedChild?>(
+  DemoParentChild.new,
+);
+
+class DemoParentChild extends Notifier<LinkedChild?> {
+  @override
+  LinkedChild? build() => null;
+
+  void open(LinkedChild? child) => state = child;
+}
 
 /// Adult preferences of A06 that are not comfort modes (BK-044): sound of
 /// the spoken guidance and animations. Kept in memory for now

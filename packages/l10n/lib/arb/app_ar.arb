@@ -4723,7 +4723,15 @@
   "@childComfortTitle": {
     "description": "P05 (BK-066): title of the child's comfort settings, edited by the guardian."
   },
-  "childComfortIntro": "تُطبَّق هذه الإعدادات على كل شاشات {name} وألعابه، على كل أجهزته.",
+  "childGenderSetting": "ولد أم بنت؟",
+  "@childGenderSetting": {
+    "description": "Child settings of the parent (BK-147, D66): boy or girl"
+  },
+  "childGenderSettingHint": "هكذا يخاطب التطبيق طفلك ويختار شخصية الألعاب. يبقى هذا الاختيار على هذا الجهاز.",
+  "@childGenderSettingHint": {
+    "description": "Child settings of the parent (BK-147, D66): what the choice is for"
+  },
+  "childComfortIntro": "تنطبق هذه الإعدادات على جميع الشاشات والألعاب الخاصة بـ {name}، وعلى كل الأجهزة.",
   "@childComfortIntro": {
     "description": "P05: intro line. name: the child's nickname.",
     "placeholders": {
@@ -5650,15 +5658,15 @@
       }
     }
   },
-  "parentGeneralGuidanceTitle": "إزاي تساعدوا طفلك في البيت",
+  "parentGeneralGuidanceTitle": "كيف تساعدون طفلك في البيت",
   "@parentGeneralGuidanceTitle": {
     "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card title (FR-PA-10), parent-facing"
   },
-  "parentGeneralGuidanceIntro": "نصايح عامة للمهارات اللي طفلك بيتمرن عليها. افتحوا أي موضوع واقروه.",
+  "parentGeneralGuidanceIntro": "نصائح عامة للمهارات التي يتدرب عليها طفلك. افتحوا أي موضوع واقرؤوه.",
   "@parentGeneralGuidanceIntro": {
     "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card intro, parent-facing"
   },
-  "parentGeneralGuidanceNote": "دي نصايح عامة من مركز بناء، ومش عن نتائج طفلك.",
+  "parentGeneralGuidanceNote": "هذه نصائح عامة من مركز بناء، وليست عن نتائج طفلك.",
   "@parentGeneralGuidanceNote": {
     "description": "Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance footnote: not about the child's results, never a diagnosis"
   },

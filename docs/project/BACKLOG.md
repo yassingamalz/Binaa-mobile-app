@@ -1803,17 +1803,21 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-134, D6
 
 ### BK-147 – What the parent chooses reaches the child (group C)
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: type:bug, area:parent, area:child, lang:ar, lang:en
 - Story: As a parent, I want my choices to work in the child's games, so that I can trust the page.
 - Source: `docs/24-critica-indipendente.md`; approved by the user 2026-12-23
 - Acceptance criteria:
-  - [ ] C71: "play now" opens that game for that child
-  - [ ] C72: calm, contrast and sound chosen for a child apply to that child's games, demo child included
-  - [ ] C74, C75: girl → picture and greeting «يا بطلة»; no boy / girl question when the child is known (D66)
-  - [ ] C93, C94: the parent pages of a girl show the girl and address her correctly
-  - [ ] C98: tips and game pages in simple Standard Arabic (D84)
+  - [x] C71: "play now" opens that game for that child
+  - [x] C72: calm, contrast and sound chosen for a child apply to that child's games, demo child included
+  - [x] C74, C75: girl → picture and greeting «يا بطلة»; no boy / girl question when the child is known (D66)
+  - [x] C93, C94: the parent pages of a girl show the girl and address her correctly
+  - [x] C98: tips and game pages in simple Standard Arabic (D84)
+- Notes:
+  - Boy or girl is asked the first time for a child, then remembered for that child on this device; the parent can change it in the child's settings. The center does not store it (D86, open). On a specialist's tablet and for the demo child of the picker it is asked every time, as before (D70).
+  - The painted scene of the home shows the boy: until AR-041 the girl stands in the drawn scene of the choice screen.
+  - Settings of a child with a real account were already applied from its plan; only the fictional children lost them. Not tried with real accounts (D7).
 - Depends on: BK-110, BK-066, D66, D84
 
 ### BK-148 – Gestures, help and visible answers (group D)

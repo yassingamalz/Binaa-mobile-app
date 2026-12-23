@@ -23,6 +23,7 @@ import '../../data/local_results.dart';
 import '../../data/sync.dart';
 import '../../play/activity_catalog.dart';
 import '../auth/session.dart';
+import 'child_comfort.dart' show childComfortSettingsProvider;
 import 'child_progress.dart';
 
 final RegExp _uuid = RegExp(
@@ -31,7 +32,10 @@ final RegExp _uuid = RegExp(
 
 /// True for a child of a real account (pseudonymous UUID), false for the
 /// demo child.
-bool isAccountChild(String childRef) => _uuid.hasMatch(childRef);
+bool isAccountChild(String childRef) => isUuid(childRef);
+
+/// True for an id of the server.
+bool isUuid(String id) => _uuid.hasMatch(id);
 
 /// The child UUID written into result events: the active child's, or the
 /// demo child's fictional UUID ([demoChildRefUuid]).
@@ -173,11 +177,15 @@ class ChildPlanController extends AsyncNotifier<ChildPlanSnapshot> {
   }
 }
 
-/// Comfort settings of the current account child, or null for the demo
-/// child (the adult settings of A06 apply then). BK-066, D33.
+/// Comfort settings of the current child (BK-066, D33). A fictional child
+/// (no server) has its own only once the parent changed them (BK-147);
+/// until then null, and the adult settings of A06 apply.
 final childComfortProvider = Provider<PlanComfortSettings?>((ref) {
   final childRef = ref.watch(currentChildProvider).childRef;
-  if (!isAccountChild(childRef)) return null;
+  if (!isAccountChild(childRef)) {
+    final own = ref.watch(childComfortSettingsProvider(childRef)).value;
+    return own != null && own.saved ? own.comfort : null;
+  }
   return ref.watch(childPlanProvider).value?.comfort;
 });
 
