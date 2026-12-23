@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-SORT_FRUIT_ANIMAL-0002",
-  "version": 2,
+  "version": 3,
   "engineId": "ENG.CATEGORY_SORT",
   "locales": [
     "ar",
@@ -20,12 +20,11 @@
   "instructions": {
     "ar": {
       "text": "instruction",
-      "audio": "ar/audio/instr/instr_sort_basket.mp3",
-      "audioGirl": "ar/audio/instr/instr_sort_basket_girl.mp3"
+      "audio": "ar/audio/instr/instr_sort_fruit_animal_vehicle.mp3"
     },
     "en": {
       "text": "instruction",
-      "audio": "en/audio/instr/instr_sort_basket.mp3"
+      "audio": "en/audio/instr/instr_sort_fruit_animal_vehicle.mp3"
     }
   },
   "questionCount": 6,

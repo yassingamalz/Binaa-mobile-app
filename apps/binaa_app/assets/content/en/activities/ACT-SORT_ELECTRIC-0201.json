@@ -1,6 +1,6 @@
 {
   "title": "Electric or not?",
-  "instruction": "Put each picture in its basket",
+  "instruction": "Does it need electricity or not?",
   "bin_electric": "With electricity",
   "bin_none": "Without electricity"
 }

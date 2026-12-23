@@ -1,7 +1,146 @@
 {
   "contentSetId": "CS-WASHING-01",
-  "version": 1,
+  "version": 2,
   "items": [
+    {
+      "itemId": "wash_wet",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "tap",
+            "fixed": true,
+            "color": "purple",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 98 8 L 60 8 Q 44 8 44 24 L 44 30 L 58 30 L 58 24 Q 58 22 61 22 L 98 22 Z"
+              },
+              {
+                "kind": "rect",
+                "x": 70,
+                "y": 0,
+                "w": 16,
+                "h": 10,
+                "r": 3
+              }
+            ]
+          },
+          {
+            "partId": "water",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.35,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 45 31 L 57 31 L 60 62 L 42 62 Z"
+              }
+            ]
+          },
+          {
+            "partId": "sleeve",
+            "fixed": true,
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 2,
+                "y": 58,
+                "w": 24,
+                "h": 34,
+                "r": 6
+              }
+            ]
+          },
+          {
+            "partId": "hand",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.5,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 58,
+                "w": 60,
+                "h": 34,
+                "r": 16
+              },
+              {
+                "kind": "rect",
+                "x": 66,
+                "y": 62,
+                "w": 30,
+                "h": 11,
+                "r": 5.5
+              },
+              {
+                "kind": "rect",
+                "x": 66,
+                "y": 72.5,
+                "w": 33,
+                "h": 11,
+                "r": 5.5
+              },
+              {
+                "kind": "rect",
+                "x": 64,
+                "y": 83,
+                "w": 28,
+                "h": 10,
+                "r": 5
+              },
+              {
+                "kind": "path",
+                "d": "M 34 62 Q 44 46 60 48 Q 66 52 58 58 L 48 66 Z"
+              }
+            ]
+          },
+          {
+            "partId": "drops",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.2,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 40 87 Q 45 95 44 97 Q 40 100 36 97 Q 35 95 40 87 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 56 88 Q 61 96 60 98 Q 56 101 52 98 Q 51 96 56 88 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 72 86 Q 77 94 76 96 Q 72 99 68 96 Q 67 94 72 86 Z"
+              }
+            ]
+          },
+          {
+            "partId": "splash",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.6,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 51,
+                "cy": 60,
+                "rx": 13,
+                "ry": 4
+              }
+            ]
+          }
+        ]
+      },
+      "label": "wash_wet",
+      "tags": {
+        "step": "wet"
+      }
+    },
     {
       "itemId": "wash_soap",
       "visual": {
@@ -436,6 +575,105 @@
               {
                 "kind": "path",
                 "d": "M 72 86 Q 77 94 76 96 Q 72 99 68 96 Q 67 94 72 86 Z"
+              }
+            ]
+          },
+          {
+            "partId": "foam",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.75,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 30,
+                "cy": 62,
+                "rx": 10,
+                "ry": 10
+              },
+              {
+                "kind": "ellipse",
+                "cx": 74,
+                "cy": 60,
+                "rx": 10,
+                "ry": 10
+              },
+              {
+                "kind": "ellipse",
+                "cx": 88,
+                "cy": 70,
+                "rx": 8,
+                "ry": 8
+              },
+              {
+                "kind": "ellipse",
+                "cx": 24,
+                "cy": 78,
+                "rx": 8,
+                "ry": 8
+              },
+              {
+                "kind": "ellipse",
+                "cx": 62,
+                "cy": 84,
+                "rx": 9,
+                "ry": 9
+              },
+              {
+                "kind": "ellipse",
+                "cx": 42,
+                "cy": 80,
+                "rx": 8,
+                "ry": 8
+              }
+            ]
+          },
+          {
+            "partId": "shine",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 27,
+                "cy": 59,
+                "rx": 2.4,
+                "ry": 2.4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 71,
+                "cy": 57,
+                "rx": 2.4,
+                "ry": 2.4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 86,
+                "cy": 68,
+                "rx": 2,
+                "ry": 2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 22,
+                "cy": 76,
+                "rx": 2,
+                "ry": 2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 60,
+                "cy": 82,
+                "rx": 2.2,
+                "ry": 2.2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 40,
+                "cy": 78,
+                "rx": 2,
+                "ry": 2
               }
             ]
           },

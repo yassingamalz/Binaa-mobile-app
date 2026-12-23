@@ -1,5 +1,13 @@
 # Changelog
 
+## BK-146: right answers and clear questions (2026-12-23)
+- Group B of the independent critique: in Arabic the sentence may start with the verb; soap and the bathtub no longer answer the same question; the odd-food game uses only fruit, bread, cheese and egg; the cat left "tame or predator".
+- Washing hands starts with wetting them (new drawing); rinsing shows the foam running off.
+- 23 sorting, matching and odd-one-out rules are said by the game itself, on the screen and in 46 new recordings (Arabic and English). The bubbles ask a colour with a patch of paint.
+- Titles: "What do we use in the bathroom?", "Tame or predator?" and two others say the same in both languages.
+- Engine params `localeOrders` (sentence builder) and `notTogether` (object functions).
+- Not verified: no person has heard the new clips; Arabic wording and word orders wait for the specialist (D6).
+
 ## BK-145: the start of a game (2026-12-23)
 - Group A of the independent critique (`docs/24-critica-indipendente.md`): the first voice of a game opened from the daily session is heard; the question is repeated after a pause; "watch and repeat" waits for the voice; a locked phone or another app pauses the game.
 - C66 checked in the browser, old and new version: silent 4 times out of 4 before, heard 4 out of 4 now.

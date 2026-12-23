@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-OBJECT_FUNCTION-0201",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.OBJECT_FUNCTION",
   "locales": [
     "ar",
@@ -105,6 +105,12 @@
       "dry_hands",
       "comb_hair",
       "bathe"
+    ],
+    "notTogether": [
+      [
+        "wash_hands",
+        "bathe"
+      ]
     ]
   },
   "contentRef": {

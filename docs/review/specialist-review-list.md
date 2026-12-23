@@ -16,12 +16,12 @@ This list is made by a script from the content files of the app. It shows what i
 | … without a developmental level | 121 |
 | … without a value for the pass criterion | 121 |
 | … with an instruction voice missing | 0 |
-| Texts of the activities | 395 (938 wordings: Arabic to a boy, Arabic to a girl, English) |
-| Instruction voices needed | 363 |
+| Texts of the activities | 395 (912 wordings: Arabic to a boy, Arabic to a girl, English) |
+| Instruction voices needed | 337 |
 | … missing | 0 |
-| … filled with a computer test voice, for drafts only (D18) | 363 |
-| Picture sets | 22 (411 items, 160 different picture files) |
-| … items without a spoken name | 347 |
+| … filled with a computer test voice, for drafts only (D18) | 337 |
+| Picture sets | 22 (412 items, 160 different picture files) |
+| … items without a spoken name | 348 |
 | Off-screen tasks | 37 |
 | Parent guidance pages | 9 |
 
@@ -62,7 +62,7 @@ Games that are built but have no activity: none.
 | [`ACT-BUILD_STEPS-0101`](#act-build_steps-0101) | Parts of an animal | <span dir="rtl">أجزاء جسم الحيوان</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D1 | not set | computer test voice |
 | [`ACT-BUILD_STEPS-0102`](#act-build_steps-0102) | Parts of a bird | <span dir="rtl">أجزاء جسم الطائر</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D2 | not set | computer test voice |
 | [`ACT-BUILD_STEPS-0201`](#act-build_steps-0201) | Parts of vehicles | <span dir="rtl">أجزاء المركبات</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D2 | not set | computer test voice |
-| [`ACT-CATEGORY_SORT-0101`](#act-category_sort-0101) | Pet or predator? | <span dir="rtl">أليف أم مفترس؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
+| [`ACT-CATEGORY_SORT-0101`](#act-category_sort-0101) | Tame or predator? | <span dir="rtl">أليف أم مفترس؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
 | [`ACT-CATEGORY_SORT-0102`](#act-category_sort-0102) | Where does it live? | <span dir="rtl">أين يعيش؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
 | [`ACT-CATEGORY_SORT-0103`](#act-category_sort-0103) | Who eats meat? | <span dir="rtl">من يأكل اللحم؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
 | [`ACT-CATEGORY_SORT-0104`](#act-category_sort-0104) | What do birds eat? | <span dir="rtl">طعام الطيور</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D3 | not set | computer test voice |
@@ -101,8 +101,8 @@ Games that are built but have no activity: none.
 | [`ACT-MATCH_RELATED-0202`](#act-match_related-0202) | Where does it come from? | <span dir="rtl">من أين يأتي؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | computer test voice |
 | [`ACT-MATCH_RELATED-0203`](#act-match_related-0203) | Used together | <span dir="rtl">أشياء نستخدمها معًا</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D2 | not set | computer test voice |
 | [`ACT-MATCH_RELATED-0204`](#act-match_related-0204) | Everything has its partner | <span dir="rtl">كل شيء وصاحبه</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D3 | not set | computer test voice |
-| [`ACT-MATCH_RELATED-0205`](#act-match_related-0205) | For the bathroom | <span dir="rtl">أشياء الحمّام: لماذا؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | computer test voice |
-| [`ACT-MATCH_RELATED-0206`](#act-match_related-0206) | Things at home | <span dir="rtl">أشياء البيت: لماذا؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D2 | not set | computer test voice |
+| [`ACT-MATCH_RELATED-0205`](#act-match_related-0205) | Bathroom things: what for? | <span dir="rtl">أشياء الحمّام: لماذا؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | computer test voice |
+| [`ACT-MATCH_RELATED-0206`](#act-match_related-0206) | Things at home: what for? | <span dir="rtl">أشياء البيت: لماذا؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D2 | not set | computer test voice |
 | [`ACT-MATCH_SHAPE-0001`](#act-match_shape-0001) | The same shape | <span dir="rtl">الشكل المطابق</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D1 | not set | computer test voice |
 | [`ACT-MAZE-0001`](#act-maze-0001) | Help the rabbit | <span dir="rtl">ساعد الأرنب</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D1 | not set | computer test voice |
 | [`ACT-MAZE-0002`](#act-maze-0002) | A bigger maze | <span dir="rtl">متاهة أكبر</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D2 | not set | computer test voice |
@@ -117,7 +117,7 @@ Games that are built but have no activity: none.
 | [`ACT-MISSING_PART-0201`](#act-missing_part-0201) | Finish the vehicle | <span dir="rtl">أكمل المركبة</span> | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) | not set | D2 | not set | computer test voice |
 | [`ACT-OBJECT_FUNCTION-0001`](#act-object_function-0001) | What is it for? | <span dir="rtl">فيمَ نستخدمه؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | computer test voice |
 | [`ACT-OBJECT_FUNCTION-0002`](#act-object_function-0002) | Doing words | <span dir="rtl">كلمات الأفعال</span> | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) | not set | D2 | not set | computer test voice |
-| [`ACT-OBJECT_FUNCTION-0201`](#act-object_function-0201) | What do we use to wash? | <span dir="rtl">ماذا نفعل في الحمّام؟</span> | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) | not set | D2 | not set | computer test voice |
+| [`ACT-OBJECT_FUNCTION-0201`](#act-object_function-0201) | What do we use in the bathroom? | <span dir="rtl">ماذا نستخدم في الحمّام؟</span> | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) | not set | D2 | not set | computer test voice |
 | [`ACT-OBJECT_FUNCTION-0202`](#act-object_function-0202) | What does it do? | <span dir="rtl">ما عمل كل جهاز؟</span> | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) | not set | D3 | not set | computer test voice |
 | [`ACT-ODD_COLOR-0001`](#act-odd_color-0001) | The different colour | <span dir="rtl">اللون المختلف</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D1 | not set | computer test voice |
 | [`ACT-ODD_OBJECT-0001`](#act-odd_object-0001) | The odd picture | <span dir="rtl">الصورة المختلفة</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
@@ -1365,7 +1365,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SENTENCE_BUILDER-0001`, version 3 |
+| ID and version | `ACT-SENTENCE_BUILDER-0001`, version 4 |
 | Game (engine) | Build sentences using pictures (`ENG.SENTENCE_BUILDER`) |
 | Primary skill | Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`) |
 | Other skills | none |
@@ -1385,6 +1385,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Other accepted orders | none |
 | Setting: Sentence is read aloud at the end | no |
 | Setting: Words shown on the cards | yes |
+| Setting: Other accepted orders in one language | ar: c2>c1>c3 |
 | Pictures | only these 3: girl, milk, bread |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
@@ -1413,7 +1414,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SENTENCE_BUILDER-0002`, version 1 |
+| ID and version | `ACT-SENTENCE_BUILDER-0002`, version 2 |
 | Game (engine) | Build sentences using pictures (`ENG.SENTENCE_BUILDER`) |
 | Primary skill | Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -1433,6 +1434,7 @@ Notes:
 | Setting: Other accepted orders | none |
 | Setting: Sentence is read aloud at the end | no |
 | Setting: Words shown on the cards | yes |
+| Setting: Other accepted orders in one language | ar: c2>c1>c3>c4 |
 | Pictures | only these 4: boy, hat, jacket, apple |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
@@ -1804,11 +1806,11 @@ Notes:
 
 <a id="act-object_function-0201"></a>
 
-#### What do we use to wash? – <span dir="rtl">ماذا نفعل في الحمّام؟</span>
+#### What do we use in the bathroom? – <span dir="rtl">ماذا نستخدم في الحمّام؟</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-OBJECT_FUNCTION-0201`, version 1 |
+| ID and version | `ACT-OBJECT_FUNCTION-0201`, version 2 |
 | Game (engine) | Identify objects by their functions (`ENG.OBJECT_FUNCTION`) |
 | Primary skill | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`)<br>Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`) |
@@ -1826,6 +1828,7 @@ Notes:
 | Setting: Kind of question | function to object |
 | Setting: Answers to choose from | 3 |
 | Setting: Uses asked about | wash hands, brush teeth, dry hands, comb hair, bathe |
+| Setting: Never on the same question | wash hands, bathe |
 | Pictures | the game picks from 5 of the 30 pictures of the set: Bathtub, Soap, toothbrush, Towel, Comb |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
@@ -1834,7 +1837,7 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">ماذا نفعل في الحمّام؟</span> | same | What do we use to wash? |
+| Name | <span dir="rtl">ماذا نستخدم في الحمّام؟</span> | same | What do we use in the bathroom? |
 | Instruction | <span dir="rtl">المس الصورة الصحيحة</span> | <span dir="rtl">المسي الصورة الصحيحة</span> | Tap the right thing |
 | Question 1 | <span dir="rtl">بأي شيء نغسل أيدينا؟</span> | same | What do we wash our hands with? |
 | Question 2 | <span dir="rtl">بأي شيء ننظف أسناننا؟</span> | same | Which one do we brush our teeth with? |
@@ -1905,7 +1908,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_ELECTRIC-0201`, version 2 |
+| ID and version | `ACT-SORT_ELECTRIC-0201`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -1933,7 +1936,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">بالكهرباء أم بلا كهرباء؟</span> | same | Electric or not? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">هل تعمل بالكهرباء أم بلا كهرباء؟</span> | same | Does it need electricity or not? |
 | Basket name: electric | <span dir="rtl">بالكهرباء</span> | same | With electricity |
 | Basket name: none | <span dir="rtl">بلا كهرباء</span> | same | Without electricity |
 
@@ -1950,7 +1953,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_ROOMS-0201`, version 2 |
+| ID and version | `ACT-SORT_ROOMS-0201`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -1978,7 +1981,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">في أي غرفة؟</span> | same | Which room? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">في أي غرفة مكان هذا الشيء؟</span> | same | Which room does it belong in? |
 | Basket name: kitchen | <span dir="rtl">المطبخ</span> | same | Kitchen |
 | Basket name: bathroom | <span dir="rtl">الحمّام</span> | same | Bathroom |
 | Basket name: bedroom | <span dir="rtl">غرفة النوم</span> | same | Bedroom |
@@ -2154,11 +2157,11 @@ Notes:
 
 <a id="act-match_related-0205"></a>
 
-#### For the bathroom – <span dir="rtl">أشياء الحمّام: لماذا؟</span>
+#### Bathroom things: what for? – <span dir="rtl">أشياء الحمّام: لماذا؟</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0205`, version 2 |
+| ID and version | `ACT-MATCH_RELATED-0205`, version 3 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`) |
@@ -2184,8 +2187,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">أشياء الحمّام: لماذا؟</span> | same | For the bathroom |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
+| Name | <span dir="rtl">أشياء الحمّام: لماذا؟</span> | same | Bathroom things: what for? |
+| Instruction | <span dir="rtl">لماذا نستخدم هذا؟</span> | same | What do we use this for? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -2196,11 +2199,11 @@ Notes:
 
 <a id="act-match_related-0206"></a>
 
-#### Things at home – <span dir="rtl">أشياء البيت: لماذا؟</span>
+#### Things at home: what for? – <span dir="rtl">أشياء البيت: لماذا؟</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0206`, version 2 |
+| ID and version | `ACT-MATCH_RELATED-0206`, version 3 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2226,8 +2229,8 @@ Notes:
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">أشياء البيت: لماذا؟</span> | same | Things at home |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
+| Name | <span dir="rtl">أشياء البيت: لماذا؟</span> | same | Things at home: what for? |
+| Instruction | <span dir="rtl">لماذا نستخدم هذا؟</span> | same | What do we use this for? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -2242,7 +2245,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_USES-0201`, version 2 |
+| ID and version | `ACT-SORT_USES-0201`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`)<br>Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2270,7 +2273,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">طعام أم نظافة أم راحة؟</span> | same | Eat, wash or rest? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">هل هي للطعام أم للنظافة أم للراحة؟</span> | same | Is it for eating, washing or resting? |
 | Basket name: food | <span dir="rtl">للطعام</span> | same | For food |
 | Basket name: washing | <span dir="rtl">للنظافة</span> | same | For washing |
 | Basket name: rest | <span dir="rtl">للراحة</span> | same | For resting |
@@ -2282,21 +2285,21 @@ Notes:
 
 ---
 
-### Picture set `CS-NATURE-01` (version 2, 29 items, 5 activities)
+### Picture set `CS-NATURE-01` (version 3, 29 items, 5 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <img src="../../content/shared/images/animals/cat.webp" width="64" alt=""> | <span dir="rtl">قطة</span> | cat | category: animal, nature: pet, quarters: full | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/dog.webp" width="64" alt=""> | <span dir="rtl">كلب</span> | dog | category: animal, nature: pet, quarters: full | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/rabbit.webp" width="64" alt=""> | <span dir="rtl">أرنب</span> | rabbit | category: animal, nature: pet, eats: plants | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/cow.webp" width="64" alt=""> | <span dir="rtl">بقرة</span> | cow | category: animal, nature: pet, eats: plants, lives: farm | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/sheep.webp" width="64" alt=""> | <span dir="rtl">خروف</span> | sheep | category: animal, nature: pet, eats: plants, lives: farm, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/lion.webp" width="64" alt=""> | <span dir="rtl">أسد</span> | lion | category: animal, nature: predator, eats: meat, quarters: full | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/tiger.webp" width="64" alt=""> | <span dir="rtl">نمر</span> | tiger | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/wolf.webp" width="64" alt=""> | <span dir="rtl">ذئب</span> | wolf | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/crocodile.webp" width="64" alt=""> | <span dir="rtl">تمساح</span> | crocodile | category: animal, nature: predator, eats: meat | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/dog.webp" width="64" alt=""> | <span dir="rtl">كلب</span> | dog | category: animal, nature: pet, quarters: full, tame\_or\_predator: pet | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/rabbit.webp" width="64" alt=""> | <span dir="rtl">أرنب</span> | rabbit | category: animal, nature: pet, eats: plants, tame\_or\_predator: pet | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/cow.webp" width="64" alt=""> | <span dir="rtl">بقرة</span> | cow | category: animal, nature: pet, eats: plants, lives: farm, tame\_or\_predator: pet | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/sheep.webp" width="64" alt=""> | <span dir="rtl">خروف</span> | sheep | category: animal, nature: pet, eats: plants, lives: farm, animal\_or\_bird: animal, tame\_or\_predator: pet | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/lion.webp" width="64" alt=""> | <span dir="rtl">أسد</span> | lion | category: animal, nature: predator, eats: meat, quarters: full, tame\_or\_predator: predator | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/tiger.webp" width="64" alt=""> | <span dir="rtl">نمر</span> | tiger | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal, tame\_or\_predator: predator | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/wolf.webp" width="64" alt=""> | <span dir="rtl">ذئب</span> | wolf | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal, tame\_or\_predator: predator | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/crocodile.webp" width="64" alt=""> | <span dir="rtl">تمساح</span> | crocodile | category: animal, nature: predator, eats: meat, tame\_or\_predator: predator | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/fish.webp" width="64" alt=""> | <span dir="rtl">سمكة</span> | fish | category: animal, lives: sea | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/elephant.webp" width="64" alt=""> | <span dir="rtl">فيل</span> | elephant | category: animal, eats: plants, lives: forest, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/giraffe.webp" width="64" alt=""> | <span dir="rtl">زرافة</span> | giraffe | category: animal, eats: plants, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
@@ -2320,11 +2323,11 @@ Item names are read by the screen reader; some games also show them as text.
 
 <a id="act-category_sort-0101"></a>
 
-#### Pet or predator? – <span dir="rtl">أليف أم مفترس؟</span>
+#### Tame or predator? – <span dir="rtl">أليف أم مفترس؟</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CATEGORY_SORT-0101`, version 2 |
+| ID and version | `ACT-CATEGORY_SORT-0101`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -2339,21 +2342,21 @@ Item names are read by the screen reader; some games also show them as text.
 | Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
 | Automatic change of difficulty | fixed |
 | Reward | type: stars, animation: gentle, sound: soft |
-| Setting: Sorted by | nature |
+| Setting: Sorted by | tame or predator |
 | Setting: Baskets | pet, predator |
-| Setting: Basket names | pet: “Pets”, predator: “Predators” |
-| Setting: Example picture on each basket | pet: cat (picture), predator: lion (picture) |
-| Pictures | named in the settings: cat, lion<br>the game picks from 9 of the 29 pictures of the set: cat, dog, rabbit, cow, sheep, lion, tiger, wolf, crocodile |
+| Setting: Basket names | pet: “Tame animals”, predator: “Predators” |
+| Setting: Example picture on each basket | pet: rabbit (picture), predator: lion (picture) |
+| Pictures | named in the settings: rabbit, lion<br>the game picks from 8 of the 29 pictures of the set: dog, rabbit, cow, sheep, lion, tiger, wolf, crocodile |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
-| Note in the file | Animals that live with people and animals that hunt; no hunting is shown. The drawings are temporary, until the pictures are made. BK-138, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Note in the file | No cat: it is tame and hunts too (C96). Animals that live with people and animals that hunt; no hunting is shown. The drawings are temporary, until the pictures are made. BK-138, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
 | Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">أليف أم مفترس؟</span> | same | Pet or predator? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
-| Basket name: pet | <span dir="rtl">أليفة</span> | same | Pets |
+| Name | <span dir="rtl">أليف أم مفترس؟</span> | same | Tame or predator? |
+| Instruction | <span dir="rtl">هل هو أليف أم مفترس؟ لنضعه في سلته</span> | same | Is it tame or a predator? Let's put it in its basket |
+| Basket name: pet | <span dir="rtl">أليفة</span> | same | Tame animals |
 | Basket name: predator | <span dir="rtl">مفترسة</span> | same | Predators |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -2369,7 +2372,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CATEGORY_SORT-0103`, version 2 |
+| ID and version | `ACT-CATEGORY_SORT-0103`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
@@ -2397,7 +2400,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">من يأكل اللحم؟</span> | same | Who eats meat? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">هل يأكل اللحم أم النبات؟ لنضعه في سلته</span> | same | Does it eat meat or plants? Let's put it in its basket |
 | Basket name: meat | <span dir="rtl">يأكل اللحم</span> | same | Eats meat |
 | Basket name: plants | <span dir="rtl">يأكل النبات</span> | same | Eats plants |
 
@@ -2414,7 +2417,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0101`, version 2 |
+| ID and version | `ACT-MATCH_RELATED-0101`, version 3 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2441,7 +2444,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">طعام الحيوانات الأليفة</span> | same | What do pets eat? |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
+| Instruction | <span dir="rtl">ماذا يأكل؟</span> | same | What does it eat? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -2456,7 +2459,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0102`, version 2 |
+| ID and version | `ACT-MATCH_RELATED-0102`, version 3 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2483,7 +2486,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">لمن هذا الطعام؟</span> | same | Whose food is this? |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
+| Instruction | <span dir="rtl">لمن هذا الطعام؟</span> | same | Whose food is this? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -2498,7 +2501,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0105`, version 2 |
+| ID and version | `ACT-MATCH_RELATED-0105`, version 3 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2525,7 +2528,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">لمن هذا الجزء؟</span> | same | Whose part is this? |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
+| Instruction | <span dir="rtl">لأي حيوان هذا الجزء؟</span> | same | Which animal has this part? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -2619,7 +2622,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CATEGORY_SORT-0104`, version 2 |
+| ID and version | `ACT-CATEGORY_SORT-0104`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
@@ -2647,7 +2650,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">طعام الطيور</span> | same | What do birds eat? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">ماذا يأكل هذا الطائر؟ لنضعه في سلته</span> | same | What does this bird eat? Let's put it in its basket |
 | Basket name: seeds | <span dir="rtl">حبوب</span> | same | Seeds |
 | Basket name: fish | <span dir="rtl">سمك</span> | same | Fish |
 | Basket name: meat | <span dir="rtl">لحم</span> | same | Meat |
@@ -2665,7 +2668,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CATEGORY_SORT-0105`, version 2 |
+| ID and version | `ACT-CATEGORY_SORT-0105`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -2693,7 +2696,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">طيور تسبح</span> | same | Birds that swim |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">هل يسبح هذا الطائر أم لا؟ لنضعه في سلته</span> | same | Does this bird swim or not? Let's put it in its basket |
 | Basket name: yes | <span dir="rtl">تسبح</span> | same | Swim |
 | Basket name: no | <span dir="rtl">لا تسبح</span> | same | Do not swim |
 
@@ -2710,7 +2713,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0106`, version 2 |
+| ID and version | `ACT-MATCH_RELATED-0106`, version 3 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2737,7 +2740,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">منقار من هذا؟</span> | same | Whose beak is this? |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
+| Instruction | <span dir="rtl">لأي طائر هذا المنقار؟</span> | same | Which bird has this beak? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -2793,7 +2796,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ODD_OBJECT-0101`, version 2 |
+| ID and version | `ACT-ODD_OBJECT-0101`, version 3 |
 | Game (engine) | Find the odd one out (`ENG.ODD_ONE_OUT`) |
 | Primary skill | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
 | Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -2820,7 +2823,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">طيور وحيوانات</span> | same | Birds and animals |
-| Instruction | <span dir="rtl">اختر المختلف</span> | <span dir="rtl">اختاري المختلف</span> | Pick the different one |
+| Instruction | <span dir="rtl">طيور وحيوانات: أيها المختلف؟</span> | same | Birds and animals: which one is different? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -2862,7 +2865,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CATEGORY_SORT-0102`, version 2 |
+| ID and version | `ACT-CATEGORY_SORT-0102`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
@@ -2890,7 +2893,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">أين يعيش؟</span> | same | Where does it live? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">أين يعيش هذا الحيوان؟ لنضعه في مكانه</span> | same | Where does this animal live? Let's put it in its place |
 | Basket name: farm | <span dir="rtl">المزرعة</span> | same | Farm |
 | Basket name: forest | <span dir="rtl">الغابة</span> | same | Forest |
 | Basket name: sea | <span dir="rtl">البحر</span> | same | Sea |
@@ -2908,7 +2911,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0103`, version 2 |
+| ID and version | `ACT-MATCH_RELATED-0103`, version 3 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2935,7 +2938,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">بيوت الحيوانات الأليفة</span> | same | Homes of pets |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
+| Instruction | <span dir="rtl">أين يعيش؟</span> | same | Where does it live? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -2950,7 +2953,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0104`, version 2 |
+| ID and version | `ACT-MATCH_RELATED-0104`, version 3 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2977,7 +2980,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">أين يعيش المفترس؟</span> | same | Where do predators live? |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
+| Instruction | <span dir="rtl">أين يعيش؟</span> | same | Where does it live? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -3178,24 +3181,24 @@ Notes:
 
 ---
 
-### Picture set `CS-OBJECTS-01` (version 1, 36 items, 26 activities)
+### Picture set `CS-OBJECTS-01` (version 2, 36 items, 26 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <img src="../../content/shared/images/fruit/apple_red.webp" width="64" alt=""> | <span dir="rtl">تفاحة</span> | apple | group: fruit, kind: food, name: apple | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/fruit/banana.webp" width="64" alt=""> | <span dir="rtl">موزة</span> | banana | group: fruit, kind: food, name: banana | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/fruit/orange.webp" width="64" alt=""> | <span dir="rtl">برتقالة</span> | orange | group: fruit, kind: food, name: orange | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/fruit/grapes.webp" width="64" alt=""> | <span dir="rtl">عنب</span> | grapes | group: fruit, kind: food, name: grapes | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/fruit/strawberry.webp" width="64" alt=""> | <span dir="rtl">فراولة</span> | strawberry | group: fruit, kind: food, name: strawberry | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/fruit/pear.webp" width="64" alt=""> | <span dir="rtl">كمثرى</span> | pear | group: fruit, kind: food, name: pear | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/apple_red.webp" width="64" alt=""> | <span dir="rtl">تفاحة</span> | apple | group: fruit, kind: food, name: apple, odd\_food: fruit | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/banana.webp" width="64" alt=""> | <span dir="rtl">موزة</span> | banana | group: fruit, kind: food, name: banana, odd\_food: fruit | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/orange.webp" width="64" alt=""> | <span dir="rtl">برتقالة</span> | orange | group: fruit, kind: food, name: orange, odd\_food: fruit | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/grapes.webp" width="64" alt=""> | <span dir="rtl">عنب</span> | grapes | group: fruit, kind: food, name: grapes, odd\_food: fruit | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/strawberry.webp" width="64" alt=""> | <span dir="rtl">فراولة</span> | strawberry | group: fruit, kind: food, name: strawberry, odd\_food: fruit | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/pear.webp" width="64" alt=""> | <span dir="rtl">كمثرى</span> | pear | group: fruit, kind: food, name: pear, odd\_food: fruit | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/food/carrot.webp" width="64" alt=""> | <span dir="rtl">جزرة</span> | carrot | group: food, kind: food, name: carrot | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/food/tomato.webp" width="64" alt=""> | <span dir="rtl">طماطم</span> | tomato | group: food, kind: food, name: tomato | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/food/bread.webp" width="64" alt=""> | <span dir="rtl">خبز</span> | bread | group: food, kind: food, name: bread | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/bread.webp" width="64" alt=""> | <span dir="rtl">خبز</span> | bread | group: food, kind: food, name: bread, odd\_food: other | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/food/milk.webp" width="64" alt=""> | <span dir="rtl">حليب</span> | milk | group: food, kind: food, name: milk | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/food/egg.webp" width="64" alt=""> | <span dir="rtl">بيضة</span> | egg | group: food, kind: food, name: egg | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/food/cheese.webp" width="64" alt=""> | <span dir="rtl">جبنة</span> | cheese | group: food, kind: food, name: cheese | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/egg.webp" width="64" alt=""> | <span dir="rtl">بيضة</span> | egg | group: food, kind: food, name: egg, odd\_food: other | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/cheese.webp" width="64" alt=""> | <span dir="rtl">جبنة</span> | cheese | group: food, kind: food, name: cheese, odd\_food: other | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/cat.webp" width="64" alt=""> | <span dir="rtl">قطة</span> | cat | group: animal, kind: animal, name: cat | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/dog.webp" width="64" alt=""> | <span dir="rtl">كلب</span> | dog | group: animal, kind: animal, name: dog | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/fish.webp" width="64" alt=""> | <span dir="rtl">سمكة</span> | fish | group: animal, kind: animal, name: fish | none | ☐ | ☐ | ☐ |   |
@@ -3880,7 +3883,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ODD_OBJECT-0002`, version 3 |
+| ID and version | `ACT-ODD_OBJECT-0002`, version 4 |
 | Game (engine) | Find the odd one out (`ENG.ODD_ONE_OUT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -3896,18 +3899,18 @@ Notes:
 | Automatic change of difficulty | fixed |
 | Reward | type: stars, animation: gentle, sound: soft |
 | Setting: Items per question | 4 |
-| Setting: Items are compared by | group |
+| Setting: Items are compared by | odd food |
 | Setting: Items that belong together | distinct |
 | Pictures | the game picks from 12 of the 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
-| Note in the file | Demo activity of BK-116 (pictures of CS-OBJECTS-01, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. Three fruits and one other food (or the other way round): a closer category than ACT-ODD\_OBJECT-0001. No instruction audio yet. |
+| Note in the file | Demo activity of BK-116 (pictures of CS-OBJECTS-01, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. Three fruits and one of bread, cheese, egg, or the other way round; no carrot, tomato or milk, which may differ in another way (C79): a closer category than ACT-ODD\_OBJECT-0001. |
 | Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">الطعام المختلف</span> | same | The odd food |
-| Instruction | <span dir="rtl">اختر المختلف</span> | <span dir="rtl">اختاري المختلف</span> | Pick the different one |
+| Instruction | <span dir="rtl">فاكهة وأطعمة أخرى: أيها المختلف؟</span> | same | Fruit and other food: which one is different? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -4098,7 +4101,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_CLOTHES_HOME-0001`, version 3 |
+| ID and version | `ACT-SORT_CLOTHES_HOME-0001`, version 4 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -4126,7 +4129,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">ملابس أم أشياء البيت؟</span> | same | Clothes or home things? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">هل هي ملابس أم من أشياء البيت؟</span> | same | Is it clothes or something for the home? |
 | Basket name: clothes | <span dir="rtl">ملابس</span> | same | Clothes |
 | Basket name: household | <span dir="rtl">أشياء البيت</span> | same | Home things |
 
@@ -4143,7 +4146,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_FRUIT_ANIMAL-0001`, version 3 |
+| ID and version | `ACT-SORT_FRUIT_ANIMAL-0001`, version 4 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -4171,7 +4174,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">فواكه أم حيوانات؟</span> | same | Fruit or animal? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">هل هي فاكهة أم حيوان؟</span> | same | Is it a fruit or an animal? |
 | Basket name: fruit | <span dir="rtl">فواكه</span> | same | Fruit |
 | Basket name: animal | <span dir="rtl">حيوانات</span> | same | Animals |
 
@@ -4188,7 +4191,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_FRUIT_ANIMAL-0002`, version 2 |
+| ID and version | `ACT-SORT_FRUIT_ANIMAL-0002`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -4216,7 +4219,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">ثلاث سلال</span> | same | Three baskets |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">فاكهة أم حيوان أم مركبة؟</span> | same | A fruit, an animal or a vehicle? |
 | Basket name: fruit | <span dir="rtl">فواكه</span> | same | Fruit |
 | Basket name: animal | <span dir="rtl">حيوانات</span> | same | Animals |
 | Basket name: vehicle | <span dir="rtl">مركبات</span> | same | Vehicles |
@@ -4574,7 +4577,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0202`, version 2 |
+| ID and version | `ACT-MATCH_RELATED-0202`, version 3 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -4601,7 +4604,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">من أين يأتي؟</span> | same | Where does it come from? |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
+| Instruction | <span dir="rtl">من أين يأتي هذا؟</span> | same | Where does this come from? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -4616,7 +4619,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0203`, version 2 |
+| ID and version | `ACT-MATCH_RELATED-0203`, version 3 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -4643,7 +4646,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">أشياء نستخدمها معًا</span> | same | Used together |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
+| Instruction | <span dir="rtl">مع أي شيء نستخدم هذا؟</span> | same | What do we use this with? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -5580,7 +5583,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_PARTS-0201`, version 2 |
+| ID and version | `ACT-SORT_PARTS-0201`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`)<br>Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -5608,7 +5611,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">هذا الجزء لأي مركبة؟</span> | same | Which vehicle has it? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">هذا الجزء من أي مركبة؟</span> | same | Which vehicle does this part belong to? |
 | Basket name: car | <span dir="rtl">السيارة</span> | same | The car |
 | Basket name: airplane | <span dir="rtl">الطائرة</span> | same | The aeroplane |
 | Basket name: sailboat | <span dir="rtl">المركب</span> | same | The sailing boat |
@@ -5626,7 +5629,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_TRANSPORT-0201`, version 2 |
+| ID and version | `ACT-SORT_TRANSPORT-0201`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -5654,7 +5657,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">طريق أم ماء؟</span> | same | Road or water? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">أين تسير هذه المركبة؟</span> | same | Where does it travel? |
 | Basket name: road | <span dir="rtl">على الطريق</span> | same | On the road |
 | Basket name: water | <span dir="rtl">في الماء</span> | same | In the water |
 
@@ -5671,7 +5674,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_TRANSPORT-0202`, version 2 |
+| ID and version | `ACT-SORT_TRANSPORT-0202`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -5699,7 +5702,7 @@ Notes:
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">أين تسير المركبات؟</span> | same | Where does it travel? |
-| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Instruction | <span dir="rtl">أين تسير هذه المركبة؟</span> | same | Where does it travel? |
 | Basket name: road | <span dir="rtl">على الطريق</span> | same | On the road |
 | Basket name: rails | <span dir="rtl">على القضبان</span> | same | On rails |
 | Basket name: water | <span dir="rtl">في الماء</span> | same | In the water |
@@ -5712,12 +5715,13 @@ Notes:
 
 ---
 
-### Picture set `CS-WASHING-01` (version 1, 4 items, 1 activity)
+### Picture set `CS-WASHING-01` (version 2, 5 items, 1 activity)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| drawn by the app from parts:  | <span dir="rtl">تبليل اليدين</span> | wetting the hands | step: wet | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">الصابون</span> | soap | step: soap | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">فرك اليدين</span> | rubbing the hands | step: rub | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">الشطف بالماء</span> | rinsing with water | step: rinse | none | ☐ | ☐ | ☐ |   |
@@ -5729,7 +5733,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ROUTINE_ORDER-0003`, version 1 |
+| ID and version | `ACT-ROUTINE_ORDER-0003`, version 2 |
 | Game (engine) | Arrange daily routines (`ENG.ROUTINE_ORDER`) |
 | Primary skill | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) |
 | Other skills | Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`)<br>Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
@@ -5744,14 +5748,14 @@ Item names are read by the screen reader; some games also show them as text.
 | Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
 | Automatic change of difficulty | fixed |
 | Reward | type: stars, animation: gentle, sound: soft |
-| Setting: Steps, in the right order | soap (picture), rubbing the hands (picture), rinsing with water (picture), drying with the towel (picture) |
+| Setting: Steps, in the right order | wetting the hands (picture), soap (picture), rubbing the hands (picture), rinsing with water (picture), drying with the towel (picture) |
 | Setting: Steps already in place | 0 |
 | Setting: Layout | row |
 | Setting: Tapping works instead of dragging | yes |
-| Pictures | only these 4: soap, rubbing the hands, rinsing with water, drying with the towel |
+| Pictures | only these 5: wetting the hands, soap, rubbing the hands, rinsing with water, drying with the towel |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
-| Note in the file | Four drawn steps: soap, rub, rinse, dry. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Note in the file | Five drawn steps: wet, soap, rub, rinse, dry. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
 | Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |

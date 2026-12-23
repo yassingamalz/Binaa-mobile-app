@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-ODD_OBJECT-0101",
-  "version": 2,
+  "version": 3,
   "engineId": "ENG.ODD_ONE_OUT",
   "locales": [
     "ar",
@@ -21,12 +21,11 @@
   "instructions": {
     "ar": {
       "text": "instruction",
-      "audio": "ar/audio/instr/instr_odd_one_out.mp3",
-      "audioGirl": "ar/audio/instr/instr_odd_one_out_girl.mp3"
+      "audio": "ar/audio/instr/instr_odd_bird_animal.mp3"
     },
     "en": {
       "text": "instruction",
-      "audio": "en/audio/instr/instr_odd_one_out.mp3"
+      "audio": "en/audio/instr/instr_odd_bird_animal.mp3"
     }
   },
   "questionCount": 6,

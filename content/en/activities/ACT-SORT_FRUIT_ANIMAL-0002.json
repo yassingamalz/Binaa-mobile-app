@@ -1,6 +1,6 @@
 {
   "title": "Three baskets",
-  "instruction": "Put each picture in its basket",
+  "instruction": "A fruit, an animal or a vehicle?",
   "bin_fruit": "Fruit",
   "bin_animal": "Animals",
   "bin_vehicle": "Vehicles"

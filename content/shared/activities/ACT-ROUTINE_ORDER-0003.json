@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-ROUTINE_ORDER-0003",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.ROUTINE_ORDER",
   "locales": [
     "ar",
@@ -62,6 +62,7 @@
   },
   "engineParams": {
     "steps": [
+      "wash_wet",
       "wash_soap",
       "wash_rub",
       "wash_rinse",
@@ -80,6 +81,6 @@
     "status": "draft",
     "approvedBy": null,
     "date": null,
-    "note": "Four drawn steps: soap, rub, rinse, dry. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. The instruction voice is not recorded yet."
+    "note": "Five drawn steps: wet, soap, rub, rinse, dry. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]."
   }
 }

@@ -1,6 +1,6 @@
 {
   "contentSetId": "CS-NATURE-01",
-  "version": 2,
+  "version": 3,
   "items": [
     {
       "itemId": "animal_cat",
@@ -25,7 +25,8 @@
       "tags": {
         "category": "animal",
         "nature": "pet",
-        "quarters": "full"
+        "quarters": "full",
+        "tame_or_predator": "pet"
       }
     },
     {
@@ -38,7 +39,8 @@
       "tags": {
         "category": "animal",
         "nature": "pet",
-        "eats": "plants"
+        "eats": "plants",
+        "tame_or_predator": "pet"
       }
     },
     {
@@ -52,7 +54,8 @@
         "category": "animal",
         "nature": "pet",
         "eats": "plants",
-        "lives": "farm"
+        "lives": "farm",
+        "tame_or_predator": "pet"
       }
     },
     {
@@ -67,7 +70,8 @@
         "nature": "pet",
         "eats": "plants",
         "lives": "farm",
-        "animal_or_bird": "animal"
+        "animal_or_bird": "animal",
+        "tame_or_predator": "pet"
       }
     },
     {
@@ -81,7 +85,8 @@
         "category": "animal",
         "nature": "predator",
         "eats": "meat",
-        "quarters": "full"
+        "quarters": "full",
+        "tame_or_predator": "predator"
       }
     },
     {
@@ -96,7 +101,8 @@
         "nature": "predator",
         "eats": "meat",
         "lives": "forest",
-        "animal_or_bird": "animal"
+        "animal_or_bird": "animal",
+        "tame_or_predator": "predator"
       }
     },
     {
@@ -111,7 +117,8 @@
         "nature": "predator",
         "eats": "meat",
         "lives": "forest",
-        "animal_or_bird": "animal"
+        "animal_or_bird": "animal",
+        "tame_or_predator": "predator"
       }
     },
     {
@@ -124,7 +131,8 @@
       "tags": {
         "category": "animal",
         "nature": "predator",
-        "eats": "meat"
+        "eats": "meat",
+        "tame_or_predator": "predator"
       }
     },
     {

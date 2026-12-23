@@ -187,7 +187,17 @@ def _object_function(params: dict, items: list[dict], item_tags: dict) -> list[s
     for i, f in enumerate(functions):
         if not any(item["tags"]["function"] == f for item in pool):
             raise ParamError(f"engineParams.functions[{i}]", f'no item has function "{f}"')
-    return ["questionMode", "optionsCount", "functions"]
+    pairs = params.get("notTogether")
+    if pairs is not None:
+        if not isinstance(pairs, list):
+            raise ParamError("engineParams.notTogether", "expected a list")
+        for i, pair in enumerate(pairs):
+            if not isinstance(pair, list) or len(set(map(str, pair))) != 2 or not all(f in functions for f in pair):
+                raise ParamError(f"engineParams.notTogether[{i}]", "expected two of the functions")
+        for f in functions:
+            if len(functions) - sum(f in pair for pair in pairs) < options:
+                raise ParamError("engineParams.notTogether", f'too few cards left for "{f}"')
+    return ["questionMode", "optionsCount", "functions", "notTogether"]
 
 
 def _object_function_keys(params: dict) -> list[tuple[str, str]]:

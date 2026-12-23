@@ -1,6 +1,6 @@
 {
   "title": "Eat, wash or rest?",
-  "instruction": "Put each picture in its basket",
+  "instruction": "Is it for eating, washing or resting?",
   "bin_food": "For food",
   "bin_washing": "For washing",
   "bin_rest": "For resting"

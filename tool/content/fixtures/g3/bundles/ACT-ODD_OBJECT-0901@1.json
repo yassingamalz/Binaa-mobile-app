@@ -593,7 +593,8 @@
         "tags": {
           "group": "fruit",
           "kind": "food",
-          "name": "apple"
+          "name": "apple",
+          "odd_food": "fruit"
         },
         "visual": {
           "image": "shared/images/fruit/apple_red.webp",
@@ -606,7 +607,8 @@
         "tags": {
           "group": "fruit",
           "kind": "food",
-          "name": "banana"
+          "name": "banana",
+          "odd_food": "fruit"
         },
         "visual": {
           "image": "shared/images/fruit/banana.webp",
@@ -619,7 +621,8 @@
         "tags": {
           "group": "fruit",
           "kind": "food",
-          "name": "orange"
+          "name": "orange",
+          "odd_food": "fruit"
         },
         "visual": {
           "image": "shared/images/fruit/orange.webp",
@@ -632,7 +635,8 @@
         "tags": {
           "group": "fruit",
           "kind": "food",
-          "name": "grapes"
+          "name": "grapes",
+          "odd_food": "fruit"
         },
         "visual": {
           "image": "shared/images/fruit/grapes.webp",
@@ -645,7 +649,8 @@
         "tags": {
           "group": "fruit",
           "kind": "food",
-          "name": "strawberry"
+          "name": "strawberry",
+          "odd_food": "fruit"
         },
         "visual": {
           "image": "shared/images/fruit/strawberry.webp",
@@ -658,7 +663,8 @@
         "tags": {
           "group": "fruit",
           "kind": "food",
-          "name": "pear"
+          "name": "pear",
+          "odd_food": "fruit"
         },
         "visual": {
           "image": "shared/images/fruit/pear.webp",
@@ -697,7 +703,8 @@
         "tags": {
           "group": "food",
           "kind": "food",
-          "name": "bread"
+          "name": "bread",
+          "odd_food": "other"
         },
         "visual": {
           "image": "shared/images/food/bread.webp",
@@ -723,7 +730,8 @@
         "tags": {
           "group": "food",
           "kind": "food",
-          "name": "egg"
+          "name": "egg",
+          "odd_food": "other"
         },
         "visual": {
           "image": "shared/images/food/egg.webp",
@@ -736,7 +744,8 @@
         "tags": {
           "group": "food",
           "kind": "food",
-          "name": "cheese"
+          "name": "cheese",
+          "odd_food": "other"
         },
         "visual": {
           "image": "shared/images/food/cheese.webp",
@@ -1056,7 +1065,7 @@
         }
       }
     ],
-    "version": 1
+    "version": 2
   },
   "texts": {
     "ar": {
