@@ -4604,6 +4604,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeSetHome => 'أشياء البيت والغرف';
 
   @override
+  String get homeSetUses => 'فائدة أشياء البيت';
+
+  @override
   String get dashBuilderBankOther => 'مجموعة صور أخرى';
 
   @override

@@ -4592,6 +4592,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSetHome => 'Things of the home and its rooms';
 
   @override
+  String get homeSetUses => 'What things of the home are for';
+
+  @override
   String get dashBuilderBankOther => 'Other pictures';
 
   @override

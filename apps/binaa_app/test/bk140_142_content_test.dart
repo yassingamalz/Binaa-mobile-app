@@ -16,7 +16,6 @@ import 'dart:math';
 
 import 'package:binaa_app/src/play/activity_catalog.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
-import 'package:binaa_engine_choice/binaa_engine_choice.dart';
 import 'package:binaa_engine_pairing/binaa_engine_pairing.dart';
 import 'package:binaa_engine_slots/binaa_engine_slots.dart';
 import 'package:binaa_game_engine/binaa_game_engine.dart';
@@ -31,21 +30,19 @@ import 'helpers/pump_player.dart';
 import 'helpers/test_fonts.dart';
 
 const bk140Games = [
-  'ACT-BUILD_STEPS-0201',
+  'ACT-COUNTING-0201',
   'ACT-HIDDEN_OBJECTS-0201',
   'ACT-MATCH_RELATED-0201',
-  'ACT-MATCH_RELATED-0202',
-  'ACT-MATCH_RELATED-0203',
-  'ACT-MATCH_RELATED-0204',
-  'ACT-MATCH_RELATED-0205',
-  'ACT-MATCH_RELATED-0206',
+  'ACT-MEMORY_THINGS-0201',
   'ACT-MISSING_PART-0201',
   'ACT-OBJECT_FUNCTION-0201',
   'ACT-OBJECT_FUNCTION-0202',
   'ACT-SORT_ELECTRIC-0201',
+  'ACT-SORT_PARTS-0201',
   'ACT-SORT_ROOMS-0201',
   'ACT-SORT_TRANSPORT-0201',
   'ACT-SORT_TRANSPORT-0202',
+  'ACT-SORT_USES-0201',
   'ACT-SOUND_WORD-0201',
   'ACT-WHAT_IS_MISSING-0201',
 ];
@@ -57,7 +54,12 @@ const _waiting = {
   'ACT-SOUND_WORD-0201',
 };
 
-const _sets = ['CS-TRANSPORT-01', 'CS-RELATIONS-01', 'CS-HOME-01'];
+const _sets = [
+  'CS-TRANSPORT-01',
+  'CS-RELATIONS-01',
+  'CS-HOME-01',
+  'CS-HOME-02',
+];
 
 String _short(String id) => id.substring(4).toLowerCase().replaceAll('-', '_');
 
@@ -110,7 +112,7 @@ void main() {
     }
   });
 
-  test('the relations the user named, both ways', () async {
+  test('the relations the user named are all in one game', () async {
     Future<Set<(String, String)>> pairs(String id) async => {
       for (final t in _trials(await _load(id)).cast<MatchRelatedTrial>())
         (
@@ -128,16 +130,21 @@ void main() {
       ('thing_remote', 'thing_tv'),
       ('thing_pen', 'thing_notebook'),
     };
-    expect(await pairs('ACT-MATCH_RELATED-0202'), containsAll(sources));
-    expect(await pairs('ACT-MATCH_RELATED-0203'), containsAll(together));
-    expect(await pairs('ACT-MATCH_RELATED-0204'), {
-      for (final (a, b) in {...sources, ...together}) (b, a),
-      ('source_tree', 'fruit_apple'),
-      ('thing_toothpaste', 'household_toothbrush'),
+    expect(await pairs('ACT-MATCH_RELATED-0201'), {
+      ...sources,
+      ...together,
+      ('fruit_apple', 'source_tree'),
+      ('household_toothbrush', 'thing_toothpaste'),
     });
+    // Each relation is asked every time the game is played.
+    final a = await _load('ACT-MATCH_RELATED-0201');
+    final once = a.preset.planTrials(a.config, a.content, Random(1));
+    expect({
+      for (final t in once.cast<MatchRelatedTrial>()) t.targetItemId,
+    }, hasLength(8));
   });
 
-  test('every place, every room, electric or not', () async {
+  test('every place, part, room and use; electric or not', () async {
     Future<Map<String, Set<String>>> sorted(String id) async {
       final out = <String, Set<String>>{};
       for (final t in _trials(await _load(id)).cast<CategorySortTrial>()) {
@@ -168,12 +175,21 @@ void main() {
       'thing_tv',
       'household_lamp',
     });
+    final parts = await sorted('ACT-SORT_PARTS-0201');
+    expect(parts, {
+      'car': {'part_steering_wheel', 'part_car_door'},
+      'airplane': {'part_wing', 'part_plane_tail'},
+      'sailboat': {'part_sail', 'part_anchor'},
+    });
+    final uses = await sorted('ACT-SORT_USES-0201');
+    expect(uses.keys, unorderedEquals(['food', 'washing', 'rest']));
     // The pictures on the baskets are never the thing to sort.
-    for (final s in [places, rooms, power]) {
+    for (final s in [places, rooms, power, uses]) {
       for (final item in s.values.expand((v) => v)) {
         expect(item, isNot(startsWith('place_')));
         expect(item, isNot(startsWith('room_')));
         expect(item, isNot(startsWith('sign_')));
+        expect(item, isNot(startsWith('for_')));
       }
     }
   });
@@ -218,7 +234,7 @@ void main() {
     }
   }
 
-  for (final id in ['ACT-MATCH_RELATED-0204', 'ACT-SORT_ROOMS-0201']) {
+  for (final id in ['ACT-MATCH_RELATED-0201', 'ACT-SORT_ROOMS-0201']) {
     testWidgets('$id calm mode', (tester) async {
       setDevice(
         tester,
@@ -241,39 +257,18 @@ void main() {
     });
   }
 
-  testWidgets('a vehicle is built from its parts, in any order', (
-    tester,
-  ) async {
-    setDevice(
-      tester,
-      testDevices.firstWhere((d) => d.id == 'phone_small'),
-      Orientation.landscape,
-    );
-    await pumpPlayer(
-      tester,
-      const Locale('ar'),
-      activityId: 'ACT-BUILD_STEPS-0201',
-    );
-    Future<void> take(String part) async {
-      await tester.tap(find.byKey(Key('buildPart_$part')));
-      for (var i = 0; i < 4; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-    }
+  test('main skills outside the thinking world, but one', () async {
+    final worlds = {
+      for (final id in bk140Games) id: (await _load(id)).config.domain.value,
+    };
+    expect(worlds.values.where((w) => w == 'COG'), hasLength(1));
+  });
 
-    await take('wheel_front');
-    await take('wheel_back');
-    await take('door');
-    await take('windows');
-    expect(find.byKey(const Key('buildPlaced_wheel_front')), findsOneWidget);
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile(
-        'goldens/BK-140_build_steps_0201_play_ar_phone_small_landscape.png',
-      ),
-    );
-    await take('light');
-    expect(find.text('أحسنت!'), findsOneWidget);
+  test('content sets under 50 KB (larger ones load in another isolate)', () {
+    for (final set in _sets) {
+      final file = File('${contentAssetRoot}shared/content-sets/$set.json');
+      expect(file.lengthSync(), lessThan(50 * 1024), reason: set);
+    }
   });
 
   // Every new drawing, as large as on a card.

@@ -5980,6 +5980,10 @@
   "@homeSetHome": {
     "description": "Name of the picture bank CS-HOME-01 in the activity builder (BK-142)."
   },
+  "homeSetUses": "فائدة أشياء البيت",
+  "@homeSetUses": {
+    "description": "Name of the picture bank CS-HOME-02 (a thing and what it is for) in the activity builder (BK-142)."
+  },
   "dashBuilderBankOther": "مجموعة صور أخرى",
   "@dashBuilderBankOther": {
     "description": "Picture bank without a known name"

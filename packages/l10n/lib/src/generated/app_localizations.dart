@@ -7823,6 +7823,12 @@ abstract class AppLocalizations {
   /// **'أشياء البيت والغرف'**
   String get homeSetHome;
 
+  /// Name of the picture bank CS-HOME-02 (a thing and what it is for) in the activity builder (BK-142).
+  ///
+  /// In ar, this message translates to:
+  /// **'فائدة أشياء البيت'**
+  String get homeSetUses;
+
   /// Picture bank without a known name
   ///
   /// In ar, this message translates to:

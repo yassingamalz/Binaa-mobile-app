@@ -189,6 +189,7 @@ Future<void> openWorldWithResults(
       assigned: assigned,
     ),
   );
+  await waitForWorlds(tester);
   await tester.runAsync(() async {
     for (final element in find.byType(Image).evaluate()) {
       final image = element.widget as Image;

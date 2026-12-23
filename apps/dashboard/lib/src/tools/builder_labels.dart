@@ -50,6 +50,7 @@ String bankName(AppLocalizations l, String contentSetId) =>
       'CS-TRANSPORT-01' => l.homeSetTransport,
       'CS-RELATIONS-01' => l.homeSetRelations,
       'CS-HOME-01' => l.homeSetHome,
+      'CS-HOME-02' => l.homeSetUses,
       _ => l.dashBuilderBankOther,
     };
 

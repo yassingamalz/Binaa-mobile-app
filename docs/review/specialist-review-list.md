@@ -10,18 +10,18 @@ This list is made by a script from the content files of the app. It shows what i
 
 | What | Number |
 | --- | --- |
-| Activities | 100 |
-| … with status draft | 100 |
+| Activities | 98 |
+| … with status draft | 98 |
 | … of the gap engines, not shown to children | 3 |
-| … without a developmental level | 100 |
-| … without a value for the pass criterion | 100 |
-| … with an instruction voice missing | 15 |
-| Texts of the activities | 330 (787 wordings: Arabic to a boy, Arabic to a girl, English) |
-| Instruction voices needed | 300 |
-| … missing | 45 |
-| … filled with a computer test voice, for drafts only (D18) | 255 |
-| Picture sets | 17 (300 items, 61 different picture files) |
-| … items without a spoken name | 246 |
+| … without a developmental level | 98 |
+| … without a value for the pass criterion | 98 |
+| … with an instruction voice missing | 14 |
+| Texts of the activities | 333 (791 wordings: Arabic to a boy, Arabic to a girl, English) |
+| Instruction voices needed | 294 |
+| … missing | 42 |
+| … filled with a computer test voice, for drafts only (D18) | 252 |
+| Picture sets | 18 (303 items, 61 different picture files) |
+| … items without a spoken name | 249 |
 | Off-screen tasks | 37 |
 | Parent guidance pages | 9 |
 
@@ -29,14 +29,14 @@ The instruction, the item names and the questions (commands, questions, answers)
 
 | Skill area | Activities |
 | --- | --- |
-| Cognitive skills / <span dir="rtl">المهارات المعرفية</span> (`COG`) | 33 |
+| Cognitive skills / <span dir="rtl">المهارات المعرفية</span> (`COG`) | 23 |
 | Attention and concentration / <span dir="rtl">الانتباه والتركيز</span> (`ATT`) | 9 |
-| Visual perception / <span dir="rtl">الإدراك البصري</span> (`VIS`) | 19 |
+| Visual perception / <span dir="rtl">الإدراك البصري</span> (`VIS`) | 26 |
 | Auditory perception / <span dir="rtl">الإدراك السمعي</span> (`AUD`) | 6 |
 | Speech and language / <span dir="rtl">الكلام واللغة</span> (`LNG`) | 10 |
 | Motor skills / <span dir="rtl">المهارات الحركية</span> (`MOT`) | 6 |
 | Social and emotional skills / <span dir="rtl">المهارات الاجتماعية والانفعالية</span> (`SOC`) | 5 |
-| Academic readiness / <span dir="rtl">الاستعداد الأكاديمي</span> (`ACA`) | 6 |
+| Academic readiness / <span dir="rtl">الاستعداد الأكاديمي</span> (`ACA`) | 7 |
 | Daily living skills / <span dir="rtl">مهارات الحياة اليومية</span> (`DLS`) | 6 |
 
 Games that are built but have no activity: none.
@@ -57,7 +57,6 @@ Games that are built but have no activity: none.
 | [`ACT-BUILD_STEPS-0003`](#act-build_steps-0003) | Dress for the weather | <span dir="rtl">ملابس مناسبة للجو</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D2 | not set | missing |
 | [`ACT-BUILD_STEPS-0004`](#act-build_steps-0004) | First and then | <span dir="rtl">أولًا ثم بعد ذلك</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D1 | not set | missing |
 | [`ACT-BUILD_STEPS-0005`](#act-build_steps-0005) | Clothes for bed | <span dir="rtl">ملابس النوم</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D2 | not set | missing |
-| [`ACT-BUILD_STEPS-0201`](#act-build_steps-0201) | Parts of vehicles | <span dir="rtl">أجزاء المركبات</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D2 | not set | missing |
 | [`ACT-CAUSE_EFFECT-0001`](#act-cause_effect-0001) | What happens next? | <span dir="rtl">ماذا يحدث بعد ذلك؟</span> | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) | not set | D1 | not set | computer test voice |
 | [`ACT-COLORING-0001`](#act-coloring-0001) | Colour it the same | <span dir="rtl">لوّن مثل الصورة</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | missing |
 | [`ACT-COLORING-0002`](#act-coloring-0002) | House, car and boat | <span dir="rtl">بيت وسيارة ومركب</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | missing |
@@ -70,6 +69,7 @@ Games that are built but have no activity: none.
 | [`ACT-COUNTING-0001`](#act-counting-0001) | Let's count | <span dir="rtl">هيا نعدّ</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D1 | not set | computer test voice |
 | [`ACT-COUNTING-0002`](#act-counting-0002) | Let's count animals | <span dir="rtl">هيا نعدّ الحيوانات</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D2 | not set | computer test voice |
 | [`ACT-COUNTING-0003`](#act-counting-0003) | How many vehicles? | <span dir="rtl">كم مركبة هنا؟</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D3 | not set | computer test voice |
+| [`ACT-COUNTING-0201`](#act-counting-0201) | Count the kitchen things | <span dir="rtl">هيا نعدّ أشياء المطبخ</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D2 | not set | computer test voice |
 | [`ACT-DRAG_PUZZLE-0001`](#act-drag_puzzle-0001) | Picture puzzle | <span dir="rtl">أحجية الصورة</span> | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) | not set | D1 | not set | computer test voice |
 | [`ACT-DRAG_PUZZLE-0002`](#act-drag_puzzle-0002) | Vehicle puzzle | <span dir="rtl">أحجية المركبات</span> | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) | not set | D2 | not set | computer test voice |
 | [`ACT-EMOTION_FACE-0001`](#act-emotion_face-0001) | Feelings | <span dir="rtl">المشاعر</span> | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) | not set | D1 | not set | computer test voice |
@@ -82,12 +82,7 @@ Games that are built but have no activity: none.
 | [`ACT-MATCH_OBJECT-0001`](#act-match_object-0001) | The same picture | <span dir="rtl">الصورة المطابقة</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D1 | not set | computer test voice |
 | [`ACT-MATCH_OBJECT-0002`](#act-match_object-0002) | Same pictures | <span dir="rtl">صور متطابقة</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D2 | not set | computer test voice |
 | [`ACT-MATCH_RELATED-0001`](#act-match_related-0001) | What goes together? | <span dir="rtl">ما الذي يناسبه؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | computer test voice |
-| [`ACT-MATCH_RELATED-0201`](#act-match_related-0201) | Which vehicle has it? | <span dir="rtl">هذا الجزء لأي مركبة؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D2 | not set | computer test voice |
-| [`ACT-MATCH_RELATED-0202`](#act-match_related-0202) | Where does it come from? | <span dir="rtl">من أين يأتي؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | computer test voice |
-| [`ACT-MATCH_RELATED-0203`](#act-match_related-0203) | Used together | <span dir="rtl">أشياء نستخدمها معًا</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D2 | not set | computer test voice |
-| [`ACT-MATCH_RELATED-0204`](#act-match_related-0204) | Everything has its partner | <span dir="rtl">كل شيء وصاحبه</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D3 | not set | computer test voice |
-| [`ACT-MATCH_RELATED-0205`](#act-match_related-0205) | Bathroom things: what for? | <span dir="rtl">أشياء الحمّام: لماذا؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | computer test voice |
-| [`ACT-MATCH_RELATED-0206`](#act-match_related-0206) | Things at home: what for? | <span dir="rtl">أشياء البيت: لماذا؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D2 | not set | computer test voice |
+| [`ACT-MATCH_RELATED-0201`](#act-match_related-0201) | Everything has its partner | <span dir="rtl">كل شيء وصاحبه</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D2 | not set | computer test voice |
 | [`ACT-MATCH_SHAPE-0001`](#act-match_shape-0001) | The same shape | <span dir="rtl">الشكل المطابق</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D1 | not set | computer test voice |
 | [`ACT-MAZE-0001`](#act-maze-0001) | Help the rabbit | <span dir="rtl">ساعد الأرنب</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D1 | not set | computer test voice |
 | [`ACT-MAZE-0002`](#act-maze-0002) | A bigger maze | <span dir="rtl">متاهة أكبر</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D2 | not set | computer test voice |
@@ -95,6 +90,7 @@ Games that are built but have no activity: none.
 | [`ACT-MEMORY_ANIMAL-0002`](#act-memory_animal-0002) | Memory: six pairs | <span dir="rtl">الذاكرة: ستة أزواج</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D2 | not set | computer test voice |
 | [`ACT-MEMORY_FRUIT-0001`](#act-memory_fruit-0001) | Fruit memory | <span dir="rtl">ذاكرة الفواكه</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | computer test voice |
 | [`ACT-MEMORY_SHAPE-0001`](#act-memory_shape-0001) | Memory game | <span dir="rtl">لعبة الذاكرة</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | computer test voice |
+| [`ACT-MEMORY_THINGS-0201`](#act-memory_things-0201) | Home memory | <span dir="rtl">ذاكرة أشياء البيت</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D2 | not set | computer test voice |
 | [`ACT-MISSING_PART-0001`](#act-missing_part-0001) | The missing piece | <span dir="rtl">القطعة الناقصة</span> | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) | not set | D1 | not set | computer test voice |
 | [`ACT-MISSING_PART-0002`](#act-missing_part-0002) | Finish the picture | <span dir="rtl">أكمل الصورة</span> | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) | not set | D2 | not set | computer test voice |
 | [`ACT-MISSING_PART-0201`](#act-missing_part-0201) | Finish the vehicle | <span dir="rtl">أكمل المركبة</span> | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) | not set | D2 | not set | computer test voice |
@@ -120,12 +116,14 @@ Games that are built but have no activity: none.
 | [`ACT-SORT_CLOTHES_HOME-0001`](#act-sort_clothes_home-0001) | Clothes or home things? | <span dir="rtl">ملابس أم أشياء البيت؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
 | [`ACT-SORT_COLOR-0001`](#act-sort_color-0001) | Sort the colours | <span dir="rtl">صنّف الألوان</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
 | [`ACT-SORT_COLOR-0002`](#act-sort_color-0002) | Colour baskets | <span dir="rtl">سلال الألوان</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
-| [`ACT-SORT_ELECTRIC-0201`](#act-sort_electric-0201) | Electric or not? | <span dir="rtl">بالكهرباء أم بلا كهرباء؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
+| [`ACT-SORT_ELECTRIC-0201`](#act-sort_electric-0201) | Electric or not? | <span dir="rtl">بالكهرباء أم بلا كهرباء؟</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D2 | not set | computer test voice |
 | [`ACT-SORT_FRUIT_ANIMAL-0001`](#act-sort_fruit_animal-0001) | Fruit or animal? | <span dir="rtl">فواكه أم حيوانات؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
 | [`ACT-SORT_FRUIT_ANIMAL-0002`](#act-sort_fruit_animal-0002) | Three baskets | <span dir="rtl">ثلاث سلال</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
-| [`ACT-SORT_ROOMS-0201`](#act-sort_rooms-0201) | Which room? | <span dir="rtl">في أي غرفة؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
-| [`ACT-SORT_TRANSPORT-0201`](#act-sort_transport-0201) | Road or water? | <span dir="rtl">طريق أم ماء؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
-| [`ACT-SORT_TRANSPORT-0202`](#act-sort_transport-0202) | Where does it travel? | <span dir="rtl">أين تسير المركبات؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D3 | not set | computer test voice |
+| [`ACT-SORT_PARTS-0201`](#act-sort_parts-0201) | Which vehicle has it? | <span dir="rtl">هذا الجزء لأي مركبة؟</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D2 | not set | computer test voice |
+| [`ACT-SORT_ROOMS-0201`](#act-sort_rooms-0201) | Which room? | <span dir="rtl">في أي غرفة؟</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D2 | not set | computer test voice |
+| [`ACT-SORT_TRANSPORT-0201`](#act-sort_transport-0201) | Road or water? | <span dir="rtl">طريق أم ماء؟</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D1 | not set | computer test voice |
+| [`ACT-SORT_TRANSPORT-0202`](#act-sort_transport-0202) | Where does it travel? | <span dir="rtl">أين تسير المركبات؟</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D3 | not set | computer test voice |
+| [`ACT-SORT_USES-0201`](#act-sort_uses-0201) | What is it for? | <span dir="rtl">أشياء البيت: لماذا؟</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D2 | not set | computer test voice |
 | [`ACT-SOUND_WORD-0001`](#act-sound_word-0001) | Hear the word | <span dir="rtl">اسمع الكلمة</span> | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`) | not set | D1 | not set | computer test voice |
 | [`ACT-SOUND_WORD-0002`](#act-sound_word-0002) | Words that belong together | <span dir="rtl">كلمات متقاربة</span> | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) | not set | D2 | not set | computer test voice |
 | [`ACT-SOUND_WORD-0003`](#act-sound_word-0003) | Animal names | <span dir="rtl">أسماء الحيوانات</span> | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) | not set | D1 | not set | computer test voice |
@@ -1008,7 +1006,7 @@ Notes:
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes; own name (same name as `ACT-SORT_USES-0201`) |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1703,7 +1701,7 @@ Notes:
 
 ---
 
-### Picture set `CS-HOME-01` (version 1, 39 items, 9 activities)
+### Picture set `CS-HOME-01` (version 1, 30 items, 7 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -1734,15 +1732,6 @@ Item names are read by the screen reader; some games also show them as text.
 | drawn by the app from parts:  | <span dir="rtl">مكواة</span> | Iron | kind: household, power: electric, function: iron\_clothes | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">مكنسة</span> | Broom | kind: household, power: none, function: sweep, named: yes | yes | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">مفتاح</span> | Key | kind: household, power: none, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">باب</span> | Door |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أسنان</span> | Teeth |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شعر</span> | Hair |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">يد متسخة</span> | A dirty hand |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">يد مبللة</span> | A wet hand |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أرض متسخة</span> | A dirty floor |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">حساء</span> | Soup |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">غرفة مظلمة</span> | A dark room |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">قميص مجعد</span> | A creased T-shirt |  | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">المطبخ</span> | Kitchen | group: kitchen | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">الحمّام</span> | Bathroom | group: bathroom | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">غرفة النوم</span> | Bedroom | group: bedroom | none | ☐ | ☐ | ☐ |   |
@@ -1772,7 +1761,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Reward | type: stars, animation: gentle, sound: soft |
 | Setting: Things to find | 3 |
 | Setting: Other items on the screen | 6 |
-| Pictures | the game picks from 25 of the 39 pictures of the set: Fridge, Cooker, Cooking pot, Plate, spoon, bed, Pillow, Wardrobe, Bathtub, Washbasin, Soap, Shampoo, toothbrush, Toothpaste, Towel, Comb, Television, Sofa, chair, lamp, Washing machine, Fan, Iron, Broom, Key |
+| Pictures | the game picks from 25 of the 30 pictures of the set: Fridge, Cooker, Cooking pot, Plate, spoon, bed, Pillow, Wardrobe, Bathtub, Washbasin, Soap, Shampoo, toothbrush, Toothpaste, Towel, Comb, Television, Sofa, chair, lamp, Washing machine, Fan, Iron, Broom, Key |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Things of the home among others. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
@@ -1782,90 +1771,6 @@ Item names are read by the screen reader; some games also show them as text.
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">ابحث في البيت</span> | same | Look around the home |
 | Instruction | <span dir="rtl">ابحث في الصورة عن الأشياء التي في الشريط</span> | <span dir="rtl">ابحثي في الصورة عن الأشياء التي في الشريط</span> | Find the things from the strip in the picture |
-
-**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
-Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
-Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
-Notes:
-
----
-
-<a id="act-match_related-0205"></a>
-
-#### Bathroom things: what for? – <span dir="rtl">أشياء الحمّام: لماذا؟</span>
-
-| What | In the files |
-| --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0205`, version 1 |
-| Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
-| Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
-| Other skills | Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`) |
-| Age | not in the files (there is no age field) |
-| Developmental level | **not set** |
-| Difficulty label | D1 (what the label means is not defined yet) |
-| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
-| Questions per activity | 6 |
-| Wrong answers or other items per question | 1 |
-| Time limit | none |
-| Wrong answers before the app shows the answer by itself | 3 |
-| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
-| Automatic change of difficulty | fixed |
-| Reward | type: stars, animation: gentle, sound: soft |
-| Setting: Relation | goes with |
-| Setting: Items per question | 2 |
-| Setting: Pairs | 1. item: toothbrush (picture), related: Teeth (picture)<br>2. item: Comb (picture), related: Hair (picture)<br>3. item: Soap (picture), related: A dirty hand (picture) |
-| Pictures | only these 6: toothbrush, Teeth, Comb, Hair, Soap, A dirty hand |
-| Instruction voice | computer test voice |
-| Status in the file | draft |
-| Note in the file | What a thing of the bathroom is for, shown as a picture: no word is needed. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
-| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
-
-| Text | Arabic, to a boy | Arabic, to a girl | English |
-| --- | --- | --- | --- |
-| Name | <span dir="rtl">أشياء الحمّام: لماذا؟</span> | same | Bathroom things: what for? |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
-
-**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
-Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
-Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
-Notes:
-
----
-
-<a id="act-match_related-0206"></a>
-
-#### Things at home: what for? – <span dir="rtl">أشياء البيت: لماذا؟</span>
-
-| What | In the files |
-| --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0206`, version 1 |
-| Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
-| Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
-| Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
-| Age | not in the files (there is no age field) |
-| Developmental level | **not set** |
-| Difficulty label | D2 (what the label means is not defined yet) |
-| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
-| Questions per activity | 6 |
-| Wrong answers or other items per question | 2 |
-| Time limit | none |
-| Wrong answers before the app shows the answer by itself | 3 |
-| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
-| Automatic change of difficulty | fixed |
-| Reward | type: stars, animation: gentle, sound: soft |
-| Setting: Relation | goes with |
-| Setting: Items per question | 3 |
-| Setting: Pairs | 1. item: Broom (picture), related: A dirty floor (picture)<br>2. item: Key (picture), related: Door (picture)<br>3. item: spoon (picture), related: Soup (picture)<br>4. item: lamp (picture), related: A dark room (picture)<br>5. item: Towel (picture), related: A wet hand (picture)<br>6. item: Iron (picture), related: A creased T-shirt (picture) |
-| Pictures | only these 12: Broom, A dirty floor, Key, Door, spoon, Soup, lamp, A dark room, Towel, A wet hand, Iron, A creased T-shirt |
-| Instruction voice | computer test voice |
-| Status in the file | draft |
-| Note in the file | What a thing of the home is for, shown as a picture: no word is needed. The iron is for grown-ups. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
-| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
-
-| Text | Arabic, to a boy | Arabic, to a girl | English |
-| --- | --- | --- | --- |
-| Name | <span dir="rtl">أشياء البيت: لماذا؟</span> | same | Things at home: what for? |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -1898,7 +1803,7 @@ Notes:
 | Setting: Kind of question | function to object |
 | Setting: Answers to choose from | 3 |
 | Setting: Uses asked about | wash hands, brush teeth, dry hands, comb hair, bathe |
-| Pictures | the game picks from 5 of the 39 pictures of the set: Bathtub, Soap, toothbrush, Towel, Comb |
+| Pictures | the game picks from 5 of the 30 pictures of the set: Bathtub, Soap, toothbrush, Towel, Comb |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | A question about a thing of the bathroom. Offered to a child alone only when all its questions are recorded. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
@@ -1945,7 +1850,7 @@ Notes:
 | Setting: Kind of question | function to object |
 | Setting: Answers to choose from | 4 |
 | Setting: Uses asked about | keep cold, cook, wash clothes, iron clothes, fan air, watch, light, sweep |
-| Pictures | the game picks from 8 of the 39 pictures of the set: Fridge, Cooker, Television, lamp, Washing machine, Fan, Iron, Broom |
+| Pictures | the game picks from 8 of the 30 pictures of the set: Fridge, Cooker, Television, lamp, Washing machine, Fan, Iron, Broom |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | A question about a thing of the home. Offered to a child alone only when all its questions are recorded. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
@@ -1979,8 +1884,8 @@ Notes:
 | --- | --- |
 | ID and version | `ACT-SORT_ELECTRIC-0201`, version 1 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
-| Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
-| Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Age | not in the files (there is no age field) |
 | Developmental level | **not set** |
 | Difficulty label | D2 (what the label means is not defined yet) |
@@ -1996,7 +1901,7 @@ Notes:
 | Setting: Baskets | electric, none |
 | Setting: Basket names | electric: “With electricity”, none: “Without electricity” |
 | Setting: Example picture on each basket | electric: Uses electricity (picture), none: No electricity (picture) |
-| Pictures | named in the settings: Uses electricity, No electricity<br>the game picks from 15 of the 39 pictures of the set: Fridge, Cooking pot, spoon, Pillow, Comb, Television, chair, lamp, Washing machine, Fan, Iron, Broom, Key, Uses electricity, No electricity |
+| Pictures | named in the settings: Uses electricity, No electricity<br>the game picks from 15 of the 30 pictures of the set: Fridge, Cooking pot, spoon, Pillow, Comb, Television, chair, lamp, Washing machine, Fan, Iron, Broom, Key, Uses electricity, No electricity |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Electrical devices and things that are not. For the adult: talk about the pictures, the child does not touch plugs, sockets or devices to play this game; safety wording to be reviewed by the specialist. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
@@ -2024,8 +1929,8 @@ Notes:
 | --- | --- |
 | ID and version | `ACT-SORT_ROOMS-0201`, version 1 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
-| Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
-| Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Age | not in the files (there is no age field) |
 | Developmental level | **not set** |
 | Difficulty label | D2 (what the label means is not defined yet) |
@@ -2041,7 +1946,7 @@ Notes:
 | Setting: Baskets | kitchen, bathroom, bedroom |
 | Setting: Basket names | kitchen: “Kitchen”, bathroom: “Bathroom”, bedroom: “Bedroom” |
 | Setting: Example picture on each basket | kitchen: Kitchen (picture), bathroom: Bathroom (picture), bedroom: Bedroom (picture) |
-| Pictures | named in the settings: Kitchen, Bathroom, Bedroom<br>the game picks from 16 of the 39 pictures of the set: Fridge, Cooker, Cooking pot, Plate, bed, Pillow, Wardrobe, Bathtub, Washbasin, Soap, Shampoo, toothbrush, Toothpaste, Kitchen, Bathroom, Bedroom |
+| Pictures | named in the settings: Kitchen, Bathroom, Bedroom<br>the game picks from 16 of the 30 pictures of the set: Fridge, Cooker, Cooking pot, Plate, bed, Pillow, Wardrobe, Bathtub, Washbasin, Soap, Shampoo, toothbrush, Toothpaste, Kitchen, Bathroom, Bedroom |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Only things that belong clearly to one room. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
@@ -2085,7 +1990,7 @@ Notes:
 | Reward | type: stars, animation: gentle, sound: soft |
 | Setting: Kind of sound | spoken word |
 | Setting: Answers to choose from | 3 |
-| Pictures | the game picks from 18 of the 39 pictures of the set: Fridge, Cooker, spoon, bed, Pillow, Wardrobe, Soap, toothbrush, Towel, Comb, Television, Sofa, chair, lamp, Washing machine, Fan, Broom, Key |
+| Pictures | the game picks from 18 of the 30 pictures of the set: Fridge, Cooker, spoon, bed, Pillow, Wardrobe, Soap, toothbrush, Towel, Comb, Television, Sofa, chair, lamp, Washing machine, Fan, Broom, Key |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Names of things of the home. Offered to a child alone only when all its words are recorded. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
@@ -2129,7 +2034,7 @@ Notes:
 | Setting: Answers to choose from | 3 |
 | Setting: How the child answers | choose option |
 | Setting: Items change place | no |
-| Pictures | the game picks from 6 of the 39 pictures of the set: Bathtub, Washbasin, Soap, Shampoo, toothbrush, Toothpaste |
+| Pictures | the game picks from 6 of the 30 pictures of the set: Bathtub, Washbasin, Soap, Shampoo, toothbrush, Toothpaste |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | The things of the bathroom; one goes away. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
@@ -2139,6 +2044,117 @@ Notes:
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">ماذا اختفى من الحمّام؟</span> | same | What left the bathroom? |
 | Instruction | <span dir="rtl">انظر إلى الصور. عندما تكون جاهزًا، ابحث عن الصورة التي اختفت</span> | <span dir="rtl">انظري إلى الصور. عندما تكونين جاهزة، ابحثي عن الصورة التي اختفت</span> | Look at the pictures. When you are ready, find the one that went away |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+### Picture set `CS-HOME-02` (version 1, 14 items, 2 activities)
+
+Item names are read by the screen reader; some games also show them as text.
+
+| Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| drawn by the app from parts:  | <span dir="rtl">ثلاجة</span> | Fridge | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">قدر</span> | Cooking pot | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">طبق</span> | Plate | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/spoon.webp" width="64" alt=""> | <span dir="rtl">ملعقة</span> | spoon | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">صابون</span> | Soap | kind: household, use: washing | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">شامبو</span> | Shampoo | kind: household, use: washing | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | kind: household, use: washing | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">منشفة</span> | Towel | kind: household, use: washing | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/bed.webp" width="64" alt=""> | <span dir="rtl">سرير</span> | bed | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">وسادة</span> | Pillow | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">أريكة</span> | Sofa | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/chair.webp" width="64" alt=""> | <span dir="rtl">كرسي</span> | chair | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">حساء</span> | Soup | use: food | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">يد متسخة</span> | A dirty hand | use: washing | none | ☐ | ☐ | ☐ |   |
+
+<a id="act-counting-0201"></a>
+
+#### Count the kitchen things – <span dir="rtl">هيا نعدّ أشياء المطبخ</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COUNTING-0201`, version 1 |
+| Game (engine) | Interactive counting activities (`ENG.COUNTING`) |
+| Primary skill | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) |
+| Other skills | Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 5 |
+| Wrong answers or other items per question | 2 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: How the child answers | tap numeral |
+| Setting: Layout | scattered |
+| Setting: Smallest number | 2 |
+| Setting: Largest number | 6 |
+| Setting: Answers to choose from | 3 |
+| Pictures | the game picks from 4 of the 14 pictures of the set: Fridge, Cooking pot, Plate, spoon |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Things of the kitchen, two to six. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">هيا نعدّ أشياء المطبخ</span> | same | Count the kitchen things |
+| Instruction | <span dir="rtl">عُدّ ثم المس الرقم</span> | <span dir="rtl">عُدّي ثم المسي الرقم</span> | Count, then tap the number |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-sort_uses-0201"></a>
+
+#### What is it for? – <span dir="rtl">أشياء البيت: لماذا؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SORT_USES-0201`, version 1 |
+| Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
+| Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`)<br>Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 9 |
+| Wrong answers or other items per question | 2 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Sorted by | use |
+| Setting: Baskets | food, washing, rest |
+| Setting: Basket names | food: “For food”, washing: “For washing”, rest: “For resting” |
+| Setting: Example picture on each basket | food: Soup (picture), washing: A dirty hand (picture), rest: bed (picture) |
+| Pictures | named in the settings: Soup, A dirty hand, bed<br>the game picks from all 14 pictures of the set: Fridge, Cooking pot, Plate, spoon, Soap, Shampoo, toothbrush, Towel, bed, Pillow, Sofa, chair, Soup, A dirty hand |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | What things of the home are for, shown with pictures: no word is needed. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes; own name (same name as `ACT-OBJECT_FUNCTION-0001`) |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">أشياء البيت: لماذا؟</span> | same | What is it for? |
+| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Basket name: food | <span dir="rtl">للطعام</span> | same | For food |
+| Basket name: washing | <span dir="rtl">للنظافة</span> | same | For washing |
+| Basket name: rest | <span dir="rtl">للراحة</span> | same | For resting |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -3510,7 +3526,7 @@ Notes:
 
 ---
 
-### Picture set `CS-RELATIONS-01` (version 1, 20 items, 3 activities)
+### Picture set `CS-RELATIONS-01` (version 1, 20 items, 2 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -3537,55 +3553,13 @@ Item names are read by the screen reader; some games also show them as text.
 | drawn by the app from parts:  | <span dir="rtl">مكنسة</span> | Broom | kind: used\_together | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">جاروف</span> | Dustpan | kind: used\_together | none | ☐ | ☐ | ☐ |   |
 
-<a id="act-match_related-0202"></a>
+<a id="act-match_related-0201"></a>
 
-#### Where does it come from? – <span dir="rtl">من أين يأتي؟</span>
-
-| What | In the files |
-| --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0202`, version 1 |
-| Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
-| Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
-| Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
-| Age | not in the files (there is no age field) |
-| Developmental level | **not set** |
-| Difficulty label | D1 (what the label means is not defined yet) |
-| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
-| Questions per activity | 4 |
-| Wrong answers or other items per question | 1 |
-| Time limit | none |
-| Wrong answers before the app shows the answer by itself | 3 |
-| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
-| Automatic change of difficulty | fixed |
-| Reward | type: stars, animation: gentle, sound: soft |
-| Setting: Relation | goes with |
-| Setting: Items per question | 2 |
-| Setting: Pairs | 1. item: egg (picture), related: Hen (picture)<br>2. item: milk (picture), related: cow (picture)<br>3. item: Honey (picture), related: Bee (picture)<br>4. item: apple (picture), related: Apple tree (picture) |
-| Pictures | only these 8: egg, Hen, milk, cow, Honey, Bee, apple, Apple tree |
-| Instruction voice | computer test voice |
-| Status in the file | draft |
-| Note in the file | From the thing to where it comes from (hen and egg, cow and milk, bee and honey, tree and apple). BK-141, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
-| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
-
-| Text | Arabic, to a boy | Arabic, to a girl | English |
-| --- | --- | --- | --- |
-| Name | <span dir="rtl">من أين يأتي؟</span> | same | Where does it come from? |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
-
-**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
-Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
-Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
-Notes:
-
----
-
-<a id="act-match_related-0203"></a>
-
-#### Used together – <span dir="rtl">أشياء نستخدمها معًا</span>
+#### Everything has its partner – <span dir="rtl">كل شيء وصاحبه</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0203`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0201`, version 1 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -3593,7 +3567,7 @@ Notes:
 | Developmental level | **not set** |
 | Difficulty label | D2 (what the label means is not defined yet) |
 | Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
-| Questions per activity | 6 |
+| Questions per activity | 8 |
 | Wrong answers or other items per question | 2 |
 | Time limit | none |
 | Wrong answers before the app shows the answer by itself | 3 |
@@ -3602,16 +3576,16 @@ Notes:
 | Reward | type: stars, animation: gentle, sound: soft |
 | Setting: Relation | goes with |
 | Setting: Items per question | 3 |
-| Setting: Pairs | 1. item: Charger (picture), related: Mobile phone (picture)<br>2. item: Remote control (picture), related: Television (picture)<br>3. item: Pen (picture), related: Notebook (picture)<br>4. item: toothbrush (picture), related: Toothpaste (picture)<br>5. item: Pillow (picture), related: bed (picture)<br>6. item: Broom (picture), related: Dustpan (picture) |
-| Pictures | only these 12: Charger, Mobile phone, Remote control, Television, Pen, Notebook, toothbrush, Toothpaste, Pillow, bed, Broom, Dustpan |
+| Setting: Pairs | 1. item: egg (picture), related: Hen (picture)<br>2. item: milk (picture), related: cow (picture)<br>3. item: Honey (picture), related: Bee (picture)<br>4. item: apple (picture), related: Apple tree (picture)<br>5. item: Charger (picture), related: Mobile phone (picture)<br>6. item: Remote control (picture), related: Television (picture)<br>7. item: Pen (picture), related: Notebook (picture)<br>8. item: toothbrush (picture), related: Toothpaste (picture) |
+| Pictures | only these 16: egg, Hen, milk, cow, Honey, Bee, apple, Apple tree, Charger, Mobile phone, Remote control, Television, Pen, Notebook, toothbrush, Toothpaste |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
-| Note in the file | Two things used together (charger and mobile phone, remote control and television, pen and notebook, and three more). BK-141, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
+| Note in the file | Where things come from (hen and egg, cow and milk, bee and honey, tree and apple) and things used together (charger and mobile phone, remote control and television, pen and notebook, toothbrush and toothpaste): each is asked once. BK-141, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
 | Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">أشياء نستخدمها معًا</span> | same | Used together |
+| Name | <span dir="rtl">كل شيء وصاحبه</span> | same | Everything has its partner |
 | Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -3621,40 +3595,41 @@ Notes:
 
 ---
 
-<a id="act-match_related-0204"></a>
+<a id="act-memory_things-0201"></a>
 
-#### Everything has its partner – <span dir="rtl">كل شيء وصاحبه</span>
+#### Home memory – <span dir="rtl">ذاكرة أشياء البيت</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0204`, version 1 |
-| Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
-| Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
-| Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
+| ID and version | `ACT-MEMORY_THINGS-0201`, version 1 |
+| Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
+| Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
+| Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
 | Age | not in the files (there is no age field) |
 | Developmental level | **not set** |
-| Difficulty label | D3 (what the label means is not defined yet) |
+| Difficulty label | D2 (what the label means is not defined yet) |
 | Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
-| Questions per activity | 8 |
-| Wrong answers or other items per question | 3 |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 0 |
 | Time limit | none |
 | Wrong answers before the app shows the answer by itself | 3 |
 | Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
 | Automatic change of difficulty | fixed |
 | Reward | type: stars, animation: gentle, sound: soft |
-| Setting: Relation | goes with |
-| Setting: Items per question | 4 |
-| Setting: Pairs | 1. item: Hen (picture), related: egg (picture)<br>2. item: cow (picture), related: milk (picture)<br>3. item: Bee (picture), related: Honey (picture)<br>4. item: Apple tree (picture), related: apple (picture)<br>5. item: Mobile phone (picture), related: Charger (picture)<br>6. item: Television (picture), related: Remote control (picture)<br>7. item: Notebook (picture), related: Pen (picture)<br>8. item: Toothpaste (picture), related: toothbrush (picture) |
-| Pictures | only these 16: Hen, egg, cow, milk, Bee, Honey, Apple tree, apple, Mobile phone, Charger, Television, Remote control, Notebook, Pen, Toothpaste, toothbrush |
+| Setting: Pairs | 6 |
+| Setting: Kind of pair | identical |
+| Setting: Time before cards turn back (milliseconds) | 1200 |
+| Pictures | the game picks from 12 of the 20 pictures of the set: Charger, Mobile phone, Remote control, Television, Pen, Notebook, toothbrush, Toothpaste, bed, Pillow, Broom, Dustpan |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
-| Note in the file | Both kinds of relation together and the other way round, four answers. BK-141, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
+| Note in the file | Two cards of the same thing, with the things that are used together. BK-141, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
 | Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">كل شيء وصاحبه</span> | same | Everything has its partner |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
+| Name | <span dir="rtl">ذاكرة أشياء البيت</span> | same | Home memory |
+| Instruction | <span dir="rtl">ابحث عن الأزواج المتطابقة</span> | <span dir="rtl">ابحثي عن الأزواج المتطابقة</span> | Find the matching pairs |
+| Card back | <span dir="rtl">بطاقة مقلوبة</span> | same | Face-down card |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -4386,119 +4361,34 @@ Notes:
 
 ---
 
-### Picture set `CS-TRANSPORT-01` (version 1, 24 items, 5 activities)
+### Picture set `CS-TRANSPORT-01` (version 1, 22 items, 4 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| <img src="../../content/shared/images/vehicles/car.webp" width="64" alt=""> | <span dir="rtl">سيارة</span> | car | kind: vehicle, group: vehicle, place: road, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/car.webp" width="64" alt=""> | <span dir="rtl">سيارة</span> | car | kind: vehicle, group: vehicle, place: road, quarters: full, partOf: car | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/bus.webp" width="64" alt=""> | <span dir="rtl">حافلة</span> | bus | kind: vehicle, group: vehicle, place: road, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/bicycle.webp" width="64" alt=""> | <span dir="rtl">دراجة</span> | bicycle | kind: vehicle, group: vehicle, place: road | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">شاحنة</span> | Lorry | kind: vehicle, group: vehicle, place: road, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/train.webp" width="64" alt=""> | <span dir="rtl">قطار</span> | train | kind: vehicle, group: vehicle, place: rails, quarters: full | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">مترو</span> | Metro train | kind: vehicle, group: vehicle, place: rails, quarters: full | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/vehicles/boat.webp" width="64" alt=""> | <span dir="rtl">قارب</span> | boat | kind: vehicle, group: vehicle, place: water, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/boat.webp" width="64" alt=""> | <span dir="rtl">قارب</span> | boat | kind: vehicle, group: vehicle, place: water, quarters: full, partOf: sailboat | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">سفينة</span> | Ship | kind: vehicle, group: vehicle, place: water, quarters: full | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">غواصة</span> | Submarine | kind: vehicle, group: vehicle, place: water, quarters: full | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/vehicles/airplane.webp" width="64" alt=""> | <span dir="rtl">طائرة</span> | aeroplane | kind: vehicle, group: vehicle, place: air, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/airplane.webp" width="64" alt=""> | <span dir="rtl">طائرة</span> | aeroplane | kind: vehicle, group: vehicle, place: air, quarters: full, partOf: airplane | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">طائرة مروحية</span> | Helicopter | kind: vehicle, group: vehicle, place: air, quarters: full | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">منطاد</span> | Hot-air balloon | kind: vehicle, group: vehicle, place: air, quarters: full | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">طريق</span> | Road | place: road | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">قضبان القطار</span> | Railway | place: rails | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">بحر</span> | Sea | place: water | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">سماء</span> | Sky | place: air | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شراع</span> | Sail | part: yes | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">جناح الطائرة</span> | Aeroplane wing | part: yes | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مروحة الطائرة</span> | Helicopter blades | part: yes | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مقود الدراجة</span> | Handlebar | part: yes | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">عجلة القيادة</span> | Steering wheel | part: yes | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts: النوافذ / Windows: blue; الباب / Door: magenta; المصباح / Light: yellow; العجلة الخلفية / Back wheel: ink; العجلة الأمامية / Front wheel: ink | <span dir="rtl">سيارة كاملة</span> | A whole car | use: parts | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts: الصاري / Mast: orange; شراع / Sail: magenta; العلم / Flag: yellow; جسم المركب / Hull: purple | <span dir="rtl">مركب كامل</span> | A whole sailing boat | use: parts | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts: الذيل / Tail: magenta; النوافذ / Windows: blue; النافذة الأمامية / Front window: ink; جناح الطائرة / Aeroplane wing: purple | <span dir="rtl">طائرة كاملة</span> | A whole aeroplane | use: parts | none | ☐ | ☐ | ☐ |   |
-
-<a id="act-build_steps-0201"></a>
-
-#### Parts of vehicles – <span dir="rtl">أجزاء المركبات</span>
-
-| What | In the files |
-| --- | --- |
-| ID and version | `ACT-BUILD_STEPS-0201`, version 1 |
-| Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
-| Primary skill | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
-| Other skills | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
-| Age | not in the files (there is no age field) |
-| Developmental level | **not set** |
-| Difficulty label | D2 (what the label means is not defined yet) |
-| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
-| Questions per activity | 3 |
-| Wrong answers or other items per question | not in the file |
-| Time limit | none |
-| Wrong answers before the app shows the answer by itself | 3 |
-| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
-| Automatic change of difficulty | fixed |
-| Reward | type: stars, animation: gentle, sound: soft |
-| Setting: Things to build | 1. item: A whole car (picture), extras: Aeroplane wing (picture), anyOrder: yes<br>2. item: A whole sailing boat (picture), extras: Handlebar (picture), Helicopter blades (picture), anyOrder: yes<br>3. item: A whole aeroplane (picture), extras: Sail (picture), Steering wheel (picture), anyOrder: yes |
-| Setting: Shows the place of the next part | no |
-| Pictures | only these 8: A whole car, Aeroplane wing, A whole sailing boat, Handlebar, Helicopter blades, A whole aeroplane, Sail, Steering wheel |
-| Instruction voice | **file missing** |
-| Status in the file | draft |
-| Note in the file | The parts of a vehicle in any order; one or two parts are of other vehicles. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
-
-| Text | Arabic, to a boy | Arabic, to a girl | English |
-| --- | --- | --- | --- |
-| Name | <span dir="rtl">أجزاء المركبات</span> | same | Parts of vehicles |
-| Instruction | <span dir="rtl">ركّب أجزاء المركبة مثل الصورة</span> | <span dir="rtl">ركّبي أجزاء المركبة مثل الصورة</span> | Put the parts on, like the picture |
-
-**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
-Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
-Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
-Notes:
-
----
-
-<a id="act-match_related-0201"></a>
-
-#### Which vehicle has it? – <span dir="rtl">هذا الجزء لأي مركبة؟</span>
-
-| What | In the files |
-| --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0201`, version 1 |
-| Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
-| Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
-| Other skills | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) |
-| Age | not in the files (there is no age field) |
-| Developmental level | **not set** |
-| Difficulty label | D2 (what the label means is not defined yet) |
-| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
-| Questions per activity | 5 |
-| Wrong answers or other items per question | 2 |
-| Time limit | none |
-| Wrong answers before the app shows the answer by itself | 3 |
-| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
-| Automatic change of difficulty | fixed |
-| Reward | type: stars, animation: gentle, sound: soft |
-| Setting: Relation | goes with |
-| Setting: Items per question | 3 |
-| Setting: Pairs | 1. item: Sail (picture), related: boat (picture)<br>2. item: Aeroplane wing (picture), related: aeroplane (picture)<br>3. item: Helicopter blades (picture), related: Helicopter (picture)<br>4. item: Handlebar (picture), related: bicycle (picture)<br>5. item: Steering wheel (picture), related: car (picture) |
-| Pictures | only these 10: Sail, boat, Aeroplane wing, aeroplane, Helicopter blades, Helicopter, Handlebar, bicycle, Steering wheel, car |
-| Instruction voice | computer test voice |
-| Status in the file | draft |
-| Note in the file | One part of a vehicle, the answer is the whole vehicle. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
-| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
-
-| Text | Arabic, to a boy | Arabic, to a girl | English |
-| --- | --- | --- | --- |
-| Name | <span dir="rtl">هذا الجزء لأي مركبة؟</span> | same | Which vehicle has it? |
-| Instruction | <span dir="rtl">اختر ما يناسب هذه الصورة</span> | <span dir="rtl">اختاري ما يناسب هذه الصورة</span> | Match it with what goes with it |
-
-**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
-Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
-Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
-Notes:
-
----
+| drawn by the app from parts:  | <span dir="rtl">عجلة القيادة</span> | Steering wheel | partOf: car | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">باب السيارة</span> | Car door | partOf: car | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">جناح الطائرة</span> | Aeroplane wing | partOf: airplane | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">ذيل الطائرة</span> | Aeroplane tail | partOf: airplane | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">شراع</span> | Sail | partOf: sailboat | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">مرساة</span> | Anchor | partOf: sailboat | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-missing_part-0201"></a>
 
@@ -4523,7 +4413,7 @@ Notes:
 | Reward | type: stars, animation: gentle, sound: soft |
 | Setting: How the child answers | tap |
 | Setting: Answers to choose from | 3 |
-| Pictures | the game picks from 11 of the 24 pictures of the set: car, bus, Lorry, train, Metro train, boat, Ship, Submarine, aeroplane, Helicopter, Hot-air balloon |
+| Pictures | the game picks from 11 of the 22 pictures of the set: car, bus, Lorry, train, Metro train, boat, Ship, Submarine, aeroplane, Helicopter, Hot-air balloon |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | A quarter of a vehicle is missing; the other pieces are of other vehicles. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
@@ -4541,6 +4431,52 @@ Notes:
 
 ---
 
+<a id="act-sort_parts-0201"></a>
+
+#### Which vehicle has it? – <span dir="rtl">هذا الجزء لأي مركبة؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SORT_PARTS-0201`, version 1 |
+| Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
+| Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 2 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Sorted by | part of |
+| Setting: Baskets | car, airplane, sailboat |
+| Setting: Basket names | car: “The car”, airplane: “The aeroplane”, sailboat: “The sailing boat” |
+| Setting: Example picture on each basket | car: car (picture), airplane: aeroplane (picture), sailboat: boat (picture) |
+| Pictures | named in the settings: car, aeroplane, boat<br>the game picks from 9 of the 22 pictures of the set: car, boat, aeroplane, Steering wheel, Car door, Aeroplane wing, Aeroplane tail, Sail, Anchor |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | One part of a vehicle goes to its vehicle: two parts of each. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">هذا الجزء لأي مركبة؟</span> | same | Which vehicle has it? |
+| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Basket name: car | <span dir="rtl">السيارة</span> | same | The car |
+| Basket name: airplane | <span dir="rtl">الطائرة</span> | same | The aeroplane |
+| Basket name: sailboat | <span dir="rtl">المركب</span> | same | The sailing boat |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
 <a id="act-sort_transport-0201"></a>
 
 #### Road or water? – <span dir="rtl">طريق أم ماء؟</span>
@@ -4549,8 +4485,8 @@ Notes:
 | --- | --- |
 | ID and version | `ACT-SORT_TRANSPORT-0201`, version 1 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
-| Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
-| Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Age | not in the files (there is no age field) |
 | Developmental level | **not set** |
 | Difficulty label | D1 (what the label means is not defined yet) |
@@ -4566,7 +4502,7 @@ Notes:
 | Setting: Baskets | road, water |
 | Setting: Basket names | road: “On the road”, water: “In the water” |
 | Setting: Example picture on each basket | road: Road (picture), water: Sea (picture) |
-| Pictures | named in the settings: Road, Sea<br>the game picks from 9 of the 24 pictures of the set: car, bus, bicycle, Lorry, boat, Ship, Submarine, Road, Sea |
+| Pictures | named in the settings: Road, Sea<br>the game picks from 9 of the 22 pictures of the set: car, bus, bicycle, Lorry, boat, Ship, Submarine, Road, Sea |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Where each vehicle moves: two places far apart. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
@@ -4594,8 +4530,8 @@ Notes:
 | --- | --- |
 | ID and version | `ACT-SORT_TRANSPORT-0202`, version 1 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
-| Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
-| Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Age | not in the files (there is no age field) |
 | Developmental level | **not set** |
 | Difficulty label | D3 (what the label means is not defined yet) |
@@ -4611,7 +4547,7 @@ Notes:
 | Setting: Baskets | road, rails, water, air |
 | Setting: Basket names | road: “On the road”, rails: “On rails”, water: “In the water”, air: “In the sky” |
 | Setting: Example picture on each basket | road: Road (picture), rails: Railway (picture), water: Sea (picture), air: Sky (picture) |
-| Pictures | named in the settings: Road, Railway, Sea, Sky<br>the game picks from 16 of the 24 pictures of the set: car, bus, bicycle, Lorry, train, Metro train, boat, Ship, Submarine, aeroplane, Helicopter, Hot-air balloon, Road, Railway, Sea, Sky |
+| Pictures | named in the settings: Road, Railway, Sea, Sky<br>the game picks from 16 of the 22 pictures of the set: car, bus, bicycle, Lorry, train, Metro train, boat, Ship, Submarine, aeroplane, Helicopter, Hot-air balloon, Road, Railway, Sea, Sky |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Where each vehicle moves: road, rails, water and air together. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
