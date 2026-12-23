@@ -151,7 +151,7 @@ Controllato: ogni istruzione apre il file giusto secondo i dati, nessun file man
 
 ## 8. Proposta di lavori, a gruppi
 
-Non scritti nel backlog: aspettano l'OK dell'utente.
+OK dell'utente ricevuto il 2026-12-23 per tutti i gruppi (capitolo 9). Le voci non sono ancora nel backlog: questa PR contiene solo documento e schermate.
 
 | Gruppo | Contenuto | Difetti | Perché insieme |
 |---|---|---|---|
@@ -164,7 +164,18 @@ Non scritti nel backlog: aspettano l'OK dell'utente.
 
 Ordine consigliato: A, B, C, D, E, F.
 
-**Domande per l'utente** (nessuna decisione è stata cambiata)
+**Domande per l'utente** (risposte nel capitolo 9)
 - D66 – Ora che la scelta esiste, la home deve mostrare la bambina e un saluto al femminile? E la scelta va saltata quando il bambino è già noto? (C74, C75)
 - Consigli ai genitori: dialetto egiziano o arabo standard? (C98)
 - Il limite al testo ingrandito negli schermi del bambino è voluto? (C101)
+
+## 9. Risposte dell'utente (2026-12-23, domande interattive, parola per parola)
+
+| Domanda | Risposta |
+|---|---|
+| Quali gruppi correggere per primi? | "A – Inizio gioco (Recommended)", "B – Risposte giuste (Recommended)", "C – Promesse al genitore", "D, E, F – Il resto" |
+| Home quando si sceglie "bambina" (D66; C74, C75) | "Tutto al femminile (Recommended)": figura della bambina e «يا بطلة»; la domanda si salta se il bambino è già scelto dal genitore |
+| Consigli ai genitori: dialetto o arabo standard (C98) | "Arabo standard semplice (Recommended)": uguale al resto dell'app |
+
+Ancora senza risposta: il limite al testo ingrandito negli schermi del bambino (C101).
+Da riportare in `BACKLOG.md`, `DECISIONS.md` e `USER_INPUT.md` in un lavoro separato.
