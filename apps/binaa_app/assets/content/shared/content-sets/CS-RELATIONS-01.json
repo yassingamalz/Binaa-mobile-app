@@ -14,24 +14,26 @@
       }
     },
     {
-      "itemId": "source_hen",
+      "itemId": "bird_hen",
       "visual": {
         "kind": "drawing",
         "width": 100,
         "height": 100,
         "parts": [
-          {"partId":"comb","fixed":true,"color":"magenta","shapes":[{"kind":"ellipse","cx":23,"cy":12,"rx":5,"ry":5},{"kind":"ellipse","cx":31,"cy":9,"rx":5.5,"ry":5.5},{"kind":"ellipse","cx":38,"cy":14,"rx":4.5,"ry":4.5}]},
-          {"partId":"legs","fixed":true,"color":"orange","shapes":[{"kind":"rect","x":44,"y":72,"w":4,"h":20},{"kind":"rect","x":58,"y":72,"w":4,"h":20},{"kind":"rect","x":36,"y":90,"w":14,"h":4,"r":2},{"kind":"rect","x":50,"y":90,"w":14,"h":4,"r":2}]},
-          {"partId":"beak","fixed":true,"color":"orange","shapes":[{"kind":"path","d":"M 18 22 L 4 28 L 18 34 Z"}]},
-          {"partId":"wattle","fixed":true,"color":"magenta","shapes":[{"kind":"ellipse","cx":18,"cy":38,"rx":4,"ry":6}]},
-          {"partId":"tail","fixed":true,"color":"orange","tint":-0.3,"shapes":[{"kind":"path","d":"M 70 46 Q 74 18 90 12 Q 88 20 96 22 Q 90 28 97 34 Q 90 38 94 46 Q 84 62 72 60 Z"}]},
-          {"partId":"body","fixed":true,"color":"orange","tint":0.35,"shapes":[{"kind":"path","d":"M 16 26 Q 18 12 30 12 Q 44 14 44 32 Q 48 42 62 42 Q 76 42 84 46 Q 86 76 54 78 Q 22 76 18 46 Z"}]},
-          {"partId":"wing","fixed":true,"color":"orange","tint":-0.05,"shapes":[{"kind":"path","d":"M 42 52 Q 58 44 74 50 Q 78 56 72 58 Q 74 64 66 65 Q 66 70 56 69 Q 42 66 42 52 Z"}]},
-          {"partId":"eye","fixed":true,"color":"ink","shapes":[{"kind":"ellipse","cx":28,"cy":24,"rx":3,"ry":3}]},
-          {"partId":"eye_shine","fixed":true,"color":"white","shapes":[{"kind":"ellipse","cx":27,"cy":23,"rx":1,"ry":1}]}
+          {"partId":"feet","fixed":true,"color":"orange","shapes":[{"kind":"path","d":"M 42.4 80 L 45.6 80 L 45.6 94 L 50 97 L 35 97 L 42.4 93 Z"},{"kind":"path","d":"M 56.4 80 L 59.6 80 L 59.6 94 L 64 97 L 49 97 L 56.4 93 Z"}]},
+          {"partId":"tail","fixed":true,"color":"orange","tint":-0.45,"shapes":[{"kind":"path","d":"M 70 50 Q 72 24 88 18 Q 84 28 95 26 Q 90 36 99 40 Q 92 46 95 54 Q 86 66 70 66 Z"}]},
+          {"partId":"comb","fixed":true,"color":"magenta","tint":-0.12,"shapes":[{"kind":"path","d":"M 24 14 Q 22 4 28 6 Q 30 -2 35 4 Q 42 0 41 8 Q 47 8 43 17 Z"}]},
+          {"partId":"body","fixed":true,"color":"orange","tint":0.45,"shapes":[{"kind":"path","d":"M 23 24 Q 32 10 46 20 Q 50 34 60 40 Q 74 42 86 40 Q 90 84 52 84 Q 22 84 20 56 Q 20 40 23 24 Z"}]},
+          {"partId":"wing","fixed":true,"color":"orange","shapes":[{"kind":"path","d":"M 42 52 Q 62 44 78 54 Q 76 74 58 74 Q 44 70 42 52 Z"}]},
+          {"partId":"feathers","fixed":true,"color":"orange","tint":-0.45,"shapes":[{"kind":"path","d":"M 49 60 Q 53 66 58 60 Q 53 63.4 49 60 Z"},{"kind":"path","d":"M 58 60 Q 62 66 67 60 Q 62 63.4 58 60 Z"},{"kind":"path","d":"M 67 60 Q 71 66 76 60 Q 71 63.4 67 60 Z"}]},
+          {"partId":"wattle","fixed":true,"color":"magenta","tint":-0.12,"shapes":[{"kind":"path","d":"M 24 34 Q 19 42 24 45 Q 30 44 28 35 Z"}]},
+          {"partId":"beak","fixed":true,"color":"yellow","shapes":[{"kind":"path","d":"M 23 25 L 9 31 Q 14 36 24 34 Z"}]},
+          {"partId":"eye","fixed":true,"color":"ink","shapes":[{"kind":"ellipse","cx":31,"cy":24,"rx":2.89,"ry":3.4}]},
+          {"partId":"shine","fixed":true,"color":"white","shapes":[{"kind":"ellipse","cx":30.05,"cy":22.71,"rx":1.29,"ry":1.29}]},
+          {"partId":"cheeks","fixed":true,"color":"magenta","tint":0.6,"shapes":[{"kind":"ellipse","cx":35,"cy":32,"rx":3,"ry":2.25}]}
         ]
       },
-      "label": "source_hen",
+      "label": "bird_hen",
       "tags": {
         "kind": "source"
       }

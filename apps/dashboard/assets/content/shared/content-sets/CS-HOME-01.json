@@ -24,7 +24,8 @@
         "group": "kitchen",
         "power": "electric",
         "function": "keep_cold",
-        "named": "yes"
+        "named": "yes",
+        "room": "kitchen"
       },
       "audio": {
         "ar": "ar/audio/words/home_fridge.mp3",
@@ -56,7 +57,8 @@
         "kind": "household",
         "group": "kitchen",
         "function": "cook",
-        "named": "yes"
+        "named": "yes",
+        "room": "kitchen"
       },
       "audio": {
         "ar": "ar/audio/words/home_cooker.mp3",
@@ -82,7 +84,8 @@
       "tags": {
         "kind": "household",
         "group": "kitchen",
-        "power": "none"
+        "power": "none",
+        "room": "kitchen"
       }
     },
     {
@@ -102,7 +105,8 @@
       "label": "home_plate",
       "tags": {
         "kind": "household",
-        "group": "kitchen"
+        "group": "kitchen",
+        "room": "kitchen"
       }
     },
     {
@@ -132,7 +136,8 @@
       "tags": {
         "kind": "household",
         "group": "bedroom",
-        "named": "yes"
+        "named": "yes",
+        "room": "bedroom"
       },
       "audio": {
         "ar": "ar/audio/words/household_bed.mp3",
@@ -156,7 +161,8 @@
         "kind": "household",
         "group": "bedroom",
         "power": "none",
-        "named": "yes"
+        "named": "yes",
+        "room": "bedroom"
       },
       "audio": {
         "ar": "ar/audio/words/thing_pillow.mp3",
@@ -183,7 +189,8 @@
       "tags": {
         "kind": "household",
         "group": "bedroom",
-        "named": "yes"
+        "named": "yes",
+        "room": "bedroom"
       },
       "audio": {
         "ar": "ar/audio/words/home_wardrobe.mp3",
@@ -212,7 +219,8 @@
       "tags": {
         "kind": "household",
         "group": "bathroom",
-        "function": "bathe"
+        "function": "bathe",
+        "room": "bathroom"
       }
     },
     {
@@ -282,7 +290,8 @@
       "label": "home_shampoo",
       "tags": {
         "kind": "household",
-        "group": "bathroom"
+        "group": "bathroom",
+        "room": "bathroom"
       }
     },
     {
@@ -296,7 +305,8 @@
         "kind": "household",
         "group": "bathroom",
         "function": "brush_teeth",
-        "named": "yes"
+        "named": "yes",
+        "room": "bathroom"
       },
       "audio": {
         "ar": "ar/audio/words/household_toothbrush.mp3",
@@ -322,7 +332,8 @@
       "label": "thing_toothpaste",
       "tags": {
         "kind": "household",
-        "group": "bathroom"
+        "group": "bathroom",
+        "room": "bathroom"
       }
     },
     {
@@ -621,7 +632,7 @@
       },
       "label": "room_kitchen",
       "tags": {
-        "group": "kitchen"
+        "room": "kitchen"
       }
     },
     {
@@ -647,7 +658,7 @@
       },
       "label": "room_bathroom",
       "tags": {
-        "group": "bathroom"
+        "room": "bathroom"
       }
     },
     {
@@ -674,7 +685,7 @@
       },
       "label": "room_bedroom",
       "tags": {
-        "group": "bedroom"
+        "room": "bedroom"
       }
     },
     {

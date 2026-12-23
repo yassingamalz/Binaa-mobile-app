@@ -20,5 +20,18 @@
   "part_wing": "Aeroplane wing",
   "part_plane_tail": "Aeroplane tail",
   "part_sail": "Sail",
-  "part_anchor": "Anchor"
+  "part_anchor": "Anchor",
+  "build_car": "A whole car",
+  "build_sailboat": "A whole sailing boat",
+  "build_airplane": "A whole aeroplane",
+  "part_windows": "Windows",
+  "part_door": "Door",
+  "part_light": "Light",
+  "part_wheel_back": "Back wheel",
+  "part_wheel_front": "Front wheel",
+  "part_mast": "Mast",
+  "part_flag": "Flag",
+  "part_hull": "Hull",
+  "part_tail": "Tail",
+  "part_front_window": "Front window"
 }

@@ -5984,6 +5984,22 @@
   "@homeSetUses": {
     "description": "Name of the picture bank CS-HOME-02 (a thing and what it is for) in the activity builder (BK-142)."
   },
+  "natureBankAnimals": "الحيوانات وطعامها",
+  "@natureBankAnimals": {
+    "description": "Dashboard, activity builder: name of the picture bank with animals, their food and parts of their body."
+  },
+  "natureBankHomes": "الحيوانات وبيوتها",
+  "@natureBankHomes": {
+    "description": "Dashboard, activity builder: name of the picture bank with animals and the places where they live."
+  },
+  "natureBankBirds": "الطيور وطعامها",
+  "@natureBankBirds": {
+    "description": "Dashboard, activity builder: name of the picture bank with birds, their food and their beaks."
+  },
+  "natureBankParts": "أجزاء جسم الحيوان والطائر",
+  "@natureBankParts": {
+    "description": "Dashboard, activity builder: name of the picture bank with animals and birds to put together and their parts."
+  },
   "dashBuilderBankOther": "مجموعة صور أخرى",
   "@dashBuilderBankOther": {
     "description": "Picture bank without a known name"

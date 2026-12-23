@@ -30,9 +30,14 @@ import 'helpers/pump_player.dart';
 import 'helpers/test_fonts.dart';
 
 const bk140Games = [
+  'ACT-BUILD_STEPS-0201',
   'ACT-COUNTING-0201',
   'ACT-HIDDEN_OBJECTS-0201',
-  'ACT-MATCH_RELATED-0201',
+  'ACT-MATCH_RELATED-0202',
+  'ACT-MATCH_RELATED-0203',
+  'ACT-MATCH_RELATED-0204',
+  'ACT-MATCH_RELATED-0205',
+  'ACT-MATCH_RELATED-0206',
   'ACT-MEMORY_THINGS-0201',
   'ACT-MISSING_PART-0201',
   'ACT-OBJECT_FUNCTION-0201',
@@ -112,36 +117,63 @@ void main() {
     }
   });
 
-  test('the relations the user named are all in one game', () async {
-    Future<Set<(String, String)>> pairs(String id) async => {
-      for (final t in _trials(await _load(id)).cast<MatchRelatedTrial>())
-        (
-          t.targetItemId,
-          t.options.firstWhere((o) => o.optionId == t.matchOptionId).itemId,
-        ),
-    };
+  test('the relations the user named: three games, both ways', () async {
+    Future<Set<(String, String)>> pairs(String id) async {
+      final a = await _load(id);
+      // Every pair of the game is asked each time it is played.
+      final once = a.preset.planTrials(a.config, a.content, Random(1));
+      final asked = {
+        for (final t in once.cast<MatchRelatedTrial>()) t.targetItemId,
+      };
+      expect(asked, hasLength(a.config.questionCount), reason: id);
+      return {
+        for (final t in _trials(a).cast<MatchRelatedTrial>())
+          (
+            t.targetItemId,
+            t.options.firstWhere((o) => o.optionId == t.matchOptionId).itemId,
+          ),
+      };
+    }
+
     const sources = {
-      ('food_egg', 'source_hen'),
+      ('food_egg', 'bird_hen'),
       ('food_milk', 'animal_cow'),
       ('food_honey', 'source_bee'),
+      ('fruit_apple', 'source_tree'),
     };
     const together = {
       ('thing_charger', 'thing_mobile'),
       ('thing_remote', 'thing_tv'),
       ('thing_pen', 'thing_notebook'),
-    };
-    expect(await pairs('ACT-MATCH_RELATED-0201'), {
-      ...sources,
-      ...together,
-      ('fruit_apple', 'source_tree'),
       ('household_toothbrush', 'thing_toothpaste'),
+    };
+    expect(await pairs('ACT-MATCH_RELATED-0202'), sources);
+    expect(await pairs('ACT-MATCH_RELATED-0203'), {
+      ...together,
+      ('thing_pillow', 'household_bed'),
+      ('thing_broom', 'thing_dustpan'),
     });
-    // Each relation is asked every time the game is played.
-    final a = await _load('ACT-MATCH_RELATED-0201');
-    final once = a.preset.planTrials(a.config, a.content, Random(1));
-    expect({
-      for (final t in once.cast<MatchRelatedTrial>()) t.targetItemId,
-    }, hasLength(8));
+    expect(await pairs('ACT-MATCH_RELATED-0204'), {
+      for (final (a, b) in {...sources, ...together}) (b, a),
+    });
+  });
+
+  test('one hen in all picture sets', () {
+    String hen(String set) {
+      final json = jsonDecode(
+        File('${contentAssetRoot}shared/content-sets/$set.json')
+            .readAsStringSync(),
+      ) as Map<String, Object?>;
+      return jsonEncode(
+        (json['items']! as List<Object?>)
+            .cast<Map<String, Object?>>()
+            .firstWhere((i) => i['itemId'] == 'bird_hen')['visual'],
+      );
+    }
+
+    for (final set in ['CS-NATURE_HOMES-01', 'CS-RELATIONS-01']) {
+      expect(hen(set), hen('CS-NATURE_BIRDS-01'), reason: set);
+    }
   });
 
   test('every place, part, room and use; electric or not', () async {
@@ -162,6 +194,8 @@ void main() {
     // Things found in several rooms are not asked.
     for (final things in rooms.values) {
       expect(things, isNot(contains('home_towel')));
+      expect(things, isNot(contains('home_soap')));
+      expect(things, isNot(contains('home_washbasin')));
       expect(things, isNot(contains('household_lamp')));
       expect(things, isNot(contains('household_chair')));
       expect(things, isNot(contains('thing_tv')));
@@ -234,7 +268,7 @@ void main() {
     }
   }
 
-  for (final id in ['ACT-MATCH_RELATED-0201', 'ACT-SORT_ROOMS-0201']) {
+  for (final id in ['ACT-MATCH_RELATED-0204', 'ACT-SORT_ROOMS-0201']) {
     testWidgets('$id calm mode', (tester) async {
       setDevice(
         tester,
@@ -257,11 +291,39 @@ void main() {
     });
   }
 
-  test('main skills outside the thinking world, but one', () async {
-    final worlds = {
-      for (final id in bk140Games) id: (await _load(id)).config.domain.value,
-    };
-    expect(worlds.values.where((w) => w == 'COG'), hasLength(1));
+  testWidgets('a vehicle is built from its parts, in any order', (
+    tester,
+  ) async {
+    setDevice(
+      tester,
+      testDevices.firstWhere((d) => d.id == 'phone_small'),
+      Orientation.landscape,
+    );
+    await pumpPlayer(
+      tester,
+      const Locale('ar'),
+      activityId: 'ACT-BUILD_STEPS-0201',
+    );
+    Future<void> take(String part) async {
+      await tester.tap(find.byKey(Key('buildPart_$part')));
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await take('wheel_front');
+    await take('wheel_back');
+    await take('door');
+    await take('windows');
+    expect(find.byKey(const Key('buildPlaced_wheel_front')), findsOneWidget);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile(
+        'goldens/BK-140_build_steps_0201_play_ar_phone_small_landscape.png',
+      ),
+    );
+    await take('light');
+    expect(find.text('أحسنت!'), findsOneWidget);
   });
 
   test('content sets under 50 KB (larger ones load in another isolate)', () {

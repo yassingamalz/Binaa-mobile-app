@@ -7,11 +7,11 @@
     "ar",
     "en"
   ],
-  "domain": "VIS",
+  "domain": "COG",
   "targetSkills": {
-    "primary": "VIS.MAS",
+    "primary": "COG.CLS",
     "secondary": [
-      "COG.CLS"
+      "VIS.MAS"
     ]
   },
   "developmentalLevel": null,
@@ -60,7 +60,7 @@
     "lockedBy": null
   },
   "engineParams": {
-    "sortBy": "group",
+    "sortBy": "room",
     "bins": [
       "kitchen",
       "bathroom",

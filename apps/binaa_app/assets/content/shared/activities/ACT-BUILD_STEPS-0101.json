@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-BUILD_STEPS-0101",
+  "version": 1,
+  "engineId": "ENG.BUILD_STEPS",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.PLN",
+    "secondary": [
+      "COG.REL",
+      "LNG.VOC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_build_body.mp3",
+      "audioGirl": "ar/audio/instr/instr_build_body_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_build_body.mp3"
+    }
+  },
+  "questionCount": 2,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "builds": [
+      {
+        "item": "build_cat",
+        "extras": [
+          "part_wing"
+        ],
+        "anyOrder": true
+      },
+      {
+        "item": "build_elephant",
+        "extras": [
+          "part_wing"
+        ],
+        "anyOrder": true
+      }
+    ],
+    "showPlace": true
+  },
+  "contentRef": {
+    "contentSetId": "CS-NATURE_PARTS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Any order; the wing does not belong. The drawings are temporary, until the pictures are made. BK-139, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. The instruction voice is not recorded yet."
+  }
+}

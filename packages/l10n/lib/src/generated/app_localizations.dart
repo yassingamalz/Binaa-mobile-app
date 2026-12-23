@@ -7829,6 +7829,30 @@ abstract class AppLocalizations {
   /// **'فائدة أشياء البيت'**
   String get homeSetUses;
 
+  /// Dashboard, activity builder: name of the picture bank with animals, their food and parts of their body.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحيوانات وطعامها'**
+  String get natureBankAnimals;
+
+  /// Dashboard, activity builder: name of the picture bank with animals and the places where they live.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحيوانات وبيوتها'**
+  String get natureBankHomes;
+
+  /// Dashboard, activity builder: name of the picture bank with birds, their food and their beaks.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطيور وطعامها'**
+  String get natureBankBirds;
+
+  /// Dashboard, activity builder: name of the picture bank with animals and birds to put together and their parts.
+  ///
+  /// In ar, this message translates to:
+  /// **'أجزاء جسم الحيوان والطائر'**
+  String get natureBankParts;
+
   /// Picture bank without a known name
   ///
   /// In ar, this message translates to:

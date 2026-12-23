@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-MATCH_RELATED-0206",
+  "version": 1,
+  "engineId": "ENG.MATCH_RELATED",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.REL",
+    "secondary": [
+      "LNG.VOC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_match_related.mp3",
+      "audioGirl": "ar/audio/instr/instr_match_related_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_match_related.mp3"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 2,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "relation": "goes_with",
+    "itemsPerTrial": 3,
+    "pairs": [
+      {
+        "item": "thing_broom",
+        "related": "for_dirty_floor"
+      },
+      {
+        "item": "home_key",
+        "related": "home_door"
+      },
+      {
+        "item": "household_spoon",
+        "related": "for_soup"
+      },
+      {
+        "item": "household_lamp",
+        "related": "for_dark_room"
+      },
+      {
+        "item": "home_towel",
+        "related": "for_wet_hands"
+      },
+      {
+        "item": "home_iron",
+        "related": "for_wrinkled_shirt"
+      }
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-HOME-02",
+    "selection": "random",
+    "itemTags": {
+      "why": "home"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "What a thing of the home is for, shown as a picture: no word is needed. The iron is for grown-ups. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
+  }
+}

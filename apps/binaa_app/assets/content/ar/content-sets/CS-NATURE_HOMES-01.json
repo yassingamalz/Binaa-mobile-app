@@ -1,0 +1,22 @@
+{
+  "animal_dog": "كلب",
+  "animal_cow": "بقرة",
+  "animal_sheep": "خروف",
+  "animal_tiger": "نمر",
+  "animal_wolf": "ذئب",
+  "animal_polar_bear": "دب قطبي",
+  "animal_shark": "سمكة قرش",
+  "animal_fish": "سمكة",
+  "animal_elephant": "فيل",
+  "bird_pigeon": "حمامة",
+  "bird_hen": "دجاجة",
+  "bird_falcon": "صقر",
+  "home_kennel": "بيت الكلب",
+  "home_nest": "عش",
+  "home_barn": "مزرعة",
+  "home_fishbowl": "حوض سمك",
+  "home_jungle": "غابة",
+  "home_sea": "بحر",
+  "home_ice": "أرض الجليد",
+  "home_mountain": "جبل"
+}
