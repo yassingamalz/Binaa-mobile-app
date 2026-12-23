@@ -1848,7 +1848,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] C83, C95: games of one world have different pictures and names
   - [ ] C84, C85: pieces and small pictures large enough at 360 × 800
   - [ ] C91, C92, C100: labels, garden button and list edges
-  - [ ] C101: limit of the enlarged text on child screens – waits for the user's answer
+  - [x] C101: limit 1.15 of the enlarged text on child screens kept (D85, decided 2026-12-23)
 - Depends on: –
 
 ### BK-150 – Specialist and dashboard (group F)
