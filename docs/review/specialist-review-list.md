@@ -20,7 +20,7 @@ This list is made by a script from the content files of the app. It shows what i
 | Instruction voices needed | 363 |
 | … missing | 0 |
 | … filled with a computer test voice, for drafts only (D18) | 363 |
-| Picture sets | 22 (411 items, 61 different picture files) |
+| Picture sets | 22 (411 items, 160 different picture files) |
 | … items without a spoken name | 347 |
 | Off-screen tasks | 37 |
 | Parent guidance pages | 9 |
@@ -1724,42 +1724,42 @@ Notes:
 
 ---
 
-### Picture set `CS-HOME-01` (version 1, 30 items, 7 activities)
+### Picture set `CS-HOME-01` (version 3, 30 items, 7 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| drawn by the app from parts:  | <span dir="rtl">ثلاجة</span> | Fridge | kind: household, group: kitchen, power: electric, function: keep\_cold, named: yes, room: kitchen | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">موقد</span> | Cooker | kind: household, group: kitchen, function: cook, named: yes, room: kitchen | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">قدر</span> | Cooking pot | kind: household, group: kitchen, power: none, room: kitchen | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">طبق</span> | Plate | kind: household, group: kitchen, room: kitchen | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/fridge.webp" width="64" alt=""> | <span dir="rtl">ثلاجة</span> | Fridge | kind: household, group: kitchen, power: electric, function: keep\_cold, named: yes, room: kitchen | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/cooker.webp" width="64" alt=""> | <span dir="rtl">موقد</span> | Cooker | kind: household, group: kitchen, function: cook, named: yes, room: kitchen | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pot.webp" width="64" alt=""> | <span dir="rtl">قدر</span> | Cooking pot | kind: household, group: kitchen, power: none, room: kitchen | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/plate.webp" width="64" alt=""> | <span dir="rtl">طبق</span> | Plate | kind: household, group: kitchen, room: kitchen | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/spoon.webp" width="64" alt=""> | <span dir="rtl">ملعقة</span> | spoon | kind: household, power: none, named: yes | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/bed.webp" width="64" alt=""> | <span dir="rtl">سرير</span> | bed | kind: household, group: bedroom, named: yes, room: bedroom | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">وسادة</span> | Pillow | kind: household, group: bedroom, power: none, named: yes, room: bedroom | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">خزانة ملابس</span> | Wardrobe | kind: household, group: bedroom, named: yes, room: bedroom | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">حوض استحمام</span> | Bathtub | kind: household, group: bathroom, function: bathe, room: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مغسلة</span> | Washbasin | kind: household, group: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">صابون</span> | Soap | kind: household, group: bathroom, function: wash\_hands, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شامبو</span> | Shampoo | kind: household, group: bathroom, room: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pillow.webp" width="64" alt=""> | <span dir="rtl">وسادة</span> | Pillow | kind: household, group: bedroom, power: none, named: yes, room: bedroom | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/wardrobe.webp" width="64" alt=""> | <span dir="rtl">خزانة ملابس</span> | Wardrobe | kind: household, group: bedroom, named: yes, room: bedroom | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/bathtub.webp" width="64" alt=""> | <span dir="rtl">حوض استحمام</span> | Bathtub | kind: household, group: bathroom, function: bathe, room: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/washbasin.webp" width="64" alt=""> | <span dir="rtl">مغسلة</span> | Washbasin | kind: household, group: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/soap.webp" width="64" alt=""> | <span dir="rtl">صابون</span> | Soap | kind: household, group: bathroom, function: wash\_hands, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/shampoo.webp" width="64" alt=""> | <span dir="rtl">شامبو</span> | Shampoo | kind: household, group: bathroom, room: bathroom | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | kind: household, group: bathroom, function: brush\_teeth, named: yes, room: bathroom | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">معجون أسنان</span> | Toothpaste | kind: household, group: bathroom, room: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">منشفة</span> | Towel | kind: household, function: dry\_hands, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مشط</span> | Comb | kind: household, power: none, function: comb\_hair, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">تلفاز</span> | Television | kind: household, power: electric, function: watch, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أريكة</span> | Sofa | kind: household, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/toothpaste.webp" width="64" alt=""> | <span dir="rtl">معجون أسنان</span> | Toothpaste | kind: household, group: bathroom, room: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/towel.webp" width="64" alt=""> | <span dir="rtl">منشفة</span> | Towel | kind: household, function: dry\_hands, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/comb.webp" width="64" alt=""> | <span dir="rtl">مشط</span> | Comb | kind: household, power: none, function: comb\_hair, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/tv.webp" width="64" alt=""> | <span dir="rtl">تلفاز</span> | Television | kind: household, power: electric, function: watch, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/sofa.webp" width="64" alt=""> | <span dir="rtl">أريكة</span> | Sofa | kind: household, named: yes | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/chair.webp" width="64" alt=""> | <span dir="rtl">كرسي</span> | chair | kind: household, power: none, named: yes | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/lamp.webp" width="64" alt=""> | <span dir="rtl">مصباح</span> | lamp | kind: household, power: electric, function: light, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">غسالة</span> | Washing machine | kind: household, power: electric, function: wash\_clothes, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مروحة</span> | Fan | kind: household, power: electric, function: fan\_air, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مكواة</span> | Iron | kind: household, power: electric, function: iron\_clothes | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مكنسة</span> | Broom | kind: household, power: none, function: sweep, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مفتاح</span> | Key | kind: household, power: none, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">المطبخ</span> | Kitchen | room: kitchen | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">الحمّام</span> | Bathroom | room: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">غرفة النوم</span> | Bedroom | room: bedroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">يعمل بالكهرباء</span> | Uses electricity | power: electric | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">لا يعمل بالكهرباء</span> | No electricity | power: none | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/washing_machine.webp" width="64" alt=""> | <span dir="rtl">غسالة</span> | Washing machine | kind: household, power: electric, function: wash\_clothes, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/fan.webp" width="64" alt=""> | <span dir="rtl">مروحة</span> | Fan | kind: household, power: electric, function: fan\_air, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/iron.webp" width="64" alt=""> | <span dir="rtl">مكواة</span> | Iron | kind: household, power: electric, function: iron\_clothes | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/broom.webp" width="64" alt=""> | <span dir="rtl">مكنسة</span> | Broom | kind: household, power: none, function: sweep, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/key.webp" width="64" alt=""> | <span dir="rtl">مفتاح</span> | Key | kind: household, power: none, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/kitchen.webp" width="64" alt=""> | <span dir="rtl">المطبخ</span> | Kitchen | room: kitchen | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/bathroom.webp" width="64" alt=""> | <span dir="rtl">الحمّام</span> | Bathroom | room: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/bedroom.webp" width="64" alt=""> | <span dir="rtl">غرفة النوم</span> | Bedroom | room: bedroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/sign_electric.webp" width="64" alt=""> | <span dir="rtl">يعمل بالكهرباء</span> | Uses electricity | power: electric | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/sign_not_electric.webp" width="64" alt=""> | <span dir="rtl">لا يعمل بالكهرباء</span> | No electricity | power: none | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-hidden_objects-0201"></a>
 
@@ -1855,7 +1855,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-OBJECT_FUNCTION-0202`, version 1 |
+| ID and version | `ACT-OBJECT_FUNCTION-0202`, version 2 |
 | Game (engine) | Identify objects by their functions (`ENG.OBJECT_FUNCTION`) |
 | Primary skill | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
@@ -1890,7 +1890,7 @@ Notes:
 | Question 5 | <span dir="rtl">ما الذي يحرّك الهواء في الحر؟</span> | same | What moves the air when it is hot? |
 | Question 6 | <span dir="rtl">على أي شيء نشاهد الكرتون؟</span> | same | What do we watch cartoons on? |
 | Question 7 | <span dir="rtl">ما الذي يضيء الغرفة؟</span> | same | What lights up the room? |
-| Question 8 | <span dir="rtl">بأي شيء نكنس الأرض؟</span> | same | What do we sweep the floor with? |
+| Question 8 | <span dir="rtl">بأي شيء ننظف الأرض؟</span> | same | What do we sweep the floor with? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -2075,38 +2075,38 @@ Notes:
 
 ---
 
-### Picture set `CS-HOME-02` (version 1, 26 items, 4 activities)
+### Picture set `CS-HOME-02` (version 2, 26 items, 4 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| drawn by the app from parts:  | <span dir="rtl">ثلاجة</span> | Fridge | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">قدر</span> | Cooking pot | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">طبق</span> | Plate | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/fridge.webp" width="64" alt=""> | <span dir="rtl">ثلاجة</span> | Fridge | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pot.webp" width="64" alt=""> | <span dir="rtl">قدر</span> | Cooking pot | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/plate.webp" width="64" alt=""> | <span dir="rtl">طبق</span> | Plate | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/spoon.webp" width="64" alt=""> | <span dir="rtl">ملعقة</span> | spoon | kind: household, use: food, why: home | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/bed.webp" width="64" alt=""> | <span dir="rtl">سرير</span> | bed | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">وسادة</span> | Pillow | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">صابون</span> | Soap | kind: household, use: washing, why: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شامبو</span> | Shampoo | kind: household, use: washing | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pillow.webp" width="64" alt=""> | <span dir="rtl">وسادة</span> | Pillow | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/soap.webp" width="64" alt=""> | <span dir="rtl">صابون</span> | Soap | kind: household, use: washing, why: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/shampoo.webp" width="64" alt=""> | <span dir="rtl">شامبو</span> | Shampoo | kind: household, use: washing | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | kind: household, use: washing, why: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">منشفة</span> | Towel | kind: household, use: washing, why: home | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مشط</span> | Comb | kind: household, why: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أريكة</span> | Sofa | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/towel.webp" width="64" alt=""> | <span dir="rtl">منشفة</span> | Towel | kind: household, use: washing, why: home | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/comb.webp" width="64" alt=""> | <span dir="rtl">مشط</span> | Comb | kind: household, why: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/sofa.webp" width="64" alt=""> | <span dir="rtl">أريكة</span> | Sofa | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/chair.webp" width="64" alt=""> | <span dir="rtl">كرسي</span> | chair | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/lamp.webp" width="64" alt=""> | <span dir="rtl">مصباح</span> | lamp | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مكواة</span> | Iron | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مكنسة</span> | Broom | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مفتاح</span> | Key | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">حساء</span> | Soup | use: food | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">يد متسخة</span> | A dirty hand | use: washing | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">باب</span> | Door |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أسنان</span> | Teeth |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شعر</span> | Hair |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">يد مبللة</span> | A wet hand |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أرض متسخة</span> | A dirty floor |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">غرفة مظلمة</span> | A dark room |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">قميص مجعد</span> | A creased T-shirt |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/iron.webp" width="64" alt=""> | <span dir="rtl">مكواة</span> | Iron | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/broom.webp" width="64" alt=""> | <span dir="rtl">مكنسة</span> | Broom | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/key.webp" width="64" alt=""> | <span dir="rtl">مفتاح</span> | Key | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/soup.webp" width="64" alt=""> | <span dir="rtl">حساء</span> | Soup | use: food | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/dirty_hand.webp" width="64" alt=""> | <span dir="rtl">يد متسخة</span> | A dirty hand | use: washing | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/door.webp" width="64" alt=""> | <span dir="rtl">باب</span> | Door |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/teeth.webp" width="64" alt=""> | <span dir="rtl">أسنان</span> | Teeth |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/messy_hair.webp" width="64" alt=""> | <span dir="rtl">شعر</span> | Hair |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/wet_hand.webp" width="64" alt=""> | <span dir="rtl">يد مبللة</span> | A wet hand |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/dirty_floor.webp" width="64" alt=""> | <span dir="rtl">أرض متسخة</span> | A dirty floor |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/dark_room.webp" width="64" alt=""> | <span dir="rtl">غرفة مظلمة</span> | A dark room |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/creased_shirt.webp" width="64" alt=""> | <span dir="rtl">قميص مجعد</span> | A creased T-shirt |  | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-counting-0201"></a>
 
@@ -2282,7 +2282,7 @@ Notes:
 
 ---
 
-### Picture set `CS-NATURE-01` (version 1, 29 items, 5 activities)
+### Picture set `CS-NATURE-01` (version 2, 29 items, 5 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -2292,31 +2292,31 @@ Item names are read by the screen reader; some games also show them as text.
 | <img src="../../content/shared/images/animals/dog.webp" width="64" alt=""> | <span dir="rtl">كلب</span> | dog | category: animal, nature: pet, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/rabbit.webp" width="64" alt=""> | <span dir="rtl">أرنب</span> | rabbit | category: animal, nature: pet, eats: plants | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/cow.webp" width="64" alt=""> | <span dir="rtl">بقرة</span> | cow | category: animal, nature: pet, eats: plants, lives: farm | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">خروف</span> | sheep | category: animal, nature: pet, eats: plants, lives: farm, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/sheep.webp" width="64" alt=""> | <span dir="rtl">خروف</span> | sheep | category: animal, nature: pet, eats: plants, lives: farm, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/lion.webp" width="64" alt=""> | <span dir="rtl">أسد</span> | lion | category: animal, nature: predator, eats: meat, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">نمر</span> | tiger | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">ذئب</span> | wolf | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">تمساح</span> | crocodile | category: animal, nature: predator, eats: meat | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/tiger.webp" width="64" alt=""> | <span dir="rtl">نمر</span> | tiger | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/wolf.webp" width="64" alt=""> | <span dir="rtl">ذئب</span> | wolf | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/crocodile.webp" width="64" alt=""> | <span dir="rtl">تمساح</span> | crocodile | category: animal, nature: predator, eats: meat | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/fish.webp" width="64" alt=""> | <span dir="rtl">سمكة</span> | fish | category: animal, lives: sea | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/elephant.webp" width="64" alt=""> | <span dir="rtl">فيل</span> | elephant | category: animal, eats: plants, lives: forest, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">زرافة</span> | giraffe | category: animal, eats: plants, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/giraffe.webp" width="64" alt=""> | <span dir="rtl">زرافة</span> | giraffe | category: animal, eats: plants, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/turtle.webp" width="64" alt=""> | <span dir="rtl">سلحفاة</span> | turtle | category: animal, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/butterfly.webp" width="64" alt=""> | <span dir="rtl">فراشة</span> | butterfly | category: animal | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/bird.webp" width="64" alt=""> | <span dir="rtl">عصفور</span> | small bird | category: bird, bird\_food: seeds | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">حمامة</span> | pigeon | category: bird, bird\_food: seeds, swims: no, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">صقر</span> | falcon | category: bird, swims: no, bird\_food: meat, eats: meat, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">لحم</span> | meat | category: food, eats: meat, bird\_food: meat | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">سمك للأكل</span> | fish to eat | category: food, bird\_food: fish | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">عظمة</span> | bone | category: food | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">حبوب</span> | seeds | category: food, bird\_food: seeds | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">عشب</span> | grass | category: food | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أوراق شجر</span> | leaves | category: food, eats: plants | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/pigeon.webp" width="64" alt=""> | <span dir="rtl">حمامة</span> | pigeon | category: bird, bird\_food: seeds, swims: no, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/falcon.webp" width="64" alt=""> | <span dir="rtl">صقر</span> | falcon | category: bird, swims: no, bird\_food: meat, eats: meat, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/meat.webp" width="64" alt=""> | <span dir="rtl">لحم</span> | meat | category: food, eats: meat, bird\_food: meat | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/fish.webp" width="64" alt=""> | <span dir="rtl">سمك للأكل</span> | fish to eat | category: food, bird\_food: fish | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/bone.webp" width="64" alt=""> | <span dir="rtl">عظمة</span> | bone | category: food | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/seeds.webp" width="64" alt=""> | <span dir="rtl">حبوب</span> | seeds | category: food, bird\_food: seeds | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/grass.webp" width="64" alt=""> | <span dir="rtl">عشب</span> | grass | category: food | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/leaves.webp" width="64" alt=""> | <span dir="rtl">أوراق شجر</span> | leaves | category: food, eats: plants | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/food/carrot.webp" width="64" alt=""> | <span dir="rtl">جزرة</span> | carrot | category: food | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">خرطوم</span> | trunk | category: part | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أذنان طويلتان</span> | long ears | category: part | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">درع</span> | shell | category: part | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">ذيل سمكة</span> | fish tail | category: part | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">جناحان ملوّنان</span> | coloured wings | category: part | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animal_parts/part_trunk.webp" width="64" alt=""> | <span dir="rtl">خرطوم</span> | trunk | category: part | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animal_parts/part_long_ears.webp" width="64" alt=""> | <span dir="rtl">أذنان طويلتان</span> | long ears | category: part | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animal_parts/part_shell.webp" width="64" alt=""> | <span dir="rtl">درع</span> | shell | category: part | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animal_parts/part_fins.webp" width="64" alt=""> | <span dir="rtl">ذيل سمكة</span> | fish tail | category: part | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animal_parts/part_wings.webp" width="64" alt=""> | <span dir="rtl">جناحان ملوّنان</span> | coloured wings | category: part | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-category_sort-0101"></a>
 
@@ -2534,7 +2534,7 @@ Notes:
 
 ---
 
-### Picture set `CS-NATURE_BIRDS-01` (version 1, 27 items, 6 activities)
+### Picture set `CS-NATURE_BIRDS-01` (version 2, 27 items, 6 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -2542,31 +2542,31 @@ Item names are read by the screen reader; some games also show them as text.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <img src="../../content/shared/images/animals/cat.webp" width="64" alt=""> | <span dir="rtl">قطة</span> | cat | category: animal, nature: pet, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/dog.webp" width="64" alt=""> | <span dir="rtl">كلب</span> | dog | category: animal, nature: pet, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">خروف</span> | sheep | category: animal, nature: pet, eats: plants, lives: farm, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/sheep.webp" width="64" alt=""> | <span dir="rtl">خروف</span> | sheep | category: animal, nature: pet, eats: plants, lives: farm, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/lion.webp" width="64" alt=""> | <span dir="rtl">أسد</span> | lion | category: animal, nature: predator, eats: meat, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">نمر</span> | tiger | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">ذئب</span> | wolf | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/tiger.webp" width="64" alt=""> | <span dir="rtl">نمر</span> | tiger | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/wolf.webp" width="64" alt=""> | <span dir="rtl">ذئب</span> | wolf | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/elephant.webp" width="64" alt=""> | <span dir="rtl">فيل</span> | elephant | category: animal, eats: plants, lives: forest, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">زرافة</span> | giraffe | category: animal, eats: plants, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/giraffe.webp" width="64" alt=""> | <span dir="rtl">زرافة</span> | giraffe | category: animal, eats: plants, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/turtle.webp" width="64" alt=""> | <span dir="rtl">سلحفاة</span> | turtle | category: animal, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/bird.webp" width="64" alt=""> | <span dir="rtl">عصفور</span> | small bird | category: bird, bird\_food: seeds | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">حمامة</span> | pigeon | category: bird, bird\_food: seeds, swims: no, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">دجاجة</span> | hen | category: bird, bird\_food: seeds, lives: farm, animal\_or\_bird: bird, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">بطة</span> | duck | category: bird, swims: yes | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">إوزة</span> | goose | category: bird, swims: yes | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">بطريق</span> | penguin | category: bird, swims: yes, bird\_food: fish, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">بجعة</span> | pelican | category: bird, swims: yes, bird\_food: fish | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">بومة</span> | owl | category: bird, swims: no, bird\_food: meat, animal\_or\_bird: bird, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">صقر</span> | falcon | category: bird, swims: no, bird\_food: meat, eats: meat, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">هدهد</span> | hoopoe | category: bird, swims: no, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">ببغاء</span> | parrot | category: bird, swims: no, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">لحم</span> | meat | category: food, eats: meat, bird\_food: meat | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">سمك للأكل</span> | fish to eat | category: food, bird\_food: fish | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">حبوب</span> | seeds | category: food, bird\_food: seeds | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">منقار معقوف</span> | hooked beak | category: part | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">منقار عريض</span> | flat beak | category: part | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">منقار له جيب</span> | beak with a pouch | category: part | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">منقار طويل رفيع</span> | long thin beak | category: part | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/pigeon.webp" width="64" alt=""> | <span dir="rtl">حمامة</span> | pigeon | category: bird, bird\_food: seeds, swims: no, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/hen.webp" width="64" alt=""> | <span dir="rtl">دجاجة</span> | hen | category: bird, bird\_food: seeds, lives: farm, animal\_or\_bird: bird, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/duck.webp" width="64" alt=""> | <span dir="rtl">بطة</span> | duck | category: bird, swims: yes | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/goose.webp" width="64" alt=""> | <span dir="rtl">إوزة</span> | goose | category: bird, swims: yes | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/penguin.webp" width="64" alt=""> | <span dir="rtl">بطريق</span> | penguin | category: bird, swims: yes, bird\_food: fish, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/pelican.webp" width="64" alt=""> | <span dir="rtl">بجعة</span> | pelican | category: bird, swims: yes, bird\_food: fish | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/owl.webp" width="64" alt=""> | <span dir="rtl">بومة</span> | owl | category: bird, swims: no, bird\_food: meat, animal\_or\_bird: bird, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/falcon.webp" width="64" alt=""> | <span dir="rtl">صقر</span> | falcon | category: bird, swims: no, bird\_food: meat, eats: meat, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/hoopoe.webp" width="64" alt=""> | <span dir="rtl">هدهد</span> | hoopoe | category: bird, swims: no, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/parrot.webp" width="64" alt=""> | <span dir="rtl">ببغاء</span> | parrot | category: bird, swims: no, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/meat.webp" width="64" alt=""> | <span dir="rtl">لحم</span> | meat | category: food, eats: meat, bird\_food: meat | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/fish.webp" width="64" alt=""> | <span dir="rtl">سمك للأكل</span> | fish to eat | category: food, bird\_food: fish | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/seeds.webp" width="64" alt=""> | <span dir="rtl">حبوب</span> | seeds | category: food, bird\_food: seeds | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animal_parts/beak_falcon.webp" width="64" alt=""> | <span dir="rtl">منقار معقوف</span> | hooked beak | category: part | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animal_parts/beak_duck.webp" width="64" alt=""> | <span dir="rtl">منقار عريض</span> | flat beak | category: part | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animal_parts/beak_pelican.webp" width="64" alt=""> | <span dir="rtl">منقار له جيب</span> | beak with a pouch | category: part | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animal_parts/beak_hoopoe.webp" width="64" alt=""> | <span dir="rtl">منقار طويل رفيع</span> | long thin beak | category: part | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-bubbles-0101"></a>
 
@@ -2829,7 +2829,7 @@ Notes:
 
 ---
 
-### Picture set `CS-NATURE_HOMES-01` (version 1, 20 items, 3 activities)
+### Picture set `CS-NATURE_HOMES-01` (version 2, 20 items, 3 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -2837,24 +2837,24 @@ Item names are read by the screen reader; some games also show them as text.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <img src="../../content/shared/images/animals/dog.webp" width="64" alt=""> | <span dir="rtl">كلب</span> | dog | category: animal, nature: pet, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/cow.webp" width="64" alt=""> | <span dir="rtl">بقرة</span> | cow | category: animal, nature: pet, eats: plants, lives: farm | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">خروف</span> | sheep | category: animal, nature: pet, eats: plants, lives: farm, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">نمر</span> | tiger | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">ذئب</span> | wolf | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">دب قطبي</span> | polar bear | category: animal | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">سمكة قرش</span> | shark | category: animal, lives: sea | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/sheep.webp" width="64" alt=""> | <span dir="rtl">خروف</span> | sheep | category: animal, nature: pet, eats: plants, lives: farm, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/tiger.webp" width="64" alt=""> | <span dir="rtl">نمر</span> | tiger | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/wolf.webp" width="64" alt=""> | <span dir="rtl">ذئب</span> | wolf | category: animal, nature: predator, eats: meat, lives: forest, animal\_or\_bird: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/polar_bear.webp" width="64" alt=""> | <span dir="rtl">دب قطبي</span> | polar bear | category: animal | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/shark.webp" width="64" alt=""> | <span dir="rtl">سمكة قرش</span> | shark | category: animal, lives: sea | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/fish.webp" width="64" alt=""> | <span dir="rtl">سمكة</span> | fish | category: animal, lives: sea | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/elephant.webp" width="64" alt=""> | <span dir="rtl">فيل</span> | elephant | category: animal, eats: plants, lives: forest, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">حمامة</span> | pigeon | category: bird, bird\_food: seeds, swims: no, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">دجاجة</span> | hen | category: bird, bird\_food: seeds, lives: farm, animal\_or\_bird: bird, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">صقر</span> | falcon | category: bird, swims: no, bird\_food: meat, eats: meat, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">بيت الكلب</span> | kennel | category: place | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">عش</span> | nest | category: place | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مزرعة</span> | farm | category: place, lives: farm | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">حوض سمك</span> | fish bowl | category: place | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">غابة</span> | forest | category: place, lives: forest | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">بحر</span> | sea | category: place, lives: sea | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أرض الجليد</span> | land of ice | category: place | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">جبل</span> | mountain | category: place | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/pigeon.webp" width="64" alt=""> | <span dir="rtl">حمامة</span> | pigeon | category: bird, bird\_food: seeds, swims: no, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/hen.webp" width="64" alt=""> | <span dir="rtl">دجاجة</span> | hen | category: bird, bird\_food: seeds, lives: farm, animal\_or\_bird: bird, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/falcon.webp" width="64" alt=""> | <span dir="rtl">صقر</span> | falcon | category: bird, swims: no, bird\_food: meat, eats: meat, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/kennel.webp" width="64" alt=""> | <span dir="rtl">بيت الكلب</span> | kennel | category: place | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/nest.webp" width="64" alt=""> | <span dir="rtl">عش</span> | nest | category: place | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/barn.webp" width="64" alt=""> | <span dir="rtl">مزرعة</span> | farm | category: place, lives: farm | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/fishbowl.webp" width="64" alt=""> | <span dir="rtl">حوض سمك</span> | fish bowl | category: place | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/jungle.webp" width="64" alt=""> | <span dir="rtl">غابة</span> | forest | category: place, lives: forest | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/sea.webp" width="64" alt=""> | <span dir="rtl">بحر</span> | sea | category: place, lives: sea | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/ice.webp" width="64" alt=""> | <span dir="rtl">أرض الجليد</span> | land of ice | category: place | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/mountain.webp" width="64" alt=""> | <span dir="rtl">جبل</span> | mountain | category: place | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-category_sort-0102"></a>
 
@@ -4541,32 +4541,32 @@ Notes:
 
 ---
 
-### Picture set `CS-RELATIONS-01` (version 1, 20 items, 4 activities)
+### Picture set `CS-RELATIONS-01` (version 2, 20 items, 4 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <img src="../../content/shared/images/food/egg.webp" width="64" alt=""> | <span dir="rtl">بيضة</span> | egg | kind: source | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">دجاجة</span> | hen | kind: source | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/hen.webp" width="64" alt=""> | <span dir="rtl">دجاجة</span> | hen | kind: source | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/food/milk.webp" width="64" alt=""> | <span dir="rtl">حليب</span> | milk | kind: source | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/cow.webp" width="64" alt=""> | <span dir="rtl">بقرة</span> | cow | kind: source | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">عسل</span> | Honey | kind: source | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">نحلة</span> | Bee | kind: source | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/honey.webp" width="64" alt=""> | <span dir="rtl">عسل</span> | Honey | kind: source | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/bee.webp" width="64" alt=""> | <span dir="rtl">نحلة</span> | Bee | kind: source | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/fruit/apple_red.webp" width="64" alt=""> | <span dir="rtl">تفاحة</span> | apple | kind: source | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شجرة تفاح</span> | Apple tree | kind: source | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شاحن</span> | Charger | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">هاتف محمول</span> | Mobile phone | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">جهاز التحكم</span> | Remote control | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">تلفاز</span> | Television | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">قلم</span> | Pen | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">كراسة</span> | Notebook | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/apple_tree.webp" width="64" alt=""> | <span dir="rtl">شجرة تفاح</span> | Apple tree | kind: source | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/charger.webp" width="64" alt=""> | <span dir="rtl">شاحن</span> | Charger | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/mobile.webp" width="64" alt=""> | <span dir="rtl">هاتف محمول</span> | Mobile phone | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/remote.webp" width="64" alt=""> | <span dir="rtl">جهاز التحكم</span> | Remote control | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/tv.webp" width="64" alt=""> | <span dir="rtl">تلفاز</span> | Television | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pen.webp" width="64" alt=""> | <span dir="rtl">قلم</span> | Pen | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/notebook.webp" width="64" alt=""> | <span dir="rtl">كراسة</span> | Notebook | kind: used\_together | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">معجون أسنان</span> | Toothpaste | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/toothpaste.webp" width="64" alt=""> | <span dir="rtl">معجون أسنان</span> | Toothpaste | kind: used\_together | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/bed.webp" width="64" alt=""> | <span dir="rtl">سرير</span> | bed | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">وسادة</span> | Pillow | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مكنسة</span> | Broom | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">جاروف</span> | Dustpan | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pillow.webp" width="64" alt=""> | <span dir="rtl">وسادة</span> | Pillow | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/broom.webp" width="64" alt=""> | <span dir="rtl">مكنسة</span> | Broom | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/dustpan.webp" width="64" alt=""> | <span dir="rtl">جاروف</span> | Dustpan | kind: used\_together | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-match_related-0202"></a>
 
@@ -5460,7 +5460,7 @@ Notes:
 
 ---
 
-### Picture set `CS-TRANSPORT-01` (version 1, 25 items, 5 activities)
+### Picture set `CS-TRANSPORT-01` (version 2, 25 items, 5 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -5469,25 +5469,25 @@ Item names are read by the screen reader; some games also show them as text.
 | <img src="../../content/shared/images/vehicles/car.webp" width="64" alt=""> | <span dir="rtl">سيارة</span> | car | kind: vehicle, group: vehicle, place: road, quarters: full, partOf: car | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/bus.webp" width="64" alt=""> | <span dir="rtl">حافلة</span> | bus | kind: vehicle, group: vehicle, place: road, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/bicycle.webp" width="64" alt=""> | <span dir="rtl">دراجة</span> | bicycle | kind: vehicle, group: vehicle, place: road | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شاحنة</span> | Lorry | kind: vehicle, group: vehicle, place: road, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/truck.webp" width="64" alt=""> | <span dir="rtl">شاحنة</span> | Lorry | kind: vehicle, group: vehicle, place: road, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/train.webp" width="64" alt=""> | <span dir="rtl">قطار</span> | train | kind: vehicle, group: vehicle, place: rails, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مترو</span> | Metro train | kind: vehicle, group: vehicle, place: rails, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/metro.webp" width="64" alt=""> | <span dir="rtl">مترو</span> | Metro train | kind: vehicle, group: vehicle, place: rails, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/boat.webp" width="64" alt=""> | <span dir="rtl">قارب</span> | boat | kind: vehicle, group: vehicle, place: water, quarters: full, partOf: sailboat | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">سفينة</span> | Ship | kind: vehicle, group: vehicle, place: water, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">غواصة</span> | Submarine | kind: vehicle, group: vehicle, place: water, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/ship.webp" width="64" alt=""> | <span dir="rtl">سفينة</span> | Ship | kind: vehicle, group: vehicle, place: water, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/submarine.webp" width="64" alt=""> | <span dir="rtl">غواصة</span> | Submarine | kind: vehicle, group: vehicle, place: water, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/airplane.webp" width="64" alt=""> | <span dir="rtl">طائرة</span> | aeroplane | kind: vehicle, group: vehicle, place: air, quarters: full, partOf: airplane | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">طائرة مروحية</span> | Helicopter | kind: vehicle, group: vehicle, place: air, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">منطاد</span> | Hot-air balloon | kind: vehicle, group: vehicle, place: air, quarters: full | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">طريق</span> | Road | place: road | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">قضبان القطار</span> | Railway | place: rails | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">بحر</span> | Sea | place: water | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">سماء</span> | Sky | place: air | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">عجلة القيادة</span> | Steering wheel | partOf: car | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">باب السيارة</span> | Car door | partOf: car | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">جناح الطائرة</span> | Aeroplane wing | partOf: airplane | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">ذيل الطائرة</span> | Aeroplane tail | partOf: airplane | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شراع</span> | Sail | partOf: sailboat | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مرساة</span> | Anchor | partOf: sailboat | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/helicopter.webp" width="64" alt=""> | <span dir="rtl">طائرة مروحية</span> | Helicopter | kind: vehicle, group: vehicle, place: air, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/balloon.webp" width="64" alt=""> | <span dir="rtl">منطاد</span> | Hot-air balloon | kind: vehicle, group: vehicle, place: air, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/road.webp" width="64" alt=""> | <span dir="rtl">طريق</span> | Road | place: road | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/rails.webp" width="64" alt=""> | <span dir="rtl">قضبان القطار</span> | Railway | place: rails | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/water.webp" width="64" alt=""> | <span dir="rtl">بحر</span> | Sea | place: water | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/sky.webp" width="64" alt=""> | <span dir="rtl">سماء</span> | Sky | place: air | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/parts/steering_wheel.webp" width="64" alt=""> | <span dir="rtl">عجلة القيادة</span> | Steering wheel | partOf: car | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/parts/car_door.webp" width="64" alt=""> | <span dir="rtl">باب السيارة</span> | Car door | partOf: car | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/parts/wing.webp" width="64" alt=""> | <span dir="rtl">جناح الطائرة</span> | Aeroplane wing | partOf: airplane | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/parts/plane_tail.webp" width="64" alt=""> | <span dir="rtl">ذيل الطائرة</span> | Aeroplane tail | partOf: airplane | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/parts/sail.webp" width="64" alt=""> | <span dir="rtl">شراع</span> | Sail | partOf: sailboat | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/parts/anchor.webp" width="64" alt=""> | <span dir="rtl">مرساة</span> | Anchor | partOf: sailboat | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts: النوافذ / Windows: blue; الباب / Door: magenta; المصباح / Light: yellow; العجلة الخلفية / Back wheel: ink; العجلة الأمامية / Front wheel: ink | <span dir="rtl">سيارة كاملة</span> | A whole car | use: parts | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts: الصاري / Mast: orange; شراع / Sail: magenta; العلم / Flag: yellow; جسم المركب / Hull: purple | <span dir="rtl">مركب كامل</span> | A whole sailing boat | use: parts | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts: الذيل / Tail: magenta; النوافذ / Windows: blue; النافذة الأمامية / Front window: ink; جناح الطائرة / Aeroplane wing: purple | <span dir="rtl">طائرة كاملة</span> | A whole aeroplane | use: parts | none | ☐ | ☐ | ☐ |   |

@@ -50,6 +50,7 @@ The delivered assets show two styles. Each asset request says which family it be
 ## 5. Rules
 
 - One asset per prompt; keep the same character description for every pose.
+- Things with a standard shape (fridge, cooker, washing machine, vehicles…) keep their real-life proportions, parts and usual colours, so that a child recognises them; only the material is soft and glossy (user, 2026-12-23: "خلينا قريبين من الشكل بتاعها علشان الطفل ميبقاش مش قادر يحدد").
 - Transparent background PNG unless the request says otherwise.
 - No text in images: all text is added in Flutter from ARB files.
 - Calm colours; no flashing, strobing or high-contrast stripes / patterns; no busy backgrounds behind characters (low-stimulation mode).

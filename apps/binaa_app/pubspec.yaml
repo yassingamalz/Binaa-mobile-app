@@ -77,12 +77,17 @@ flutter:
     - assets/content/shared/parent-guidance/
     # Real-object pictures AR-028 (generated with Codex CLI, D73), for the
     # content set CS-OBJECTS-01 (BK-055).
+    - assets/content/shared/images/animal_parts/
     - assets/content/shared/images/animals/
+    - assets/content/shared/images/birds/
     - assets/content/shared/images/clothes/
     - assets/content/shared/images/emotions/
     - assets/content/shared/images/food/
     - assets/content/shared/images/fruit/
     - assets/content/shared/images/household/
+    - assets/content/shared/images/parts/
+    - assets/content/shared/images/places/
+    - assets/content/shared/images/relations/
     - assets/content/shared/images/social/
     - assets/content/shared/images/vehicles/
     # Illustrations AR-003 – AR-006 (integrated 2026-12-06, used by BK-033;

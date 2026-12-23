@@ -1,5 +1,12 @@
 # Changelog
 
+## AR-039, AR-040: 99 pictures for the new games (2026-12-23)
+- Animals, birds, food, places, body parts, vehicles, home, relations and rooms: pictures of the app's family replace the vector drawings in seven content sets. Things with a standard shape look like the real ones (user).
+- The games that build or colour a body or a vehicle keep their drawings (single parts).
+- `tool/assets/codex_generate.sh`: Codex CLI on Linux, so the pictures no longer need the user's PC.
+- The sweeping question says "بننضّف الأرض بإيه؟", as the user chose.
+- Not verified: pictures seen on a real device; review by a specialist (D6).
+
 ## BK-134: the missing voices (2026-12-23)
 - 122 clips generated and checked by transcription: the instructions and words of the newer games, the third English "well done", one Arabic instruction again, and the story.
 - The story "The picnic" is read page by page; the speaker button repeats the page on the screen. It is offered again.

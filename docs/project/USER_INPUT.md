@@ -251,3 +251,11 @@ Written into: BACKLOG BK-138 – BK-142 (start after the current wave).
 > لو الأخصائي غايب، مين يرد على رسالة الأسرة؟ → "الإدارة ترد بنفسها"
 
 Written into: BACKLOG BK-143, BK-144, DECISIONS D83.
+
+## 2026-12-23 – Pictures with Codex CLI, one voice (interactive questions and chat, Arabic)
+> بنكتس الارض غلط
+> استخدم codex cli
+> (first six pictures: sheep, hen, duck beak, fridge, lorry, kitchen) → "أكمل بنفس الشكل، ولكن في الحاجات اللي ليها شكل ستاندرد زي التلاجة وكده خلينا قريبين من الشكل بتاعها علشان الطفل ميبقاش مش قادر يحدد."
+> (which recording of the sweeping sentence) → "3: بننضّف الأرض بإيه؟"
+
+Written into: BACKLOG BK-134, ASSET_REQUESTS AR-039, AR-040, design/asset-style.md section 5.

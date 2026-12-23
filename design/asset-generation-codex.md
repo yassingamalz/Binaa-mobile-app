@@ -25,6 +25,8 @@ The user still owns the decisions: style, approval of the first image of a famil
 
 `tool/assets/codex_generate.ps1` checks all of this before every run (login mode, plan, a real call to catch an expired token, L29).
 
+**On Linux or in a cloud session** (2026-12-23): `npm install -g @openai/codex`, `codex login --device-auth` (the user opens the link and enters the code, also from the phone), then `tool/assets/codex_generate.sh`. The login lives in that machine only. Four at a time work. On 2026-12-23 about 60 pictures used up the usage window of the Plus plan; 40 more were possible after it was renewed.
+
 ## 3. Generating one asset
 
 ```powershell

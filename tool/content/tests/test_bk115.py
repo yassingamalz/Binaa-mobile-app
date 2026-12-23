@@ -42,7 +42,7 @@ class ManifestOfTheRepository(unittest.TestCase):
         for f, e in entries.items():
             self.assertIs(e["aiGenerated"], True, f)
             if e["kind"] == "image":
-                self.assertRegex(e["origin"], r"^Codex CLI image generation \(D73\), AR-0(2[89]|3[0-4]|38)", f)
+                self.assertRegex(e["origin"], r"^Codex CLI image generation \(D73\), AR-0(2[89]|3[0-4]|3[89]|40)", f)
                 self.assertIn("ChatGPT account terms", e["licence"], f)
                 self.assertEqual((e["widthPx"], e["heightPx"]), (512, 512), f)
             else:

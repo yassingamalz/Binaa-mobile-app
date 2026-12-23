@@ -55,12 +55,17 @@ flutter:
     - assets/content/en/parent-guidance/
     - assets/content/shared/activities/
     - assets/content/shared/content-sets/
+    - assets/content/shared/images/animal_parts/
     - assets/content/shared/images/animals/
+    - assets/content/shared/images/birds/
     - assets/content/shared/images/clothes/
     - assets/content/shared/images/emotions/
     - assets/content/shared/images/food/
     - assets/content/shared/images/fruit/
     - assets/content/shared/images/household/
+    - assets/content/shared/images/parts/
+    - assets/content/shared/images/places/
+    - assets/content/shared/images/relations/
     - assets/content/shared/images/social/
     - assets/content/shared/images/vehicles/
     - assets/content/shared/offscreen-tasks/
