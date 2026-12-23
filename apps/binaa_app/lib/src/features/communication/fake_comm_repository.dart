@@ -21,6 +21,9 @@ class FakeCommRepository implements CommRepository {
   /// What the overview says about sending: `consent` or `inactive`.
   String? blocked;
 
+  /// Whether the center has administrators who can answer (D83).
+  bool administration = true;
+
   /// Link of every document; null as in the demo build (no file).
   Uri? link;
 
@@ -30,7 +33,8 @@ class FakeCommRepository implements CommRepository {
   final Map<CommReadKind, Set<String>> marked = {};
 
   Map<String, Object?> _child(String ref) =>
-      _children[ref] ??= _seed(ref, _now());
+      (_children[ref] ??= _seed(ref, _now()))
+        ..['administration'] = administration;
 
   static List<Map<String, Object?>> _list(Map<String, Object?> c, String key) =>
       c[key]! as List<Map<String, Object?>>;
@@ -77,6 +81,27 @@ class FakeCommRepository implements CommRepository {
             'sender': 'أخصائية تجريبية',
             'body': 'مرحبًا، أنا أتابع خطة سارة. يمكنك أن تكتب لي هنا.',
             'createdAt': ago(const Duration(days: 6)),
+            'read': true,
+          },
+        ] else ...[
+          // No specialist yet: the administration answers (D83).
+          {
+            'id': 'm-demo-0005',
+            'mine': false,
+            'fromStaff': true,
+            'fromAdministration': true,
+            'sender': null,
+            'body': 'أهلًا بك. نختار الآن أخصائيًا ليوسف، وسنخبرك هنا.',
+            'createdAt': ago(const Duration(days: 2)),
+            'read': true,
+          },
+          {
+            'id': 'm-demo-0004',
+            'mine': true,
+            'fromStaff': false,
+            'sender': null,
+            'body': 'متى تبدأ جلسات يوسف؟',
+            'createdAt': ago(const Duration(days: 2, hours: 4)),
             'read': true,
           },
         ],
@@ -269,8 +294,8 @@ class FakeCommRepository implements CommRepository {
   }) async {
     _checkOpen();
     final c = _child(childRef);
-    if ((c['readers']! as List).isEmpty) {
-      throw const CommException(CommFailure.noSpecialist);
+    if ((c['readers']! as List).isEmpty && c['administration'] != true) {
+      throw const CommException(CommFailure.nobodyAnswers);
     }
     final messages = _list(c, 'messages');
     if (messages.any((m) => m['id'] == id)) return;

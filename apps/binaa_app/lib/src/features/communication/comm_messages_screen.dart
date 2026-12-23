@@ -1,6 +1,7 @@
-/// P06 messages between the family and the child's specialists (BK-030):
-/// text only, newest first. On top, in plain words: not for emergencies,
-/// answers in working hours, and who reads.
+/// P06 messages between the family, the child's specialists and the
+/// administration of the center (BK-030, BK-144): text only, newest first.
+/// On top, in plain words: not for emergencies, answers in working hours,
+/// and who reads and answers.
 library;
 
 import 'package:binaa_core_models/binaa_core_models.dart'
@@ -37,9 +38,9 @@ class CommMessagesScreen extends ConsumerWidget {
       builder: (context, child, o) => (
         first: [
           AdultMessage(key: const Key('commNotUrgent'), l10n.commNotUrgent),
-          if (o.readers.isNotEmpty) _Readers(overview: o),
+          if (o.canBeAnswered) _Readers(overview: o),
           if ((commBlockedText(l10n, o.blocked) ??
-                  (o.readers.isEmpty ? l10n.commNoSpecialist : null))
+                  (o.canBeAnswered ? null : l10n.commNobodyAnswers))
               case final reason?)
             AdultMessage(key: const Key('commCannotSend'), reason)
           else
@@ -79,14 +80,16 @@ class _Readers extends StatelessWidget {
         children: [
           CommLine(
             icon: Icons.visibility_outlined,
-            text: l10n.commReaders(overview.readers.join(comma)),
+            text: overview.readers.isEmpty
+                ? l10n.commReadersOnlyAdmin
+                : l10n.commReaders(overview.readers.join(comma)),
           ),
           if (overview.otherGuardians)
             CommLine(
               icon: Icons.people_outline_rounded,
               text: l10n.commReadersGuardian,
             ),
-          CommMeta(l10n.commReadersAdmin),
+          if (overview.readers.isNotEmpty) CommMeta(l10n.commReadersAdmin),
         ],
       ),
     );
@@ -180,7 +183,11 @@ class _MessageCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final m = message;
-    final sender = m.mine ? l10n.commYou : m.sender ?? l10n.commOtherGuardian;
+    final sender = m.mine
+        ? l10n.commYou
+        : m.fromAdministration
+        ? l10n.commAdministration
+        : m.sender ?? l10n.commOtherGuardian;
     return Padding(
       // Own messages start further in; the name says it too.
       padding: EdgeInsetsDirectional.only(

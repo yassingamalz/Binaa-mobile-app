@@ -177,7 +177,8 @@ void main() {
       expect(_key('commMessage_m-demo-0001'), findsOneWidget);
     });
 
-    testWidgets('a child without a specialist: said, no field', (tester) async {
+    testWidgets('a child without a specialist: the administration answers '
+        '(D83)', (tester) async {
       _phone(tester);
       final h = await pumpParent(tester, location: '/parent/communication');
       h.container
@@ -185,7 +186,38 @@ void main() {
           .select(FakeParentRepository.youssef);
       await settle(tester);
       await tapVisible(tester, _key('commMessagesTile'));
-      expect(find.text(_en.commNoSpecialist), findsOneWidget);
+      expect(find.text(_en.commReadersOnlyAdmin), findsOneWidget);
+      expect(find.text(_en.commReadersAdmin), findsNothing);
+      expect(find.text(_en.commNobodyAnswers), findsNothing);
+      expect(
+        find.descendant(
+          of: _key('commMessage_m-demo-0005'),
+          matching: find.text(_en.commAdministration),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text(_en.commOtherGuardian), findsNothing);
+      await tester.enterText(find.byType(TextField), 'A fictional question');
+      await settle(tester);
+      await tapVisible(tester, _key('commSendButton'));
+      final sent = await _fake(h).overview(FakeParentRepository.youssef);
+      expect(sent.messages.first.body, 'A fictional question');
+    });
+
+    testWidgets('nobody at the center can answer: said, no field', (
+      tester,
+    ) async {
+      _phone(tester);
+      final h = await pumpParent(tester, location: '/parent/communication');
+      _fake(h).administration = false;
+      h.container.invalidate(commOverviewProvider);
+      h.container
+          .read(selectedParentChildRefProvider.notifier)
+          .select(FakeParentRepository.youssef);
+      await settle(tester);
+      await tapVisible(tester, _key('commMessagesTile'));
+      expect(find.text(_en.commNobodyAnswers), findsOneWidget);
+      expect(_key('commReaders'), findsNothing);
       expect(find.byType(TextField), findsNothing);
     });
   });
@@ -417,7 +449,7 @@ void main() {
 
       for (final (code, failure) in [
         ('BNM01', CommFailure.consent),
-        ('BNM02', CommFailure.noSpecialist),
+        ('BNM02', CommFailure.nobodyAnswers),
         ('40001', CommFailure.changed),
         ('42501', CommFailure.notAllowed),
         ('XX000', CommFailure.server),

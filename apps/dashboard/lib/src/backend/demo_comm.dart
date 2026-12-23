@@ -4,7 +4,8 @@ part of 'demo_backend.dart';
 // Same rules as 20261222220000_communication.sql: admins address all
 // families or any child, specialists their assigned children; whatever is
 // bound to a child needs an active consent; admins read conversations and
-// answers with a purpose (D41); audit rows without content.
+// answers with a purpose (D41) and answer as the administration (D83,
+// 20261223110000_admin_answers_families.sql); audit rows without content.
 
 class _CommItem {
   _CommItem({
@@ -42,6 +43,7 @@ mixin _DemoComm on _DemoReports {
 
   final Map<String, List<(String, String, String, DateTime)>> _commMessages =
       {}; // child → (id, sender, body, at), oldest first
+  final Set<String> _administrationMessages = {}; // ids
   final Map<(String, String), DateTime> _commRead = {}; // (child, user)
   final List<_CommItem> _announcements = [];
   final List<_CommItem> _documents = [];
@@ -69,6 +71,12 @@ mixin _DemoComm on _DemoReports {
         ago(120),
       ),
       (
+        'cm-6',
+        DemoDashboardBackend.adminId,
+        'الأخصائية ليلى في إجازة حتى الأحد. اكتبوا لنا هنا وسنرد عليكم.',
+        ago(101),
+      ),
+      (
         'cm-2',
         DemoDashboardBackend.guardianId,
         'شكرًا. لعبنا لعبة الذاكرة أمس وأحبها نور.',
@@ -81,6 +89,7 @@ mixin _DemoComm on _DemoReports {
         ago(3),
       ),
     ];
+    _administrationMessages.add('cm-6');
     for (final s in [
       DemoDashboardBackend.specialistId,
       DemoDashboardBackend.specialistTwoId,
@@ -321,6 +330,21 @@ mixin _DemoComm on _DemoReports {
     return _commMessages.keys.fold<int>(0, (n, c) => n + _unreadOf(c));
   }
 
+  Future<int> commWaiting() async {
+    await _delay();
+    _commStaff();
+    if (!_admin) _refuse();
+    return _commMessages.entries
+        .where(
+          (e) =>
+              e.value.isNotEmpty &&
+              !_fromStaff(e.value.last.$2) &&
+              _childMap[e.key]!.status == ChildStatus.active &&
+              _consented(e.key),
+        )
+        .length;
+  }
+
   Future<StaffComm> commOverview() async {
     await _delay();
     _commStaff();
@@ -420,7 +444,6 @@ mixin _DemoComm on _DemoReports {
       _commRead[(childId, me)] = messages.last.$4;
     }
     return StaffThread(
-      mayWrite: assigned,
       blocked:
           !_consented(childId) ||
           _childMap[childId]!.status != ChildStatus.active,
@@ -430,6 +453,7 @@ mixin _DemoComm on _DemoReports {
             id: m.$1,
             mine: m.$2 == me,
             fromStaff: _fromStaff(m.$2),
+            fromAdministration: _administrationMessages.contains(m.$1),
             sender: _userMap[m.$2]!.displayName,
             body: m.$3,
             createdAt: m.$4,
@@ -445,7 +469,7 @@ mixin _DemoComm on _DemoReports {
   }) async {
     await _delay();
     _commStaff();
-    if (!_isAssigned(childId, _me().id)) _refuse();
+    if (!_mine(childId)) _refuse();
     _requireOpen(childId);
     final text = body.trim();
     if (text.isEmpty || text.length > CommLimits.message) {
@@ -454,6 +478,7 @@ mixin _DemoComm on _DemoReports {
     final messages = _commMessages[childId] ??= [];
     if (messages.any((m) => m.$1 == id)) return;
     messages.add((id, _me().id, text, _clock().toUtc()));
+    if (!_isAssigned(childId, _me().id)) _administrationMessages.add(id);
     _log('comm.message_sent', target: id, child: childId);
   }
 

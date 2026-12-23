@@ -6785,9 +6785,17 @@
   "@commReadersGuardian": {
     "description": "BK-030 communication P06, parents: who reads: another guardian exists"
   },
-  "commReadersAdmin": "يمكن لإدارة المركز قراءتها عند الحاجة فقط، مع تسجيل السبب.",
+  "commReadersAdmin": "يمكن لإدارة المركز أيضًا قراءة الرسائل والرد عليك، مثلًا عند غياب الأخصائي. ويُسجَّل سبب القراءة كل مرة.",
   "@commReadersAdmin": {
-    "description": "BK-030 communication P06, parents: who reads: admin rule D41"
+    "description": "BK-144 communication P06, parents: who reads and answers besides the specialists (D41, D83)"
+  },
+  "commReadersOnlyAdmin": "لا يوجد الآن أخصائي محدد لطفلك. يمكن لإدارة المركز قراءة رسائلك والرد عليك، ويُسجَّل سبب القراءة كل مرة.",
+  "@commReadersOnlyAdmin": {
+    "description": "BK-144 communication P06, parents: who reads and answers while no specialist is assigned (D83)"
+  },
+  "commAdministration": "إدارة المركز",
+  "@commAdministration": {
+    "description": "BK-144 communication P06, parents: sender of an answer from an admin"
   },
   "commMessageLabel": "اكتب رسالتك",
   "@commMessageLabel": {
@@ -6817,9 +6825,9 @@
   "@commOtherGuardian": {
     "description": "BK-030 communication P06, parents: sender: another guardian of the child"
   },
-  "commNoSpecialist": "لم يحدد المركز أخصائيًا لطفلك بعد، لذلك لا يمكن إرسال رسائل الآن.",
-  "@commNoSpecialist": {
-    "description": "BK-030 communication P06, parents: no assigned specialist"
+  "commNobodyAnswers": "لا يوجد الآن في المركز من يرد على الرسائل، لذلك لا يمكن إرسالها. تواصل مع المركز مباشرة.",
+  "@commNobodyAnswers": {
+    "description": "BK-144 communication P06, parents: neither an assigned specialist nor an administrator"
   },
   "commBlockedConsent": "لا يمكن الإرسال لأن الموافقة غير مسجلة أو تم سحبها. يمكنك قراءة ما سبق.",
   "@commBlockedConsent": {
@@ -7157,13 +7165,30 @@
       }
     }
   },
-  "commStaffThreadNotice": "يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.",
+  "commStaffThreadNotice": "يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. ويمكن لإدارة المركز قراءتها والرد عليها بعد تسجيل السبب. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.",
   "@commStaffThreadNotice": {
     "description": "BK-030 dashboard W12: notice above the conversation"
   },
-  "commStaffReadOnly": "يكتب الرسائل الأخصائيون المكلفون بالطفل فقط.",
-  "@commStaffReadOnly": {
-    "description": "BK-030 dashboard W12: admins read only"
+  "commStaffAsAdministration": "ترى العائلة أن الرد من إدارة المركز. ويرى الأخصائيون اسمك أيضًا.",
+  "@commStaffAsAdministration": {
+    "description": "BK-144 dashboard W12: note above the text field of an admin"
+  },
+  "commStaffAdministration": "الإدارة",
+  "@commStaffAdministration": {
+    "description": "BK-144 dashboard W12: mark of a message from an admin, followed by the name"
+  },
+  "commStaffNeedsAnswer": "تنتظر ردًا",
+  "@commStaffNeedsAnswer": {
+    "description": "BK-144 dashboard W12: under a child name: the family wrote last"
+  },
+  "commStaffNeedAnswerCount": "{count, plural, =1{عائلة واحدة تنتظر ردًا} =2{عائلتان تنتظران ردًا} few{{count} عائلات تنتظر ردًا} many{{count} عائلة تنتظر ردًا} other{{count} عائلة تنتظر ردًا}}",
+  "@commStaffNeedAnswerCount": {
+    "description": "BK-144 dashboard W12: badge of the menu for admins, read by screen readers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "commStaffFamily": "العائلة",
   "@commStaffFamily": {

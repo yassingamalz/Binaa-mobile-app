@@ -2,7 +2,7 @@
 // sign-in, W01, W02, W03 (Nour), W04 (Nour), W05 (for Nour), W07 (Nour),
 // W08, W09 (Nour), W10, W11, the activity builder (BK-092) and the tabs of
 // W12 (BK-030) x Arabic (RTL) and English (LTR) x web wide and tablet
-// landscape = 68.
+// landscape = 76, BK-144 included.
 // Files in test/goldens/. Linux CI is the reference: the PNGs are made by
 // the "Update goldens" workflow, never on Windows. Regenerate with:
 //   flutter test --update-goldens test/dashboard_golden_test.dart
@@ -19,6 +19,7 @@ class _Screen {
     this.account,
     this.location, {
     this.readsFiles = false,
+    this.taps = const [],
   });
   final String id;
   final String? account;
@@ -26,6 +27,9 @@ class _Screen {
 
   /// The screen reads the bundled content with real file IO first.
   final bool readsFiles;
+
+  /// Keys tapped one after another before the screenshot.
+  final List<String> taps;
 }
 
 const _screens = [
@@ -75,6 +79,14 @@ const _screens = [
     DemoAccounts.specialist,
     '/contact?child=${DemoDashboardBackend.childNour}',
   ),
+  // An administrator, before and after giving the reason (BK-144, D83).
+  _Screen('w12_admin_list', DemoAccounts.admin, '/contact'),
+  _Screen(
+    'w12_admin_messages',
+    DemoAccounts.admin,
+    '/contact?child=${DemoDashboardBackend.childNour}',
+    taps: ['purpose_specialist_absence', 'purposeOpen'],
+  ),
   _Screen('w12_announcements', DemoAccounts.admin, '/contact/announcements'),
   _Screen('w12_appointments', DemoAccounts.lead, '/contact/appointments'),
   _Screen('w12_documents', DemoAccounts.admin, '/contact/documents'),
@@ -105,6 +117,11 @@ void main() {
               );
               await tester.pump(const Duration(milliseconds: 100));
             }
+          }
+          for (final key in screen.taps) {
+            await tester.ensureVisible(find.byKey(Key(key)));
+            await tester.tap(find.byKey(Key(key)));
+            await tester.pumpAndSettle();
           }
           await tester.runAsync(() async {
             for (final element in find.byType(Image).evaluate()) {

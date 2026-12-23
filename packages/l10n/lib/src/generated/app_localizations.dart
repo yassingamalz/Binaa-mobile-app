@@ -8843,11 +8843,23 @@ abstract class AppLocalizations {
   /// **'يقرؤها أيضًا ولي الأمر الآخر المرتبط بالطفل.'**
   String get commReadersGuardian;
 
-  /// BK-030 communication P06, parents: who reads: admin rule D41
+  /// BK-144 communication P06, parents: who reads and answers besides the specialists (D41, D83)
   ///
   /// In ar, this message translates to:
-  /// **'يمكن لإدارة المركز قراءتها عند الحاجة فقط، مع تسجيل السبب.'**
+  /// **'يمكن لإدارة المركز أيضًا قراءة الرسائل والرد عليك، مثلًا عند غياب الأخصائي. ويُسجَّل سبب القراءة كل مرة.'**
   String get commReadersAdmin;
+
+  /// BK-144 communication P06, parents: who reads and answers while no specialist is assigned (D83)
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد الآن أخصائي محدد لطفلك. يمكن لإدارة المركز قراءة رسائلك والرد عليك، ويُسجَّل سبب القراءة كل مرة.'**
+  String get commReadersOnlyAdmin;
+
+  /// BK-144 communication P06, parents: sender of an answer from an admin
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة المركز'**
+  String get commAdministration;
 
   /// BK-030 communication P06, parents: label of the message field
   ///
@@ -8891,11 +8903,11 @@ abstract class AppLocalizations {
   /// **'ولي الأمر الآخر'**
   String get commOtherGuardian;
 
-  /// BK-030 communication P06, parents: no assigned specialist
+  /// BK-144 communication P06, parents: neither an assigned specialist nor an administrator
   ///
   /// In ar, this message translates to:
-  /// **'لم يحدد المركز أخصائيًا لطفلك بعد، لذلك لا يمكن إرسال رسائل الآن.'**
-  String get commNoSpecialist;
+  /// **'لا يوجد الآن في المركز من يرد على الرسائل، لذلك لا يمكن إرسالها. تواصل مع المركز مباشرة.'**
+  String get commNobodyAnswers;
 
   /// BK-030 communication P06, parents: consent missing or withdrawn
   ///
@@ -9344,14 +9356,32 @@ abstract class AppLocalizations {
   /// BK-030 dashboard W12: notice above the conversation
   ///
   /// In ar, this message translates to:
-  /// **'يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.'**
+  /// **'يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. ويمكن لإدارة المركز قراءتها والرد عليها بعد تسجيل السبب. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.'**
   String get commStaffThreadNotice;
 
-  /// BK-030 dashboard W12: admins read only
+  /// BK-144 dashboard W12: note above the text field of an admin
   ///
   /// In ar, this message translates to:
-  /// **'يكتب الرسائل الأخصائيون المكلفون بالطفل فقط.'**
-  String get commStaffReadOnly;
+  /// **'ترى العائلة أن الرد من إدارة المركز. ويرى الأخصائيون اسمك أيضًا.'**
+  String get commStaffAsAdministration;
+
+  /// BK-144 dashboard W12: mark of a message from an admin, followed by the name
+  ///
+  /// In ar, this message translates to:
+  /// **'الإدارة'**
+  String get commStaffAdministration;
+
+  /// BK-144 dashboard W12: under a child name: the family wrote last
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتظر ردًا'**
+  String get commStaffNeedsAnswer;
+
+  /// BK-144 dashboard W12: badge of the menu for admins, read by screen readers
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{عائلة واحدة تنتظر ردًا} =2{عائلتان تنتظران ردًا} few{{count} عائلات تنتظر ردًا} many{{count} عائلة تنتظر ردًا} other{{count} عائلة تنتظر ردًا}}'**
+  String commStaffNeedAnswerCount(int count);
 
   /// BK-030 dashboard W12: mark of a message from a guardian
   ///
