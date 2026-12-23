@@ -25,8 +25,8 @@ enum CommFailure {
   /// No active consent for the child.
   consent,
 
-  /// Nobody would read the message.
-  noSpecialist,
+  /// Neither a specialist nor an administrator could answer.
+  nobodyAnswers,
 
   /// The center changed it meanwhile, or it was already answered.
   changed,
@@ -103,7 +103,7 @@ class SupabaseCommRepository implements CommRepository {
       final body = response.body;
       throw CommException(switch (body is Map ? body['code'] : null) {
         'BNM01' => CommFailure.consent,
-        'BNM02' => CommFailure.noSpecialist,
+        'BNM02' => CommFailure.nobodyAnswers,
         '40001' || '55000' => CommFailure.changed,
         '42501' => CommFailure.notAllowed,
         _ when response.statusCode == 401 || response.statusCode == 403 =>

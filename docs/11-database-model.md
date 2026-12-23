@@ -1112,17 +1112,17 @@ revoke update, delete, truncate on public.audit_log from authenticated, anon;
 
 ### 11.9 Communication (BK-030, D81)
 
-Migrations `20261222220000_communication.sql` and `20261222220001_communication_notify_retention.sql`; tests `backend/supabase/tests/sql/99_communication.sql`. All tables carry `center_id`. Texts in two languages are `jsonb` `{ar?, en?}` with at least one language.
+Migrations `20261222220000_communication.sql`, `20261222220001_communication_notify_retention.sql` and `20261223110000_admin_answers_families.sql` (BK-144); tests `backend/supabase/tests/sql/99_communication.sql` and `99_communication_admin.sql`. All tables carry `center_id`. Texts in two languages are `jsonb` `{ar?, en?}` with at least one language.
 
 | Table | Content |
 | --- | --- |
 | `comm_announcements`, `comm_announcement_children`, `comm_announcement_reads` | Title, text, status (`draft`, `published`, `withdrawn`), audience (`all`, `children`); who read it |
-| `comm_messages`, `comm_message_reads` | One conversation per child: sender, text (up to 2000 characters), time; last read time per person |
+| `comm_messages`, `comm_message_reads` | One conversation per child: sender, text (up to 2000 characters), time, `from_staff`, `from_administration` (written by an admin who is not assigned to the child, set by the server); last read time per person |
 | `comm_appointments` | Time, length, place, purpose, note, status (`proposed`, `confirmed`, `change_requested`, `cancelled`), fixed reason and note of the family, `row_version` |
 | `comm_documents`, `comm_document_reads` | Title, path, type and size of a shared file; `uploading`, `shared`, `withdrawn`. The original file name is not stored |
 | `comm_forms`, `comm_form_answers` | Questions (`yes_no`, `one_choice`, `short_text`) and one answer per child |
 
-Every write goes through a security-definer function (`guardian_comm_*`, `staff_comm_*`). Whatever is bound to a child needs an active child and an active consent. Admins read conversations and answers only through functions that ask for a purpose and write `clinical.read` (D32, D41).
+Every write goes through a security-definer function (`guardian_comm_*`, `staff_comm_*`). Whatever is bound to a child needs an active child and an active consent. Admins read conversations and answers only through functions that ask for a purpose and write `clinical.read` (D32, D41). Admins answer in every conversation of their center (D83); `comm.message_sent` records it without the text, and the family gets no name, only "administration of the center". `staff_comm_waiting` gives admins the number of conversations that wait for an answer. A family's message is refused with `BNM02` only when the child has no assigned specialist and the center has no admin.
 
 ---
 

@@ -13,11 +13,16 @@ abstract interface class CommBackend {
   /// Unread messages of the assigned children (badge of the menu).
   Future<int> commUnread();
 
+  /// Conversations of the center in which the family wrote last (badge of
+  /// the menu for admins, D83): a number only.
+  Future<int> commWaiting();
+
   /// The conversation of a child; marks it as read for an assigned
-  /// specialist. Admins must give a [purpose] (D41) and only read.
+  /// specialist. Admins must give a [purpose] (D41).
   Future<StaffThread> commThread(String childId, {AccessPurpose? purpose});
 
-  /// [id] is made once per message, so sending again stores it once.
+  /// Assigned specialists, and admins as the administration of the center
+  /// (D83). [id] is made once per message, so sending again stores it once.
   Future<void> sendCommMessage(
     String childId, {
     required String id,

@@ -156,7 +156,13 @@ const _pages = [
       ['cancelAppointment_*'],
     ],
   ),
-  _Page(DemoAccounts.admin, '/contact?child=$nour'),
+  _Page(
+    DemoAccounts.admin,
+    '/contact?child=$nour',
+    open: [
+      ['purpose_specialist_absence', 'purposeOpen'],
+    ],
+  ),
   _Page(
     DemoAccounts.admin,
     '/contact/announcements',

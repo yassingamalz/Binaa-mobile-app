@@ -1,7 +1,8 @@
 part of 'supabase_backend.dart';
 
 // Contact with families on Supabase (BK-030): the RPCs staff_comm_* of
-// 20261222220000_communication.sql and the private bucket
+// 20261222220000_communication.sql and
+// 20261223110000_admin_answers_families.sql, and the private bucket
 // `family-documents`. Every right is checked by the database.
 //
 // [Unverified] Not run against a live project yet (no project until D7).
@@ -34,6 +35,10 @@ mixin _SupabaseComm on _SupabaseSpecialist {
 
   Future<int> commUnread() async =>
       (await _rpc('staff_comm_unread', {}) as num? ?? 0).toInt();
+
+  Future<int> commWaiting() async =>
+      (await _rpc('staff_comm_waiting', {'p_center': _center}) as num? ?? 0)
+          .toInt();
 
   Future<StaffThread> commThread(
     String childId, {

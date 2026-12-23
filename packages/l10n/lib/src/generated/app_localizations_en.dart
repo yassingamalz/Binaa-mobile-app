@@ -5189,7 +5189,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commReadersAdmin =>
-      'The management of the center can read them only when needed, and the reason is recorded.';
+      'The administration of the center can also read the messages and answer you, for example when the specialist is absent. The reason for reading is recorded each time.';
+
+  @override
+  String get commReadersOnlyAdmin =>
+      'There is no specialist for your child right now. The administration of the center can read your messages and answer you. The reason for reading is recorded each time.';
+
+  @override
+  String get commAdministration => 'Administration of the center';
 
   @override
   String get commMessageLabel => 'Write your message';
@@ -5213,8 +5220,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commOtherGuardian => 'The other guardian';
 
   @override
-  String get commNoSpecialist =>
-      'The center has not chosen a specialist for your child yet, so messages cannot be sent now.';
+  String get commNobodyAnswers =>
+      'Nobody at the center can answer messages right now, so they cannot be sent. Please contact the center directly.';
 
   @override
   String get commBlockedConsent =>
@@ -5400,7 +5407,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commFormReaders =>
-      'Your child\'s specialist reads your answers. The management of the center can read them after recording a reason.';
+      'Your child\'s specialist reads your answers. The administration of the center can read them after recording a reason.';
 
   @override
   String get commYes => 'Yes';
@@ -5449,7 +5456,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commStaffNoChildren =>
-      'There are no children whose families you can contact. The management of the center assigns children to specialists.';
+      'There are no children whose families you can contact. The administration of the center assigns children to specialists.';
 
   @override
   String get commStaffPickChild =>
@@ -5486,11 +5493,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commStaffThreadNotice =>
-      'All guardians linked to the child and all specialists assigned to the child read the messages. The app tells families that answers come in working hours and that this is not for emergencies.';
+      'All guardians linked to the child and all specialists assigned to the child read the messages. The administration of the center can read and answer them after recording a reason. The app tells families that answers come in working hours and that this is not for emergencies.';
 
   @override
-  String get commStaffReadOnly =>
-      'Only the specialists assigned to the child write messages.';
+  String get commStaffAsAdministration =>
+      'The family sees that the answer comes from the administration of the center. The specialists also see your name.';
+
+  @override
+  String get commStaffAdministration => 'Administration';
+
+  @override
+  String get commStaffNeedsAnswer => 'Waits for an answer';
+
+  @override
+  String commStaffNeedAnswerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count families wait for an answer',
+      one: '1 family waits for an answer',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get commStaffFamily => 'Family';

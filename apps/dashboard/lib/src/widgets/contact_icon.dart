@@ -6,12 +6,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../scope.dart';
 
-/// Counted up when a conversation was read or written, so the menu asks for
-/// the number of unread messages again.
+/// Counted up when a conversation was read or written, so the menu counts
+/// again.
 final ValueNotifier<int> contactChanged = ValueNotifier(0);
 
-/// Menu icon of W12 with the number of unread messages from families
-/// (BK-030). Counts again on every page change.
+/// Menu icon of W12 (BK-030). For specialists the number of unread messages
+/// of their families, for admins the number of families of the center that
+/// wait for an answer (BK-144). Counts again on every page change.
 class ContactIcon extends StatefulWidget {
   const ContactIcon({super.key, required this.icon});
 
@@ -22,50 +23,59 @@ class ContactIcon extends StatefulWidget {
 }
 
 class _ContactIconState extends State<ContactIcon> {
-  int _unread = 0;
+  int _count = 0;
+
+  bool get _isAdmin =>
+      DashboardScope.of(context).session.user?.isAdmin ?? false;
 
   @override
   void initState() {
     super.initState();
-    contactChanged.addListener(_count);
+    contactChanged.addListener(_read);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    unawaited(_count());
+    unawaited(_read());
   }
 
   @override
   void didUpdateWidget(ContactIcon old) {
     super.didUpdateWidget(old);
-    unawaited(_count());
+    unawaited(_read());
   }
 
   @override
   void dispose() {
-    contactChanged.removeListener(_count);
+    contactChanged.removeListener(_read);
     super.dispose();
   }
 
-  Future<void> _count() async {
-    var unread = 0;
+  Future<void> _read() async {
+    var count = 0;
     try {
-      unread = await DashboardScope.of(context).backend.commUnread();
+      final backend = DashboardScope.of(context).backend;
+      count = await (_isAdmin ? backend.commWaiting() : backend.commUnread());
     } on Object {
       // The count is a convenience; the page itself shows errors.
     }
-    if (mounted && unread != _unread) setState(() => _unread = unread);
+    if (mounted && count != _count) setState(() => _count = count);
   }
 
   @override
-  Widget build(BuildContext context) => Badge(
-    isLabelVisible: _unread > 0,
-    backgroundColor: BinaaTokens.of(context).primary,
-    label: Text(
-      '$_unread',
-      semanticsLabel: AppLocalizations.of(context).commStaffUnread(_unread),
-    ),
-    child: Icon(widget.icon),
-  );
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Badge(
+      isLabelVisible: _count > 0,
+      backgroundColor: BinaaTokens.of(context).primary,
+      label: Text(
+        '$_count',
+        semanticsLabel: _isAdmin
+            ? l.commStaffNeedAnswerCount(_count)
+            : l.commStaffUnread(_count),
+      ),
+      child: Icon(widget.icon),
+    );
+  }
 }
