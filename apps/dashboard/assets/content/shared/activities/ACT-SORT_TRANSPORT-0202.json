@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-SORT_TRANSPORT-0202",
+  "version": 1,
+  "engineId": "ENG.CATEGORY_SORT",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.CLS",
+    "secondary": [
+      "VIS.MAS"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D3",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_sort_basket.mp3",
+      "audioGirl": "ar/audio/instr/instr_sort_basket_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_sort_basket.mp3"
+    }
+  },
+  "questionCount": 8,
+  "distractorCount": 3,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "sortBy": "place",
+    "bins": [
+      "road",
+      "rails",
+      "water",
+      "air"
+    ],
+    "binLabels": {
+      "road": "bin_road",
+      "rails": "bin_rails",
+      "water": "bin_water",
+      "air": "bin_air"
+    },
+    "binSamples": {
+      "road": "place_road",
+      "rails": "place_rails",
+      "water": "place_water",
+      "air": "place_sky"
+    }
+  },
+  "contentRef": {
+    "contentSetId": "CS-TRANSPORT-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Where each vehicle moves: road, rails, water and air together. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
+  }
+}

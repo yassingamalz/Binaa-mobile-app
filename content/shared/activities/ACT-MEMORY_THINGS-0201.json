@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-MEMORY_THINGS-0201",
+  "version": 1,
+  "engineId": "ENG.MEMORY_CARDS",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "VIS",
+  "targetSkills": {
+    "primary": "VIS.MEM",
+    "secondary": [
+      "COG.MEM",
+      "ATT.VIS"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_memory.mp3",
+      "audioGirl": "ar/audio/instr/instr_memory_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_memory.mp3"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 0,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "pairCount": 6,
+    "pairType": "identical",
+    "flipBackDelayMs": 1200
+  },
+  "contentRef": {
+    "contentSetId": "CS-RELATIONS-01",
+    "selection": "random",
+    "itemTags": {
+      "kind": "used_together"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Two cards of the same thing, with the things that are used together. BK-141, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
+  }
+}

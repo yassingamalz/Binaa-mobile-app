@@ -1,0 +1,22 @@
+{
+  "animal_dog": "dog",
+  "animal_cow": "cow",
+  "animal_sheep": "sheep",
+  "animal_tiger": "tiger",
+  "animal_wolf": "wolf",
+  "animal_polar_bear": "polar bear",
+  "animal_shark": "shark",
+  "animal_fish": "fish",
+  "animal_elephant": "elephant",
+  "bird_pigeon": "pigeon",
+  "bird_hen": "hen",
+  "bird_falcon": "falcon",
+  "home_kennel": "kennel",
+  "home_nest": "nest",
+  "home_barn": "farm",
+  "home_fishbowl": "fish bowl",
+  "home_jungle": "forest",
+  "home_sea": "sea",
+  "home_ice": "land of ice",
+  "home_mountain": "mountain"
+}

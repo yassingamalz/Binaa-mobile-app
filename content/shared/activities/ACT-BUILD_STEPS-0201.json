@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-BUILD_STEPS-0201",
+  "version": 1,
+  "engineId": "ENG.BUILD_STEPS",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.PLN",
+    "secondary": [
+      "COG.SEQ"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_build_vehicle.mp3",
+      "audioGirl": "ar/audio/instr/instr_build_vehicle_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_build_vehicle.mp3"
+    }
+  },
+  "questionCount": 3,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "builds": [
+      {
+        "item": "build_car",
+        "extras": [
+          "part_wing"
+        ],
+        "anyOrder": true
+      },
+      {
+        "item": "build_sailboat",
+        "extras": [
+          "part_wing",
+          "part_steering_wheel"
+        ],
+        "anyOrder": true
+      },
+      {
+        "item": "build_airplane",
+        "extras": [
+          "part_sail",
+          "part_anchor"
+        ],
+        "anyOrder": true
+      }
+    ],
+    "showPlace": false
+  },
+  "contentRef": {
+    "contentSetId": "CS-TRANSPORT-01",
+    "selection": "random",
+    "itemTags": {
+      "use": "parts"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "The parts of a vehicle in any order; one or two parts are of other vehicles. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
+  }
+}

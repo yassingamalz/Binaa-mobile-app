@@ -114,6 +114,50 @@ const List<String> demoActivityIds = [
   'ACT-COUNTING-0003',
   'ACT-SOUND_WORD-0005',
   'ACT-TRACE-0005',
+  // BK-138, BK-139: animals and birds – food, homes, differences, parts of
+  // the body (drafts, D6; drawings until the pictures are made). The two
+  // listening games come back by themselves when their words are recorded.
+  'ACT-CATEGORY_SORT-0101',
+  'ACT-BUBBLES-0101',
+  'ACT-MATCH_RELATED-0101',
+  'ACT-ODD_OBJECT-0101',
+  'ACT-SOUND_WORD-0101',
+  'ACT-BUILD_STEPS-0101',
+  'ACT-CATEGORY_SORT-0105',
+  'ACT-CATEGORY_SORT-0102',
+  'ACT-AUDIO_INSTRUCTIONS-0101',
+  'ACT-MATCH_RELATED-0102',
+  'ACT-MISSING_PART-0101',
+  'ACT-CATEGORY_SORT-0103',
+  'ACT-MATCH_RELATED-0103',
+  'ACT-BUILD_STEPS-0102',
+  'ACT-MATCH_RELATED-0105',
+  'ACT-CATEGORY_SORT-0104',
+  'ACT-MATCH_RELATED-0104',
+  'ACT-MATCH_RELATED-0106',
+  // BK-140, BK-141, BK-142: vehicles and where they move, where things come
+  // from and what belongs together, things of the home (drafts, D6). The
+  // last three wait for the recordings of their questions.
+  'ACT-MATCH_RELATED-0202',
+  'ACT-HIDDEN_OBJECTS-0201',
+  'ACT-SORT_TRANSPORT-0201',
+  'ACT-MATCH_RELATED-0205',
+  'ACT-COUNTING-0201',
+  'ACT-MISSING_PART-0201',
+  'ACT-SORT_ROOMS-0201',
+  'ACT-WHAT_IS_MISSING-0201',
+  'ACT-MATCH_RELATED-0203',
+  'ACT-BUILD_STEPS-0201',
+  'ACT-SORT_ELECTRIC-0201',
+  'ACT-MEMORY_THINGS-0201',
+  'ACT-MATCH_RELATED-0206',
+  'ACT-SORT_PARTS-0201',
+  'ACT-SORT_USES-0201',
+  'ACT-SORT_TRANSPORT-0202',
+  'ACT-MATCH_RELATED-0204',
+  'ACT-OBJECT_FUNCTION-0201',
+  'ACT-SOUND_WORD-0201',
+  'ACT-OBJECT_FUNCTION-0202',
 ];
 
 /// Version of the app in result events (pubspec.yaml `version`).
