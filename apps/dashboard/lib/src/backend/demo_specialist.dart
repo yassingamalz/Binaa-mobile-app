@@ -104,42 +104,64 @@ class _ContentState {
   Map<String, String>? builderFiles;
 }
 
-/// Demo activities: the real drafts of `content/` (titles from the
-/// content texts). Their review states here are fictional so the flow can
-/// be shown; in the repository they stay `draft` [Assumption – pending D6].
-LibraryActivity _demoActivity(
-  String id,
-  String engine,
-  String domain,
-  String primary,
-  List<String> secondary,
-  String ar,
-  String en, {
-  int version = 1,
-  int questions = 6,
-  int distractors = 3,
-  ReviewStatus status = ReviewStatus.published,
-  bool hasTts = false,
-  bool notes = true,
-  bool home = true,
-}) => LibraryActivity(
-  activityId: id,
-  version: version,
-  engineId: engine,
-  domain: domain,
-  primarySkill: primary,
-  secondarySkills: secondary,
-  difficulty: 'D1',
-  title: BiText(ar: ar, en: en),
-  locales: const {ContentLocale.ar, ContentLocale.en},
-  reviewStatus: status,
-  questionCount: questions,
-  distractorCount: distractors,
-  hintLevels: const [1, 2, 3, 4],
-  hasTts: hasTts,
-  assetNotesComplete: notes,
-  suitableForHome: home,
-);
+/// Games of the gap engines: drafts until the clinical owner decides (D29),
+/// so neither the child app nor the library offers them.
+const Set<String> _demoDraftEngines = {
+  'ENG.CAUSE_EFFECT',
+  'ENG.RULE_SWITCH',
+  'ENG.SOCIAL_CHOICE',
+  'ENG.TAP_ONLY',
+};
+
+/// Activities used only in the center, to show the rule (FR-PLAN-05).
+const Set<String> _demoCenterOnly = {'ACT-MEMORY_ANIMAL-0001'};
+
+/// Second versions, so that every step of the review can be shown.
+const Map<String, ReviewStatus> _demoSecondVersions = {
+  'ACT-ODD_SHAPE-0001': ReviewStatus.published,
+  'ACT-MATCH_SHAPE-0001': ReviewStatus.inReview,
+  'ACT-SORT_COLOR-0001': ReviewStatus.approved,
+  'ACT-EMOTION_FACE-0001': ReviewStatus.inReview,
+};
+
+/// Every activity of `content/` ([demoLibrary]) with fictional versions and
+/// review states, so the flow can be shown; in the repository they stay
+/// `draft` [Assumption – pending D6].
+Iterable<LibraryActivity> _demoActivities() sync* {
+  LibraryActivity version(
+    LibraryActivity a,
+    int version,
+    ReviewStatus status,
+  ) => LibraryActivity(
+    activityId: a.activityId,
+    version: version,
+    engineId: a.engineId,
+    domain: a.domain,
+    primarySkill: a.primarySkill,
+    secondarySkills: a.secondarySkills,
+    difficulty: a.difficulty,
+    title: a.title,
+    locales: a.locales,
+    reviewStatus: status,
+    questionCount: a.questionCount,
+    distractorCount: a.distractorCount,
+    hintLevels: a.hintLevels,
+    // One version waits for a recorded voice (docs/18 §2.1).
+    hasTts: a.engineId == 'ENG.EMOTION_FACES' && version == 2,
+    suitableForHome: !_demoCenterOnly.contains(a.activityId),
+  );
+  for (final a in demoLibrary) {
+    yield version(
+      a,
+      1,
+      _demoDraftEngines.contains(a.engineId)
+          ? ReviewStatus.draft
+          : ReviewStatus.published,
+    );
+    final second = _demoSecondVersions[a.activityId];
+    if (second != null) yield version(a, 2, second);
+  }
+}
 
 mixin _DemoSpecialist {
   // Provided by DemoDashboardBackend.
@@ -185,114 +207,7 @@ mixin _DemoSpecialist {
 
   void _seedSpecialist(DateTime start) {
     final now = _clock();
-    for (final a in [
-      _demoActivity(
-        'ACT-ODD_SHAPE-0001',
-        'ENG.ODD_ONE_OUT',
-        'VIS',
-        'VIS.DSC',
-        ['COG.CLS', 'ATT.SEL'],
-        'الشكل المختلف',
-        'The different shape',
-      ),
-      _demoActivity(
-        'ACT-ODD_SHAPE-0001',
-        'ENG.ODD_ONE_OUT',
-        'VIS',
-        'VIS.DSC',
-        ['COG.CLS', 'ATT.SEL'],
-        'الشكل المختلف',
-        'The different shape',
-        version: 2,
-      ),
-      _demoActivity(
-        'ACT-ODD_COLOR-0001',
-        'ENG.ODD_ONE_OUT',
-        'VIS',
-        'VIS.DSC',
-        ['COG.CLS', 'ATT.SEL'],
-        'اللون المختلف',
-        'The different colour',
-      ),
-      _demoActivity(
-        'ACT-MATCH_SHAPE-0001',
-        'ENG.MATCH_IDENTICAL',
-        'VIS',
-        'VIS.MAS',
-        ['VIS.DSC', 'ATT.SEL'],
-        'الشكل المطابق',
-        'The same shape',
-      ),
-      _demoActivity(
-        'ACT-MATCH_SHAPE-0001',
-        'ENG.MATCH_IDENTICAL',
-        'VIS',
-        'VIS.MAS',
-        ['VIS.DSC', 'ATT.SEL'],
-        'الشكل المطابق',
-        'The same shape',
-        version: 2,
-        status: ReviewStatus.inReview,
-      ),
-      _demoActivity(
-        'ACT-SORT_COLOR-0001',
-        'ENG.CATEGORY_SORT',
-        'COG',
-        'COG.CLS',
-        ['VIS.MAS'],
-        'صنّف الألوان',
-        'Sort the colours',
-        distractors: 1,
-      ),
-      _demoActivity(
-        'ACT-SORT_COLOR-0001',
-        'ENG.CATEGORY_SORT',
-        'COG',
-        'COG.CLS',
-        ['VIS.MAS'],
-        'صنّف الألوان',
-        'Sort the colours',
-        version: 2,
-        distractors: 1,
-        status: ReviewStatus.approved,
-      ),
-      _demoActivity(
-        'ACT-MEMORY_ANIMAL-0001',
-        'ENG.MEMORY_CARDS',
-        'COG',
-        'COG.MEM',
-        ['VIS.MEM', 'ATT.VIS'],
-        'لعبة الذاكرة – الحيوانات',
-        'Memory game – animals',
-        questions: 4,
-        distractors: 0,
-        home: false,
-      ),
-      _demoActivity(
-        'ACT-MEMORY_SHAPE-0001',
-        'ENG.MEMORY_CARDS',
-        'COG',
-        'COG.MEM',
-        ['VIS.MEM', 'ATT.VIS'],
-        'لعبة الذاكرة – الأشكال',
-        'Memory game – shapes',
-        questions: 4,
-        distractors: 0,
-        status: ReviewStatus.draft,
-      ),
-      _demoActivity(
-        'ACT-EMOTION_FACE-0001',
-        'ENG.EMOTION_FACES',
-        'SOC',
-        'SOC.EMR',
-        ['LNG.VOC'],
-        'المشاعر',
-        'Feelings',
-        distractors: 2,
-        status: ReviewStatus.inReview,
-        hasTts: true,
-      ),
-    ]) {
+    for (final a in _demoActivities()) {
       final state = _ContentState(a);
       if (a.reviewStatus == ReviewStatus.approved ||
           a.reviewStatus == ReviewStatus.published) {

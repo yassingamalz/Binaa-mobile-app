@@ -40,6 +40,7 @@ void main() {
       location: '/library?child=$nour',
       locale: const Locale('en'),
     );
+    await searchLibrary(tester, 'ACT-ODD_COLOR-0001');
     await tester.tap(find.byKey(const Key('assign_ACT-ODD_COLOR-0001')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('assignPanel')), findsOneWidget);
@@ -148,6 +149,7 @@ void main() {
     expect(find.byKey(const Key('newer_asg-nour-1')), findsOneWidget);
     await _menu(tester, 'asg-nour-1', 'menuReplace');
     expect(currentPath(tester), '/library');
+    await searchLibrary(tester, 'ACT-ODD_SHAPE-0001');
     await _tap(tester, const Key('assign_ACT-ODD_SHAPE-0001'));
     await tester.ensureVisible(find.byKey(const Key('assignSave')));
     await tester.tap(find.byKey(const Key('assignSave')));
@@ -210,7 +212,7 @@ void main() {
       days: days,
     );
     await expectLater(
-      backend.assignActivity(nour, draft('ACT-MEMORY_SHAPE-0001')),
+      backend.assignActivity(nour, draft('ACT-RULE_SWITCH-0001')),
       kind(BackendErrorKind.notAssignable),
       reason: 'draft content cannot be assigned (FR-LIB-07)',
     );

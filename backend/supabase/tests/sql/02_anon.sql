@@ -13,6 +13,7 @@ select tests.throws($$select public.ingest_events('00000000-0000-4000-9000-00000
 select tests.throws($$select public.admin_read_child_clinical('00000000-0000-4000-b000-000000000001', 'case_review')$$,
                     '42501', 'anon cannot call admin_read_child_clinical');
 select tests.throws($$select public.verify_staff_pin('4826')$$, '42501', 'anon cannot call verify_staff_pin');
+select tests.throws('select public.has_staff_pin()', '42501', 'anon cannot call has_staff_pin (BK-150)');
 select tests.throws('select * from private.staff_pins', '42501', 'anon cannot read staff_pins');
 select tests.is(tests.rows('select * from storage.objects'), 0::bigint, 'anon sees no storage objects');
 

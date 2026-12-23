@@ -9,9 +9,21 @@ import 'package:material_ui/material_ui.dart';
 
 import 'helpers/pump.dart';
 
-Future<void> _open(WidgetTester tester, String key) async {
-  await tester.ensureVisible(find.byKey(Key('content_$key')));
+/// The list holds every activity: rows are built while scrolling.
+Future<void> _scrollTo(WidgetTester tester, Key key) async {
+  await tester.scrollUntilVisible(
+    find.byKey(key),
+    400,
+    scrollable: find.descendant(
+      of: find.byKey(const Key('contentList')),
+      matching: find.byType(Scrollable),
+    ),
+  );
   await tester.pumpAndSettle();
+}
+
+Future<void> _open(WidgetTester tester, String key) async {
+  await _scrollTo(tester, Key('content_$key'));
   await tester.tap(find.byKey(Key('content_$key')));
   await tester.pumpAndSettle();
 }
@@ -39,8 +51,9 @@ void main() {
       locale: const Locale('en'),
     );
     expect(find.byKey(const Key('contentList')), findsOneWidget);
+    await _scrollTo(tester, const Key('blocker_ACT-EMOTION_FACE-0001@2_tts'));
     expect(
-      find.byKey(const Key('blocker_ACT-EMOTION_FACE-0001@1_tts')),
+      find.byKey(const Key('blocker_ACT-EMOTION_FACE-0001@2_tts')),
       findsOneWidget,
     );
     await _open(tester, 'ACT-MATCH_SHAPE-0001@2');
@@ -156,7 +169,7 @@ void main() {
     await expectLater(
       backend.reviewContent(
         'ACT-EMOTION_FACE-0001',
-        1,
+        2,
         ReviewStatus.approved,
         checklist: all,
       ),
@@ -179,7 +192,7 @@ void main() {
     );
     // A draft cannot jump to published.
     await expectLater(
-      backend.reviewContent('ACT-MEMORY_SHAPE-0001', 1, ReviewStatus.approved),
+      backend.reviewContent('ACT-RULE_SWITCH-0001', 1, ReviewStatus.approved),
       _kind(BackendErrorKind.invalidInput),
     );
   });

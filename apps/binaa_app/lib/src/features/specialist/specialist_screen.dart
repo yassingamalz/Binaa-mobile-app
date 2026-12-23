@@ -105,13 +105,13 @@ class _PinPadState extends State<PinPad> {
   }
 }
 
-enum _Step { enterPin, setPin, repeatPin, password, children }
+enum _Step { checking, enterPin, setPin, repeatPin, password, children }
 
 /// S01 – Specialist unlock and child switcher (BK-043; D11, D42, FR-ID-08,
 /// FR-CS-01, NFR-SEC-06).
 ///
 /// The specialist enters the PIN (checked on the server, D42); without a
-/// PIN yet, sets one (twice); a locked PIN is replaced after the account
+/// PIN yet, the screen says so at once and asks to choose one, twice (BK-150); a locked PIN is replaced after the account
 /// password. Then only the assigned children are listed; choosing one
 /// starts child mode for that child and clears the previous child's state
 /// (the session does it, [SessionController.startChildMode]).
@@ -136,11 +136,31 @@ class SpecialistScreen extends ConsumerStatefulWidget {
 class _SpecialistScreenState extends ConsumerState<SpecialistScreen> {
   late _Step _step = ref.read(sessionProvider).specialistUnlocked
       ? _Step.children
-      : _Step.enterPin;
+      : _Step.checking;
   String? _message;
   String _firstPin = '';
   bool _busy = false;
   final _password = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    if (_step == _Step.checking) _checkPin();
+  }
+
+  /// The first time there is no PIN yet: "choose your PIN" at once
+  /// (BK-150). When the server cannot say, the PIN is asked for and
+  /// [_verify] still finds out.
+  Future<void> _checkPin() async {
+    var chosen = true;
+    try {
+      chosen = await ref.read(authRepositoryProvider).hasStaffPin();
+    } on Object {
+      chosen = true;
+    }
+    if (!mounted || _step != _Step.checking) return;
+    setState(() => _step = chosen ? _Step.enterPin : _Step.setPin);
+  }
 
   @override
   void dispose() {
@@ -263,6 +283,7 @@ class _SpecialistScreenState extends ConsumerState<SpecialistScreen> {
       picture: AdultPicture.specialist,
       largePicture: _step != _Step.children,
       children: switch (_step) {
+        _Step.checking => const [Center(child: CircularProgressIndicator())],
         _Step.enterPin => [
           PinPad(
             prompt: l10n.pinGateBody,
@@ -305,6 +326,8 @@ class _SpecialistScreenState extends ConsumerState<SpecialistScreen> {
             key: const Key('pinResetPasswordField'),
             controller: _password,
             obscureText: true,
+            textInputAction: TextInputAction.done,
+            onSubmitted: (_) => _busy ? null : _confirmPassword(),
             decoration: InputDecoration(labelText: l10n.passwordLabel),
           ),
           const SizedBox(height: BinaaSpacing.md),

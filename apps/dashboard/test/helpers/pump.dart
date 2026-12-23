@@ -65,6 +65,13 @@ Future<DemoDashboardBackend> pumpDashboard(
   return b;
 }
 
+/// Writes [text] in the search of the library, which lists every game: only
+/// the cards near the top are built.
+Future<void> searchLibrary(WidgetTester tester, String text) async {
+  await tester.enterText(find.byKey(const Key('librarySearch')), text);
+  await tester.pumpAndSettle();
+}
+
 /// Signs in through the sign-in form.
 Future<void> signInWithForm(
   WidgetTester tester,

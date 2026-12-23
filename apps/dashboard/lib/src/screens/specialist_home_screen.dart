@@ -282,15 +282,36 @@ class _ChildrenTable extends StatelessWidget {
     final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final head = theme.textTheme.labelMedium?.copyWith(color: tokens.inkMuted);
-    Widget cell(String text, {int flex = 2, Key? key}) => Expanded(
+    final now = DashboardScope.of(context).now();
+    // Every column keeps some air before the next one (BK-150).
+    Widget column(Widget child, {int flex = 2}) => Expanded(
       flex: flex,
-      child: Text(
-        text,
-        key: key,
-        overflow: TextOverflow.ellipsis,
-        style: theme.textTheme.bodyMedium?.copyWith(color: tokens.ink),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.only(end: BinaaSpacing.sm),
+        child: child,
       ),
     );
+    Widget cell(String text, {Key? key}) => Text(
+      text,
+      key: key,
+      style: theme.textTheme.bodyMedium?.copyWith(color: tokens.ink),
+    );
+    // The day and, under it, the time: a whole date is wider than the
+    // column on a laptop.
+    Widget moment(DateTime? at) => at == null
+        ? cell(l.dashNever)
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              cell(formatDayShort(context, at, now)),
+              Text(
+                formatTime(context, at),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: tokens.inkMuted,
+                ),
+              ),
+            ],
+          );
     return SectionCard(
       key: const Key('homeChildren'),
       title: l.dashHomeChildren,
@@ -302,20 +323,11 @@ class _ChildrenTable extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    Expanded(flex: 3, child: Text(l.dashColChild, style: head)),
-                    Expanded(
-                      flex: 3,
-                      child: Text(l.dashColLastHome, style: head),
-                    ),
-                    Expanded(
-                      flex: 3,
-                      child: Text(l.dashLastSyncLabel, style: head),
-                    ),
-                    Expanded(
-                      flex: 2,
-                      child: Text(l.dashColThisWeek, style: head),
-                    ),
-                    Expanded(child: Text(l.dashColReady, style: head)),
+                    column(Text(l.dashColChild, style: head), flex: 3),
+                    column(Text(l.dashColLastHome, style: head)),
+                    column(Text(l.dashLastSyncLabel, style: head)),
+                    column(Text(l.dashColThisWeek, style: head)),
+                    column(Text(l.dashColReady, style: head)),
                   ],
                 ),
                 const Divider(),
@@ -329,9 +341,9 @@ class _ChildrenTable extends StatelessWidget {
                       ),
                       child: Row(
                         children: [
-                          Expanded(
+                          column(
                             flex: 3,
-                            child: Row(
+                            Row(
                               children: [
                                 InitialsAvatar(c.childName, radius: 14),
                                 const SizedBox(width: BinaaSpacing.sm),
@@ -347,28 +359,20 @@ class _ChildrenTable extends StatelessWidget {
                               ],
                             ),
                           ),
-                          cell(
-                            c.lastHomeActivityAt == null
-                                ? l.dashNever
-                                : formatDayTime(context, c.lastHomeActivityAt!),
-                            flex: 3,
-                          ),
-                          cell(
-                            c.lastSyncAt == null
-                                ? l.dashNever
-                                : formatDayTime(context, c.lastSyncAt!),
-                            flex: 3,
-                          ),
-                          cell(
-                            weekProgress(
-                              l,
-                              c.homeDoneThisWeek,
-                              c.homePlannedThisWeek,
+                          column(moment(c.lastHomeActivityAt)),
+                          column(moment(c.lastSyncAt)),
+                          column(
+                            cell(
+                              weekProgress(
+                                l,
+                                c.homeDoneThisWeek,
+                                c.homePlannedThisWeek,
+                              ),
+                              key: Key('week_${c.childId}'),
                             ),
-                            key: Key('week_${c.childId}'),
                           ),
-                          Expanded(
-                            child: Align(
+                          column(
+                            Align(
                               alignment: AlignmentDirectional.centerStart,
                               child: StatusChip(
                                 '${c.readyItems}',

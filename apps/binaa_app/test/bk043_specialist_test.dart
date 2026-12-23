@@ -28,8 +28,9 @@ void main() {
     await signInAs(tester, 'specialist@example.test');
     expect(find.byKey(const Key('specialistScreen')), findsOneWidget);
 
-    await _pin(tester, '4826'); // no PIN yet on the server
+    // No PIN yet on the server: the screen says so at once (BK-150).
     expect(find.text('Set your PIN'), findsWidgets);
+    expect(find.text('Enter your specialist PIN.'), findsNothing);
     await _pin(tester, '1111');
     expect(
       find.text('Use 4 to 8 digits, not the same digit repeated.'),

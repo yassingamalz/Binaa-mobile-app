@@ -1857,15 +1857,21 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: –
 
 ### BK-150 – Specialist and dashboard (group F)
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: type:bug, area:dashboard, area:specialist, lang:ar, lang:en
 - Story: As a specialist, I want the pages to be complete and readable, so that I lose no time.
 - Source: `docs/24-critica-indipendente.md`; approved by the user 2026-12-23
 - Acceptance criteria:
-  - [ ] C73: the library of the test data has every game; real publishing checked when the server is active (D7)
-  - [ ] C88: dates and column titles are not cut
-  - [ ] C89: Enter signs in
-  - [ ] C90: the first sign-in says that a code is to be chosen
-  - [ ] C102: no fixed direction in `web/index.html`; checked with a screen reader
+  - [x] C73: the library of the test data has every game
+  - [ ] C73: real publishing checked when the server is active (D7)
+  - [x] C88: dates and column titles are not cut
+  - [x] C89: Enter signs in
+  - [x] C90: the first sign-in says that a code is to be chosen
+  - [x] C102: no fixed direction in `web/index.html`; the regions lie on their buttons (Chromium)
+  - [ ] C102: checked with a real screen reader (final test)
+- Notes:
+  - The demo library is written by `tool/bundle_content.py` from `content/` (`demo_library.g.dart`), so it follows new games; a test compares the two. The four games of the draft engines (D29) are not offered, as in the child app.
+  - New server function `has_staff_pin` (yes or no, only for the caller's own PIN, not counted as a try; D42 unchanged). When the server cannot answer, the PIN is asked for as before.
+  - Measured in Chromium at 1280 × 800: with `dir="rtl"` all 6 regions of the sign-in page were 376 px (or, for the language button, 97 px) away and 2 lay outside the page; now all are in place, also on the specialist home in Arabic and English.
 - Depends on: D7
