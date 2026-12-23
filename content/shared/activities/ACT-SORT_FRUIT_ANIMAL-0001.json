@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-SORT_FRUIT_ANIMAL-0001",
-  "version": 2,
+  "version": 3,
   "engineId": "ENG.CATEGORY_SORT",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "COG",
+  "topic": "food",
   "targetSkills": {
     "primary": "COG.CLS",
     "secondary": [

@@ -18,6 +18,10 @@
       "items": {"$ref": "#/$defs/locale"}
     },
     "domain": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "topic": {
+      "description": "Optional (BK-143): what the game is about, for the child's topic tiles of a world with many games. The same list as ActivityTopic in packages/core_models (a test compares them). Not a skill and not used in results.",
+      "enum": ["animals", "animal_life", "birds", "transport", "home", "food", "colours_shapes", "relations", "around_us"]
+    },
     "targetSkills": {
       "type": "object",
       "required": ["primary"],

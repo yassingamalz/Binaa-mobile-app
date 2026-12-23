@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-OBJECT_FUNCTION-0001",
-  "version": 4,
+  "version": 5,
   "engineId": "ENG.OBJECT_FUNCTION",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "COG",
+  "topic": "relations",
   "targetSkills": {
     "primary": "COG.REL",
     "secondary": [

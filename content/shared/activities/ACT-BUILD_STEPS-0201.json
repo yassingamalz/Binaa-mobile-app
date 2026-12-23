@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-BUILD_STEPS-0201",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.BUILD_STEPS",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "COG",
+  "topic": "transport",
   "targetSkills": {
     "primary": "COG.PLN",
     "secondary": [

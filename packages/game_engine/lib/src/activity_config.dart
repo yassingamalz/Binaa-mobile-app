@@ -132,6 +132,7 @@ class ActivityConfig {
     required this.contentRef,
     required this.reviewStatus,
     this.difficulty,
+    this.topic,
     this.promptAudio = const {},
   });
 
@@ -166,6 +167,10 @@ class ActivityConfig {
 
   /// Ordinal difficulty label, e.g. `D1`.
   final String? difficulty;
+
+  /// What the game is about (BK-143), for the topic tiles of a world with
+  /// many games; null when it has none or one this app does not know.
+  final ActivityTopic? topic;
 
   /// Parses [json] (one activity file). Throws [ActivityDataException]
   /// with the path of the first wrong field.
@@ -230,6 +235,7 @@ class ActivityConfig {
           ? ReviewStatus.draft
           : review.field('status', ReviewStatus.fromWire),
       difficulty: r.optString('difficulty'),
+      topic: ActivityTopic.tryFromWire(r.optString('topic')),
       promptAudio: Map.unmodifiable(promptAudio),
     );
   }

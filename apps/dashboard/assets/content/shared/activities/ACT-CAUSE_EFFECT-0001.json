@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-CAUSE_EFFECT-0001",
-  "version": 4,
+  "version": 5,
   "engineId": "ENG.CAUSE_EFFECT",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "COG",
+  "topic": "relations",
   "targetSkills": {
     "primary": "COG.CAE",
     "secondary": []

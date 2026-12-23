@@ -282,6 +282,14 @@ void main() {
       );
     });
 
+    test('topic: optional, and one of a newer app is no error (BK-143)', () {
+      ActivityTopic? topic(Object? v) =>
+          ActivityConfig.fromJson({...activityJson(), 'topic': v}).topic;
+      expect(ActivityConfig.fromJson(activityJson()).topic, isNull);
+      expect(topic('birds'), ActivityTopic.birds);
+      expect(topic('from_later'), isNull);
+    });
+
     test('reads instructions per locale', () {
       final c = ActivityConfig.fromJson(activityJson());
       expect(c.instructions[ContentLocale.ar]!.audio, 'ar/a.mp3');

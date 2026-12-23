@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-MATCH_SHAPE-0001",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.MATCH_IDENTICAL",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "VIS",
+  "topic": "colours_shapes",
   "targetSkills": {
     "primary": "VIS.MAS",
     "secondary": [
