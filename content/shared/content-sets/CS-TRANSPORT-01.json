@@ -13,7 +13,8 @@
         "kind": "vehicle",
         "group": "vehicle",
         "place": "road",
-        "quarters": "full"
+        "quarters": "full",
+        "partOf": "car"
       }
     },
     {
@@ -50,184 +51,16 @@
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "shadow",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.86,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 50,
-                "cy": 87,
-                "rx": 46,
-                "ry": 4
-              }
-            ]
-          },
-          {
-            "partId": "box",
-            "fixed": true,
-            "color": "green",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 4,
-                "y": 22,
-                "w": 58,
-                "h": 50,
-                "r": 4
-              }
-            ]
-          },
-          {
-            "partId": "box_lines",
-            "fixed": true,
-            "color": "green",
-            "tint": -0.25,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 4,
-                "y": 34,
-                "w": 58,
-                "h": 3
-              },
-              {
-                "kind": "rect",
-                "x": 4,
-                "y": 56,
-                "w": 58,
-                "h": 3
-              }
-            ]
-          },
-          {
-            "partId": "cab",
-            "fixed": true,
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 64 36 L 80 36 Q 84 36 86 40 L 94 56 Q 96 58 96 62 L 96 76 L 64 76 Z"
-              }
-            ]
-          },
-          {
-            "partId": "window",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.6,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 70 42 L 80 42 L 88 57 L 70 57 Z"
-              }
-            ]
-          },
-          {
-            "partId": "base",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.2,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 4,
-                "y": 71,
-                "w": 92,
-                "h": 7,
-                "r": 2
-              }
-            ]
-          },
-          {
-            "partId": "light",
-            "fixed": true,
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 91,
-                "y": 62,
-                "w": 5,
-                "h": 7,
-                "r": 2
-              }
-            ]
-          },
-          {
-            "partId": "handle",
-            "fixed": true,
-            "color": "ink",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 69,
-                "y": 62,
-                "w": 7,
-                "h": 2.6,
-                "r": 1
-              }
-            ]
-          },
-          {
-            "partId": "tyres",
-            "fixed": true,
-            "color": "ink",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 22,
-                "cy": 79,
-                "rx": 11,
-                "ry": 11
-              },
-              {
-                "kind": "ellipse",
-                "cx": 46,
-                "cy": 79,
-                "rx": 11,
-                "ry": 11
-              },
-              {
-                "kind": "ellipse",
-                "cx": 80,
-                "cy": 79,
-                "rx": 11,
-                "ry": 11
-              }
-            ]
-          },
-          {
-            "partId": "hubs",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.86,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 22,
-                "cy": 79,
-                "rx": 5,
-                "ry": 5
-              },
-              {
-                "kind": "ellipse",
-                "cx": 46,
-                "cy": 79,
-                "rx": 5,
-                "ry": 5
-              },
-              {
-                "kind": "ellipse",
-                "cx": 80,
-                "cy": 79,
-                "rx": 5,
-                "ry": 5
-              }
-            ]
-          }
+          {"partId":"shadow","fixed":true,"color":"ink","tint":0.86,"shapes":[{"kind":"ellipse","cx":50,"cy":87,"rx":46,"ry":4}]},
+          {"partId":"box","fixed":true,"color":"green","shapes":[{"kind":"rect","x":4,"y":22,"w":58,"h":50,"r":4}]},
+          {"partId":"box_lines","fixed":true,"color":"green","tint":-0.25,"shapes":[{"kind":"rect","x":4,"y":34,"w":58,"h":3},{"kind":"rect","x":4,"y":56,"w":58,"h":3}]},
+          {"partId":"cab","fixed":true,"color":"magenta","shapes":[{"kind":"path","d":"M 64 36 L 80 36 Q 84 36 86 40 L 94 56 Q 96 58 96 62 L 96 76 L 64 76 Z"}]},
+          {"partId":"window","fixed":true,"color":"blue","tint":0.6,"shapes":[{"kind":"path","d":"M 70 42 L 80 42 L 88 57 L 70 57 Z"}]},
+          {"partId":"base","fixed":true,"color":"ink","tint":0.2,"shapes":[{"kind":"rect","x":4,"y":71,"w":92,"h":7,"r":2}]},
+          {"partId":"light","fixed":true,"color":"yellow","shapes":[{"kind":"rect","x":91,"y":62,"w":5,"h":7,"r":2}]},
+          {"partId":"handle","fixed":true,"color":"ink","shapes":[{"kind":"rect","x":69,"y":62,"w":7,"h":2.6,"r":1}]},
+          {"partId":"tyres","fixed":true,"color":"ink","shapes":[{"kind":"ellipse","cx":22,"cy":79,"rx":11,"ry":11},{"kind":"ellipse","cx":46,"cy":79,"rx":11,"ry":11},{"kind":"ellipse","cx":80,"cy":79,"rx":11,"ry":11}]},
+          {"partId":"hubs","fixed":true,"color":"ink","tint":0.86,"shapes":[{"kind":"ellipse","cx":22,"cy":79,"rx":5,"ry":5},{"kind":"ellipse","cx":46,"cy":79,"rx":5,"ry":5},{"kind":"ellipse","cx":80,"cy":79,"rx":5,"ry":5}]}
         ]
       },
       "label": "vehicle_truck",
@@ -259,238 +92,15 @@
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "sleepers",
-            "fixed": true,
-            "color": "orange",
-            "tint": -0.45,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 5,
-                "y": 88,
-                "w": 8,
-                "h": 5,
-                "r": 1
-              },
-              {
-                "kind": "rect",
-                "x": 18,
-                "y": 88,
-                "w": 8,
-                "h": 5,
-                "r": 1
-              },
-              {
-                "kind": "rect",
-                "x": 31,
-                "y": 88,
-                "w": 8,
-                "h": 5,
-                "r": 1
-              },
-              {
-                "kind": "rect",
-                "x": 44,
-                "y": 88,
-                "w": 8,
-                "h": 5,
-                "r": 1
-              },
-              {
-                "kind": "rect",
-                "x": 57,
-                "y": 88,
-                "w": 8,
-                "h": 5,
-                "r": 1
-              },
-              {
-                "kind": "rect",
-                "x": 70,
-                "y": 88,
-                "w": 8,
-                "h": 5,
-                "r": 1
-              },
-              {
-                "kind": "rect",
-                "x": 83,
-                "y": 88,
-                "w": 8,
-                "h": 5,
-                "r": 1
-              }
-            ]
-          },
-          {
-            "partId": "rail",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.7,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 0,
-                "y": 85,
-                "w": 100,
-                "h": 4
-              }
-            ]
-          },
-          {
-            "partId": "wheels",
-            "fixed": true,
-            "color": "ink",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 16,
-                "cy": 82,
-                "rx": 5,
-                "ry": 5
-              },
-              {
-                "kind": "ellipse",
-                "cx": 28,
-                "cy": 82,
-                "rx": 5,
-                "ry": 5
-              },
-              {
-                "kind": "ellipse",
-                "cx": 72,
-                "cy": 82,
-                "rx": 5,
-                "ry": 5
-              },
-              {
-                "kind": "ellipse",
-                "cx": 84,
-                "cy": 82,
-                "rx": 5,
-                "ry": 5
-              }
-            ]
-          },
-          {
-            "partId": "body",
-            "fixed": true,
-            "color": "blue",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 14 24 L 86 24 Q 98 26 98 44 L 98 78 L 2 78 L 2 44 Q 2 26 14 24 Z"
-              }
-            ]
-          },
-          {
-            "partId": "roof",
-            "fixed": true,
-            "color": "blue",
-            "tint": -0.25,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 12,
-                "y": 20,
-                "w": 76,
-                "h": 7,
-                "r": 3
-              }
-            ]
-          },
-          {
-            "partId": "stripe",
-            "fixed": true,
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 2,
-                "y": 64,
-                "w": 96,
-                "h": 6
-              }
-            ]
-          },
-          {
-            "partId": "windows",
-            "fixed": true,
-            "color": "white",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 8,
-                "y": 34,
-                "w": 17,
-                "h": 20,
-                "r": 4
-              },
-              {
-                "kind": "rect",
-                "x": 42,
-                "y": 34,
-                "w": 17,
-                "h": 20,
-                "r": 4
-              },
-              {
-                "kind": "rect",
-                "x": 76,
-                "y": 34,
-                "w": 16,
-                "h": 20,
-                "r": 4
-              }
-            ]
-          },
-          {
-            "partId": "doors",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.5,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 28,
-                "y": 32,
-                "w": 11,
-                "h": 44,
-                "r": 2
-              },
-              {
-                "kind": "rect",
-                "x": 62,
-                "y": 32,
-                "w": 11,
-                "h": 44,
-                "r": 2
-              }
-            ]
-          },
-          {
-            "partId": "door_lines",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.4,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 33,
-                "y": 32,
-                "w": 1.2,
-                "h": 44
-              },
-              {
-                "kind": "rect",
-                "x": 67,
-                "y": 32,
-                "w": 1.2,
-                "h": 44
-              }
-            ]
-          }
+          {"partId":"sleepers","fixed":true,"color":"orange","tint":-0.45,"shapes":[{"kind":"rect","x":5,"y":88,"w":8,"h":5,"r":1},{"kind":"rect","x":18,"y":88,"w":8,"h":5,"r":1},{"kind":"rect","x":31,"y":88,"w":8,"h":5,"r":1},{"kind":"rect","x":44,"y":88,"w":8,"h":5,"r":1},{"kind":"rect","x":57,"y":88,"w":8,"h":5,"r":1},{"kind":"rect","x":70,"y":88,"w":8,"h":5,"r":1},{"kind":"rect","x":83,"y":88,"w":8,"h":5,"r":1}]},
+          {"partId":"rail","fixed":true,"color":"ink","tint":0.7,"shapes":[{"kind":"rect","x":0,"y":85,"w":100,"h":4}]},
+          {"partId":"wheels","fixed":true,"color":"ink","shapes":[{"kind":"ellipse","cx":16,"cy":82,"rx":5,"ry":5},{"kind":"ellipse","cx":28,"cy":82,"rx":5,"ry":5},{"kind":"ellipse","cx":72,"cy":82,"rx":5,"ry":5},{"kind":"ellipse","cx":84,"cy":82,"rx":5,"ry":5}]},
+          {"partId":"body","fixed":true,"color":"blue","shapes":[{"kind":"path","d":"M 14 24 L 86 24 Q 98 26 98 44 L 98 78 L 2 78 L 2 44 Q 2 26 14 24 Z"}]},
+          {"partId":"roof","fixed":true,"color":"blue","tint":-0.25,"shapes":[{"kind":"rect","x":12,"y":20,"w":76,"h":7,"r":3}]},
+          {"partId":"stripe","fixed":true,"color":"yellow","shapes":[{"kind":"rect","x":2,"y":64,"w":96,"h":6}]},
+          {"partId":"windows","fixed":true,"color":"white","shapes":[{"kind":"rect","x":8,"y":34,"w":17,"h":20,"r":4},{"kind":"rect","x":42,"y":34,"w":17,"h":20,"r":4},{"kind":"rect","x":76,"y":34,"w":16,"h":20,"r":4}]},
+          {"partId":"doors","fixed":true,"color":"blue","tint":0.5,"shapes":[{"kind":"rect","x":28,"y":32,"w":11,"h":44,"r":2},{"kind":"rect","x":62,"y":32,"w":11,"h":44,"r":2}]},
+          {"partId":"door_lines","fixed":true,"color":"ink","tint":0.4,"shapes":[{"kind":"rect","x":33,"y":32,"w":1.2,"h":44},{"kind":"rect","x":67,"y":32,"w":1.2,"h":44}]}
         ]
       },
       "label": "vehicle_metro",
@@ -512,7 +122,8 @@
         "kind": "vehicle",
         "group": "vehicle",
         "place": "water",
-        "quarters": "full"
+        "quarters": "full",
+        "partOf": "sailboat"
       }
     },
     {
@@ -522,252 +133,16 @@
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "smoke",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.86,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 74,
-                "cy": 8,
-                "rx": 7,
-                "ry": 5
-              },
-              {
-                "kind": "ellipse",
-                "cx": 84,
-                "cy": 5,
-                "rx": 6,
-                "ry": 4
-              }
-            ]
-          },
-          {
-            "partId": "funnel",
-            "fixed": true,
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 58,
-                "y": 14,
-                "w": 12,
-                "h": 20,
-                "r": 2
-              }
-            ]
-          },
-          {
-            "partId": "funnel_band",
-            "fixed": true,
-            "color": "white",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 58,
-                "y": 19,
-                "w": 12,
-                "h": 5
-              }
-            ]
-          },
-          {
-            "partId": "deck_top",
-            "fixed": true,
-            "color": "white",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 34,
-                "y": 32,
-                "w": 42,
-                "h": 12,
-                "r": 2
-              }
-            ]
-          },
-          {
-            "partId": "deck",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.86,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 22,
-                "y": 44,
-                "w": 62,
-                "h": 13,
-                "r": 2
-              }
-            ]
-          },
-          {
-            "partId": "windows",
-            "fixed": true,
-            "color": "blue",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 39,
-                "y": 35.5,
-                "w": 5.5,
-                "h": 5.5,
-                "r": 1.5
-              },
-              {
-                "kind": "rect",
-                "x": 48,
-                "y": 35.5,
-                "w": 5.5,
-                "h": 5.5,
-                "r": 1.5
-              },
-              {
-                "kind": "rect",
-                "x": 57,
-                "y": 35.5,
-                "w": 5.5,
-                "h": 5.5,
-                "r": 1.5
-              },
-              {
-                "kind": "rect",
-                "x": 66,
-                "y": 35.5,
-                "w": 5.5,
-                "h": 5.5,
-                "r": 1.5
-              },
-              {
-                "kind": "rect",
-                "x": 27,
-                "y": 47.5,
-                "w": 5.5,
-                "h": 5.5,
-                "r": 1.5
-              },
-              {
-                "kind": "rect",
-                "x": 36.4,
-                "y": 47.5,
-                "w": 5.5,
-                "h": 5.5,
-                "r": 1.5
-              },
-              {
-                "kind": "rect",
-                "x": 45.8,
-                "y": 47.5,
-                "w": 5.5,
-                "h": 5.5,
-                "r": 1.5
-              },
-              {
-                "kind": "rect",
-                "x": 55.2,
-                "y": 47.5,
-                "w": 5.5,
-                "h": 5.5,
-                "r": 1.5
-              },
-              {
-                "kind": "rect",
-                "x": 64.6,
-                "y": 47.5,
-                "w": 5.5,
-                "h": 5.5,
-                "r": 1.5
-              },
-              {
-                "kind": "rect",
-                "x": 74,
-                "y": 47.5,
-                "w": 5.5,
-                "h": 5.5,
-                "r": 1.5
-              }
-            ]
-          },
-          {
-            "partId": "hull",
-            "fixed": true,
-            "color": "blue",
-            "tint": -0.2,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 3 56 L 97 56 Q 92 82 80 86 L 20 86 Q 10 78 3 56 Z"
-              }
-            ]
-          },
-          {
-            "partId": "stripe",
-            "fixed": true,
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 9 70 L 92.5 70 L 90 75.5 L 11.5 75.5 Z"
-              }
-            ]
-          },
-          {
-            "partId": "portholes",
-            "fixed": true,
-            "color": "white",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 26,
-                "cy": 63.5,
-                "rx": 2.7,
-                "ry": 2.7
-              },
-              {
-                "kind": "ellipse",
-                "cx": 38,
-                "cy": 63.5,
-                "rx": 2.7,
-                "ry": 2.7
-              },
-              {
-                "kind": "ellipse",
-                "cx": 50,
-                "cy": 63.5,
-                "rx": 2.7,
-                "ry": 2.7
-              },
-              {
-                "kind": "ellipse",
-                "cx": 62,
-                "cy": 63.5,
-                "rx": 2.7,
-                "ry": 2.7
-              },
-              {
-                "kind": "ellipse",
-                "cx": 74,
-                "cy": 63.5,
-                "rx": 2.7,
-                "ry": 2.7
-              }
-            ]
-          },
-          {
-            "partId": "sea",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.45,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 0 82 Q 8 76 16 82 Q 24 88 32 82 Q 40 76 48 82 Q 56 88 64 82 Q 72 76 80 82 Q 90 88 100 81 L 100 96 L 0 96 Z"
-              }
-            ]
-          }
+          {"partId":"smoke","fixed":true,"color":"ink","tint":0.86,"shapes":[{"kind":"ellipse","cx":74,"cy":8,"rx":7,"ry":5},{"kind":"ellipse","cx":84,"cy":5,"rx":6,"ry":4}]},
+          {"partId":"funnel","fixed":true,"color":"magenta","shapes":[{"kind":"rect","x":58,"y":14,"w":12,"h":20,"r":2}]},
+          {"partId":"funnel_band","fixed":true,"color":"white","shapes":[{"kind":"rect","x":58,"y":19,"w":12,"h":5}]},
+          {"partId":"deck_top","fixed":true,"color":"white","shapes":[{"kind":"rect","x":34,"y":32,"w":42,"h":12,"r":2}]},
+          {"partId":"deck","fixed":true,"color":"ink","tint":0.86,"shapes":[{"kind":"rect","x":22,"y":44,"w":62,"h":13,"r":2}]},
+          {"partId":"windows","fixed":true,"color":"blue","shapes":[{"kind":"rect","x":39,"y":35.5,"w":5.5,"h":5.5,"r":1.5},{"kind":"rect","x":48,"y":35.5,"w":5.5,"h":5.5,"r":1.5},{"kind":"rect","x":57,"y":35.5,"w":5.5,"h":5.5,"r":1.5},{"kind":"rect","x":66,"y":35.5,"w":5.5,"h":5.5,"r":1.5},{"kind":"rect","x":27,"y":47.5,"w":5.5,"h":5.5,"r":1.5},{"kind":"rect","x":36.4,"y":47.5,"w":5.5,"h":5.5,"r":1.5},{"kind":"rect","x":45.8,"y":47.5,"w":5.5,"h":5.5,"r":1.5},{"kind":"rect","x":55.2,"y":47.5,"w":5.5,"h":5.5,"r":1.5},{"kind":"rect","x":64.6,"y":47.5,"w":5.5,"h":5.5,"r":1.5},{"kind":"rect","x":74,"y":47.5,"w":5.5,"h":5.5,"r":1.5}]},
+          {"partId":"hull","fixed":true,"color":"blue","tint":-0.2,"shapes":[{"kind":"path","d":"M 3 56 L 97 56 Q 92 82 80 86 L 20 86 Q 10 78 3 56 Z"}]},
+          {"partId":"stripe","fixed":true,"color":"magenta","shapes":[{"kind":"path","d":"M 9 70 L 92.5 70 L 90 75.5 L 11.5 75.5 Z"}]},
+          {"partId":"portholes","fixed":true,"color":"white","shapes":[{"kind":"ellipse","cx":26,"cy":63.5,"rx":2.7,"ry":2.7},{"kind":"ellipse","cx":38,"cy":63.5,"rx":2.7,"ry":2.7},{"kind":"ellipse","cx":50,"cy":63.5,"rx":2.7,"ry":2.7},{"kind":"ellipse","cx":62,"cy":63.5,"rx":2.7,"ry":2.7},{"kind":"ellipse","cx":74,"cy":63.5,"rx":2.7,"ry":2.7}]},
+          {"partId":"sea","fixed":true,"color":"blue","tint":0.45,"shapes":[{"kind":"path","d":"M 0 82 Q 8 76 16 82 Q 24 88 32 82 Q 40 76 48 82 Q 56 88 64 82 Q 72 76 80 82 Q 90 88 100 81 L 100 96 L 0 96 Z"}]}
         ]
       },
       "label": "vehicle_ship",
@@ -785,197 +160,16 @@
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "periscope",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.2,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 46,
-                "y": 6,
-                "w": 5,
-                "h": 24
-              },
-              {
-                "kind": "rect",
-                "x": 46,
-                "y": 6,
-                "w": 14,
-                "h": 6,
-                "r": 2
-              }
-            ]
-          },
-          {
-            "partId": "tower",
-            "fixed": true,
-            "color": "orange",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 36 40 L 40 22 L 62 22 L 66 40 Z"
-              }
-            ]
-          },
-          {
-            "partId": "propeller",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.2,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 93,
-                "cy": 48,
-                "rx": 3.5,
-                "ry": 11
-              },
-              {
-                "kind": "ellipse",
-                "cx": 93,
-                "cy": 68,
-                "rx": 3.5,
-                "ry": 11
-              }
-            ]
-          },
-          {
-            "partId": "tail",
-            "fixed": true,
-            "color": "orange",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 80 50 L 93 44 L 93 72 L 80 66 Z"
-              }
-            ]
-          },
-          {
-            "partId": "body",
-            "fixed": true,
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 48,
-                "cy": 58,
-                "rx": 43,
-                "ry": 22
-              }
-            ]
-          },
-          {
-            "partId": "belly",
-            "fixed": true,
-            "color": "yellow",
-            "tint": -0.18,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 9 67 Q 48 78 87 67 Q 74 80 48 80 Q 22 80 9 67 Z"
-              }
-            ]
-          },
-          {
-            "partId": "window_frames",
-            "fixed": true,
-            "color": "orange",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 26,
-                "cy": 55,
-                "rx": 9,
-                "ry": 9
-              },
-              {
-                "kind": "ellipse",
-                "cx": 48,
-                "cy": 55,
-                "rx": 9,
-                "ry": 9
-              },
-              {
-                "kind": "ellipse",
-                "cx": 70,
-                "cy": 55,
-                "rx": 9,
-                "ry": 9
-              }
-            ]
-          },
-          {
-            "partId": "windows",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.6,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 26,
-                "cy": 55,
-                "rx": 6,
-                "ry": 6
-              },
-              {
-                "kind": "ellipse",
-                "cx": 48,
-                "cy": 55,
-                "rx": 6,
-                "ry": 6
-              },
-              {
-                "kind": "ellipse",
-                "cx": 70,
-                "cy": 55,
-                "rx": 6,
-                "ry": 6
-              }
-            ]
-          },
-          {
-            "partId": "bubbles",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.5,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 12,
-                "cy": 24,
-                "rx": 4,
-                "ry": 4
-              },
-              {
-                "kind": "ellipse",
-                "cx": 20,
-                "cy": 14,
-                "rx": 3,
-                "ry": 3
-              },
-              {
-                "kind": "ellipse",
-                "cx": 9,
-                "cy": 9,
-                "rx": 2.4,
-                "ry": 2.4
-              }
-            ]
-          },
-          {
-            "partId": "sea",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.45,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 0 88 Q 10 82 20 88 Q 30 94 40 88 Q 50 82 60 88 Q 70 94 80 88 Q 90 82 100 88 L 100 98 L 0 98 Z"
-              }
-            ]
-          }
+          {"partId":"periscope","fixed":true,"color":"ink","tint":0.2,"shapes":[{"kind":"rect","x":46,"y":6,"w":5,"h":24},{"kind":"rect","x":46,"y":6,"w":14,"h":6,"r":2}]},
+          {"partId":"tower","fixed":true,"color":"orange","shapes":[{"kind":"path","d":"M 36 40 L 40 22 L 62 22 L 66 40 Z"}]},
+          {"partId":"propeller","fixed":true,"color":"ink","tint":0.2,"shapes":[{"kind":"ellipse","cx":93,"cy":48,"rx":3.5,"ry":11},{"kind":"ellipse","cx":93,"cy":68,"rx":3.5,"ry":11}]},
+          {"partId":"tail","fixed":true,"color":"orange","shapes":[{"kind":"path","d":"M 80 50 L 93 44 L 93 72 L 80 66 Z"}]},
+          {"partId":"body","fixed":true,"color":"yellow","shapes":[{"kind":"ellipse","cx":48,"cy":58,"rx":43,"ry":22}]},
+          {"partId":"belly","fixed":true,"color":"yellow","tint":-0.18,"shapes":[{"kind":"path","d":"M 9 67 Q 48 78 87 67 Q 74 80 48 80 Q 22 80 9 67 Z"}]},
+          {"partId":"window_frames","fixed":true,"color":"orange","shapes":[{"kind":"ellipse","cx":26,"cy":55,"rx":9,"ry":9},{"kind":"ellipse","cx":48,"cy":55,"rx":9,"ry":9},{"kind":"ellipse","cx":70,"cy":55,"rx":9,"ry":9}]},
+          {"partId":"windows","fixed":true,"color":"blue","tint":0.6,"shapes":[{"kind":"ellipse","cx":26,"cy":55,"rx":6,"ry":6},{"kind":"ellipse","cx":48,"cy":55,"rx":6,"ry":6},{"kind":"ellipse","cx":70,"cy":55,"rx":6,"ry":6}]},
+          {"partId":"bubbles","fixed":true,"color":"blue","tint":0.5,"shapes":[{"kind":"ellipse","cx":12,"cy":24,"rx":4,"ry":4},{"kind":"ellipse","cx":20,"cy":14,"rx":3,"ry":3},{"kind":"ellipse","cx":9,"cy":9,"rx":2.4,"ry":2.4}]},
+          {"partId":"sea","fixed":true,"color":"blue","tint":0.45,"shapes":[{"kind":"path","d":"M 0 88 Q 10 82 20 88 Q 30 94 40 88 Q 50 82 60 88 Q 70 94 80 88 Q 90 82 100 88 L 100 98 L 0 98 Z"}]}
         ]
       },
       "label": "vehicle_submarine",
@@ -997,7 +191,8 @@
         "kind": "vehicle",
         "group": "vehicle",
         "place": "air",
-        "quarters": "full"
+        "quarters": "full",
+        "partOf": "airplane"
       }
     },
     {
@@ -1007,157 +202,16 @@
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "rotor",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.2,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 6,
-                "y": 12,
-                "w": 76,
-                "h": 5,
-                "r": 2.5
-              },
-              {
-                "kind": "rect",
-                "x": 42,
-                "y": 8,
-                "w": 6,
-                "h": 18,
-                "r": 2
-              }
-            ]
-          },
-          {
-            "partId": "boom",
-            "fixed": true,
-            "color": "blue",
-            "tint": -0.15,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 58 40 L 92 30 L 95 37 L 62 58 Z"
-              }
-            ]
-          },
-          {
-            "partId": "fin",
-            "fixed": true,
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 86 20 L 95 16 L 97 38 L 88 38 Z"
-              }
-            ]
-          },
-          {
-            "partId": "tail_rotor",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.7,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 92,
-                "cy": 30,
-                "rx": 3,
-                "ry": 10
-              }
-            ]
-          },
-          {
-            "partId": "body",
-            "fixed": true,
-            "color": "blue",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 12 52 Q 14 24 44 24 Q 72 24 72 48 Q 70 72 44 72 Q 14 74 12 52 Z"
-              }
-            ]
-          },
-          {
-            "partId": "window",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.6,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 16 50 Q 18 30 38 29 L 38 50 Z"
-              }
-            ]
-          },
-          {
-            "partId": "door",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.35,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 43,
-                "y": 32,
-                "w": 17,
-                "h": 30,
-                "r": 4
-              }
-            ]
-          },
-          {
-            "partId": "door_window",
-            "fixed": true,
-            "color": "white",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 46,
-                "y": 35,
-                "w": 11,
-                "h": 11,
-                "r": 3
-              }
-            ]
-          },
-          {
-            "partId": "stripe",
-            "fixed": true,
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 14 60 L 42 60 L 42 65 L 17 65 Z"
-              }
-            ]
-          },
-          {
-            "partId": "skids",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.2,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 30.3 70.5 L 26.3 85.5 L 29.7 86.5 L 33.7 71.5 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 56.3 70.4 L 60.3 86.4 L 63.7 85.6 L 59.7 69.6 Z"
-              },
-              {
-                "kind": "rect",
-                "x": 12,
-                "y": 85,
-                "w": 66,
-                "h": 5,
-                "r": 2.5
-              }
-            ]
-          }
+          {"partId":"rotor","fixed":true,"color":"ink","tint":0.2,"shapes":[{"kind":"rect","x":6,"y":12,"w":76,"h":5,"r":2.5},{"kind":"rect","x":42,"y":8,"w":6,"h":18,"r":2}]},
+          {"partId":"boom","fixed":true,"color":"blue","tint":-0.15,"shapes":[{"kind":"path","d":"M 58 40 L 92 30 L 95 37 L 62 58 Z"}]},
+          {"partId":"fin","fixed":true,"color":"magenta","shapes":[{"kind":"path","d":"M 86 20 L 95 16 L 97 38 L 88 38 Z"}]},
+          {"partId":"tail_rotor","fixed":true,"color":"ink","tint":0.7,"shapes":[{"kind":"ellipse","cx":92,"cy":30,"rx":3,"ry":10}]},
+          {"partId":"body","fixed":true,"color":"blue","shapes":[{"kind":"path","d":"M 12 52 Q 14 24 44 24 Q 72 24 72 48 Q 70 72 44 72 Q 14 74 12 52 Z"}]},
+          {"partId":"window","fixed":true,"color":"blue","tint":0.6,"shapes":[{"kind":"path","d":"M 16 50 Q 18 30 38 29 L 38 50 Z"}]},
+          {"partId":"door","fixed":true,"color":"blue","tint":0.35,"shapes":[{"kind":"rect","x":43,"y":32,"w":17,"h":30,"r":4}]},
+          {"partId":"door_window","fixed":true,"color":"white","shapes":[{"kind":"rect","x":46,"y":35,"w":11,"h":11,"r":3}]},
+          {"partId":"stripe","fixed":true,"color":"yellow","shapes":[{"kind":"path","d":"M 14 60 L 42 60 L 42 65 L 17 65 Z"}]},
+          {"partId":"skids","fixed":true,"color":"ink","tint":0.2,"shapes":[{"kind":"path","d":"M 30.3 70.5 L 26.3 85.5 L 29.7 86.5 L 33.7 71.5 Z"},{"kind":"path","d":"M 56.3 70.4 L 60.3 86.4 L 63.7 85.6 L 59.7 69.6 Z"},{"kind":"rect","x":12,"y":85,"w":66,"h":5,"r":2.5}]}
         ]
       },
       "label": "vehicle_helicopter",
@@ -1175,99 +229,13 @@
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "ropes",
-            "fixed": true,
-            "color": "orange",
-            "tint": -0.45,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 35.1 60.2 L 41.1 82.2 L 42.9 81.8 L 36.9 59.8 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 63.1 59.8 L 57.1 81.8 L 58.9 82.2 L 64.9 60.2 Z"
-              }
-            ]
-          },
-          {
-            "partId": "basket",
-            "fixed": true,
-            "color": "orange",
-            "tint": -0.45,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 39 80 L 61 80 L 59 97 L 41 97 Z"
-              }
-            ]
-          },
-          {
-            "partId": "basket_rim",
-            "fixed": true,
-            "color": "orange",
-            "tint": -0.2,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 37,
-                "y": 78,
-                "w": 26,
-                "h": 5,
-                "r": 2
-              }
-            ]
-          },
-          {
-            "partId": "silk",
-            "fixed": true,
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 50 2 Q 88 4 88 36 Q 86 54 64 66 L 36 66 Q 14 54 12 36 Q 12 4 50 2 Z"
-              }
-            ]
-          },
-          {
-            "partId": "silk_side",
-            "fixed": true,
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 50 2 Q 22 8 26 38 Q 30 56 42 66 L 58 66 Q 70 56 74 38 Q 78 8 50 2 Z"
-              }
-            ]
-          },
-          {
-            "partId": "silk_middle",
-            "fixed": true,
-            "color": "purple",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 50 2 Q 38 12 39 38 Q 42 56 47 66 L 53 66 Q 58 56 61 38 Q 62 12 50 2 Z"
-              }
-            ]
-          },
-          {
-            "partId": "band",
-            "fixed": true,
-            "color": "magenta",
-            "tint": -0.2,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 35,
-                "y": 63,
-                "w": 30,
-                "h": 5,
-                "r": 2
-              }
-            ]
-          }
+          {"partId":"ropes","fixed":true,"color":"orange","tint":-0.45,"shapes":[{"kind":"path","d":"M 35.1 60.2 L 41.1 82.2 L 42.9 81.8 L 36.9 59.8 Z"},{"kind":"path","d":"M 63.1 59.8 L 57.1 81.8 L 58.9 82.2 L 64.9 60.2 Z"}]},
+          {"partId":"basket","fixed":true,"color":"orange","tint":-0.45,"shapes":[{"kind":"path","d":"M 39 80 L 61 80 L 59 97 L 41 97 Z"}]},
+          {"partId":"basket_rim","fixed":true,"color":"orange","tint":-0.2,"shapes":[{"kind":"rect","x":37,"y":78,"w":26,"h":5,"r":2}]},
+          {"partId":"silk","fixed":true,"color":"magenta","shapes":[{"kind":"path","d":"M 50 2 Q 88 4 88 36 Q 86 54 64 66 L 36 66 Q 14 54 12 36 Q 12 4 50 2 Z"}]},
+          {"partId":"silk_side","fixed":true,"color":"yellow","shapes":[{"kind":"path","d":"M 50 2 Q 22 8 26 38 Q 30 56 42 66 L 58 66 Q 70 56 74 38 Q 78 8 50 2 Z"}]},
+          {"partId":"silk_middle","fixed":true,"color":"purple","shapes":[{"kind":"path","d":"M 50 2 Q 38 12 39 38 Q 42 56 47 66 L 53 66 Q 58 56 61 38 Q 62 12 50 2 Z"}]},
+          {"partId":"band","fixed":true,"color":"magenta","tint":-0.2,"shapes":[{"kind":"rect","x":35,"y":63,"w":30,"h":5,"r":2}]}
         ]
       },
       "label": "vehicle_balloon",
@@ -1285,106 +253,12 @@
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "sky",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.65,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 2,
-                "y": 2,
-                "w": 96,
-                "h": 40,
-                "r": 8
-              }
-            ]
-          },
-          {
-            "partId": "grass",
-            "fixed": true,
-            "color": "green",
-            "tint": 0.25,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 2,
-                "y": 36,
-                "w": 96,
-                "h": 62,
-                "r": 8
-              }
-            ]
-          },
-          {
-            "partId": "trees",
-            "fixed": true,
-            "color": "green",
-            "tint": -0.1,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 14,
-                "cy": 34,
-                "rx": 11,
-                "ry": 13
-              },
-              {
-                "kind": "ellipse",
-                "cx": 88,
-                "cy": 33,
-                "rx": 10,
-                "ry": 12
-              }
-            ]
-          },
-          {
-            "partId": "road",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.35,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 42 36 L 58 36 L 92 98 L 8 98 Z"
-              }
-            ]
-          },
-          {
-            "partId": "edges",
-            "fixed": true,
-            "color": "white",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 42 36 L 43.5 36 L 15 98 L 10 98 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 58 36 L 56.5 36 L 85 98 L 90 98 Z"
-              }
-            ]
-          },
-          {
-            "partId": "dashes",
-            "fixed": true,
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 49 42 L 51 42 L 51.6 50 L 48.4 50 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 48 57 L 52 57 L 53 68 L 47 68 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 46.4 77 L 53.6 77 L 55 93 L 45 93 Z"
-              }
-            ]
-          }
+          {"partId":"sky","fixed":true,"color":"blue","tint":0.65,"shapes":[{"kind":"rect","x":2,"y":2,"w":96,"h":40,"r":8}]},
+          {"partId":"grass","fixed":true,"color":"green","tint":0.25,"shapes":[{"kind":"rect","x":2,"y":36,"w":96,"h":62,"r":8}]},
+          {"partId":"trees","fixed":true,"color":"green","tint":-0.1,"shapes":[{"kind":"ellipse","cx":14,"cy":34,"rx":11,"ry":13},{"kind":"ellipse","cx":88,"cy":33,"rx":10,"ry":12}]},
+          {"partId":"road","fixed":true,"color":"ink","tint":0.35,"shapes":[{"kind":"path","d":"M 42 36 L 58 36 L 92 98 L 8 98 Z"}]},
+          {"partId":"edges","fixed":true,"color":"white","shapes":[{"kind":"path","d":"M 42 36 L 43.5 36 L 15 98 L 10 98 Z"},{"kind":"path","d":"M 58 36 L 56.5 36 L 85 98 L 90 98 Z"}]},
+          {"partId":"dashes","fixed":true,"color":"yellow","shapes":[{"kind":"path","d":"M 49 42 L 51 42 L 51.6 50 L 48.4 50 Z"},{"kind":"path","d":"M 48 57 L 52 57 L 53 68 L 47 68 Z"},{"kind":"path","d":"M 46.4 77 L 53.6 77 L 55 93 L 45 93 Z"}]}
         ]
       },
       "label": "place_road",
@@ -1399,126 +273,12 @@
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "sky",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.65,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 2,
-                "y": 2,
-                "w": 96,
-                "h": 40,
-                "r": 8
-              }
-            ]
-          },
-          {
-            "partId": "land",
-            "fixed": true,
-            "color": "green",
-            "tint": 0.5,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 2,
-                "y": 36,
-                "w": 96,
-                "h": 62,
-                "r": 8
-              }
-            ]
-          },
-          {
-            "partId": "hills",
-            "fixed": true,
-            "color": "green",
-            "tint": 0.1,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 2 38 Q 20 18 40 37 Q 62 20 98 38 L 98 44 L 2 44 Z"
-              }
-            ]
-          },
-          {
-            "partId": "stones",
-            "fixed": true,
-            "color": "orange",
-            "tint": 0.55,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 40 38 L 60 38 L 96 98 L 4 98 Z"
-              }
-            ]
-          },
-          {
-            "partId": "sleepers",
-            "fixed": true,
-            "color": "orange",
-            "tint": -0.45,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 38,
-                "y": 42,
-                "w": 24,
-                "h": 3.4,
-                "r": 1
-              },
-              {
-                "kind": "rect",
-                "x": 33.5,
-                "y": 50,
-                "w": 33,
-                "h": 4.4,
-                "r": 1
-              },
-              {
-                "kind": "rect",
-                "x": 27.5,
-                "y": 60,
-                "w": 45,
-                "h": 5.6,
-                "r": 1
-              },
-              {
-                "kind": "rect",
-                "x": 20,
-                "y": 72.5,
-                "w": 60,
-                "h": 7,
-                "r": 1
-              },
-              {
-                "kind": "rect",
-                "x": 11,
-                "y": 87,
-                "w": 78,
-                "h": 8.4,
-                "r": 1
-              }
-            ]
-          },
-          {
-            "partId": "rails",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.2,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 44 38 L 46.4 38 L 27 98 L 19 98 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 56 38 L 53.6 38 L 73 98 L 81 98 Z"
-              }
-            ]
-          }
+          {"partId":"sky","fixed":true,"color":"blue","tint":0.65,"shapes":[{"kind":"rect","x":2,"y":2,"w":96,"h":40,"r":8}]},
+          {"partId":"land","fixed":true,"color":"green","tint":0.5,"shapes":[{"kind":"rect","x":2,"y":36,"w":96,"h":62,"r":8}]},
+          {"partId":"hills","fixed":true,"color":"green","tint":0.1,"shapes":[{"kind":"path","d":"M 2 38 Q 20 18 40 37 Q 62 20 98 38 L 98 44 L 2 44 Z"}]},
+          {"partId":"stones","fixed":true,"color":"orange","tint":0.55,"shapes":[{"kind":"path","d":"M 40 38 L 60 38 L 96 98 L 4 98 Z"}]},
+          {"partId":"sleepers","fixed":true,"color":"orange","tint":-0.45,"shapes":[{"kind":"rect","x":38,"y":42,"w":24,"h":3.4,"r":1},{"kind":"rect","x":33.5,"y":50,"w":33,"h":4.4,"r":1},{"kind":"rect","x":27.5,"y":60,"w":45,"h":5.6,"r":1},{"kind":"rect","x":20,"y":72.5,"w":60,"h":7,"r":1},{"kind":"rect","x":11,"y":87,"w":78,"h":8.4,"r":1}]},
+          {"partId":"rails","fixed":true,"color":"ink","tint":0.2,"shapes":[{"kind":"path","d":"M 44 38 L 46.4 38 L 27 98 L 19 98 Z"},{"kind":"path","d":"M 56 38 L 53.6 38 L 73 98 L 81 98 Z"}]}
         ]
       },
       "label": "place_rails",
@@ -1533,87 +293,12 @@
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "sky",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.75,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 2,
-                "y": 2,
-                "w": 96,
-                "h": 44,
-                "r": 8
-              }
-            ]
-          },
-          {
-            "partId": "sun",
-            "fixed": true,
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 76,
-                "cy": 20,
-                "rx": 10,
-                "ry": 10
-              }
-            ]
-          },
-          {
-            "partId": "sea",
-            "fixed": true,
-            "color": "blue",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 2,
-                "y": 36,
-                "w": 96,
-                "h": 62,
-                "r": 8
-              }
-            ]
-          },
-          {
-            "partId": "wave_back",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.25,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 2 46 Q 10 37 18 46 Q 26 54 34 46 Q 42 37 50 46 Q 58 54 66 46 Q 74 37 82 46 Q 90 54 98 46 L 98 60 L 2 60 Z"
-              }
-            ]
-          },
-          {
-            "partId": "wave_middle",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.45,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 2 64 Q 12 54 22 64 Q 32 73 42 64 Q 52 54 62 64 Q 72 73 82 64 Q 90 56 98 63 L 98 78 L 2 78 Z"
-              }
-            ]
-          },
-          {
-            "partId": "wave_front",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.1,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 2 82 Q 10 73 18 82 Q 26 90 34 82 Q 42 73 50 82 Q 58 90 66 82 Q 74 73 82 82 Q 90 90 98 82 L 98 90 Q 98 98 90 98 L 10 98 Q 2 98 2 90 Z"
-              }
-            ]
-          }
+          {"partId":"sky","fixed":true,"color":"blue","tint":0.75,"shapes":[{"kind":"rect","x":2,"y":2,"w":96,"h":44,"r":8}]},
+          {"partId":"sun","fixed":true,"color":"yellow","shapes":[{"kind":"ellipse","cx":76,"cy":20,"rx":10,"ry":10}]},
+          {"partId":"sea","fixed":true,"color":"blue","shapes":[{"kind":"rect","x":2,"y":36,"w":96,"h":62,"r":8}]},
+          {"partId":"wave_back","fixed":true,"color":"blue","tint":0.25,"shapes":[{"kind":"path","d":"M 2 46 Q 10 37 18 46 Q 26 54 34 46 Q 42 37 50 46 Q 58 54 66 46 Q 74 37 82 46 Q 90 54 98 46 L 98 60 L 2 60 Z"}]},
+          {"partId":"wave_middle","fixed":true,"color":"blue","tint":0.45,"shapes":[{"kind":"path","d":"M 2 64 Q 12 54 22 64 Q 32 73 42 64 Q 52 54 62 64 Q 72 73 82 64 Q 90 56 98 63 L 98 78 L 2 78 Z"}]},
+          {"partId":"wave_front","fixed":true,"color":"blue","tint":0.1,"shapes":[{"kind":"path","d":"M 2 82 Q 10 73 18 82 Q 26 90 34 82 Q 42 73 50 82 Q 58 90 66 82 Q 74 73 82 82 Q 90 90 98 82 L 98 90 Q 98 98 90 98 L 10 98 Q 2 98 2 90 Z"}]}
         ]
       },
       "label": "place_water",
@@ -1628,488 +313,15 @@
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "sky",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.4,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 2,
-                "y": 2,
-                "w": 96,
-                "h": 96,
-                "r": 10
-              }
-            ]
-          },
-          {
-            "partId": "sun_rays",
-            "fixed": true,
-            "color": "yellow",
-            "tint": 0.4,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 26,
-                "cy": 26,
-                "rx": 18,
-                "ry": 18
-              }
-            ]
-          },
-          {
-            "partId": "sun",
-            "fixed": true,
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 26,
-                "cy": 26,
-                "rx": 12,
-                "ry": 12
-              }
-            ]
-          },
-          {
-            "partId": "clouds",
-            "fixed": true,
-            "color": "white",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 48 40 Q 42.6 29.2 55.2 29.2 Q 60.6 16.6 69.6 25.6 Q 82.2 20.2 82.2 31.9 Q 91.2 36.4 84 40 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 14 72 Q 8 60 22 60 Q 28 46 38 56 Q 52 50 52 63 Q 62 68 54 72 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 68 86 Q 64.4 78.8 72.8 78.8 Q 76.4 70.4 82.4 76.4 Q 90.8 72.8 90.8 80.6 Q 96.8 83.6 92 86 Z"
-              }
-            ]
-          }
+          {"partId":"sky","fixed":true,"color":"blue","tint":0.4,"shapes":[{"kind":"rect","x":2,"y":2,"w":96,"h":96,"r":10}]},
+          {"partId":"sun_rays","fixed":true,"color":"yellow","tint":0.4,"shapes":[{"kind":"ellipse","cx":26,"cy":26,"rx":18,"ry":18}]},
+          {"partId":"sun","fixed":true,"color":"yellow","shapes":[{"kind":"ellipse","cx":26,"cy":26,"rx":12,"ry":12}]},
+          {"partId":"clouds","fixed":true,"color":"white","shapes":[{"kind":"path","d":"M 48 40 Q 42.6 29.2 55.2 29.2 Q 60.6 16.6 69.6 25.6 Q 82.2 20.2 82.2 31.9 Q 91.2 36.4 84 40 Z"},{"kind":"path","d":"M 14 72 Q 8 60 22 60 Q 28 46 38 56 Q 52 50 52 63 Q 62 68 54 72 Z"},{"kind":"path","d":"M 68 86 Q 64.4 78.8 72.8 78.8 Q 76.4 70.4 82.4 76.4 Q 90.8 72.8 90.8 80.6 Q 96.8 83.6 92 86 Z"}]}
         ]
       },
       "label": "place_sky",
       "tags": {
         "place": "air"
-      }
-    },
-    {
-      "itemId": "part_sail",
-      "visual": {
-        "kind": "drawing",
-        "width": 100,
-        "height": 100,
-        "parts": [
-          {
-            "partId": "mast",
-            "fixed": true,
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 20,
-                "y": 3,
-                "w": 6,
-                "h": 94,
-                "r": 3
-              }
-            ]
-          },
-          {
-            "partId": "boom",
-            "fixed": true,
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 20,
-                "y": 80,
-                "w": 68,
-                "h": 5,
-                "r": 2.5
-              }
-            ]
-          },
-          {
-            "partId": "sail",
-            "fixed": true,
-            "color": "white",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 28 8 Q 74 34 84 76 L 28 76 Z"
-              }
-            ]
-          },
-          {
-            "partId": "sail_line",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.86,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 28 40 L 62 40 L 64 43 L 28 43 Z"
-              }
-            ]
-          },
-          {
-            "partId": "flag",
-            "fixed": true,
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 23 3 L 6 8 L 21 14 Z"
-              }
-            ]
-          }
-        ]
-      },
-      "label": "part_sail",
-      "tags": {
-        "part": "yes"
-      }
-    },
-    {
-      "itemId": "part_wing",
-      "visual": {
-        "kind": "drawing",
-        "width": 100,
-        "height": 100,
-        "parts": [
-          {
-            "partId": "body",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.86,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 2 18 Q 50 12 98 18 L 98 50 Q 50 56 2 50 Z"
-              }
-            ]
-          },
-          {
-            "partId": "windows",
-            "fixed": true,
-            "color": "blue",
-            "tint": -0.1,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 9,
-                "y": 25,
-                "w": 8,
-                "h": 11,
-                "r": 4
-              },
-              {
-                "kind": "rect",
-                "x": 24,
-                "y": 25,
-                "w": 8,
-                "h": 11,
-                "r": 4
-              },
-              {
-                "kind": "rect",
-                "x": 39,
-                "y": 25,
-                "w": 8,
-                "h": 11,
-                "r": 4
-              },
-              {
-                "kind": "rect",
-                "x": 54,
-                "y": 25,
-                "w": 8,
-                "h": 11,
-                "r": 4
-              },
-              {
-                "kind": "rect",
-                "x": 69,
-                "y": 25,
-                "w": 8,
-                "h": 11,
-                "r": 4
-              },
-              {
-                "kind": "rect",
-                "x": 84,
-                "y": 25,
-                "w": 8,
-                "h": 11,
-                "r": 4
-              }
-            ]
-          },
-          {
-            "partId": "wing",
-            "fixed": true,
-            "color": "purple",
-            "tint": 0.25,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 30 42 L 66 42 L 88 88 Q 88 95 80 94 L 62 92 Q 56 91 54 86 Z"
-              }
-            ]
-          },
-          {
-            "partId": "wing_edge",
-            "fixed": true,
-            "color": "purple",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 58 42 L 66 42 L 88 88 Q 88 95 80 94 Z"
-              }
-            ]
-          },
-          {
-            "partId": "engine",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.45,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 34,
-                "y": 62,
-                "w": 20,
-                "h": 13,
-                "r": 6
-              }
-            ]
-          },
-          {
-            "partId": "engine_front",
-            "fixed": true,
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 37,
-                "cy": 68.5,
-                "rx": 4,
-                "ry": 6.5
-              }
-            ]
-          }
-        ]
-      },
-      "label": "part_wing",
-      "tags": {
-        "part": "yes"
-      }
-    },
-    {
-      "itemId": "part_rotor",
-      "visual": {
-        "kind": "drawing",
-        "width": 100,
-        "height": 100,
-        "parts": [
-          {
-            "partId": "roof",
-            "fixed": true,
-            "color": "blue",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 18 84 Q 22 62 50 62 Q 78 62 82 84 Z"
-              }
-            ]
-          },
-          {
-            "partId": "axle",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.7,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 45.5,
-                "y": 36,
-                "w": 9,
-                "h": 30,
-                "r": 2
-              }
-            ]
-          },
-          {
-            "partId": "blades",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.2,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 50 40 L 8 46 Q 1 44 2 38 Q 4 33 10 33 L 50 33 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 50 33 L 90 27 Q 97 27 98 33 Q 98 38 92 40 L 50 40 Z"
-              }
-            ]
-          },
-          {
-            "partId": "tips",
-            "fixed": true,
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 8 46 Q 1 44 2 38 Q 4 33 10 33 L 15 33 L 15 45 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 90 27 Q 97 27 98 33 Q 98 38 92 40 L 85 40 L 85 27.8 Z"
-              }
-            ]
-          },
-          {
-            "partId": "hub",
-            "fixed": true,
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 50,
-                "cy": 36.5,
-                "rx": 8,
-                "ry": 8
-              }
-            ]
-          }
-        ]
-      },
-      "label": "part_rotor",
-      "tags": {
-        "part": "yes"
-      }
-    },
-    {
-      "itemId": "part_handlebar",
-      "visual": {
-        "kind": "drawing",
-        "width": 100,
-        "height": 100,
-        "parts": [
-          {
-            "partId": "stem",
-            "fixed": true,
-            "color": "green",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 45,
-                "y": 40,
-                "w": 10,
-                "h": 54,
-                "r": 4
-              }
-            ]
-          },
-          {
-            "partId": "bar",
-            "fixed": true,
-            "color": "green",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 15.4 36 L 17.8 32 L 20.2 29.1 L 22.6 27.1 L 24.8 25.9 L 26.7 25.5 L 28.2 25.5 L 29.4 26 L 30.5 26.9 L 31.4 28.4 L 32.2 31.2 L 33.7 35.6 L 36.7 39.6 L 40.7 42.4 L 45.3 44 L 50 44.5 L 54.7 44 L 59.3 42.4 L 63.3 39.6 L 66.3 35.6 L 67.8 31.2 L 68.6 28.4 L 69.5 26.9 L 70.6 26 L 71.8 25.5 L 73.3 25.5 L 75.2 25.9 L 77.4 27.1 L 79.8 29.1 L 82.2 32 L 84.6 36 L 91.4 32 L 88.7 27.4 L 85.5 23.5 L 81.9 20.5 L 78.1 18.5 L 74.2 17.5 L 70.2 17.7 L 66.5 19.1 L 63.5 21.7 L 61.3 25.2 L 60.2 28.8 L 59.2 31.9 L 57.8 33.8 L 55.6 35.2 L 53 36.2 L 50 36.5 L 47 36.2 L 44.4 35.2 L 42.2 33.8 L 40.8 31.9 L 39.8 28.8 L 38.7 25.2 L 36.5 21.7 L 33.5 19.1 L 29.8 17.7 L 25.8 17.5 L 21.9 18.5 L 18.1 20.5 L 14.5 23.5 L 11.3 27.4 L 8.6 32 Z"
-              }
-            ]
-          },
-          {
-            "partId": "grips",
-            "fixed": true,
-            "color": "orange",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 11.1 23.5 L 1.1 43.5 L 10.9 48.5 L 20.9 28.5 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 79.1 28.5 L 89.1 48.5 L 98.9 43.5 L 88.9 23.5 Z"
-              }
-            ]
-          },
-          {
-            "partId": "bell",
-            "fixed": true,
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 38,
-                "cy": 24,
-                "rx": 8,
-                "ry": 8
-              }
-            ]
-          },
-          {
-            "partId": "bell_top",
-            "fixed": true,
-            "color": "yellow",
-            "tint": -0.25,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 38,
-                "cy": 16,
-                "rx": 2.6,
-                "ry": 2.6
-              }
-            ]
-          },
-          {
-            "partId": "light",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.45,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 50,
-                "cy": 58,
-                "rx": 11,
-                "ry": 11
-              }
-            ]
-          },
-          {
-            "partId": "light_glass",
-            "fixed": true,
-            "color": "yellow",
-            "tint": 0.4,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 50,
-                "cy": 58,
-                "rx": 7,
-                "ry": 7
-              }
-            ]
-          }
-        ]
-      },
-      "label": "part_handlebar",
-      "tags": {
-        "part": "yes"
       }
     },
     {
@@ -2119,436 +331,111 @@
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "rim",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.15,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 96 50 L 94.8 60.2 L 91.4 70 L 86 78.7 L 78.7 86 L 70 91.4 L 60.2 94.8 L 50 96 L 39.8 94.8 L 30 91.4 L 21.3 86 L 14 78.7 L 8.6 70 L 5.2 60.2 L 4 50 L 5.2 39.8 L 8.6 30 L 14 21.3 L 21.3 14 L 30 8.6 L 39.8 5.2 L 50 4 L 60.2 5.2 L 70 8.6 L 78.7 14 L 86 21.3 L 91.4 30 L 94.8 39.8 L 96 50 L 85 50 L 84.1 42.2 L 81.5 34.8 L 77.4 28.2 L 71.8 22.6 L 65.2 18.5 L 57.8 15.9 L 50 15 L 42.2 15.9 L 34.8 18.5 L 28.2 22.6 L 22.6 28.2 L 18.5 34.8 L 15.9 42.2 L 15 50 L 15.9 57.8 L 18.5 65.2 L 22.6 71.8 L 28.2 77.4 L 34.8 81.5 L 42.2 84.1 L 50 85 L 57.8 84.1 L 65.2 81.5 L 71.8 77.4 L 77.4 71.8 L 81.5 65.2 L 84.1 57.8 L 85 50 Z"
-              }
-            ]
-          },
-          {
-            "partId": "spokes",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.7,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 12,
-                "y": 44,
-                "w": 76,
-                "h": 11
-              },
-              {
-                "kind": "rect",
-                "x": 44.5,
-                "y": 50,
-                "w": 11,
-                "h": 40
-              }
-            ]
-          },
-          {
-            "partId": "hub",
-            "fixed": true,
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 50,
-                "cy": 50,
-                "rx": 15,
-                "ry": 15
-              }
-            ]
-          },
-          {
-            "partId": "horn",
-            "fixed": true,
-            "color": "white",
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 50,
-                "cy": 50,
-                "rx": 6,
-                "ry": 6
-              }
-            ]
-          }
+          {"partId":"rim","fixed":true,"color":"ink","tint":0.15,"shapes":[{"kind":"path","d":"M 96 50 L 94.8 60.2 L 91.4 70 L 86 78.7 L 78.7 86 L 70 91.4 L 60.2 94.8 L 50 96 L 39.8 94.8 L 30 91.4 L 21.3 86 L 14 78.7 L 8.6 70 L 5.2 60.2 L 4 50 L 5.2 39.8 L 8.6 30 L 14 21.3 L 21.3 14 L 30 8.6 L 39.8 5.2 L 50 4 L 60.2 5.2 L 70 8.6 L 78.7 14 L 86 21.3 L 91.4 30 L 94.8 39.8 L 96 50 L 85 50 L 84.1 42.2 L 81.5 34.8 L 77.4 28.2 L 71.8 22.6 L 65.2 18.5 L 57.8 15.9 L 50 15 L 42.2 15.9 L 34.8 18.5 L 28.2 22.6 L 22.6 28.2 L 18.5 34.8 L 15.9 42.2 L 15 50 L 15.9 57.8 L 18.5 65.2 L 22.6 71.8 L 28.2 77.4 L 34.8 81.5 L 42.2 84.1 L 50 85 L 57.8 84.1 L 65.2 81.5 L 71.8 77.4 L 77.4 71.8 L 81.5 65.2 L 84.1 57.8 L 85 50 Z"}]},
+          {"partId":"spokes","fixed":true,"color":"ink","tint":0.7,"shapes":[{"kind":"rect","x":12,"y":44,"w":76,"h":11},{"kind":"rect","x":44.5,"y":50,"w":11,"h":40}]},
+          {"partId":"hub","fixed":true,"color":"magenta","shapes":[{"kind":"ellipse","cx":50,"cy":50,"rx":15,"ry":15}]},
+          {"partId":"horn","fixed":true,"color":"white","shapes":[{"kind":"ellipse","cx":50,"cy":50,"rx":6,"ry":6}]}
         ]
       },
       "label": "part_steering_wheel",
       "tags": {
-        "part": "yes"
+        "partOf": "car"
       }
     },
     {
-      "itemId": "build_car",
+      "itemId": "part_car_door",
       "visual": {
         "kind": "drawing",
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "ground",
-            "fixed": true,
-            "color": "ink",
-            "tint": 0.86,
-            "shapes": [
-              {
-                "kind": "ellipse",
-                "cx": 50,
-                "cy": 89,
-                "rx": 48,
-                "ry": 5
-              }
-            ]
-          },
-          {
-            "partId": "cabin",
-            "fixed": true,
-            "color": "purple",
-            "tint": 0.15,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 12 48 Q 20 14 38 14 L 62 14 Q 78 14 89 48 Z"
-              }
-            ]
-          },
-          {
-            "partId": "body",
-            "fixed": true,
-            "color": "purple",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 3 54 Q 3 45 13 45 L 86 45 Q 98 48 98 60 L 98 75 Q 98 79 93 79 L 8 79 Q 3 79 3 75 Z"
-              }
-            ]
-          },
-          {
-            "partId": "glass",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.6,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 41,
-                "y": 20,
-                "w": 19,
-                "h": 23
-              }
-            ]
-          },
-          {
-            "partId": "windows",
-            "label": "part_windows",
-            "color": "blue",
-            "tint": 0.6,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 20 43 Q 25 20 36 20 L 36 43 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 64 20 Q 73 21 80 43 L 64 43 Z"
-              }
-            ]
-          },
-          {
-            "partId": "door",
-            "label": "part_door",
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 39 17 L 61 17 L 61 75 L 45 75 Q 39 70 39 62 Z M 42 42 L 58 42 L 58 21 L 42 21 Z M 51 51 L 51 54.5 L 58 54.5 L 58 51 Z"
-              }
-            ]
-          },
-          {
-            "partId": "light",
-            "label": "part_light",
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 84 49 Q 98 49 98 64 L 86 62 Q 82 56 84 49 Z"
-              }
-            ]
-          },
-          {
-            "partId": "wheel_back",
-            "label": "part_wheel_back",
-            "color": "ink",
-            "tint": 0.15,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 35.5 79 L 35.2 82 L 34.2 84.9 L 32.6 87.4 L 30.4 89.6 L 27.9 91.2 L 25 92.2 L 22 92.5 L 19 92.2 L 16.1 91.2 L 13.6 89.6 L 11.4 87.4 L 9.8 84.9 L 8.8 82 L 8.5 79 L 8.8 76 L 9.8 73.1 L 11.4 70.6 L 13.6 68.4 L 16.1 66.8 L 19 65.8 L 22 65.5 L 25 65.8 L 27.9 66.8 L 30.4 68.4 L 32.6 70.6 L 34.2 73.1 L 35.2 76 L 35.5 79 L 30 79 L 29.8 77.2 L 29.2 75.5 L 28.3 74 L 27 72.7 L 25.5 71.8 L 23.8 71.2 L 22 71 L 20.2 71.2 L 18.5 71.8 L 17 72.7 L 15.7 74 L 14.8 75.5 L 14.2 77.2 L 14 79 L 14.2 80.8 L 14.8 82.5 L 15.7 84 L 17 85.3 L 18.5 86.2 L 20.2 86.8 L 22 87 L 23.8 86.8 L 25.5 86.2 L 27 85.3 L 28.3 84 L 29.2 82.5 L 29.8 80.8 L 30 79 Z"
-              },
-              {
-                "kind": "ellipse",
-                "cx": 22,
-                "cy": 79,
-                "rx": 4.5,
-                "ry": 4.5
-              }
-            ]
-          },
-          {
-            "partId": "wheel_front",
-            "label": "part_wheel_front",
-            "color": "ink",
-            "tint": 0.15,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 90.5 79 L 90.2 82 L 89.2 84.9 L 87.6 87.4 L 85.4 89.6 L 82.9 91.2 L 80 92.2 L 77 92.5 L 74 92.2 L 71.1 91.2 L 68.6 89.6 L 66.4 87.4 L 64.8 84.9 L 63.8 82 L 63.5 79 L 63.8 76 L 64.8 73.1 L 66.4 70.6 L 68.6 68.4 L 71.1 66.8 L 74 65.8 L 77 65.5 L 80 65.8 L 82.9 66.8 L 85.4 68.4 L 87.6 70.6 L 89.2 73.1 L 90.2 76 L 90.5 79 L 85 79 L 84.8 77.2 L 84.2 75.5 L 83.3 74 L 82 72.7 L 80.5 71.8 L 78.8 71.2 L 77 71 L 75.2 71.2 L 73.5 71.8 L 72 72.7 L 70.7 74 L 69.8 75.5 L 69.2 77.2 L 69 79 L 69.2 80.8 L 69.8 82.5 L 70.7 84 L 72 85.3 L 73.5 86.2 L 75.2 86.8 L 77 87 L 78.8 86.8 L 80.5 86.2 L 82 85.3 L 83.3 84 L 84.2 82.5 L 84.8 80.8 L 85 79 Z"
-              },
-              {
-                "kind": "ellipse",
-                "cx": 77,
-                "cy": 79,
-                "rx": 4.5,
-                "ry": 4.5
-              }
-            ]
-          }
+          {"partId":"frame","fixed":true,"color":"magenta","tint":-0.15,"shapes":[{"kind":"path","d":"M 20 46 L 34 6 Q 36 2 42 2 L 78 2 Q 84 2 84 8 L 84 48 Z M 32 42 L 74 42 L 74 12 L 43 12 Z"}]},
+          {"partId":"window","fixed":true,"color":"blue","tint":0.6,"shapes":[{"kind":"path","d":"M 32 43 L 43 11 L 75 11 L 75 43 Z"}]},
+          {"partId":"door","fixed":true,"color":"magenta","shapes":[{"kind":"path","d":"M 18 44 L 86 44 L 86 90 Q 86 98 78 98 L 38 98 Q 34 78 18 74 Z"}]},
+          {"partId":"shade","fixed":true,"color":"magenta","tint":-0.15,"shapes":[{"kind":"rect","x":40,"y":80,"w":46,"h":5}]},
+          {"partId":"handle","fixed":true,"color":"white","shapes":[{"kind":"rect","x":60,"y":53,"w":18,"h":7,"r":3.5}]}
         ]
       },
-      "label": "build_car",
+      "label": "part_car_door",
       "tags": {
-        "use": "parts"
+        "partOf": "car"
       }
     },
     {
-      "itemId": "build_sailboat",
+      "itemId": "part_wing",
       "visual": {
         "kind": "drawing",
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "sky",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.75,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 0,
-                "y": 0,
-                "w": 100,
-                "h": 100,
-                "r": 8
-              }
-            ]
-          },
-          {
-            "partId": "sea",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.25,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 0 84 Q 10 78 20 84 Q 30 90 40 84 Q 50 78 60 84 Q 70 90 80 84 Q 90 78 100 84 L 100 100 L 0 100 Z"
-              }
-            ]
-          },
-          {
-            "partId": "mast",
-            "label": "part_mast",
-            "color": "orange",
-            "tint": -0.35,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 46,
-                "y": 10,
-                "w": 5,
-                "h": 58,
-                "r": 2
-              }
-            ]
-          },
-          {
-            "partId": "sail",
-            "label": "part_sail",
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 54 14 Q 84 34 90 62 L 54 62 Z"
-              }
-            ]
-          },
-          {
-            "partId": "flag",
-            "label": "part_flag",
-            "color": "yellow",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 46 8 L 24 14 L 46 22 Z"
-              }
-            ]
-          },
-          {
-            "partId": "hull",
-            "label": "part_hull",
-            "color": "purple",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 8 66 L 94 66 Q 88 88 74 90 L 30 90 Q 14 86 8 66 Z"
-              }
-            ]
-          }
+          {"partId":"body","fixed":true,"color":"ink","tint":0.86,"shapes":[{"kind":"path","d":"M 2 18 Q 50 12 98 18 L 98 50 Q 50 56 2 50 Z"}]},
+          {"partId":"windows","fixed":true,"color":"blue","tint":-0.1,"shapes":[{"kind":"rect","x":9,"y":25,"w":8,"h":11,"r":4},{"kind":"rect","x":24,"y":25,"w":8,"h":11,"r":4},{"kind":"rect","x":39,"y":25,"w":8,"h":11,"r":4},{"kind":"rect","x":54,"y":25,"w":8,"h":11,"r":4},{"kind":"rect","x":69,"y":25,"w":8,"h":11,"r":4},{"kind":"rect","x":84,"y":25,"w":8,"h":11,"r":4}]},
+          {"partId":"wing","fixed":true,"color":"purple","tint":0.25,"shapes":[{"kind":"path","d":"M 30 42 L 66 42 L 88 88 Q 88 95 80 94 L 62 92 Q 56 91 54 86 Z"}]},
+          {"partId":"wing_edge","fixed":true,"color":"purple","shapes":[{"kind":"path","d":"M 58 42 L 66 42 L 88 88 Q 88 95 80 94 Z"}]},
+          {"partId":"engine","fixed":true,"color":"ink","tint":0.45,"shapes":[{"kind":"rect","x":34,"y":62,"w":20,"h":13,"r":6}]},
+          {"partId":"engine_front","fixed":true,"color":"magenta","shapes":[{"kind":"ellipse","cx":37,"cy":68.5,"rx":4,"ry":6.5}]}
         ]
       },
-      "label": "build_sailboat",
+      "label": "part_wing",
       "tags": {
-        "use": "parts"
+        "partOf": "airplane"
       }
     },
     {
-      "itemId": "build_airplane",
+      "itemId": "part_plane_tail",
       "visual": {
         "kind": "drawing",
         "width": 100,
         "height": 100,
         "parts": [
-          {
-            "partId": "sky",
-            "fixed": true,
-            "color": "blue",
-            "tint": 0.75,
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 0,
-                "y": 0,
-                "w": 100,
-                "h": 100,
-                "r": 8
-              }
-            ]
-          },
-          {
-            "partId": "clouds",
-            "fixed": true,
-            "color": "white",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 9 22 Q 5.7 15.4 13.4 15.4 Q 16.7 7.7 22.2 13.2 Q 29.9 9.9 29.9 17.1 Q 35.4 19.8 31 22 Z"
-              },
-              {
-                "kind": "path",
-                "d": "M 69 92 Q 65.7 85.4 73.4 85.4 Q 76.7 77.7 82.2 83.2 Q 89.9 79.9 89.9 87 Q 95.4 89.8 91 92 Z"
-              }
-            ]
-          },
-          {
-            "partId": "tail",
-            "label": "part_tail",
-            "color": "magenta",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 72 46 L 84 14 L 96 14 L 94 50 Z"
-              }
-            ]
-          },
-          {
-            "partId": "body",
-            "fixed": true,
-            "color": "white",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 4 56 Q 8 38 34 38 L 80 42 L 97 46 Q 98 54 88 60 Q 70 70 30 70 Q 6 70 4 56 Z"
-              }
-            ]
-          },
-          {
-            "partId": "windows",
-            "label": "part_windows",
-            "color": "blue",
-            "shapes": [
-              {
-                "kind": "rect",
-                "x": 32,
-                "y": 46,
-                "w": 7,
-                "h": 9,
-                "r": 3
-              },
-              {
-                "kind": "rect",
-                "x": 43,
-                "y": 46,
-                "w": 7,
-                "h": 9,
-                "r": 3
-              },
-              {
-                "kind": "rect",
-                "x": 54,
-                "y": 46,
-                "w": 7,
-                "h": 9,
-                "r": 3
-              },
-              {
-                "kind": "rect",
-                "x": 65,
-                "y": 46,
-                "w": 7,
-                "h": 9,
-                "r": 3
-              }
-            ]
-          },
-          {
-            "partId": "front_window",
-            "label": "part_front_window",
-            "color": "ink",
-            "tint": 0.35,
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 12 47 Q 16 42 25 42 L 25 52 L 9 52 Z"
-              }
-            ]
-          },
-          {
-            "partId": "wing",
-            "label": "part_wing",
-            "color": "purple",
-            "shapes": [
-              {
-                "kind": "path",
-                "d": "M 38 60 L 62 60 L 80 90 Q 78 95 70 94 L 60 92 Z"
-              }
-            ]
-          }
+          {"partId":"body","fixed":true,"color":"ink","tint":0.86,"shapes":[{"kind":"path","d":"M 2 58 L 70 52 Q 98 54 98 62 Q 90 76 50 84 L 2 88 Z"}]},
+          {"partId":"windows","fixed":true,"color":"blue","tint":-0.1,"shapes":[{"kind":"rect","x":8,"y":64,"w":7,"h":10,"r":3.5},{"kind":"rect","x":22,"y":64,"w":7,"h":10,"r":3.5},{"kind":"rect","x":36,"y":64,"w":7,"h":10,"r":3.5}]},
+          {"partId":"fin","fixed":true,"color":"magenta","shapes":[{"kind":"path","d":"M 42 56 L 74 6 Q 76 3 80 3 L 92 3 Q 96 3 95 8 L 88 56 Z"}]},
+          {"partId":"fin_band","fixed":true,"color":"yellow","shapes":[{"kind":"path","d":"M 63 23 L 69 14 L 94 14 L 92 23 Z"}]},
+          {"partId":"small_wing","fixed":true,"color":"purple","shapes":[{"kind":"path","d":"M 58 64 L 84 62 L 98 78 Q 98 82 92 82 L 80 80 Z"}]}
         ]
       },
-      "label": "build_airplane",
+      "label": "part_plane_tail",
       "tags": {
-        "use": "parts"
+        "partOf": "airplane"
+      }
+    },
+    {
+      "itemId": "part_sail",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {"partId":"mast","fixed":true,"color":"magenta","shapes":[{"kind":"rect","x":20,"y":3,"w":6,"h":94,"r":3}]},
+          {"partId":"boom","fixed":true,"color":"magenta","shapes":[{"kind":"rect","x":20,"y":80,"w":68,"h":5,"r":2.5}]},
+          {"partId":"sail","fixed":true,"color":"white","shapes":[{"kind":"path","d":"M 28 8 Q 74 34 84 76 L 28 76 Z"}]},
+          {"partId":"sail_line","fixed":true,"color":"ink","tint":0.86,"shapes":[{"kind":"path","d":"M 28 40 L 62 40 L 64 43 L 28 43 Z"}]},
+          {"partId":"flag","fixed":true,"color":"magenta","shapes":[{"kind":"path","d":"M 23 3 L 6 8 L 21 14 Z"}]}
+        ]
+      },
+      "label": "part_sail",
+      "tags": {
+        "partOf": "sailboat"
+      }
+    },
+    {
+      "itemId": "part_anchor",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {"partId":"ring","fixed":true,"color":"ink","tint":0.4,"shapes":[{"kind":"path","d":"M 61 14 L 60.7 16.4 L 59.9 18.8 L 58.6 20.9 L 56.9 22.6 L 54.8 23.9 L 52.4 24.7 L 50 25 L 47.6 24.7 L 45.2 23.9 L 43.1 22.6 L 41.4 20.9 L 40.1 18.8 L 39.3 16.4 L 39 14 L 39.3 11.6 L 40.1 9.2 L 41.4 7.1 L 43.1 5.4 L 45.2 4.1 L 47.6 3.3 L 50 3 L 52.4 3.3 L 54.8 4.1 L 56.9 5.4 L 58.6 7.1 L 59.9 9.2 L 60.7 11.6 L 61 14 L 56 14 L 55.8 12.7 L 55.4 11.4 L 54.7 10.3 L 53.7 9.3 L 52.6 8.6 L 51.3 8.2 L 50 8 L 48.7 8.2 L 47.4 8.6 L 46.3 9.3 L 45.3 10.3 L 44.6 11.4 L 44.2 12.7 L 44 14 L 44.2 15.3 L 44.6 16.6 L 45.3 17.7 L 46.3 18.7 L 47.4 19.4 L 48.7 19.8 L 50 20 L 51.3 19.8 L 52.6 19.4 L 53.7 18.7 L 54.7 17.7 L 55.4 16.6 L 55.8 15.3 L 56 14 Z"}]},
+          {"partId":"shaft","fixed":true,"color":"ink","tint":0.25,"shapes":[{"kind":"rect","x":45,"y":24,"w":10,"h":66,"r":3}]},
+          {"partId":"bar","fixed":true,"color":"ink","tint":0.25,"shapes":[{"kind":"rect","x":26,"y":32,"w":48,"h":9,"r":4.5}]},
+          {"partId":"arms","fixed":true,"color":"ink","tint":0.25,"shapes":[{"kind":"path","d":"M 7.1 58.8 L 8.2 65.9 L 10.4 72.7 L 13.5 78.6 L 17.4 83.7 L 21.9 87.9 L 27 91.3 L 32.4 93.9 L 38.2 95.6 L 44 96.7 L 50 97 L 56 96.7 L 61.8 95.6 L 67.6 93.9 L 73 91.3 L 78.1 87.9 L 82.6 83.7 L 86.5 78.6 L 89.6 72.7 L 91.8 65.9 L 92.9 58.8 L 83.1 57.2 L 82.1 63.6 L 80.4 68.8 L 78.1 73.3 L 75.2 77 L 71.9 80.1 L 68.1 82.6 L 64 84.5 L 59.5 85.9 L 54.8 86.7 L 50 87 L 45.2 86.7 L 40.5 85.9 L 36 84.5 L 31.9 82.6 L 28.1 80.1 L 24.8 77 L 21.9 73.3 L 19.6 68.8 L 17.9 63.6 L 16.9 57.2 Z"}]},
+          {"partId":"tips","fixed":true,"color":"ink","tint":0.25,"shapes":[{"kind":"path","d":"M 2 64 L 12 44 L 25 62 Z"},{"kind":"path","d":"M 98 64 L 88 44 L 75 62 Z"}]}
+        ]
+      },
+      "label": "part_anchor",
+      "tags": {
+        "partOf": "sailboat"
       }
     }
   ]

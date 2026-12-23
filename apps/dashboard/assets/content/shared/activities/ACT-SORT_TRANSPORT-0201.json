@@ -7,11 +7,11 @@
     "ar",
     "en"
   ],
-  "domain": "COG",
+  "domain": "VIS",
   "targetSkills": {
-    "primary": "COG.CLS",
+    "primary": "VIS.MAS",
     "secondary": [
-      "VIS.MAS"
+      "COG.CLS"
     ]
   },
   "developmentalLevel": null,
