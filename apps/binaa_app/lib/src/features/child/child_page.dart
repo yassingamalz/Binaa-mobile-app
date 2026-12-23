@@ -58,10 +58,11 @@ class ChildPage extends ConsumerWidget {
             MediaQuery.textScalerOf(context).scale(titleFont) * 1.45;
         final gap = math.max(
           8 * f,
-          // Room for a child-sized button beside the title.
+          // Room for a child-sized button beside the title, with some air
+          // above it (BK-149, C92).
           action == null
               ? 0.0
-              : BinaaSizes.childTouchTarget - pad - titleHeight,
+              : BinaaSizes.childTouchTarget + 8 - pad - titleHeight,
         );
         final characterWidth = showCharacter ? size.width * 0.22 : 0.0;
         final spec = switch ((girl, pose)) {

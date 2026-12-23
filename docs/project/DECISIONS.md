@@ -846,19 +846,19 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-147, BK-128, BK-136. The spoken voices of the child stay in Egyptian Arabic.
 
 ### D85 – Limit of the enlarged text on child screens
-- Status: Open
+- Status: Decided
 - Question: The system's enlarged text changes the parent pages but hardly the child screens (limit 1.15, D58). Keep it?
 - Options: A) Keep the limit; pictures and voices guide the child  B) Raise it where there is room
 - Claude recommendation [Suggestion]: A.
-- User decision:
-- Date decided:
+- User decision: "Tieni il limite (Recommended)"
+- Date decided: 2026-12-23
 - Impact: BK-149
 
 ### D86 – Boy or girl in the center's child profile
-- Status: Open
+- Status: Decided
 - Question: Today the app keeps "boy or girl" only on the device where the parent (or the first game) said it: a second phone asks again. Should the center store it in the child's profile?
 - Options: A) Only on the device, asked once per phone  B) In the child's profile, set by the center or the parent (one more personal datum on the server: consent text and D7 to check)
 - Claude recommendation [Suggestion]: A for now; B together with the real accounts, when the legal text is reviewed.
-- User decision:
-- Date decided:
+- User decision: "Solo sul telefono (Recommended)"
+- Date decided: 2026-12-23
 - Impact: BK-147, D7, D66

@@ -320,20 +320,15 @@ class CategorySortPlayArea extends StatefulWidget {
   /// Gap between the item and the first bin, as a share of the card.
   static const double trayGapShare = 0.35;
 
-  /// Height of the bin label, as a share of the card.
-  static const double labelShare = 0.24;
+  /// Height of the bin's name inside its card, as a share of the card's
+  /// content (BK-149, C91: under the card it stood on the hills).
+  static const double labelShare = 0.28;
 
   /// Size of the item card and each bin for [area].
-  static double cardSizeFor(
-    Size area,
-    int binCount,
-    double target, {
-    bool labels = true,
-  }) {
+  static double cardSizeFor(Size area, int binCount, double target) {
     final byWidth =
         area.width / (binCount + 1 + (binCount - 1) * gapShare + trayGapShare);
-    final byHeight = area.height / (1 + (labels ? labelShare : 0));
-    return max(minCard, min(target, min(byWidth, byHeight)));
+    return max(minCard, min(target, min(byWidth, area.height)));
   }
 
   @override
@@ -363,18 +358,13 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
   @override
   Widget build(BuildContext context) {
     final trial = props.trial as CategorySortTrial;
-    final labels = trial.bins.any(_hasLabel);
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = CategorySortPlayArea.cardSizeFor(
           constraints.biggest,
           trial.bins.length,
           props.targetSize,
-          labels: labels,
         );
-        final labelHeight = labels
-            ? size * CategorySortPlayArea.labelShare
-            : 0.0;
         return Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -385,7 +375,7 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
               for (var i = 0; i < trial.bins.length; i++) ...[
                 if (i > 0)
                   SizedBox(width: size * CategorySortPlayArea.gapShare),
-                _bin(trial, trial.bins[i], size, labelHeight),
+                _bin(trial, trial.bins[i], size),
               ],
             ],
           ),
@@ -449,12 +439,7 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
     );
   }
 
-  Widget _bin(
-    CategorySortTrial trial,
-    SortBin bin,
-    double size,
-    double labelHeight,
-  ) {
+  Widget _bin(CategorySortTrial trial, SortBin bin, double size) {
     final tokens = BinaaTokens.of(context);
     final palette = BinaaPlayPalette.of(tokens);
     final state = CategorySortPreset.binState(props, bin);
@@ -465,7 +450,7 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
     final sample = props.content.item(bin.sampleItemId);
     final samplePicture = ItemPicture(
       item: sample,
-      size: landed ? inner * 0.34 : inner * 0.62,
+      size: landed ? inner * 0.3 : inner * 0.7,
       assetRoot: props.assetRoot,
     );
     final content = Stack(
@@ -495,58 +480,56 @@ class _CategorySortPlayAreaState extends State<CategorySortPlayArea> {
               ? ItemPicture(
                   key: const Key('sortItemLanded'),
                   item: props.content.item(trial.sortItemId),
-                  size: inner * 0.8,
+                  size: inner * (_hasLabel(bin) ? 0.68 : 0.8),
                   assetRoot: props.assetRoot,
                 )
               : const SizedBox.shrink(),
         ),
       ],
     );
-    final label = _hasLabel(bin)
-        ? SizedBox(
-            height: labelHeight,
-            width: size,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                _binName(bin),
-                maxLines: 1,
-                // The theme's family, so Arabic and English both render
-                // in Cairo like the rest of the player.
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                  fontWeight: BinaaFonts.extraBold,
-                  fontSize: max(BinaaTypeScale.bodyMedium, size * 0.13),
-                  color: palette.promptText,
+    final named = !_hasLabel(bin)
+        ? content
+        : Column(
+            children: [
+              Expanded(child: content),
+              SizedBox(
+                height: inner * CategorySortPlayArea.labelShare,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    _binName(bin),
+                    maxLines: 1,
+                    // The theme's family, so Arabic and English both render
+                    // in Cairo like the rest of the player.
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      fontWeight: BinaaFonts.extraBold,
+                      fontSize: max(BinaaTypeScale.bodyMedium, size * 0.13),
+                      color: palette.promptText,
+                    ),
+                  ),
                 ),
               ),
-            ),
-          )
-        : SizedBox(height: labelHeight);
+            ],
+          );
     return AnimatedOpacity(
       opacity: state == AnswerCardState.hidden ? 0 : 1,
       duration: BinaaMotion.medium,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          DragTarget<String>(
-            onWillAcceptWithDetails: (_) =>
-                _open && state != AnswerCardState.hidden,
-            onAcceptWithDetails: (_) => _choose(bin),
-            builder: (context, candidates, rejected) => AnimatedScale(
-              scale: candidates.isNotEmpty ? 1.06 : 1,
-              duration: BinaaMotion.short,
-              child: AnswerCard(
-                key: Key('answerCard_${bin.optionId}'),
-                size: size,
-                state: state,
-                semanticLabel: _binName(bin),
-                onTap: _open ? () => _choose(bin) : null,
-                child: content,
-              ),
-            ),
+      child: DragTarget<String>(
+        onWillAcceptWithDetails: (_) =>
+            _open && state != AnswerCardState.hidden,
+        onAcceptWithDetails: (_) => _choose(bin),
+        builder: (context, candidates, rejected) => AnimatedScale(
+          scale: candidates.isNotEmpty ? 1.06 : 1,
+          duration: BinaaMotion.short,
+          child: AnswerCard(
+            key: Key('answerCard_${bin.optionId}'),
+            size: size,
+            state: state,
+            semanticLabel: _binName(bin),
+            onTap: _open ? () => _choose(bin) : null,
+            child: named,
           ),
-          ExcludeSemantics(child: label),
-        ],
+        ),
       ),
     );
   }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-MEMORY_ANIMAL-0001",
-  "version": 3,
+  "version": 4,
   "engineId": "ENG.MEMORY_CARDS",
   "locales": [
     "ar",

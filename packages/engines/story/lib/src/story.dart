@@ -377,79 +377,112 @@ class _StoryPlayAreaState extends State<StoryPlayArea> {
         String number(int n) =>
             formatNumeral(n, eastern: props.easternNumerals);
         final canPrevious = page == null ? trial.afterPage > 0 : page > 0;
+        // A low area (a phone in landscape): the page buttons stand beside
+        // the page, so picture, words and answers get the whole height
+        // (BK-149, C77).
+        final low =
+            area.height < 4 * BinaaSizes.childTouchTarget &&
+            area.width > area.height * 2;
+        final beside = BinaaSizes.childTouchTarget;
+        final dots = page == null
+            ? null
+            : CounterDots(
+                key: const Key('storyPageDots'),
+                total: trial.pages.length,
+                done: page + 1,
+                dotSize: low ? min(12, area.height * 0.07) : button * 0.3,
+                semanticLabel: l10n.playPageOf(
+                  number(page + 1),
+                  number(trial.pages.length),
+                ),
+              );
+        final dotsRoom = low && dots != null ? area.height * 0.13 : 0.0;
+        final room = low
+            ? Size(
+                max(0, area.width - 2 * (beside + gap)),
+                max(0, area.height - dotsRoom),
+              )
+            : Size(area.width, body);
+        final content = page == null
+            ? ChoiceBoard(
+                key: const Key('storyQuestion'),
+                props: PlayAreaProps(
+                  trial: trial.question,
+                  phase: props.phase,
+                  hintLevel: props.hintLevel,
+                  wrongOptionId: props.wrongOptionId,
+                  content: props.content,
+                  strings: props.strings,
+                  addressee: props.addressee,
+                  onChoose: props.onChoose,
+                  targetSize: props.targetSize,
+                  assetRoot: props.assetRoot,
+                  easternNumerals: props.easternNumerals,
+                ),
+              )
+            : _PageView(
+                key: Key('storyPage_$page'),
+                props: props,
+                page: trial.pages[page],
+                size: room,
+                highlighted: _lookingBack,
+              );
+        final previous = _PageButton(
+          key: const Key('storyPrevious'),
+          size: low ? beside : button,
+          label: l10n.playPreviousPage,
+          icon: Icons.arrow_back_rounded,
+          onTap: open && canPrevious && props.phase != RunnerPhase.modelling
+              ? _previous
+              : null,
+        );
+        final next = _PageButton(
+          key: const Key('storyNext'),
+          size: low ? beside : button,
+          label: l10n.playNextPage,
+          icon: Icons.arrow_forward_rounded,
+          onTap: open && page != null ? _next : null,
+          lit: open && page != null && props.hintLevel >= 2,
+        );
+        if (low) {
+          return Row(
+            children: [
+              previous,
+              SizedBox(width: gap),
+              Expanded(
+                child: Column(
+                  children: [
+                    Expanded(child: content),
+                    if (dots != null)
+                      SizedBox(
+                        height: dotsRoom,
+                        child: Center(child: dots),
+                      ),
+                  ],
+                ),
+              ),
+              SizedBox(width: gap),
+              next,
+            ],
+          );
+        }
         return Column(
           children: [
-            SizedBox(
-              height: body,
-              child: page == null
-                  ? ChoiceBoard(
-                      key: const Key('storyQuestion'),
-                      props: PlayAreaProps(
-                        trial: trial.question,
-                        phase: props.phase,
-                        hintLevel: props.hintLevel,
-                        wrongOptionId: props.wrongOptionId,
-                        content: props.content,
-                        strings: props.strings,
-                        addressee: props.addressee,
-                        onChoose: props.onChoose,
-                        targetSize: props.targetSize,
-                        assetRoot: props.assetRoot,
-                        easternNumerals: props.easternNumerals,
-                      ),
-                    )
-                  : _PageView(
-                      key: Key('storyPage_$page'),
-                      props: props,
-                      page: trial.pages[page],
-                      size: Size(area.width, body),
-                      highlighted: _lookingBack,
-                    ),
-            ),
+            SizedBox(height: body, child: content),
             SizedBox(height: gap),
             SizedBox(
               height: button,
               child: Row(
                 children: [
-                  _PageButton(
-                    key: const Key('storyPrevious'),
-                    size: button,
-                    label: l10n.playPreviousPage,
-                    icon: Icons.arrow_back_rounded,
-                    onTap:
-                        open &&
-                            canPrevious &&
-                            props.phase != RunnerPhase.modelling
-                        ? _previous
-                        : null,
-                  ),
+                  previous,
                   Expanded(
                     child: Center(
-                      child: page == null
+                      child: dots == null
                           ? const SizedBox.shrink()
-                          : FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: CounterDots(
-                                key: const Key('storyPageDots'),
-                                total: trial.pages.length,
-                                done: page + 1,
-                                dotSize: button * 0.3,
-                                semanticLabel: l10n.playPageOf(
-                                  number(page + 1),
-                                  number(trial.pages.length),
-                                ),
-                              ),
-                            ),
+                          : FittedBox(fit: BoxFit.scaleDown, child: dots),
                     ),
                   ),
-                  _PageButton(
-                    key: const Key('storyNext'),
-                    size: button,
-                    label: l10n.playNextPage,
-                    icon: Icons.arrow_forward_rounded,
-                    onTap: open && page != null ? _next : null,
-                    lit: open && page != null && props.hintLevel >= 2,
-                  ),
+                  next,
                 ],
               ),
             ),
@@ -485,13 +518,10 @@ class _PageView extends StatelessWidget {
         : page.textKey;
     final style = Theme.of(context).textTheme.titleLarge
         ?.copyWith(color: tokens.ink);
-    final narration = Text(
-      text,
+    final narration = _FittedWords(
       key: const Key('storyNarration'),
-      textAlign: TextAlign.center,
-      maxLines: 3,
-      overflow: TextOverflow.ellipsis,
-      style: style,
+      text: text,
+      style: style ?? const TextStyle(),
     );
     final border = highlighted ? max(3.0, size.shortestSide * 0.012) : 1.5;
     // A short, wide area (phones in landscape): the narration sits beside
@@ -541,6 +571,50 @@ class _PageView extends StatelessWidget {
                 ],
               ),
       ),
+    );
+  }
+}
+
+/// Words as large as their room allows, never cut (BK-149, C77).
+class _FittedWords extends StatelessWidget {
+  const _FittedWords({super.key, required this.text, required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  static const double _largest = 40;
+  static const double _smallest = 14;
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    return LayoutBuilder(
+      builder: (context, room) {
+        var size = _largest;
+        for (; size > _smallest; size -= 1) {
+          final painter = TextPainter(
+            text: TextSpan(
+              text: text,
+              style: style.copyWith(fontSize: size),
+            ),
+            textAlign: TextAlign.center,
+            textDirection: direction,
+            textScaler: scaler,
+          )..layout(maxWidth: room.maxWidth);
+          // No word is broken over two lines.
+          final fits =
+              painter.height <= room.maxHeight &&
+              painter.minIntrinsicWidth <= room.maxWidth;
+          painter.dispose();
+          if (fits) break;
+        }
+        return Text(
+          text,
+          textAlign: TextAlign.center,
+          style: style.copyWith(fontSize: size),
+        );
+      },
     );
   }
 }

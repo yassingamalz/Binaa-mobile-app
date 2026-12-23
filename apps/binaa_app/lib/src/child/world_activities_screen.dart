@@ -6,6 +6,7 @@ import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../common/fading_edges.dart';
 import '../choice/child_gender.dart';
 import '../common/gradient_button.dart';
 import '../common/illustrations.dart';
@@ -351,23 +352,25 @@ class _CardRow extends StatelessWidget {
     final columns = (activities.length / m.rows).ceil();
     final width = columns * (m.cardWidth + m.gap) - m.gap;
     return LayoutBuilder(
-      builder: (context, box) => ListView.separated(
-        key: const Key('worldActivitiesList'),
-        scrollDirection: Axis.horizontal,
-        // Centred while all cards fit.
-        padding: EdgeInsets.symmetric(
-          horizontal: math.max(0, (box.maxWidth - width) / 2),
-        ),
-        itemCount: columns,
-        separatorBuilder: (_, _) => SizedBox(width: m.gap),
-        itemBuilder: (context, column) => Column(
-          children: [
-            for (var row = 0; row < m.rows; row++) ...[
-              if (row > 0) SizedBox(height: m.gap),
-              if (column * m.rows + row < activities.length)
-                _card(activities[column * m.rows + row]),
+      builder: (context, box) => FadingEdges(
+        child: ListView.separated(
+          key: const Key('worldActivitiesList'),
+          scrollDirection: Axis.horizontal,
+          // Centred while all cards fit.
+          padding: EdgeInsets.symmetric(
+            horizontal: math.max(0, (box.maxWidth - width) / 2),
+          ),
+          itemCount: columns,
+          separatorBuilder: (_, _) => SizedBox(width: m.gap),
+          itemBuilder: (context, column) => Column(
+            children: [
+              for (var row = 0; row < m.rows; row++) ...[
+                if (row > 0) SizedBox(height: m.gap),
+                if (column * m.rows + row < activities.length)
+                  _card(activities[column * m.rows + row]),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -585,6 +588,32 @@ class ActivityCardPicture extends StatelessWidget {
       builder: (context, box) {
         final n = items.length;
         final gap = box.maxWidth * 0.04;
+        // Four stand in two rows of two where that makes them larger.
+        final square = math.max(
+          0.0,
+          math.min((box.maxHeight - gap) / 2, (box.maxWidth - gap) / 2),
+        );
+        if (n == 4 && square > (box.maxWidth - gap * 3) / 4) {
+          return Center(
+            child: SizedBox(
+              width: square * 2 + gap,
+              child: Wrap(
+                textDirection: TextDirection.ltr,
+                spacing: gap * 0.99,
+                runSpacing: gap * 0.99,
+                children: [
+                  for (final (i, item) in items.indexed)
+                    ItemPicture(
+                      key: Key('cardItem_$i'),
+                      item: item,
+                      size: square,
+                      assetRoot: contentAssetRoot,
+                    ),
+                ],
+              ),
+            ),
+          );
+        }
         final side = math.max(
           0.0,
           math.min(box.maxHeight * 0.8, (box.maxWidth - gap * (n - 1)) / n),

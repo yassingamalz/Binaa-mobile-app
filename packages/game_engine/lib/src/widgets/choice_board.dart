@@ -267,6 +267,9 @@ class ChoiceBoard extends StatelessWidget {
         : board;
   }
 
+  /// Share of its card that a piece of a picture covers.
+  static const double partShare = 0.86;
+
   Widget _board(ChoiceBoardTrial trial, bool open) {
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -380,7 +383,23 @@ class ChoiceBoard extends StatelessWidget {
       state: cardState(props, card),
       semanticLabel: faceLabel(props, card.face, labelKey: card.labelKey),
       onTap: open ? () => props.onChoose(card.optionId) : null,
-      child: FaceView(face: card.face, size: size * 0.74, props: props),
+      // A piece of a picture fills more of its card (BK-149, C84).
+      child: card.face is PartFace
+          ? OverflowBox(
+              minWidth: size * partShare,
+              maxWidth: size * partShare,
+              minHeight: size * partShare,
+              maxHeight: size * partShare,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(size * 0.1),
+                child: FaceView(
+                  face: card.face,
+                  size: size * partShare,
+                  props: props,
+                ),
+              ),
+            )
+          : FaceView(face: card.face, size: size * 0.74, props: props),
     );
   }
 }
@@ -617,6 +636,27 @@ class FaceView extends StatelessWidget {
       size: s,
       assetRoot: props.assetRoot,
     );
+    // Pieces are cut from the picture without its empty edge, else the
+    // corners of a piece card are blank (BK-149, C84).
+    Widget filled(String id, double s) {
+      final zoom = props.content.item(id).visual is ImageVisual
+          ? 1 / (1 - 2 * imageMargin)
+          : 1.0;
+      if (zoom == 1) return picture(id, s);
+      return ClipRect(
+        child: SizedBox.square(
+          dimension: s,
+          child: OverflowBox(
+            minWidth: s * zoom,
+            maxWidth: s * zoom,
+            minHeight: s * zoom,
+            maxHeight: s * zoom,
+            child: picture(id, s * zoom),
+          ),
+        ),
+      );
+    }
+
     final f = face;
     final Widget child = switch (f) {
       ItemFace() => Center(
@@ -668,14 +708,14 @@ class FaceView extends StatelessWidget {
               maxWidth: size * 2,
               minHeight: size * 2,
               maxHeight: size * 2,
-              child: picture(f.itemId, size * 2),
+              child: filled(f.itemId, size * 2),
             ),
           ),
         ),
       ),
       HoleFace() => Stack(
         children: [
-          picture(f.itemId, size),
+          filled(f.itemId, size),
           if (GapFill.stageOf(context) != GapStage.filled)
             Align(
               alignment: _partAlignment(f.part),
@@ -730,6 +770,10 @@ class FaceView extends StatelessWidget {
     return SizedBox.square(dimension: size, child: child);
   }
 
+  /// Empty edge of every content picture, as a share of its side (the
+  /// asset style asks for 10% on each side).
+  static const double imageMargin = 0.1;
+
   static Alignment _partAlignment(int part) => switch (part) {
     0 => Alignment.topLeft,
     1 => Alignment.topRight,
@@ -754,7 +798,9 @@ class _Group extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (count <= 0) return const SizedBox.shrink();
-    final columns = count <= 3 ? count : (count <= 4 ? 2 : 3);
+    // Three stand as two and one, so each is half of the box wide, not a
+    // third (BK-149, C85).
+    final columns = count == 1 ? 1 : (count <= 4 ? 2 : 3);
     final rows = (count / columns).ceil();
     final cell = size / max(columns, rows);
     final pic = cell * 0.86;
@@ -762,7 +808,9 @@ class _Group extends StatelessWidget {
     for (var i = 0; i < count; i++) {
       final r = i ~/ columns;
       final c = i % columns;
-      var dx = (c + 0.5) * cell + (size - columns * cell) / 2 - pic / 2;
+      final inRow = min(columns, count - r * columns);
+      // A short last row stands in the middle.
+      var dx = (c + 0.5) * cell + (size - inRow * cell) / 2 - pic / 2;
       var dy = (r + 0.5) * cell + (size - rows * cell) / 2 - pic / 2;
       if (scattered) {
         // A fixed jitter per index: the same group always looks the same.

@@ -414,6 +414,8 @@ String activityCardTitle(
 ///   activity's `basis`, shape or colour);
 /// - match identical and memory cards: a pair of the same item;
 /// - category sort: one item of each bin;
+/// - emotions: as many faces as the game shows, of its own emotions, so the
+///   games differ (BK-149, C83);
 /// - games that name their items (steps of a routine, things asked for,
 ///   pictures to colour, builds, cards of a sentence): the first of them;
 /// - other engines: the first items of the set.
@@ -477,6 +479,21 @@ List<ContentItem> activityPreviewItems(LoadedActivity activity) {
           for (final bin in bins) ?other((i) => i.tags[sortBy] == bin),
         ];
         if (picked.length >= 2) return picked.take(3).toList();
+      }
+      return _distinct(items, first, 3);
+    case 'ENG.EMOTION_FACES':
+      final set = params['emotionSet'];
+      final count = params['optionsCount'];
+      if (set is List<Object?> && count is int) {
+        // One character per card; the emotions in the order of the game.
+        final who = seed.isEven ? 'boy' : 'girl';
+        final faces = [
+          for (final emotion in set)
+            ?other(
+              (i) => i.tags['emotion'] == emotion && i.tags['character'] == who,
+            ),
+        ];
+        if (faces.length >= 2) return faces.take(count.clamp(2, 4)).toList();
       }
       return _distinct(items, first, 3);
     default:

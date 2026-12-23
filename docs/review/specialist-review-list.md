@@ -106,10 +106,10 @@ Games that are built but have no activity: none.
 | [`ACT-MATCH_SHAPE-0001`](#act-match_shape-0001) | The same shape | <span dir="rtl">الشكل المطابق</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D1 | not set | computer test voice |
 | [`ACT-MAZE-0001`](#act-maze-0001) | Help the rabbit | <span dir="rtl">ساعد الأرنب</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D1 | not set | computer test voice |
 | [`ACT-MAZE-0002`](#act-maze-0002) | A bigger maze | <span dir="rtl">متاهة أكبر</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D2 | not set | computer test voice |
-| [`ACT-MEMORY_ANIMAL-0001`](#act-memory_animal-0001) | Memory game | <span dir="rtl">لعبة الذاكرة</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | computer test voice |
+| [`ACT-MEMORY_ANIMAL-0001`](#act-memory_animal-0001) | Animal memory | <span dir="rtl">ذاكرة الحيوانات</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | computer test voice |
 | [`ACT-MEMORY_ANIMAL-0002`](#act-memory_animal-0002) | Memory: six pairs | <span dir="rtl">الذاكرة: ستة أزواج</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D2 | not set | computer test voice |
 | [`ACT-MEMORY_FRUIT-0001`](#act-memory_fruit-0001) | Fruit memory | <span dir="rtl">ذاكرة الفواكه</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | computer test voice |
-| [`ACT-MEMORY_SHAPE-0001`](#act-memory_shape-0001) | Memory game | <span dir="rtl">لعبة الذاكرة</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | computer test voice |
+| [`ACT-MEMORY_SHAPE-0001`](#act-memory_shape-0001) | Shape memory | <span dir="rtl">ذاكرة الأشكال</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | computer test voice |
 | [`ACT-MEMORY_THINGS-0201`](#act-memory_things-0201) | Home memory | <span dir="rtl">ذاكرة أشياء البيت</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D2 | not set | computer test voice |
 | [`ACT-MISSING_PART-0001`](#act-missing_part-0001) | The missing piece | <span dir="rtl">القطعة الناقصة</span> | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) | not set | D1 | not set | computer test voice |
 | [`ACT-MISSING_PART-0002`](#act-missing_part-0002) | Finish the picture | <span dir="rtl">أكمل الصورة</span> | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) | not set | D2 | not set | computer test voice |
@@ -188,11 +188,11 @@ Item names are read by the screen reader; some games also show them as text.
 
 <a id="act-memory_animal-0001"></a>
 
-#### Memory game – <span dir="rtl">لعبة الذاكرة</span>
+#### Animal memory – <span dir="rtl">ذاكرة الحيوانات</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MEMORY_ANIMAL-0001`, version 3 |
+| ID and version | `ACT-MEMORY_ANIMAL-0001`, version 4 |
 | Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
 | Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
 | Other skills | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -214,11 +214,11 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity (BK-058, reference BK-032\_04: lion, elephant, turtle, butterfly from AR-029), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes; own name (same name as `ACT-MEMORY_SHAPE-0001`) |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">لعبة الذاكرة</span> | same | Memory game |
+| Name | <span dir="rtl">ذاكرة الحيوانات</span> | same | Animal memory |
 | Instruction | <span dir="rtl">ابحث عن الأزواج المتطابقة</span> | <span dir="rtl">ابحثي عن الأزواج المتطابقة</span> | Find the matching pairs |
 | Card back | <span dir="rtl">بطاقة مقلوبة</span> | same | Face-down card |
 
@@ -4814,11 +4814,11 @@ Notes:
 
 <a id="act-memory_shape-0001"></a>
 
-#### Memory game – <span dir="rtl">لعبة الذاكرة</span>
+#### Shape memory – <span dir="rtl">ذاكرة الأشكال</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MEMORY_SHAPE-0001`, version 3 |
+| ID and version | `ACT-MEMORY_SHAPE-0001`, version 4 |
 | Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
 | Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
 | Other skills | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -4840,11 +4840,11 @@ Notes:
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity (BK-058), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes; own name (same name as `ACT-MEMORY_ANIMAL-0001`) |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
-| Name | <span dir="rtl">لعبة الذاكرة</span> | same | Memory game |
+| Name | <span dir="rtl">ذاكرة الأشكال</span> | same | Shape memory |
 | Instruction | <span dir="rtl">ابحث عن الأزواج المتطابقة</span> | <span dir="rtl">ابحثي عن الأزواج المتطابقة</span> | Find the matching pairs |
 | Card back | <span dir="rtl">بطاقة مقلوبة</span> | same | Face-down card |
 
@@ -5463,7 +5463,7 @@ Notes:
 
 ---
 
-### Picture set `CS-TRANSPORT-01` (version 2, 25 items, 5 activities)
+### Picture set `CS-TRANSPORT-01` (version 3, 25 items, 5 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -5477,7 +5477,7 @@ Item names are read by the screen reader; some games also show them as text.
 | <img src="../../content/shared/images/vehicles/metro.webp" width="64" alt=""> | <span dir="rtl">مترو</span> | Metro train | kind: vehicle, group: vehicle, place: rails, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/boat.webp" width="64" alt=""> | <span dir="rtl">قارب</span> | boat | kind: vehicle, group: vehicle, place: water, quarters: full, partOf: sailboat | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/ship.webp" width="64" alt=""> | <span dir="rtl">سفينة</span> | Ship | kind: vehicle, group: vehicle, place: water, quarters: full | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/vehicles/submarine.webp" width="64" alt=""> | <span dir="rtl">غواصة</span> | Submarine | kind: vehicle, group: vehicle, place: water, quarters: full | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/submarine.webp" width="64" alt=""> | <span dir="rtl">غواصة</span> | Submarine | kind: vehicle, group: vehicle, place: water | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/airplane.webp" width="64" alt=""> | <span dir="rtl">طائرة</span> | aeroplane | kind: vehicle, group: vehicle, place: air, quarters: full, partOf: airplane | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/helicopter.webp" width="64" alt=""> | <span dir="rtl">طائرة مروحية</span> | Helicopter | kind: vehicle, group: vehicle, place: air, quarters: full | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/vehicles/balloon.webp" width="64" alt=""> | <span dir="rtl">منطاد</span> | Hot-air balloon | kind: vehicle, group: vehicle, place: air, quarters: full | none | ☐ | ☐ | ☐ |   |
@@ -5559,7 +5559,7 @@ Notes:
 | Reward | type: stars, animation: gentle, sound: soft |
 | Setting: How the child answers | tap |
 | Setting: Answers to choose from | 3 |
-| Pictures | the game picks from 11 of the 25 pictures of the set: car, bus, Lorry, train, Metro train, boat, Ship, Submarine, aeroplane, Helicopter, Hot-air balloon |
+| Pictures | the game picks from 10 of the 25 pictures of the set: car, bus, Lorry, train, Metro train, boat, Ship, aeroplane, Helicopter, Hot-air balloon |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | A quarter of a vehicle is missing; the other pieces are of other vehicles. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |

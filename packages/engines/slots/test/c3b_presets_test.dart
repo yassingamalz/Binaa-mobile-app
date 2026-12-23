@@ -239,20 +239,28 @@ void main() {
         for (var part = 0; part < 4; part++) {
           for (final at in [piece(part), slot(part)]) {
             final window = tester.getRect(
-              find.descendant(
-                of: at,
-                matching: find.byWidgetPredicate((w) => w is ClipRect),
-              ),
+              find
+                  .descendant(
+                    of: at,
+                    matching: find.byWidgetPredicate((w) => w is ClipRect),
+                  )
+                  .first,
             );
             final picture = tester.getRect(
               find.descendant(of: at, matching: find.byType(ItemPicture)),
             );
-            expect(picture.width, moreOrLessEquals(window.width * 2));
+            // Twice the window, without the empty edge of the file (C84).
+            const edge = FaceView.imageMargin;
+            expect(
+              picture.width,
+              moreOrLessEquals(window.width * 2 / (1 - 2 * edge)),
+            );
+            final inked = picture.deflate(picture.width * edge);
             final corner = switch (part) {
-              0 => window.topLeft - picture.topLeft,
-              1 => window.topRight - picture.topRight,
-              2 => window.bottomLeft - picture.bottomLeft,
-              _ => window.bottomRight - picture.bottomRight,
+              0 => window.topLeft - inked.topLeft,
+              1 => window.topRight - inked.topRight,
+              2 => window.bottomLeft - inked.bottomLeft,
+              _ => window.bottomRight - inked.bottomRight,
             };
             expect(corner.distance, lessThan(0.01), reason: 'part $part');
             // The piece fills most of its card.

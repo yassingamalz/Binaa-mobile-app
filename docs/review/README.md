@@ -137,10 +137,10 @@ Collected from every "pending D6" mark and every question for the clinical owner
 
 ## 5. Things that do not match
 
-Found while making the list. Only number 1 was corrected: each of the others needs a decision.
+Found while making the list. Numbers 1 and 2 were corrected: each of the others needs a decision.
 
 1. **"What do I do?", situation 2** (`ACT-SOCIAL_CHOICE-0001`): corrected 2026-12-22 (UX U08). The picture is a girl, and the question now says صديقتك too.
-2. **Two activities have the same name** in both languages, "Memory game" / لعبة الذاكرة: `ACT-MEMORY_ANIMAL-0001` and `ACT-MEMORY_SHAPE-0001`.
+2. **Two activities have the same name** in both languages: corrected 2026-12-23 (BK-149, C95). `ACT-MEMORY_ANIMAL-0001` is now "Animal memory" / ذاكرة الحيوانات, `ACT-MEMORY_SHAPE-0001` "Shape memory" / ذاكرة الأشكال.
 3. **Different Arabic words for the same thing:** حليب and لبن, خبز and عيش, كوب and الكوباية, سيارة and العربية. The planned voice list (`design/explorations/2026-12-21_bk056_words/words.json`) has برتقانة where the picture is named برتقالة.
 4. **Different spellings:** ايه and إيه; اخضر, ازرق and أخضر, أزرق.
 5. **Two registers:** some instructions are in Modern Standard Arabic (اختر الصورة المطابقة), others in Egyptian colloquial (دور على اللون ده).
