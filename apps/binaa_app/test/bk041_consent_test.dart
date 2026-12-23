@@ -81,7 +81,10 @@ void main() {
     await settle(tester);
     await tapVisible(tester, find.byKey(const Key('child_c-demo-0001')));
     // Sara is a girl: nobody asks (D66, BK-147).
-    await settleChildMode(tester);
+    await settleChildMode(
+      tester,
+      until: find.byKey(const Key('childHomeScreen')),
+    );
     expect(find.byKey(const Key('childHomeScreen')), findsOneWidget);
     expect(location(tester), '/child/c-demo-0001/home');
     expect(

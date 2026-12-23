@@ -114,7 +114,10 @@ void main() {
         );
         await tapVisible(tester, find.byKey(const Key('child_c-demo-0001')));
         setDevice(tester, _device(deviceId), Orientation.landscape);
-        await settleChildMode(tester);
+        await settleChildMode(
+          tester,
+          until: find.byKey(const Key('childHomeScreen')),
+        );
         await precacheImages(tester);
         await settle(tester);
         await tester.tap(find.byKey(const Key('nav_settings')));
