@@ -1,5 +1,11 @@
 # Changelog
 
+## BK-145: the start of a game (2026-12-23)
+- Group A of the independent critique (`docs/24-critica-indipendente.md`): the first voice of a game opened from the daily session is heard; the question is repeated after a pause; "watch and repeat" waits for the voice; a locked phone or another app pauses the game.
+- C66 checked in the browser, old and new version: silent 4 times out of 4 before, heard 4 out of 4 now.
+- Backlog BK-146 – BK-150 for the other groups; decisions D66 (completed), D84, D85 (open).
+- Not verified: a real phone.
+
 ## AR-039, AR-040: 99 pictures for the new games (2026-12-23)
 - Animals, birds, food, places, body parts, vehicles, home, relations and rooms: pictures of the app's family replace the vector drawings in seven content sets. Things with a standard shape look like the real ones (user).
 - The games that build or colour a body or a vehicle keep their drawings (single parts).

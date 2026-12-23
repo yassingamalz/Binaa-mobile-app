@@ -259,3 +259,11 @@ Written into: BACKLOG BK-143, BK-144, DECISIONS D83.
 > (which recording of the sweeping sentence) → "3: بننضّف الأرض بإيه؟"
 
 Written into: BACKLOG BK-134, ASSET_REQUESTS AR-039, AR-040, design/asset-style.md section 5.
+
+## 2026-12-23 – Independent critique (interactive questions and chat, Italian)
+> Quali gruppi di difetti vuoi correggere per primi? → "A – Inizio gioco (Recommended)", "B – Risposte giuste (Recommended)", "C – Promesse al genitore", "D, E, F – Il resto"
+> Quando si sceglie "bambina", la home mostra ancora il bambino … → "Tutto al femminile (Recommended)"
+> I consigli ai genitori mescolano dialetto egiziano e arabo standard → "Arabo standard semplice (Recommended)"
+> (merge PR 40, write the backlog, start with group A?) → "Procedi"
+
+Written into: BACKLOG BK-145 – BK-150, DECISIONS D66, D84, D85 (open).
