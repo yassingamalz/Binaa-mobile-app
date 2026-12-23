@@ -43,17 +43,24 @@ class _ActivityDetailsScreenState extends ConsumerState<ActivityDetailsScreen> {
   late final Object _landscape = OrientationLock.request(
     OrientationLock.landscape,
   );
-  late final VoicePrompts _voices = ref.read(voicePromptsProvider);
+  late final ScreenVoice _voices = ScreenVoice(
+    ref.read(voicePromptsProvider),
+    ref.read(voiceFloorProvider),
+  );
+  late final AppLifecycleListener _lifecycle;
   bool _spoken = false;
 
   @override
   void initState() {
     super.initState();
     _landscape;
+    _voices;
+    _lifecycle = AppLifecycleListener(onHide: () => _voices.stop());
   }
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     _voices.stop();
     OrientationLock.release(_landscape);
     super.dispose();

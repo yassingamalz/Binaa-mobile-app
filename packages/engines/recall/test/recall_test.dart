@@ -41,6 +41,8 @@ void _expectInside(WidgetTester tester, Size size, List<Finder> parts) {
   expect(tester.getRect(button).height, greaterThanOrEqualTo(63.9));
 }
 
+const _tick = Duration(milliseconds: 100);
+
 void main() {
   final objects = contentSet('CS-OBJECTS-01');
 
@@ -158,6 +160,7 @@ void main() {
         RunnerPhase phase = RunnerPhase.play,
         int hint = 0,
         bool rtl = false,
+        bool hold = false,
       }) => Builder(
         builder: (context) => preset.buildPlayArea(
           context,
@@ -170,12 +173,45 @@ void main() {
             ),
             phase: phase,
             hint: hint,
+            hold: hold,
             onChoose: chosen.add,
           ),
         ),
       );
 
       Finder pad(int i) => find.byKey(Key('pad_p${i + 1}'));
+
+      // BK-145 (C70): listen first, then watch.
+      testWidgets('the demonstration waits while the question is said', (
+        tester,
+      ) async {
+        Iterable<AnswerCard> lit() => tester
+            .widgetList<AnswerCard>(find.byType(AnswerCard))
+            .where((c) => c.state == AnswerCardState.modelled);
+        Future<bool> lights(Duration time) async {
+          for (var t = Duration.zero; t < time; t += _tick) {
+            await tester.pump(_tick);
+            if (lit().isNotEmpty) return true;
+          }
+          return false;
+        }
+
+        final chosen = <String>[];
+        await pumpArea(tester, (_) => area(chosen, hold: true));
+        expect(await lights(const Duration(seconds: 6)), isFalse);
+        await tester.tap(pad(trial.sequence.first), warnIfMissed: false);
+        expect(chosen, isEmpty);
+        await pumpArea(tester, (_) => area(chosen));
+        expect(await lights(const Duration(seconds: 2)), isTrue);
+        // A pause in the middle: dark, then from the beginning.
+        await pumpArea(tester, (_) => area(chosen, hold: true));
+        await tester.pump(_tick);
+        expect(await lights(const Duration(seconds: 6)), isFalse);
+        await pumpArea(tester, (_) => area(chosen));
+        expect(await lights(const Duration(seconds: 2)), isTrue);
+        expect(lit().single.key, Key('pad_p${trial.sequence.first + 1}'));
+        await tester.pumpWidget(const SizedBox());
+      });
 
       AnswerCard card(WidgetTester tester, int i) =>
           tester.widget<AnswerCard>(pad(i));

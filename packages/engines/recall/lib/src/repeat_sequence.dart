@@ -237,6 +237,9 @@ class _RepeatSequencePlayAreaState extends State<RepeatSequencePlayArea> {
   /// True while the demonstration plays.
   bool _watching = false;
 
+  /// The demonstration that waits for [PlayAreaProps.hold] to end.
+  bool _waitingSlow = false;
+
   /// Pad lit by the demonstration, or null.
   int? _lit;
   Timer? _timer;
@@ -275,6 +278,9 @@ class _RepeatSequencePlayAreaState extends State<RepeatSequencePlayArea> {
       _startDemo(slow: true);
     } else if (!_active && _watching) {
       _stopDemo();
+    } else if (_watching && old.props.hold != props.hold) {
+      // Listen first, then watch from the beginning.
+      _startDemo(slow: _waitingSlow);
     }
   }
 
@@ -286,6 +292,13 @@ class _RepeatSequencePlayAreaState extends State<RepeatSequencePlayArea> {
 
   void _startDemo({bool slow = false}) {
     _timer?.cancel();
+    _waitingSlow = slow;
+    if (props.hold) {
+      _watching = true;
+      _lit = null;
+      if (mounted) setState(() {});
+      return;
+    }
     final step = Duration(
       milliseconds:
           (trial.intervalMs *

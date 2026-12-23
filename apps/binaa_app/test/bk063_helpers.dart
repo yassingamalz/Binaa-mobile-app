@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:binaa_app/src/app.dart';
 import 'package:binaa_app/src/app/providers.dart';
 import 'package:binaa_app/src/app/routing/app_router.dart';
+import 'package:binaa_app/src/common/voice_prompts.dart';
 import 'package:binaa_app/src/data/local_results.dart';
 import 'package:binaa_app/src/demo/demo_child_profile.dart';
 import 'package:binaa_app/src/features/child/child_data.dart';
@@ -37,6 +38,7 @@ Future<void> pumpChildApp(
   Locale locale = const Locale('ar'),
   String? location,
   BinaaThemeMode themeMode = BinaaThemeMode.standard,
+  VoicePrompts? voice,
 }) async {
   rootBundle.clear();
   await tester.pumpWidget(
@@ -47,6 +49,7 @@ Future<void> pumpChildApp(
           ComfortSettings.forMode(themeMode),
         ),
         currentChildProvider.overrideWithValue(demoChildProfile),
+        if (voice != null) voicePromptsProvider.overrideWithValue(voice),
         initialLocationProvider.overrideWithValue(
           location ??
               AppRoute.childHome.location(childRef: demoChildProfile.childRef),

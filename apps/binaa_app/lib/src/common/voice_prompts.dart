@@ -132,6 +132,42 @@ class SwitchableVoicePrompts implements VoicePrompts {
   void dispose() => inner.dispose();
 }
 
+/// The voice of one screen. Its [stop] ends only what this screen said: a
+/// screen that closes after the next one has started speaking does not cut
+/// that voice (BK-145, C66).
+class ScreenVoice {
+  ScreenVoice(this._voices, this._floor);
+
+  final VoicePrompts _voices;
+  final VoiceFloor _floor;
+
+  Future<void> play(String name, Locale locale) {
+    _floor._speaker = this;
+    return _voices.play(name, locale);
+  }
+
+  Future<void> playAsset(String assetPath) {
+    _floor._speaker = this;
+    return _voices.playAsset(assetPath);
+  }
+
+  Future<void> playAssets(List<String> assetPaths) {
+    _floor._speaker = this;
+    return _voices.playAssets(assetPaths);
+  }
+
+  Future<void> stop() async {
+    if (identical(_floor._speaker, this)) await _voices.stop();
+  }
+}
+
+/// Which screen spoke last.
+class VoiceFloor {
+  ScreenVoice? _speaker;
+}
+
+final voiceFloorProvider = Provider<VoiceFloor>((ref) => VoiceFloor());
+
 /// The voice prompts of the app; silent unless [BinaaApp] gets a player
 /// (the real app does, tests do not).
 final voicePromptsProvider = Provider<VoicePrompts>(
