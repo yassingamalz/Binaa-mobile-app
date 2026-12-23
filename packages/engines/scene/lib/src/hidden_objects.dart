@@ -179,15 +179,23 @@ class HiddenObjectsPlayArea extends StatelessWidget {
         final area = constraints.biggest;
         final low = sceneIsLow(area);
         final targets = scene.targetPlacementIds.length;
+        // Beside the scene, three or more tiles stand in two columns, so
+        // they stay large on a small phone (BK-149, C85).
+        final columns = low && targets > 2 ? 2 : 1;
+        final lines = (targets / columns).ceil();
+        final gapShare = _Strip.gapShare * (columns - 1);
         final strip = low
             ? min(
-                area.height / (targets + (targets - 1) * _Strip.gapShare),
+                area.height / (lines + (lines - 1) * _Strip.gapShare),
                 BinaaSizes.childTouchTarget,
               )
             : min(area.height * stripShare, props.targetSize * 0.6);
         final gap = max(8.0, strip * 0.2);
         final panel = low
-            ? Size(max(0, area.width - strip - gap), area.height)
+            ? Size(
+                max(0, area.width - strip * (columns + gapShare) - gap - 0.1),
+                area.height,
+              )
             : Size(area.width, max(0, area.height - strip - gap));
         final fit = fitScene(
           scene.placements,
@@ -200,6 +208,7 @@ class HiddenObjectsPlayArea extends StatelessWidget {
             height: strip,
             found: found,
             axis: low ? Axis.vertical : Axis.horizontal,
+            columns: columns,
           ),
           SizedBox(width: gap, height: gap),
           ScenePanel(
@@ -230,6 +239,7 @@ class _Strip extends StatelessWidget {
     required this.height,
     required this.found,
     required this.axis,
+    required this.columns,
   });
 
   final PlayAreaProps props;
@@ -238,6 +248,9 @@ class _Strip extends StatelessWidget {
   final double height;
   final Set<String> found;
   final Axis axis;
+
+  /// Tiles side by side in a vertical strip.
+  final int columns;
 
   /// Gap between tiles, as a share of a tile.
   static const double gapShare = 0.2;
@@ -249,75 +262,77 @@ class _Strip extends StatelessWidget {
     final palette = BinaaPlayPalette.of(tokens);
     final l10n = AppLocalizations.of(context);
     final ids = trial.scene.targetPlacementIds;
-    return Flex(
-      direction: axis,
-      key: const Key('hiddenStrip'),
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (var i = 0; i < ids.length; i++) ...[
-          if (i > 0)
-            SizedBox(width: height * gapShare, height: height * gapShare),
-          Builder(
-            builder: (context) {
-              final p = trial.scene.placement(ids[i]);
-              final item = props.content.item(p.itemId);
-              final current = i == trial.targetIndex;
-              final done = found.contains(ids[i]);
-              final name = props.strings.has(item.labelKey)
-                  ? props.strings.text(item.labelKey)
-                  : item.itemId;
-              return Semantics(
-                label: l10n.playFindItem(name),
-                selected: current,
-                excludeSemantics: true,
-                child: Container(
-                  key: Key('hiddenTarget_$i'),
-                  width: height,
-                  height: height,
-                  padding: EdgeInsets.all(height * 0.12),
-                  decoration: BoxDecoration(
-                    color: done ? palette.correctFill : palette.cardFill,
-                    borderRadius: BorderRadius.circular(height * 0.18),
-                    border: Border.all(
-                      color: done
-                          ? palette.correctBorder
-                          : current
-                          ? tokens.primary
-                          : palette.outline ?? palette.cardBorder,
-                      width: current || done
-                          ? max(2.5, height * 0.05)
-                          : max(1.5, height * 0.015),
-                    ),
-                  ),
-                  child: Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      Center(
-                        child: ItemPicture(
-                          item: item,
-                          size: height * 0.76,
-                          assetRoot: props.assetRoot,
-                        ),
+    return SizedBox(
+      width: axis == Axis.vertical
+          ? height * (columns + (columns - 1) * gapShare) + 0.01
+          : null,
+      child: Wrap(
+        key: const Key('hiddenStrip'),
+        spacing: height * gapShare,
+        runSpacing: height * gapShare,
+        children: [
+          for (var i = 0; i < ids.length; i++)
+            Builder(
+              builder: (context) {
+                final p = trial.scene.placement(ids[i]);
+                final item = props.content.item(p.itemId);
+                final current = i == trial.targetIndex;
+                final done = found.contains(ids[i]);
+                final name = props.strings.has(item.labelKey)
+                    ? props.strings.text(item.labelKey)
+                    : item.itemId;
+                return Semantics(
+                  label: l10n.playFindItem(name),
+                  selected: current,
+                  excludeSemantics: true,
+                  child: Container(
+                    key: Key('hiddenTarget_$i'),
+                    width: height,
+                    height: height,
+                    padding: EdgeInsets.all(height * 0.12),
+                    decoration: BoxDecoration(
+                      color: done ? palette.correctFill : palette.cardFill,
+                      borderRadius: BorderRadius.circular(height * 0.18),
+                      border: Border.all(
+                        color: done
+                            ? palette.correctBorder
+                            : current
+                            ? tokens.primary
+                            : palette.outline ?? palette.cardBorder,
+                        width: current || done
+                            ? max(2.5, height * 0.05)
+                            : max(1.5, height * 0.015),
                       ),
-                      if (done)
-                        PositionedDirectional(
-                          top: -height * 0.12,
-                          end: -height * 0.12,
-                          child: Icon(
-                            Icons.check_circle_rounded,
-                            key: Key('hiddenFound_$i'),
-                            color: palette.correctBadge,
-                            size: height * 0.34,
+                    ),
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Center(
+                          child: ItemPicture(
+                            item: item,
+                            size: height * 0.76,
+                            assetRoot: props.assetRoot,
                           ),
                         ),
-                    ],
+                        if (done)
+                          PositionedDirectional(
+                            top: -height * 0.12,
+                            end: -height * 0.12,
+                            child: Icon(
+                              Icons.check_circle_rounded,
+                              key: Key('hiddenFound_$i'),
+                              color: palette.correctBadge,
+                              size: height * 0.34,
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            },
-          ),
+                );
+              },
+            ),
         ],
-      ],
+      ),
     );
   }
 }

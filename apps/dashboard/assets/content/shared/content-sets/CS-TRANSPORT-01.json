@@ -1,6 +1,6 @@
 {
   "contentSetId": "CS-TRANSPORT-01",
-  "version": 2,
+  "version": 3,
   "items": [
     {
       "itemId": "vehicle_car",
@@ -125,8 +125,7 @@
       "tags": {
         "kind": "vehicle",
         "group": "vehicle",
-        "place": "water",
-        "quarters": "full"
+        "place": "water"
       }
     },
     {

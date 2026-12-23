@@ -1,5 +1,12 @@
 # Changelog
 
+## BK-149: readable on a small phone (2026-12-23)
+- Group E of the independent critique. Story: large words, pages and answers use the whole height. "What is missing", matching, counting, hidden things, maze: larger pictures. The pieces of a picture fill their cards.
+- The names of the baskets are inside the cards. Each feelings game has its own card picture; the two memory games have different names.
+- Lists of cards fade where more follows; the garden button has air around it.
+- Decisions D85 (limit of the enlarged text on child screens kept) and D86 (boy or girl kept only on the phone).
+- Not verified: a real phone (final test).
+
 ## BK-148: gestures, help and visible answers (2026-12-23)
 - Group D of the independent critique. Maze: dragging and tapping both work. Missing part, sequence, what is missing: the right piece moves into its place.
 - Every help step shows more than the one before, checked for every game of the child app; in the story the help no longer jumps over the pages.

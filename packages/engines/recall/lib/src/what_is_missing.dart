@@ -193,9 +193,6 @@ class WhatIsMissingPlayArea extends StatefulWidget {
 
   final PlayAreaProps props;
 
-  /// Height of the "I'm ready" button (≥ 64 dp).
-  static const double buttonHeight = 64;
-
   @override
   State<WhatIsMissingPlayArea> createState() => _WhatIsMissingPlayAreaState();
 }
@@ -268,20 +265,27 @@ class _WhatIsMissingPlayAreaState extends State<WhatIsMissingPlayArea> {
       builder: (context, constraints) {
         final room = RecallLayout(constraints.biggest, props.targetSize);
         final pictures = room.pictures();
+        // The panel is as high as its row of pictures needs, not a big box
+        // around small things (BK-149, C77).
+        final n = trial.shown.length;
+        final row = pictures.width / (0.18 + 0.83 * (n + (n - 1) * 0.12));
         return room.build(
           pictures: StimulusPanel(
             key: const Key('recallStudy'),
             props: props,
             faces: [for (final id in trial.shown) ItemFace(id)],
             highlighted: props.hintLevel >= 2 ? trial.missingIndex : null,
-            height: min(props.targetSize * 1.6, pictures.height),
+            height: min(
+              min(props.targetSize * 1.6, row * 1.15),
+              pictures.height,
+            ),
             maxWidth: pictures.width,
           ),
           button: RecallActionButton(
             key: const Key('recallReady'),
             label: l10n.playReadyAction(props.genderArg),
             icon: Icons.check_rounded,
-            height: WhatIsMissingPlayArea.buttonHeight,
+            height: room.button,
             onTap: _active ? _ready : null,
           ),
         );

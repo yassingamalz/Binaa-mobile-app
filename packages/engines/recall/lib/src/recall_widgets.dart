@@ -57,6 +57,7 @@ class RecallActionButton extends StatelessWidget {
                         label,
                         maxLines: 1,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontSize: height * 0.34,
                           fontWeight: BinaaFonts.extraBold,
                           color: palette.promptText,
                         ),
@@ -87,22 +88,26 @@ class RecallActionButton extends StatelessWidget {
 class RecallLayout {
   RecallLayout(this.area, double targetSize)
     : low = area.height < 4 * minButton && area.width > area.height * 2,
-      gap = max(6, targetSize * 0.12);
+      gap = max(6, targetSize * 0.12),
+      button = max(minButton, min(targetSize * 0.4, area.height * 0.16));
 
-  /// Height of the button (≥ 64 dp).
+  /// Smallest height of the button (≥ 64 dp).
   static const double minButton = BinaaSizes.childTouchTarget;
+
+  /// Height of the button: it grows with the screen (BK-149, C77).
+  final double button;
 
   final Size area;
   final bool low;
   final double gap;
 
   /// Width of the column beside the pictures.
-  double get side => low ? min(240, area.width * 0.32) : area.width;
+  double get side => low ? min(240, area.width * 0.27) : area.width;
 
   /// Room left for the pictures when [above] dp are used over them.
   Size pictures({double above = 0}) => low
       ? Size(max(0, area.width - side - gap), area.height)
-      : Size(area.width, max(0, area.height - above - minButton - gap));
+      : Size(area.width, max(0, area.height - above - button - gap));
 
   /// [pictures] with [status] over them and [button] under them, or both
   /// beside them.

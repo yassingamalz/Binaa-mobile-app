@@ -6,6 +6,7 @@ import 'package:binaa_l10n/binaa_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../common/fading_edges.dart';
 import '../../child/world_activities.dart';
 import '../../child/world_activities_screen.dart' show ActivityCardPicture;
 import '../../choice/child_gender.dart';
@@ -127,13 +128,15 @@ class _Cards extends ConsumerWidget {
     return Center(
       child: SizedBox(
         height: height,
-        child: ListView.separated(
-          key: const Key('todayCards'),
-          scrollDirection: Axis.horizontal,
-          shrinkWrap: true,
-          itemCount: items.length,
-          separatorBuilder: (_, _) => SizedBox(width: gap),
-          itemBuilder: (context, i) => card(items[i], Size(width, height)),
+        child: FadingEdges(
+          child: ListView.separated(
+            key: const Key('todayCards'),
+            scrollDirection: Axis.horizontal,
+            shrinkWrap: true,
+            itemCount: items.length,
+            separatorBuilder: (_, _) => SizedBox(width: gap),
+            itemBuilder: (context, i) => card(items[i], Size(width, height)),
+          ),
         ),
       ),
     );

@@ -415,6 +415,13 @@ void main() {
       );
     });
 
+    test('six options on a small phone stand in two rows (BK-149)', () {
+      const area = Size(555, 190);
+      final fit = MatchIdenticalPlayArea.layoutFor(area, 6, 140);
+      expect(fit.layout, MatchLayout.grid);
+      expect(fit.size, greaterThan(85));
+    });
+
     testWidgets('portrait tablet area puts the target on top', (tester) async {
       await pump(tester, size: const Size(700, 800), targetSize: 180);
       expect(

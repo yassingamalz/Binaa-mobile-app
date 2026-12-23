@@ -239,6 +239,10 @@ class MatchIdenticalPreset extends EnginePreset<MatchIdenticalTrial> {
 
 /// Where the target card sits.
 enum MatchLayout {
+  /// Target at the start edge, the options in two rows beside it (many
+  /// options in a low area).
+  grid,
+
   /// Target at the start edge (right in Arabic), options after it.
   row,
 
@@ -281,7 +285,23 @@ class MatchIdenticalPlayArea extends StatefulWidget {
       min(area.width / optionsRow, area.height / (2 + targetGapShare)),
     );
     final layout = columnSize > rowSize ? MatchLayout.column : MatchLayout.row;
-    return (size: max(minCard, max(rowSize, columnSize)), layout: layout);
+    final line = max(rowSize, columnSize);
+    // Many cards in a low area (a phone in landscape): two rows beside the
+    // target, when that makes them clearly larger (BK-149, C85).
+    if (count > 3 && area.width > area.height * 1.3) {
+      final perRow = (count / 2).ceil();
+      final grid = min(
+        target,
+        min(
+          area.width / (perRow + (perRow - 1) * gapShare + 1 + targetGapShare),
+          area.height / (2 + gapShare),
+        ),
+      );
+      if (grid >= minCard && grid > line * 1.1) {
+        return (size: grid, layout: MatchLayout.grid);
+      }
+    }
+    return (size: max(minCard, line), layout: layout);
   }
 
   @override
@@ -334,17 +354,32 @@ class _MatchIdenticalPlayAreaState extends State<MatchIdenticalPlayArea> {
                 size * MatchIdenticalPlayArea.gapShare,
                 max(0.0, (rowWidth - n * size) / (n - 1)),
               );
-        final options = Row(
+        Widget line(int from, int to, double gap) => Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (var i = 0; i < n; i++) ...[
-              if (i > 0) SizedBox(width: gap),
+            for (var i = from; i < to; i++) ...[
+              if (i > from) SizedBox(width: gap),
               _option(trial.options[i], size),
             ],
           ],
         );
+        final Widget options;
+        if (fit.layout == MatchLayout.grid) {
+          final space = size * MatchIdenticalPlayArea.gapShare;
+          final half = (n / 2).ceil();
+          options = Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              line(0, half, space),
+              SizedBox(height: space),
+              line(half, n, space),
+            ],
+          );
+        } else {
+          options = line(0, n, gap);
+        }
         return Center(
-          child: fit.layout == MatchLayout.row
+          child: fit.layout != MatchLayout.column
               ? Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

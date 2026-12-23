@@ -455,7 +455,7 @@ class _RepeatSequencePlayAreaState extends State<RepeatSequencePlayArea> {
             key: const Key('recallReplay'),
             label: l10n.playShowAgain,
             icon: Icons.replay_rounded,
-            height: RecallLayout.minButton,
+            height: room.button,
             onTap: !_watching && !_submitted && _active ? _replay : null,
           ),
         );

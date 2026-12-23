@@ -1815,7 +1815,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] C93, C94: the parent pages of a girl show the girl and address her correctly
   - [x] C98: tips and game pages in simple Standard Arabic (D84)
 - Notes:
-  - Boy or girl is asked the first time for a child, then remembered for that child on this device; the parent can change it in the child's settings. The center does not store it (D86, open). On a specialist's tablet and for the demo child of the picker it is asked every time, as before (D70).
+  - Boy or girl is asked the first time for a child, then remembered for that child on this device; the parent can change it in the child's settings. The center does not store it (D86). On a specialist's tablet and for the demo child of the picker it is asked every time, as before (D70).
   - The painted scene of the home shows the boy: until AR-041 the girl stands in the drawn scene of the choice screen.
   - Settings of a child with a real account were already applied from its plan; only the fictional children lost them. Not tried with real accounts (D7).
 - Depends on: BK-110, BK-066, D66, D84
@@ -1838,17 +1838,22 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: –
 
 ### BK-149 – Readable on a small phone (group E)
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: type:bug, area:child, lang:ar, lang:en
 - Story: As a child, I want pictures and words big enough to see, so that I can play on a phone.
 - Source: `docs/24-critica-indipendente.md`; approved by the user 2026-12-23
 - Acceptance criteria:
-  - [ ] C77: story and "what is missing" use the room of the screen
-  - [ ] C83, C95: games of one world have different pictures and names
-  - [ ] C84, C85: pieces and small pictures large enough at 360 × 800
-  - [ ] C91, C92, C100: labels, garden button and list edges
+  - [x] C77: story and "what is missing" use the room of the screen
+  - [x] C83, C95: games of one world have different pictures and names
+  - [x] C84, C85: pieces and small pictures large enough at 360 × 800
+  - [x] C91, C92, C100: labels, garden button and list edges
   - [x] C101: limit 1.15 of the enlarged text on child screens kept (D85, decided 2026-12-23)
+- Notes:
+  - Pictures are cut without the empty 10% edge that the asset style asks for, so no picture had to be made again. The submarine is no longer cut into quarters: one of them was almost empty.
+  - Six cards to match, or the things to look for, stand in two rows or columns where that makes them larger. Three things to count stand as two and one.
+  - The two "Memory game" are now "Animal memory" / ذاكرة الحيوانات and "Shape memory" / ذاكرة الأشكال; the words are drafts for the specialist (D6).
+  - In the small maze on a 360 × 800 phone a cell stays about 47 dp: the rabbit fills it now, the maze itself is not smaller or simpler.
 - Depends on: –
 
 ### BK-150 – Specialist and dashboard (group F)

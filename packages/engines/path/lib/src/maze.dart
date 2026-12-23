@@ -431,19 +431,21 @@ class _MazePlayAreaState extends State<MazePlayArea> {
         final cell = max(0.0, min(availW / maze.cols, availH / maze.rows));
         final w = cell * maze.cols;
         final h = cell * maze.rows;
+        // The pictures have an empty edge of their own, so they may be as
+        // big as the cell (BK-149, C85).
         Widget token(Cell at, String itemId, Key key) => AnimatedPositioned(
           key: key,
           duration: MediaQuery.disableAnimationsOf(context)
               ? Duration.zero
               : BinaaMotion.short,
-          left: at.col * cell + cell * 0.12,
-          top: at.row * cell + cell * 0.12,
-          width: cell * 0.76,
-          height: cell * 0.76,
+          left: at.col * cell,
+          top: at.row * cell,
+          width: cell,
+          height: cell,
           child: IgnorePointer(
             child: FaceView(
               face: ItemFace(itemId, scale: 0.95),
-              size: cell * 0.76,
+              size: cell,
               props: props,
             ),
           ),

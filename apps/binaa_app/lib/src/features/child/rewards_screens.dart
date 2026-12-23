@@ -309,6 +309,8 @@ class _RewardsScreenState extends ConsumerState<RewardsScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    // Air under the garden button (BK-149, C92).
+                    if (widget.onOpenGarden != null) SizedBox(height: gap),
                     // Personal stars (FR-CM-13); Western digits (D43).
                     Semantics(
                       label: l10n.homeStarsLabel(progress.stars),
