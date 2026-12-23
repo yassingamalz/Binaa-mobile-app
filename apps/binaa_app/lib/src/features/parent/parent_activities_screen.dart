@@ -51,7 +51,7 @@ class ParentActivitiesScreen extends ConsumerWidget {
       return AdultPage(
         title: l10n.parentActivitiesTitle,
         onBack: onBack,
-        picture: AdultPicture.boy,
+        picture: AdultPicture.family,
         children: [AdultMessage(l10n.parentNoChildren)],
       );
     }
@@ -61,7 +61,7 @@ class ParentActivitiesScreen extends ConsumerWidget {
       title: l10n.parentActivitiesTitle,
       subtitle: '${child.displayName} · ${l10n.parentActivitiesSubtitle}',
       onBack: onBack,
-      picture: AdultPicture.boy,
+      picture: childPictureOf(ref, child.childRef),
       first: [
         ...switch (overview) {
           AsyncData(:final value) => [

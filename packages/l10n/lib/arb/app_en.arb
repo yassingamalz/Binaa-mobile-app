@@ -1012,6 +1012,8 @@
   "childAdultAssist": "Adult helped",
   "childAdultAssistMarked": "Marked as helped",
   "childComfortTitle": "Comfort settings",
+  "childGenderSetting": "Boy or girl?",
+  "childGenderSettingHint": "How the app speaks to your child and which character plays. This choice stays on this device.",
   "childComfortIntro": "These settings apply to every screen and game of {name}, on every device.",
   "childComfortVolume": "Volume",
   "childComfortSpecialistSection": "Set by the specialist",

@@ -3638,6 +3638,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get childComfortTitle => 'Comfort settings';
 
   @override
+  String get childGenderSetting => 'Boy or girl?';
+
+  @override
+  String get childGenderSettingHint =>
+      'How the app speaks to your child and which character plays. This choice stays on this device.';
+
+  @override
   String childComfortIntro(String name) {
     return 'These settings apply to every screen and game of $name, on every device.';
   }

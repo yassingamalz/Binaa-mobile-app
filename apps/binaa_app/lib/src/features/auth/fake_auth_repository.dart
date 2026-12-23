@@ -1,3 +1,4 @@
+import '../../choice/child_gender.dart' show ChildGender;
 import 'auth_models.dart';
 import 'auth_repository.dart';
 
@@ -67,11 +68,13 @@ class FakeAuthRepository implements AuthRepository {
         LinkedChild(
           childRef: 'c-demo-0001',
           displayName: 'سارة',
+          gender: ChildGender.girl,
           consentGiven: true,
         ),
         LinkedChild(
           childRef: 'c-demo-0002',
           displayName: 'يوسف',
+          gender: ChildGender.boy,
           consentGiven: false,
         ),
       ],
@@ -83,9 +86,21 @@ class FakeAuthRepository implements AuthRepository {
       displayName: 'أخصائية تجريبية',
       roles: {AdultRole.specialist},
       specialistChildren: const [
-        LinkedChild(childRef: 'c-demo-0001', displayName: 'سارة'),
-        LinkedChild(childRef: 'c-demo-0003', displayName: 'ليلى'),
-        LinkedChild(childRef: 'c-demo-0004', displayName: 'آدم'),
+        LinkedChild(
+          childRef: 'c-demo-0001',
+          displayName: 'سارة',
+          gender: ChildGender.girl,
+        ),
+        LinkedChild(
+          childRef: 'c-demo-0003',
+          displayName: 'ليلى',
+          gender: ChildGender.girl,
+        ),
+        LinkedChild(
+          childRef: 'c-demo-0004',
+          displayName: 'آدم',
+          gender: ChildGender.boy,
+        ),
       ],
     ),
     FakeAccount(
@@ -109,7 +124,11 @@ class FakeAuthRepository implements AuthRepository {
         ),
       ],
       specialistChildren: const [
-        LinkedChild(childRef: 'c-demo-0003', displayName: 'ليلى'),
+        LinkedChild(
+          childRef: 'c-demo-0003',
+          displayName: 'ليلى',
+          gender: ChildGender.girl,
+        ),
       ],
     ),
     FakeAccount(
@@ -119,7 +138,11 @@ class FakeAuthRepository implements AuthRepository {
       displayName: 'حساب أخصائي ومدير',
       roles: {AdultRole.specialist, AdultRole.admin},
       specialistChildren: const [
-        LinkedChild(childRef: 'c-demo-0004', displayName: 'آدم'),
+        LinkedChild(
+          childRef: 'c-demo-0004',
+          displayName: 'آدم',
+          gender: ChildGender.boy,
+        ),
       ],
     ),
   ];

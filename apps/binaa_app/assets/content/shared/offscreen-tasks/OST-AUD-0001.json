@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "OST-AUD-0001",
-  "version": 1,
+  "version": 2,
   "locales": [
     "ar",
     "en"

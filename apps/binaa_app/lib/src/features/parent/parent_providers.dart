@@ -76,7 +76,11 @@ final parentChildrenProvider = Provider<List<LinkedChild>>((ref) {
         in FakeAuthRepository.demoAccounts()
             .firstWhere((a) => a.roles.contains(AdultRole.guardian))
             .guardianChildren)
-      LinkedChild(childRef: c.childRef, displayName: c.displayName),
+      LinkedChild(
+        childRef: c.childRef,
+        displayName: c.displayName,
+        gender: c.gender,
+      ),
   ];
 });
 

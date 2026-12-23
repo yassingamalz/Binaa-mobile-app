@@ -96,7 +96,7 @@ void main() {
     setDevice(tester, _device('phone_small'), Orientation.portrait);
     await pumpParent(tester);
     await tapVisible(tester, _key('parentTodayPlay_$_sara'));
-    await settle(tester);
+    await settleChildMode(tester);
     expect(_key('parentHomeScreen'), findsNothing);
   });
 

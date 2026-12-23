@@ -16,8 +16,21 @@ import 'package:material_ui/material_ui.dart';
 import '../../child/skill_world.dart';
 import '../../child/world_activities.dart' show activityCardTitle;
 import '../../play/activity_catalog.dart' show activityProvider;
+import '../../choice/child_gender.dart';
+import '../child/known_child_gender.dart';
 import '../common/adult_widgets.dart';
 import 'parent_models.dart';
+
+/// The picture of the pages about one child: a girl for a girl, a boy for a
+/// boy (BK-147); the family while the app does not know.
+AdultPicture childPictureOf(WidgetRef ref, String? childRef) =>
+    switch (childRef == null
+    ? null
+    : ref.watch(childGenderNowProvider(childRef))) {
+      ChildGender.girl => AdultPicture.girl,
+      ChildGender.boy => AdultPicture.boy,
+      null => AdultPicture.family,
+    };
 
 /// A heading inside a parent page.
 class ParentSectionTitle extends StatelessWidget {

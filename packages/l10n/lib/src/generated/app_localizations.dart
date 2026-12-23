@@ -6179,10 +6179,22 @@ abstract class AppLocalizations {
   /// **'إعدادات الراحة'**
   String get childComfortTitle;
 
+  /// Child settings of the parent (BK-147, D66): boy or girl
+  ///
+  /// In ar, this message translates to:
+  /// **'ولد أم بنت؟'**
+  String get childGenderSetting;
+
+  /// Child settings of the parent (BK-147, D66): what the choice is for
+  ///
+  /// In ar, this message translates to:
+  /// **'هكذا يخاطب التطبيق طفلك ويختار شخصية الألعاب. يبقى هذا الاختيار على هذا الجهاز.'**
+  String get childGenderSettingHint;
+
   /// P05: intro line. name: the child's nickname.
   ///
   /// In ar, this message translates to:
-  /// **'تُطبَّق هذه الإعدادات على كل شاشات {name} وألعابه، على كل أجهزته.'**
+  /// **'تنطبق هذه الإعدادات على جميع الشاشات والألعاب الخاصة بـ {name}، وعلى كل الأجهزة.'**
   String childComfortIntro(String name);
 
   /// P05: sound volume slider.
@@ -7436,19 +7448,19 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card title (FR-PA-10), parent-facing
   ///
   /// In ar, this message translates to:
-  /// **'إزاي تساعدوا طفلك في البيت'**
+  /// **'كيف تساعدون طفلك في البيت'**
   String get parentGeneralGuidanceTitle;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance card intro, parent-facing
   ///
   /// In ar, this message translates to:
-  /// **'نصايح عامة للمهارات اللي طفلك بيتمرن عليها. افتحوا أي موضوع واقروه.'**
+  /// **'نصائح عامة للمهارات التي يتدرب عليها طفلك. افتحوا أي موضوع واقرؤوه.'**
   String get parentGeneralGuidanceIntro;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): P02 general guidance footnote: not about the child's results, never a diagnosis
   ///
   /// In ar, this message translates to:
-  /// **'دي نصايح عامة من مركز بناء، ومش عن نتائج طفلك.'**
+  /// **'هذه نصائح عامة من مركز بناء، وليست عن نتائج طفلك.'**
   String get parentGeneralGuidanceNote;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W04 chip and label of an off-screen task (FR-AS-09)

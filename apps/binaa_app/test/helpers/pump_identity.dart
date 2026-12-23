@@ -179,6 +179,21 @@ Future<void> chooseBoy(WidgetTester tester) async {
   await settle(tester);
 }
 
+/// Waits until child mode opened: boy or girl of the child is read from the
+/// encrypted cache first (BK-147), which needs real time. The test clock
+/// stands still meanwhile, so the moving waves are the same on a slow
+/// machine; with [until] it waits up to 5 seconds for that widget.
+Future<void> settleChildMode(WidgetTester tester, {Finder? until}) async {
+  for (var i = 0; i < (until == null ? 30 : 500); i++) {
+    if (until != null && until.evaluate().isNotEmpty) break;
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
+  }
+  await settle(tester);
+}
+
 /// Decodes every image on screen (logo), so goldens show the real assets.
 Future<void> precacheImages(WidgetTester tester) async {
   await tester.pump();

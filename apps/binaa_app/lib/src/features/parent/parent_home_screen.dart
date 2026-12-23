@@ -23,6 +23,7 @@ import '../common/adult_widgets.dart';
 import '../notifications/notifications_providers.dart';
 import '../notifications/notifications_screen.dart' show notificationText;
 import 'parent_ideas.dart' show IdeaOfTheDayCard;
+import 'parent_models.dart';
 import 'parent_providers.dart';
 import 'parent_reminder.dart';
 import 'parent_today.dart';
@@ -33,6 +34,7 @@ class ParentHomeScreen extends ConsumerWidget {
     super.key,
     required this.onBack,
     required this.onStartChildMode,
+    required this.onPlay,
     required this.onOpenActivities,
     required this.onOpenProgress,
     required this.onOpenNotes,
@@ -48,6 +50,9 @@ class ParentHomeScreen extends ConsumerWidget {
 
   /// Child mode for [LinkedChild] (C01 through the boy / girl choice).
   final ValueChanged<LinkedChild> onStartChildMode;
+
+  /// The game of an assignment, for this child (BK-147).
+  final void Function(LinkedChild child, HomeAssignment assignment) onPlay;
   final VoidCallback onOpenActivities;
   final VoidCallback onOpenProgress;
   final VoidCallback onOpenNotes;
@@ -187,7 +192,7 @@ class ParentHomeScreen extends ConsumerWidget {
             child: child,
             onPlay: child.consentGiven == false
                 ? null
-                : () => onStartChildMode(child),
+                : (assignment) => onPlay(child, assignment),
           ),
           _WeekSummary(child: child),
           if (onOpenIdeas case final open?) IdeaOfTheDayCard(onOpenAll: open),

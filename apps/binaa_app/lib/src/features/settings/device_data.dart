@@ -10,6 +10,7 @@ import '../../data/sync.dart';
 import '../child/child_comfort.dart';
 import '../child/child_data.dart';
 import '../child/game_sound_setting.dart';
+import '../child/known_child_gender.dart';
 import '../child/sticker_board.dart';
 import '../parent/parent_providers.dart';
 import '../parent/parent_repository.dart';
@@ -135,6 +136,8 @@ void forgetChildDataInMemory(ProviderContainer container) {
     // The stores keep a copy in memory: they go first.
     ..invalidate(childProgressStoreProvider)
     ..invalidate(gameSoundStoreProvider)
+    ..invalidate(knownChildGenderStoreProvider)
+    ..invalidate(childGenderOfProvider)
     ..invalidate(stickerBoardStoreProvider)
     ..invalidate(childProgressProvider)
     ..invalidate(childGameSoundsProvider)

@@ -853,3 +853,12 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision:
 - Date decided:
 - Impact: BK-149
+
+### D86 – Boy or girl in the center's child profile
+- Status: Open
+- Question: Today the app keeps "boy or girl" only on the device where the parent (or the first game) said it: a second phone asks again. Should the center store it in the child's profile?
+- Options: A) Only on the device, asked once per phone  B) In the child's profile, set by the center or the parent (one more personal datum on the server: consent text and D7 to check)
+- Claude recommendation [Suggestion]: A for now; B together with the real accounts, when the legal text is reviewed.
+- User decision:
+- Date decided:
+- Impact: BK-147, D7, D66

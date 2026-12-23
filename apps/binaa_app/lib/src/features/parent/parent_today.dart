@@ -41,8 +41,8 @@ class ParentTodayCard extends ConsumerWidget {
 
   final LinkedChild child;
 
-  /// Child mode for this child; null without consent.
-  final VoidCallback? onPlay;
+  /// Opens this game for this child; null without consent.
+  final ValueChanged<HomeAssignment>? onPlay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -122,7 +122,7 @@ class _TodayRow extends StatelessWidget {
   final LinkedChild child;
   final ParentOverview overview;
   final HomeAssignment assignment;
-  final VoidCallback? onPlay;
+  final ValueChanged<HomeAssignment>? onPlay;
 
   @override
   Widget build(BuildContext context) {
@@ -172,7 +172,7 @@ class _TodayRow extends StatelessWidget {
                 key: Key('parentTodayPlay_${assignment.id}'),
                 label: l10n.parentTodayPlay,
                 centerLabel: true,
-                onPressed: onPlay!,
+                onPressed: () => onPlay!(assignment),
               ),
             )
           else if (!game)

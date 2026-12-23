@@ -464,3 +464,13 @@ Content pictures in the app (BK-117, 2026-12-21): the 1024 px PNGs of AR-028 –
 - Files and subjects: `design/prompts/2026-12-23_topics_pictures.md`
 - Format: as AR-039
 - Acceptance: same family as the existing things of the home; the three vehicles to build stay drawings (single parts)
+
+### AR-041 – The girl in today's training card (BK-147)
+- For: BK-147 (child home C01) · Status: Requested (the app uses the drawn scene with the girl of AR-018 meanwhile; not a grey placeholder)
+- Files needed: child_home_training_girl.jpg, child_home_training_girl_top.png
+- Format: as AR-010: 1200 × 417 without text, the child on the LEFT; the top file 380 × 56, transparent, with the hair and sparks above the card
+- Destination: `apps/binaa_app/assets/illustrations/scenes/`
+- References: child_home_training.jpg, girl_cheer.png, girl_avatar.png
+- ChatGPT prompt (paste as is, after style block A of `design/asset-style.md`):
+  "The same wide outdoor scene as the reference, with the same colours, light and plants, and the right half empty and calm. Replace the boy with the girl of the reference pictures: the same face, hair, clothes and backpack, cheering with one raised fist. No text, no letters, no logos."
+- Acceptance: same family as AR-010 and AR-018; the right half stays free for the title and the button

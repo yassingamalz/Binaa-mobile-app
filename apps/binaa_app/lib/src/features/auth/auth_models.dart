@@ -9,6 +9,7 @@ library;
 import 'package:flutter/foundation.dart';
 
 import '../../app/config/app_config.dart' show BinaaFlavor;
+import '../../choice/child_gender.dart' show ChildGender;
 
 /// The adult roles of an account (D20, D22). The child profile is not a
 /// role: it has no login.
@@ -34,6 +35,7 @@ class LinkedChild {
     required this.childRef,
     required this.displayName,
     this.consentGiven,
+    this.gender,
   });
 
   /// Pseudonymous child id (route parameter, never derived from the name).
@@ -47,10 +49,15 @@ class LinkedChild {
   /// do not give consent).
   final bool? consentGiven;
 
+  /// Boy or girl, when the account says it: only the fictional children do
+  /// today. The center does not store it (D86); see `childGenderOfProvider`.
+  final ChildGender? gender;
+
   LinkedChild copyWith({bool? consentGiven}) => LinkedChild(
     childRef: childRef,
     displayName: displayName,
     consentGiven: consentGiven ?? this.consentGiven,
+    gender: gender,
   );
 
   @override
@@ -58,10 +65,11 @@ class LinkedChild {
       other is LinkedChild &&
       other.childRef == childRef &&
       other.displayName == displayName &&
-      other.consentGiven == consentGiven;
+      other.consentGiven == consentGiven &&
+      other.gender == gender;
 
   @override
-  int get hashCode => Object.hash(childRef, displayName, consentGiven);
+  int get hashCode => Object.hash(childRef, displayName, consentGiven, gender);
 
   @override
   String toString() => 'LinkedChild($childRef)';
