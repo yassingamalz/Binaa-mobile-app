@@ -1,0 +1,830 @@
+{
+ "en/audio/instr/instr_match_what_for.mp3": {
+  "text": "What do we use this for?",
+  "attempts": [
+   {
+    "take": "instr_match_what_for.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.03,
+    "words": [
+     "What do we use this for?",
+     "What do we use this for?"
+    ],
+    "latin": "What do we use this for?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_what_for.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_pet_predator.mp3": {
+  "text": "الحيوان ده أليف ولا مفترس؟ يلا نحطه في سلته!",
+  "attempts": [
+   {
+    "take": "instr_sort_pet_predator.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.58,
+    "words": [
+     "الحيوان ده أليف ولا مفترس؟ يلا نحطه في سلته.",
+     "الحيوان ده أليف ولا مفترس؟ يلا نحطه في سلته."
+    ],
+    "latin": "il-ḥayawān da ʾalīf walla muftaris? yalla nḥuṭṭu fi sallitu",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_pet_predator.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_bird_food.mp3": {
+  "text": "الطائر ده بياكل إيه؟ يلا نحطه في سلته!",
+  "attempts": [
+   {
+    "take": "instr_sort_bird_food.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.64,
+    "words": [
+     "الطائر ده بياكل إيه؟ يلا نحطه في سلته.",
+     "الطائر ده بياكل ايه؟ يلا نحطه في سلته."
+    ],
+    "latin": "iṭ-ṭāʾir da biyākul ēh? yalla nḥuṭṭu fi sallitu.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_bird_food.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_pet_predator.mp3": {
+  "text": "Is this animal tame, or a predator? Let's put it in its basket!",
+  "attempts": [
+   {
+    "take": "instr_sort_pet_predator.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.67,
+    "words": [
+     "Is this animal tame or a predator? Let's put it in its basket.",
+     "Is this animal tame or a predator? Let's put it in its basket."
+    ],
+    "latin": "Is this animal tame or a predator? Let's put it in its basket.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_pet_predator.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_meat_plants.mp3": {
+  "text": "Does this animal eat meat or plants? Let's put it in its basket!",
+  "attempts": [
+   {
+    "take": "instr_sort_meat_plants.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 4.27,
+    "words": [
+     "Does this animal eat meat or plants? Let's put it in its basket.",
+     "Does this animal eat meat or plants? Let's put it in its basket."
+    ],
+    "latin": "Does this animal eat meat or plants? Let's put it in its basket.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_meat_plants.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_animal_lives.mp3": {
+  "text": "Where does this animal live? Let's put it in its place!",
+  "attempts": [
+   {
+    "take": "instr_sort_animal_lives.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.29,
+    "words": [
+     "Where does this animal live? Let's put it in its place.",
+     "Where does this animal live? Let's put it in its place."
+    ],
+    "latin": "Where does this animal live? Let's put it in its place.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_animal_lives.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_bird_food.mp3": {
+  "text": "What does this bird eat? Let's put it in its basket!",
+  "attempts": [
+   {
+    "take": "instr_sort_bird_food.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.1,
+    "words": [
+     "What does this bird eat? Let's put it in its basket.",
+     "What does this bird eat? Let's put it in its basket."
+    ],
+    "latin": "No audio was provided with this prompt, only the text transcript (`00:00 What does this bird eat? Let's put it in its basket.`), so I cannot hear or transcribe the exact spoken vowels and word endings. Please attach the audio clip if you would like a phonetic transliteration.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_bird_food.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_animal_lives.mp3": {
+  "text": "الحيوان ده بيعيش فين؟ يلا نحطه في مكانه!",
+  "attempts": [
+   {
+    "take": "instr_sort_animal_lives.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.22,
+    "words": [
+     "الحيوان ده بيعيش فين؟ يلا نحطه في مكانه.",
+     "الحيوان ده بيعيش فين؟ يلا نحطه في مكانه."
+    ],
+    "latin": "el-ḥayawān da biyʿīš fēn? yalla nḥoṭṭo fi makāno.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_animal_lives.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_bird_swims.mp3": {
+  "text": "Does this bird swim, or not? Let's put it in its basket!",
+  "attempts": [
+   {
+    "take": "instr_sort_bird_swims.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.26,
+    "words": [
+     "Does this bird swim or not? Let's put it in its basket.",
+     "Does this bird swim or not? Let's put it in its basket."
+    ],
+    "latin": "Does this bird swim or not? Let's put it in its basket.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_bird_swims.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_bird_swims.mp3": {
+  "text": "الطائر ده بيعوم ولا لأ؟ يلا نحطه في سلته!",
+  "attempts": [
+   {
+    "take": "instr_sort_bird_swims.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.36,
+    "words": [
+     "الطائر ده بيعوم ولا لا؟ يلا نحطه في سلته.",
+     "الطائر ده بيعوم ولا لأ؟ يلا نحطه في سلته."
+    ],
+    "latin": "iṭ-ṭāʾir da biyʿūm walla laʾa? yalla niḥuṭṭu fi sallitu.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_bird_swims.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_fruit_animal.mp3": {
+  "text": "دي فاكهة ولا حيوان؟ يلا نحط الصورة في سلتها!",
+  "attempts": [
+   {
+    "take": "instr_sort_fruit_animal.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.77,
+    "words": [
+     "دي فاكهة ولا حيوان؟ يلا نحط الصورة في سلّتها.",
+     "دي فاكهة ولا حيوان؟"
+    ],
+    "latin": "di fakha walla ḥayawān? yalla nḥuṭṭ iṣ-ṣūra fi sallet-ha.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_fruit_animal.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_rooms.mp3": {
+  "text": "الحاجة دي مكانها في أنهي أوضة؟ يلا نحطها في مكانها!",
+  "attempts": [
+   {
+    "take": "instr_sort_rooms.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.72,
+    "words": [
+     "الحاجة دي مكانها في أنهي أوضة؟ يلا نحطها في مكانها.",
+     "الحاجة دي مكانها في أنهي أوضة؟ يلا نحطها في مكانها."
+    ],
+    "latin": "il-ḥāga dī makānha fi anhi ōḍa? yalla niḥuṭṭaha fi makānha.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_rooms.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_clothes_home.mp3": {
+  "text": "Is it clothes, or something for the home? Let's put it in its basket!",
+  "attempts": [
+   {
+    "take": "instr_sort_clothes_home.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 4.06,
+    "words": [
+     "is it clothes or something for the home? Let's put it in its basket.",
+     "Is it clothes or something for the home? Let's put it in its basket."
+    ],
+    "latin": "Is it clothes? Or something for the home? Let's put it in its basket.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_clothes_home.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_electric.mp3": {
+  "text": "Does it need electricity, or not? Let's put it in its basket!",
+  "attempts": [
+   {
+    "take": "instr_sort_electric.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.58,
+    "words": [
+     "does it need electricity or not? Let's put it in its basket",
+     "Does it need electricity or not? Let's put it in its basket."
+    ],
+    "latin": "Does it need electricity or not? Let's put it in its basket.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_electric.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_fruit_animal_vehicle.mp3": {
+  "text": "Is it a fruit, an animal, or a vehicle? Let's put it in its basket!",
+  "attempts": [
+   {
+    "take": "instr_sort_fruit_animal_vehicle.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 4.73,
+    "words": [
+     "is it a fruit, an animal, or a vehicle? Let's put it in its basket.",
+     "Is it a fruit, an animal, or a vehicle? Let's put it in its basket."
+    ],
+    "latin": "Is it a fruit, an animal, or a vehicle? Let's put it in its basket.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_fruit_animal_vehicle.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_fruit_animal.mp3": {
+  "text": "Is it a fruit, or an animal? Let's put it in its basket!",
+  "attempts": [
+   {
+    "take": "instr_sort_fruit_animal.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 4.22,
+    "words": [
+     "is it a fruit or an animal? Let's put it in its basket.",
+     "Is it a fruit or an animal? Let's put it in its basket."
+    ],
+    "latin": "Is it a fruit, or an animal? Let's put it in its basket.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_fruit_animal.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_meat_plants.mp3": {
+  "text": "الحيوان ده بياكل لحمة ولا زرع؟ يلا نحطه في سلته!",
+  "attempts": [
+   {
+    "take": "instr_sort_meat_plants.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.58,
+    "words": [
+     "الحيوان ده بياكل لحمه ولا زرع يلا نحطه في سيلو",
+     "الحيوان ده بياكل لحمه ولا زرع؟ يلا نحطه في سلته."
+    ],
+    "latin": "el-ḥayawān da biyākol laḥma walla zarʿ? yalla neḥoṭṭo fi salleto.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_meat_plants.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_fruit_animal_vehicle.mp3": {
+  "text": "دي فاكهة، ولا حيوان، ولا مركبة؟ يلا نحط الصورة في سلتها!",
+  "attempts": [
+   {
+    "take": "instr_sort_fruit_animal_vehicle.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 4.7,
+    "words": [
+     "دي فاكهة ولا حيوان ولا مركبة؟ يلا نحط الصورة في سلتها.",
+     "دي فاكهة ولا حيوان ولا مركبة؟ يلا نحط الصورة في سلتها."
+    ],
+    "latin": "dī fakha walla ḥayawān walla markaba? yalla nḥuṭṭ iṣ-ṣūra fi sallitha.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_fruit_animal_vehicle.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_clothes_home.mp3": {
+  "text": "دي هدوم ولا حاجة من حاجات البيت؟ يلا نحطها في سلتها!",
+  "attempts": [
+   {
+    "take": "instr_sort_clothes_home.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 4.13,
+    "words": [
+     "ديردوم ولا حاجة من حاجات البيت يلا نحطها في سلتها.",
+     "دي هدوم ولا حاجة من حاجات البيت؟ يلا نحطها في سلتها."
+    ],
+    "latin": "di hdūm walla ḥāga min ḥagāt il-bēt? yalla nḥuṭṭaha fi sallitha.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_clothes_home.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_electric.mp3": {
+  "text": "دي بتشتغل بالكهربا ولا من غير كهربا؟ يلا نحطها في سلتها!",
+  "attempts": [
+   {
+    "take": "instr_sort_electric.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.84,
+    "words": [
+     "دي بتشتغل بالكهرباء ولا من غير كهرباء؟ يلا نحطها في سلتها.",
+     "دي بتشتغل بالكهرباء ولا من غير كهرباء؟ يلا نحطها في سلتها."
+    ],
+    "latin": "dī btištaġal bil-kahraba walla min ġēr kahraba? yalla niḥuṭṭaha fi sallitha.",
+    "match": 0.98,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_sort_electric.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_vehicle_part.mp3": {
+  "text": "الجزء ده بتاع أنهي مركبة؟ يلا نحطه معاها!",
+  "attempts": [
+   {
+    "take": "instr_sort_vehicle_part.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.17,
+    "words": [
+     "الجزء ده بتاع انهي مركبة؟ يلا نحطه معاها.",
+     "الجزء ده بتاع أنهي مركبه؟ يلا نحطه معاها."
+    ],
+    "latin": "el-gozʾ da betāʿ anhi markaba? yalla neḥoṭṭo maʿāha.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_vehicle_part.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_rooms.mp3": {
+  "text": "Which room does this belong in? Let's put it in its place!",
+  "attempts": [
+   {
+    "take": "instr_sort_rooms.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.41,
+    "words": [
+     "Which room does this belong in? Let's put it in its place.",
+     "Which room does this belong in? Let's put it in its place."
+    ],
+    "latin": "Which room does this belong in? Let's put it in its place.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_rooms.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_transport.mp3": {
+  "text": "المركبة دي بتمشي فين؟ يلا نحطها في مكانها!",
+  "attempts": [
+   {
+    "take": "instr_sort_transport.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.14,
+    "words": [
+     "المركبة دي بتمشي فين؟ يلا نحطها في مكانها.",
+     "المركبة دي بتمشي فين؟ يلا نحطها في مكانها."
+    ],
+    "latin": "el-markeba di btemshi fēn? yalla neḥoṭṭaha fi makānha",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_transport.take1.mp3"
+ },
+ "ar/audio/instr/instr_sort_uses.mp3": {
+  "text": "الحاجة دي للأكل، ولا للنضافة، ولا للراحة؟ يلا نحطها في سلتها!",
+  "attempts": [
+   {
+    "take": "instr_sort_uses.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 4.85,
+    "words": [
+     "الحاجة دي للأكل ولا للنظافة ولا للراحة؟ يلا نحطها في سلتها.",
+     "الحاجة دي للأكل ولا للنظافة ولا للراحة؟ يلا نحطها في سلتها."
+    ],
+    "latin": "il-ḥāga dī lil-akl walla lin-naḍāfa walla lir-rāḥa? yalla nḥuṭṭaha b-sallitha.",
+    "match": 0.98,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_sort_uses.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_vehicle_part.mp3": {
+  "text": "Which vehicle does this part belong to? Let's put them together!",
+  "attempts": [
+   {
+    "take": "instr_sort_vehicle_part.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.22,
+    "words": [
+     "Which vehicle does this part belong to? Let's put them together.",
+     "Which vehicle does this part belong to? Let's put them together."
+    ],
+    "latin": "Which vehicles does this part belong to? Let's put them together.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_vehicle_part.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_transport.mp3": {
+  "text": "Where does this one travel? Let's put it in its place!",
+  "attempts": [
+   {
+    "take": "instr_sort_transport.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.93,
+    "words": [
+     "Where does this one travel? Let's put it in its place.",
+     "Where does this one travel? Let's put it in its place."
+    ],
+    "latin": "No audio file was provided, so I can't hear what is spoken to produce a phonetic transliteration. Please attach or upload the audio clip and I'll transcribe it accurately.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_transport.take1.mp3"
+ },
+ "en/audio/instr/instr_sort_uses.mp3": {
+  "text": "Is it for eating, for washing, or for resting? Let's put it in its basket!",
+  "attempts": [
+   {
+    "take": "instr_sort_uses.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 5.04,
+    "words": [
+     "Is it for eating, for washing, or for resting? Let's put it in its basket.",
+     "Is it for eating, for washing, or for resting? Let's put it in its basket."
+    ],
+    "latin": "Is it for eating, for washing, or for resting? Let's put it in its basket.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_sort_uses.take1.mp3"
+ },
+ "ar/audio/instr/instr_match_animal_eats.mp3": {
+  "text": "ده بياكل إيه؟",
+  "attempts": [
+   {
+    "take": "instr_match_animal_eats.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.91,
+    "words": [
+     "Dabiacol A?",
+     "ده بياكل ايه؟"
+    ],
+    "latin": "da biyākul ē",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_animal_eats.take1.mp3"
+ },
+ "en/audio/instr/instr_match_whose_food.mp3": {
+  "text": "Whose food is this?",
+  "attempts": [
+   {
+    "take": "instr_match_whose_food.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.06,
+    "words": [
+     "Whose food is this?",
+     "Whose food is this?"
+    ],
+    "latin": "hūz fūd iz dhis?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_whose_food.take1.mp3"
+ },
+ "en/audio/instr/instr_match_whose_part.mp3": {
+  "text": "Which animal has this part?",
+  "attempts": [
+   {
+    "take": "instr_match_whose_part.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.46,
+    "words": [
+     "Which animal has this part?",
+     "Which animal has this part?"
+    ],
+    "latin": "No audio was provided, so I cannot hear or transcribe what is spoken. Please attach or upload the audio file so I can provide the phonetic Latin transliteration.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_whose_part.take1.mp3"
+ },
+ "en/audio/instr/instr_match_animal_lives.mp3": {
+  "text": "Where does it live?",
+  "attempts": [
+   {
+    "take": "instr_match_animal_lives.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.91,
+    "words": [
+     "Where does it live?",
+     "Where does it live?"
+    ],
+    "latin": "ʾayna yaʿīš",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_animal_lives.take1.mp3"
+ },
+ "ar/audio/instr/instr_match_whose_beak.mp3": {
+  "text": "المنقار ده بتاع أنهي طائر؟",
+  "attempts": [
+   {
+    "take": "instr_match_whose_beak.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.82,
+    "words": [
+     "المنقار ده بتاع انهي طائر؟",
+     "المنقار ده بتاع أنهي طائر؟"
+    ],
+    "latin": "el-monʾār da bitāʿ anhi ṭāʾer",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_whose_beak.take1.mp3"
+ },
+ "en/audio/instr/instr_match_comes_from.mp3": {
+  "text": "Where does this come from?",
+  "attempts": [
+   {
+    "take": "instr_match_comes_from.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.32,
+    "words": [
+     "Where does this come from?",
+     "Where does this come from?"
+    ],
+    "latin": "min ʾayna hāḏā",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_comes_from.take1.mp3"
+ },
+ "ar/audio/instr/instr_match_whose_food.mp3": {
+  "text": "الأكل ده بتاع مين؟",
+  "attempts": [
+   {
+    "take": "instr_match_whose_food.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.13,
+    "words": [
+     "إبلي دابتا مين؟",
+     "الاكل ده بتاع مين؟"
+    ],
+    "latin": "el-akl da tabaʿ mīn",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_whose_food.take1.mp3"
+ },
+ "en/audio/instr/instr_match_animal_eats.mp3": {
+  "text": "What does it eat?",
+  "attempts": [
+   {
+    "take": "instr_match_animal_eats.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.13,
+    "words": [
+     "What does it eat?",
+     "What does it eat?"
+    ],
+    "latin": "I cannot hear any audio attached to this message, so I am unable to transcribe what is spoken as heard. Please attach or provide the audio clip and I will gladly write out the exact phonetic Latin transliteration.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_animal_eats.take1.mp3"
+ },
+ "ar/audio/instr/instr_match_animal_lives.mp3": {
+  "text": "ده بيعيش فين؟",
+  "attempts": [
+   {
+    "take": "instr_match_animal_lives.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.18,
+    "words": [
+     "ده بيعيش فين؟",
+     "ده بيعيش فين؟"
+    ],
+    "latin": "da biyʿīš fēn",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_animal_lives.take1.mp3"
+ },
+ "en/audio/instr/instr_match_used_with.mp3": {
+  "text": "What do we use this with?",
+  "attempts": [
+   {
+    "take": "instr_match_used_with.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.56,
+    "words": [
+     "What do we use this with?",
+     "What do we use this with?"
+    ],
+    "latin": "What do we use this with?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_used_with.take1.mp3"
+ },
+ "ar/audio/instr/instr_match_whose_part.mp3": {
+  "text": "الجزء ده بتاع أنهي حيوان؟",
+  "attempts": [
+   {
+    "take": "instr_match_whose_part.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.9,
+    "words": [
+     "الجزء ده بتاع أنهي حيوان؟",
+     "الجزء ده بتاع أنهي حيوان؟"
+    ],
+    "latin": "il-guzʾ da bitāʿ ʾanhi ḥayawān",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_whose_part.take1.mp3"
+ },
+ "ar/audio/instr/instr_match_what_for.mp3": {
+  "text": "ده بنستخدمه في إيه؟",
+  "attempts": [
+   {
+    "take": "instr_match_what_for.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.3,
+    "words": [
+     "دابنا نستخدمه في ايه؟",
+     "ده بنستخدمه في ايه؟"
+    ],
+    "latin": "da binistakhdimu fi ʾēh",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_what_for.take1.mp3"
+ },
+ "ar/audio/instr/instr_odd_food.mp3": {
+  "text": "فاكهة وأكل تاني: مين فيهم المختلف؟",
+  "attempts": [
+   {
+    "take": "instr_odd_food.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.43,
+    "words": [
+     "فاكهه وأكلة تاني؟ مين فيهم المختلف؟",
+     "فاكهة وأكل ثاني، مين فيهم المختلف؟"
+    ],
+    "latin": "fakha wa ʾakl tāni. mīn fīhum el-mukhtalif?",
+    "match": 0.98,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_odd_food.take1.mp3"
+ },
+ "en/audio/instr/instr_match_whose_beak.mp3": {
+  "text": "Which bird has this beak?",
+  "attempts": [
+   {
+    "take": "instr_match_whose_beak.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.46,
+    "words": [
+     "Which bird has this beak?",
+     "Which bird has this beak?"
+    ],
+    "latin": "Which bird has this beak?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_whose_beak.take1.mp3"
+ },
+ "ar/audio/instr/instr_match_comes_from.mp3": {
+  "text": "ده بييجي منين؟",
+  "attempts": [
+   {
+    "take": "instr_match_comes_from.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.96,
+    "words": [
+     "ديبيجي منين",
+     "ده بيجي منين؟"
+    ],
+    "latin": "da biyīgi mnēn",
+    "match": 0.96,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_match_comes_from.take1.mp3"
+ },
+ "ar/audio/instr/instr_odd_bird_animal.mp3": {
+  "text": "طيور وحيوانات: مين فيهم المختلف؟",
+  "attempts": [
+   {
+    "take": "instr_odd_bird_animal.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.95,
+    "words": [
+     "طيور وحيوانات، مين فيهم المختلف؟",
+     "طيور وحيوانات، مين فيهم المختلف؟"
+    ],
+    "latin": "ṭuyūr wa-ḥayawānāt, mīn fīhum il-mukhtalif?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_odd_bird_animal.take1.mp3"
+ },
+ "en/audio/instr/instr_odd_bird_animal.mp3": {
+  "text": "Birds and animals: which one is different?",
+  "attempts": [
+   {
+    "take": "instr_odd_bird_animal.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.64,
+    "words": [
+     "Birds and animals. Which one is different?",
+     "Birds and animals, which one is different?"
+    ],
+    "latin": "Birds and animals. Which one is different?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_odd_bird_animal.take1.mp3"
+ },
+ "en/audio/instr/instr_odd_food.mp3": {
+  "text": "Fruit and other food: which one is different?",
+  "attempts": [
+   {
+    "take": "instr_odd_food.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.69,
+    "words": [
+     "Fruit and other food, which one is different?",
+     "Fruit and other food, which one is different?"
+    ],
+    "latin": "al-fākiha waṭ-ṭaʿām al-ākhar, ayyuhumā mukhtalif?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_odd_food.take1.mp3"
+ },
+ "ar/audio/instr/instr_match_used_with.mp3": {
+  "text": "ده بنستخدمه مع إيه؟",
+  "attempts": [
+   {
+    "take": "instr_match_used_with.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.32,
+    "words": [
+     "ده بنستخدمه مع ايه؟",
+     "ده بنستخدمه مع ايه؟"
+    ],
+    "latin": "da binistakhdimu maʿa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_match_used_with.take1.mp3"
+ }
+}

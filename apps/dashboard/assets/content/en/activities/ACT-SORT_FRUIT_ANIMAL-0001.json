@@ -1,6 +1,6 @@
 {
   "title": "Fruit or animal?",
-  "instruction": "Put each picture in its basket",
+  "instruction": "Is it a fruit or an animal?",
   "bin_fruit": "Fruit",
   "bin_animal": "Animals"
 }

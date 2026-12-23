@@ -1,6 +1,6 @@
 {
   "title": "Clothes or home things?",
-  "instruction": "Put each picture in its basket",
+  "instruction": "Is it clothes or something for the home?",
   "bin_clothes": "Clothes",
   "bin_household": "Home things"
 }

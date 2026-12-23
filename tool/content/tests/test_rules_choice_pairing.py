@@ -89,6 +89,8 @@ class Params(unittest.TestCase):
         self.err("ENG.OBJECT_FUNCTION", {**ok, "functions": ["drink", "eat", "fly"]}, "engineParams.functions[2]")
         self.err("ENG.OBJECT_FUNCTION", {**ok, "functions": ["drink", "drink", "eat"]}, "engineParams.functions[1]")
         self.err("ENG.OBJECT_FUNCTION", {**ok, "questionMode": "object_to_function"}, "engineParams.questionMode")
+        self.err("ENG.OBJECT_FUNCTION", {**ok, "notTogether": [["drink", "fly"]]}, "engineParams.notTogether[0]")
+        self.err("ENG.OBJECT_FUNCTION", {**ok, "notTogether": [["drink", "eat"]]}, "engineParams.notTogether")
         keys = [k for _, k in E["ENG.OBJECT_FUNCTION"].derived_text_keys(ok)]
         self.assertEqual(keys, ["function_drink", "function_eat", "function_sleep"])
 

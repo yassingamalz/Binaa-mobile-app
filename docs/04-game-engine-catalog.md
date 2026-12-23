@@ -523,7 +523,7 @@ Common to all engines (not repeated below): `questionCount`, `distractorCount`, 
 
 #### 18 · Build sentences using pictures – `ENG.SENTENCE_BUILDER`
 - Description: the child drags word/picture cards into slots to build a sentence for a scene; the app reads it back.
-- Params: `targetSentence` (cards with picture, text, audio), `acceptedOrders[]`, `distractorCards`, `scene`, `readBack`, `showText`.
+- Params: `targetSentence` (cards with picture, text, audio), `acceptedOrders[]`, `localeOrders` (more right orders in one language, e.g. verb first in Arabic; BK-146), `distractorCards`, `scene`, `readBack`, `showText`.
 - Difficulty: number of words; distractor cards; picture support vs text; grammar elements.
 - Hints: play the model sentence; highlight the next card; place the first card.
 - Error codes: `wrong_card`, `order_wrong`.
@@ -551,7 +551,7 @@ Common to all engines (not repeated below): `questionCount`, `distractorCount`, 
 
 #### 21 · Identify objects by their functions – `ENG.OBJECT_FUNCTION`
 - Description: "Which one do we use to …?" or "What is this used for?"; the child picks the picture.
-- Params: `questionMode` (function → object · object → function picture), `category`, `optionsCount`.
+- Params: `questionMode` (function → object · object → function picture), `category`, `optionsCount`, `notTogether` (pairs of functions whose objects would both be a fair answer, e.g. soap and bathtub; BK-146).
 - Difficulty: number of options; relatedness of distractors; abstraction.
 - Hints: show the action (picture or short animation); fewer options.
 - Error codes: `related_lure`, `unrelated`.

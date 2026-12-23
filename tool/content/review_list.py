@@ -62,6 +62,8 @@ NAMED_ITEMS_ONLY = frozenset({
 # Plain-English labels. A key that is not here is shown as it is in the file.
 PARAM_LABELS = {
     "acceptedOrders": "Other accepted orders",
+    "localeOrders": "Other accepted orders in one language",
+    "notTogether": "Never on the same question",
     "askLabels": "Word of each question",
     "asks": "Asked, one per question",
     "askTag": "Asked by",

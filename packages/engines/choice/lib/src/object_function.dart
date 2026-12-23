@@ -13,6 +13,10 @@ import 'choice_util.dart';
 /// of a function is the content string `function_<value>`. Distractors have a
 /// different function; one from the same `group` as the answer is a
 /// `related_lure`, others `unrelated`.
+///
+/// `engineParams.notTogether` lists pairs of functions whose objects would
+/// both be a fair answer (soap and a bathtub for washing hands, BK-146):
+/// asked for one, the other is not on the cards.
 class ObjectFunctionPreset extends ChoiceBoardPreset {
   const ObjectFunctionPreset();
 
@@ -36,9 +40,12 @@ class ObjectFunctionPreset extends ChoiceBoardPreset {
   @override
   Set<SkillId> get eligibleSkills => {SkillId('COG.REL'), SkillId('LNG.VOC')};
 
-  static ({int optionsCount, List<String> functions}) params(
-    ActivityConfig config,
-  ) {
+  static ({
+    int optionsCount,
+    List<String> functions,
+    List<Set<String>> notTogether,
+  })
+  params(ActivityConfig config) {
     final r = JsonFields(config.engineParams, 'engineParams');
     readMode(r, 'questionMode', {
       'function_to_object',
@@ -68,7 +75,32 @@ class ObjectFunctionPreset extends ChoiceBoardPreset {
         'needs at least optionsCount ($options) functions',
       );
     }
-    return (optionsCount: options, functions: List.unmodifiable(functions));
+    final pairs = <Set<String>>[];
+    if (r.has('notTogether')) {
+      final raw = r.list('notTogether');
+      for (var i = 0; i < raw.length; i++) {
+        final entry = raw[i];
+        final pair = {if (entry is List) ...entry.whereType<String>()};
+        if (pair.length != 2 || !pair.every(functions.contains)) {
+          throw ActivityDataException(
+            'engineParams.notTogether[$i]',
+            'expected two of the functions',
+          );
+        }
+        pairs.add(pair);
+      }
+      for (final f in functions) {
+        final apart = pairs.where((p) => p.contains(f)).length;
+        if (functions.length - apart < options) {
+          throw r.error('notTogether', 'too few cards left for "$f"');
+        }
+      }
+    }
+    return (
+      optionsCount: options,
+      functions: List.unmodifiable(functions),
+      notTogether: List.unmodifiable(pairs),
+    );
   }
 
   static List<ContentItem> _pool(
@@ -120,8 +152,12 @@ class ObjectFunctionPreset extends ChoiceBoardPreset {
       // One distractor per other function, so no card also fits.
       final byFunction = <String, List<ContentItem>>{};
       for (final i in pool) {
-        if (i.tags[functionTag] != function) {
-          byFunction.putIfAbsent(i.tags[functionTag]!, () => []).add(i);
+        final other = i.tags[functionTag]!;
+        final apart = p.notTogether.any(
+          (pair) => pair.contains(function) && pair.contains(other),
+        );
+        if (other != function && !apart) {
+          byFunction.putIfAbsent(other, () => []).add(i);
         }
       }
       final functions = pickDistinct(

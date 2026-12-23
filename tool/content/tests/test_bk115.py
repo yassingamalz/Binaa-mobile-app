@@ -224,7 +224,7 @@ class Budget(Fixture):
         self.assertTrue(all(f.startswith(("shared/images/fruit/", "shared/images/food/")) for f in pictures))
         voices = sorted(set(files) - set(pictures))  # the instruction (BK-119)
         self.assertEqual(voices, sorted(f"{f}.mp3" for f in (
-            "ar/audio/instr/instr_odd_one_out", "ar/audio/instr/instr_odd_one_out_girl", "en/audio/instr/instr_odd_one_out")))
+            "ar/audio/instr/instr_odd_food", "en/audio/instr/instr_odd_food")))
 
     def test_instruction_audio_of_declared_locales_only(self):
         a = _load(self.path(f"shared/activities/{ODD}.json"))

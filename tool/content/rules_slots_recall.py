@@ -141,12 +141,18 @@ def _sentence_builder(params: dict, items: list[dict], item_tags: dict) -> list[
     if params.get("distractorCards") is not None:
         _cards(params, "distractorCards", 0, 2)
     ids = sorted(f"c{i + 1}" for i in range(len(sentence)))
-    orders = params.get("acceptedOrders")
-    if orders is not None:
+    by_locale = params.get("localeOrders")
+    if by_locale is not None and (not isinstance(by_locale, dict) or not set(by_locale) <= {"ar", "en"}):
+        raise ParamError("engineParams.localeOrders", "expected orders per language (ar, en)")
+    lists = [("acceptedOrders", params.get("acceptedOrders"))]
+    lists += [(f"localeOrders.{loc}", o) for loc, o in (by_locale or {}).items()]
+    for name, orders in lists:
+        if orders is None and name == "acceptedOrders":
+            continue
         if not isinstance(orders, list):
-            raise ParamError("engineParams.acceptedOrders", "expected a list")
+            raise ParamError(f"engineParams.{name}", "expected a list")
         for i, o in enumerate(orders):
-            p = f"engineParams.acceptedOrders[{i}]"
+            p = f"engineParams.{name}[{i}]"
             if not isinstance(o, str):
                 raise ParamError(p, 'expected an order like "c2>c1"')
             if sorted(o.split(">")) != ids:
@@ -154,7 +160,7 @@ def _sentence_builder(params: dict, items: list[dict], item_tags: dict) -> list[
     scene = params.get("scene")
     if scene is not None and (not isinstance(scene, str) or not scene.strip()):
         raise ParamError("engineParams.scene", "expected an item ID")
-    return ["readBack", "showText", "sentence", "distractorCards", "acceptedOrders", "scene"]
+    return ["readBack", "showText", "sentence", "distractorCards", "acceptedOrders", "localeOrders", "scene"]
 
 
 def _card_fields(params: dict, fld: str) -> list[tuple[str, str]]:

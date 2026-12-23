@@ -20,11 +20,16 @@ class BubblesTrial extends Trial {
     required List<Bubble> bubbles,
     required Set<String> targetIds,
     required this.pace,
+    this.askColor,
   }) : bubbles = List.unmodifiable(bubbles),
        targetIds = Set.unmodifiable(targetIds);
 
   /// Value of the asked tag, e.g. `green` or `fruit`.
   final String ask;
+
+  /// Set when a colour is asked: the panel shows a patch of it, not things
+  /// that also have a shape (BK-146).
+  final String? askColor;
 
   /// Text key of the asked word; null when the instruction says it.
   final String? labelKey;
@@ -198,6 +203,7 @@ class BubblesPreset extends EnginePreset<BubblesTrial> {
   ) => BubblesTrial(
     ask: ask,
     labelKey: p.askLabels[ask],
+    askColor: p.askTag == 'color' ? ask : null,
     pace: p.pace,
     bubbles: [
       for (final (i, b) in sky.indexed)
@@ -459,12 +465,14 @@ class _AskPanel extends StatelessWidget {
       for (final b in trial.bubbles)
         if (trial.targetIds.contains(b.bubbleId)) b.itemId,
     }.take(3).toList();
+    final color = trial.askColor;
     final word = trial.labelKey;
     final pad = width * 0.1;
     final dot = min(width * 0.13, 16.0);
     final picture = min(
       width - 2 * pad,
-      (height - 2 * pad - dot * 2) / items.length - pad * 0.5,
+      (height - 2 * pad - dot * 2) / (color == null ? items.length : 1) -
+          pad * 0.5,
     );
     return Semantics(
       container: true,
@@ -488,15 +496,25 @@ class _AskPanel extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final id in items)
+            if (color != null)
               Padding(
                 padding: EdgeInsets.only(bottom: pad * 0.5),
-                child: ItemPicture(
-                  item: props.content.item(id),
-                  size: max(0, picture),
-                  assetRoot: props.assetRoot,
+                child: CustomPaint(
+                  key: const Key('bubbleAskColor'),
+                  size: Size.square(max(0, picture)),
+                  painter: _PaintPatch(palette.itemColor(color)),
                 ),
-              ),
+              )
+            else
+              for (final id in items)
+                Padding(
+                  padding: EdgeInsets.only(bottom: pad * 0.5),
+                  child: ItemPicture(
+                    item: props.content.item(id),
+                    size: max(0, picture),
+                    assetRoot: props.assetRoot,
+                  ),
+                ),
             SizedBox(height: dot * 0.4),
             CounterDots(
               total: trial.targetIds.length,
@@ -509,6 +527,35 @@ class _AskPanel extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A patch of paint: a colour without a shape that could be meant.
+class _PaintPatch extends CustomPainter {
+  const _PaintPatch(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.shortestSide;
+    final paint = Paint()..color = color;
+    Offset at(double x, double y) => Offset(x * s, y * s);
+    for (final (x, y, r) in const [
+      (0.46, 0.46, 0.30),
+      (0.24, 0.36, 0.17),
+      (0.70, 0.32, 0.18),
+      (0.72, 0.60, 0.20),
+      (0.34, 0.70, 0.18),
+      (0.56, 0.78, 0.12),
+      (0.90, 0.80, 0.055),
+      (0.12, 0.62, 0.05),
+    ]) {
+      canvas.drawCircle(at(x, y), r * s, paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PaintPatch old) => old.color != color;
 }
 
 /// One bubble. When it is popped its skin opens and fades ([burst]) or

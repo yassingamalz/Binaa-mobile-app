@@ -365,6 +365,7 @@ void main() {
       expect(
         () => preset.validate(
           withParams(_sentence, {
+            'localeOrders': <String, Object?>{},
             'sentence': [
               {'text': 'card_girl', 'item': 'nope'},
               {'text': 'card_milk'},
@@ -444,6 +445,67 @@ void main() {
         greaterThanOrEqualTo(64),
       );
       expect(tester.takeException(), isNull);
+    });
+
+    // BK-146 (C69): in Arabic the verb may come first; not in English.
+    for (final (id, taps) in [
+      (_sentence, ['c2', 'c1', 'c3']),
+      ('ACT-SENTENCE_BUILDER-0002', ['c2', 'c1', 'c3', 'c4']),
+    ]) {
+      for (final locale in ContentLocale.values) {
+        testWidgets('$id verb first, ${locale.wire}', (tester) async {
+          final trial = preset
+              .planTrials(activity(id), sentenceSet, Random(2))
+              .first;
+          final chosen = <String>[];
+          await pumpArea(
+            tester,
+            (context) => preset.buildPlayArea(
+              context,
+              playProps(
+                trial: trial,
+                content: sentenceSet,
+                strings: strings(id, locale),
+                onChoose: chosen.add,
+              ),
+            ),
+            rtl: locale == ContentLocale.ar,
+          );
+          for (final card in taps) {
+            await tester.tap(find.byKey(Key('slotCard_$card')));
+            await tester.pump();
+          }
+          expect(
+            preset.evaluate(trial, chosen.single).correct,
+            locale == ContentLocale.ar,
+          );
+        });
+      }
+    }
+
+    test('orders of one language are checked', () {
+      for (final (orders, path) in [
+        (
+          {
+            'ar': ['c1>c3'],
+          },
+          'engineParams.localeOrders.ar[0]',
+        ),
+        (
+          {
+            'fr': ['c2>c1>c3'],
+          },
+          'engineParams.localeOrders.fr',
+        ),
+      ]) {
+        expect(
+          () => preset.validate(
+            withParams(_sentence, {'localeOrders': orders}),
+            sentenceSet,
+          ),
+          dataError(path),
+        );
+      }
     });
   });
 }

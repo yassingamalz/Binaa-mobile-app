@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-SENTENCE_BUILDER-0002",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.SENTENCE_BUILDER",
   "locales": [
     "ar",
@@ -85,7 +85,12 @@
     ],
     "acceptedOrders": [],
     "readBack": false,
-    "showText": true
+    "showText": true,
+    "localeOrders": {
+      "ar": [
+        "c2>c1>c3>c4"
+      ]
+    }
   },
   "contentRef": {
     "contentSetId": "CS-C3B_SENTENCE-01",

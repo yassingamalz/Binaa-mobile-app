@@ -1,9 +1,6 @@
 {
   "title": "في أي غرفة؟",
-  "instruction": {
-    "boy": "ضع كل صورة في سلتها",
-    "girl": "ضعي كل صورة في سلتها"
-  },
+  "instruction": "في أي غرفة مكان هذا الشيء؟",
   "bin_kitchen": "المطبخ",
   "bin_bathroom": "الحمّام",
   "bin_bedroom": "غرفة النوم"

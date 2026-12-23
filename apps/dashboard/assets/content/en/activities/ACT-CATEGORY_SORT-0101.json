@@ -1,6 +1,6 @@
 {
-  "title": "Pet or predator?",
-  "instruction": "Put each picture in its basket",
-  "bin_pet": "Pets",
+  "title": "Tame or predator?",
+  "instruction": "Is it tame or a predator? Let's put it in its basket",
+  "bin_pet": "Tame animals",
   "bin_predator": "Predators"
 }

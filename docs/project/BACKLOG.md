@@ -1782,19 +1782,24 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-065, BK-126
 
 ### BK-146 – Right answers and clear questions (group B)
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: type:bug, type:content, area:content, lang:ar, lang:en
 - Story: As a child, I want every right answer to be accepted and every question to have one answer, so that I am not told "try again" when I am right.
 - Source: `docs/24-critica-indipendente.md`; approved by the user 2026-12-23
 - Acceptance criteria:
-  - [ ] C69: both correct word orders of an Arabic sentence are accepted
-  - [ ] C79, C80: no two cards that could both be right (odd food, birds and animals, washing hands)
-  - [ ] C81: washing hands may start with wetting the hands
-  - [ ] C82: each sorting and matching game says its own rule
-  - [ ] C87: the bubbles show a patch of colour, not two shapes
-  - [ ] C96, C97: categories that do not overlap; Arabic and English titles say the same
-  - [ ] New recordings (BK-134); draft until the specialist review
+  - [x] C69: both correct word orders of an Arabic sentence are accepted
+  - [x] C79, C80: no two cards that could both be right (odd food, birds and animals, washing hands)
+  - [x] C81: washing hands may start with wetting the hands
+  - [x] C82: each sorting and matching game says its own rule
+  - [x] C87: the bubbles show a patch of colour, not two shapes
+  - [x] C96, C97: categories that do not overlap; Arabic and English titles say the same
+  - [x] New recordings (BK-134); draft until the specialist review
+- Notes:
+  - Verb first is right only on the Arabic screen: in English "drinks the girl milk" stays wrong. The orders are to be confirmed by a person who knows Arabic well (D6).
+  - 46 recordings (23 rules, Arabic and English), checked by transcription, not yet heard by a person: `design/explorations/2026-12-23_rule_voices/`. One Arabic clip for boy and girl: the rule is a question without a command.
+  - MATCH_RELATED-0001 and 0204 keep the general sentence: their pairs mix several relations.
+  - The cat left "tame or predator" (it is both); it stays in the other games.
 - Depends on: BK-134, D6
 
 ### BK-147 – What the parent chooses reaches the child (group C)

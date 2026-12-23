@@ -1,6 +1,6 @@
 {
   "title": "Birds that swim",
-  "instruction": "Put each picture in its basket",
+  "instruction": "Does this bird swim or not? Let's put it in its basket",
   "bin_yes": "Swim",
   "bin_no": "Do not swim"
 }

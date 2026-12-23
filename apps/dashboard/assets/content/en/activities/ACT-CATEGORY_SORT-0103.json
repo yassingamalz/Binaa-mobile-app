@@ -1,6 +1,6 @@
 {
   "title": "Who eats meat?",
-  "instruction": "Put each picture in its basket",
+  "instruction": "Does it eat meat or plants? Let's put it in its basket",
   "bin_meat": "Eats meat",
   "bin_plants": "Eats plants"
 }

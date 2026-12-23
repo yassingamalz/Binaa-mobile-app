@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-MATCH_RELATED-0106",
-  "version": 2,
+  "version": 3,
   "engineId": "ENG.MATCH_RELATED",
   "locales": [
     "ar",
@@ -20,12 +20,11 @@
   "instructions": {
     "ar": {
       "text": "instruction",
-      "audio": "ar/audio/instr/instr_match_related.mp3",
-      "audioGirl": "ar/audio/instr/instr_match_related_girl.mp3"
+      "audio": "ar/audio/instr/instr_match_whose_beak.mp3"
     },
     "en": {
       "text": "instruction",
-      "audio": "en/audio/instr/instr_match_related.mp3"
+      "audio": "en/audio/instr/instr_match_whose_beak.mp3"
     }
   },
   "questionCount": 4,

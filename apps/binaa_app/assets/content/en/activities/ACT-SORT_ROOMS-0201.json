@@ -1,6 +1,6 @@
 {
   "title": "Which room?",
-  "instruction": "Put each picture in its basket",
+  "instruction": "Which room does it belong in?",
   "bin_kitchen": "Kitchen",
   "bin_bathroom": "Bathroom",
   "bin_bedroom": "Bedroom"

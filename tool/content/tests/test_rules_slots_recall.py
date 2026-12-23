@@ -120,6 +120,8 @@ class SentenceBuilder(unittest.TestCase):
         err(self, e, {**self.P, "sentence": [{"text": "a"}]}, "engineParams.sentence")
         err(self, e, {**self.P, "sentence": [{"text": "a"}, {}]}, "engineParams.sentence[1].text")
         err(self, e, {**self.P, "acceptedOrders": ["c1>c3"]}, "engineParams.acceptedOrders[0]")
+        err(self, e, {**self.P, "localeOrders": {"ar": ["c1>c3"]}}, "engineParams.localeOrders.ar[0]")
+        err(self, e, {**self.P, "localeOrders": {"fr": ["c2>c1"]}}, "engineParams.localeOrders")
         err(self, e, {**self.P, "readBack": True}, "engineParams.readBack")
         err(self, e, {**self.P, "distractorCards": [{"item": "x"}] * 3}, "engineParams.distractorCards")
 
