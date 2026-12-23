@@ -5968,6 +5968,22 @@
   "@dashBuilderBankBuilds": {
     "description": "Picture bank"
   },
+  "homeSetTransport": "المركبات وأماكن سيرها",
+  "@homeSetTransport": {
+    "description": "Name of the picture bank CS-TRANSPORT-01 in the activity builder (BK-140)."
+  },
+  "homeSetRelations": "أشياء مترابطة",
+  "@homeSetRelations": {
+    "description": "Name of the picture bank CS-RELATIONS-01 in the activity builder (BK-141)."
+  },
+  "homeSetHome": "أشياء البيت والغرف",
+  "@homeSetHome": {
+    "description": "Name of the picture bank CS-HOME-01 in the activity builder (BK-142)."
+  },
+  "homeSetUses": "فائدة أشياء البيت",
+  "@homeSetUses": {
+    "description": "Name of the picture bank CS-HOME-02 (a thing and what it is for) in the activity builder (BK-142)."
+  },
   "natureBankAnimals": "الحيوانات وطعامها",
   "@natureBankAnimals": {
     "description": "Dashboard, activity builder: name of the picture bank with animals, their food and parts of their body."

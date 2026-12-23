@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-HIDDEN_OBJECTS-0201",
+  "version": 1,
+  "engineId": "ENG.HIDDEN_OBJECTS",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "ATT",
+  "targetSkills": {
+    "primary": "ATT.VSR",
+    "secondary": [
+      "VIS.FGR"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_hidden_objects.mp3",
+      "audioGirl": "ar/audio/instr/instr_hidden_objects_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_hidden_objects.mp3"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 6,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "targetCount": 3,
+    "distractorCount": 6
+  },
+  "contentRef": {
+    "contentSetId": "CS-HOME-01",
+    "selection": "random",
+    "itemTags": {
+      "kind": "household"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Things of the home among others. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
+  }
+}

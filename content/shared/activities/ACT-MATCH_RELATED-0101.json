@@ -84,7 +84,9 @@
   "contentRef": {
     "contentSetId": "CS-NATURE-01",
     "selection": "random",
-    "itemTags": {}
+    "itemTags": {
+      "nature": "pet"
+    }
   },
   "review": {
     "status": "draft",

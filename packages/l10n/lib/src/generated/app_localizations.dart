@@ -7805,6 +7805,30 @@ abstract class AppLocalizations {
   /// **'أشياء للبناء'**
   String get dashBuilderBankBuilds;
 
+  /// Name of the picture bank CS-TRANSPORT-01 in the activity builder (BK-140).
+  ///
+  /// In ar, this message translates to:
+  /// **'المركبات وأماكن سيرها'**
+  String get homeSetTransport;
+
+  /// Name of the picture bank CS-RELATIONS-01 in the activity builder (BK-141).
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء مترابطة'**
+  String get homeSetRelations;
+
+  /// Name of the picture bank CS-HOME-01 in the activity builder (BK-142).
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء البيت والغرف'**
+  String get homeSetHome;
+
+  /// Name of the picture bank CS-HOME-02 (a thing and what it is for) in the activity builder (BK-142).
+  ///
+  /// In ar, this message translates to:
+  /// **'فائدة أشياء البيت'**
+  String get homeSetUses;
+
   /// Dashboard, activity builder: name of the picture bank with animals, their food and parts of their body.
   ///
   /// In ar, this message translates to:

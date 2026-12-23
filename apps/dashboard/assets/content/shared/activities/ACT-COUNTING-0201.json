@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-COUNTING-0201",
+  "version": 1,
+  "engineId": "ENG.COUNTING",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "ACA",
+  "targetSkills": {
+    "primary": "ACA.CNT",
+    "secondary": [
+      "ACA.NUM"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_counting.mp3",
+      "audioGirl": "ar/audio/instr/instr_counting_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_counting.mp3"
+    }
+  },
+  "questionCount": 5,
+  "distractorCount": 2,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "answerMode": "tap_numeral",
+    "layout": "scattered",
+    "minCount": 2,
+    "maxCount": 6,
+    "optionsCount": 3
+  },
+  "contentRef": {
+    "contentSetId": "CS-HOME-02",
+    "selection": "random",
+    "itemTags": {
+      "kind": "household",
+      "use": "food"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Things of the kitchen, two to six. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. Drawings are temporary until the pictures are made."
+  }
+}

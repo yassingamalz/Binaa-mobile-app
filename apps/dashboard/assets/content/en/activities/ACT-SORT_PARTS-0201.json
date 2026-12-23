@@ -1,0 +1,7 @@
+{
+  "title": "Which vehicle has it?",
+  "instruction": "Put each picture in its basket",
+  "bin_car": "The car",
+  "bin_airplane": "The aeroplane",
+  "bin_sailboat": "The sailing boat"
+}

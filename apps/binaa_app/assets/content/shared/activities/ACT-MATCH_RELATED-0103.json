@@ -84,7 +84,9 @@
   "contentRef": {
     "contentSetId": "CS-NATURE_HOMES-01",
     "selection": "random",
-    "itemTags": {}
+    "itemTags": {
+      "category": "place"
+    }
   },
   "review": {
     "status": "draft",

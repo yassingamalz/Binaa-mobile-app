@@ -49,6 +49,9 @@ const _visIds = [
   'ACT-ODD_OBJECT-0101',
   'ACT-CATEGORY_SORT-0105',
   'ACT-MISSING_PART-0101',
+  'ACT-MISSING_PART-0201',
+  'ACT-WHAT_IS_MISSING-0201',
+  'ACT-MEMORY_THINGS-0201',
 ];
 
 /// The VIS activities among the shape and colour activities.

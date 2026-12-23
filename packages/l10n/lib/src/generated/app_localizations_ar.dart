@@ -4595,6 +4595,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dashBuilderBankBuilds => 'أشياء للبناء';
 
   @override
+  String get homeSetTransport => 'المركبات وأماكن سيرها';
+
+  @override
+  String get homeSetRelations => 'أشياء مترابطة';
+
+  @override
+  String get homeSetHome => 'أشياء البيت والغرف';
+
+  @override
+  String get homeSetUses => 'فائدة أشياء البيت';
+
+  @override
   String get natureBankAnimals => 'الحيوانات وطعامها';
 
   @override

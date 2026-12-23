@@ -88,7 +88,9 @@
   "contentRef": {
     "contentSetId": "CS-NATURE-01",
     "selection": "random",
-    "itemTags": {}
+    "itemTags": {
+      "category": "part"
+    }
   },
   "review": {
     "status": "draft",
