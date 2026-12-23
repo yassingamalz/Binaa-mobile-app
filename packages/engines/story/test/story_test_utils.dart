@@ -46,6 +46,7 @@ PlayAreaProps props(
   int hintLevel = 0,
   String? wrongOptionId,
   Addressee addressee = Addressee.boy,
+  ValueChanged<List<PromptWord>>? onShowWords,
 }) => PlayAreaProps(
   trial: trial,
   phase: phase,
@@ -56,6 +57,7 @@ PlayAreaProps props(
   addressee: addressee,
   onChoose: taps.add,
   targetSize: 120,
+  onShowWords: onShowWords,
 );
 
 /// Pumps [build] in [locale] (Arabic = RTL) in an area of [size].

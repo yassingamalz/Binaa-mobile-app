@@ -39,7 +39,7 @@ const Duration feedbackVoiceLimit = Duration(seconds: 4);
 /// after the other, so a child who plays often does not hear the same
 /// sentence each time (BK-126).
 const Map<String, Map<String, int>> feedbackVoiceVariants = {
-  'praise': {'ar': 3, 'en': 2},
+  'praise': {'ar': 3, 'en': 3},
   'try_again': {'ar': 2, 'en': 2},
 };
 
@@ -398,6 +398,15 @@ class _PlayerState extends ConsumerState<_Player> {
   Addressee get _addressee =>
       _gender == ChildGender.girl ? Addressee.girl : Addressee.boy;
 
+  /// The words on the screen now, when they are no longer the first ones of
+  /// the trial (the pages of a story).
+  List<PromptWord>? _shownWords;
+
+  void _showWords(List<PromptWord> words) {
+    _shownWords = words;
+    if (!_runner.isOver) _playPrompt();
+  }
+
   /// Assets of the current trial's own sounds: the item's word
   /// (ENG.SOUND_PICTURE, BK-056) or the recorded words of its question
   /// (U01). Words that are not recorded yet are left out.
@@ -408,7 +417,7 @@ class _PlayerState extends ConsumerState<_Player> {
     return [
       for (final path in [
         ?a.preset.promptAudio(trial, a.content, _locale),
-        for (final word in a.preset.promptWords(trial))
+        for (final word in _shownWords ?? a.preset.promptWords(trial))
           ?a.voiceOf(word, _locale, _addressee),
       ])
         '$contentAssetRoot$path',
@@ -452,6 +461,7 @@ class _PlayerState extends ConsumerState<_Player> {
     final trial = _runner.trialIndex;
     if (trial != _lastTrial) {
       _lastTrial = trial;
+      _shownWords = null;
       if (phase == RunnerPhase.play) _playPrompt();
     }
     final hint = _runner.hintLevel;
@@ -743,6 +753,7 @@ class _PlayerState extends ConsumerState<_Player> {
                                   onReplayPrompt: hasPrompt
                                       ? _playPrompt
                                       : null,
+                                  onShowWords: _showWords,
                                   soundOn: soundOn,
                                 ),
                               ),

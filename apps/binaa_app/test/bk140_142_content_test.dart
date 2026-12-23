@@ -52,13 +52,6 @@ const bk140Games = [
   'ACT-WHAT_IS_MISSING-0201',
 ];
 
-/// Ask with a word that is not recorded yet.
-const _waiting = {
-  'ACT-OBJECT_FUNCTION-0201',
-  'ACT-OBJECT_FUNCTION-0202',
-  'ACT-SOUND_WORD-0201',
-};
-
 const _sets = [
   'CS-TRANSPORT-01',
   'CS-RELATIONS-01',
@@ -99,7 +92,7 @@ Iterable<Trial> _trials(LoadedActivity a) => [
 void main() {
   setUpAll(loadTestFonts);
 
-  test('all in the catalogue; three wait for their recordings', () async {
+  test('all in the catalogue, with every word recorded', () async {
     expect(demoActivityIds, containsAll(bk140Games));
     for (final id in bk140Games) {
       final a = await _load(id);
@@ -109,10 +102,7 @@ void main() {
         (ContentLocale.ar, Addressee.girl),
         (ContentLocale.en, Addressee.boy),
       ]) {
-        // The others come by themselves when their words are recorded.
-        if (!_waiting.contains(id)) {
-          expect(a.needsReader(locale, child), isFalse, reason: id);
-        }
+        expect(a.needsReader(locale, child), isFalse, reason: id);
       }
     }
   });

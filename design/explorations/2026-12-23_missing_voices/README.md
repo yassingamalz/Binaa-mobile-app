@@ -1,5 +1,16 @@
 # Missing recordings (BK-134)
 
+**Done on 2026-12-23.** All clips of this list are in `content/` and in the app: 110 of `voices.json` (written by `build_script.py`) and 12 of `voices_story.json`. `report.json` and `report_story.json` hold every attempt and what was heard; `accepted` is the take in use.
+
+- First 98 clips: `gemini-3.8-flash-tts`; then its daily limit was reached and `gemini-3.8-flash-lite-tts` made the others (same voice names).
+- A few clips are marked `DIFF` but accepted: the difference is only in how the listener wrote the word (colour / color, single Arabic words written in Latin letters). The phonetic listener confirmed them where it could.
+- English "beak" alone was heard as "speak" or "peak" three times; the clip says "the beak".
+- `instr_routine_evening_girl` says "خطواتك" (your steps) instead of "خطوات": same meaning, kept.
+- The voice service slowed the requests near the monthly spending cap of the project.
+- **To be heard by a person first:** `function_iron_clothes`, `function_sweep`, `function_bathe`, `body_beak` and `instr_routine_evening_girl` (Arabic), `body_beak` (English).
+
+The list below is what was missing before.
+
 Egyptian wording [Suggestion], to be checked by a native speaker. Method: `design/explorations/2026-12-22_question_voices/`, without a style prefix, every clip checked by transcription.
 
 ## Missing recordings: 10 instructions, 30 files

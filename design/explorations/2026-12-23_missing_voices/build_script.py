@@ -4,6 +4,7 @@ The Egyptian texts are proposals, to be heard by a native speaker."""
 import json, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# The English "beak" alone was heard as "peak" or "speak" three times: "the beak".
 # name: (Arabic boy, Arabic girl or None, English)
 INSTR = {
     "bubbles_animals": ("فرقع الفقاقيع اللي فيها حيوانات!", "فرقعي الفقاقيع اللي فيها حيوانات!", "Pop the bubbles with animals!"),
@@ -23,7 +24,7 @@ INSTR = {
 }
 WORDS = {
     "body_head": ("الراس", "head"), "body_ears": ("الودان", "ears"), "body_legs": ("الرجلين", "legs"),
-    "body_tail": ("الديل", "tail"), "body_eyes": ("العينين", "eyes"), "body_beak": ("المنقار", "beak"),
+    "body_tail": ("الديل", "tail"), "body_eyes": ("العينين", "eyes"), "body_beak": ("المنقار", "the beak"),
     "body_wing": ("الجناح", "wing"), "body_feather": ("الريشة", "feather"),
     "home_fridge": ("تلاجة", "fridge"), "home_cooker": ("بوتاجاز", "cooker"), "thing_pillow": ("مخدة", "pillow"),
     "home_wardrobe": ("دولاب", "wardrobe"), "home_soap": ("صابون", "soap"), "home_towel": ("فوطة", "towel"),

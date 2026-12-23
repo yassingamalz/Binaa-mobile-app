@@ -23,7 +23,7 @@ import 'helpers/pump_app.dart';
 /// BK-131, BK-138 – BK-142), in the order of the screen.
 const todayIds = [
   'ACT-COLORING-0003',
-  'ACT-SOUND_WORD-0003',
+  'ACT-SOUND_WORD-0201',
   'ACT-REPEAT_SEQUENCE-0002',
   'ACT-SORT_ELECTRIC-0201',
   'ACT-EMOTION_FACE-0004',

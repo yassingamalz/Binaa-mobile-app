@@ -161,6 +161,52 @@ void main() {
     expect(h.voice.played.last, contains('/words/emotion_'));
   });
 
+  testWidgets('a story is read page by page (BK-134)', (tester) async {
+    final h = await pumpPlayer(
+      tester,
+      const Locale('ar'),
+      activityId: 'ACT-STORY-0001',
+      overrides: [
+        bundledContentFilesProvider.overrideWith((ref) async => _allDeclared()),
+      ],
+    );
+    const instruction = '${contentAssetRoot}ar/audio/instr/instr_story.mp3';
+    String clip(String name) =>
+        '${contentAssetRoot}ar/audio/words/story_picnic_$name.mp3';
+    expect(h.voice.played, [instruction, clip('1')]);
+    await tester.tap(find.byKey(const Key('storyNext')));
+    await tester.pump();
+    expect(h.voice.played.skip(2), [clip('2')]);
+    // The speaker repeats the page on the screen, not the first one.
+    await tester.tap(find.byKey(const Key('promptReplay')));
+    expect(h.voice.played.skip(3), [instruction, clip('2')]);
+    await tester.tap(find.byKey(const Key('storyNext')));
+    await tester.pump();
+    expect(h.voice.played.last, clip('q_bag'));
+    // The next question begins with the page after it.
+    await tester.tap(find.byKey(const Key('answerCard_fruit_apple')));
+    await waitFeedback(tester);
+    expect(h.voice.played.last, clip('3'));
+  });
+
+  test('every word of every game is recorded (BK-134)', () async {
+    final files = {
+      for (final f in Directory(
+        contentAssetRoot,
+      ).listSync(recursive: true).whereType<File>())
+        f.path.substring(contentAssetRoot.length),
+    };
+    final c = _container(files: files);
+    for (final id in demoActivityIds) {
+      final a = await c.read(activityProvider(id).future);
+      for (final locale in a.config.locales) {
+        for (final child in Addressee.values) {
+          expect(a.needsReader(locale, child), isFalse, reason: '$id $locale');
+        }
+      }
+    }
+  });
+
   testWidgets('nothing is played for a word that is not recorded', (
     tester,
   ) async {

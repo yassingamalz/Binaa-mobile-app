@@ -15,11 +15,11 @@ This list is made by a script from the content files of the app. It shows what i
 | … of the gap engines, not shown to children | 3 |
 | … without a developmental level | 121 |
 | … without a value for the pass criterion | 121 |
-| … with an instruction voice missing | 18 |
+| … with an instruction voice missing | 0 |
 | Texts of the activities | 395 (938 wordings: Arabic to a boy, Arabic to a girl, English) |
 | Instruction voices needed | 363 |
-| … missing | 54 |
-| … filled with a computer test voice, for drafts only (D18) | 309 |
+| … missing | 0 |
+| … filled with a computer test voice, for drafts only (D18) | 363 |
 | Picture sets | 22 (411 items, 61 different picture files) |
 | … items without a spoken name | 347 |
 | Off-screen tasks | 37 |
@@ -50,28 +50,28 @@ Games that are built but have no activity: none.
 | [`ACT-AUDIO_INSTRUCTIONS-0003`](#act-audio_instructions-0003) | At home | <span dir="rtl">في البيت</span> | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) | not set | D2 | not set | computer test voice |
 | [`ACT-AUDIO_INSTRUCTIONS-0004`](#act-audio_instructions-0004) | Coloured stars | <span dir="rtl">نجوم ملوّنة</span> | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) | not set | D1 | not set | computer test voice |
 | [`ACT-AUDIO_INSTRUCTIONS-0101`](#act-audio_instructions-0101) | Where is the beak? | <span dir="rtl">أين المنقار؟</span> | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) | not set | D2 | not set | computer test voice |
-| [`ACT-BUBBLES-0001`](#act-bubbles-0001) | Colour bubbles | <span dir="rtl">فقاعات الألوان</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D1 | not set | missing |
-| [`ACT-BUBBLES-0002`](#act-bubbles-0002) | Animal bubbles | <span dir="rtl">فقاعات الحيوانات</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D2 | not set | missing |
-| [`ACT-BUBBLES-0003`](#act-bubbles-0003) | Fruit bubbles | <span dir="rtl">فقاعات الفواكه</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D2 | not set | missing |
-| [`ACT-BUBBLES-0101`](#act-bubbles-0101) | Bird bubbles | <span dir="rtl">فقاعات الطيور</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D2 | not set | missing |
-| [`ACT-BUILD_STEPS-0001`](#act-build_steps-0001) | Build it step by step | <span dir="rtl">ابنِ خطوة خطوة</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D1 | not set | missing |
-| [`ACT-BUILD_STEPS-0002`](#act-build_steps-0002) | A sandwich and a flower | <span dir="rtl">ساندويتش وزهرة</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D2 | not set | missing |
-| [`ACT-BUILD_STEPS-0003`](#act-build_steps-0003) | Dress for the weather | <span dir="rtl">ملابس مناسبة للجو</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D2 | not set | missing |
-| [`ACT-BUILD_STEPS-0004`](#act-build_steps-0004) | First and then | <span dir="rtl">أولًا ثم بعد ذلك</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D1 | not set | missing |
-| [`ACT-BUILD_STEPS-0005`](#act-build_steps-0005) | Clothes for bed | <span dir="rtl">ملابس النوم</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D2 | not set | missing |
-| [`ACT-BUILD_STEPS-0101`](#act-build_steps-0101) | Parts of an animal | <span dir="rtl">أجزاء جسم الحيوان</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D1 | not set | missing |
-| [`ACT-BUILD_STEPS-0102`](#act-build_steps-0102) | Parts of a bird | <span dir="rtl">أجزاء جسم الطائر</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D2 | not set | missing |
-| [`ACT-BUILD_STEPS-0201`](#act-build_steps-0201) | Parts of vehicles | <span dir="rtl">أجزاء المركبات</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D2 | not set | missing |
+| [`ACT-BUBBLES-0001`](#act-bubbles-0001) | Colour bubbles | <span dir="rtl">فقاعات الألوان</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D1 | not set | computer test voice |
+| [`ACT-BUBBLES-0002`](#act-bubbles-0002) | Animal bubbles | <span dir="rtl">فقاعات الحيوانات</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D2 | not set | computer test voice |
+| [`ACT-BUBBLES-0003`](#act-bubbles-0003) | Fruit bubbles | <span dir="rtl">فقاعات الفواكه</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D2 | not set | computer test voice |
+| [`ACT-BUBBLES-0101`](#act-bubbles-0101) | Bird bubbles | <span dir="rtl">فقاعات الطيور</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D2 | not set | computer test voice |
+| [`ACT-BUILD_STEPS-0001`](#act-build_steps-0001) | Build it step by step | <span dir="rtl">ابنِ خطوة خطوة</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D1 | not set | computer test voice |
+| [`ACT-BUILD_STEPS-0002`](#act-build_steps-0002) | A sandwich and a flower | <span dir="rtl">ساندويتش وزهرة</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D2 | not set | computer test voice |
+| [`ACT-BUILD_STEPS-0003`](#act-build_steps-0003) | Dress for the weather | <span dir="rtl">ملابس مناسبة للجو</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D2 | not set | computer test voice |
+| [`ACT-BUILD_STEPS-0004`](#act-build_steps-0004) | First and then | <span dir="rtl">أولًا ثم بعد ذلك</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D1 | not set | computer test voice |
+| [`ACT-BUILD_STEPS-0005`](#act-build_steps-0005) | Clothes for bed | <span dir="rtl">ملابس النوم</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D2 | not set | computer test voice |
+| [`ACT-BUILD_STEPS-0101`](#act-build_steps-0101) | Parts of an animal | <span dir="rtl">أجزاء جسم الحيوان</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D1 | not set | computer test voice |
+| [`ACT-BUILD_STEPS-0102`](#act-build_steps-0102) | Parts of a bird | <span dir="rtl">أجزاء جسم الطائر</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D2 | not set | computer test voice |
+| [`ACT-BUILD_STEPS-0201`](#act-build_steps-0201) | Parts of vehicles | <span dir="rtl">أجزاء المركبات</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D2 | not set | computer test voice |
 | [`ACT-CATEGORY_SORT-0101`](#act-category_sort-0101) | Pet or predator? | <span dir="rtl">أليف أم مفترس؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
 | [`ACT-CATEGORY_SORT-0102`](#act-category_sort-0102) | Where does it live? | <span dir="rtl">أين يعيش؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
 | [`ACT-CATEGORY_SORT-0103`](#act-category_sort-0103) | Who eats meat? | <span dir="rtl">من يأكل اللحم؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
 | [`ACT-CATEGORY_SORT-0104`](#act-category_sort-0104) | What do birds eat? | <span dir="rtl">طعام الطيور</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D3 | not set | computer test voice |
 | [`ACT-CATEGORY_SORT-0105`](#act-category_sort-0105) | Birds that swim | <span dir="rtl">طيور تسبح</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
 | [`ACT-CAUSE_EFFECT-0001`](#act-cause_effect-0001) | What happens next? | <span dir="rtl">ماذا يحدث بعد ذلك؟</span> | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) | not set | D1 | not set | computer test voice |
-| [`ACT-COLORING-0001`](#act-coloring-0001) | Colour it the same | <span dir="rtl">لوّن مثل الصورة</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | missing |
-| [`ACT-COLORING-0002`](#act-coloring-0002) | House, car and boat | <span dir="rtl">بيت وسيارة ومركب</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | missing |
-| [`ACT-COLORING-0003`](#act-coloring-0003) | Colour as you like | <span dir="rtl">لوّن كما تحب</span> | Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`) | not set | D1 | not set | missing |
-| [`ACT-COLORING-0004`](#act-coloring-0004) | Butterfly and rocket | <span dir="rtl">فراشة وصاروخ</span> | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) | not set | D2 | not set | missing |
+| [`ACT-COLORING-0001`](#act-coloring-0001) | Colour it the same | <span dir="rtl">لوّن مثل الصورة</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | computer test voice |
+| [`ACT-COLORING-0002`](#act-coloring-0002) | House, car and boat | <span dir="rtl">بيت وسيارة ومركب</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | computer test voice |
+| [`ACT-COLORING-0003`](#act-coloring-0003) | Colour as you like | <span dir="rtl">لوّن كما تحب</span> | Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`) | not set | D1 | not set | computer test voice |
+| [`ACT-COLORING-0004`](#act-coloring-0004) | Butterfly and rocket | <span dir="rtl">فراشة وصاروخ</span> | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) | not set | D2 | not set | computer test voice |
 | [`ACT-COLOR_FIND-0001`](#act-color_find-0001) | Find the colour | <span dir="rtl">ابحث عن اللون</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | computer test voice |
 | [`ACT-COLOR_FIND-0002`](#act-color_find-0002) | More colours | <span dir="rtl">ألوان أكثر</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | computer test voice |
 | [`ACT-COMPARE_SIZE-0001`](#act-compare_size-0001) | Big and small | <span dir="rtl">كبير وصغير</span> | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) | not set | D1 | not set | computer test voice |
@@ -127,8 +127,8 @@ Games that are built but have no activity: none.
 | [`ACT-REPEAT_SEQUENCE-0001`](#act-repeat_sequence-0001) | Watch and repeat | <span dir="rtl">انظر وكرر</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D1 | not set | computer test voice |
 | [`ACT-REPEAT_SEQUENCE-0002`](#act-repeat_sequence-0002) | Repeat more | <span dir="rtl">كرر أكثر</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D2 | not set | computer test voice |
 | [`ACT-ROUTINE_ORDER-0001`](#act-routine_order-0001) | My morning | <span dir="rtl">صباحي</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D1 | not set | computer test voice |
-| [`ACT-ROUTINE_ORDER-0002`](#act-routine_order-0002) | My evening | <span dir="rtl">مسائي</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D1 | not set | missing |
-| [`ACT-ROUTINE_ORDER-0003`](#act-routine_order-0003) | I wash my hands | <span dir="rtl">أغسل يديّ</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D2 | not set | missing |
+| [`ACT-ROUTINE_ORDER-0002`](#act-routine_order-0002) | My evening | <span dir="rtl">مسائي</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D1 | not set | computer test voice |
+| [`ACT-ROUTINE_ORDER-0003`](#act-routine_order-0003) | I wash my hands | <span dir="rtl">أغسل يديّ</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D2 | not set | computer test voice |
 | [`ACT-RULE_SWITCH-0001`](#act-rule_switch-0001) | Colour, then shape | <span dir="rtl">اللون ثم الشكل</span> | Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`) | not set | D1 | not set | computer test voice |
 | [`ACT-SENTENCE_BUILDER-0001`](#act-sentence_builder-0001) | Build the sentence | <span dir="rtl">تكوين الجملة</span> | Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`) | not set | D1 | not set | computer test voice |
 | [`ACT-SENTENCE_BUILDER-0002`](#act-sentence_builder-0002) | A longer sentence | <span dir="rtl">جملة أطول</span> | Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`) | not set | D2 | not set | computer test voice |
@@ -317,10 +317,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Things to build | 1. item: tower (picture)<br>2. item: ice cream (picture) |
 | Setting: Shows the place of the next part | yes |
 | Pictures | only these 2: tower, ice cream |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Three parts; the place of the next one is shown. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -358,10 +358,10 @@ Notes:
 | Setting: Things to build | 1. item: flower in a pot (picture), extras: spoon (picture)<br>2. item: sandwich (picture), extras: toothbrush (picture) |
 | Setting: Shows the place of the next part | no |
 | Pictures | only these 4: flower in a pot, spoon, sandwich, toothbrush |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Four or five parts and one thing that does not belong. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -399,10 +399,10 @@ Notes:
 | Setting: Things to build | 1. item: clothes for a sunny day (picture), extras: jacket (picture), anyOrder: yes<br>2. item: clothes for a rainy day (picture), extras: hat (picture), anyOrder: yes |
 | Setting: Shows the place of the next part | no |
 | Pictures | only these 4: clothes for a sunny day, jacket, clothes for a rainy day, hat |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | The clothes can go on in any order; one does not fit the weather. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -440,10 +440,10 @@ Notes:
 | Setting: Things to build | 1. item: socks, then shoes (picture)<br>2. item: T-shirt, then jacket (picture) |
 | Setting: Shows the place of the next part | yes |
 | Pictures | only these 2: socks, then shoes, T-shirt, then jacket |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Two things each time: what is under comes first. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -481,10 +481,10 @@ Notes:
 | Setting: Things to build | 1. item: clothes for bed (picture), extras: shoes (picture), hat (picture), anyOrder: yes |
 | Setting: Shows the place of the next part | no |
 | Pictures | only these 3: clothes for bed, shoes, hat |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | The clothes can go on in any order; two are for going out. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1233,10 +1233,10 @@ Notes:
 | Setting: Other bubbles | 3 |
 | Setting: Pace (0 = still, 2 = a little faster) | 1 |
 | Pictures | the game picks from all 16 pictures of the set: purple circle, orange circle, green circle, blue circle, purple square, orange square, green square, blue square, purple triangle, orange triangle, green triangle, blue triangle, purple star, orange star, green star, blue star |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Slow bubbles, one colour at a time. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1477,7 +1477,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-STORY-0001`, version 3 |
+| ID and version | `ACT-STORY-0001`, version 4 |
 | Game (engine) | Interactive educational stories (`ENG.STORY`) |
 | Primary skill | Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`) |
 | Other skills | Understanding questions / <span dir="rtl">فهم الأسئلة</span> (`LNG.QST`)<br>Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`) |
@@ -1498,7 +1498,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Story activity (BK-085). Fictional story; pages reuse existing pictures. Hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; question voices: 12 of 12, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1830,7 +1830,7 @@ Notes:
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | A question about a thing of the bathroom. Offered to a child alone only when all its questions are recorded. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
-| Missing in the files | developmental level; value of the pass criterion; question voices: 8 of 10, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1877,7 +1877,7 @@ Notes:
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | A question about a thing of the home. Offered to a child alone only when all its questions are recorded. BK-142, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
-| Missing in the files | developmental level; value of the pass criterion; question voices: 16 of 16, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -2596,10 +2596,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Other bubbles | 4 |
 | Setting: Pace (0 = still, 2 = a little faster) | 1 |
 | Pictures | the game picks from all 27 pictures of the set: cat, dog, sheep, lion, tiger, wolf, elephant, giraffe, turtle, small bird, pigeon, hen, duck, goose, penguin, pelican, owl, falcon, hoopoe, parrot, meat, fish to eat, seeds, hooked beak, flat beak, beak with a pouch, long thin beak |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Six different birds among animals with four legs. The drawings are temporary, until the pictures are made. BK-138, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -3037,7 +3037,7 @@ Item names are read by the screen reader; some games also show them as text.
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | The part is in colour, the rest of the bird is pale. The drawings are temporary, until the pictures are made. BK-139, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The words of the parts are not recorded yet: until then only with an adult. |
-| Missing in the files | developmental level; value of the pass criterion; question voices: 8 of 8, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -3079,10 +3079,10 @@ Notes:
 | Setting: Things to build | 1. item: cat (picture), extras: wing (picture), anyOrder: yes<br>2. item: elephant (picture), extras: wing (picture), anyOrder: yes |
 | Setting: Shows the place of the next part | yes |
 | Pictures | only these 3: cat, wing, elephant |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Any order; the wing does not belong. The drawings are temporary, until the pictures are made. BK-139, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -3120,10 +3120,10 @@ Notes:
 | Setting: Things to build | 1. item: bird (picture), extras: trunk (picture), long ears (picture), anyOrder: yes<br>2. item: hen (picture), extras: trunk (picture), anyOrder: yes |
 | Setting: Shows the place of the next part | no |
 | Pictures | only these 4: bird, trunk, long ears, hen |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Any order; the parts of other animals do not belong. The drawings are temporary, until the pictures are made. BK-139, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -3382,10 +3382,10 @@ Notes:
 | Setting: Other bubbles | 5 |
 | Setting: Pace (0 = still, 2 = a little faster) | 2 |
 | Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | More bubbles, a little faster; the same task in every sky, so the instruction names it. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -3427,10 +3427,10 @@ Notes:
 | Setting: Other bubbles | 4 |
 | Setting: Pace (0 = still, 2 = a little faster) | 1 |
 | Pictures | the game picks from 6 of the 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Another fruit is asked in every sky. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -4075,10 +4075,10 @@ Notes:
 | Setting: Layout | row |
 | Setting: Tapping works instead of dragging | yes |
 | Pictures | only these 3: milk, toothbrush, bed |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Three steps: supper, teeth, bed. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -4398,10 +4398,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Pictures to colour | fish (picture), flower (picture) |
 | Setting: Colours to choose from | 3 |
 | Pictures | only these 2: fish, flower |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Three parts and only the colours of the model. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -4440,10 +4440,10 @@ Notes:
 | Setting: Pictures to colour | house (picture), car (picture), boat (picture) |
 | Setting: Colours to choose from | 6 |
 | Pictures | only these 3: house, car, boat |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Three or four parts and all six colours. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -4482,10 +4482,10 @@ Notes:
 | Setting: Pictures to colour | flower (picture), fish (picture), car (picture), boat (picture), house (picture) |
 | Setting: Colours to choose from | 5 |
 | Pictures | only these 5: flower, fish, car, boat, house |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Free colouring: no right or wrong answer; every result only says that the child took part. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -4524,10 +4524,10 @@ Notes:
 | Setting: Pictures to colour | butterfly (picture), rocket (picture), ice cream (picture) |
 | Setting: Colours to choose from | 5 |
 | Pictures | only these 3: butterfly, rocket, ice cream |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | New pictures; free colouring has no right or wrong answer. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -5516,10 +5516,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Things to build | 1. item: A whole car (picture), extras: Aeroplane wing (picture), anyOrder: yes<br>2. item: A whole sailing boat (picture), extras: Aeroplane wing (picture), Steering wheel (picture), anyOrder: yes<br>3. item: A whole aeroplane (picture), extras: Sail (picture), Anchor (picture), anyOrder: yes |
 | Setting: Shows the place of the next part | no |
 | Pictures | only these 7: A whole car, Aeroplane wing, A whole sailing boat, Steering wheel, A whole aeroplane, Sail, Anchor |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | The parts of a vehicle in any order; one or two parts are of other vehicles. BK-140, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. Drawings are temporary until the pictures are made. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -5749,10 +5749,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Layout | row |
 | Setting: Tapping works instead of dragging | yes |
 | Pictures | only these 4: soap, rubbing the hands, rinsing with water, drying with the towel |
-| Instruction voice | **file missing** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Four drawn steps: soap, rub, rinse, dry. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |

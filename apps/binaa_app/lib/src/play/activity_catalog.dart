@@ -43,8 +43,7 @@ const List<String> demoActivityIds = [
   'ACT-SOUND_WORD-0001',
   'ACT-SOUND_WORD-0002',
   // BK-127: the engines of BK-084 and BK-085, until now only reachable by
-  // ID. A story comes back by itself when its pages are recorded
-  // ([LoadedActivity.needsReader]). The gap engines stay out (D29).
+  // ID. The gap engines stay out (D29).
   'ACT-SEQUENCE_COMPLETE-0001',
   'ACT-MATCH_RELATED-0001',
   'ACT-MISSING_PART-0001',
