@@ -245,3 +245,9 @@ Written into: BACKLOG BK-138 – BK-142.
 > ابدأ في البنود دي بعد ما تخلص الشغل الحالي
 
 Written into: BACKLOG BK-138 – BK-142 (start after the current wave).
+
+## 2026-12-23 – Large worlds and answers to families (interactive questions, Arabic)
+> عالم التفكير بقى فيه حوالي 45 لعبة … أقسمه لمواضيع بصور؟ → "أيوه، ابدأ دلوقتي (Recommended)"
+> لو الأخصائي غايب، مين يرد على رسالة الأسرة؟ → "الإدارة ترد بنفسها"
+
+Written into: BACKLOG BK-143, BK-144, DECISIONS D83.
