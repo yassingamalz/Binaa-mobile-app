@@ -1749,9 +1749,9 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Story: As a child, I want to find a game quickly in a world with many games, so that I am not lost in a long row.
 - Why: with BK-138 – BK-142 the world "Thinking" has more than 40 games, about 15 screens of sideways scrolling on a small phone.
 - Acceptance criteria:
-  - [ ] Topics with a picture (animals, birds, transport, home, colours…) lead to a few games each; no more than two steps to a game
-  - [ ] Cards are built only when they are visible; opening time measured on a cheap phone
-  - [ ] Phone and tablet, ar and en, calm mode
+  - [x] Topics with a picture (animals, birds, transport, home, colours…) lead to a few games each; no more than two steps to a game
+  - [ ] Cards are built only when they are visible; opening time measured on a cheap phone (cards done; the time on a real phone is still to be measured)
+  - [x] Phone and tablet, ar and en, calm mode
 - Depends on: BK-131
 
 ### BK-144 – Administrators answer families
