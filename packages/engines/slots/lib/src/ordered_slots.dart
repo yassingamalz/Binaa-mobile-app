@@ -463,13 +463,16 @@ class SlotCardFace extends StatelessWidget {
     );
     final Widget child;
     if (item != null && text != null) {
+      // The lit card of a hint has a thicker border and a little less room.
       child = Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ItemPicture(
-            item: props.content.item(item),
-            size: size * 0.62,
-            assetRoot: props.assetRoot,
+          Flexible(
+            child: ItemPicture(
+              item: props.content.item(item),
+              size: size * 0.62,
+              assetRoot: props.assetRoot,
+            ),
           ),
           word(size * 0.3),
         ],

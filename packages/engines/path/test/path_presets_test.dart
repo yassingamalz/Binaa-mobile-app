@@ -414,6 +414,47 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('dragging and tapping both walk to the goal (C67)', (
+      tester,
+    ) async {
+      for (final drag in [true, false]) {
+        final t = preset.planTrials(_activity(_maze), objects, Random(3)).first;
+        final maze = t.buildMaze();
+        final chosen = await _pump(
+          tester,
+          preset,
+          t,
+          content: objects,
+          strings: _strings('CS-OBJECTS-01', _maze, ContentLocale.ar),
+        );
+        final board = tester.getRect(find.byKey(const Key('mazeBoard')));
+        Offset at(Cell c) =>
+            board.topLeft +
+            Offset(
+              (c.col + 0.5) * board.width / maze.cols,
+              (c.row + 0.5) * board.height / maze.rows,
+            );
+        final way = maze.solution(maze.start);
+        if (drag) {
+          final finger = await tester.startGesture(at(way.first));
+          for (final c in way.skip(1)) {
+            await finger.moveTo(at(c));
+            await tester.pump();
+          }
+          await finger.up();
+        } else {
+          for (final c in way.skip(1)) {
+            await tester.tapAt(at(c));
+            await tester.pump(const Duration(milliseconds: 400));
+          }
+        }
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(chosen, hasLength(1), reason: drag ? 'drag' : 'tap');
+        expect(chosen.single, endsWith('walls=0'));
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+
     testWidgets('hint 2 lights the arrow of the next step', (tester) async {
       final t = preset.planTrials(_activity(_maze), objects, Random(3)).first;
       await _pump(

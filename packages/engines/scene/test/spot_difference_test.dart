@@ -111,6 +111,43 @@ void main() {
       }
     });
 
+    test('two differences never look like one thing that moved (C99)', () {
+      bool alike(ContentItem a, ContentItem b) =>
+          a.tags['shape'] == b.tags['shape'] ||
+          a.tags['color'] == b.tags['color'];
+      for (final id in [_id, 'ACT-SPOT_DIFFERENCE-0002']) {
+        for (var seed = 0; seed < 200; seed++) {
+          final boards = {
+            for (final t in preset.planTrials(
+              activity(id),
+              shapes,
+              Random(seed),
+            ))
+              t.board,
+          };
+          for (final b in boards) {
+            expect(b.changes, hasLength(3));
+            final first = {for (final p in b.original) p.itemId};
+            final gone = [
+              for (final e in b.changes.entries)
+                if (e.value == null) shapes.item(b.placement(e.key).itemId),
+            ];
+            final came = [
+              for (final v in b.changes.values)
+                if (v != null) shapes.item(v),
+            ];
+            expect(came.toSet(), hasLength(came.length), reason: '$id $seed');
+            for (final c in came) {
+              expect(first, isNot(contains(c.itemId)), reason: '$id $seed');
+              for (final g in gone) {
+                expect(alike(c, g), isFalse, reason: '$id $seed');
+              }
+            }
+          }
+        }
+      }
+    });
+
     test('only recolour: every difference is a colour change', () {
       final config = activity(
         _id,

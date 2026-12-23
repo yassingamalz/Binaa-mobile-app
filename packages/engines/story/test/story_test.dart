@@ -267,6 +267,47 @@ void main() {
       }
     });
 
+    testWidgets('while reading, each help step shows more; the story is not '
+        'skipped (C78)', (tester) async {
+      final en = strings('en', _id, _set);
+      var p = props(trials[0], content, en, []);
+      late StateSetter setOuter;
+      await pumpArea(
+        tester,
+        (context) => StatefulBuilder(
+          builder: (context, set) {
+            setOuter = set;
+            return area(p);
+          },
+        ),
+        locale: 'en',
+      );
+      Future<void> help(int level) async {
+        setOuter(
+          () => p = props(
+            trials[0],
+            content,
+            en,
+            [],
+            hintLevel: level,
+            phase: level == 4 ? RunnerPhase.modelling : RunnerPhase.play,
+          ),
+        );
+        await tester.pump();
+      }
+
+      // 2: still on the page, "next" is lit. 3: the page with the answer.
+      await help(2);
+      expect(find.byKey(const Key('storyPage_0')), findsOneWidget);
+      await help(3);
+      expect(
+        find.byKey(Key('storyPage_${trials[0].answerPage}')),
+        findsOneWidget,
+      );
+      await help(4);
+      expect(find.byKey(const Key('storyQuestion')), findsOneWidget);
+    });
+
     testWidgets('hint level 2 goes back to the answer page; next returns to '
         'the question; modelling shows the answer', (tester) async {
       final en = strings('en', _id, _set);
