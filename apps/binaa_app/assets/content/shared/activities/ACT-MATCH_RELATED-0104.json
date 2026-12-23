@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-MATCH_RELATED-0104",
+  "version": 1,
+  "engineId": "ENG.MATCH_RELATED",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.REL",
+    "secondary": [
+      "LNG.VOC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D3",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_match_related.mp3",
+      "audioGirl": "ar/audio/instr/instr_match_related_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_match_related.mp3"
+    }
+  },
+  "questionCount": 4,
+  "distractorCount": 3,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "relation": "goes_with",
+    "itemsPerTrial": 4,
+    "pairs": [
+      {
+        "item": "animal_tiger",
+        "related": "home_jungle"
+      },
+      {
+        "item": "animal_shark",
+        "related": "home_sea"
+      },
+      {
+        "item": "animal_polar_bear",
+        "related": "home_ice"
+      },
+      {
+        "item": "bird_falcon",
+        "related": "home_mountain"
+      }
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-NATURE_HOMES-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Four landscapes: forest, sea, ice and mountain (the falcon nests on a cliff). The drawings are temporary, until the pictures are made. BK-138, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]."
+  }
+}

@@ -47,6 +47,10 @@ String bankName(AppLocalizations l, String contentSetId) =>
       'CS-C3C_STORY-01' => l.dashBuilderBankStory,
       'CS-PICTURES-01' => l.dashBuilderBankColoring,
       'CS-BUILDS-01' => l.dashBuilderBankBuilds,
+      'CS-NATURE-01' => l.natureBankAnimals,
+      'CS-NATURE_HOMES-01' => l.natureBankHomes,
+      'CS-NATURE_BIRDS-01' => l.natureBankBirds,
+      'CS-NATURE_PARTS-01' => l.natureBankParts,
       _ => l.dashBuilderBankOther,
     };
 

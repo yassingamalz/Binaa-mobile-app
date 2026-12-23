@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-CATEGORY_SORT-0101",
+  "version": 1,
+  "engineId": "ENG.CATEGORY_SORT",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.CLS",
+    "secondary": [
+      "VIS.MAS"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_sort_basket.mp3",
+      "audioGirl": "ar/audio/instr/instr_sort_basket_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_sort_basket.mp3"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 1,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "sortBy": "nature",
+    "bins": [
+      "pet",
+      "predator"
+    ],
+    "binLabels": {
+      "pet": "bin_pet",
+      "predator": "bin_predator"
+    },
+    "binSamples": {
+      "pet": "animal_cat",
+      "predator": "animal_lion"
+    }
+  },
+  "contentRef": {
+    "contentSetId": "CS-NATURE-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Animals that live with people and animals that hunt; no hunting is shown. The drawings are temporary, until the pictures are made. BK-138, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]."
+  }
+}

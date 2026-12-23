@@ -20,12 +20,12 @@ import 'bk064_helpers.dart';
 import 'helpers/pump_app.dart';
 
 /// The session of the demo child on the day of [playedTodayNow] (BK-127,
-/// BK-131), in the order of the screen.
+/// BK-131, BK-138), in the order of the screen.
 const todayIds = [
   'ACT-COLORING-0003',
+  'ACT-SEQUENCE_COMPLETE-0001',
   'ACT-SOUND_WORD-0003',
-  'ACT-COLORING-0002',
-  'ACT-BUILD_STEPS-0002',
+  'ACT-MISSING_PART-0101',
   'ACT-EMOTION_FACE-0004',
 ];
 
