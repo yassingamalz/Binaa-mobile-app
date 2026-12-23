@@ -62,11 +62,17 @@ class PlayAreaProps {
     this.onReplayPrompt,
     this.onShowWords,
     this.soundOn = true,
+    this.hold = false,
   });
 
   /// The trial (the preset's own trial type).
   final Trial trial;
   final RunnerPhase phase;
+
+  /// The question is being said or the game is paused: a demonstration
+  /// that runs by itself waits, so the child can listen, then watch
+  /// (BK-145).
+  final bool hold;
 
   /// Highest hint level shown in this trial (0 = none; 4 while modelling).
   final int hintLevel;

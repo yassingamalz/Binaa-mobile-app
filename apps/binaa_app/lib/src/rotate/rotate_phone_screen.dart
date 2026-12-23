@@ -84,7 +84,7 @@ class _RotatePhoneScreenState extends ConsumerState<RotatePhoneScreen>
     duration: RotatingPhone.period,
   );
   final Object _freeOrientation = OrientationLock.request(const []);
-  late final VoicePrompts _voice;
+  late final ScreenVoice _voice;
   Timer? _continueTimer;
   Timer? _voiceTimer;
   bool _showContinue = false;
@@ -94,7 +94,10 @@ class _RotatePhoneScreenState extends ConsumerState<RotatePhoneScreen>
   @override
   void initState() {
     super.initState();
-    _voice = ref.read(voicePromptsProvider);
+    _voice = ScreenVoice(
+      ref.read(voicePromptsProvider),
+      ref.read(voiceFloorProvider),
+    );
     _continueTimer = Timer(widget.continueDelay, () {
       if (mounted) setState(() => _showContinue = true);
     });

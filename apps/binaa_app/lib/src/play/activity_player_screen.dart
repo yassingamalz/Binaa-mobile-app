@@ -35,6 +35,9 @@ const Duration tryAgainDuration = Duration(milliseconds: 1300);
 /// does not hold the game.
 const Duration feedbackVoiceLimit = Duration(seconds: 4);
 
+/// Longest wait of a demonstration for the question before it (BK-145).
+const Duration questionVoiceLimit = Duration(seconds: 12);
+
 /// Recorded feedback sentences per language: `praise`, `praise_2`, … One
 /// after the other, so a child who plays often does not hear the same
 /// sentence each time (BK-126).
@@ -216,7 +219,10 @@ class _Player extends ConsumerStatefulWidget {
 
 class _PlayerState extends ConsumerState<_Player> {
   late final ActivityRunner _runner;
-  late final VoicePrompts _voices = ref.read(voicePromptsProvider);
+  late final ScreenVoice _voices = ScreenVoice(
+    ref.read(voicePromptsProvider),
+    ref.read(voiceFloorProvider),
+  );
   late final GameSounds _sounds = ref.read(gameSoundsProvider);
 
   /// A sentence that waits for the sound before it (BK-132).
@@ -233,6 +239,15 @@ class _PlayerState extends ConsumerState<_Player> {
   /// How often each feedback sentence was needed in this game.
   final Map<String, int> _feedbackCount = {};
   bool _continueOnResume = false;
+  late final AppLifecycleListener _lifecycle;
+
+  /// The question is being said, or is about to be said for the first
+  /// time: a demonstration waits for it (BK-145, C70).
+  bool _asking = true;
+
+  /// Number of the question said now; an older one no longer counts.
+  int _askRound = 0;
+  Timer? _askLimit;
   RunnerPhase _lastPhase = RunnerPhase.ready;
   int _lastHint = 0;
   int _lastTrial = 0;
@@ -270,6 +285,9 @@ class _PlayerState extends ConsumerState<_Player> {
       ),
     )..addListener(_onRunner);
     _runner.start();
+    // The phone is locked or another app is opened (BK-145, C103). A game
+    // waits on the pause panel; the end screen only stops speaking.
+    _lifecycle = AppLifecycleListener(onHide: _pause);
     WidgetsBinding.instance.addPostFrameCallback((_) => _firstInstruction());
   }
 
@@ -322,6 +340,8 @@ class _PlayerState extends ConsumerState<_Player> {
 
   @override
   void dispose() {
+    _lifecycle.dispose();
+    _askLimit?.cancel();
     _feedbackTimer?.cancel();
     _dropLead();
     _genderTimeout?.cancel();
@@ -431,8 +451,25 @@ class _PlayerState extends ConsumerState<_Player> {
   /// Only the trial's sounds (a new trial, the "listen" button).
   void _playPrompt() => _playAll(_promptAssets);
 
+  /// Nothing is said while the game is paused; [_resume] asks again.
   void _playAll(List<String> assets) {
-    if (assets.isNotEmpty) _voices.playAssets(assets);
+    if (_runner.paused) return;
+    final round = ++_askRound;
+    _askLimit?.cancel();
+    void asked() {
+      if (!mounted || round != _askRound) return;
+      _askLimit?.cancel();
+      if (_asking) setState(() => _asking = false);
+    }
+
+    if (assets.isEmpty) return asked();
+    // Called while a page of a story is built too: no setState here, the
+    // engines read the value at their next build.
+    _asking = true;
+    _askLimit = Timer(questionVoiceLimit, asked);
+    _voices
+        .playAssets(assets)
+        .then((_) => asked(), onError: (Object _) => asked());
   }
 
   void _onRunner() {
@@ -534,16 +571,29 @@ class _PlayerState extends ConsumerState<_Player> {
   }
 
   void _pause() {
+    _askRound++;
+    _askLimit?.cancel();
+    _asking = false;
     _runner.pause();
     _dropLead();
     _voices.stop();
   }
 
   void _resume() {
+    final trial = _runner.trialIndex;
     _runner.resume();
     if (_continueOnResume) {
       _continueOnResume = false;
       _runner.continueAfterFeedback();
+    }
+    // The pause cut the question: say it again (BK-145, C68). A new
+    // question has been said by [_onRunner].
+    final open =
+        _runner.phase == RunnerPhase.play ||
+        _runner.phase == RunnerPhase.modelling;
+    if (open && _runner.trialIndex == trial) {
+      _playInstruction();
+      setState(() {});
     }
   }
 
@@ -755,6 +805,7 @@ class _PlayerState extends ConsumerState<_Player> {
                                       : null,
                                   onShowWords: _showWords,
                                   soundOn: soundOn,
+                                  hold: _asking || _runner.paused,
                                 ),
                               ),
                             ),

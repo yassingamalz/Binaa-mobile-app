@@ -676,8 +676,9 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Claude recommendation [Suggestion]: C.
 - User decision (for now, 2026-12-08): "la parola al maschile va bene anche quello lì" – the masculine «يا بطل» stays until the choice exists; the choice is a backlog placeholder (BK-110).
 - User decision (2026-12-08, interactive question, answer word for word): "C: cards now, profile later (Recommended)" – two cards «ولد / بنت» after «تنمية المهارات», remembered on the device; later taken from the child profile set by the parent or specialist.
-- Date decided: 2026-12-08
-- Impact: BK-110, BK-109 (second Arabic voice «يا بطلة»; English needs no change), AR-018, AR-019
+- User decision (2026-12-23, interactive question, answer word for word): "Tutto al femminile (Recommended)" – girl's picture and «يا بطلة» on the home; the question is skipped when the parent has already chosen the child.
+- Date decided: 2026-12-08; completed 2026-12-23
+- Impact: BK-147, BK-110, BK-109 (second Arabic voice «يا بطلة»; English needs no change), AR-018, AR-019
 
 ### D67 – Side of the corner buttons in Arabic and English
 - Status: Decided
@@ -834,3 +835,21 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - User decision (2026-12-23, interactive question, options in Arabic): "الإدارة ترد بنفسها" – option B ("أي حد من الإدارة يقدر يكتب في محادثات كل الأسر.")
 - Date decided: 2026-12-23
 - Impact: BK-030. First built on A, changed to B with BK-144. The time messages are kept (730 days) and the emergency wording belong to D7.
+
+### D84 – Language of the tips for parents
+- Status: Decided
+- Question: The tips and game pages mix Egyptian Arabic («إزاي تساعدوا») and Standard Arabic. Which one?
+- Options: A) Simple Standard Arabic, as in the rest of the app  B) Egyptian Arabic  C) The Arabic expert decides
+- Claude recommendation [Suggestion]: A.
+- User decision (2026-12-23, interactive question): "Arabo standard semplice (Recommended)" – option A
+- Date decided: 2026-12-23
+- Impact: BK-147, BK-128, BK-136. The spoken voices of the child stay in Egyptian Arabic.
+
+### D85 – Limit of the enlarged text on child screens
+- Status: Open
+- Question: The system's enlarged text changes the parent pages but hardly the child screens (limit 1.15, D58). Keep it?
+- Options: A) Keep the limit; pictures and voices guide the child  B) Raise it where there is room
+- Claude recommendation [Suggestion]: A.
+- User decision:
+- Date decided:
+- Impact: BK-149

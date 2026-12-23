@@ -1766,3 +1766,89 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] The specialist sees the answer in the same conversation
   - [x] Another center, an unassigned specialist and a child without consent stay closed (negative tests)
 - Depends on: BK-030, D83
+
+### BK-145 – The start of a game: voice, pause, demonstration (group A)
+- Phase: P5 · Batch: TBD · Status: Done – to be heard on a real phone at the final test
+- Visual: no
+- Labels: type:bug, area:child, lang:ar, lang:en
+- Story: As a child, I want to hear what to do when a game starts or goes on, so that I can play alone.
+- Source: `docs/24-critica-indipendente.md`; approved by the user 2026-12-23
+- Acceptance criteria:
+  - [x] C66: a game opened from the daily session says its question
+  - [x] C68: after a pause the question is said again
+  - [x] C70: "watch and repeat" lights up only when the voice has finished; nothing runs behind the pause panel
+  - [x] C103: a locked phone or another app pauses the game and its voice
+  - [ ] Heard on a real phone (final test)
+- Depends on: BK-065, BK-126
+
+### BK-146 – Right answers and clear questions (group B)
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:bug, type:content, area:content, lang:ar, lang:en
+- Story: As a child, I want every right answer to be accepted and every question to have one answer, so that I am not told "try again" when I am right.
+- Source: `docs/24-critica-indipendente.md`; approved by the user 2026-12-23
+- Acceptance criteria:
+  - [ ] C69: both correct word orders of an Arabic sentence are accepted
+  - [ ] C79, C80: no two cards that could both be right (odd food, birds and animals, washing hands)
+  - [ ] C81: washing hands may start with wetting the hands
+  - [ ] C82: each sorting and matching game says its own rule
+  - [ ] C87: the bubbles show a patch of colour, not two shapes
+  - [ ] C96, C97: categories that do not overlap; Arabic and English titles say the same
+  - [ ] New recordings (BK-134); draft until the specialist review
+- Depends on: BK-134, D6
+
+### BK-147 – What the parent chooses reaches the child (group C)
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:bug, area:parent, area:child, lang:ar, lang:en
+- Story: As a parent, I want my choices to work in the child's games, so that I can trust the page.
+- Source: `docs/24-critica-indipendente.md`; approved by the user 2026-12-23
+- Acceptance criteria:
+  - [ ] C71: "play now" opens that game for that child
+  - [ ] C72: calm, contrast and sound chosen for a child apply to that child's games, demo child included
+  - [ ] C74, C75: girl → picture and greeting «يا بطلة»; no boy / girl question when the child is known (D66)
+  - [ ] C93, C94: the parent pages of a girl show the girl and address her correctly
+  - [ ] C98: tips and game pages in simple Standard Arabic (D84)
+- Depends on: BK-110, BK-066, D66, D84
+
+### BK-148 – Gestures, help and visible answers (group D)
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:bug, area:child, lang:ar, lang:en
+- Story: As a child, I want the game to answer what my finger does, so that I understand it.
+- Source: `docs/24-critica-indipendente.md`; approved by the user 2026-12-23
+- Acceptance criteria:
+  - [ ] C67: the maze takes dragging and tapping
+  - [ ] C76: the right piece moves into its place
+  - [ ] C78: every help step shows more than the one before
+  - [ ] C86: colouring shows which part to look at again
+  - [ ] C99: differences do not look like one moved thing
+- Depends on: –
+
+### BK-149 – Readable on a small phone (group E)
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:bug, area:child, lang:ar, lang:en
+- Story: As a child, I want pictures and words big enough to see, so that I can play on a phone.
+- Source: `docs/24-critica-indipendente.md`; approved by the user 2026-12-23
+- Acceptance criteria:
+  - [ ] C77: story and "what is missing" use the room of the screen
+  - [ ] C83, C95: games of one world have different pictures and names
+  - [ ] C84, C85: pieces and small pictures large enough at 360 × 800
+  - [ ] C91, C92, C100: labels, garden button and list edges
+  - [ ] C101: limit of the enlarged text on child screens – waits for the user's answer
+- Depends on: –
+
+### BK-150 – Specialist and dashboard (group F)
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:bug, area:dashboard, area:specialist, lang:ar, lang:en
+- Story: As a specialist, I want the pages to be complete and readable, so that I lose no time.
+- Source: `docs/24-critica-indipendente.md`; approved by the user 2026-12-23
+- Acceptance criteria:
+  - [ ] C73: the library of the test data has every game; real publishing checked when the server is active (D7)
+  - [ ] C88: dates and column titles are not cut
+  - [ ] C89: Enter signs in
+  - [ ] C90: the first sign-in says that a code is to be chosen
+  - [ ] C102: no fixed direction in `web/index.html`; checked with a screen reader
+- Depends on: D7

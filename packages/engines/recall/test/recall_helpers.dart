@@ -60,6 +60,7 @@ PlayAreaProps playProps({
   ValueChanged<String>? onChoose,
   double target = 140,
   Addressee addressee = Addressee.boy,
+  bool hold = false,
 }) => PlayAreaProps(
   trial: trial,
   phase: phase,
@@ -70,6 +71,7 @@ PlayAreaProps playProps({
   addressee: addressee,
   onChoose: onChoose ?? (_) {},
   targetSize: target,
+  hold: hold,
 );
 
 /// Pumps [build] in a Binaa-themed app of [size], RTL when [rtl].
