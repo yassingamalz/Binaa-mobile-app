@@ -1724,7 +1724,7 @@ Notes:
 
 ---
 
-### Picture set `CS-HOME-01` (version 1, 30 items, 7 activities)
+### Picture set `CS-HOME-01` (version 2, 30 items, 7 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -1855,7 +1855,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-OBJECT_FUNCTION-0202`, version 1 |
+| ID and version | `ACT-OBJECT_FUNCTION-0202`, version 2 |
 | Game (engine) | Identify objects by their functions (`ENG.OBJECT_FUNCTION`) |
 | Primary skill | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
@@ -1890,7 +1890,7 @@ Notes:
 | Question 5 | <span dir="rtl">ما الذي يحرّك الهواء في الحر؟</span> | same | What moves the air when it is hot? |
 | Question 6 | <span dir="rtl">على أي شيء نشاهد الكرتون؟</span> | same | What do we watch cartoons on? |
 | Question 7 | <span dir="rtl">ما الذي يضيء الغرفة؟</span> | same | What lights up the room? |
-| Question 8 | <span dir="rtl">بأي شيء نكنس الأرض؟</span> | same | What do we sweep the floor with? |
+| Question 8 | <span dir="rtl">بأي شيء ننظف الأرض؟</span> | same | What do we sweep the floor with? |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  

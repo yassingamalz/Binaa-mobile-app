@@ -7,7 +7,8 @@
 - English "beak" alone was heard as "speak" or "peak" three times; the clip says "the beak".
 - `instr_routine_evening_girl` says "خطواتك" (your steps) instead of "خطوات": same meaning, kept.
 - The voice service slowed the requests near the monthly spending cap of the project.
-- **To be heard by a person first:** `function_iron_clothes`, `function_sweep`, `function_bathe`, `body_beak` and `instr_routine_evening_girl` (Arabic), `body_beak` (English).
+- `function_sweep`: the user heard it and found "بنكنس" wrong; of three new recordings the user chose "بننضّف الأرض بإيه؟".
+- **To be heard by a person first:** `function_iron_clothes`, `function_bathe`, `body_beak` and `instr_routine_evening_girl` (Arabic), `body_beak` (English).
 
 The list below is what was missing before.
 

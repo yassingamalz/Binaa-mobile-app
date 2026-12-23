@@ -2070,14 +2070,14 @@
     {
       "aiGenerated": true,
       "audioOrigin": "tts",
-      "bytes": 15885,
+      "bytes": 19053,
       "file": "ar/audio/words/function_sweep.mp3",
       "heightPx": null,
       "kind": "audio",
       "licence": "generated under the user's Gemini API account terms; shipping terms unverified (D64)",
       "locale": "ar",
       "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)",
-      "sha256": "1ff9c2501b81ad93a5cc0ffcaef51fb562ef39b231115aacacb108861b6c3c87",
+      "sha256": "90c047485e10d46c6d077e4a78631b79692ca9c2c3428158bd7f1c970b1ee5fa",
       "widthPx": null
     },
     {

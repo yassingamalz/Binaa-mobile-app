@@ -1975,8 +1975,23 @@
   "accepted": "function_watch.take1.mp3"
  },
  "ar/audio/words/function_sweep.mp3": {
-  "text": "بنكنس الأرض بإيه؟",
+  "text": "بننضّف الأرض بإيه؟",
   "attempts": [
+   {
+    "take": "sweep_d.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.56,
+    "words": [
+     "بنضف الأرض بإيه؟",
+     "بننظف الأرض بايه؟"
+    ],
+    "latin": "binnaḍḍaf il-arḍ bi",
+    "match": 0.97,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "sweep_d.take1.mp3",
+  "earlier": [
    {
     "take": "function_sweep.take1.mp3",
     "voice": "gemini-3.8-flash-tts",
@@ -1990,7 +2005,7 @@
     "result": "DIFF"
    }
   ],
-  "accepted": "function_sweep.take1.mp3"
+  "note": "User, 2026-12-23: \"بنكنس\" was wrong; of three recordings the user chose this one."
  },
  "en/audio/words/body_beak.mp3": {
   "text": "the beak",

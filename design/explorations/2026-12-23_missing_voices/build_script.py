@@ -42,7 +42,7 @@ WORDS = {
     "function_fan_air": ("إيه اللي بيحرّك الهوا في الحر؟", "What moves the air when it is hot?"),
     "function_watch": ("بنتفرّج على الكرتون على إيه؟", "What do we watch cartoons on?"),
     "function_light": ("إيه اللي بينوّر الأوضة؟", "What lights up the room?"),
-    "function_sweep": ("بنكنس الأرض بإيه؟", "What do we sweep the floor with?"),
+    "function_sweep": ("بننضّف الأرض بإيه؟", "What do we sweep the floor with?"),
 }
 
 
