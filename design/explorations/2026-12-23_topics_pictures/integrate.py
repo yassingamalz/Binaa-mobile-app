@@ -42,6 +42,8 @@ def main():
                 items[c[1]] = c[0][len(ROOT):]
     for file in sorted(set(items.values())):
         name = os.path.basename(file)[:-5]
+        if not os.path.exists(f"{work}/{name}/{name}.png"):
+            continue  # not generated yet, or integrated in an earlier run
         im = frame(f"{work}/{name}/{name}.png")
         original = f"design/originals/content-images/{file[:-5]}.png"
         for p in (original, ROOT + file):
@@ -55,6 +57,12 @@ def main():
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
         n = 0
+        # A set changes in one go: drawings beside pictures would be a hint.
+        waiting = [i["itemId"] for i in data["items"]
+                   if i["itemId"] in items and not os.path.exists(ROOT + items[i["itemId"]])]
+        if waiting:
+            print(path, "waits for", len(waiting))
+            continue
         for item in data["items"]:
             if item["itemId"] in items and item["visual"]["kind"] == "drawing":
                 item["visual"] = {"kind": "image", "image": "shared/images/" + items[item["itemId"]]}

@@ -1,238 +1,371 @@
 {
   "contentSetId": "CS-NATURE-01",
-  "version": 1,
+  "version": 2,
   "items": [
-    {"itemId": "animal_cat", "visual": {"kind": "image", "image": "shared/images/animals/cat.webp"}, "label": "animal_cat", "tags": {"category": "animal", "nature": "pet", "quarters": "full"}},
-    {"itemId": "animal_dog", "visual": {"kind": "image", "image": "shared/images/animals/dog.webp"}, "label": "animal_dog", "tags": {"category": "animal", "nature": "pet", "quarters": "full"}},
-    {"itemId": "animal_rabbit", "visual": {"kind": "image", "image": "shared/images/animals/rabbit.webp"}, "label": "animal_rabbit", "tags": {"category": "animal", "nature": "pet", "eats": "plants"}},
-    {"itemId": "animal_cow", "visual": {"kind": "image", "image": "shared/images/animals/cow.webp"}, "label": "animal_cow", "tags": {"category": "animal", "nature": "pet", "eats": "plants", "lives": "farm"}},
-    {"itemId": "animal_sheep",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "legs", "fixed": true, "color": "ink", "tint": 0.3, "shapes": [{"kind": "rect", "x": 33, "y": 74, "w": 8, "h": 21, "r": 3.5}, {"kind": "rect", "x": 46, "y": 76, "w": 8, "h": 20, "r": 3.5}, {"kind": "rect", "x": 64, "y": 76, "w": 8, "h": 20, "r": 3.5}, {"kind": "rect", "x": 76, "y": 74, "w": 8, "h": 21, "r": 3.5}]},
-        {"partId": "tail", "fixed": true, "color": "ink", "tint": 0.88, "shapes": [{"kind": "ellipse", "cx": 93, "cy": 55, "rx": 6, "ry": 5}]},
-        {"partId": "wool", "fixed": true, "color": "ink", "tint": 0.88, "shapes": [{"kind": "path", "d": "M 30 40 Q 34 26 48 32 Q 56 22 67 31 Q 80 26 84 38 Q 97 42 91 55 Q 98 67 86 73 Q 80 84 69 78 Q 58 87 48 79 Q 35 84 31 73 Q 20 68 25 56 Q 19 46 30 40 Z"}]},
-        {"partId": "curls", "fixed": true, "color": "ink", "tint": 0.72, "shapes": [{"kind": "path", "d": "M 55 45 Q 60 52 65 45 Q 60 49 55 45 Z"}, {"kind": "path", "d": "M 71 50 Q 76 57 81 50 Q 76 54 71 50 Z"}, {"kind": "path", "d": "M 61 62 Q 66 69 71 62 Q 66 66 61 62 Z"}, {"kind": "path", "d": "M 76 64 Q 81 71 86 64 Q 81 68 76 64 Z"}, {"kind": "path", "d": "M 49 70 Q 54 77 59 70 Q 54 74 49 70 Z"}]},
-        {"partId": "ears", "fixed": true, "color": "orange", "tint": 0.45, "shapes": [{"kind": "path", "d": "M 17 44 Q 3 38 1 46 Q 4 54 17 51 Z"}, {"kind": "path", "d": "M 42 44 Q 54 36 57 44 Q 54 53 42 51 Z"}]},
-        {"partId": "face", "fixed": true, "color": "orange", "tint": 0.45, "shapes": [{"kind": "path", "d": "M 15 40 Q 29 32 44 40 Q 46 56 38 66 Q 29 72 21 66 Q 13 56 15 40 Z"}]},
-        {"partId": "fringe", "fixed": true, "color": "ink", "tint": 0.88, "shapes": [{"kind": "path", "d": "M 14 42 Q 10 32 19 30 Q 24 22 31 27 Q 40 23 43 31 Q 50 35 44 43 Q 39 48 35 42 Q 30 49 25 42 Q 19 48 14 42 Z"}]},
-        {"partId": "eyes", "fixed": true, "color": "ink", "shapes": [{"kind": "ellipse", "cx": 23, "cy": 51, "rx": 2.71, "ry": 3.3}, {"kind": "ellipse", "cx": 36, "cy": 51, "rx": 2.71, "ry": 3.3}]},
-        {"partId": "shine", "fixed": true, "color": "white", "shapes": [{"kind": "ellipse", "cx": 22.19, "cy": 49.75, "rx": 1.19, "ry": 1.19}, {"kind": "ellipse", "cx": 35.19, "cy": 49.75, "rx": 1.19, "ry": 1.19}]},
-        {"partId": "nose", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "ellipse", "cx": 29.5, "cy": 60, "rx": 3.4, "ry": 2.2}]},
-        {"partId": "mouth", "fixed": true, "color": "ink", "shapes": [{"kind": "path", "d": "M 25.5 63.5 Q 29.5 66.5 33.5 63.5 Q 29.5 68.7 25.5 63.5 Z"}]},
-        {"partId": "cheeks", "fixed": true, "color": "magenta", "tint": 0.6, "shapes": [{"kind": "ellipse", "cx": 18, "cy": 58, "rx": 2.8, "ry": 2.1}, {"kind": "ellipse", "cx": 41, "cy": 58, "rx": 2.8, "ry": 2.1}]}
-      ]},
-      "label": "animal_sheep", "tags": {"category": "animal", "nature": "pet", "eats": "plants", "lives": "farm", "animal_or_bird": "animal"}},
-    {"itemId": "animal_lion", "visual": {"kind": "image", "image": "shared/images/animals/lion.webp"}, "label": "animal_lion", "tags": {"category": "animal", "nature": "predator", "eats": "meat", "quarters": "full"}},
-    {"itemId": "animal_tiger",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "tail", "fixed": true, "color": "orange", "shapes": [{"kind": "path", "d": "M 70 90 Q 92 92 88 70 Q 87 62 92 60 Q 97 62 96 74 Q 96 100 70 97 Z"}]},
-        {"partId": "tail_end", "fixed": true, "color": "ink", "shapes": [{"kind": "path", "d": "M 88.2 66 Q 87 60 92 57 Q 98 61 96.4 69 Z"}, {"kind": "path", "d": "M 89 80 Q 93 79 95.4 81 L 93.6 86 Q 90 84 87.4 84.6 Z"}]},
-        {"partId": "body", "fixed": true, "color": "orange", "shapes": [{"kind": "path", "d": "M 32 58 Q 22 74 24 92 Q 26 97 34 97 L 66 97 Q 74 97 76 92 Q 78 74 68 58 Z"}]},
-        {"partId": "body_stripes", "fixed": true, "color": "ink", "shapes": [{"kind": "path", "d": "M 28.5 66 L 38 69 L 26.5 71 Z"}, {"kind": "path", "d": "M 71.5 66 L 62 69 L 73.5 71 Z"}, {"kind": "path", "d": "M 25 77 L 34 79.5 L 24 82 Z"}, {"kind": "path", "d": "M 75 77 L 66 79.5 L 76 82 Z"}]},
-        {"partId": "belly", "fixed": true, "color": "orange", "tint": 0.78, "shapes": [{"kind": "ellipse", "cx": 50, "cy": 77, "rx": 12.5, "ry": 17}]},
-        {"partId": "front_legs", "fixed": true, "color": "orange", "shapes": [{"kind": "rect", "x": 33, "y": 70, "w": 14, "h": 27, "r": 7}, {"kind": "rect", "x": 53, "y": 70, "w": 14, "h": 27, "r": 7}]},
-        {"partId": "paws", "fixed": true, "color": "orange", "tint": 0.78, "shapes": [{"kind": "ellipse", "cx": 39, "cy": 94.5, "rx": 8.5, "ry": 5}, {"kind": "ellipse", "cx": 61, "cy": 94.5, "rx": 8.5, "ry": 5}]},
-        {"partId": "ears", "fixed": true, "color": "orange", "shapes": [{"kind": "ellipse", "cx": 26, "cy": 17, "rx": 9.5, "ry": 9.5}, {"kind": "ellipse", "cx": 74, "cy": 17, "rx": 9.5, "ry": 9.5}]},
-        {"partId": "inner_ears", "fixed": true, "color": "magenta", "tint": 0.6, "shapes": [{"kind": "ellipse", "cx": 26, "cy": 17.5, "rx": 5.4, "ry": 5.4}, {"kind": "ellipse", "cx": 74, "cy": 17.5, "rx": 5.4, "ry": 5.4}]},
-        {"partId": "head", "fixed": true, "color": "orange", "shapes": [{"kind": "ellipse", "cx": 50, "cy": 38, "rx": 29, "ry": 25}]},
-        {"partId": "stripes", "fixed": true, "color": "ink", "shapes": [{"kind": "path", "d": "M 47.5 13.5 L 52.5 13.5 L 50 26 Z"}, {"kind": "path", "d": "M 38 15.5 L 43 14 L 43.5 24 Z"}, {"kind": "path", "d": "M 62 15.5 L 57 14 L 56.5 24 Z"}, {"kind": "path", "d": "M 21.6 33 L 31 36 L 21 38.5 Z"}, {"kind": "path", "d": "M 78.4 33 L 69 36 L 79 38.5 Z"}, {"kind": "path", "d": "M 23 47 L 31 45.5 L 25.5 51.5 Z"}, {"kind": "path", "d": "M 77 47 L 69 45.5 L 74.5 51.5 Z"}]},
-        {"partId": "muzzle", "fixed": true, "color": "orange", "tint": 0.78, "shapes": [{"kind": "ellipse", "cx": 50, "cy": 49, "rx": 14, "ry": 9.5}]},
-        {"partId": "eyes", "fixed": true, "color": "ink", "shapes": [{"kind": "ellipse", "cx": 38, "cy": 36, "rx": 3.77, "ry": 4.6}, {"kind": "ellipse", "cx": 62, "cy": 36, "rx": 3.77, "ry": 4.6}]},
-        {"partId": "shine", "fixed": true, "color": "white", "shapes": [{"kind": "ellipse", "cx": 36.87, "cy": 34.25, "rx": 1.66, "ry": 1.66}, {"kind": "ellipse", "cx": 60.87, "cy": 34.25, "rx": 1.66, "ry": 1.66}]},
-        {"partId": "cheeks", "fixed": true, "color": "magenta", "tint": 0.6, "shapes": [{"kind": "ellipse", "cx": 29, "cy": 46, "rx": 3.6, "ry": 2.7}, {"kind": "ellipse", "cx": 71, "cy": 46, "rx": 3.6, "ry": 2.7}]},
-        {"partId": "nose", "fixed": true, "color": "ink", "shapes": [{"kind": "path", "d": "M 45.5 43 Q 50 41 54.5 43 Q 53 48 50 48.4 Q 47 48 45.5 43 Z"}]},
-        {"partId": "mouth", "fixed": true, "color": "ink", "shapes": [{"kind": "path", "d": "M 50 48 Q 47 54 42.5 51.5 Q 47 56 50 52 Q 53 56 57.5 51.5 Q 53 54 50 48 Z"}]}
-      ]},
-      "label": "animal_tiger", "tags": {"category": "animal", "nature": "predator", "eats": "meat", "lives": "forest", "animal_or_bird": "animal"}},
-    {"itemId": "animal_wolf",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "tail", "fixed": true, "color": "ink", "tint": 0.55, "shapes": [{"kind": "path", "d": "M 68 92 Q 84 94 84 78 Q 80 64 92 56 Q 104 74 96 88 Q 88 100 68 97 Z"}]},
-        {"partId": "tail_end", "fixed": true, "color": "ink", "tint": 0.88, "shapes": [{"kind": "path", "d": "M 84.6 68 Q 85 60 92 56 Q 98.5 64 98 73 Q 92 66 84.6 68 Z"}]},
-        {"partId": "body", "fixed": true, "color": "ink", "tint": 0.55, "shapes": [{"kind": "path", "d": "M 32 58 Q 22 74 24 92 Q 26 97 34 97 L 66 97 Q 74 97 76 92 Q 78 74 68 58 Z"}]},
-        {"partId": "ruff", "fixed": true, "color": "ink", "tint": 0.88, "shapes": [{"kind": "path", "d": "M 28 54 L 72 54 L 70 66 L 63 65 L 59 75 L 54 69 L 50 81 L 46 69 L 41 75 L 37 65 L 30 66 Z"}]},
-        {"partId": "belly", "fixed": true, "color": "ink", "tint": 0.88, "shapes": [{"kind": "ellipse", "cx": 50, "cy": 77, "rx": 12.5, "ry": 17}]},
-        {"partId": "front_legs", "fixed": true, "color": "ink", "tint": 0.55, "shapes": [{"kind": "rect", "x": 33, "y": 70, "w": 14, "h": 27, "r": 7}, {"kind": "rect", "x": 53, "y": 70, "w": 14, "h": 27, "r": 7}]},
-        {"partId": "paws", "fixed": true, "color": "ink", "tint": 0.88, "shapes": [{"kind": "ellipse", "cx": 39, "cy": 94.5, "rx": 8.5, "ry": 5}, {"kind": "ellipse", "cx": 61, "cy": 94.5, "rx": 8.5, "ry": 5}]},
-        {"partId": "ears", "fixed": true, "color": "ink", "tint": 0.55, "shapes": [{"kind": "path", "d": "M 22 32 Q 13 10 21 -3 Q 37 4 46 18 Z"}, {"kind": "path", "d": "M 78 32 Q 87 10 79 -3 Q 63 4 54 18 Z"}]},
-        {"partId": "inner_ears", "fixed": true, "color": "magenta", "tint": 0.6, "shapes": [{"kind": "path", "d": "M 26.5 24 Q 21 11 24 5 Q 33 10 38 18 Z"}, {"kind": "path", "d": "M 73.5 24 Q 79 11 76 5 Q 67 10 62 18 Z"}]},
-        {"partId": "head", "fixed": true, "color": "ink", "tint": 0.55, "shapes": [{"kind": "ellipse", "cx": 50, "cy": 38, "rx": 29, "ry": 25}]},
-        {"partId": "cheek_fur", "fixed": true, "color": "ink", "tint": 0.55, "shapes": [{"kind": "path", "d": "M 24 36 L 14 50 L 23 51 L 20 61 L 36 58 Z"}, {"kind": "path", "d": "M 76 36 L 86 50 L 77 51 L 80 61 L 64 58 Z"}]},
-        {"partId": "mask", "fixed": true, "color": "ink", "tint": 0.88, "shapes": [{"kind": "path", "d": "M 50 36 Q 60 28 71 36 Q 74 46 68 54 Q 60 66 50 66 Q 40 66 32 54 Q 26 46 29 36 Q 40 28 50 36 Z"}]},
-        {"partId": "blaze", "fixed": true, "color": "ink", "tint": 0.3, "shapes": [{"kind": "path", "d": "M 43 13.6 Q 50 12 57 13.6 L 50 36 Z"}]},
-        {"partId": "brows", "fixed": true, "color": "ink", "tint": 0.3, "shapes": [{"kind": "path", "d": "M 28 25 L 45 31 L 44 34.6 Q 34 32 28 25 Z"}, {"kind": "path", "d": "M 72 25 L 55 31 L 56 34.6 Q 66 32 72 25 Z"}]},
-        {"partId": "muzzle", "fixed": true, "color": "white", "shapes": [{"kind": "path", "d": "M 37 49 Q 43 40 50 40 Q 57 40 63 49 Q 62 65 50 67 Q 38 65 37 49 Z"}]},
-        {"partId": "eyes", "fixed": true, "color": "ink", "shapes": [{"kind": "ellipse", "cx": 38, "cy": 36, "rx": 3.77, "ry": 4.6}, {"kind": "ellipse", "cx": 62, "cy": 36, "rx": 3.77, "ry": 4.6}]},
-        {"partId": "shine", "fixed": true, "color": "white", "shapes": [{"kind": "ellipse", "cx": 36.87, "cy": 34.25, "rx": 1.66, "ry": 1.66}, {"kind": "ellipse", "cx": 60.87, "cy": 34.25, "rx": 1.66, "ry": 1.66}]},
-        {"partId": "cheeks", "fixed": true, "color": "magenta", "tint": 0.6, "shapes": [{"kind": "ellipse", "cx": 29, "cy": 46, "rx": 3.6, "ry": 2.7}, {"kind": "ellipse", "cx": 71, "cy": 46, "rx": 3.6, "ry": 2.7}]},
-        {"partId": "nose", "fixed": true, "color": "ink", "shapes": [{"kind": "path", "d": "M 45.5 43 Q 50 41 54.5 43 Q 53 48 50 48.4 Q 47 48 45.5 43 Z"}]},
-        {"partId": "mouth", "fixed": true, "color": "ink", "shapes": [{"kind": "path", "d": "M 50 48 Q 47 54 42.5 51.5 Q 47 56 50 52 Q 53 56 57.5 51.5 Q 53 54 50 48 Z"}]}
-      ]},
-      "label": "animal_wolf", "tags": {"category": "animal", "nature": "predator", "eats": "meat", "lives": "forest", "animal_or_bird": "animal"}},
-    {"itemId": "animal_crocodile",
-      "visual": {"kind": "drawing", "width": 100, "height": 70, "parts": [
-        {"partId": "tail", "fixed": true, "color": "green", "tint": -0.15, "shapes": [{"kind": "path", "d": "M 66 38 Q 84 36 90 22 Q 98 10 99 8 Q 104 40 84 56 Q 76 62 64 60 Z"}]},
-        {"partId": "back", "fixed": true, "color": "green", "tint": -0.4, "shapes": [{"kind": "path", "d": "M 38 31 L 43 23 L 48 31 Z"}, {"kind": "path", "d": "M 48 31 L 53 23 L 58 31 Z"}, {"kind": "path", "d": "M 58 32 L 63 24 L 68 32 Z"}, {"kind": "path", "d": "M 68 34.5 L 73 26.5 L 78 34.5 Z"}]},
-        {"partId": "legs", "fixed": true, "color": "green", "tint": -0.4, "shapes": [{"kind": "path", "d": "M 34 54 L 46 54 L 47 68 L 30 68 Q 30 63 36 62 Z"}, {"kind": "path", "d": "M 62 54 L 74 54 L 75 68 L 58 68 Q 58 63 64 62 Z"}]},
-        {"partId": "body", "fixed": true, "color": "green", "tint": -0.15, "shapes": [{"kind": "path", "d": "M 30 32 Q 52 26 74 35 Q 80 48 72 60 Q 50 66 30 60 Z"}]},
-        {"partId": "belly", "fixed": true, "color": "green", "tint": 0.5, "shapes": [{"kind": "path", "d": "M 31 53 Q 52 58 74.5 53 Q 74 58 71 60.5 Q 50 66 31 61 Z"}]},
-        {"partId": "lower_jaw", "fixed": true, "color": "green", "tint": -0.4, "shapes": [{"kind": "path", "d": "M 40 52 L 4 52 Q 0 59 8 61 L 40 62 Z"}]},
-        {"partId": "teeth", "fixed": true, "color": "white", "shapes": [{"kind": "path", "d": "M 5 50 L 10 50 L 7.5 56 Z"}, {"kind": "path", "d": "M 11.5 50 L 16.5 50 L 14.0 56 Z"}, {"kind": "path", "d": "M 18 50 L 23 50 L 20.5 56 Z"}, {"kind": "path", "d": "M 24.5 50 L 29.5 50 L 27.0 56 Z"}, {"kind": "path", "d": "M 31 50 L 36 50 L 33.5 56 Z"}]},
-        {"partId": "head", "fixed": true, "color": "green", "tint": -0.15, "shapes": [{"kind": "path", "d": "M 42 60 Q 45 30 34 25 Q 26 20 22 30 Q 20 37 8 38 Q -2 39 1 48 Q 3 52 10 52 L 34 52 Q 35 60 42 60 Z"}]},
-        {"partId": "nostril", "fixed": true, "color": "green", "tint": -0.4, "shapes": [{"kind": "ellipse", "cx": 5.5, "cy": 42.5, "rx": 1.6, "ry": 1.6}]},
-        {"partId": "eye_white", "fixed": true, "color": "white", "shapes": [{"kind": "ellipse", "cx": 29, "cy": 30, "rx": 5, "ry": 5}]},
-        {"partId": "eye", "fixed": true, "color": "ink", "shapes": [{"kind": "ellipse", "cx": 28, "cy": 30.5, "rx": 2.6, "ry": 3}]},
-        {"partId": "shine", "fixed": true, "color": "white", "shapes": [{"kind": "ellipse", "cx": 27.2, "cy": 29.3, "rx": 1, "ry": 1}]},
-        {"partId": "cheeks", "fixed": true, "color": "magenta", "tint": 0.6, "shapes": [{"kind": "ellipse", "cx": 33, "cy": 45, "rx": 2.8, "ry": 2.1}]}
-      ]},
-      "label": "animal_crocodile", "tags": {"category": "animal", "nature": "predator", "eats": "meat"}},
-    {"itemId": "animal_fish", "visual": {"kind": "image", "image": "shared/images/animals/fish.webp"}, "label": "animal_fish", "tags": {"category": "animal", "lives": "sea"}},
-    {"itemId": "animal_elephant", "visual": {"kind": "image", "image": "shared/images/animals/elephant.webp"}, "label": "animal_elephant", "tags": {"category": "animal", "eats": "plants", "lives": "forest", "quarters": "full"}},
-    {"itemId": "animal_giraffe",
-      "visual": {"kind": "drawing", "width": 100, "height": 101, "parts": [
-        {"partId": "tail", "fixed": true, "color": "yellow", "tint": -0.12, "shapes": [{"kind": "path", "d": "M 88 56 Q 97 62 95 78 L 92.5 78 Q 93 66 86 61 Z"}]},
-        {"partId": "tail_end", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "ellipse", "cx": 94, "cy": 80, "rx": 3, "ry": 4.5}]},
-        {"partId": "legs", "fixed": true, "color": "yellow", "tint": -0.12, "shapes": [{"kind": "rect", "x": 46, "y": 74, "w": 7.5, "h": 26, "r": 3}, {"kind": "rect", "x": 57, "y": 76, "w": 7.5, "h": 24, "r": 3}, {"kind": "rect", "x": 70, "y": 76, "w": 7.5, "h": 24, "r": 3}, {"kind": "rect", "x": 81, "y": 74, "w": 7.5, "h": 26, "r": 3}]},
-        {"partId": "hooves", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "rect", "x": 45.5, "y": 95, "w": 8.5, "h": 5.5, "r": 2}, {"kind": "rect", "x": 56.5, "y": 95, "w": 8.5, "h": 5.5, "r": 2}, {"kind": "rect", "x": 69.5, "y": 95, "w": 8.5, "h": 5.5, "r": 2}, {"kind": "rect", "x": 80.5, "y": 95, "w": 8.5, "h": 5.5, "r": 2}]},
-        {"partId": "mane", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "path", "d": "M 38 14 Q 48 20 52 34 Q 56 48 62 54 L 54 58 L 34 20 Z"}]},
-        {"partId": "body", "fixed": true, "color": "yellow", "shapes": [{"kind": "path", "d": "M 24 22 L 40 18 Q 45 42 55 52 Q 78 48 89 58 Q 93 72 86 80 Q 66 86 47 80 Q 40 72 38 56 Z"}]},
-        {"partId": "spots", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "path", "d": "M 33 28 L 40 27 L 41 34 L 35 35 Z"}, {"kind": "path", "d": "M 38 40 L 45 39 L 47 46 L 40 48 Z"}, {"kind": "path", "d": "M 45 54 L 53 57 L 52 65 L 44 63 Z"}, {"kind": "path", "d": "M 59 57 L 68 55 L 69 63 L 61 65 Z"}, {"kind": "path", "d": "M 74 57 L 82 59 L 81 67 L 74 65 Z"}, {"kind": "path", "d": "M 54 70 L 62 69 L 63 76 L 55 77 Z"}, {"kind": "path", "d": "M 69 69 L 77 70 L 77 77 L 69 76 Z"}]},
-        {"partId": "horns", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "rect", "x": 21, "y": -2, "w": 3, "h": 10, "r": 1.5}, {"kind": "rect", "x": 31, "y": -3, "w": 3, "h": 10, "r": 1.5}, {"kind": "ellipse", "cx": 22.5, "cy": -2.5, "rx": 2.8, "ry": 2.8}, {"kind": "ellipse", "cx": 32.5, "cy": -3.5, "rx": 2.8, "ry": 2.8}]},
-        {"partId": "ears", "fixed": true, "color": "yellow", "shapes": [{"kind": "path", "d": "M 38 8 Q 49 1 51 6 Q 49 14 39 14 Z"}, {"kind": "path", "d": "M 18 10 Q 8 4 6 9 Q 8 16 17 15 Z"}]},
-        {"partId": "head", "fixed": true, "color": "yellow", "shapes": [{"kind": "path", "d": "M 17 6 Q 27 0 38 6 Q 43 14 38 22 Q 36 34 24 34 Q 12 34 13 24 Q 14 12 17 6 Z"}]},
-        {"partId": "muzzle", "fixed": true, "color": "orange", "tint": 0.78, "shapes": [{"kind": "ellipse", "cx": 24, "cy": 27, "rx": 11.5, "ry": 7.8}]},
-        {"partId": "nostrils", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "ellipse", "cx": 20, "cy": 25, "rx": 1.2, "ry": 1.2}, {"kind": "ellipse", "cx": 27, "cy": 25, "rx": 1.2, "ry": 1.2}]},
-        {"partId": "mouth", "fixed": true, "color": "ink", "shapes": [{"kind": "path", "d": "M 19.0 29 Q 23.5 32 28.0 29 Q 23.5 34.2 19.0 29 Z"}]},
-        {"partId": "eyes", "fixed": true, "color": "ink", "shapes": [{"kind": "ellipse", "cx": 21, "cy": 14, "rx": 2.46, "ry": 3}, {"kind": "ellipse", "cx": 32, "cy": 14, "rx": 2.46, "ry": 3}]},
-        {"partId": "shine", "fixed": true, "color": "white", "shapes": [{"kind": "ellipse", "cx": 20.26, "cy": 12.86, "rx": 1.08, "ry": 1.08}, {"kind": "ellipse", "cx": 31.26, "cy": 12.86, "rx": 1.08, "ry": 1.08}]}
-      ]},
-      "label": "animal_giraffe", "tags": {"category": "animal", "eats": "plants", "animal_or_bird": "animal"}},
-    {"itemId": "animal_turtle", "visual": {"kind": "image", "image": "shared/images/animals/turtle.webp"}, "label": "animal_turtle", "tags": {"category": "animal", "quarters": "full"}},
-    {"itemId": "animal_butterfly", "visual": {"kind": "image", "image": "shared/images/animals/butterfly.webp"}, "label": "animal_butterfly", "tags": {"category": "animal"}},
-    {"itemId": "animal_bird", "visual": {"kind": "image", "image": "shared/images/animals/bird.webp"}, "label": "animal_bird", "tags": {"category": "bird", "bird_food": "seeds"}},
-    {"itemId": "bird_pigeon",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "feet", "fixed": true, "color": "magenta", "tint": -0.12, "shapes": [{"kind": "path", "d": "M 48.4 80 L 51.6 80 L 51.6 92 L 56 95 L 41 95 L 48.4 91 Z"}, {"kind": "path", "d": "M 60.4 80 L 63.6 80 L 63.6 92 L 68 95 L 53 95 L 60.4 91 Z"}]},
-        {"partId": "tail", "fixed": true, "color": "ink", "tint": 0.55, "shapes": [{"kind": "path", "d": "M 74 58 L 99 66 Q 98 76 92 78 L 68 74 Z"}]},
-        {"partId": "tail_end", "fixed": true, "color": "ink", "tint": 0.3, "shapes": [{"kind": "path", "d": "M 91 63.4 L 99 66 Q 98 76 92 78 L 85 76.7 Z"}]},
-        {"partId": "body", "fixed": true, "color": "ink", "tint": 0.72, "shapes": [{"kind": "path", "d": "M 30 20 Q 42 14 46 28 Q 48 38 60 44 Q 82 52 82 68 Q 76 84 54 84 Q 28 84 26 60 Q 26 44 26 34 Z"}]},
-        {"partId": "neck", "fixed": true, "color": "green", "shapes": [{"kind": "path", "d": "M 26.6 34 Q 36 40 46.6 32 Q 48 38 54 41.5 Q 42 54 26 52 Z"}]},
-        {"partId": "neck_shine", "fixed": true, "color": "purple", "shapes": [{"kind": "path", "d": "M 26 44 Q 38 49 49.6 39 Q 52 40.6 54 41.5 Q 42 55 26 52 Z"}]},
-        {"partId": "wing", "fixed": true, "color": "ink", "tint": 0.55, "shapes": [{"kind": "path", "d": "M 42 54 Q 60 44 78 60 Q 86 68 92 70 Q 74 80 58 76 Q 44 72 42 54 Z"}]},
-        {"partId": "bars", "fixed": true, "color": "ink", "tint": 0.3, "shapes": [{"kind": "path", "d": "M 66 52.5 L 71 55 Q 70 68 64 76.6 L 59 76 Q 66 66 66 52.5 Z"}]},
-        {"partId": "head", "fixed": true, "color": "ink", "tint": 0.72, "shapes": [{"kind": "ellipse", "cx": 33, "cy": 24, "rx": 13.5, "ry": 13.5}]},
-        {"partId": "beak", "fixed": true, "color": "orange", "shapes": [{"kind": "path", "d": "M 21 22 L 9 28 Q 14 31 22.4 29 Z"}]},
-        {"partId": "cere", "fixed": true, "color": "white", "shapes": [{"kind": "ellipse", "cx": 20.5, "cy": 22.6, "rx": 2.8, "ry": 2}]},
-        {"partId": "eye", "fixed": true, "color": "ink", "shapes": [{"kind": "ellipse", "cx": 30, "cy": 21.5, "rx": 2.72, "ry": 3.2}]},
-        {"partId": "shine", "fixed": true, "color": "white", "shapes": [{"kind": "ellipse", "cx": 29.1, "cy": 20.28, "rx": 1.22, "ry": 1.22}]},
-        {"partId": "cheeks", "fixed": true, "color": "magenta", "tint": 0.6, "shapes": [{"kind": "ellipse", "cx": 34, "cy": 29, "rx": 2.8, "ry": 2.1}]}
-      ]},
-      "label": "bird_pigeon", "tags": {"category": "bird", "bird_food": "seeds", "swims": "no", "animal_or_bird": "bird"}},
-    {"itemId": "bird_falcon",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "branch", "fixed": true, "color": "green", "tint": -0.15, "shapes": [{"kind": "rect", "x": 18, "y": 88, "w": 72, "h": 7, "r": 3.5}]},
-        {"partId": "tail", "fixed": true, "color": "orange", "tint": -0.65, "shapes": [{"kind": "path", "d": "M 64 70 L 82 98 Q 76 102 70 100 L 54 80 Z"}]},
-        {"partId": "body", "fixed": true, "color": "orange", "tint": 0.78, "shapes": [{"kind": "path", "d": "M 26 30 Q 20 56 32 74 Q 44 92 62 82 Q 74 72 70 48 Q 64 28 50 22 Z"}]},
-        {"partId": "spots", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "ellipse", "cx": 32, "cy": 50, "rx": 1.5, "ry": 2.6}, {"kind": "ellipse", "cx": 38, "cy": 46, "rx": 1.5, "ry": 2.6}, {"kind": "ellipse", "cx": 33, "cy": 60, "rx": 1.5, "ry": 2.6}, {"kind": "ellipse", "cx": 40, "cy": 57, "rx": 1.5, "ry": 2.6}, {"kind": "ellipse", "cx": 37, "cy": 67, "rx": 1.5, "ry": 2.6}, {"kind": "ellipse", "cx": 44, "cy": 66, "rx": 1.5, "ry": 2.6}, {"kind": "ellipse", "cx": 42, "cy": 76, "rx": 1.5, "ry": 2.6}, {"kind": "ellipse", "cx": 49, "cy": 75, "rx": 1.5, "ry": 2.6}]},
-        {"partId": "wing", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "path", "d": "M 50 34 Q 72 40 76 60 Q 80 80 88 92 Q 66 88 54 70 Q 46 52 50 34 Z"}]},
-        {"partId": "feathers", "fixed": true, "color": "orange", "tint": -0.65, "shapes": [{"kind": "path", "d": "M 58 54 Q 68 64 78 72 Q 66 68 58 54 Z"}, {"kind": "path", "d": "M 59 66 Q 68 76 81 82 Q 68 80 59 66 Z"}]},
-        {"partId": "head", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "path", "d": "M 20 24 Q 22 6 42 6 Q 60 8 58 28 Q 56 38 46 40 Q 32 40 28 36 Z"}]},
-        {"partId": "face", "fixed": true, "color": "orange", "tint": 0.78, "shapes": [{"kind": "path", "d": "M 22 26 Q 32 24 40 30 Q 46 34 42 42 Q 30 44 24 36 Z"}]},
-        {"partId": "moustache", "fixed": true, "color": "orange", "tint": -0.65, "shapes": [{"kind": "path", "d": "M 32 26 L 38 27 Q 38 36 34 40 Q 31 34 32 26 Z"}]},
-        {"partId": "beak", "fixed": true, "color": "yellow", "tint": -0.12, "shapes": [{"kind": "path", "d": "M 25 22 Q 10 22 9 34 Q 9 38 11 40 Q 14 33 25 33 Z"}]},
-        {"partId": "beak_tip", "fixed": true, "color": "ink", "shapes": [{"kind": "path", "d": "M 12.6 27 Q 9 30 9 34 Q 9 38 11 40 Q 12.5 36 16.4 34.6 Z"}]},
-        {"partId": "eye_ring", "fixed": true, "color": "yellow", "shapes": [{"kind": "ellipse", "cx": 34, "cy": 20, "rx": 5.2, "ry": 5.2}]},
-        {"partId": "eye", "fixed": true, "color": "ink", "shapes": [{"kind": "ellipse", "cx": 33.6, "cy": 20, "rx": 3.06, "ry": 3.6}]},
-        {"partId": "shine", "fixed": true, "color": "white", "shapes": [{"kind": "ellipse", "cx": 32.59, "cy": 18.63, "rx": 1.37, "ry": 1.37}]},
-        {"partId": "brow", "fixed": true, "color": "orange", "tint": -0.65, "shapes": [{"kind": "path", "d": "M 26 16 L 41 13.6 L 41 16.4 Z"}]},
-        {"partId": "feet", "fixed": true, "color": "yellow", "shapes": [{"kind": "ellipse", "cx": 44, "cy": 88, "rx": 2.8, "ry": 4.6}, {"kind": "ellipse", "cx": 49.6, "cy": 88, "rx": 2.8, "ry": 4.6}, {"kind": "ellipse", "cx": 58, "cy": 88, "rx": 2.8, "ry": 4.6}, {"kind": "ellipse", "cx": 63.6, "cy": 88, "rx": 2.8, "ry": 4.6}]}
-      ]},
-      "label": "bird_falcon", "tags": {"category": "bird", "swims": "no", "bird_food": "meat", "eats": "meat", "animal_or_bird": "bird"}},
-    {"itemId": "food_meat",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "bone", "fixed": true, "color": "orange", "tint": 0.78, "shapes": [{"kind": "path", "d": "M 66 60 L 82 76 Q 88 72 92 78 Q 96 84 90 88 Q 90 95 83 94 Q 77 92 78 84 L 62 68 Z"}]},
-        {"partId": "meat", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "path", "d": "M 10 40 Q 8 12 38 8 Q 66 6 76 30 Q 82 50 72 64 Q 62 76 46 70 Q 14 66 10 40 Z"}]},
-        {"partId": "cut", "fixed": true, "color": "magenta", "tint": -0.12, "shapes": [{"kind": "path", "d": "M 17 38 Q 16 18 38 15 Q 60 14 68 32 Q 73 48 65 58 Q 57 67 45 63 Q 20 58 17 38 Z"}]},
-        {"partId": "fat", "fixed": true, "color": "orange", "tint": 0.78, "shapes": [{"kind": "path", "d": "M 26 36 Q 28 24 42 24 Q 58 24 58 34 Q 52 30 42 31 Q 32 32 26 36 Z"}, {"kind": "path", "d": "M 40 52 Q 50 48 60 42 Q 60 52 50 56 Z"}]}
-      ]},
-      "label": "food_meat", "tags": {"category": "food", "eats": "meat", "bird_food": "meat"}},
-    {"itemId": "food_fish",
-      "visual": {"kind": "drawing", "width": 100, "height": 80, "parts": [
-        {"partId": "plate_edge", "fixed": true, "color": "blue", "tint": 0.7, "shapes": [{"kind": "ellipse", "cx": 50, "cy": 44, "rx": 49, "ry": 34}]},
-        {"partId": "plate", "fixed": true, "color": "white", "shapes": [{"kind": "ellipse", "cx": 50, "cy": 42, "rx": 41, "ry": 27}]},
-        {"partId": "tailblueb", "fixed": true, "color": "blue", "shapes": [{"kind": "path", "d": "M 74 42 L 96 29 Q 90 42 96 55 Z"}]},
-        {"partId": "fishblueb", "fixed": true, "color": "blue", "shapes": [{"kind": "path", "d": "M 4 42 Q 20 22 46 23 Q 68 25 80 42 Q 66 59 46 61 Q 20 62 4 42 Z"}]},
-        {"partId": "lightblueb", "fixed": true, "color": "blue", "tint": 0.7, "shapes": [{"kind": "path", "d": "M 6 45 Q 40 54 76 45 Q 64 59 46 61 Q 20 62 6 45 Z"}]},
-        {"partId": "gillblueb", "fixed": true, "color": "blue", "tint": 0.7, "shapes": [{"kind": "path", "d": "M 27 29 Q 35 42 27 54 Q 31 42 27 29 Z"}]},
-        {"partId": "eyeblueb", "fixed": true, "color": "ink", "shapes": [{"kind": "ellipse", "cx": 17, "cy": 39, "rx": 2.8, "ry": 2.8}]},
-        {"partId": "lemon", "fixed": true, "color": "yellow", "shapes": [{"kind": "ellipse", "cx": 76, "cy": 60, "rx": 9.5, "ry": 9.5}]},
-        {"partId": "lemon_in", "fixed": true, "color": "yellow", "tint": 0.65, "shapes": [{"kind": "ellipse", "cx": 76, "cy": 60, "rx": 6.6, "ry": 6.6}]},
-        {"partId": "lemon_lines", "fixed": true, "color": "yellow", "shapes": [{"kind": "rect", "x": 75.4, "y": 54, "w": 1.2, "h": 12, "r": 0}, {"kind": "rect", "x": 70, "y": 59.4, "w": 12, "h": 1.2, "r": 0}]}
-      ]},
-      "label": "food_fish", "tags": {"category": "food", "bird_food": "fish"}},
-    {"itemId": "food_bone",
-      "visual": {"kind": "drawing", "width": 84, "height": 84, "parts": [
-        {"partId": "bone", "fixed": true, "color": "orange", "tint": 0.78, "shapes": [{"kind": "path", "d": "M 33 56 Q 26 62 30 70 Q 28 80 19 79 Q 10 77 12 67 Q 3 65 4 56 Q 7 47 17 50 Q 24 53 30 46 L 50 26 Q 57 19 53 12 Q 53 2 63 3 Q 72 5 71 14 Q 80 15 80 25 Q 77 34 67 32 Q 60 30 53 36 Z"}]}
-      ]},
-      "label": "food_bone", "tags": {"category": "food"}},
-    {"itemId": "food_seeds",
-      "visual": {"kind": "drawing", "width": 100, "height": 86, "parts": [
-        {"partId": "seeds", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "ellipse", "cx": 28, "cy": 33, "rx": 4.4, "ry": 3}, {"kind": "ellipse", "cx": 38, "cy": 29, "rx": 4.4, "ry": 3}, {"kind": "ellipse", "cx": 48, "cy": 27, "rx": 4.4, "ry": 3}, {"kind": "ellipse", "cx": 58, "cy": 29, "rx": 4.4, "ry": 3}, {"kind": "ellipse", "cx": 69, "cy": 32, "rx": 4.4, "ry": 3}, {"kind": "ellipse", "cx": 34, "cy": 25, "rx": 4.4, "ry": 3}, {"kind": "ellipse", "cx": 44, "cy": 21, "rx": 4.4, "ry": 3}, {"kind": "ellipse", "cx": 54, "cy": 21, "rx": 4.4, "ry": 3}, {"kind": "ellipse", "cx": 63, "cy": 25, "rx": 4.4, "ry": 3}, {"kind": "ellipse", "cx": 49, "cy": 15, "rx": 4.4, "ry": 3}, {"kind": "ellipse", "cx": 41, "cy": 15.5, "rx": 4.4, "ry": 3}]},
-        {"partId": "seeds_2", "fixed": true, "color": "yellow", "shapes": [{"kind": "ellipse", "cx": 33, "cy": 31, "rx": 4.2, "ry": 2.8}, {"kind": "ellipse", "cx": 43, "cy": 25, "rx": 4.2, "ry": 2.8}, {"kind": "ellipse", "cx": 53, "cy": 26, "rx": 4.2, "ry": 2.8}, {"kind": "ellipse", "cx": 63, "cy": 31, "rx": 4.2, "ry": 2.8}, {"kind": "ellipse", "cx": 39, "cy": 20, "rx": 4.2, "ry": 2.8}, {"kind": "ellipse", "cx": 58, "cy": 18, "rx": 4.2, "ry": 2.8}, {"kind": "ellipse", "cx": 74, "cy": 34, "rx": 4.2, "ry": 2.8}, {"kind": "ellipse", "cx": 23, "cy": 35, "rx": 4.2, "ry": 2.8}, {"kind": "ellipse", "cx": 47, "cy": 32, "rx": 4.2, "ry": 2.8}]},
-        {"partId": "bowl", "fixed": true, "color": "blue", "shapes": [{"kind": "path", "d": "M 8 36 L 92 36 Q 90 72 66 78 L 34 78 Q 10 72 8 36 Z"}]},
-        {"partId": "rim", "fixed": true, "color": "blue", "tint": 0.45, "shapes": [{"kind": "rect", "x": 5, "y": 33, "w": 90, "h": 9, "r": 4.5}]},
-        {"partId": "grain_mark", "fixed": true, "color": "yellow", "shapes": [{"kind": "ellipse", "cx": 50, "cy": 60, "rx": 9, "ry": 5.4}]},
-        {"partId": "fallen", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "ellipse", "cx": 88, "cy": 80, "rx": 4.4, "ry": 3}, {"kind": "ellipse", "cx": 12, "cy": 81, "rx": 4.4, "ry": 3}]}
-      ]},
-      "label": "food_seeds", "tags": {"category": "food", "bird_food": "seeds"}},
-    {"itemId": "food_grass",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "back_grass", "fixed": true, "color": "green", "tint": -0.4, "shapes": [{"kind": "path", "d": "M 11 90 Q 10.0 56.4 6 34 Q 17.0 62.0 22 90 Z"}, {"kind": "path", "d": "M 29 90 Q 29.2 45.6 28 16 Q 36.6 53.0 40 90 Z"}, {"kind": "path", "d": "M 49 90 Q 52.8 43.2 60 12 Q 61.4 51.0 60 90 Z"}, {"kind": "path", "d": "M 69 90 Q 73.4 50.4 82 24 Q 82.2 57.0 80 90 Z"}, {"kind": "path", "d": "M 83 90 Q 88.0 60.0 98 40 Q 97.0 65.0 94 90 Z"}]},
-        {"partId": "front_grass", "fixed": true, "color": "green", "shapes": [{"kind": "path", "d": "M 5 90 Q 4.6 67.2 2 52 Q 11.8 71.0 16 90 Z"}, {"kind": "path", "d": "M 20 90 Q 20.8 54.0 21 30 Q 28.4 60.0 31 90 Z"}, {"kind": "path", "d": "M 39 90 Q 41.6 51.6 46 26 Q 49.8 58.0 50 90 Z"}, {"kind": "path", "d": "M 59 90 Q 62.8 54.0 70 30 Q 71.4 60.0 70 90 Z"}, {"kind": "path", "d": "M 77 90 Q 81.4 62.400000000000006 90 44 Q 90.2 67.0 88 90 Z"}]},
-        {"partId": "light_grass", "fixed": true, "color": "green", "tint": 0.5, "shapes": [{"kind": "path", "d": "M 13 90 Q 16.2 69.6 22 56 Q 24.6 73.0 24 90 Z"}, {"kind": "path", "d": "M 32 90 Q 32.8 64.8 33 48 Q 40.4 69.0 43 90 Z"}, {"kind": "path", "d": "M 50 90 Q 53.5 66.0 60 50 Q 62.0 70.0 61 90 Z"}, {"kind": "path", "d": "M 69 90 Q 70.1 68.4 71 54 Q 77.8 72.0 80 90 Z"}]},
-        {"partId": "soil", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "path", "d": "M 2 90 Q 50 80 98 90 Q 92 100 50 100 Q 8 100 2 90 Z"}]}
-      ]},
-      "label": "food_grass", "tags": {"category": "food"}},
-    {"itemId": "food_leaves",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "stem", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "path", "d": "M 48 98 L 52 98 L 51.4 40 L 48.6 40 Z"}]},
-        {"partId": "leaves", "fixed": true, "color": "green", "shapes": [{"kind": "path", "d": "M 50 52 Q 70.0 31.3 50 6 Q 30.0 31.3 50 52 Z"}, {"kind": "path", "d": "M 52 62 Q 78.7 63.3 86 34 Q 55.9 35.5 52 62 Z"}, {"kind": "path", "d": "M 48 62 Q 44.1 35.5 14 34 Q 21.3 63.3 48 62 Z"}, {"kind": "path", "d": "M 53 76 Q 73.6 89.0 91 68 Q 66.6 55.8 53 76 Z"}, {"kind": "path", "d": "M 47 76 Q 33.4 55.8 9 68 Q 26.4 89.0 47 76 Z"}]},
-        {"partId": "veins", "fixed": true, "color": "green", "tint": -0.4, "shapes": [{"kind": "path", "d": "M 50 52 Q 51.6 35.4 50.0 15.2 Q 48.4 35.4 50 52 Z"}, {"kind": "path", "d": "M 52 62 Q 65.3 53.2 79.2 39.6 Q 63.2 50.7 52 62 Z"}, {"kind": "path", "d": "M 48 62 Q 36.8 50.7 20.8 39.6 Q 34.7 53.2 48 62 Z"}, {"kind": "path", "d": "M 53 76 Q 67.0 74.7 83.4 69.6 Q 66.4 71.6 53 76 Z"}, {"kind": "path", "d": "M 47 76 Q 33.6 71.6 16.6 69.6 Q 33.0 74.7 47 76 Z"}]}
-      ]},
-      "label": "food_leaves", "tags": {"category": "food", "eats": "plants"}},
-    {"itemId": "food_carrot", "visual": {"kind": "image", "image": "shared/images/food/carrot.webp"}, "label": "food_carrot", "tags": {"category": "food"}},
-    {"itemId": "part_trunk",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "trunk", "fixed": true, "color": "blue", "tint": 0.45, "shapes": [{"kind": "path", "d": "M 30 6 Q 50 -2 70 6 Q 72 30 64 48 Q 58 64 66 70 Q 76 74 78 62 L 78 56 Q 86 50 94 56 Q 98 86 70 92 Q 40 94 36 60 Q 34 32 30 6 Z"}]},
-        {"partId": "folds", "fixed": true, "color": "blue", "shapes": [{"kind": "path", "d": "M 32.6 20 Q 50 26 70 20 Q 50 29 32.6 20 Z"}, {"kind": "path", "d": "M 34.4 32 Q 50 38 68 32 Q 50 41 34.4 32 Z"}, {"kind": "path", "d": "M 35.6 44 Q 48 50 64.6 46 Q 48 53 35.6 44 Z"}, {"kind": "path", "d": "M 36 57 Q 46 62 60 58 Q 46 65 36 57 Z"}, {"kind": "path", "d": "M 39.4 70 Q 48 72 60.6 66 Q 50 75 39.4 70 Z"}, {"kind": "path", "d": "M 47 82 Q 54 80 64.6 71 Q 58 82 47 82 Z"}]},
-        {"partId": "tip", "fixed": true, "color": "magenta", "tint": 0.6, "shapes": [{"kind": "ellipse", "cx": 86, "cy": 57, "rx": 7, "ry": 3.6}]}
-      ]},
-      "label": "part_trunk", "tags": {"category": "part"}},
-    {"itemId": "part_long_ears",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "head_top", "fixed": true, "color": "ink", "tint": 0.88, "shapes": [{"kind": "path", "d": "M 14 100 Q 14 70 50 70 Q 86 70 86 100 Z"}]},
-        {"partId": "ears", "fixed": true, "color": "ink", "tint": 0.88, "shapes": [{"kind": "path", "d": "M 44 76 Q 14 60 22 14 Q 26 -2 36 8 Q 52 30 48 74 Z"}, {"kind": "path", "d": "M 56 76 Q 86 60 78 14 Q 74 -2 64 8 Q 48 30 52 74 Z"}]},
-        {"partId": "inner", "fixed": true, "color": "magenta", "tint": 0.6, "shapes": [{"kind": "path", "d": "M 41 66 Q 24 52 28 20 Q 30 10 35 16 Q 44 36 41 66 Z"}, {"kind": "path", "d": "M 59 66 Q 76 52 72 20 Q 70 10 65 16 Q 56 36 59 66 Z"}]}
-      ]},
-      "label": "part_long_ears", "tags": {"category": "part"}},
-    {"itemId": "part_shell",
-      "visual": {"kind": "drawing", "width": 100, "height": 88, "parts": [
-        {"partId": "rim", "fixed": true, "color": "orange", "shapes": [{"kind": "path", "d": "M 2 62 Q 50 78 98 62 Q 100 74 90 76 Q 50 86 10 76 Q 0 74 2 62 Z"}]},
-        {"partId": "shell", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "path", "d": "M 5 66 Q 8 8 50 6 Q 92 8 95 66 Q 50 80 5 66 Z"}]},
-        {"partId": "plates", "fixed": true, "color": "orange", "shapes": [{"kind": "path", "d": "M 50 18 L 65 27 L 65 45 L 50 54 L 35 45 L 35 27 Z"}, {"kind": "path", "d": "M 30 26 L 31 46 L 17 56 L 10 54 Q 13 36 30 26 Z"}, {"kind": "path", "d": "M 70 26 L 69 46 L 83 56 L 90 54 Q 87 36 70 26 Z"}, {"kind": "path", "d": "M 34 49 L 48 58 L 48 71 Q 32 71 20 66 L 21 58 Z"}, {"kind": "path", "d": "M 66 49 L 52 58 L 52 71 Q 68 71 80 66 L 79 58 Z"}, {"kind": "path", "d": "M 37 21 Q 43 12 50 11 Q 57 12 63 21 L 50 13.6 Z"}]}
-      ]},
-      "label": "part_shell", "tags": {"category": "part"}},
-    {"itemId": "part_fins",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "fins", "fixed": true, "color": "orange", "shapes": [{"kind": "path", "d": "M 6 50 Q 30 44 44 26 Q 66 0 88 6 Q 98 14 88 34 Q 80 48 72 50 Q 82 54 90 68 Q 98 88 86 94 Q 64 98 44 74 Q 30 56 6 50 Z"}]},
-        {"partId": "lines", "fixed": true, "color": "orange", "tint": -0.45, "shapes": [{"kind": "path", "d": "M 40 44 Q 62 34 82 16 Q 66 40 40 46 Z"}, {"kind": "path", "d": "M 44 49 Q 58 49 70 50 Q 58 52 44 51 Z"}, {"kind": "path", "d": "M 40 56 Q 62 66 80 84 Q 60 72 40 58 Z"}]}
-      ]},
-      "label": "part_fins", "tags": {"category": "part"}},
-    {"itemId": "part_wings",
-      "visual": {"kind": "drawing", "width": 100, "height": 100, "parts": [
-        {"partId": "low_wings", "fixed": true, "color": "purple", "shapes": [{"kind": "path", "d": "M 50 56 Q 88 50 90 70 Q 88 97 70 95 Q 56 90 50 60 Z"}, {"kind": "path", "d": "M 50 56 Q 12 50 10 70 Q 12 97 30 95 Q 44 90 50 60 Z"}]},
-        {"partId": "big_wings", "fixed": true, "color": "magenta", "shapes": [{"kind": "path", "d": "M 50 54 Q 54 10 82 8 Q 99 14 97 34 Q 94 58 50 56 Z"}, {"kind": "path", "d": "M 50 54 Q 46 10 18 8 Q 1 14 3 34 Q 6 58 50 56 Z"}]},
-        {"partId": "spots", "fixed": true, "color": "magenta", "tint": 0.6, "shapes": [{"kind": "ellipse", "cx": 80, "cy": 28, "rx": 7.5, "ry": 9}, {"kind": "ellipse", "cx": 20, "cy": 28, "rx": 7.5, "ry": 9}, {"kind": "ellipse", "cx": 66, "cy": 38, "rx": 5, "ry": 6}, {"kind": "ellipse", "cx": 34, "cy": 38, "rx": 5, "ry": 6}, {"kind": "ellipse", "cx": 73, "cy": 76, "rx": 6, "ry": 6}, {"kind": "ellipse", "cx": 27, "cy": 76, "rx": 6, "ry": 6}]}
-      ]},
-      "label": "part_wings", "tags": {"category": "part"}}
+    {
+      "itemId": "animal_cat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cat.webp"
+      },
+      "label": "animal_cat",
+      "tags": {
+        "category": "animal",
+        "nature": "pet",
+        "quarters": "full"
+      }
+    },
+    {
+      "itemId": "animal_dog",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/dog.webp"
+      },
+      "label": "animal_dog",
+      "tags": {
+        "category": "animal",
+        "nature": "pet",
+        "quarters": "full"
+      }
+    },
+    {
+      "itemId": "animal_rabbit",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/rabbit.webp"
+      },
+      "label": "animal_rabbit",
+      "tags": {
+        "category": "animal",
+        "nature": "pet",
+        "eats": "plants"
+      }
+    },
+    {
+      "itemId": "animal_cow",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cow.webp"
+      },
+      "label": "animal_cow",
+      "tags": {
+        "category": "animal",
+        "nature": "pet",
+        "eats": "plants",
+        "lives": "farm"
+      }
+    },
+    {
+      "itemId": "animal_sheep",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/sheep.webp"
+      },
+      "label": "animal_sheep",
+      "tags": {
+        "category": "animal",
+        "nature": "pet",
+        "eats": "plants",
+        "lives": "farm",
+        "animal_or_bird": "animal"
+      }
+    },
+    {
+      "itemId": "animal_lion",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/lion.webp"
+      },
+      "label": "animal_lion",
+      "tags": {
+        "category": "animal",
+        "nature": "predator",
+        "eats": "meat",
+        "quarters": "full"
+      }
+    },
+    {
+      "itemId": "animal_tiger",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/tiger.webp"
+      },
+      "label": "animal_tiger",
+      "tags": {
+        "category": "animal",
+        "nature": "predator",
+        "eats": "meat",
+        "lives": "forest",
+        "animal_or_bird": "animal"
+      }
+    },
+    {
+      "itemId": "animal_wolf",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/wolf.webp"
+      },
+      "label": "animal_wolf",
+      "tags": {
+        "category": "animal",
+        "nature": "predator",
+        "eats": "meat",
+        "lives": "forest",
+        "animal_or_bird": "animal"
+      }
+    },
+    {
+      "itemId": "animal_crocodile",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/crocodile.webp"
+      },
+      "label": "animal_crocodile",
+      "tags": {
+        "category": "animal",
+        "nature": "predator",
+        "eats": "meat"
+      }
+    },
+    {
+      "itemId": "animal_fish",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/fish.webp"
+      },
+      "label": "animal_fish",
+      "tags": {
+        "category": "animal",
+        "lives": "sea"
+      }
+    },
+    {
+      "itemId": "animal_elephant",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/elephant.webp"
+      },
+      "label": "animal_elephant",
+      "tags": {
+        "category": "animal",
+        "eats": "plants",
+        "lives": "forest",
+        "quarters": "full"
+      }
+    },
+    {
+      "itemId": "animal_giraffe",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/giraffe.webp"
+      },
+      "label": "animal_giraffe",
+      "tags": {
+        "category": "animal",
+        "eats": "plants",
+        "animal_or_bird": "animal"
+      }
+    },
+    {
+      "itemId": "animal_turtle",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/turtle.webp"
+      },
+      "label": "animal_turtle",
+      "tags": {
+        "category": "animal",
+        "quarters": "full"
+      }
+    },
+    {
+      "itemId": "animal_butterfly",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/butterfly.webp"
+      },
+      "label": "animal_butterfly",
+      "tags": {
+        "category": "animal"
+      }
+    },
+    {
+      "itemId": "animal_bird",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/bird.webp"
+      },
+      "label": "animal_bird",
+      "tags": {
+        "category": "bird",
+        "bird_food": "seeds"
+      }
+    },
+    {
+      "itemId": "bird_pigeon",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/birds/pigeon.webp"
+      },
+      "label": "bird_pigeon",
+      "tags": {
+        "category": "bird",
+        "bird_food": "seeds",
+        "swims": "no",
+        "animal_or_bird": "bird"
+      }
+    },
+    {
+      "itemId": "bird_falcon",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/birds/falcon.webp"
+      },
+      "label": "bird_falcon",
+      "tags": {
+        "category": "bird",
+        "swims": "no",
+        "bird_food": "meat",
+        "eats": "meat",
+        "animal_or_bird": "bird"
+      }
+    },
+    {
+      "itemId": "food_meat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/meat.webp"
+      },
+      "label": "food_meat",
+      "tags": {
+        "category": "food",
+        "eats": "meat",
+        "bird_food": "meat"
+      }
+    },
+    {
+      "itemId": "food_fish",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/fish.webp"
+      },
+      "label": "food_fish",
+      "tags": {
+        "category": "food",
+        "bird_food": "fish"
+      }
+    },
+    {
+      "itemId": "food_bone",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/bone.webp"
+      },
+      "label": "food_bone",
+      "tags": {
+        "category": "food"
+      }
+    },
+    {
+      "itemId": "food_seeds",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/seeds.webp"
+      },
+      "label": "food_seeds",
+      "tags": {
+        "category": "food",
+        "bird_food": "seeds"
+      }
+    },
+    {
+      "itemId": "food_grass",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/grass.webp"
+      },
+      "label": "food_grass",
+      "tags": {
+        "category": "food"
+      }
+    },
+    {
+      "itemId": "food_leaves",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/leaves.webp"
+      },
+      "label": "food_leaves",
+      "tags": {
+        "category": "food",
+        "eats": "plants"
+      }
+    },
+    {
+      "itemId": "food_carrot",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/carrot.webp"
+      },
+      "label": "food_carrot",
+      "tags": {
+        "category": "food"
+      }
+    },
+    {
+      "itemId": "part_trunk",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animal_parts/part_trunk.webp"
+      },
+      "label": "part_trunk",
+      "tags": {
+        "category": "part"
+      }
+    },
+    {
+      "itemId": "part_long_ears",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animal_parts/part_long_ears.webp"
+      },
+      "label": "part_long_ears",
+      "tags": {
+        "category": "part"
+      }
+    },
+    {
+      "itemId": "part_shell",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animal_parts/part_shell.webp"
+      },
+      "label": "part_shell",
+      "tags": {
+        "category": "part"
+      }
+    },
+    {
+      "itemId": "part_fins",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animal_parts/part_fins.webp"
+      },
+      "label": "part_fins",
+      "tags": {
+        "category": "part"
+      }
+    },
+    {
+      "itemId": "part_wings",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animal_parts/part_wings.webp"
+      },
+      "label": "part_wings",
+      "tags": {
+        "category": "part"
+      }
+    }
   ]
 }

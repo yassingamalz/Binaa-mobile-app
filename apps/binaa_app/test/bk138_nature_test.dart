@@ -182,14 +182,14 @@ void main() {
     }
   });
 
-  test('birds or animals: only drawings, the look is no hint', () async {
-    bool drawn(LoadedActivity a, String item) =>
-        a.content.item(item).visual is DrawingVisual;
+  test('birds or animals: only pictures, the look is no hint', () async {
+    bool painted(LoadedActivity a, String item) =>
+        a.content.item(item).visual is ImageVisual;
     await eachTrial<OddOneOutTrial>('ACT-ODD_OBJECT-0101', (t, a) {
-      expect(t.options.every((o) => drawn(a, o.itemId)), isTrue);
+      expect(t.options.every((o) => painted(a, o.itemId)), isTrue);
     });
     await eachTrial<BubblesTrial>('ACT-BUBBLES-0101', (t, a) {
-      expect(t.bubbles.every((b) => drawn(a, b.itemId)), isTrue);
+      expect(t.bubbles.every((b) => painted(a, b.itemId)), isTrue);
       expect(t.targetIds, hasLength(3));
     });
   });
