@@ -323,9 +323,28 @@ class MazeWalk {
     return true;
   }
 
-  /// Moves towards the neighbour cell [to] (drag or tap); false when [to]
-  /// is not next to the character or a wall is in the way.
+  /// Moves towards the cell [to] (drag or tap): the next cell, or one
+  /// farther along the same open corridor. False when a wall is in the way
+  /// or [to] is somewhere else (the child still finds the way alone).
   bool moveTo(Cell to) {
+    final dc = to.col - position.col;
+    final dr = to.row - position.row;
+    if ((dc == 0) != (dr == 0) && dc.abs() + dr.abs() > 1) {
+      final step = MazeMove.values.firstWhere(
+        (m) => m.dc == dc.sign && m.dr == dr.sign,
+      );
+      final cells = [
+        for (var i = 0; i <= dc.abs() + dr.abs(); i++)
+          (col: position.col + step.dc * i, row: position.row + step.dr * i),
+      ];
+      for (var i = 0; i + 1 < cells.length; i++) {
+        if (!maze.isOpen(cells[i], cells[i + 1])) return false;
+      }
+      for (var i = 0; i + 1 < cells.length; i++) {
+        move(step);
+      }
+      return true;
+    }
     for (final m in MazeMove.values) {
       if (position.col + m.dc == to.col && position.row + m.dr == to.row) {
         return move(m);

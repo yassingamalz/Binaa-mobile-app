@@ -97,6 +97,7 @@ class DrawingView extends StatelessWidget {
     this.crop = false,
     this.ghost,
     this.highlight = const {},
+    this.glow = 1,
     this.strongOutline = false,
   });
 
@@ -117,6 +118,9 @@ class DrawingView extends StatelessWidget {
 
   /// Parts with a glowing outline (hints).
   final Set<String> highlight;
+
+  /// Strength of that outline, 0–1 (a calm pulse).
+  final double glow;
 
   /// Clear dark outlines, as in a colouring book.
   final bool strongOutline;
@@ -181,7 +185,9 @@ class _DrawingPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeJoin = StrokeJoin.round
       ..strokeWidth = unit * math.max(4, side * 0.028)
-      ..color = palette.hintGlow;
+      ..color = palette.hintGlow.withValues(
+        alpha: palette.hintGlow.a * view.glow,
+      );
     for (final part in drawing.parts) {
       if (view.highlight.contains(part.partId)) {
         canvas.drawPath(drawingPartPath(part), glow);

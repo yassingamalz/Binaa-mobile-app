@@ -215,7 +215,7 @@ class BuildStepsPreset extends EnginePreset<BuildStepsTrial> {
 /// the tray with the parts. Tap a part or drag it to the stage: the next
 /// part goes to its place by itself.
 ///
-/// Hints: level 2 shows the place of the next part, level 3 also lights up
+/// Hints: level 2 lights up the place of the next part, level 3 also lights up
 /// the part, level 4 fades the others: only that part can be taken.
 class BuildStepsPlayArea extends StatefulWidget {
   const BuildStepsPlayArea({super.key, required this.props});
@@ -424,6 +424,7 @@ class _BuildStepsPlayAreaState extends State<BuildStepsPlayArea> {
                   drawing: drawing,
                   only: const {},
                   ghost: _next,
+                  highlight: {if (props.hintLevel >= 2) ?_next},
                 ),
             ],
           ),

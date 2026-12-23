@@ -1,5 +1,12 @@
 # Changelog
 
+## BK-148: gestures, help and visible answers (2026-12-23)
+- Group D of the independent critique. Maze: dragging and tapping both work. Missing part, sequence, what is missing: the right piece moves into its place.
+- Every help step shows more than the one before, checked for every game of the child app; in the story the help no longer jumps over the pages.
+- Colouring: a full picture that differs shows calmly which part to look at again. Spot the difference: two differences no longer look like one moved thing.
+- "Follow the line" and the maze follow the finger exactly (before, the point was slightly ahead of it).
+- Not verified: a real phone with a finger (final test).
+
 ## BK-147: what the parent chooses reaches the child (2026-12-23)
 - Group C of the independent critique: "play now" opens that game for that child; the calm, contrast and sound settings of a fictional child now apply to its games too.
 - A girl sees the girl and «أهلًا يا بطلة» on the home. "Boy or girl?" is asked once per child; the parent can change it in the child's settings. The parent pages show the girl or the boy.

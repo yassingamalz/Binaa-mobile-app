@@ -225,9 +225,12 @@ class ColoringPreset extends EnginePreset<ColoringTrial> {
 
 /// The model (start edge), the large picture and the paint pots.
 ///
-/// Hints (`model`): level 2 lights up the next part that differs from the
-/// model, level 3 also its colour, level 4 takes the colour for the child:
-/// only that part can be tapped.
+/// A full picture that differs from the model shows which part to look at
+/// again: it pulses calmly, then stays lit until it is right (BK-148).
+///
+/// Hints (`model`): level 2 lights up the next part that differs, in the
+/// picture and in the model; level 3 also its colour; level 4 takes the
+/// colour for the child: only that part can be tapped.
 class ColoringPlayArea extends StatefulWidget {
   const ColoringPlayArea({super.key, required this.props});
 
@@ -262,7 +265,23 @@ class ColoringPlayArea extends StatefulWidget {
   State<ColoringPlayArea> createState() => _ColoringPlayAreaState();
 }
 
-class _ColoringPlayAreaState extends State<ColoringPlayArea> {
+class _ColoringPlayAreaState extends State<ColoringPlayArea>
+    with SingleTickerProviderStateMixin {
+  /// Two calm pulses of the part to look at again.
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: Duration(
+      milliseconds: (2 * 1000 / BinaaMotion.maxLoopsPerSecond).round(),
+    ),
+    value: 1,
+  );
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
   final Map<String, DrawingColor> _fills = {};
 
   /// The colour on the brush; the first pot from the start, so the first
@@ -307,6 +326,11 @@ class _ColoringPlayAreaState extends State<ColoringPlayArea> {
     // does not come after every tap.
     if (right || !_reported || !thisRight) {
       _reported = true;
+      if (!right &&
+          BinaaTokens.of(context).idleAnimations &&
+          !MediaQuery.disableAnimationsOf(context)) {
+        _pulse.forward(from: 0);
+      }
       props.onChoose(ColoringPreset.optionOf(trial, _fills));
     }
   }
@@ -368,7 +392,10 @@ class _ColoringPlayAreaState extends State<ColoringPlayArea> {
           child: _Sheet(
             key: const Key('coloringModel'),
             size: Size.square(model),
-            child: DrawingView(drawing: trial.drawing),
+            child: DrawingView(
+              drawing: trial.drawing,
+              highlight: {if (_open && props.hintLevel >= 2) ?_next?.partId},
+            ),
           ),
         );
         return Row(
@@ -457,7 +484,12 @@ class _ColoringPlayAreaState extends State<ColoringPlayArea> {
     final palette = BinaaPlayPalette.of(tokens);
     final l10n = AppLocalizations.of(context);
     final drawing = trial.drawing;
-    final hinted = _open && props.hintLevel >= 2 ? _next : null;
+    final again = _reported && _fills.length == trial.drawing.active.length;
+    final hinted =
+        (_open && props.hintLevel >= 2) ||
+            (again && props.phase != RunnerPhase.feedbackCorrect)
+        ? _next
+        : null;
     final room = _Sheet.innerSize(size);
     final fit = drawingFit(drawing, room);
     String name(DrawingPart part) {
@@ -483,14 +515,18 @@ class _ColoringPlayAreaState extends State<ColoringPlayArea> {
           clipBehavior: Clip.none,
           children: [
             Positioned.fill(
-              child: DrawingView(
-                drawing: drawing,
-                strongOutline: true,
-                fills: {
-                  for (final e in _fills.entries)
-                    e.key: palette.itemColor(e.value.name),
-                },
-                highlight: {?hinted?.partId},
+              child: AnimatedBuilder(
+                animation: _pulse,
+                builder: (context, _) => DrawingView(
+                  drawing: drawing,
+                  strongOutline: true,
+                  fills: {
+                    for (final e in _fills.entries)
+                      e.key: palette.itemColor(e.value.name),
+                  },
+                  highlight: {?hinted?.partId},
+                  glow: 0.65 + 0.35 * cos(_pulse.value * 4 * pi),
+                ),
               ),
             ),
             // One target per part for screen readers and switch users.

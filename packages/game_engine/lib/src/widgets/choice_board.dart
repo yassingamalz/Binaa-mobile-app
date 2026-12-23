@@ -16,6 +16,7 @@ import '../content_set.dart';
 import '../engine.dart';
 import '../runner.dart';
 import 'answer_card.dart';
+import 'gap_fill.dart';
 import 'item_picture.dart';
 
 /// What a card or the stimulus panel shows.
@@ -259,6 +260,14 @@ class ChoiceBoard extends StatelessWidget {
     if (trial.hasPicturedAnswers && trial.stimulus.isNotEmpty) {
       return _PicturedAnswers(props: props, open: open);
     }
+    final board = _board(trial, open);
+    // The right piece goes to its place (BK-148).
+    return trial.stimulus.any((f) => f is HoleFace || f is CoveredFace)
+        ? GapFill(props: props, child: board)
+        : board;
+  }
+
+  Widget _board(ChoiceBoardTrial trial, bool open) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final area = constraints.biggest;
@@ -667,27 +676,30 @@ class FaceView extends StatelessWidget {
       HoleFace() => Stack(
         children: [
           picture(f.itemId, size),
-          Align(
-            alignment: _partAlignment(f.part),
-            child: Container(
-              key: const Key('choiceHole'),
-              width: size / 2,
-              height: size / 2,
-              decoration: BoxDecoration(
-                color: palette.cardFill,
-                borderRadius: BorderRadius.circular(size * 0.06),
-                border: Border.all(
-                  color: palette.outline ?? palette.cardBorder,
-                  width: max(2, size * 0.02),
+          if (GapFill.stageOf(context) != GapStage.filled)
+            Align(
+              alignment: _partAlignment(f.part),
+              child: Container(
+                key: const Key('choiceHole'),
+                width: size / 2,
+                height: size / 2,
+                decoration: BoxDecoration(
+                  color: palette.cardFill,
+                  borderRadius: BorderRadius.circular(size * 0.06),
+                  border: Border.all(
+                    color: palette.outline ?? palette.cardBorder,
+                    width: max(2, size * 0.02),
+                  ),
                 ),
-              ),
-              child: Icon(
-                Icons.help_outline_rounded,
-                color: palette.cardBorder,
-                size: size * 0.22,
+                child: GapFill.stageOf(context) == GapStage.moving
+                    ? null
+                    : Icon(
+                        Icons.help_outline_rounded,
+                        color: palette.cardBorder,
+                        size: size * 0.22,
+                      ),
               ),
             ),
-          ),
         ],
       ),
       IconFace() => Icon(
@@ -697,6 +709,8 @@ class FaceView extends StatelessWidget {
         // An icon that points follows the reading direction.
         textDirection: Directionality.of(context),
       ),
+      CoveredFace() when GapFill.stageOf(context) == GapStage.filled =>
+        FaceView(face: GapFill.answerFace(props)!, size: size, props: props),
       CoveredFace() => Container(
         key: const Key('choiceCovered'),
         decoration: BoxDecoration(
@@ -704,11 +718,13 @@ class FaceView extends StatelessWidget {
           borderRadius: BorderRadius.circular(size * 0.14),
         ),
         alignment: Alignment.center,
-        child: Icon(
-          Icons.question_mark_rounded,
-          size: size * 0.5,
-          color: tokens.primary,
-        ),
+        child: GapFill.stageOf(context) == GapStage.moving
+            ? null
+            : Icon(
+                Icons.question_mark_rounded,
+                size: size * 0.5,
+                color: tokens.primary,
+              ),
       ),
     };
     return SizedBox.square(dimension: size, child: child);
@@ -772,10 +788,14 @@ class StimulusPanel extends StatelessWidget {
     required this.faces,
     required this.height,
     required this.maxWidth,
+    this.highlighted,
   });
 
   final PlayAreaProps props;
   final List<ChoiceFace> faces;
+
+  /// Index of the face with a ring around it (hint), or null.
+  final int? highlighted;
   final double height;
   final double maxWidth;
 
@@ -812,7 +832,24 @@ class StimulusPanel extends StatelessWidget {
           children: [
             for (var i = 0; i < faces.length; i++) ...[
               if (i > 0) SizedBox(width: gap),
-              FaceView(face: faces[i], size: max(0, face), props: props),
+              if (i == highlighted)
+                Container(
+                  key: const Key('stimulusHighlight'),
+                  foregroundDecoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(face * 0.14),
+                    border: Border.all(
+                      color: palette.hintGlow,
+                      width: max(3, face * 0.05),
+                    ),
+                  ),
+                  child: FaceView(
+                    face: faces[i],
+                    size: max(0, face),
+                    props: props,
+                  ),
+                )
+              else
+                FaceView(face: faces[i], size: max(0, face), props: props),
             ],
           ],
         ),

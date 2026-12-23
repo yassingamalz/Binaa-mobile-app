@@ -265,7 +265,8 @@ class StoryPreset extends EnginePreset<StoryTrial> {
 /// Pages first (previous / next buttons; in Arabic the next page comes
 /// from the left), then the question as a [ChoiceBoard]. Hint level 2
 /// goes back to the page with the answer; "next" there returns to the
-/// question.
+/// question. While the child still reads, level 2 lights the "next"
+/// button and level 3 shows the page with the answer (BK-148).
 class StoryPlayArea extends StatefulWidget {
   const StoryPlayArea({super.key, required this.props});
 
@@ -301,14 +302,27 @@ class _StoryPlayAreaState extends State<StoryPlayArea> {
   void _checkHint(int before) {
     final props = widget.props;
     final shown = _page;
-    if (props.phase == RunnerPhase.modelling) {
-      _page = null;
-      _lookingBack = false;
-    } else if (before < 2 && props.hintLevel >= 2 && _page == null) {
-      _page = _trial.answerPage;
-      _lookingBack = true;
+    final level = props.hintLevel;
+    if (level > before) {
+      if (_page == null) {
+        // The question: look at the page with the answer once more.
+        if (before < 2 && level >= 2 && level < 4) _lookBack();
+      } else if (level >= 3) {
+        if (_lookingBack) {
+          _page = null;
+          _lookingBack = false;
+        } else {
+          // Still in the story: the page with the answer comes first.
+          _lookBack();
+        }
+      }
     }
     if (_page != shown) _announce();
+  }
+
+  void _lookBack() {
+    _page = _trial.answerPage;
+    _lookingBack = true;
   }
 
   /// The player reads the page or the question that is now on the screen.
@@ -434,6 +448,7 @@ class _StoryPlayAreaState extends State<StoryPlayArea> {
                     label: l10n.playNextPage,
                     icon: Icons.arrow_forward_rounded,
                     onTap: open && page != null ? _next : null,
+                    lit: open && page != null && props.hintLevel >= 2,
                   ),
                 ],
               ),
@@ -538,12 +553,16 @@ class _PageButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onTap,
+    this.lit = false,
   });
 
   final double size;
   final String label;
   final IconData icon;
   final VoidCallback? onTap;
+
+  /// A glowing ring: help, go on here.
+  final bool lit;
 
   @override
   Widget build(BuildContext context) {
@@ -570,8 +589,10 @@ class _PageButton extends StatelessWidget {
                 color: palette.cardFill,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: palette.outline ?? palette.cardBorder,
-                  width: 2,
+                  color: lit
+                      ? palette.hintGlow
+                      : palette.outline ?? palette.cardBorder,
+                  width: lit ? max(4, size * 0.08) : 2,
                 ),
               ),
               child: Icon(icon, size: size * 0.55, color: tokens.primary),

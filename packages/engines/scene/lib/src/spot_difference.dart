@@ -236,29 +236,15 @@ class SpotDifferencePreset extends EnginePreset<SpotDifferenceTrial> {
             size: places[i].size,
           ),
       ];
-      final order = [for (var i = 0; i < items.length; i++) i]..shuffle(random);
-      final changes = <String, String?>{};
-      final kinds = <String, DifferenceKind>{};
-      for (final i in order) {
-        if (changes.length == p.differenceCount) break;
-        final item = items[i];
-        final options = <(DifferenceKind, String?)>[
-          if (p.kinds.contains(DifferenceKind.missing))
-            (DifferenceKind.missing, null),
-          if (p.kinds.contains(DifferenceKind.swap) && spare.isNotEmpty)
-            (DifferenceKind.swap, spare[random.nextInt(spare.length)].itemId),
-          if (p.kinds.contains(DifferenceKind.recolor))
-            if (recolorOf(item, pool) case final other?)
-              (DifferenceKind.recolor, other.itemId),
-        ];
-        if (options.isEmpty) continue;
-        final pick = options[random.nextInt(options.length)];
-        changes[original[i].placementId] = pick.$2;
-        kinds[original[i].placementId] = pick.$1;
-        if (pick.$1 == DifferenceKind.swap) {
-          spare.remove(content.item(pick.$2!));
-        }
-      }
+      final (:changes, :kinds) = _changes(
+        original,
+        items,
+        spare,
+        pool,
+        p.kinds,
+        p.differenceCount,
+        random,
+      );
       // Differences in place order (stable hints).
       final sorted = Map.fromEntries(
         original
@@ -277,6 +263,97 @@ class SpotDifferencePreset extends EnginePreset<SpotDifferenceTrial> {
     }
     return trials;
   }
+
+  /// [count] differences of [original]. Two of them never look like one
+  /// thing that moved (BK-148, C99): a new thing is never one of the first
+  /// picture or one of the other new things, and it shares neither shape
+  /// nor colour with what was in another changed place. Where the pictures
+  /// leave no choice that last rule holds only for things that went away,
+  /// then not at all. Places far from each other come first.
+  static ({Map<String, String?> changes, Map<String, DifferenceKind> kinds})
+  _changes(
+    List<ScenePlacement> original,
+    List<ContentItem> items,
+    List<ContentItem> spare,
+    List<ContentItem> pool,
+    List<DifferenceKind> allowed,
+    int count,
+    Random random,
+  ) {
+    final here = {for (final i in items) i.itemId};
+    final changes = <String, String?>{};
+    final kinds = <String, DifferenceKind>{};
+    final came = <ContentItem>[];
+    final done = <int>[];
+
+    double apart(int i) => done.isEmpty
+        ? 0
+        : [
+            for (final d in done)
+              sqrt(
+                pow((original[i].x - original[d].x) * sceneAspect, 2) +
+                    pow(original[i].y - original[d].y, 2),
+              ),
+          ].reduce(min);
+
+    for (final rule in [2, 1, 0]) {
+      final left = [
+        for (var i = 0; i < items.length; i++)
+          if (!done.contains(i)) i,
+      ]..shuffle(random);
+      while (changes.length < count && left.isNotEmpty) {
+        left.sort((a, b) => apart(b).compareTo(apart(a)));
+        final i = left.removeAt(0);
+        final item = items[i];
+        // What was in the other changed places and must not come back.
+        final gone = [
+          for (final d in done)
+            if (rule == 2 ||
+                (rule == 1 && changes[original[d].placementId] == null))
+              items[d],
+        ];
+        bool fits(ContentItem other) =>
+            !came.any((c) => c.itemId == other.itemId) &&
+            !gone.any((g) => _looksLike(g, other));
+        final fresh = rule == 0 || !came.any((c) => _looksLike(item, c));
+        final swaps = [
+          for (final s in spare)
+            if (fits(s) && (rule < 2 || fresh)) s,
+        ];
+        final other = recolorOf(item, pool);
+        final options = <(DifferenceKind, ContentItem?)>[
+          if (allowed.contains(DifferenceKind.missing) && fresh)
+            (DifferenceKind.missing, null),
+          if (allowed.contains(DifferenceKind.swap) && swaps.isNotEmpty)
+            (DifferenceKind.swap, swaps[random.nextInt(swaps.length)]),
+          if (allowed.contains(DifferenceKind.recolor) && other != null)
+            if ((rule == 0 || !here.contains(other.itemId)) &&
+                fits(other) &&
+                (rule < 2 || fresh))
+              (DifferenceKind.recolor, other),
+        ];
+        if (options.isEmpty) continue;
+        final (kind, result) = options[random.nextInt(options.length)];
+        final id = original[i].placementId;
+        changes[id] = result?.itemId;
+        kinds[id] = kind;
+        done.add(i);
+        if (result != null) {
+          came.add(result);
+          spare.remove(result);
+        }
+      }
+    }
+    return (changes: changes, kinds: kinds);
+  }
+
+  /// Same picture, same shape or same colour.
+  static bool _looksLike(ContentItem a, ContentItem b) =>
+      a.itemId == b.itemId ||
+      [
+        'shape',
+        'color',
+      ].any((t) => a.tags[t] != null && a.tags[t] == b.tags[t]);
 
   @override
   TrialResponse evaluate(SpotDifferenceTrial trial, String optionId) {

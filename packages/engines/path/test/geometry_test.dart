@@ -120,4 +120,26 @@ void main() {
       expect(walk.deadEndsEntered, 0);
     });
   });
+
+  test('a far cell of the same open corridor is reached in one go (C67)', () {
+    var corridors = 0;
+    for (var seed = 0; seed < 30; seed++) {
+      final maze = Maze.generate(5, 5, Random(seed));
+      final way = maze.solution(maze.start);
+      final (a, b) = (way[1], way[2]);
+      final straight = (b.col == maze.start.col) || (b.row == maze.start.row);
+      final walk = MazeWalk(maze);
+      expect(walk.moveTo(b), straight, reason: 'seed $seed');
+      expect(walk.position, straight ? b : maze.start);
+      expect(walk.wallContacts, 0);
+      if (straight) corridors++;
+      // The goal itself: the child still has to find the way.
+      final other = MazeWalk(maze);
+      if (a.col != maze.goal.col && a.row != maze.goal.row) {
+        other.moveTo(maze.goal);
+        expect(other.position, maze.start);
+      }
+    }
+    expect(corridors, greaterThan(0));
+  });
 }

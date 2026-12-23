@@ -184,10 +184,10 @@ class WhatIsMissingPreset extends EnginePreset<WhatIsMissingTrial> {
 ///
 /// Study: every item in reading order and the "I'm ready" button; no
 /// countdown is shown. Answer: the picture with the missing place covered
-/// and the option cards ([ChoiceBoard]). Hint level 2 goes back to the
-/// study step: the child sees the original again and says "I'm ready"
-/// again. The board's own ladder fades (2), removes (3) and models (4)
-/// the options.
+/// and the option cards ([ChoiceBoard]). Hint level 2 shows the study step
+/// (again) with a ring around the thing that goes away; the child says
+/// "I'm ready" (again). Level 3 goes on to the cards. The board's own
+/// ladder fades (2), removes (3) and models (4) the options.
 class WhatIsMissingPlayArea extends StatefulWidget {
   const WhatIsMissingPlayArea({super.key, required this.props});
 
@@ -229,8 +229,10 @@ class _WhatIsMissingPlayAreaState extends State<WhatIsMissingPlayArea> {
       // Hint level 2: show the original again.
       _studying = true;
       _armTimer();
-    } else if (props.phase == RunnerPhase.modelling && _studying) {
-      // The model is shown on the answer cards.
+    } else if (_studying &&
+        (props.phase == RunnerPhase.modelling ||
+            (old.props.hintLevel < 3 && props.hintLevel >= 3))) {
+      // Fewer cards (3) and the model (4) are shown on the answer cards.
       _timer?.cancel();
       _studying = false;
     } else if (old.props.phase == RunnerPhase.ready && _active) {
@@ -271,6 +273,7 @@ class _WhatIsMissingPlayAreaState extends State<WhatIsMissingPlayArea> {
             key: const Key('recallStudy'),
             props: props,
             faces: [for (final id in trial.shown) ItemFace(id)],
+            highlighted: props.hintLevel >= 2 ? trial.missingIndex : null,
             height: min(props.targetSize * 1.6, pictures.height),
             maxWidth: pictures.width,
           ),

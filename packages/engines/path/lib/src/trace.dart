@@ -233,6 +233,12 @@ class TraceLook {
   TraceGuidance guidance;
   bool arrows;
   bool modelling;
+
+  /// Hint level 2: a ring around the dot where the child goes on.
+  bool ring = false;
+
+  /// Hint level 3: the next part of the line is lit.
+  bool stretch = false;
   double strokeWidth;
 }
 
@@ -272,7 +278,27 @@ class TraceGame extends FlameGame {
   void redraw() => stepEngine();
 }
 
+/// Where the dragging finger is: the start and every movement since. The
+/// positions of Flame's update events are one movement ahead of the finger,
+/// except in the first one.
+class FingerTrail {
+  Vector2 _at = Vector2.zero();
+
+  /// The finger now, in the component.
+  Vector2 get at => _at.clone();
+
+  void start(DragStartEvent event) => _at = event.localPosition.clone();
+
+  Vector2 move(DragUpdateEvent event) {
+    final by = event.localDelta;
+    if (!by.x.isNaN && !by.y.isNaN) _at = _at + by;
+    return at;
+  }
+}
+
 class _TraceSurface extends PositionComponent with DragCallbacks {
+  final FingerTrail _finger = FingerTrail();
+
   _TraceSurface(this.game);
 
   final TraceGame game;
@@ -295,13 +321,14 @@ class _TraceSurface extends PositionComponent with DragCallbacks {
   @override
   void onDragStart(DragStartEvent event) {
     super.onDragStart(event);
+    _finger.start(event);
     progress.down(_unit(event.localPosition));
     game.onProgress();
   }
 
   @override
   void onDragUpdate(DragUpdateEvent event) {
-    progress.move(_unit(event.localEndPosition));
+    progress.move(_unit(_finger.move(event)));
     game.onProgress();
   }
 
@@ -332,6 +359,20 @@ class _TraceSurface extends PositionComponent with DragCallbacks {
           canvas.drawCircle(points[i], w * 0.28, guide);
         }
       }
+    }
+
+    // Hint 3: the next part of the line, as wide as the finger may go.
+    if (look.stretch && !look.modelling && !progress.complete) {
+      final to = min<int>(
+        points.length,
+        progress.reached + max<int>(4, points.length ~/ 3),
+      );
+      _polyline(
+        canvas,
+        points.sublist(progress.reached, to),
+        w * 2.2,
+        Paint()..color = c.hint.withValues(alpha: 0.45),
+      );
     }
 
     // Arrows show the way (hint 2, or the activity's `showArrows`).
@@ -367,6 +408,16 @@ class _TraceSurface extends PositionComponent with DragCallbacks {
           ..style = PaintingStyle.stroke
           ..strokeWidth = max(2, w * 0.12),
       );
+      if (look.ring) {
+        canvas.drawCircle(
+          at,
+          w * 1.12,
+          Paint()
+            ..color = c.hint
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = max(3, w * 0.25),
+        );
+      }
     }
   }
 
@@ -480,6 +531,8 @@ class _TracePlayAreaState extends State<TracePlayArea> {
           ..colors = PathColors.of(context)
           ..arrows = widget.trial.showArrows || level >= 2
           ..modelling = props.phase == RunnerPhase.modelling
+          ..ring = level >= 2
+          ..stretch = level >= 3
           ..strokeWidth = max(props.targetSize * 0.22, side * 0.045);
         final game = _game ??= TraceGame(
           progress: _progress,

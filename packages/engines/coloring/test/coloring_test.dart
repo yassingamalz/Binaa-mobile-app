@@ -166,6 +166,37 @@ void main() {
       expect(chosen.last, _preset.answerOf(t));
     });
 
+    testWidgets('a full picture that differs shows one part to look at again '
+        '(C86)', (tester) async {
+      final t = first(_easy);
+      await pumpArea(tester, _preset, t, content: pictures);
+      Set<String> lit() => tester
+          .widget<DrawingView>(
+            find.descendant(
+              of: find.byKey(const Key('coloringPicture')),
+              matching: find.byType(DrawingView),
+            ),
+          )
+          .highlight;
+      final parts = t.drawing.active;
+      for (var i = 0; i < parts.length; i++) {
+        expect(lit(), isEmpty);
+        await _paint(
+          tester,
+          parts[(i + 1) % parts.length].color.name,
+          parts[i].partId,
+        );
+      }
+      expect(lit(), {parts.first.partId});
+      // The pulse ends by itself.
+      await tester.pumpAndSettle();
+      for (final p in parts) {
+        expect(lit(), {p.partId});
+        await _paint(tester, p.color.name, p.partId);
+      }
+      expect(lit(), isEmpty);
+    });
+
     testWidgets('free: the tick ends it, once something is coloured', (
       tester,
     ) async {

@@ -1821,17 +1821,20 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-110, BK-066, D66, D84
 
 ### BK-148 – Gestures, help and visible answers (group D)
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: type:bug, area:child, lang:ar, lang:en
 - Story: As a child, I want the game to answer what my finger does, so that I understand it.
 - Source: `docs/24-critica-indipendente.md`; approved by the user 2026-12-23
 - Acceptance criteria:
-  - [ ] C67: the maze takes dragging and tapping
-  - [ ] C76: the right piece moves into its place
-  - [ ] C78: every help step shows more than the one before
-  - [ ] C86: colouring shows which part to look at again
-  - [ ] C99: differences do not look like one moved thing
+  - [x] C67: the maze takes dragging and tapping
+  - [x] C76: the right piece moves into its place
+  - [x] C78: every help step shows more than the one before
+  - [x] C86: colouring shows which part to look at again
+  - [x] C99: differences do not look like one moved thing
+- Notes:
+  - A tap on a farther cell of the same open corridor also moves the character; a tap on the goal from elsewhere does not (the child finds the way).
+  - A test opens every activity of the child app and checks that help steps 2, 3 and 4 each change the picture (step 1 is the voice). It also found and led to a fix in "build the picture". The gap engines (D29) are not checked: they are not in the app.
 - Depends on: –
 
 ### BK-149 – Readable on a small phone (group E)

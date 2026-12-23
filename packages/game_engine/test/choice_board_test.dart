@@ -180,4 +180,53 @@ void main() {
     expect(find.byKey(const Key('choiceCovered')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('the right piece moves into its place and stays (C76)', (
+    tester,
+  ) async {
+    for (final covered in [false, true]) {
+      final t = ChoiceBoardTrial(
+        itemId: 'shape_heart_green',
+        stimulus: [
+          if (covered)
+            const CoveredFace()
+          else
+            const HoleFace('shape_heart_green', 1),
+        ],
+        options: [
+          ChoiceCard(
+            'right',
+            covered
+                ? const ItemFace('shape_heart_green')
+                : const PartFace('shape_heart_green', 1),
+          ),
+          const ChoiceCard('wrong', ItemFace('shape_star_blue')),
+        ],
+        answerOptionId: 'right',
+        defaultErrorType: 'shape_lure',
+      );
+      final gap = find.byKey(Key(covered ? 'choiceCovered' : 'choiceHole'));
+      final piece = find.byKey(const Key('gapPiece'));
+      await pump(tester, t);
+      expect(gap, findsOneWidget);
+      expect(piece, findsNothing);
+      await pump(tester, t, phase: RunnerPhase.feedbackCorrect);
+      expect(piece, findsOneWidget);
+      final start = tester.getCenter(piece);
+      await tester.pump(const Duration(milliseconds: 400));
+      final target = tester.getCenter(gap);
+      expect(
+        (tester.getCenter(piece) - target).distance,
+        lessThan((start - target).distance),
+      );
+      await tester.pumpAndSettle();
+      // The finished picture: no gap, no piece on its way.
+      expect(gap, findsNothing);
+      expect(piece, findsNothing);
+      // A new question has its gap again.
+      await pump(tester, t);
+      expect(gap, findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
 }

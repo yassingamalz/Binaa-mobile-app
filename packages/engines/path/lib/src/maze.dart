@@ -10,14 +10,14 @@ import 'package:flame/game.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'geometry.dart';
-import 'trace.dart' show PathColors;
+import 'trace.dart' show FingerTrail, PathColors;
 
 /// How the child moves the character (catalog §4.2 #22 `input`).
 enum MazeInput {
-  /// Drag the character from cell to cell.
+  /// The finger on the maze: dragging and tapping both work (BK-148).
   drag('drag'),
 
-  /// Tap the next cell.
+  /// The same as [drag]; kept for the activities that say so.
   tap('tap'),
 
   /// Arrow buttons only.
@@ -204,7 +204,7 @@ class MazeGame extends FlameGame {
   final MazeLook look;
   final MazeInput input;
 
-  /// The finger tapped or dragged into [cell].
+  /// The finger tapped [cell] or was dragged into it.
   final ValueChanged<Cell> onCell;
 
   @override
@@ -251,18 +251,51 @@ class _MazeSurface extends PositionComponent with TapCallbacks, DragCallbacks {
   @override
   bool containsLocalPoint(Vector2 point) => true;
 
+  /// The cell the dragging finger was in last: a wall is touched once, not
+  /// at every small movement along it.
+  Cell? _last;
+
+  final FingerTrail _finger = FingerTrail();
+
   @override
   void onTapUp(TapUpEvent event) {
-    if (game.input != MazeInput.tap) return;
+    if (game.input == MazeInput.pad) return;
     final c = _cellAt(event.localPosition);
     if (c != null) game.onCell(c);
   }
 
   @override
+  void onDragStart(DragStartEvent event) {
+    super.onDragStart(event);
+    _last = null;
+    _finger.start(event);
+    _dragTo(event.localPosition);
+  }
+
+  /// A quick finger skips cells: the way between two touches is walked in
+  /// steps smaller than a cell.
+  @override
   void onDragUpdate(DragUpdateEvent event) {
-    if (game.input != MazeInput.drag) return;
-    final c = _cellAt(event.localEndPosition);
-    if (c != null && c != game.walk.position) game.onCell(c);
+    final from = _finger.at;
+    final way = _finger.move(event) - from;
+    final steps = max(1, (way.length / (min(_cw, _ch) * 0.25)).ceil());
+    for (var i = 1; i <= steps; i++) {
+      _dragTo(from + way * (i / steps));
+    }
+  }
+
+  @override
+  void onDragEnd(DragEndEvent event) {
+    super.onDragEnd(event);
+    _last = null;
+  }
+
+  void _dragTo(Vector2 at) {
+    if (game.input == MazeInput.pad) return;
+    final c = _cellAt(at);
+    if (c == null || c == _last) return;
+    _last = c;
+    if (c != game.walk.position) game.onCell(c);
   }
 
   @override
