@@ -18,6 +18,7 @@ library;
 import 'dart:convert';
 
 import 'package:binaa_game_engine/binaa_game_engine.dart';
+import 'package:flutter/foundation.dart' show mapEquals;
 
 import '../backend/backend.dart';
 import '../widgets/preview_player.dart' show PreviewReader, previewRegistry;
@@ -146,13 +147,7 @@ Future<BuilderCatalog> loadBuilderCatalog({
 class BuilderDraft {
   BuilderDraft.fromTemplate(this.template)
     : contentSetId = template.contentSetId,
-      itemTags = {
-        for (final e
-            in ((template.config['contentRef'] as Map?)?['itemTags'] as Map? ??
-                    const {})
-                .entries)
-          '${e.key}': '${e.value}',
-      },
+      itemTags = _tagsOf(template.config),
       primarySkill =
           '${(template.config['targetSkills'] as Map?)?['primary'] ?? ''}',
       difficulty = template.config['difficulty'] as String? ?? 'D1',
@@ -171,6 +166,13 @@ class BuilderDraft {
                   : t.value,
           },
       };
+
+  static Map<String, String> _tagsOf(Map<String, Object?> config) => {
+    for (final e
+        in ((config['contentRef'] as Map?)?['itemTags'] as Map? ?? const {})
+            .entries)
+      '${e.key}': '${e.value}',
+  };
 
   final BuilderTemplate template;
   String contentSetId;
@@ -203,8 +205,13 @@ class BuilderDraft {
   /// The config in the schema of `content/shared/activities/` (no audio).
   Map<String, Object?> configJson({String? activityId}) {
     final c = template.config;
+    final ref = (c['contentRef'] as Map?) ?? const {};
+    // Other pictures than the template: its topic (BK-143) may be wrong.
+    final sameTopic =
+        contentSetId == ref['contentSetId'] && mapEquals(itemTags, _tagsOf(c));
     return {
-      ...c,
+      for (final MapEntry(:key, :value) in c.entries)
+        if (key != 'topic' || sameTopic) key: value,
       'activityId': activityId ?? builderPlaceholderId(domain),
       'version': 1,
       'locales': [for (final l in locales) l.wire],
@@ -217,7 +224,7 @@ class BuilderDraft {
       'questionCount': questionCount,
       'engineParams': engineParams,
       'contentRef': {
-        ...((c['contentRef'] as Map?) ?? const {}).cast<String, Object?>(),
+        ...ref.cast<String, Object?>(),
         'contentSetId': contentSetId,
         'itemTags': itemTags,
       },

@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-MAZE-0001",
-  "version": 3,
+  "version": 4,
   "engineId": "ENG.MAZE",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "COG",
+  "topic": "animals",
   "targetSkills": {
     "primary": "COG.PLN",
     "secondary": [

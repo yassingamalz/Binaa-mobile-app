@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-SORT_TRANSPORT-0201",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.CATEGORY_SORT",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "COG",
+  "topic": "transport",
   "targetSkills": {
     "primary": "COG.CLS",
     "secondary": [

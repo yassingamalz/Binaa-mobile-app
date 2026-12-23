@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-MATCH_RELATED-0001",
-  "version": 3,
+  "version": 4,
   "engineId": "ENG.MATCH_RELATED",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "COG",
+  "topic": "relations",
   "targetSkills": {
     "primary": "COG.REL",
     "secondary": []

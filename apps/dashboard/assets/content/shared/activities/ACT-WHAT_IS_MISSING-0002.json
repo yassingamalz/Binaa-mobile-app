@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-WHAT_IS_MISSING-0002",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.WHAT_IS_MISSING",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "VIS",
+  "topic": "transport",
   "targetSkills": {
     "primary": "VIS.MEM",
     "secondary": [

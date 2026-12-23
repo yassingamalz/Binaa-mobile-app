@@ -335,3 +335,42 @@ TextStyle? styleFittingWords(
     fontSize: math.max(size * room / widest, BinaaTypeScale.childMinimum),
   );
 }
+
+/// Name on a picture tile (skill worlds C02, topics of a world): two lines
+/// of room. Long names wrap; with large system text a name that needs more
+/// shrinks to fit (never cut), and a single long word never breaks.
+class TileLabel extends StatelessWidget {
+  const TileLabel(
+    this.text, {
+    super.key,
+    required this.fontSize,
+    required this.color,
+  });
+
+  final String text;
+  final double fontSize;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: MediaQuery.textScalerOf(context).scale(fontSize) * 1.15 * 2,
+    child: LayoutBuilder(
+      builder: (context, box) => FittedBox(
+        fit: BoxFit.scaleDown,
+        child: SizedBox(
+          width: text.contains(' ') ? box.maxWidth : null,
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontSize: fontSize,
+              fontWeight: BinaaFonts.extraBold,
+              color: color,
+              height: 1.15,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}

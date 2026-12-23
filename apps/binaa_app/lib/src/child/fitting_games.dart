@@ -57,6 +57,7 @@ class PlayRun {
     required this.completed,
     required this.trials,
     required this.independent,
+    this.endedAt,
   });
 
   final String activityId;
@@ -65,6 +66,9 @@ class PlayRun {
   /// Questions answered, and those right without help.
   final int trials;
   final int independent;
+
+  /// Device time of the end.
+  final DateTime? endedAt;
 
   int get independentPct =>
       trials == 0 ? 0 : (100 * independent / trials).round();
@@ -93,6 +97,7 @@ List<PlayRun> playRunsOf(Iterable<ResultEvent> events) {
           0,
           count(e, 'trialsDone'),
         ),
+        endedAt: e.deviceTime,
       ),
   ];
 }

@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-ODD_OBJECT-0101",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.ODD_ONE_OUT",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "VIS",
+  "topic": "animals",
   "targetSkills": {
     "primary": "VIS.DSC",
     "secondary": [

@@ -192,7 +192,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MEMORY_ANIMAL-0001`, version 2 |
+| ID and version | `ACT-MEMORY_ANIMAL-0001`, version 3 |
 | Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
 | Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
 | Other skills | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -235,7 +235,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MEMORY_ANIMAL-0002`, version 1 |
+| ID and version | `ACT-MEMORY_ANIMAL-0002`, version 2 |
 | Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
 | Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
 | Other skills | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -299,7 +299,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-BUILD_STEPS-0001`, version 1 |
+| ID and version | `ACT-BUILD_STEPS-0001`, version 2 |
 | Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
 | Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
 | Other skills | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
@@ -340,7 +340,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-BUILD_STEPS-0002`, version 1 |
+| ID and version | `ACT-BUILD_STEPS-0002`, version 2 |
 | Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
 | Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
 | Other skills | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
@@ -519,7 +519,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CAUSE_EFFECT-0001`, version 4 |
+| ID and version | `ACT-CAUSE_EFFECT-0001`, version 5 |
 | Game (engine) | What happens next? (gap engine #28) (`ENG.CAUSE_EFFECT`) |
 | Shown to children? | no: gap engine draft, kept out of the child app until the clinical owner approves it (D29) |
 | Primary skill | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) |
@@ -883,7 +883,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0001`, version 3 |
+| ID and version | `ACT-MATCH_RELATED-0001`, version 4 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | none |
@@ -925,7 +925,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MISSING_PART-0001`, version 4 |
+| ID and version | `ACT-MISSING_PART-0001`, version 5 |
 | Game (engine) | Complete the missing picture (`ENG.MISSING_PART`) |
 | Primary skill | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
@@ -966,7 +966,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MISSING_PART-0002`, version 1 |
+| ID and version | `ACT-MISSING_PART-0002`, version 2 |
 | Game (engine) | Complete the missing picture (`ENG.MISSING_PART`) |
 | Primary skill | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
@@ -1007,7 +1007,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-OBJECT_FUNCTION-0001`, version 4 |
+| ID and version | `ACT-OBJECT_FUNCTION-0001`, version 5 |
 | Game (engine) | Identify objects by their functions (`ENG.OBJECT_FUNCTION`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -1259,7 +1259,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COLOR_FIND-0001`, version 4 |
+| ID and version | `ACT-COLOR_FIND-0001`, version 5 |
 | Game (engine) | Identify colors and shapes (`ENG.COLORS_SHAPES`) |
 | Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
 | Other skills | none |
@@ -1305,7 +1305,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COLOR_FIND-0002`, version 1 |
+| ID and version | `ACT-COLOR_FIND-0002`, version 2 |
 | Game (engine) | Identify colors and shapes (`ENG.COLORS_SHAPES`) |
 | Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
 | Other skills | none |
@@ -1905,7 +1905,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_ELECTRIC-0201`, version 1 |
+| ID and version | `ACT-SORT_ELECTRIC-0201`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -1950,7 +1950,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_ROOMS-0201`, version 1 |
+| ID and version | `ACT-SORT_ROOMS-0201`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -2037,7 +2037,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-WHAT_IS_MISSING-0201`, version 1 |
+| ID and version | `ACT-WHAT_IS_MISSING-0201`, version 2 |
 | Game (engine) | Identify missing objects (`ENG.WHAT_IS_MISSING`) |
 | Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
 | Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
@@ -2158,7 +2158,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0205`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0205`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`) |
@@ -2200,7 +2200,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0206`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0206`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2242,7 +2242,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_USES-0201`, version 1 |
+| ID and version | `ACT-SORT_USES-0201`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`)<br>Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2324,7 +2324,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CATEGORY_SORT-0101`, version 1 |
+| ID and version | `ACT-CATEGORY_SORT-0101`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -2369,7 +2369,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CATEGORY_SORT-0103`, version 1 |
+| ID and version | `ACT-CATEGORY_SORT-0103`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
@@ -2414,7 +2414,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0101`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0101`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2456,7 +2456,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0102`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0102`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2498,7 +2498,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0105`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0105`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2619,7 +2619,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CATEGORY_SORT-0104`, version 1 |
+| ID and version | `ACT-CATEGORY_SORT-0104`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
@@ -2665,7 +2665,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CATEGORY_SORT-0105`, version 1 |
+| ID and version | `ACT-CATEGORY_SORT-0105`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -2710,7 +2710,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0106`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0106`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2752,7 +2752,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MISSING_PART-0101`, version 1 |
+| ID and version | `ACT-MISSING_PART-0101`, version 2 |
 | Game (engine) | Complete the missing picture (`ENG.MISSING_PART`) |
 | Primary skill | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
@@ -2793,7 +2793,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ODD_OBJECT-0101`, version 1 |
+| ID and version | `ACT-ODD_OBJECT-0101`, version 2 |
 | Game (engine) | Find the odd one out (`ENG.ODD_ONE_OUT`) |
 | Primary skill | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
 | Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -2862,7 +2862,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CATEGORY_SORT-0102`, version 1 |
+| ID and version | `ACT-CATEGORY_SORT-0102`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
@@ -2908,7 +2908,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0103`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0103`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -2950,7 +2950,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0104`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0104`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -3061,7 +3061,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-BUILD_STEPS-0101`, version 1 |
+| ID and version | `ACT-BUILD_STEPS-0101`, version 2 |
 | Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
 | Primary skill | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`)<br>Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -3102,7 +3102,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-BUILD_STEPS-0102`, version 1 |
+| ID and version | `ACT-BUILD_STEPS-0102`, version 2 |
 | Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
 | Primary skill | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`)<br>Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -3453,7 +3453,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-DRAG_PUZZLE-0001`, version 3 |
+| ID and version | `ACT-DRAG_PUZZLE-0001`, version 4 |
 | Game (engine) | Drag and drop puzzles (`ENG.DRAG_PUZZLE`) |
 | Primary skill | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) |
 | Other skills | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
@@ -3497,7 +3497,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-DRAG_PUZZLE-0002`, version 1 |
+| ID and version | `ACT-DRAG_PUZZLE-0002`, version 2 |
 | Game (engine) | Drag and drop puzzles (`ENG.DRAG_PUZZLE`) |
 | Primary skill | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) |
 | Other skills | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
@@ -3623,7 +3623,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_OBJECT-0001`, version 2 |
+| ID and version | `ACT-MATCH_OBJECT-0001`, version 3 |
 | Game (engine) | Match identical objects (`ENG.MATCH_IDENTICAL`) |
 | Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -3664,7 +3664,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_OBJECT-0002`, version 1 |
+| ID and version | `ACT-MATCH_OBJECT-0002`, version 2 |
 | Game (engine) | Match identical objects (`ENG.MATCH_IDENTICAL`) |
 | Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -3705,7 +3705,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MAZE-0001`, version 3 |
+| ID and version | `ACT-MAZE-0001`, version 4 |
 | Game (engine) | Visual maze activities (`ENG.MAZE`) |
 | Primary skill | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
 | Other skills | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
@@ -3750,7 +3750,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MAZE-0002`, version 1 |
+| ID and version | `ACT-MAZE-0002`, version 2 |
 | Game (engine) | Visual maze activities (`ENG.MAZE`) |
 | Primary skill | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
 | Other skills | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
@@ -3795,7 +3795,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MEMORY_FRUIT-0001`, version 2 |
+| ID and version | `ACT-MEMORY_FRUIT-0001`, version 3 |
 | Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
 | Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
 | Other skills | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -3838,7 +3838,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ODD_OBJECT-0001`, version 3 |
+| ID and version | `ACT-ODD_OBJECT-0001`, version 4 |
 | Game (engine) | Find the odd one out (`ENG.ODD_ONE_OUT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -3880,7 +3880,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ODD_OBJECT-0002`, version 2 |
+| ID and version | `ACT-ODD_OBJECT-0002`, version 3 |
 | Game (engine) | Find the odd one out (`ENG.ODD_ONE_OUT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -3922,7 +3922,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-REPEAT_SEQUENCE-0001`, version 3 |
+| ID and version | `ACT-REPEAT_SEQUENCE-0001`, version 4 |
 | Game (engine) | Remember and repeat sequences (`ENG.REPEAT_SEQUENCE`) |
 | Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
 | Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
@@ -3967,7 +3967,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-REPEAT_SEQUENCE-0002`, version 1 |
+| ID and version | `ACT-REPEAT_SEQUENCE-0002`, version 2 |
 | Game (engine) | Remember and repeat sequences (`ENG.REPEAT_SEQUENCE`) |
 | Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
 | Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
@@ -4098,7 +4098,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_CLOTHES_HOME-0001`, version 2 |
+| ID and version | `ACT-SORT_CLOTHES_HOME-0001`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -4143,7 +4143,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_FRUIT_ANIMAL-0001`, version 2 |
+| ID and version | `ACT-SORT_FRUIT_ANIMAL-0001`, version 3 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -4188,7 +4188,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_FRUIT_ANIMAL-0002`, version 1 |
+| ID and version | `ACT-SORT_FRUIT_ANIMAL-0002`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -4276,7 +4276,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-WHAT_IS_MISSING-0001`, version 3 |
+| ID and version | `ACT-WHAT_IS_MISSING-0001`, version 4 |
 | Game (engine) | Identify missing objects (`ENG.WHAT_IS_MISSING`) |
 | Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
 | Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
@@ -4320,7 +4320,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-WHAT_IS_MISSING-0002`, version 1 |
+| ID and version | `ACT-WHAT_IS_MISSING-0002`, version 2 |
 | Game (engine) | Identify missing objects (`ENG.WHAT_IS_MISSING`) |
 | Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
 | Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
@@ -4379,7 +4379,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COLORING-0001`, version 1 |
+| ID and version | `ACT-COLORING-0001`, version 2 |
 | Game (engine) | Colour the picture (`ENG.COLORING`) |
 | Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
@@ -4421,7 +4421,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COLORING-0002`, version 1 |
+| ID and version | `ACT-COLORING-0002`, version 2 |
 | Game (engine) | Colour the picture (`ENG.COLORING`) |
 | Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
@@ -4574,7 +4574,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0202`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0202`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -4616,7 +4616,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0203`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0203`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -4658,7 +4658,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0204`, version 1 |
+| ID and version | `ACT-MATCH_RELATED-0204`, version 2 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -4700,7 +4700,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MEMORY_THINGS-0201`, version 1 |
+| ID and version | `ACT-MEMORY_THINGS-0201`, version 2 |
 | Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
 | Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
 | Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -4774,7 +4774,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_SHAPE-0001`, version 1 |
+| ID and version | `ACT-MATCH_SHAPE-0001`, version 2 |
 | Game (engine) | Match identical objects (`ENG.MATCH_IDENTICAL`) |
 | Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -4815,7 +4815,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MEMORY_SHAPE-0001`, version 2 |
+| ID and version | `ACT-MEMORY_SHAPE-0001`, version 3 |
 | Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
 | Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
 | Other skills | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -4858,7 +4858,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ODD_COLOR-0001`, version 1 |
+| ID and version | `ACT-ODD_COLOR-0001`, version 2 |
 | Game (engine) | Find the odd one out (`ENG.ODD_ONE_OUT`) |
 | Primary skill | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
 | Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -4899,7 +4899,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ODD_SHAPE-0001`, version 1 |
+| ID and version | `ACT-ODD_SHAPE-0001`, version 2 |
 | Game (engine) | Find the odd one out (`ENG.ODD_ONE_OUT`) |
 | Primary skill | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
 | Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -4986,7 +4986,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SEQUENCE_COMPLETE-0001`, version 3 |
+| ID and version | `ACT-SEQUENCE_COMPLETE-0001`, version 4 |
 | Game (engine) | Complete the sequence (`ENG.SEQUENCE_COMPLETE`) |
 | Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -5032,7 +5032,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SEQUENCE_COMPLETE-0002`, version 1 |
+| ID and version | `ACT-SEQUENCE_COMPLETE-0002`, version 2 |
 | Game (engine) | Complete the sequence (`ENG.SEQUENCE_COMPLETE`) |
 | Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -5078,7 +5078,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_COLOR-0001`, version 1 |
+| ID and version | `ACT-SORT_COLOR-0001`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -5122,7 +5122,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_COLOR-0002`, version 1 |
+| ID and version | `ACT-SORT_COLOR-0002`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -5167,7 +5167,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SPOT_DIFFERENCE-0001`, version 3 |
+| ID and version | `ACT-SPOT_DIFFERENCE-0001`, version 4 |
 | Game (engine) | Spot the differences (`ENG.SPOT_DIFFERENCE`) |
 | Primary skill | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
 | Other skills | Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -5209,7 +5209,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SPOT_DIFFERENCE-0002`, version 1 |
+| ID and version | `ACT-SPOT_DIFFERENCE-0002`, version 2 |
 | Game (engine) | Spot the differences (`ENG.SPOT_DIFFERENCE`) |
 | Primary skill | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
 | Other skills | Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -5498,7 +5498,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-BUILD_STEPS-0201`, version 1 |
+| ID and version | `ACT-BUILD_STEPS-0201`, version 2 |
 | Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
 | Primary skill | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
 | Other skills | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
@@ -5539,7 +5539,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MISSING_PART-0201`, version 1 |
+| ID and version | `ACT-MISSING_PART-0201`, version 2 |
 | Game (engine) | Complete the missing picture (`ENG.MISSING_PART`) |
 | Primary skill | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
@@ -5580,7 +5580,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_PARTS-0201`, version 1 |
+| ID and version | `ACT-SORT_PARTS-0201`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`)<br>Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -5626,7 +5626,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_TRANSPORT-0201`, version 1 |
+| ID and version | `ACT-SORT_TRANSPORT-0201`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -5671,7 +5671,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_TRANSPORT-0202`, version 1 |
+| ID and version | `ACT-SORT_TRANSPORT-0202`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |

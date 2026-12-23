@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-MISSING_PART-0201",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.MISSING_PART",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "VIS",
+  "topic": "transport",
   "targetSkills": {
     "primary": "VIS.CLO",
     "secondary": [

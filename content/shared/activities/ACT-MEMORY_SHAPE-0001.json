@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-MEMORY_SHAPE-0001",
-  "version": 2,
+  "version": 3,
   "engineId": "ENG.MEMORY_CARDS",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "COG",
+  "topic": "colours_shapes",
   "targetSkills": {
     "primary": "COG.MEM",
     "secondary": [

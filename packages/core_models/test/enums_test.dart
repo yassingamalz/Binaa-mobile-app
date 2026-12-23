@@ -52,6 +52,23 @@ void main() {
     ], AppRole.fromWire);
   });
 
+  test('activity topic (BK-143)', () {
+    expectWire(ActivityTopic.values, [
+      'animals',
+      'animal_life',
+      'birds',
+      'transport',
+      'home',
+      'food',
+      'colours_shapes',
+      'relations',
+      'around_us',
+    ], ActivityTopic.fromWire);
+    expect(ActivityTopic.tryFromWire('birds'), ActivityTopic.birds);
+    expect(ActivityTopic.tryFromWire('from_later'), isNull);
+    expect(ActivityTopic.tryFromWire(null), isNull);
+  });
+
   test('review_status', () {
     expectWire(ReviewStatus.values, [
       'draft',
