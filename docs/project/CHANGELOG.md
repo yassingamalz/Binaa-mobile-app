@@ -1,5 +1,10 @@
 # Changelog
 
+## BK-143: topics in large worlds (2026-12-23)
+- A world with more than 12 games opens on picture tiles of its topics, then the games of one topic. Thinking has 8 topics, Shapes and colours 4; smaller worlds and a specialist's plan are unchanged.
+- "Next game" stays inside the topic first. The topic is a new optional field `topic` in the activity content.
+- Not verified: opening time on a real cheap phone.
+
 ## BK-144: administrators answer families (2026-12-23)
 - D83: an administrator of the center writes in the conversation of any family. Opening it still needs a purpose and is recorded; the family sees "Administration of the center".
 - A family without an assigned specialist can now write. Administrators see how many families wait for an answer.

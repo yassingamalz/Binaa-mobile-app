@@ -1743,7 +1743,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-059, D6
 
 ### BK-143 – Large worlds: games grouped by topic
-- Phase: P5 · Batch: TBD · Status: In progress
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: type:feature, area:child, lang:ar, lang:en
 - Story: As a child, I want to find a game quickly in a world with many games, so that I am not lost in a long row.
