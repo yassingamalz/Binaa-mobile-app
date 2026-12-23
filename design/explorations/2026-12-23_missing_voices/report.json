@@ -1,0 +1,2070 @@
+{
+ "en/audio/instr/instr_bubbles_animals.mp3": {
+  "text": "Pop the bubbles with animals!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_animals.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.73,
+    "words": [
+     "Pop the Bubbles with Animals",
+     "Pop the bubbles with animals."
+    ],
+    "latin": "Pop the bubbles with animals.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_bubbles_animals.take1.mp3"
+ },
+ "en/audio/instr/instr_bubbles_colour.mp3": {
+  "text": "Pop the bubbles of this colour!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_colour.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.78,
+    "words": [
+     "Pop the bubbles of this color.",
+     "Pop the bubbles of this color."
+    ],
+    "latin": "Pop the bubbles of this color.",
+    "match": 0.98,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_bubbles_colour.take1.mp3"
+ },
+ "ar/audio/instr/instr_bubbles_animals_girl.mp3": {
+  "text": "فرقعي الفقاقيع اللي فيها حيوانات!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_animals_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.21,
+    "words": [
+     "وراي الفقاقيع اللي فيها حيوانات.",
+     "فرقعي الفقاقيع اللي فيها حيوانات."
+    ],
+    "latin": "farqaʿi l-faqāqīʿ illi fīha ḥayawānāt",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_bubbles_animals_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_bubbles_colour_girl.mp3": {
+  "text": "فرقعي الفقاقيع اللي باللون ده!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_colour_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.09,
+    "words": [
+     "فرقعي الفقاقيع اللي باللون ده.",
+     "فرقعي الفقاقيع اللي باللون ده."
+    ],
+    "latin": "farʾaʿi l-faʾāʾīʿ illi bil-lōn da",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_bubbles_colour_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_bubbles_colour.mp3": {
+  "text": "فرقع الفقاقيع اللي باللون ده!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_colour.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.06,
+    "words": [
+     "فرقع الفقاقيع اللي باللون ده.",
+     "فرقع الفقاقيع اللي باللون ده."
+    ],
+    "latin": "farʾaʿ il-faʾāʾīʿ illi bil-lōn da",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_bubbles_colour.take1.mp3"
+ },
+ "ar/audio/instr/instr_bubbles_animals.mp3": {
+  "text": "فرقع الفقاقيع اللي فيها حيوانات!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_animals.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.3,
+    "words": [
+     "في الفقاقيع اللي فيها حيوانات.",
+     "فرقع الفشار اللي فيها حيوانات"
+    ],
+    "latin": "farʾaʿ il-faʾāʾīʿ illi fīha ḥayawānāt",
+    "match": 0.93,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_bubbles_animals.take1.mp3"
+ },
+ "ar/audio/instr/instr_bubbles_birds.mp3": {
+  "text": "فرقع الفقاقيع اللي فيها طيور!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_birds.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.06,
+    "words": [
+     "فرقع الفقاقيع اللي فيها طيور.",
+     "فرقع الفقاقيع اللي فيها طيور."
+    ],
+    "latin": "farqaʿ al-faqāqīʿ illī fīhā ṭuyūr",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_bubbles_birds.take1.mp3"
+ },
+ "ar/audio/instr/instr_bubbles_birds_girl.mp3": {
+  "text": "فرقعي الفقاقيع اللي فيها طيور!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_birds_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.21,
+    "words": [
+     "فرقعي الفقاقيع اللي فيها طيور.",
+     "فرقعي الفقاقيع اللي فيها طيور."
+    ],
+    "latin": "farʾaʿi l-faʾāʾīʿ illi fīha ṭuyūr",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_bubbles_birds_girl.take1.mp3"
+ },
+ "en/audio/instr/instr_bubbles_this_fruit.mp3": {
+  "text": "Pop the bubbles with this fruit!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_this_fruit.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.9,
+    "words": [
+     "Pop the bubbles with this fruit.",
+     "Pop the bubbles with this fruit."
+    ],
+    "latin": "pop the bubbles with this fruit",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_bubbles_this_fruit.take1.mp3"
+ },
+ "ar/audio/instr/instr_bubbles_this_fruit_girl.mp3": {
+  "text": "فرقعي الفقاقيع اللي فيها الفاكهة دي!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_this_fruit_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.21,
+    "words": [
+     "فرقع الفقاقيع اللي فيها الفاكهة دي.",
+     "فرقعي الفقاقيع اللي فيها الفاكهة دي."
+    ],
+    "latin": "farʾaʿi l-faʾāʾīʿ illi fīha l-fakha di",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_bubbles_this_fruit_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_bubbles_this_fruit.mp3": {
+  "text": "فرقع الفقاقيع اللي فيها الفاكهة دي!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_this_fruit.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.94,
+    "words": [
+     "ورّيني الفاكهية اللي فيها الفاكهة دي.",
+     "فرقع الفقاقيع اللي فيها الفاكهة دي."
+    ],
+    "latin": "farʾaʿ il-faʾaʾīʿ illi fīha l-fakha di",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_bubbles_this_fruit.take1.mp3"
+ },
+ "en/audio/instr/instr_bubbles_birds.mp3": {
+  "text": "Pop the bubbles with birds!",
+  "attempts": [
+   {
+    "take": "instr_bubbles_birds.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.46,
+    "words": [
+     "Pop the Bubbles with Birds",
+     "Pop the bubbles with birds."
+    ],
+    "latin": "farqiʿi l-fuqqāʿāt maʿa ṭ-ṭuyūr",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_bubbles_birds.take1.mp3"
+ },
+ "ar/audio/instr/instr_build_steps.mp3": {
+  "text": "ابني زي الصورة، وابدأ من تحت.",
+  "attempts": [
+   {
+    "take": "instr_build_steps.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.98,
+    "words": [
+     "ابني زي الصورة وابدا من تحت.",
+     "ابني زي الصورة وابدأ من تحت."
+    ],
+    "latin": "ibni zayy iṣ-ṣūra wibdaʾ min taḥt",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_steps.take1.mp3"
+ },
+ "en/audio/instr/instr_build_steps.mp3": {
+  "text": "Build it like the picture. Start at the bottom.",
+  "attempts": [
+   {
+    "take": "instr_build_steps.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.23,
+    "words": [
+     "Build it like the picture. Start at the bottom.",
+     "Build it like the picture. Start at the bottom."
+    ],
+    "latin": "Build it like the picture. Start at the bottom.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_steps.take1.mp3"
+ },
+ "en/audio/instr/instr_build_dress.mp3": {
+  "text": "Choose the clothes for the weather.",
+  "attempts": [
+   {
+    "take": "instr_build_dress.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.46,
+    "words": [
+     "Choose the clothes for the weather.",
+     "Choose the clothes for the weather."
+    ],
+    "latin": "ikhtari l-malābisa l-munāsibata li-ṭ-ṭaqs",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_dress.take1.mp3"
+ },
+ "ar/audio/instr/instr_build_dress_order_girl.mp3": {
+  "text": "البسي بالترتيب. نلبس إيه الأول؟",
+  "attempts": [
+   {
+    "take": "instr_build_dress_order_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.38,
+    "words": [
+     "البسي بالترتيب، نلبس إيه الأول؟",
+     "البسي بالترتيب، نلبس ايه الاول؟"
+    ],
+    "latin": "ilbisi bit-tartīb. nilbis ēh il-awwal?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_dress_order_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_build_dress_girl.mp3": {
+  "text": "اختاري الهدوم المناسبة للجو.",
+  "attempts": [
+   {
+    "take": "instr_build_dress_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.11,
+    "words": [
+     "اختاري الهدوم المناسبة للجو.",
+     "اختاري الهدوم المناسبة للجو."
+    ],
+    "latin": "ikhtāri l-hudūm il-munāsba lil-gaww",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_dress_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_build_dress_order.mp3": {
+  "text": "البس بالترتيب. نلبس إيه الأول؟",
+  "attempts": [
+   {
+    "take": "instr_build_dress_order.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.93,
+    "words": [
+     "البس بالترتيب. نلبس الاول.",
+     "البس بالترتيب نلبس الاول"
+    ],
+    "latin": "ilbis bi-t-tartīb, nilbis ē l-ʾawwil",
+    "match": 0.92,
+    "result": "DIFF"
+   },
+   {
+    "take": "instr_build_dress_order.take2.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.35,
+    "words": [
+     "نلبس بالترتيب نلبس إيه الأول؟",
+     "البس بالترتيب نلبس ايه الاول؟"
+    ],
+    "latin": "elbes bettartīb, nelbes ēh awwel?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_dress_order.take2.mp3"
+ },
+ "ar/audio/instr/instr_build_dress.mp3": {
+  "text": "اختار الهدوم المناسبة للجو.",
+  "attempts": [
+   {
+    "take": "instr_build_dress.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.11,
+    "words": [
+     "اختر الهدوم المناسبة للجو.",
+     "اختر الهدوم المناسبة للجو."
+    ],
+    "latin": "ikhtār il-hudūm il-munāsba lil-gaw",
+    "match": 0.98,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_build_dress.take1.mp3"
+ },
+ "ar/audio/instr/instr_build_bedtime_girl.mp3": {
+  "text": "اختاري هدوم النوم.",
+  "attempts": [
+   {
+    "take": "instr_build_bedtime_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.37,
+    "words": [
+     "اختاري هدوم النوم.",
+     "اختاري هدوم النوم."
+    ],
+    "latin": "ikhtārī hudūm en-nōm",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_bedtime_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_build_body.mp3": {
+  "text": "اختار أجزاء الجسم وركّبها.",
+  "attempts": [
+   {
+    "take": "instr_build_body.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.26,
+    "words": [
+     "اختر أجزاء الجسم وركبها.",
+     "اختاو أجزاء الجسم وركبها."
+    ],
+    "latin": "ikhtār ʾagzāʾ il-gism wi rakkibha",
+    "match": 0.98,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_build_body.take1.mp3"
+ },
+ "en/audio/instr/instr_build_bedtime.mp3": {
+  "text": "Choose the clothes for bed.",
+  "attempts": [
+   {
+    "take": "instr_build_bedtime.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.34,
+    "words": [
+     "Choose the clothes for bed.",
+     "Choose the clothes for bed."
+    ],
+    "latin": "There is no audio attached to your message, only the text \"00:00 Choose the clothes for bed.\" Please provide the audio file so I can transcribe exactly what is spoken.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_bedtime.take1.mp3"
+ },
+ "ar/audio/instr/instr_build_steps_girl.mp3": {
+  "text": "ابني زي الصورة، وابدئي من تحت.",
+  "attempts": [
+   {
+    "take": "instr_build_steps_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.47,
+    "words": [
+     "ابني زي الصورة وابداي من تحت.",
+     "ابني زي الصورة وابدئي من تحت."
+    ],
+    "latin": "ibni zayy iṣ-ṣūra w-ibdaʾi min taḥt",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_steps_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_build_body_girl.mp3": {
+  "text": "اختاري أجزاء الجسم وركّبيها.",
+  "attempts": [
+   {
+    "take": "instr_build_body_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.59,
+    "words": [
+     "اختاري أجزاء الجسم وركبيها.",
+     "اختاري أجزاء الجسم وركبيها."
+    ],
+    "latin": "ikhtārī ʾajzāʾ al-jism wa-rakkibīhā",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_body_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_build_vehicle.mp3": {
+  "text": "ركّب الأجزاء زي الصورة.",
+  "attempts": [
+   {
+    "take": "instr_build_vehicle.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.61,
+    "words": [
+     "ركب الأجزاء زي الصورة.",
+     "ركب الأجزاء زي الصورة."
+    ],
+    "latin": "rakkib il-agzāʾ zayy iṣ-ṣūra",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_vehicle.take1.mp3"
+ },
+ "en/audio/instr/instr_build_body.mp3": {
+  "text": "Choose the parts of the body and put them on.",
+  "attempts": [
+   {
+    "take": "instr_build_body.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.52,
+    "words": [
+     "Choose the parts of the body and put them on.",
+     "Choose the parts of the body and put them on."
+    ],
+    "latin": "Choose the parts of the body, and put them on.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_body.take1.mp3"
+ },
+ "ar/audio/instr/instr_build_vehicle_girl.mp3": {
+  "text": "ركّبي الأجزاء زي الصورة.",
+  "attempts": [
+   {
+    "take": "instr_build_vehicle_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.42,
+    "words": [
+     "ركبي الأجزاء زي الصورة.",
+     "ركبي الاجزاء زي الصورة."
+    ],
+    "latin": "rakkibi l-agzāʾ zayy iṣ-ṣūra",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_vehicle_girl.take1.mp3"
+ },
+ "en/audio/instr/instr_build_dress_order.mp3": {
+  "text": "Get dressed in order. What goes on first?",
+  "attempts": [
+   {
+    "take": "instr_build_dress_order.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.22,
+    "words": [
+     "Get dressed in order. What goes on first?",
+     "Get dressed in order. What goes on first?"
+    ],
+    "latin": "No audio was provided to transcribe, so I cannot hear the spoken words or produce an exact phonetic transliteration of what is heard. Please attach or provide the audio clip.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_dress_order.take1.mp3"
+ },
+ "ar/audio/instr/instr_coloring_free.mp3": {
+  "text": "لوّن زي ما تحب، وبعدين المس علامة الصح.",
+  "attempts": [
+   {
+    "take": "instr_coloring_free.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.67,
+    "words": [
+     "لون زي ما تحب وبعدين المس علامة الصح.",
+     "لون زي ما تحب وبعدين المس علامة الصح."
+    ],
+    "latin": "lawwin zayy ma tḥibb, wi baʿdēn ilmis ʿalāmit iṣ-ṣaḥḥ",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_coloring_free.take1.mp3"
+ },
+ "en/audio/instr/instr_build_vehicle.mp3": {
+  "text": "Put the parts on, like the picture.",
+  "attempts": [
+   {
+    "take": "instr_build_vehicle.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.8,
+    "words": [
+     "Put the parts on like the picture.",
+     "Put the parts on like the picture."
+    ],
+    "latin": "I can’t provide an exact phonetic transliteration because there is no audio attached or accessible in this message. Since the English line (“Put the parts on like the picture.”) doesn’t specify the exact spoken words, dialect, or endings (e.g., *ʿalayki* vs. *ʿalayk*), please attach or upload the audio clip and I’ll transcribe it accurately.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_vehicle.take1.mp3"
+ },
+ "ar/audio/instr/instr_coloring_model.mp3": {
+  "text": "لوّن الصورة الكبيرة زي الصغيرة.",
+  "attempts": [
+   {
+    "take": "instr_coloring_model.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.33,
+    "words": [
+     "لون الصورة الكبيرة زي الصغيرة.",
+     "لون الصورة الكبيرة زي الصغيرة."
+    ],
+    "latin": "lawwin iṣ-ṣūra l-kibīra zayy iṣ-ṣughayyara",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_coloring_model.take1.mp3"
+ },
+ "ar/audio/instr/instr_coloring_free_girl.mp3": {
+  "text": "لوّني زي ما تحبي، وبعدين المسي علامة الصح.",
+  "attempts": [
+   {
+    "take": "instr_coloring_free_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.96,
+    "words": [
+     "لوني زي ما تحبي وبعدين المسي علامة الصح.",
+     "لوني زي ما تحبي وبعدين المسي علامة الصح."
+    ],
+    "latin": "lawwinī zayy ma tiḥibbī, wabaʿdēn ilmisī ʿalāmit iṣ-ṣaḥḥ",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_coloring_free_girl.take1.mp3"
+ },
+ "ar/audio/instr/instr_routine_evening_girl.mp3": {
+  "text": "رتّبي خطوات بالليل، وابدئي بأول خطوة.",
+  "attempts": [
+   {
+    "take": "instr_routine_evening_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.98,
+    "words": [
+     "رتبى خطواتك بالليل وابدأى بأول خطوة.",
+     "رتب خطواتك بالليل وابدا باول خطوة."
+    ],
+    "latin": "rattibi khaṭawātik bil-lēl wibdaʾi bi-ʾawwal khaṭwa",
+    "match": 0.96,
+    "result": "DIFF"
+   },
+   {
+    "take": "instr_routine_evening_girl.take2.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.95,
+    "words": [
+     "رتبى خطواتك بالليل، وابدا بأول خطوة.",
+     "رتب خطواتك بالليل وابداي باول خطوة."
+    ],
+    "latin": "rattibi khaṭawātik billēl wibdaʾi biʾawwal khaṭwa",
+    "match": 0.94,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_routine_evening_girl.take1.mp3",
+  "note": "The voice says \"خطواتك\" (your steps) in both takes; same meaning, kept."
+ },
+ "en/audio/instr/instr_coloring_free.mp3": {
+  "text": "Colour it as you like, then touch the tick.",
+  "attempts": [
+   {
+    "take": "instr_coloring_free.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.5,
+    "words": [
+     "Color it as you like, then touch the tick.",
+     "Color it as you like, then touch the tick."
+    ],
+    "latin": "Color it as you like, then touch the tick.",
+    "match": 0.99,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_coloring_free.take1.mp3"
+ },
+ "en/audio/instr/instr_routine_evening.mp3": {
+  "text": "Put the evening steps in order, starting with the first.",
+  "attempts": [
+   {
+    "take": "instr_routine_evening.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.12,
+    "words": [
+     "Put the evening steps in order, starting with the first.",
+     "Put the evening steps in order, starting with the first."
+    ],
+    "latin": "Put the evening steps in order, starting with the first.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_routine_evening.take1.mp3"
+ },
+ "ar/audio/instr/instr_build_bedtime.mp3": {
+  "text": "اختار هدوم النوم.",
+  "attempts": [
+   {
+    "take": "instr_build_bedtime.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.54,
+    "words": [
+     "اختار هدوم النوم.",
+     "اختيار هدوم النوم"
+    ],
+    "latin": "ikhtār hudūm nōm",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_build_bedtime.take1.mp3"
+ },
+ "ar/audio/instr/instr_routine_evening.mp3": {
+  "text": "رتّب خطوات بالليل، وابدأ بأول خطوة.",
+  "attempts": [
+   {
+    "take": "instr_routine_evening.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.88,
+    "words": [
+     "رتب خطوات بالليل وابدا باول خطوة.",
+     "رتب خطوات بالليل وابدا باول خطوه."
+    ],
+    "latin": "rattib khaṭawāt billēl wibdaʾ biʾawwil khaṭwa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_routine_evening.take1.mp3"
+ },
+ "ar/audio/instr/instr_routine_hands.mp3": {
+  "text": "رتّب خطوات غسيل الإيدين، وابدأ بأول خطوة.",
+  "attempts": [
+   {
+    "take": "instr_routine_hands.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.29,
+    "words": [
+     "رتب خطوات غسيل اليدين وابدأ بأول خطوة.",
+     "رتب خطوات غسيل اليدين وابدأ بأول خطوة."
+    ],
+    "latin": "rattib khaṭawāt ghasīl il-ʾidēn, wibdaʾ bi-ʾawwil khaṭwa.",
+    "match": 0.99,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_routine_hands.take1.mp3"
+ },
+ "ar/audio/instr/instr_routine_hands_girl.mp3": {
+  "text": "رتّبي خطوات غسيل الإيدين، وابدئي بأول خطوة.",
+  "attempts": [
+   {
+    "take": "instr_routine_hands_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.24,
+    "words": [
+     "رتبي خطوات غسيل الايدين وابداي باول خطوة.",
+     "رتب خطوات غسيل اليدين وابدئي بأول خطوة."
+    ],
+    "latin": "rattibī khaṭawāt ghasīl il-īdēn wibdaʾī biʾawwil khaṭwa.",
+    "match": 0.97,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_routine_hands_girl.take1.mp3"
+ },
+ "en/audio/instr/instr_routine_hands.mp3": {
+  "text": "Put the steps of washing hands in order, starting with the first.",
+  "attempts": [
+   {
+    "take": "instr_routine_hands.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.58,
+    "words": [
+     "Put the steps of washing hands in order, starting with the first.",
+     "Put the steps of washing hands in order, starting with the first."
+    ],
+    "latin": "Put the steps of washing hands in order, starting with the first.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_routine_hands.take1.mp3"
+ },
+ "ar/audio/instr/instr_coloring_model_girl.mp3": {
+  "text": "لوّني الصورة الكبيرة زي الصغيرة.",
+  "attempts": [
+   {
+    "take": "instr_coloring_model_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 3.07,
+    "words": [
+     "لوني الصورة الكبيرة زي الصغيرة.",
+     "لوني الصورة الكبيرة زي الصغيرة."
+    ],
+    "latin": "lawwini ṣ-ṣūra l-kibīra zayy iṣ-ṣuġayyara",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_coloring_model_girl.take1.mp3"
+ },
+ "en/audio/instr/instr_coloring_model.mp3": {
+  "text": "Colour the big picture like the small one.",
+  "attempts": [
+   {
+    "take": "instr_coloring_model.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.18,
+    "words": [
+     "Color the big picture like the small one.",
+     "Color the big picture like the small one."
+    ],
+    "latin": "Color the big picture, like the small one.",
+    "match": 0.99,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "instr_coloring_model.take1.mp3"
+ },
+ "en/audio/words/body_head.mp3": {
+  "text": "head",
+  "attempts": [
+   {
+    "take": "body_head.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.41,
+    "words": [
+     "head",
+     "head"
+    ],
+    "latin": "No audio was provided in your message—only the text `00:00  Head` is visible—so I cannot hear the exact vowels or word ending to give a phonetic transliteration. Please attach or share the audio clip and I'll transcribe it.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_head.take1.mp3"
+ },
+ "en/audio/words/body_ears.mp3": {
+  "text": "ears",
+  "attempts": [
+   {
+    "take": "body_ears.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.89,
+    "words": [
+     "ears",
+     "ears"
+    ],
+    "latin": "No audio was provided with your message—only the text `00:00  ears`. Please share or attach the audio clip so I can transcribe exactly what is spoken as a phonetic Latin transliteration.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_ears.take1.mp3"
+ },
+ "ar/audio/words/body_ears.mp3": {
+  "text": "الودان",
+  "attempts": [
+   {
+    "take": "body_ears.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.89,
+    "words": [
+     "el Wadan",
+     "el Widen"
+    ],
+    "latin": "il-widān",
+    "match": 0.0,
+    "result": "FOREIGN"
+   }
+  ],
+  "accepted": "body_ears.take1.mp3"
+ },
+ "ar/audio/words/body_legs.mp3": {
+  "text": "الرجلين",
+  "attempts": [
+   {
+    "take": "body_legs.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.08,
+    "words": [
+     "irreglen",
+     "irriglin"
+    ],
+    "latin": "er-reglēn",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "body_legs.take1.mp3"
+ },
+ "en/audio/words/body_legs.mp3": {
+  "text": "legs",
+  "attempts": [
+   {
+    "take": "body_legs.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.58,
+    "words": [
+     "legs",
+     "legs"
+    ],
+    "latin": "legs",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_legs.take1.mp3"
+ },
+ "ar/audio/words/body_beak.mp3": {
+  "text": "المنقار",
+  "attempts": [
+   {
+    "take": "body_beak.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.89,
+    "words": [
+     "في منار",
+     "منقار"
+    ],
+    "latin": "il min ʾār",
+    "match": 0.83,
+    "result": "DIFF"
+   },
+   {
+    "take": "body_beak.take2.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.77,
+    "words": [
+     "المنقار",
+     "المنقار"
+    ],
+    "latin": "il-minqūr",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_beak.take2.mp3"
+ },
+ "en/audio/words/body_tail.mp3": {
+  "text": "tail",
+  "attempts": [
+   {
+    "take": "body_tail.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.55,
+    "words": [
+     "tale",
+     "tail"
+    ],
+    "latin": "teyl",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_tail.take1.mp3"
+ },
+ "en/audio/words/body_eyes.mp3": {
+  "text": "eyes",
+  "attempts": [
+   {
+    "take": "body_eyes.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.58,
+    "words": [
+     "eyes",
+     "eyes"
+    ],
+    "latin": "ʾaʿyun",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_eyes.take1.mp3"
+ },
+ "ar/audio/words/body_wing.mp3": {
+  "text": "الجناح",
+  "attempts": [
+   {
+    "take": "body_wing.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.27,
+    "words": [
+     "الجناح",
+     "الجناح"
+    ],
+    "latin": "al-gināḥ",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_wing.take1.mp3"
+ },
+ "ar/audio/words/body_tail.mp3": {
+  "text": "الديل",
+  "attempts": [
+   {
+    "take": "body_tail.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.5,
+    "words": [
+     "الديل",
+     "الديل"
+    ],
+    "latin": "iddīl",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_tail.take1.mp3"
+ },
+ "en/audio/words/body_wing.mp3": {
+  "text": "wing",
+  "attempts": [
+   {
+    "take": "body_wing.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.62,
+    "words": [
+     "wing",
+     "wing"
+    ],
+    "latin": "wing",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_wing.take1.mp3"
+ },
+ "ar/audio/words/body_eyes.mp3": {
+  "text": "العينين",
+  "attempts": [
+   {
+    "take": "body_eyes.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.86,
+    "words": [
+     "العينين",
+     "العينين"
+    ],
+    "latin": "al-ʿaynayn",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_eyes.take1.mp3"
+ },
+ "ar/audio/words/body_head.mp3": {
+  "text": "الراس",
+  "attempts": [
+   {
+    "take": "body_head.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.74,
+    "words": [
+     "الرأس",
+     "الرأس"
+    ],
+    "latin": "ar-raʾs",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_head.take1.mp3"
+ },
+ "ar/audio/words/body_feather.mp3": {
+  "text": "الريشة",
+  "attempts": [
+   {
+    "take": "body_feather.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.86,
+    "words": [
+     "एरीशा",
+     "الريشة"
+    ],
+    "latin": "er-rīša",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_feather.take1.mp3"
+ },
+ "en/audio/words/body_feather.mp3": {
+  "text": "feather",
+  "attempts": [
+   {
+    "take": "body_feather.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.84,
+    "words": [
+     "feather",
+     "feather"
+    ],
+    "latin": "feather",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_feather.take1.mp3"
+ },
+ "ar/audio/words/home_fridge.mp3": {
+  "text": "تلاجة",
+  "attempts": [
+   {
+    "take": "home_fridge.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.62,
+    "words": [
+     "चल लेगा।",
+     "talega"
+    ],
+    "latin": "tallāga",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "home_fridge.take1.mp3"
+ },
+ "en/audio/words/home_fridge.mp3": {
+  "text": "fridge",
+  "attempts": [
+   {
+    "take": "home_fridge.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.62,
+    "words": [
+     "fridge",
+     "fridge"
+    ],
+    "latin": "frij",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_fridge.take1.mp3"
+ },
+ "ar/audio/words/home_cooker.mp3": {
+  "text": "بوتاجاز",
+  "attempts": [
+   {
+    "take": "home_cooker.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.86,
+    "words": [
+     "boutegaz",
+     "بوتاجاز"
+    ],
+    "latin": "butagēz",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_cooker.take1.mp3"
+ },
+ "ar/audio/words/thing_pillow.mp3": {
+  "text": "مخدة",
+  "attempts": [
+   {
+    "take": "thing_pillow.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.6,
+    "words": [
+     "مخدة",
+     "مخدة"
+    ],
+    "latin": "makhadda",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "thing_pillow.take1.mp3"
+ },
+ "en/audio/words/thing_pillow.mp3": {
+  "text": "pillow",
+  "attempts": [
+   {
+    "take": "thing_pillow.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.43,
+    "words": [
+     "pillow",
+     "pillow"
+    ],
+    "latin": "Pillow",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "thing_pillow.take1.mp3"
+ },
+ "en/audio/words/home_cooker.mp3": {
+  "text": "cooker",
+  "attempts": [
+   {
+    "take": "home_cooker.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.55,
+    "words": [
+     "cooker",
+     "cooker"
+    ],
+    "latin": "I can't hear any audio in your message—only the text `\"00:00 cooker\"` is visible. Please attach or upload the audio clip, and I'll provide the exact phonetic Latin transliteration as heard.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_cooker.take1.mp3"
+ },
+ "ar/audio/words/home_soap.mp3": {
+  "text": "صابون",
+  "attempts": [
+   {
+    "take": "home_soap.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.7,
+    "words": [
+     "صەبۆن",
+     "jabón"
+    ],
+    "latin": "ṣabūn",
+    "match": 0.6,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "home_soap.take1.mp3"
+ },
+ "en/audio/words/home_wardrobe.mp3": {
+  "text": "wardrobe",
+  "attempts": [
+   {
+    "take": "home_wardrobe.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.65,
+    "words": [
+     "wardrobe",
+     "wardrobe"
+    ],
+    "latin": "khizānat malābis",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_wardrobe.take1.mp3"
+ },
+ "en/audio/words/home_towel.mp3": {
+  "text": "towel",
+  "attempts": [
+   {
+    "take": "home_towel.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.6,
+    "words": [
+     "towel",
+     "towel"
+    ],
+    "latin": "I cannot hear or access any audio clip in this message—only the text `\"00:00 towel\"` is present—so I cannot verify what is spoken or transcribe the exact phonetic vowels and word endings. Please upload or attach the audio clip, and I will provide the phonetic Latin transliteration.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_towel.take1.mp3"
+ },
+ "ar/audio/words/thing_tv.mp3": {
+  "text": "تليفزيون",
+  "attempts": [
+   {
+    "take": "thing_tv.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.08,
+    "words": [
+     "televisión",
+     "Televisión"
+    ],
+    "latin": "No audio was attached—only the text `00:00 Television`. Without the audio, I cannot hear the actual pronunciation, vowels, or word endings to produce an accurate phonetic transliteration. Please attach the audio file and I can transcribe it.",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "thing_tv.take1.mp3"
+ },
+ "en/audio/words/home_comb.mp3": {
+  "text": "comb",
+  "attempts": [
+   {
+    "take": "home_comb.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.48,
+    "words": [
+     "comb",
+     "comb"
+    ],
+    "latin": "qum",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_comb.take1.mp3"
+ },
+ "ar/audio/words/home_comb.mp3": {
+  "text": "مشط",
+  "attempts": [
+   {
+    "take": "home_comb.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.22,
+    "words": [
+     "mischt",
+     "mischt"
+    ],
+    "latin": "mishṭ",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "home_comb.take1.mp3"
+ },
+ "ar/audio/words/home_sofa.mp3": {
+  "text": "كنبة",
+  "attempts": [
+   {
+    "take": "home_sofa.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.55,
+    "words": [
+     "كنبة",
+     "canapé"
+    ],
+    "latin": "kanaba",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_sofa.take1.mp3"
+ },
+ "ar/audio/words/home_wardrobe.mp3": {
+  "text": "دولاب",
+  "attempts": [
+   {
+    "take": "home_wardrobe.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.74,
+    "words": [
+     "دولاب",
+     "dulap"
+    ],
+    "latin": "dūlēb",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_wardrobe.take1.mp3"
+ },
+ "en/audio/words/home_soap.mp3": {
+  "text": "soap",
+  "attempts": [
+   {
+    "take": "home_soap.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.6,
+    "words": [
+     "soap",
+     "soap"
+    ],
+    "latin": "ṣābūn",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_soap.take1.mp3"
+ },
+ "en/audio/words/thing_tv.mp3": {
+  "text": "television",
+  "attempts": [
+   {
+    "take": "thing_tv.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.65,
+    "words": [
+     "television",
+     "television"
+    ],
+    "latin": "televizyōn",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "thing_tv.take1.mp3"
+ },
+ "ar/audio/words/home_washing_machine.mp3": {
+  "text": "غسالة",
+  "attempts": [
+   {
+    "take": "home_washing_machine.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.84,
+    "words": [
+     "resela",
+     "resela"
+    ],
+    "latin": "ghassāla",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "home_washing_machine.take1.mp3"
+ },
+ "ar/audio/words/home_towel.mp3": {
+  "text": "فوطة",
+  "attempts": [
+   {
+    "take": "home_towel.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.6,
+    "words": [
+     "futuro",
+     "futo"
+    ],
+    "latin": "fūṭa",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "home_towel.take1.mp3"
+ },
+ "en/audio/words/home_sofa.mp3": {
+  "text": "sofa",
+  "attempts": [
+   {
+    "take": "home_sofa.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.74,
+    "words": [
+     "sofa",
+     "sofa"
+    ],
+    "latin": "I can't hear or access any audio in your message—only the text `00:00` and `Sofa` was provided. Because exact phonetic transliteration depends on the spoken sounds (for example, distinguishing *sawfa* vs. *sōfā* vs. *ṣūfa*), please attach or upload the audio file so I can transcribe it accurately.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_sofa.take1.mp3"
+ },
+ "en/audio/words/home_washing_machine.mp3": {
+  "text": "washing machine",
+  "attempts": [
+   {
+    "take": "home_washing_machine.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.94,
+    "words": [
+     "washing machine",
+     "washing machine"
+    ],
+    "latin": "ghassāla",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_washing_machine.take1.mp3"
+ },
+ "en/audio/words/home_fan.mp3": {
+  "text": "fan",
+  "attempts": [
+   {
+    "take": "home_fan.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.79,
+    "words": [
+     "fan",
+     "fan"
+    ],
+    "latin": "fan",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_fan.take1.mp3"
+ },
+ "en/audio/words/home_key.mp3": {
+  "text": "key",
+  "attempts": [
+   {
+    "take": "home_key.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.46,
+    "words": [
+     "key",
+     "key"
+    ],
+    "latin": "kī",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_key.take1.mp3"
+ },
+ "ar/audio/words/home_fan.mp3": {
+  "text": "مروحة",
+  "attempts": [
+   {
+    "take": "home_fan.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.06,
+    "words": [
+     "مروحة",
+     "مروحة"
+    ],
+    "latin": "marwaḥa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_fan.take1.mp3"
+ },
+ "ar/audio/words/thing_broom.mp3": {
+  "text": "مكنسة",
+  "attempts": [
+   {
+    "take": "thing_broom.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.06,
+    "words": [
+     "micnesa",
+     "micneza"
+    ],
+    "latin": "miknasa",
+    "match": 0.0,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "thing_broom.take1.mp3"
+ },
+ "en/audio/words/thing_broom.mp3": {
+  "text": "broom",
+  "attempts": [
+   {
+    "take": "thing_broom.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.58,
+    "words": [
+     "broom",
+     "broom"
+    ],
+    "latin": "I didn't receive an audio clip to listen to—only the text `00:00 Broom`. Please upload or attach the audio so I can provide an accurate phonetic Latin transliteration of what is spoken.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "thing_broom.take1.mp3"
+ },
+ "ar/audio/words/home_key.mp3": {
+  "text": "مفتاح",
+  "attempts": [
+   {
+    "take": "home_key.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.98,
+    "words": [
+     "مفتاح",
+     "مفتاح"
+    ],
+    "latin": "miftāḥ",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "home_key.take1.mp3"
+ },
+ "en/audio/words/function_bathe.mp3": {
+  "text": "Where do we have a bath?",
+  "attempts": [
+   {
+    "take": "function_bathe.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.78,
+    "words": [
+     "Where do we have a bath?",
+     "Where do we have a bath?"
+    ],
+    "latin": "Where do we have a bath?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_bathe.take1.mp3"
+ },
+ "en/audio/words/function_dry_hands.mp3": {
+  "text": "What do we dry our hands with?",
+  "attempts": [
+   {
+    "take": "function_dry_hands.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.49,
+    "words": [
+     "What do we dry our hands with?",
+     "What do we dry our hands with?"
+    ],
+    "latin": "What do we dry our hands with?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_dry_hands.take1.mp3"
+ },
+ "en/audio/words/function_comb_hair.mp3": {
+  "text": "What do we comb our hair with?",
+  "attempts": [
+   {
+    "take": "function_comb_hair.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.49,
+    "words": [
+     "What do we comb our hair with?",
+     "What do we comb our hair with?"
+    ],
+    "latin": "bimādhā numashshiṭu shaʿranā",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_comb_hair.take1.mp3"
+ },
+ "ar/audio/words/function_dry_hands.mp3": {
+  "text": "بننشّف إيدينا بإيه؟",
+  "attempts": [
+   {
+    "take": "function_dry_hands.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.39,
+    "words": [
+     "بنشطف ايدينا بايه؟",
+     "بنششف ايدينا بايه؟"
+    ],
+    "latin": "binnaššif ʾīdēnā biʾēh",
+    "match": 0.94,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "function_dry_hands.take1.mp3"
+ },
+ "en/audio/words/function_keep_cold.mp3": {
+  "text": "Where do we keep food cold?",
+  "attempts": [
+   {
+    "take": "function_keep_cold.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.75,
+    "words": [
+     "Where do we keep food cold?",
+     "Where do we keep food cold?"
+    ],
+    "latin": "No audio was provided to transcribe. Please share the audio clip so I can transcribe it phonetically.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_keep_cold.take1.mp3"
+ },
+ "ar/audio/words/function_cook.mp3": {
+  "text": "بنطبخ الأكل على إيه؟",
+  "attempts": [
+   {
+    "take": "function_cook.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.58,
+    "words": [
+     "بينوت بيخل الاكل على ايه؟",
+     "ببنطبح الاكل على ايه؟"
+    ],
+    "latin": "binuṭbukh il-ʾakl ʿala ʾēh",
+    "match": 0.92,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "function_cook.take1.mp3"
+ },
+ "ar/audio/words/function_bathe.mp3": {
+  "text": "بنستحمّى فين؟",
+  "attempts": [
+   {
+    "take": "function_bathe.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.46,
+    "words": [
+     "بنتحمم فين؟",
+     "بنتحمم فين؟"
+    ],
+    "latin": "binistaḥamma fēn",
+    "match": 0.86,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "function_bathe.take1.mp3"
+ },
+ "en/audio/words/function_cook.mp3": {
+  "text": "What do we cook food on?",
+  "attempts": [
+   {
+    "take": "function_cook.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.54,
+    "words": [
+     "What do we cook food on?",
+     "What do we cook food on?"
+    ],
+    "latin": "I cannot provide an accurate phonetic transliteration because there is no audio attached or accessible with this prompt—only the text `\"00:00 What do we cook food on?\"`. Please upload or attach the audio clip so I can transcribe exactly what is spoken.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_cook.take1.mp3"
+ },
+ "en/audio/words/function_iron_clothes.mp3": {
+  "text": "What do grown-ups iron clothes with?",
+  "attempts": [
+   {
+    "take": "function_iron_clothes.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.18,
+    "words": [
+     "What do grown-ups iron clothes with?",
+     "What do grownups iron clothes with?"
+    ],
+    "latin": "What do grown-ups iron clothes with?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_iron_clothes.take1.mp3"
+ },
+ "ar/audio/words/function_wash_clothes.mp3": {
+  "text": "إيه اللي بيغسل الهدوم؟",
+  "attempts": [
+   {
+    "take": "function_wash_clothes.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.66,
+    "words": [
+     "ايه هي بيرسيل للهدوم؟",
+     "ايه اللي بيغسل الهدوم؟"
+    ],
+    "latin": "ʾēh illi biyiġsil il-hudūm?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_wash_clothes.take1.mp3"
+ },
+ "en/audio/words/function_watch.mp3": {
+  "text": "What do we watch cartoons on?",
+  "attempts": [
+   {
+    "take": "function_watch.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.39,
+    "words": [
+     "What do we watch cartoons on?",
+     "What do we watch cartoons on?"
+    ],
+    "latin": "What do we watch cartoons on?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_watch.take1.mp3"
+ },
+ "ar/audio/words/function_fan_air.mp3": {
+  "text": "إيه اللي بيحرّك الهوا في الحر؟",
+  "attempts": [
+   {
+    "take": "function_fan_air.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.14,
+    "words": [
+     "ايه اللي بيحرك الهواء في البحر؟",
+     "إيه اللي بيحرك الهواء في الحر؟"
+    ],
+    "latin": "ēh elli biḥarrak el-hawa fil-ḥarr?",
+    "match": 0.98,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "function_fan_air.take1.mp3"
+ },
+ "ar/audio/words/function_light.mp3": {
+  "text": "إيه اللي بينوّر الأوضة؟",
+  "attempts": [
+   {
+    "take": "function_light.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.68,
+    "words": [
+     "ايه اللي بينور الاوضه؟",
+     "ايه اللي بينور الاوضه؟"
+    ],
+    "latin": "ēh illi binawwar il-ōḍa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_light.take1.mp3"
+ },
+ "en/audio/words/function_fan_air.mp3": {
+  "text": "What moves the air when it is hot?",
+  "attempts": [
+   {
+    "take": "function_fan_air.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 2.52,
+    "words": [
+     "What moves the air when it is hot?",
+     "What moves the air when it is hot?"
+    ],
+    "latin": "What moves the air when it is hot?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_fan_air.take1.mp3"
+ },
+ "en/audio/words/function_wash_clothes.mp3": {
+  "text": "What washes our clothes?",
+  "attempts": [
+   {
+    "take": "function_wash_clothes.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.42,
+    "words": [
+     "What washes our clothes?",
+     "What washes our clothes?"
+    ],
+    "latin": "ma lladhī yaghsilu malābisanā?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_wash_clothes.take1.mp3"
+ },
+ "ar/audio/words/function_iron_clothes.mp3": {
+  "text": "الكبار بيكووا الهدوم بإيه؟",
+  "attempts": [
+   {
+    "take": "function_iron_clothes.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.51,
+    "words": [
+     "الكباره بيكوي الهدوم بايه؟",
+     "الكبار بيكووا الهدوم بايه؟"
+    ],
+    "latin": "el-kobār byaklu hedūm bi",
+    "match": 1.0,
+    "result": "same"
+   },
+   {
+    "take": "function_iron_clothes.take2.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.92,
+    "words": [
+     "الكبار بيكو الهدوم بايه?",
+     "الكبار بيكو الهدوم بايه؟"
+    ],
+    "latin": "el-kobār beyekwu l-hodūm bīh",
+    "match": 0.96,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "function_iron_clothes.take2.mp3"
+ },
+ "en/audio/words/function_wash_hands.mp3": {
+  "text": "What do we wash our hands with?",
+  "attempts": [
+   {
+    "take": "function_wash_hands.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.56,
+    "words": [
+     "What do we wash our hands with?",
+     "What do we wash our hands with?"
+    ],
+    "latin": "I can't provide a phonetic transcription because no audio was attached to this message—only the text `\"00:00 What do we wash our hands with?\"`. Please upload or attach the audio clip, and I'll transcribe it accurately as spoken.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_wash_hands.take1.mp3"
+ },
+ "ar/audio/words/function_keep_cold.mp3": {
+  "text": "بنحط الأكل فين عشان يفضل ساقع؟",
+  "attempts": [
+   {
+    "take": "function_keep_cold.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.52,
+    "words": [
+     "بنحط الأكل فين عشان يفضل ساقع؟",
+     "بنحط الاكل فين عشان يفضل ساقع؟"
+    ],
+    "latin": "binḥuṭṭ il-ʾakl fēn ʿašān yifḍal sāʾiʿ?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_keep_cold.take1.mp3"
+ },
+ "ar/audio/words/function_wash_hands.mp3": {
+  "text": "بنغسل إيدينا بإيه؟",
+  "attempts": [
+   {
+    "take": "function_wash_hands.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.22,
+    "words": [
+     "بنغسل ايدينا بايه؟",
+     "بنغسل ايدينا بايه؟"
+    ],
+    "latin": "biniġsil ʾidēna biʾēh",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_wash_hands.take1.mp3"
+ },
+ "en/audio/words/function_light.mp3": {
+  "text": "What lights up the room?",
+  "attempts": [
+   {
+    "take": "function_light.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.3,
+    "words": [
+     "What lights up the room?",
+     "What lights up the room?"
+    ],
+    "latin": "mā lladhī yuḍīʾu l-ghurfa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_light.take1.mp3"
+ },
+ "en/audio/words/function_sweep.mp3": {
+  "text": "What do we sweep the floor with?",
+  "attempts": [
+   {
+    "take": "function_sweep.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.66,
+    "words": [
+     "What do we sweep the floor with?",
+     "What do we sweep the floor with?"
+    ],
+    "latin": "No audio file was attached to your message, so I cannot hear or transcribe what is spoken. Please upload or share the audio clip and I will provide the phonetic Latin transliteration.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_sweep.take1.mp3"
+ },
+ "ar/audio/instr/instr_odd_one_out_girl.mp3": {
+  "text": "دوّري على الحاجة المختلفة، ودوسي عليها!",
+  "attempts": [
+   {
+    "take": "instr_odd_one_out_girl.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.62,
+    "words": [
+     "دوري على الحاجة المختلفة ودوسي عليها.",
+     "دوري على الحاجة المختلفة ودوسي عليها."
+    ],
+    "latin": "dawwari ʿal-ḥāga il-mukhtalifa wi-dūsi ʿalēha",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "instr_odd_one_out_girl.take1.mp3"
+ },
+ "ar/audio/words/function_comb_hair.mp3": {
+  "text": "بنسرّح شعرنا بإيه؟",
+  "attempts": [
+   {
+    "take": "function_comb_hair.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.68,
+    "words": [
+     "بنشرّح شعرنا بإيه؟",
+     "بنسرح شعرنا بايه؟"
+    ],
+    "latin": "bensarraḥ shaʿrena biʾēh",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_comb_hair.take1.mp3"
+ },
+ "ar/audio/words/function_watch.mp3": {
+  "text": "بنتفرّج على الكرتون على إيه؟",
+  "attempts": [
+   {
+    "take": "function_watch.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.73,
+    "words": [
+     "بنفرج على الكارتون على إيه؟",
+     "بنتفرج على الكرتون على ايه؟"
+    ],
+    "latin": "binitfarrag ʿal-kartūn ʿala ēh",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "function_watch.take1.mp3"
+ },
+ "ar/audio/words/function_sweep.mp3": {
+  "text": "بنكنس الأرض بإيه؟",
+  "attempts": [
+   {
+    "take": "function_sweep.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 1.3,
+    "words": [
+     "بنيكس الارض بايه؟",
+     "بكنس الارض بايه؟"
+    ],
+    "latin": "biniknis il-ʾarḍ bī",
+    "match": 0.97,
+    "result": "DIFF"
+   }
+  ],
+  "accepted": "function_sweep.take1.mp3"
+ },
+ "en/audio/words/body_beak.mp3": {
+  "text": "the beak",
+  "attempts": [
+   {
+    "take": "body_beak.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.72,
+    "words": [
+     "the beak",
+     "the beak"
+    ],
+    "latin": "the beak",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "body_beak.take1.mp3",
+  "note": "Text was \"beak\": heard as \"speak\", \"peak\", \"speak\". Changed to \"the beak\".",
+  "earlier": [
+   {
+    "take": "body_beak.take1.mp3",
+    "voice": "gemini-3.8-flash-tts",
+    "seconds": 0.38,
+    "words": [
+     "Speak.",
+     "speak"
+    ],
+    "latin": "spīk",
+    "match": 0.67,
+    "result": "DIFF"
+   },
+   {
+    "take": "body_beak.take2.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.43,
+    "words": [
+     "peak",
+     "peak"
+    ],
+    "latin": "pīk",
+    "match": 0.75,
+    "result": "DIFF"
+   },
+   {
+    "take": "body_beak.take3.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 0.38,
+    "words": [
+     "speak",
+     "speak"
+    ],
+    "latin": "īk",
+    "match": 0.67,
+    "result": "DIFF"
+   }
+  ]
+ },
+ "app/en/praise_3.mp3": {
+  "text": "Wonderful! You did it!",
+  "attempts": [
+   {
+    "take": "praise_3.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.46,
+    "words": [
+     "Wonderful, you did it.",
+     "Wonderful, you did it."
+    ],
+    "latin": "Wonderful, you did it.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "praise_3.take1.mp3"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "clips": [
+  {
+   "file": "ar/audio/words/story_picnic_1.mp3",
+   "locale": "ar",
+   "kind": "story",
+   "text": "النهارده الولد مبسوط. ده يوم الفسحة!"
+  },
+  {
+   "file": "en/audio/words/story_picnic_1.mp3",
+   "locale": "en",
+   "kind": "story",
+   "text": "Today the boy is happy. It is picnic day!"
+  },
+  {
+   "file": "ar/audio/words/story_picnic_2.mp3",
+   "locale": "ar",
+   "kind": "story",
+   "text": "حط تفاحة في شنطته."
+  },
+  {
+   "file": "en/audio/words/story_picnic_2.mp3",
+   "locale": "en",
+   "kind": "story",
+   "text": "He puts an apple in his bag."
+  },
+  {
+   "file": "ar/audio/words/story_picnic_3.mp3",
+   "locale": "ar",
+   "kind": "story",
+   "text": "في الجنينة، شاف كلب صغير."
+  },
+  {
+   "file": "en/audio/words/story_picnic_3.mp3",
+   "locale": "en",
+   "kind": "story",
+   "text": "In the park he sees a little dog."
+  },
+  {
+   "file": "ar/audio/words/story_picnic_4.mp3",
+   "locale": "ar",
+   "kind": "story",
+   "text": "الكلب جري ناحيته. الولد اتفاجئ وضحك."
+  },
+  {
+   "file": "en/audio/words/story_picnic_4.mp3",
+   "locale": "en",
+   "kind": "story",
+   "text": "The dog runs to him. The boy is surprised and laughs."
+  },
+  {
+   "file": "ar/audio/words/story_picnic_q_bag.mp3",
+   "locale": "ar",
+   "kind": "story",
+   "text": "الولد حط إيه في شنطته؟"
+  },
+  {
+   "file": "en/audio/words/story_picnic_q_bag.mp3",
+   "locale": "en",
+   "kind": "story",
+   "text": "What did the boy put in his bag?"
+  },
+  {
+   "file": "ar/audio/words/story_picnic_q_park.mp3",
+   "locale": "ar",
+   "kind": "story",
+   "text": "الولد شاف إيه في الجنينة؟"
+  },
+  {
+   "file": "en/audio/words/story_picnic_q_park.mp3",
+   "locale": "en",
+   "kind": "story",
+   "text": "What did the boy see in the park?"
+  }
+ ],
+ "reuse": {}
+}

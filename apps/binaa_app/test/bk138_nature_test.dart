@@ -4,8 +4,8 @@
 //   of facts, over many seeds); the drawn and the painted pictures are not
 //   mixed where the look would give the answer away.
 // - Every game opens without layout problems on the smallest phone in ar
-//   and en and on a tablet; the listening games stay hidden from a child
-//   alone while their words are not recorded.
+//   and en and on a tablet; every word is recorded, so a child alone
+//   is offered every game.
 // Goldens: every game (ar, phone_small and ipad11):
 //   flutter test --update-goldens test/bk138_nature_test.dart
 import 'dart:io';
@@ -48,9 +48,6 @@ const natureGames = [
   'ACT-ODD_OBJECT-0101',
   'ACT-SOUND_WORD-0101',
 ];
-
-/// Games that need words nobody has recorded yet.
-const _listening = {'ACT-AUDIO_INSTRUCTIONS-0101', 'ACT-SOUND_WORD-0101'};
 
 /// Everything in these games that a food, a home or a part may belong to:
 /// wider than the answers, so that a second right card is found.
@@ -119,31 +116,33 @@ void main() {
     }
   }
 
-  test('all are offered, over three levels; two wait for words', () async {
-    expect(demoActivityIds, containsAll(natureGames));
-    final levels = <String?>{};
-    for (final id in natureGames) {
-      final a = await load(id);
-      levels.add(a.config.difficulty);
-      for (final (locale, child) in [
-        (ContentLocale.ar, Addressee.boy),
-        (ContentLocale.ar, Addressee.girl),
-        (ContentLocale.en, Addressee.boy),
-      ]) {
-        // Read from the files, so this turns when the words are there.
-        final waits = a.preset
-            .allPromptWords(a.config, a.content)
-            .any((w) => a.voiceOf(w, locale, child) == null);
-        expect(a.needsReader(locale, child), waits);
-        if (!_listening.contains(id)) expect(waits, isFalse, reason: id);
-        // Every name a screen reader says exists.
-        for (final i in a.content.items) {
-          expect(a.strings[locale]!.has(i.labelKey), isTrue, reason: i.itemId);
+  test(
+    'all are offered, over three levels, with every word recorded',
+    () async {
+      expect(demoActivityIds, containsAll(natureGames));
+      final levels = <String?>{};
+      for (final id in natureGames) {
+        final a = await load(id);
+        levels.add(a.config.difficulty);
+        for (final (locale, child) in [
+          (ContentLocale.ar, Addressee.boy),
+          (ContentLocale.ar, Addressee.girl),
+          (ContentLocale.en, Addressee.boy),
+        ]) {
+          expect(a.needsReader(locale, child), isFalse, reason: id);
+          // Every name a screen reader says exists.
+          for (final i in a.content.items) {
+            expect(
+              a.strings[locale]!.has(i.labelKey),
+              isTrue,
+              reason: i.itemId,
+            );
+          }
         }
       }
-    }
-    expect(levels, {'D1', 'D2', 'D3'});
-  });
+      expect(levels, {'D1', 'D2', 'D3'});
+    },
+  );
 
   for (final id in natureGames.where((id) => id.contains('MATCH_RELATED'))) {
     test('$id: one card belongs, the others do not', () async {

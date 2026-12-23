@@ -157,6 +157,53 @@ void main() {
       expect(find.byKey(const Key('storyPage_1')), findsOneWidget);
     });
 
+    test('a trial starts with the words of its first new page', () {
+      expect(preset.promptWords(trials[0]), [const PromptWord('page_1')]);
+      expect(preset.promptWords(trials[1]), [const PromptWord('page_3')]);
+    });
+
+    testWidgets('each page and the question are announced when they appear', (
+      tester,
+    ) async {
+      final said = <String>[];
+      var hint = 0;
+      late StateSetter rebuild;
+      await pumpArea(
+        tester,
+        (context) => StatefulBuilder(
+          builder: (context, setState) {
+            rebuild = setState;
+            return area(
+              props(
+                trials[0],
+                content,
+                strings('ar', _id, _set),
+                [],
+                hintLevel: hint,
+                onShowWords: (w) => said.addAll(w.map((e) => e.textKey)),
+              ),
+            );
+          },
+        ),
+      );
+      // The first page is spoken by the player, not announced.
+      expect(said, isEmpty);
+      await tester.tap(find.byKey(const Key('storyPrevious')));
+      await tester.pump();
+      expect(said, isEmpty);
+      for (final button in ['storyNext', 'storyNext', 'storyPrevious']) {
+        await tester.tap(find.byKey(Key(button)));
+        await tester.pump();
+      }
+      expect(said, ['page_2', 'q_bag', 'page_2']);
+      await tester.tap(find.byKey(const Key('storyNext')));
+      await tester.pump();
+      // Hint level 2 goes back to the page with the answer and reads it.
+      rebuild(() => hint = 2);
+      await tester.pump();
+      expect(said, ['page_2', 'q_bag', 'page_2', 'q_bag', 'page_2']);
+    });
+
     testWidgets('in Arabic the next page comes from the left', (tester) async {
       for (final locale in ['ar', 'en']) {
         await pumpArea(

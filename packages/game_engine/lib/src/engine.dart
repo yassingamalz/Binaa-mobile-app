@@ -60,6 +60,7 @@ class PlayAreaProps {
     this.assetRoot = '',
     this.easternNumerals = false,
     this.onReplayPrompt,
+    this.onShowWords,
     this.soundOn = true,
   });
 
@@ -96,6 +97,12 @@ class PlayAreaProps {
   /// e.g. from the "listen" button of ENG.SOUND_PICTURE; null when the
   /// player has no sound to replay.
   final VoidCallback? onReplayPrompt;
+
+  /// The play area now shows other words of the same trial (another page of
+  /// a story): the player reads them, and the replay button repeats them
+  /// until the next change. The first words of a trial are
+  /// [EnginePreset.promptWords].
+  final ValueChanged<List<PromptWord>>? onShowWords;
 
   /// The app's sound switch (A06). When off, an engine that relies on a
   /// sound shows a visible notice for the adult instead (never a failure
@@ -201,9 +208,6 @@ abstract class EnginePreset<T extends Trial> {
 
   /// Every word the trials of [config] may ask with. While one of them has
   /// no recording, a child playing alone is not offered the activity.
-  ///
-  /// Words an engine cannot speak yet (a story read page by page) belong
-  /// here too.
   Set<PromptWord> allPromptWords(ActivityConfig config, ContentSet content) =>
       const {};
 

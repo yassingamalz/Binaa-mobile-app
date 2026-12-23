@@ -1438,7 +1438,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Recorded voice before release (D18)
   - [ ] In a cloud session with `GEMINI_API_KEY` (user, 2026-12-22: "LE VOCE LI FACCIAMO DAL CLOUD ENV"): 158 clips, texts and steps in `design/explorations/2026-12-22_question_voices/`
   - [ ] The 80 question words declared by BK-121 (`promptAudio`, paths `content/<ar|en>/audio/words/`): `python3 tool/content/validate.py` lists the missing ones. Record them after BK-125 has corrected the Arabic texts. Then add the two `audio/words/` folders to `apps/binaa_app/pubspec.yaml` and bundle again; the hidden games come back by themselves
-  - [ ] Story (ENG.STORY): voices for its pages and questions; the engine needs page-by-page playback first
+  - [x] Story (ENG.STORY): voices for its pages and questions, read page by page (BK-134)
 - Depends on: BK-056, BK-061, BK-125, D6, D18
 
 ### BK-120 – Taxonomy and engines in the database; upload of published bundles
@@ -1623,14 +1623,15 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D24
 
 ### BK-134 – Voices: human recordings, story pages, remaining clips
-- Phase: P4 · Batch: TBD · Status: In progress – waits for the daily limit of the voice service; human recordings with D18
+- Phase: P4 · Batch: TBD · Status: In progress – every word of every game has a draft voice (2026-12-23); open: listening by a person, human recordings with D18
 - Visual: no
 - Labels: phase:4, type:content, lang:ar, lang:en, needs-specialist-review
 - Story: As a child, I want a warm, natural voice, so that I like listening.
 - Origin: user, 2026-12-22; `docs/23-critica-app.md`, C26, C28
 - Acceptance criteria:
-  - [ ] English `praise_3` and Arabic `instr_odd_one_out_girl` generated again
-  - [ ] Story pages recorded and read by the game; the story is offered
+  - [x] English `praise_3` and Arabic `instr_odd_one_out_girl` generated again
+  - [x] Story pages recorded and read by the game; the story is offered
+  - [x] The 108 clips named by the newer games generated and checked by transcription
   - [ ] Every clip heard by a person
   - [ ] Human voices before release (D18)
 - Depends on: BK-126, D18

@@ -1,5 +1,11 @@
 # Changelog
 
+## BK-134: the missing voices (2026-12-23)
+- 122 clips generated and checked by transcription: the instructions and words of the newer games, the third English "well done", one Arabic instruction again, and the story.
+- The story "The picnic" is read page by page; the speaker button repeats the page on the screen. It is offered again.
+- The five games that waited for their words are offered to a child playing alone. The content validator has no warnings left.
+- Not verified: no person has heard the clips yet. They are drafts (D18).
+
 ## BK-143: topics in large worlds (2026-12-23)
 - A world with more than 12 games opens on picture tiles of its topics, then the games of one topic. Thinking has 8 topics, Shapes and colours 4; smaller worlds and a specialist's plan are unchanged.
 - "Next game" stays inside the topic first. The topic is a new optional field `topic` in the activity content.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-STORY-0001",
-  "version": 3,
+  "version": 4,
   "engineId": "ENG.STORY",
   "locales": [
     "ar",
@@ -26,6 +26,48 @@
     "en": {
       "text": "instruction",
       "audio": "en/audio/instr/instr_story.mp3"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "page_1": {
+        "audio": "ar/audio/words/story_picnic_1.mp3"
+      },
+      "page_2": {
+        "audio": "ar/audio/words/story_picnic_2.mp3"
+      },
+      "page_3": {
+        "audio": "ar/audio/words/story_picnic_3.mp3"
+      },
+      "page_4": {
+        "audio": "ar/audio/words/story_picnic_4.mp3"
+      },
+      "q_bag": {
+        "audio": "ar/audio/words/story_picnic_q_bag.mp3"
+      },
+      "q_park": {
+        "audio": "ar/audio/words/story_picnic_q_park.mp3"
+      }
+    },
+    "en": {
+      "page_1": {
+        "audio": "en/audio/words/story_picnic_1.mp3"
+      },
+      "page_2": {
+        "audio": "en/audio/words/story_picnic_2.mp3"
+      },
+      "page_3": {
+        "audio": "en/audio/words/story_picnic_3.mp3"
+      },
+      "page_4": {
+        "audio": "en/audio/words/story_picnic_4.mp3"
+      },
+      "q_bag": {
+        "audio": "en/audio/words/story_picnic_q_bag.mp3"
+      },
+      "q_park": {
+        "audio": "en/audio/words/story_picnic_q_park.mp3"
+      }
     }
   },
   "questionCount": 2,

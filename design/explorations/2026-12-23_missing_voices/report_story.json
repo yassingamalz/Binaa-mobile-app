@@ -1,0 +1,218 @@
+{
+ "en/audio/words/story_picnic_1.mp3": {
+  "text": "Today the boy is happy. It is picnic day!",
+  "attempts": [
+   {
+    "take": "story_picnic_1.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.7,
+    "words": [
+     "Today the boy is happy. It is picnic day.",
+     "Today, the boy is happy. It is picnic day."
+    ],
+    "latin": "Today the boy is happy. It is picnic day.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_1.take1.mp3"
+ },
+ "ar/audio/words/story_picnic_1.mp3": {
+  "text": "النهارده الولد مبسوط. ده يوم الفسحة!",
+  "attempts": [
+   {
+    "take": "story_picnic_1.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.78,
+    "words": [
+     "النهارده الولد مبسوط، ده يوم الفسحة.",
+     "النهارده الولد مبسوط، ده يوم الفسحه."
+    ],
+    "latin": "ennahārda l-walad mabsūṭ, da yōm el-fosḥa",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_1.take1.mp3"
+ },
+ "ar/audio/words/story_picnic_2.mp3": {
+  "text": "حط تفاحة في شنطته.",
+  "attempts": [
+   {
+    "take": "story_picnic_2.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.54,
+    "words": [
+     "حط تفاحة في شنطته.",
+     "حط تفاحة في شنطته."
+    ],
+    "latin": "ḥaṭṭ tuffāḥa fi šanṭitu",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_2.take1.mp3"
+ },
+ "en/audio/words/story_picnic_2.mp3": {
+  "text": "He puts an apple in his bag.",
+  "attempts": [
+   {
+    "take": "story_picnic_2.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.92,
+    "words": [
+     "He puts an apple in his bag.",
+     "He puts an apple in his bag."
+    ],
+    "latin": "No audio was provided with your message, so I can't hear or transcribe what is spoken. Please attach or upload the audio file and I'll provide the phonetic Latin transliteration.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_2.take1.mp3"
+ },
+ "en/audio/words/story_picnic_3.mp3": {
+  "text": "In the park he sees a little dog.",
+  "attempts": [
+   {
+    "take": "story_picnic_3.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.99,
+    "words": [
+     "In the park, he sees a little dog.",
+     "In the park, he sees a little dog."
+    ],
+    "latin": "In the park, he sees a little dog.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_3.take1.mp3"
+ },
+ "ar/audio/words/story_picnic_3.mp3": {
+  "text": "في الجنينة، شاف كلب صغير.",
+  "attempts": [
+   {
+    "take": "story_picnic_3.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.23,
+    "words": [
+     "في غينيا، شايف كلب صغير.",
+     "في الجنينة شاف كلب صغير."
+    ],
+    "latin": "fil-ginēna šāf kalb ṣuġayyar",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_3.take1.mp3"
+ },
+ "en/audio/words/story_picnic_4.mp3": {
+  "text": "The dog runs to him. The boy is surprised and laughs.",
+  "attempts": [
+   {
+    "take": "story_picnic_4.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.55,
+    "words": [
+     "The dog runs to him, the boy is surprised and laughs.",
+     "The dog runs to him. The boy is surprised and laughs."
+    ],
+    "latin": "No audio was provided with this prompt, so there is nothing spoken to transcribe or transliterate. Please attach or upload the audio file and I will transcribe it phonetically as requested.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_4.take1.mp3"
+ },
+ "ar/audio/words/story_picnic_4.mp3": {
+  "text": "الكلب جري ناحيته. الولد اتفاجئ وضحك.",
+  "attempts": [
+   {
+    "take": "story_picnic_4.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.53,
+    "words": [
+     "إلّي الكلْب جَري نحيْتو الولَد تفاجَأ وضَحِك.",
+     "الكلب جري ناحيته، الولد اتفاجئ وضحك."
+    ],
+    "latin": "il-kalb giri naḥyitu, il-walad itfāgiʾ wi ḍiḥik.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_4.take1.mp3"
+ },
+ "ar/audio/words/story_picnic_q_bag.mp3": {
+  "text": "الولد حط إيه في شنطته؟",
+  "attempts": [
+   {
+    "take": "story_picnic_q_bag.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.66,
+    "words": [
+     "ول ولا تحط إيد في شنطته",
+     "الولد حط ايه في شنطته؟"
+    ],
+    "latin": "il-walad ḥaṭṭ ʾēh fi šanṭitu?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_q_bag.take1.mp3"
+ },
+ "en/audio/words/story_picnic_q_bag.mp3": {
+  "text": "What did the boy put in his bag?",
+  "attempts": [
+   {
+    "take": "story_picnic_q_bag.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.09,
+    "words": [
+     "What did the boy put in his bag?",
+     "What did the boy put in his bag?"
+    ],
+    "latin": "What did the boy put in his bag?",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_q_bag.take1.mp3"
+ },
+ "en/audio/words/story_picnic_q_park.mp3": {
+  "text": "What did the boy see in the park?",
+  "attempts": [
+   {
+    "take": "story_picnic_q_park.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.75,
+    "words": [
+     "What did the boy see in the park?",
+     "What did the boy see in the park?"
+    ],
+    "latin": "No audio or video was provided, so I cannot transcribe what is spoken. Please attach or provide the audio clip and I will gladly transliterate it.",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_q_park.take1.mp3"
+ },
+ "ar/audio/words/story_picnic_q_park.mp3": {
+  "text": "الولد شاف إيه في الجنينة؟",
+  "attempts": [
+   {
+    "take": "story_picnic_q_park.take1.mp3",
+    "voice": "gemini-3.8-flash-lite-tts",
+    "seconds": 1.61,
+    "words": [
+     "الولد شاف ايه في الجنينة؟",
+     "الولد شاف إيه في الجنينة؟"
+    ],
+    "latin": "el-walad šāf ʾē fel-genēna",
+    "match": 1.0,
+    "result": "same"
+   }
+  ],
+  "accepted": "story_picnic_q_park.take1.mp3"
+ }
+}

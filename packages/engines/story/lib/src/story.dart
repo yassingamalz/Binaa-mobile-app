@@ -65,6 +65,10 @@ class StoryTrial extends Trial {
   /// The question, drawn by [ChoiceBoard].
   final ChoiceBoardTrial question;
 
+  /// The words of page [page] (0-based), or of the question (null).
+  PromptWord wordOn(int? page) =>
+      PromptWord(page == null ? question.promptKey! : pages[page].textKey);
+
   @override
   String get itemId => question.itemId;
 }
@@ -192,9 +196,14 @@ class StoryPreset extends EnginePreset<StoryTrial> {
     }
   }
 
-  /// The pages and the questions. They are not spoken yet (each page needs
-  /// its own moment, so [promptWords] stays empty): declare no recordings
-  /// for a story before the play area reads it page by page.
+  /// What the trial shows first: its first new page, or the question when
+  /// no page comes before it. The play area announces the other pages
+  /// ([PlayAreaProps.onShowWords]).
+  @override
+  List<PromptWord> promptWords(StoryTrial trial) => [
+    trial.wordOn(trial.firstPage < trial.afterPage ? trial.firstPage : null),
+  ];
+
   @override
   Set<PromptWord> allPromptWords(ActivityConfig config, ContentSet content) {
     final p = params(config);
@@ -291,6 +300,7 @@ class _StoryPlayAreaState extends State<StoryPlayArea> {
 
   void _checkHint(int before) {
     final props = widget.props;
+    final shown = _page;
     if (props.phase == RunnerPhase.modelling) {
       _page = null;
       _lookingBack = false;
@@ -298,9 +308,19 @@ class _StoryPlayAreaState extends State<StoryPlayArea> {
       _page = _trial.answerPage;
       _lookingBack = true;
     }
+    if (_page != shown) _announce();
   }
 
-  void _next() => setState(() {
+  /// The player reads the page or the question that is now on the screen.
+  void _announce() => widget.props.onShowWords?.call([_trial.wordOn(_page)]);
+
+  void _turn(VoidCallback change) {
+    final shown = _page;
+    setState(change);
+    if (_page != shown) _announce();
+  }
+
+  void _next() => _turn(() {
     final page = _page;
     if (page == null) return;
     if (_lookingBack || page + 1 >= _trial.afterPage) {
@@ -311,7 +331,7 @@ class _StoryPlayAreaState extends State<StoryPlayArea> {
     }
   });
 
-  void _previous() => setState(() {
+  void _previous() => _turn(() {
     final page = _page;
     if (page == null) {
       _page = _trial.afterPage - 1;
