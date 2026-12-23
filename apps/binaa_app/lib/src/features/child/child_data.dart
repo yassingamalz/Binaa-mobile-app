@@ -246,8 +246,8 @@ int _demoTodayCount(Ref ref) =>
 /// Today's assigned activities (FR-CM-02): due today on the device's local
 /// date, playable in this context (home or center), in the specialist's
 /// order; activities this app version cannot play, or that need an adult
-/// reader ([offeredHereProvider]), are left out. The demo child gets the
-/// first demo activities.
+/// reader ([offeredHereProvider]), are left out. The demo child has no
+/// specialist's order: it gets the [dailySession] of the day.
 final todayActivitiesProvider = FutureProvider<List<TodayItem>>((ref) async {
   final plan = await ref.watch(childPlanProvider.future);
   final now = ref.watch(clockProvider)().toLocal();
@@ -277,19 +277,31 @@ final todayActivitiesProvider = FutureProvider<List<TodayItem>>((ref) async {
               : picked[i].assignmentId,
         ),
   ];
-  return demo ? items.take(_demoTodayCount(ref)).toList() : items;
+  if (!demo) return items;
+  // Awaited: the first answer is the session of the whole day (BK-129).
+  final runs = await ref.watch(runsBeforeTodayProvider.future);
+  final session = dailySession(
+    [for (final i in items) i.activity],
+    now,
+    size: _demoTodayCount(ref),
+    runs: runs,
+  );
+  return [for (final a in session) TodayItem(activity: a)];
+});
+
+/// The encrypted cache, or null when this device cannot open one.
+final optionalCacheProvider = Provider<LocalCache?>((ref) {
+  try {
+    return ref.watch(localCacheProvider);
+  } on Object {
+    return null;
+  }
 });
 
 /// Progress of the current child, on the device (BK-067).
-final childProgressStoreProvider = Provider<ChildProgressStore>((ref) {
-  LocalCache? cache;
-  try {
-    cache = ref.watch(localCacheProvider);
-  } on Object {
-    cache = null;
-  }
-  return ChildProgressStore(cache);
-});
+final childProgressStoreProvider = Provider<ChildProgressStore>(
+  (ref) => ChildProgressStore(ref.watch(optionalCacheProvider)),
+);
 
 final childProgressProvider =
     AsyncNotifierProvider<ChildProgressController, ChildProgress>(

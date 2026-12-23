@@ -5,5 +5,39 @@
     "Look for one colour together on a walk.",
     "Ask which of two things is different.",
     "Name the shapes of things at home: round plate, square box."
-  ]
+  ],
+  "games": {
+    "VIS.DSC": {
+      "whatItTrains": "Noticing what is the same and what is different.",
+      "howToHelp": "Ask \"What is different?\" and wait for your child to point."
+    },
+    "VIS.SHP": {
+      "whatItTrains": "Knowing shapes, like a circle and a square.",
+      "howToHelp": "After the game, look for something of the same shape at home."
+    },
+    "VIS.COL": {
+      "whatItTrains": "Knowing colours.",
+      "howToHelp": "Say the colour each time, like \"a red apple\"."
+    },
+    "VIS.MEM": {
+      "whatItTrains": "Remembering pictures that were seen.",
+      "howToHelp": "Name the pictures in order together before they go away."
+    },
+    "VIS.FGR": {
+      "whatItTrains": "Seeing one thing in a busy picture.",
+      "howToHelp": "Cover part of the screen with your hand so that your child searches one part."
+    },
+    "VIS.SPA": {
+      "whatItTrains": "Knowing places: on, under, next to.",
+      "howToHelp": "Use the same words at home: \"The ball is under the chair\"."
+    },
+    "VIS.CLO": {
+      "whatItTrains": "Knowing a picture even when a part is missing.",
+      "howToHelp": "Ask \"What is missing?\" before your child chooses."
+    },
+    "VIS.MAS": {
+      "whatItTrains": "Finding two that are the same.",
+      "howToHelp": "Put a finger on the first picture and say \"Where is the same one?\""
+    }
+  }
 }

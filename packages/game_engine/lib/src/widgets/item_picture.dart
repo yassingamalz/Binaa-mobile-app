@@ -4,6 +4,7 @@ import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../content_set.dart';
+import 'drawing_view.dart';
 
 /// Draws one content item: a shape painted in code, or a picture of the
 /// content bundle. A missing picture shows a labelled grey placeholder
@@ -38,6 +39,10 @@ class ItemPicture extends StatelessWidget {
             palette: BinaaPlayPalette.of(BinaaTokens.of(context)),
             glossy: BinaaTokens.of(context).mode == BinaaThemeMode.standard,
           ),
+        ),
+        DrawingVisual(:final drawing) => DrawingView(
+          drawing: drawing,
+          crop: true,
         ),
         ImageVisual() => Image.asset(
           '$assetRoot${visual.path}',

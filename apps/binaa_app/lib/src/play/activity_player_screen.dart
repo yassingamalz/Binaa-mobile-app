@@ -11,20 +11,37 @@ import '../app/providers.dart' show appPreferencesProvider;
 import '../child/child_home_screen.dart' show HomeSizes;
 import '../child/world_activities.dart' show playedTodayProvider;
 import '../choice/child_gender.dart';
+import '../common/game_sounds.dart';
 import '../common/illustrations.dart';
 import '../common/orientation_lock.dart';
 import '../common/voice_prompts.dart';
 import '../features/child/child_data.dart';
+import '../features/child/child_progress.dart' show RewardStep;
+import '../features/child/game_sound_setting.dart' show gameSoundsOnProvider;
 import 'activity_catalog.dart';
 import 'center_session.dart';
 import 'completed_view.dart';
+import 'moving_character.dart';
 import 'play_background.dart';
+import 'touch_sound_area.dart';
 
 /// How long the positive feedback stays before the next question.
 const Duration praiseDuration = Duration(milliseconds: 1700);
 
 /// How long the calm "try again" cue stays before the question reopens.
 const Duration tryAgainDuration = Duration(milliseconds: 1300);
+
+/// Longest wait for a feedback voice: a player that never says "finished"
+/// does not hold the game.
+const Duration feedbackVoiceLimit = Duration(seconds: 4);
+
+/// Recorded feedback sentences per language: `praise`, `praise_2`, … One
+/// after the other, so a child who plays often does not hear the same
+/// sentence each time (BK-126).
+const Map<String, Map<String, int>> feedbackVoiceVariants = {
+  'praise': {'ar': 3, 'en': 2},
+  'try_again': {'ar': 2, 'en': 2},
+};
 
 /// Sizes of the game screens (D61): the 393-dp phone size on every phone
 /// (a little less on narrower ones) and ×1.5 on tablets.
@@ -72,6 +89,9 @@ class ActivityPlayerScreen extends ConsumerWidget {
     this.random,
     this.assignmentId,
     this.lastOfToday = false,
+    this.session,
+    this.nextActivityId,
+    this.onStickers,
   });
 
   final String activityId;
@@ -83,6 +103,14 @@ class ActivityPlayerScreen extends ConsumerWidget {
   /// screen is the "day completed" variant without «نشاط جديد».
   final bool lastOfToday;
 
+  /// Games of today finished (this one included) and planned, shown on the
+  /// end screen (BK-127); null outside today's list.
+  final ({int done, int total})? session;
+
+  /// The game [onNewActivity] opens, shown as a picture on the end screen;
+  /// null when it is not known.
+  final String? nextActivityId;
+
   /// Back to the child's own page the game was opened from (end screen
   /// «العودة», or leaving early). A child page needs no adult gate
   /// (FR-CM-09, U05).
@@ -90,6 +118,10 @@ class ActivityPlayerScreen extends ConsumerWidget {
 
   /// End screen «نشاط جديد».
   final VoidCallback onNewActivity;
+
+  /// Opens the child's sticker garden (BK-133), offered on the end screen
+  /// when the game opened a sticker; null hides it.
+  final VoidCallback? onStickers;
 
   /// Order of questions and cards; random when null (fixed in tests).
   final math.Random? random;
@@ -112,6 +144,9 @@ class ActivityPlayerScreen extends ConsumerWidget {
               random: random,
               assignmentId: assignmentId,
               lastOfToday: lastOfToday,
+              session: session,
+              nextActivityId: nextActivityId,
+              onStickers: onStickers,
             ),
             AsyncError() => _LoadError(onExit: onExit),
             _ => const SizedBox.shrink(),
@@ -160,6 +195,9 @@ class _Player extends ConsumerStatefulWidget {
     this.random,
     this.assignmentId,
     this.lastOfToday = false,
+    this.session,
+    this.nextActivityId,
+    this.onStickers,
   });
 
   final LoadedActivity activity;
@@ -168,6 +206,9 @@ class _Player extends ConsumerStatefulWidget {
   final math.Random? random;
   final String? assignmentId;
   final bool lastOfToday;
+  final ({int done, int total})? session;
+  final String? nextActivityId;
+  final VoidCallback? onStickers;
 
   @override
   ConsumerState<_Player> createState() => _PlayerState();
@@ -176,10 +217,21 @@ class _Player extends ConsumerStatefulWidget {
 class _PlayerState extends ConsumerState<_Player> {
   late final ActivityRunner _runner;
   late final VoicePrompts _voices = ref.read(voicePromptsProvider);
+  late final GameSounds _sounds = ref.read(gameSoundsProvider);
+
+  /// A sentence that waits for the sound before it (BK-132).
+  Timer? _leadTimer;
+  Completer<void>? _leadDone;
   late final Object _landscape = OrientationLock.request(
     OrientationLock.landscape,
   );
   Timer? _feedbackTimer;
+
+  /// Number of the feedback shown now; an older one no longer continues.
+  int _feedbackRound = 0;
+
+  /// How often each feedback sentence was needed in this game.
+  final Map<String, int> _feedbackCount = {};
   bool _continueOnResume = false;
   RunnerPhase _lastPhase = RunnerPhase.ready;
   int _lastHint = 0;
@@ -190,6 +242,7 @@ class _PlayerState extends ConsumerState<_Player> {
     super.initState();
     _landscape;
     _voices;
+    _sounds;
     final a = widget.activity;
     final playContext = ref.read(playContextProvider);
     final sink = ref.read(resultSinkProvider);
@@ -256,8 +309,10 @@ class _PlayerState extends ConsumerState<_Player> {
     // The cheering pose and the end screen appear at once, without a
     // blank frame while the picture loads.
     for (final spec in [
+      BinaaIllustrations.boyWave,
       BinaaIllustrations.boyListen,
       BinaaIllustrations.boyCheer,
+      BinaaIllustrations.girlWave,
       BinaaIllustrations.girlListen,
       BinaaIllustrations.girlCheer,
     ]) {
@@ -268,6 +323,7 @@ class _PlayerState extends ConsumerState<_Player> {
   @override
   void dispose() {
     _feedbackTimer?.cancel();
+    _dropLead();
     _genderTimeout?.cancel();
     _genderWait?.close();
     _runner
@@ -288,9 +344,44 @@ class _PlayerState extends ConsumerState<_Player> {
       ? ContentLocale.en
       : ContentLocale.ar;
 
-  void _voice(String name) {
+  Future<void> _voice(String name) {
     final girl = _gender == ChildGender.girl ? '_girl' : '';
-    _voices.play('$name$girl', Localizations.localeOf(context));
+    return _voices.play('$name$girl', Localizations.localeOf(context));
+  }
+
+  /// Plays [sound], then says [name]; done when the sentence has ended.
+  /// The sentence starts when the notes have sounded, so neither covers the
+  /// other; at once when the game sounds are off.
+  Future<void> _soundThenVoice(GameSound sound, String name) async {
+    final lead = _sounds.play(sound);
+    _dropLead();
+    if (lead == Duration.zero) return _voice(name);
+    final done = _leadDone = Completer<void>();
+    var speak = false;
+    _leadTimer = Timer(lead, () {
+      speak = true;
+      done.complete();
+    });
+    await done.future;
+    if (speak && mounted) await _voice(name);
+  }
+
+  /// The waiting sentence is not said (pause, leaving, a newer one).
+  void _dropLead() {
+    _leadTimer?.cancel();
+    final done = _leadDone;
+    if (done != null && !done.isCompleted) done.complete();
+    _leadDone = null;
+  }
+
+  /// The next recorded sentence of [name] ([feedbackVoiceVariants]).
+  String _nextVariant(String name) {
+    final language = Localizations.localeOf(context).languageCode;
+    final variants = feedbackVoiceVariants[name]?[language] ?? 1;
+    final used = _feedbackCount[name] ?? 0;
+    _feedbackCount[name] = used + 1;
+    final variant = used % variants + 1;
+    return variant == 1 ? name : '${name}_$variant';
   }
 
   /// Asset of the spoken instruction for this child, if any.
@@ -341,14 +432,19 @@ class _PlayerState extends ConsumerState<_Player> {
       _lastPhase = phase;
       switch (phase) {
         case RunnerPhase.feedbackCorrect:
-          _voice('praise');
-          _scheduleContinue(praiseDuration);
+          _feedback('praise', GameSound.match, praiseDuration);
         case RunnerPhase.feedbackTryAgain:
-          _voice('try_again');
-          _scheduleContinue(tryAgainDuration);
+          _feedback('try_again', GameSound.tryAgain, tryAgainDuration);
         case RunnerPhase.ended:
-          _voice('activity_done');
           _recordCompletion();
+          unawaited(
+            _soundThenVoice(
+              _reward?.unlocked ?? false
+                  ? GameSound.sticker
+                  : GameSound.gameEnd,
+              'activity_done',
+            ),
+          );
         default:
           break;
       }
@@ -366,10 +462,21 @@ class _PlayerState extends ConsumerState<_Player> {
     if (mounted) setState(() {});
   }
 
+  /// The way to the next sticker, for the end screen.
+  RewardStep? _reward;
+
+  /// Every sticker was the child's own before this game.
+  bool _allStickers = false;
+
   /// BK-067: stars, badges and the journey count a completed activity;
   /// the "done today" checks read the new result.
   void _recordCompletion() {
     final domain = widget.activity.config.domain.value;
+    final before = ref.read(childProgressProvider).value;
+    if (before != null) {
+      _reward = RewardStep.between(before, before.withCompletion(domain));
+      _allStickers = before.nextReward == null;
+    }
     unawaited(
       ref
           .read(childProgressProvider.notifier)
@@ -379,20 +486,46 @@ class _PlayerState extends ConsumerState<_Player> {
     ref.invalidate(playedTodayProvider);
   }
 
-  void _scheduleContinue(Duration after) {
-    _feedbackTimer?.cancel();
-    _feedbackTimer = Timer(after, () {
-      if (!mounted) return;
+  /// Plays [sound], says the feedback [name] and goes on when it has been on screen for
+  /// [atLeast] and the voice has finished, so the next question never cuts
+  /// the sentence (BK-126).
+  void _feedback(String name, GameSound sound, Duration atLeast) {
+    final round = ++_feedbackRound;
+    var shown = false;
+    var spoken = false;
+    void goOn() {
+      if (!mounted || round != _feedbackRound || !shown || !spoken) return;
+      _feedbackRound++;
+      _feedbackTimer?.cancel();
       if (_runner.paused) {
         _continueOnResume = true;
       } else {
         _runner.continueAfterFeedback();
       }
+    }
+
+    void voiceEnded() {
+      spoken = true;
+      goOn();
+    }
+
+    _soundThenVoice(
+      sound,
+      _nextVariant(name),
+    ).then((_) => voiceEnded(), onError: (Object _) => voiceEnded());
+    _feedbackTimer?.cancel();
+    _feedbackTimer = Timer(atLeast, () {
+      shown = true;
+      if (!spoken) {
+        _feedbackTimer = Timer(feedbackVoiceLimit - atLeast, voiceEnded);
+      }
+      goOn();
     });
   }
 
   void _pause() {
     _runner.pause();
+    _dropLead();
     _voices.stop();
   }
 
@@ -414,6 +547,11 @@ class _PlayerState extends ConsumerState<_Player> {
   Widget build(BuildContext context) {
     // Rebuild when the boy / girl choice is read from the device.
     ref.watch(childGenderProvider);
+    // Read from the start, so the end screen knows the stars before and
+    // after this game.
+    ref.watch(childProgressProvider);
+    // Reads the child's own switch before the first touch (BK-132).
+    ref.watch(gameSoundsOnProvider);
     final f = HomeSizes.factor(MediaQuery.sizeOf(context));
     final m = PlaySizes(f);
     final ended = _runner.phase == RunnerPhase.ended;
@@ -433,6 +571,16 @@ class _PlayerState extends ConsumerState<_Player> {
                               .childDayCompletedPraise(_genderArg)
                         : AppLocalizations.of(context).playPraise(_genderArg),
                     showNewActivity: !widget.lastOfToday,
+                    session: widget.session,
+                    reward: _reward,
+                    allStickers: _allStickers,
+                    onStickers: widget.onStickers,
+                    moving: ref.watch(characterMotionProvider),
+                    next: switch (widget.nextActivityId) {
+                      final id? when !widget.lastOfToday =>
+                        ref.watch(activityProvider(id)).value,
+                      _ => null,
+                    },
                     gender: _gender,
                     sizes: m,
                     onNewActivity: widget.onNewActivity,
@@ -499,7 +647,14 @@ class _PlayerState extends ConsumerState<_Player> {
                 bottom: 0,
                 width: characterBox,
                 height: characterBox,
-                child: _Character(gender: _gender, cheering: cheering),
+                child: PlayerCharacter(
+                  gender: _gender,
+                  cheering: cheering,
+                  question: _runner.trialIndex,
+                  moving:
+                      ref.watch(characterMotionProvider) &&
+                      characterMoves(context),
+                ),
               ),
             Column(
               children: [
@@ -521,15 +676,45 @@ class _PlayerState extends ConsumerState<_Player> {
                     child: Column(
                       children: [
                         SizedBox(height: m.gap * 1.6),
-                        PromptBar(
-                          text: applyNumerals(
-                            strings.text(instruction, addressee: addressee),
-                            eastern: eastern,
+                        // The feedback takes the place of the sentence, so
+                        // the games get the rest of the height (BK-127).
+                        SizedBox(
+                          height: m.prompt * 1.12,
+                          child: Center(
+                            child: switch (phase) {
+                              RunnerPhase.feedbackCorrect => FeedbackBanner(
+                                kind: FeedbackKind.praise,
+                                text: l10n.playPraise(_genderArg),
+                                height: m.banner,
+                                textStyle: boldStyle.copyWith(
+                                  fontSize: m.bannerFont,
+                                ),
+                              ),
+                              RunnerPhase.feedbackTryAgain => FeedbackBanner(
+                                kind: FeedbackKind.tryAgain,
+                                text: l10n.playTryAgain(_genderArg),
+                                height: m.banner,
+                                textStyle: boldStyle.copyWith(
+                                  fontSize: m.bannerFont,
+                                ),
+                              ),
+                              _ => PromptBar(
+                                text: applyNumerals(
+                                  strings.text(
+                                    instruction,
+                                    addressee: addressee,
+                                  ),
+                                  eastern: eastern,
+                                ),
+                                onReplay: _playInstruction,
+                                replayLabel: l10n.playReplayInstruction,
+                                height: m.prompt,
+                                textStyle: boldStyle.copyWith(
+                                  fontSize: m.promptFont,
+                                ),
+                              ),
+                            },
                           ),
-                          onReplay: _playInstruction,
-                          replayLabel: l10n.playReplayInstruction,
-                          height: m.prompt,
-                          textStyle: boldStyle.copyWith(fontSize: m.promptFont),
                         ),
                         SizedBox(height: m.gap * 1.6),
                         Expanded(
@@ -537,7 +722,10 @@ class _PlayerState extends ConsumerState<_Player> {
                           // access – the same for every engine.
                           child: MotorAccessScope(
                             access: ref.watch(childMotorAccessProvider),
-                            child: Builder(
+                            child: TouchSoundArea(
+                              onTouch: open && !_runner.paused
+                                  ? () => _sounds.play(GameSound.touch)
+                                  : null,
                               builder: (context) => a.preset.buildPlayArea(
                                 context,
                                 PlayAreaProps(
@@ -561,32 +749,7 @@ class _PlayerState extends ConsumerState<_Player> {
                             ),
                           ),
                         ),
-                        SizedBox(height: m.gap),
-                        SizedBox(
-                          height: m.banner,
-                          child: Center(
-                            child: switch (phase) {
-                              RunnerPhase.feedbackCorrect => FeedbackBanner(
-                                kind: FeedbackKind.praise,
-                                text: l10n.playPraise(_genderArg),
-                                height: m.banner,
-                                textStyle: boldStyle.copyWith(
-                                  fontSize: m.bannerFont,
-                                ),
-                              ),
-                              RunnerPhase.feedbackTryAgain => FeedbackBanner(
-                                kind: FeedbackKind.tryAgain,
-                                text: l10n.playTryAgain(_genderArg),
-                                height: m.banner,
-                                textStyle: boldStyle.copyWith(
-                                  fontSize: m.bannerFont,
-                                ),
-                              ),
-                              _ => const SizedBox.shrink(),
-                            },
-                          ),
-                        ),
-                        SizedBox(height: m.gap * 1.2),
+                        SizedBox(height: m.gap * 1.6),
                       ],
                     ),
                   ),
@@ -735,31 +898,6 @@ class RoundPlayButton extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// The child chosen in BK-110: listening while a question is open,
-/// cheering after a right answer. Never pointing (U04): a finger beside
-/// the cards leads to one of them, right or wrong. Drawn for Arabic;
-/// mirrored in English (D46).
-class _Character extends StatelessWidget {
-  const _Character({required this.gender, required this.cheering});
-
-  final ChildGender gender;
-  final bool cheering;
-
-  @override
-  Widget build(BuildContext context) {
-    final girl = gender == ChildGender.girl;
-    final spec = cheering
-        ? (girl ? BinaaIllustrations.girlCheer : BinaaIllustrations.boyCheer)
-        : (girl ? BinaaIllustrations.girlListen : BinaaIllustrations.boyListen);
-    return BinaaIllustration(
-      spec,
-      key: Key('playerCharacter_${girl ? 'girl' : 'boy'}'),
-      mirrorInLtr: true,
-      alignment: Alignment.bottomCenter,
     );
   }
 }

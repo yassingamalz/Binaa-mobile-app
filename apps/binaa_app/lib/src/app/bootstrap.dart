@@ -3,7 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../choice/child_gender.dart';
+import '../common/game_sounds.dart';
 import '../common/voice_prompts.dart';
+import '../features/parent/parent_device_store.dart';
+import '../features/parent/parent_reminder_device.dart';
 import 'config/app_config.dart';
 import 'errors/crash_reporter.dart';
 import 'errors/error_handling.dart';
@@ -32,7 +35,10 @@ void bootstrap({AppConfig? config}) {
       logger: logger,
       crashReporter: reporter,
       voicePrompts: JustAudioVoicePrompts(),
+      gameSounds: JustAudioGameSounds(),
       childGenderStore: DeviceChildGenderStore(),
+      parentDeviceStore: PreferencesParentDeviceStore(),
+      reminderScheduler: LocalNotificationScheduler(),
     ),
   );
 }

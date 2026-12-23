@@ -618,7 +618,7 @@ mixin _DemoSpecialist {
       id: a.id,
       activityId: d.activityId,
       activityVersion: d.activityVersion,
-      title: lib?.title ?? BiText(ar: d.activityId, en: d.activityId),
+      title: lib?.title ?? const BiText(),
       engineId: lib?.engineId ?? '',
       goalId: d.goalId,
       skillId: d.skillId ?? lib?.primarySkill,

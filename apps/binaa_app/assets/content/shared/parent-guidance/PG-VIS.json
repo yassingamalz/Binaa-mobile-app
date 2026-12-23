@@ -1,16 +1,21 @@
 {
   "schemaVersion": 1,
   "guideId": "PG-VIS",
-  "version": 1,
+  "version": 2,
   "locales": [
     "ar",
     "en"
   ],
   "domain": "VIS",
   "skills": [
-    "VIS.COL",
+    "VIS.DSC",
     "VIS.SHP",
-    "VIS.DSC"
+    "VIS.COL",
+    "VIS.MEM",
+    "VIS.FGR",
+    "VIS.SPA",
+    "VIS.CLO",
+    "VIS.MAS"
   ],
   "review": {
     "status": "draft",

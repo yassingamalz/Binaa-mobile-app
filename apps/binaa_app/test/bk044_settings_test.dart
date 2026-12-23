@@ -88,6 +88,7 @@ void main() {
     await _signedInSettings(tester);
     for (final key in [
       'settingsSound',
+      'settingsGameSounds',
       'settingsAnimation',
       'settingsLowStimulation',
       'settingsHighContrast',

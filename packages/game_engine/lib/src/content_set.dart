@@ -4,6 +4,7 @@ library;
 
 import 'package:binaa_core_models/binaa_core_models.dart';
 
+import 'drawing.dart';
 import 'json_reader.dart';
 
 /// Shapes the engines can draw in code (D71 "Both": drawn shapes now,
@@ -26,7 +27,8 @@ sealed class ItemVisual {
         color: r.field('color', (v) => _enumByName(ItemColor.values, v)),
       ),
       'image' => ImageVisual(r.string('image')),
-      _ => throw r.error('kind', 'expected "shape" or "image"'),
+      'drawing' => DrawingVisual(Drawing.fromJson(r)),
+      _ => throw r.error('kind', 'expected "shape", "image" or "drawing"'),
     };
   }
 }
@@ -46,6 +48,14 @@ class ImageVisual extends ItemVisual {
 
   /// Path inside the content bundle, e.g. `shared/images/apple.png`.
   final String path;
+}
+
+/// A picture made of named parts, drawn in code from the content set
+/// (BK-130): each part can be coloured or put in place on its own.
+class DrawingVisual extends ItemVisual {
+  const DrawingVisual(this.drawing);
+
+  final Drawing drawing;
 }
 
 /// One content item.

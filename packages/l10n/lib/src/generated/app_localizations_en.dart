@@ -507,6 +507,327 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activityNameDefault => 'Game';
 
   @override
+  String get taxonomyDomainCog => 'Cognitive skills';
+
+  @override
+  String get taxonomyDomainAtt => 'Attention and concentration';
+
+  @override
+  String get taxonomyDomainVis => 'Visual perception';
+
+  @override
+  String get taxonomyDomainAud => 'Auditory perception';
+
+  @override
+  String get taxonomyDomainLng => 'Speech and language';
+
+  @override
+  String get taxonomyDomainMot => 'Motor skills';
+
+  @override
+  String get taxonomyDomainSoc => 'Social and emotional skills';
+
+  @override
+  String get taxonomyDomainAca => 'Academic readiness';
+
+  @override
+  String get taxonomyDomainDls => 'Daily living skills';
+
+  @override
+  String get taxonomySkillCogMem => 'Memory';
+
+  @override
+  String get taxonomySkillCogLog => 'Logical thinking';
+
+  @override
+  String get taxonomySkillCogPrb => 'Problem-solving';
+
+  @override
+  String get taxonomySkillCogCls => 'Classification';
+
+  @override
+  String get taxonomySkillCogSeq => 'Sequencing';
+
+  @override
+  String get taxonomySkillCogCae => 'Cause and effect';
+
+  @override
+  String get taxonomySkillCogPln => 'Planning';
+
+  @override
+  String get taxonomySkillCogRel => 'Understanding relationships';
+
+  @override
+  String get taxonomySkillAttVis => 'Visual attention';
+
+  @override
+  String get taxonomySkillAttAud => 'Auditory attention';
+
+  @override
+  String get taxonomySkillAttSel => 'Selective attention';
+
+  @override
+  String get taxonomySkillAttSus => 'Sustained attention';
+
+  @override
+  String get taxonomySkillAttShf => 'Attention shifting';
+
+  @override
+  String get taxonomySkillAttInh => 'Response inhibition';
+
+  @override
+  String get taxonomySkillAttVsr => 'Visual search';
+
+  @override
+  String get taxonomySkillVisDsc => 'Visual discrimination';
+
+  @override
+  String get taxonomySkillVisShp => 'Shape recognition';
+
+  @override
+  String get taxonomySkillVisCol => 'Color recognition';
+
+  @override
+  String get taxonomySkillVisMem => 'Visual memory';
+
+  @override
+  String get taxonomySkillVisFgr => 'Figure-ground perception';
+
+  @override
+  String get taxonomySkillVisSpa => 'Spatial relationships';
+
+  @override
+  String get taxonomySkillVisClo => 'Visual closure';
+
+  @override
+  String get taxonomySkillVisMas => 'Matching and sorting';
+
+  @override
+  String get taxonomySkillAudRec => 'Sound recognition';
+
+  @override
+  String get taxonomySkillAudDsc => 'Auditory discrimination';
+
+  @override
+  String get taxonomySkillAudMem => 'Auditory memory';
+
+  @override
+  String get taxonomySkillAudSeq => 'Sound sequencing';
+
+  @override
+  String get taxonomySkillAudIns => 'Following spoken instructions';
+
+  @override
+  String get taxonomySkillAudEnv => 'Identifying environmental sounds';
+
+  @override
+  String get taxonomySkillLngRec => 'Receptive language';
+
+  @override
+  String get taxonomySkillLngExp => 'Expressive language';
+
+  @override
+  String get taxonomySkillLngVoc => 'Vocabulary development';
+
+  @override
+  String get taxonomySkillLngNam => 'Naming objects';
+
+  @override
+  String get taxonomySkillLngSen => 'Sentence construction';
+
+  @override
+  String get taxonomySkillLngQst => 'Understanding questions';
+
+  @override
+  String get taxonomySkillLngIns => 'Following instructions';
+
+  @override
+  String get taxonomySkillLngSto => 'Story comprehension';
+
+  @override
+  String get taxonomySkillLngDes => 'Describing pictures';
+
+  @override
+  String get taxonomySkillMotFin => 'Fine motor skills';
+
+  @override
+  String get taxonomySkillMotHec => 'Hand-eye coordination';
+
+  @override
+  String get taxonomySkillMotFng => 'Finger control';
+
+  @override
+  String get taxonomySkillMotTrc => 'Tracing';
+
+  @override
+  String get taxonomySkillMotDnd => 'Dragging and dropping';
+
+  @override
+  String get taxonomySkillMotPln => 'Motor planning';
+
+  @override
+  String get taxonomySkillSocEmr => 'Emotion recognition';
+
+  @override
+  String get taxonomySkillSocSit => 'Understanding social situations';
+
+  @override
+  String get taxonomySkillSocRsp => 'Appropriate social responses';
+
+  @override
+  String get taxonomySkillSocTrn => 'Turn-taking';
+
+  @override
+  String get taxonomySkillSocCom => 'Communication';
+
+  @override
+  String get taxonomySkillSocReg => 'Emotional regulation';
+
+  @override
+  String get taxonomySkillSocDly => 'Daily life scenarios';
+
+  @override
+  String get taxonomySkillAcaNum => 'Number recognition';
+
+  @override
+  String get taxonomySkillAcaCnt => 'Counting';
+
+  @override
+  String get taxonomySkillAcaMth => 'Basic mathematical concepts';
+
+  @override
+  String get taxonomySkillAcaLet => 'Letter recognition';
+
+  @override
+  String get taxonomySkillAcaPho => 'Phonological awareness';
+
+  @override
+  String get taxonomySkillAcaRdr => 'Reading readiness';
+
+  @override
+  String get taxonomySkillAcaWrr => 'Writing readiness';
+
+  @override
+  String get taxonomySkillDlsHyg => 'Personal hygiene';
+
+  @override
+  String get taxonomySkillDlsDrs => 'Dressing';
+
+  @override
+  String get taxonomySkillDlsOrg => 'Organizing belongings';
+
+  @override
+  String get taxonomySkillDlsRtn => 'Understanding daily routines';
+
+  @override
+  String get taxonomySkillDlsSaf => 'Safety awareness';
+
+  @override
+  String get taxonomySkillDlsInd => 'Independence';
+
+  @override
+  String get taxonomyDomainOther => 'Another area';
+
+  @override
+  String get taxonomySkillOther => 'Another skill';
+
+  @override
+  String get gameNameMemoryCards => 'Memory matching cards';
+
+  @override
+  String get gameNameOddOneOut => 'Find the odd one out';
+
+  @override
+  String get gameNameSequenceComplete => 'Complete the sequence';
+
+  @override
+  String get gameNameMatchIdentical => 'Match identical objects';
+
+  @override
+  String get gameNameMatchRelated => 'Match related objects';
+
+  @override
+  String get gameNameSoundPicture => 'Match sounds with pictures';
+
+  @override
+  String get gameNameCategorySort => 'Sort objects into categories';
+
+  @override
+  String get gameNameHiddenObjects => 'Find hidden objects';
+
+  @override
+  String get gameNameMissingPart => 'Complete the missing picture';
+
+  @override
+  String get gameNameDragPuzzle => 'Drag and drop puzzles';
+
+  @override
+  String get gameNameTrace => 'Trace paths and shapes';
+
+  @override
+  String get gameNameEmotionFaces => 'Recognize facial emotions';
+
+  @override
+  String get gameNameRoutineOrder => 'Arrange daily routines';
+
+  @override
+  String get gameNameAudioInstructions => 'Follow audio instructions';
+
+  @override
+  String get gameNameRepeatSequence => 'Remember and repeat sequences';
+
+  @override
+  String get gameNameWhatIsMissing => 'Identify missing objects';
+
+  @override
+  String get gameNameCompare => 'Compare sizes and quantities';
+
+  @override
+  String get gameNameSentenceBuilder => 'Build sentences using pictures';
+
+  @override
+  String get gameNameSocialChoice => 'Identify appropriate social behavior';
+
+  @override
+  String get gameNameStory => 'Interactive educational stories';
+
+  @override
+  String get gameNameObjectFunction => 'Identify objects by their functions';
+
+  @override
+  String get gameNameMaze => 'Visual maze activities';
+
+  @override
+  String get gameNameSpotDifference => 'Spot the differences';
+
+  @override
+  String get gameNameColorsShapes => 'Identify colors and shapes';
+
+  @override
+  String get gameNameCounting => 'Interactive counting activities';
+
+  @override
+  String get gameNameRuleSwitch => 'Sort with a changing rule';
+
+  @override
+  String get gameNameTapOnly => 'Touch only the right pictures';
+
+  @override
+  String get gameNameCauseEffect => 'Cause and effect';
+
+  @override
+  String get gameNameBubbles => 'Pop the bubbles';
+
+  @override
+  String get gameNameColoring => 'Colour the picture';
+
+  @override
+  String get gameNameBuildSteps => 'Build it in steps';
+
+  @override
+  String get gameNameOther => 'Another game';
+
+  @override
   String get dashAppTitle => 'Binaa – Dashboard';
 
   @override
@@ -771,7 +1092,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashInviteEmailPending =>
-      'Automatic e-mail sending comes after the hosting decision (D7). Until then, copy the link and send it yourself.';
+      'Invitations are not e-mailed automatically yet. Copy the link and send it yourself.';
 
   @override
   String get dashCopyLink => 'Copy link';
@@ -948,7 +1269,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashRequestDeletionBody =>
-      'The request is recorded and the child is removed from devices at once. Deletion follows the retention policy, still pending decision D7. The request cannot be undone here.';
+      'The request is recorded and the child is removed from devices at once. The data is not deleted yet: deletion starts after the legal check of data protection. The request cannot be undone here.';
 
   @override
   String get dashAdminNote => 'Admin note';
@@ -1047,7 +1368,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dashRemoveEntryBody(String skill) {
-    return 'Remove the entry for skill $skill from the developmental profile?';
+    return 'Remove “$skill” from the developmental profile?';
   }
 
   @override
@@ -1072,14 +1393,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashAccommodationsSection => 'Accommodations';
 
   @override
-  String get dashTapToPlace => 'Tap instead of drag';
+  String get dashTapToPlace => 'Touch instead of drag';
 
   @override
   String get dashReinforcement => 'Reinforcement density';
 
   @override
   String get dashPendingClinicalOwner =>
-      'Values to be set with the clinical owner (D6)';
+      'The clinical lead will set the values later';
 
   @override
   String get dashSettingsSyncNote =>
@@ -1156,7 +1477,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashMfaSection => 'Two-step verification';
 
   @override
-  String get dashMfaLater => 'Later';
+  String get dashMfaLater => 'Not available yet';
 
   @override
   String get syncStatusTitle => 'Results';
@@ -1510,6 +1831,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSoundHint => 'Spoken guidance';
 
   @override
+  String get settingsGameSounds => 'Game sounds';
+
+  @override
+  String get settingsGameSoundsHint =>
+      'Short, soft tones. In low stimulation they stay off unless you turn them on here';
+
+  @override
   String get settingsAnimation => 'Animation';
 
   @override
@@ -1722,7 +2050,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashBackToProfile => 'Back to the profile';
 
   @override
-  String get dashBlockerAssetNotes => 'Asset notes incomplete';
+  String get dashBlockerAssetNotes => 'Picture notes are incomplete';
 
   @override
   String get dashBlockerTts => 'Contains machine-generated audio';
@@ -1859,11 +2187,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String dashLevelValue(String level) {
+    return 'Level $level';
+  }
+
+  @override
   String get dashDismiss => 'Dismiss';
 
   @override
   String dashDistractorsValue(String count) {
-    return '$count distractors';
+    return 'Other choices: $count';
   }
 
   @override
@@ -1879,7 +2212,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashFilterDomain => 'Domain';
 
   @override
-  String get dashFilterEngine => 'Engine';
+  String get dashFilterEngine => 'Game type';
 
   @override
   String get dashFilterHome => 'Suitable for home';
@@ -1945,7 +2278,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dashHintLevelsValue(String levels) {
-    return 'Hint levels: $levels';
+    return 'Hint steps: $levels';
   }
 
   @override
@@ -1998,7 +2331,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dashItemCriteriaMetDetail(String skill) {
-    return 'The goal for $skill reached the set criteria';
+    return 'The goal “$skill” reached the set criteria';
   }
 
   @override
@@ -2038,6 +2371,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashLibraryTitle => 'Activity library';
+
+  @override
+  String get dashActivityUnnamed => 'Activity';
 
   @override
   String get dashLocaleWarning => 'Not available in the child’s language';
@@ -2128,13 +2464,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashPause => 'Pause';
 
   @override
-  String dashPendingDecision(String id) {
-    return 'Pending decision $id';
-  }
-
-  @override
-  String dashPerWeek(String count) {
-    return '$count times a week';
+  String dashPerWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times a week',
+      one: 'Once a week',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2208,7 +2545,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashPreviewUnavailable =>
-      'Preview is not available for this activity in this dashboard version.';
+      'Preview is not available for this activity.';
 
   @override
   String get dashPublish => 'Publish';
@@ -2222,7 +2559,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dashQuestionsValue(String count) {
-    return '$count questions';
+    return 'Questions: $count';
   }
 
   @override
@@ -2361,12 +2698,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dashSuggestionCriteriaMet(String skill) {
-    return 'The goal for $skill may be ready for review';
+    return 'The goal “$skill” may be ready for review';
   }
 
   @override
   String dashSuggestionManyAssisted(String skill) {
-    return 'Many assisted trials in $skill: adjusting the level may help';
+    return 'Many assisted trials in “$skill”: adjusting the level may help';
   }
 
   @override
@@ -2735,8 +3072,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashPeriodLabel => 'Period';
 
   @override
-  String dashPeriodWeeks(String count) {
-    return '$count weeks';
+  String dashPeriodWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '1 week',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2786,7 +3129,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashRoleSecondary => 'Also practised';
 
   @override
-  String get dashSourceGame => 'Activity';
+  String get dashSourceGame => 'Game';
 
   @override
   String get dashSourceParentReport => 'Parent report';
@@ -2872,6 +3215,31 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get dashFeedbackTitle => 'What the parent said about it';
+
+  @override
+  String get dashFeedbackHelp =>
+      'Ready answers the parent chose after the activity. It is the family\'s view, not a measurement.';
+
+  @override
+  String get dashFeedbackLiked => 'The child liked it';
+
+  @override
+  String get dashFeedbackTired => 'The child was tired';
+
+  @override
+  String get dashFeedbackTooEasy => 'Too easy';
+
+  @override
+  String get dashFeedbackTooDifficult => 'Too difficult';
+
+  @override
+  String get dashFeedbackNeededHelp => 'The child needed help';
+
+  @override
+  String get dashFeedbackAll => 'Show all answers';
+
+  @override
   String get dashObservationsPeriod => 'Observations in this period';
 
   @override
@@ -2887,7 +3255,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dashSessionLine(String date, String place, String version) {
-    return '$date · $place · v$version';
+    return '$date · $place · version $version';
   }
 
   @override
@@ -2909,6 +3277,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashColErrorType => 'Error type';
+
+  @override
+  String get dashErrTypeOther => 'Another answer';
+
+  @override
+  String get dashErrTypePairMismatch => 'The two cards were different';
+
+  @override
+  String get dashErrTypeSimilar => 'Chose something similar or related';
+
+  @override
+  String get dashErrTypeInGroup => 'Chose one that belongs to the group';
+
+  @override
+  String get dashErrTypeStillThere => 'Chose one that was still there';
+
+  @override
+  String get dashErrTypeColour => 'Chose another colour';
+
+  @override
+  String get dashErrTypeShape => 'Chose another shape';
+
+  @override
+  String get dashErrTypeFeeling => 'Chose another feeling';
+
+  @override
+  String get dashErrTypeOffByOne => 'One more or one less';
+
+  @override
+  String get dashErrTypeNumber => 'Chose another number';
+
+  @override
+  String get dashErrTypeReversed => 'Chose the opposite';
+
+  @override
+  String get dashErrTypeOrder => 'A different order';
+
+  @override
+  String get dashErrTypeLeftOut => 'One was left out';
+
+  @override
+  String get dashErrTypePlace => 'Put in another place';
+
+  @override
+  String get dashErrTypeOldRule => 'Kept using the earlier rule';
+
+  @override
+  String get dashErrTypeEmptyPlace => 'Touched an empty place';
+
+  @override
+  String get dashErrTypeNoTouch => 'Did not touch the right picture';
+
+  @override
+  String get dashErrTypeExtraTouch =>
+      'Touched a picture that was not asked for';
 
   @override
   String get dashOutcomeCorrect => 'Correct';
@@ -3052,6 +3475,74 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get childRewardYours => 'It\'s yours!';
+
+  @override
+  String get childRewardsAllYours => 'All the stickers are yours!';
+
+  @override
+  String get childRewardsPrevious => 'Earlier stickers';
+
+  @override
+  String get childRewardsNext => 'More stickers';
+
+  @override
+  String get stickersTitle => 'My garden';
+
+  @override
+  String get stickersOpen => 'Open my garden';
+
+  @override
+  String get stickersBack => 'Back to my rewards';
+
+  @override
+  String stickersHint(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Pick a sticker and put it in the garden',
+      'other': 'Pick a sticker and put it in the garden',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get stickersSoon => 'Your first sticker is coming soon!';
+
+  @override
+  String get stickersGarden => 'The garden';
+
+  @override
+  String get stickersTray => 'Stickers not placed yet';
+
+  @override
+  String stickerName(String sticker) {
+    String _temp0 = intl.Intl.selectLogic(sticker, {
+      'headphones': 'Headphones',
+      'books': 'Books',
+      'puzzle': 'Puzzle',
+      'trophy': 'Trophy',
+      'rocket': 'Rocket',
+      'kite': 'Kite',
+      'cat': 'Cat',
+      'car': 'Car',
+      'butterfly': 'Butterfly',
+      'apple': 'Apple',
+      'boat': 'Boat',
+      'rabbit': 'Rabbit',
+      'train': 'Train',
+      'fish': 'Fish',
+      'strawberry': 'Strawberry',
+      'airplane': 'Airplane',
+      'elephant': 'Elephant',
+      'hat': 'Hat',
+      'bird': 'Bird',
+      'bus': 'Bus',
+      'turtle': 'Turtle',
+      'banana': 'Banana',
+      'bicycle': 'Bicycle',
+      'lion': 'Lion',
+      'other': 'Sticker',
+    });
+    return '$_temp0';
+  }
 
   @override
   String get childAvatarTitle => 'My picture';
@@ -3228,8 +3719,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashTabData => 'Retention and export';
 
   @override
-  String dashLastDays(String days) {
-    return 'Last $days days';
+  String dashLastDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Last $days days',
+      one: 'Last day',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3300,7 +3797,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashAuditHelp =>
-      'Who did what and when. Entries cannot be changed and hold codes, never clinical text.';
+      'Who did what and when. Entries cannot be changed and never contain clinical text.';
 
   @override
   String get dashAuditFilter => 'Show';
@@ -3351,7 +3848,212 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashAuditData => 'Data export and deletion';
 
   @override
-  String get dashAuditRetention => 'Retention job';
+  String get dashAuditRetention => 'Data retention';
+
+  @override
+  String get dashAuditActionSignedIn => 'A staff member signed in';
+
+  @override
+  String get dashAuditActionClinicalRead => 'An admin read clinical data';
+
+  @override
+  String get dashAuditActionProfileOpened => 'A child profile was opened';
+
+  @override
+  String get dashAuditActionAccountDeactivated => 'An account was deactivated';
+
+  @override
+  String get dashAuditActionRolesChanged => 'The roles of an account changed';
+
+  @override
+  String get dashAuditActionRoleGranted => 'A role was given';
+
+  @override
+  String get dashAuditActionRoleRevoked => 'A role was removed';
+
+  @override
+  String get dashAuditActionInvitationCreated => 'An invitation was created';
+
+  @override
+  String get dashAuditActionInvitationResent => 'An invitation was sent again';
+
+  @override
+  String get dashAuditActionInvitationCancelled =>
+      'An invitation was cancelled';
+
+  @override
+  String get dashAuditActionInvitationUsed => 'An invitation was accepted';
+
+  @override
+  String get dashAuditActionInvitationChanged => 'An invitation was changed';
+
+  @override
+  String get dashAuditActionChildCreated => 'A child was added';
+
+  @override
+  String get dashAuditActionChildUpdated => 'The record of a child was changed';
+
+  @override
+  String get dashAuditActionChildDeactivated =>
+      'A child profile was deactivated';
+
+  @override
+  String get dashAuditActionChildReactivated =>
+      'A child profile was reactivated';
+
+  @override
+  String get dashAuditActionChildNote => 'The admin note was changed';
+
+  @override
+  String get dashAuditActionGuardianLinked => 'A guardian was linked';
+
+  @override
+  String get dashAuditActionGuardianUnlinked => 'A guardian was unlinked';
+
+  @override
+  String get dashAuditActionCaseAssigned =>
+      'A specialist was assigned to a child';
+
+  @override
+  String get dashAuditActionCaseEnded => 'The assignment of a specialist ended';
+
+  @override
+  String get dashAuditActionConsentGiven => 'Consent was given';
+
+  @override
+  String get dashAuditActionConsentWithdrawn => 'Consent was withdrawn';
+
+  @override
+  String get dashAuditActionPlanCreated => 'A plan was created';
+
+  @override
+  String get dashAuditActionPlanSaved => 'A new plan version was saved';
+
+  @override
+  String get dashAuditActionGoalCreated => 'A goal was added';
+
+  @override
+  String get dashAuditActionGoalChanged => 'A goal was changed';
+
+  @override
+  String get dashAuditActionGoalClosed => 'A goal was closed';
+
+  @override
+  String get dashAuditActionAssignmentCreated => 'An activity was assigned';
+
+  @override
+  String get dashAuditActionAssignmentPaused =>
+      'An assigned activity was paused';
+
+  @override
+  String get dashAuditActionAssignmentResumed =>
+      'An assigned activity was resumed';
+
+  @override
+  String get dashAuditActionAssignmentReplaced =>
+      'An assigned activity was replaced';
+
+  @override
+  String get dashAuditActionAssignmentEnded => 'An assigned activity ended';
+
+  @override
+  String get dashAuditActionAssignmentEdited =>
+      'An assigned activity was changed';
+
+  @override
+  String get dashAuditActionDifficultyLocked => 'The difficulty was locked';
+
+  @override
+  String get dashAuditActionDifficultyUnlocked => 'The difficulty was unlocked';
+
+  @override
+  String get dashAuditActionFreePractice => 'Free practice was changed';
+
+  @override
+  String get dashAuditActionAssessment => 'An assessment was added or changed';
+
+  @override
+  String get dashAuditActionObservation =>
+      'An observation was added or changed';
+
+  @override
+  String get dashAuditActionObservationRemoved => 'An observation was removed';
+
+  @override
+  String get dashAuditActionObservationVisibility =>
+      'Who can see an observation was changed';
+
+  @override
+  String get dashAuditActionSuggestion => 'A suggestion was handled';
+
+  @override
+  String get dashAuditActionReviewMarked =>
+      'The results of a child were reviewed';
+
+  @override
+  String get dashAuditActionReleaseCreated =>
+      'Something was shared with parents';
+
+  @override
+  String get dashAuditActionReleaseRevoked =>
+      'Something shared with parents was withdrawn';
+
+  @override
+  String get dashAuditActionReleaseChanged =>
+      'Something shared with parents was changed';
+
+  @override
+  String get dashAuditActionContentDraft => 'An activity draft was saved';
+
+  @override
+  String get dashAuditActionContentStatus =>
+      'The review status of an activity changed';
+
+  @override
+  String get dashAuditActionContentPublished => 'An activity was published';
+
+  @override
+  String get dashAuditActionContentImported =>
+      'Activities were added to the library';
+
+  @override
+  String get dashAuditActionComfortSettings =>
+      'The comfort settings were changed';
+
+  @override
+  String get dashAuditActionAccommodations => 'The accommodations were changed';
+
+  @override
+  String get dashAuditActionCenterSettings =>
+      'The center settings were changed';
+
+  @override
+  String get dashAuditActionDataExported => 'The data of a child was exported';
+
+  @override
+  String get dashAuditActionDeletionRequested =>
+      'Deletion of the data of a child was requested';
+
+  @override
+  String get dashAuditActionDeletionChanged => 'A deletion request was updated';
+
+  @override
+  String get dashAuditActionRetentionCounted =>
+      'Data past its retention period was counted';
+
+  @override
+  String get dashAuditActionRetentionDeleted =>
+      'Data past its retention period was deleted';
+
+  @override
+  String get dashAuditActionUploadRefused =>
+      'Results sent by a device were refused';
+
+  @override
+  String get dashAuditActionPin => 'A PIN was set or locked';
+
+  @override
+  String get dashAuditActionOther => 'Another action';
 
   @override
   String get dashAuditColTime => 'Time';
@@ -3397,7 +4099,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashRetentionPending =>
-      'These periods are proposals until the legal check of data protection (decision D7). Until then nothing is deleted: the job only counts.';
+      'These periods are a draft and will be confirmed after the legal check of data protection. Until then nothing is deleted: the system only counts.';
 
   @override
   String get dashRetentionResults =>
@@ -3441,32 +4143,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashRetentionInvalid => 'Enter whole days from 1 to 3650.';
 
   @override
-  String get dashRetentionRunTitle => 'Dry run';
+  String get dashRetentionRunTitle => 'Trial count';
 
   @override
   String get dashRetentionRunHelp =>
-      'Counts what the retention job would handle today. A dry run changes nothing and is recorded in the audit log.';
+      'Counts how many records are past their period today. Counting changes nothing and is recorded in the audit log.';
 
   @override
-  String get dashRetentionRunAction => 'Run a dry run';
+  String get dashRetentionRunAction => 'Start counting';
 
   @override
   String dashRetentionRunDone(String date) {
-    return 'Dry run of $date: nothing was deleted.';
+    return 'Trial count of $date: nothing was deleted.';
   }
 
   @override
   String get dashRetentionCandidates => 'Past the period';
 
   @override
-  String get dashRetentionDeletionOff => 'Deletion is off until decision D7';
+  String get dashRetentionDeletionOff => 'Nothing is deleted yet';
 
   @override
   String get dashExportTitle => 'Data export on request';
 
   @override
   String get dashExportHelp =>
-      'Exports everything stored about one child as a JSON file, for a family\'s request. Each export is recorded in the audit log.';
+      'Exports everything stored about one child as a file, for a family\'s request. Each export is recorded in the audit log.';
 
   @override
   String get dashExportChild => 'Child';
@@ -3480,10 +4182,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dashExportDownload => 'Download JSON';
+  String get dashExportDownload => 'Download the file';
 
   @override
-  String get dashExportCopy => 'Copy JSON';
+  String get dashExportCopy => 'Copy the content';
 
   @override
   String get dashExportCopied => 'Copied';
@@ -3694,16 +4396,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashRecNotice =>
-      'Suggestions come from simple rules over the practice results of this period. They are not an assessment or a diagnosis. You decide: nothing changes until you save in the assignment panel.';
+      'Suggestions come from simple rules over the practice results of this period. They are not an assessment or a diagnosis. You decide: nothing changes until you save it on the assignment page.';
 
   @override
   String dashRecPendingD6(String trials, String raise, String lower) {
-    return 'Placeholder rules until the clinical lead sets them: at least $trials trials, raise at $raise% correct without help, more support below $lower%';
+    return 'Draft rules until the clinical lead confirms them: at least $trials trials, raise at $raise% correct without help, more support below $lower%.';
   }
 
   @override
   String get dashRecNone =>
-      'No suggestions for this period. Only activities in \"suggest changes\" mode without a lock, and goals without an activity, get suggestions.';
+      'No suggestions for this period. Suggestions appear only for activities set to “Suggest changes” whose difficulty is not locked, and for goals without an activity.';
 
   @override
   String dashRecRaise(String activity, String from, String to) {
@@ -3727,7 +4429,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dashRecGoal(String goal, String other) {
-    return 'Goal $goal has no activity yet: consider $other';
+    return 'The goal “$goal” has no activity yet: consider $other';
   }
 
   @override
@@ -3736,7 +4438,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dashRecOpenW06 => 'Review in the assignment panel';
+  String get dashRecOpenW06 => 'Review on the assignment page';
 
   @override
   String get dashRecOpenLibrary => 'Open the library';
@@ -3752,12 +4454,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'AI can only draft texts for you. It never decides, diagnoses, approves, publishes or changes a plan, and it never writes to parents or children.';
 
   @override
-  String get dashAiOff =>
-      'Off: needs the hosting and data protection decision first';
+  String get dashAiOff => 'Not available yet';
 
   @override
   String get dashAiPrivacy =>
-      'Only skill codes and counts are sent. No name, ID, birth date or notes.';
+      'Only skills and counts are sent. No name, birth date or notes.';
 
   @override
   String get dashAiDraftSummary => 'Draft a progress summary';
@@ -3780,20 +4481,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashBuilderSubtitle =>
-      'Build a new activity for an existing game from the picture banks. It is saved as a draft and goes through review before children can play it.';
+      'Build a new activity from an existing game and the available pictures. It is saved as a draft and goes through review before children can play it.';
 
   @override
   String get dashBuilderFormTitle => 'New activity';
 
   @override
   String get dashBuilderNotice =>
-      'Start from a game the app already has. Every activity is checked with the same rules as the app, then a reviewer who did not build it approves it and an admin publishes it. Only published activities can be assigned.';
+      'Start from a game the app already has. After you save it, a reviewer who did not build the activity approves it and an admin publishes it. Only published activities can be assigned.';
 
   @override
   String get dashBuilderEngine => 'Game';
 
   @override
-  String get dashBuilderBank => 'Picture bank';
+  String get dashBuilderBank => 'Pictures';
 
   @override
   String dashBuilderPictures(String count) {
@@ -3801,10 +4502,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get dashBuilderTags => 'Which pictures';
+  String get dashBuilderTags => 'Which group of pictures';
 
   @override
-  String get dashBuilderAllPictures => 'All pictures of the bank';
+  String get dashBuilderAllPictures => 'All pictures';
 
   @override
   String get dashBuilderSkill => 'Main skill';
@@ -3825,30 +4526,466 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashBuilderGirl => 'for a girl';
 
   @override
+  String get dashBuilderGameHelp => 'Choose the game the child will play.';
+
+  @override
+  String get dashBuilderBankHelp =>
+      'Only pictures that work with this game are listed.';
+
+  @override
+  String get dashBuilderSkillHelp => 'Only skills this game trains are listed.';
+
+  @override
+  String get dashBuilderQuestionsHelp =>
+      'Only numbers that work with this game are listed.';
+
+  @override
+  String get dashBuilderSettingsKept =>
+      'The pictures and answers of this game are already set and stay as they are. You can change the texts below.';
+
+  @override
+  String get dashBuilderBankAnimals => 'Animals';
+
+  @override
+  String get dashBuilderBankObjects => 'Everyday things';
+
+  @override
+  String get dashBuilderBankShapes => 'Coloured shapes';
+
+  @override
+  String get dashBuilderBankWords => 'Pictures with spoken words';
+
+  @override
+  String get dashBuilderBankEmotions => 'Faces and feelings';
+
+  @override
+  String get dashBuilderBankChoices => 'Things to choose and count';
+
+  @override
+  String get dashBuilderBankBasicShapes => 'Basic shapes and colours';
+
+  @override
+  String get dashBuilderBankCause => 'What happens next';
+
+  @override
+  String get dashBuilderBankSocial => 'Social situations';
+
+  @override
+  String get dashBuilderBankSentence => 'Words of a sentence';
+
+  @override
+  String get dashBuilderBankStory => 'Story pictures';
+
+  @override
+  String get dashBuilderBankColoring => 'Pictures to colour';
+
+  @override
+  String get dashBuilderBankBuilds => 'Things to build';
+
+  @override
+  String get dashBuilderBankOther => 'Other pictures';
+
+  @override
+  String get dashBuilderTagAnimal => 'Animals';
+
+  @override
+  String get dashBuilderTagWild => 'Wild animals';
+
+  @override
+  String get dashBuilderTagHomeAnimals => 'Pets and farm animals';
+
+  @override
+  String get dashBuilderTagFruit => 'Fruit';
+
+  @override
+  String get dashBuilderTagFood => 'Food';
+
+  @override
+  String get dashBuilderTagFoodAll => 'Food and fruit';
+
+  @override
+  String get dashBuilderTagClothes => 'Clothes';
+
+  @override
+  String get dashBuilderTagHousehold => 'Things at home';
+
+  @override
+  String get dashBuilderTagKitchen => 'Things in the kitchen';
+
+  @override
+  String get dashBuilderTagBedroom => 'Things in the bedroom';
+
+  @override
+  String get dashBuilderTagLivingRoom => 'Things in the living room';
+
+  @override
+  String get dashBuilderTagBathroom => 'Things in the bathroom';
+
+  @override
+  String get dashBuilderTagVehicle => 'Vehicles';
+
+  @override
+  String get dashBuilderTagCircle => 'Circles';
+
+  @override
+  String get dashBuilderTagSquare => 'Squares';
+
+  @override
+  String get dashBuilderTagTriangle => 'Triangles';
+
+  @override
+  String get dashBuilderTagStar => 'Stars';
+
+  @override
+  String get dashBuilderTagHeart => 'Hearts';
+
+  @override
+  String get dashBuilderTagDiamond => 'Diamonds';
+
+  @override
+  String get dashBuilderTagPurple => 'Purple';
+
+  @override
+  String get dashBuilderTagOrange => 'Orange';
+
+  @override
+  String get dashBuilderTagGreen => 'Green';
+
+  @override
+  String get dashBuilderTagBlue => 'Blue';
+
+  @override
+  String get dashBuilderTagBoyFaces => 'The boy’s faces';
+
+  @override
+  String get dashBuilderTagGirlFaces => 'The girl’s faces';
+
+  @override
+  String get dashBuilderTagWhole => 'Pictures that can be cut into parts';
+
+  @override
+  String get dashBuilderTagOther => 'A chosen group';
+
+  @override
+  String get dashBuilderParamCards => 'Cards in each question';
+
+  @override
+  String get dashBuilderParamAnswers => 'Answers to choose from';
+
+  @override
+  String get dashBuilderParamPairs => 'Pairs of cards';
+
+  @override
+  String get dashBuilderParamFlipBack => 'How long two cards stay open';
+
+  @override
+  String get dashBuilderParamOtherPictures => 'Number of other pictures';
+
+  @override
+  String get dashBuilderParamOtherPicturesHelp =>
+      'Extra pictures the child is not looking for. More pictures make it harder.';
+
+  @override
+  String get dashBuilderParamTargets => 'Things to find';
+
+  @override
+  String get dashBuilderParamBubbles => 'Bubbles to pop';
+
+  @override
+  String get dashBuilderParamOtherBubbles => 'Other bubbles';
+
+  @override
+  String get dashBuilderParamPace => 'How fast the bubbles move';
+
+  @override
+  String get dashBuilderOptionStill => 'They stand still';
+
+  @override
+  String get dashBuilderOptionSlow => 'Slow';
+
+  @override
+  String get dashBuilderOptionSteady => 'A little faster';
+
+  @override
+  String get dashBuilderParamPots => 'Number of colours offered';
+
+  @override
+  String get dashBuilderParamShowPlace => 'Show the place of the next part';
+
+  @override
+  String get dashBuilderParamLowest => 'Smallest number';
+
+  @override
+  String get dashBuilderParamHighest => 'Largest number';
+
+  @override
+  String get dashBuilderParamLayout => 'How the pictures are arranged';
+
+  @override
+  String get dashBuilderOptionLine => 'In tidy rows';
+
+  @override
+  String get dashBuilderOptionScattered => 'Scattered';
+
+  @override
+  String get dashBuilderParamQuestion => 'Question';
+
+  @override
+  String get dashBuilderOptionBigger => 'Which is bigger?';
+
+  @override
+  String get dashBuilderOptionSmaller => 'Which is smaller?';
+
+  @override
+  String get dashBuilderOptionMore => 'Which has more?';
+
+  @override
+  String get dashBuilderOptionLess => 'Which has less?';
+
+  @override
+  String get dashBuilderParamGhost =>
+      'How clearly the picture shows behind the pieces';
+
+  @override
+  String get dashBuilderParamGhostHelp =>
+      'A clearer picture helps the child more.';
+
+  @override
+  String get dashBuilderOptionHidden => 'Hidden';
+
+  @override
+  String get dashBuilderOptionFaint => 'Faint';
+
+  @override
+  String get dashBuilderOptionMedium => 'Medium';
+
+  @override
+  String get dashBuilderOptionClear => 'Clear';
+
+  @override
+  String get dashBuilderParamBasis => 'What decides the answer';
+
+  @override
+  String get dashBuilderParamOddBasis => 'What is different';
+
+  @override
+  String get dashBuilderParamPatternBy => 'What changes in the pattern';
+
+  @override
+  String get dashBuilderOptionSamePicture => 'The same picture';
+
+  @override
+  String get dashBuilderOptionColour => 'Colour';
+
+  @override
+  String get dashBuilderOptionShape => 'Shape';
+
+  @override
+  String get dashBuilderOptionGroup => 'Group (animals, food …)';
+
+  @override
+  String get dashBuilderOptionFeeling => 'Feeling';
+
+  @override
+  String get dashBuilderOptionCharacter => 'Person';
+
+  @override
+  String get dashBuilderParamColumns => 'Width of the maze';
+
+  @override
+  String get dashBuilderParamRows => 'Height of the maze';
+
+  @override
+  String get dashBuilderParamStart => 'Where the maze starts';
+
+  @override
+  String get dashBuilderOptionTopRight => 'Top right';
+
+  @override
+  String get dashBuilderOptionTopLeft => 'Top left';
+
+  @override
+  String get dashBuilderParamMove => 'How the child moves';
+
+  @override
+  String get dashBuilderOptionDrag => 'By dragging';
+
+  @override
+  String get dashBuilderOptionTap => 'By touching';
+
+  @override
+  String get dashBuilderOptionPad => 'With arrow buttons';
+
+  @override
+  String get dashBuilderParamPads => 'Pictures on the screen';
+
+  @override
+  String get dashBuilderParamLength => 'Steps to remember';
+
+  @override
+  String get dashBuilderParamSpeed => 'Time between two steps';
+
+  @override
+  String get dashBuilderParamPrefilled => 'Steps already in place';
+
+  @override
+  String get dashBuilderParamSwitch => 'Questions before the rule changes';
+
+  @override
+  String get dashBuilderParamPattern => 'Pattern';
+
+  @override
+  String get dashBuilderOptionPatternAB => 'Two take turns';
+
+  @override
+  String get dashBuilderOptionPatternABB => 'One, then two alike';
+
+  @override
+  String get dashBuilderOptionPatternAAB => 'Two alike, then one';
+
+  @override
+  String get dashBuilderOptionPatternABC => 'Three take turns';
+
+  @override
+  String get dashBuilderParamVisible => 'Length of the row';
+
+  @override
+  String get dashBuilderParamItems => 'Things in the picture';
+
+  @override
+  String get dashBuilderParamDifferences => 'Number of differences';
+
+  @override
+  String get dashBuilderParamGoShare => 'Share of pictures to touch';
+
+  @override
+  String get dashBuilderParamTolerance => 'Room around the line';
+
+  @override
+  String dashPercentValue(String value) {
+    return '$value%';
+  }
+
+  @override
+  String get dashBuilderOptionNarrow => 'Narrow (harder)';
+
+  @override
+  String get dashBuilderOptionWide => 'Wide (easier)';
+
+  @override
+  String get dashBuilderParamGuide => 'The line the child follows';
+
+  @override
+  String get dashBuilderOptionDotted => 'Dotted line';
+
+  @override
+  String get dashBuilderOptionFaded => 'Faint line';
+
+  @override
+  String get dashBuilderOptionStartDot => 'Only the starting point';
+
+  @override
+  String get dashBuilderParamArrows => 'Show direction arrows';
+
+  @override
+  String get dashBuilderParamShown => 'Things shown first';
+
+  @override
+  String get dashBuilderTextTitle => 'Name of the activity';
+
+  @override
+  String get dashBuilderTextInstruction => 'What the child is asked to do';
+
+  @override
+  String get dashBuilderTextCardBack =>
+      'Description of the back of a card, for screen readers';
+
+  @override
+  String dashBuilderTextCommand(String number) {
+    return 'Instruction $number';
+  }
+
+  @override
+  String dashBuilderTextQuestion(String number) {
+    return 'Question $number';
+  }
+
+  @override
+  String dashBuilderTextBasket(String number) {
+    return 'Name of group $number';
+  }
+
+  @override
+  String dashBuilderTextRule(String number) {
+    return 'Rule $number';
+  }
+
+  @override
+  String dashBuilderTextWord(String number) {
+    return 'Word on card $number';
+  }
+
+  @override
+  String dashBuilderTextPage(String number) {
+    return 'Story page $number';
+  }
+
+  @override
+  String dashBuilderTextAnswerOf(String number, String answer) {
+    return 'Question $number, answer $answer';
+  }
+
+  @override
+  String dashBuilderTextOther(String number) {
+    return 'Text $number';
+  }
+
+  @override
+  String dashBuilderFixText(String field) {
+    return 'Write this text: $field';
+  }
+
+  @override
+  String dashBuilderFixSetting(String field) {
+    return 'Choose another value for “$field”.';
+  }
+
+  @override
+  String dashBuilderFixPictures(String field) {
+    return 'There are not enough pictures for this choice. Choose a smaller number for “$field”, or a larger group of pictures.';
+  }
+
+  @override
+  String get dashBuilderFixBank =>
+      'These pictures do not work with this game. Choose other pictures.';
+
+  @override
+  String get dashBuilderFixSkill =>
+      'This game does not train this skill. Choose another skill.';
+
+  @override
+  String get dashBuilderFixOther =>
+      'These choices do not work together. Choose the game again to start over.';
+
+  @override
   String get dashBuilderAiDraft => 'Draft the texts with AI';
 
   @override
   String get dashBuilderCheck => 'Check';
 
   @override
-  String get dashBuilderValid => 'Ready: the activity follows the app\'s rules';
+  String get dashBuilderValid =>
+      'Everything is ready. You can preview or save it.';
 
   @override
-  String get dashBuilderInvalid => 'Fix these fields first:';
-
-  @override
-  String get dashBuilderFiles => 'Show files';
-
-  @override
-  String get dashBuilderFilesNote =>
-      'The same files as in the content folder of the repository. They can also be added there.';
+  String get dashBuilderInvalid => 'Before you go on:';
 
   @override
   String get dashBuilderSave => 'Save as draft';
 
   @override
-  String dashBuilderSaved(String id) {
-    return 'Saved as draft $id. Send it to review when it is ready.';
+  String dashBuilderSaved(String title) {
+    return '“$title” is saved as a draft. Send it to review when it is ready.';
   }
 
   @override
@@ -3859,17 +4996,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sent to review. A reviewer will find it in content review.';
 
   @override
-  String get dashBuilderVersions => 'Activities made with the builder';
+  String get dashBuilderVersions => 'Activities made here';
 
   @override
-  String get dashBuilderNoVersions =>
-      'No activities made with the builder yet.';
+  String get dashBuilderNoVersions => 'No activities have been made here yet.';
 
   @override
   String get dashBuilderOpenReview => 'Open content review';
 
   @override
-  String get dashBuilderNoEngines => 'No game is available for the builder.';
+  String get dashBuilderNoEngines => 'No game is available right now.';
 
   @override
   String get dashBuilderMade => 'Made with the builder';
@@ -3958,7 +5094,680 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get parentCommunicationTileHint =>
-      'Soon: messages, appointments and news';
+      'News, messages, appointments and documents';
+
+  @override
+  String commHomeAbout(String name) {
+    return 'About $name';
+  }
+
+  @override
+  String get commAnnouncements => 'News from the center';
+
+  @override
+  String get commMessages => 'Messages';
+
+  @override
+  String get commAppointments => 'Appointments';
+
+  @override
+  String get commDocuments => 'Documents and forms';
+
+  @override
+  String commUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new',
+      one: 'One new',
+      zero: 'Nothing new',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count wait for your answer',
+      one: 'One waits for your answer',
+      zero: 'Nothing waits for your answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commNew => 'New';
+
+  @override
+  String get commRefresh => 'Refresh';
+
+  @override
+  String get commNoChild =>
+      'When the center links your child to your account, you will find everything here.';
+
+  @override
+  String get commAnnouncementsEmpty => 'There is no news right now.';
+
+  @override
+  String get commNotUrgent =>
+      'This page is not for emergencies. Answers come during the working hours of the center. In an emergency, call the emergency services or go to the nearest hospital.';
+
+  @override
+  String commReaders(String names) {
+    return 'Your messages are read by: $names';
+  }
+
+  @override
+  String get commReadersGuardian =>
+      'The other guardian linked to this child reads them too.';
+
+  @override
+  String get commReadersAdmin =>
+      'The management of the center can read them only when needed, and the reason is recorded.';
+
+  @override
+  String get commMessageLabel => 'Write your message';
+
+  @override
+  String get commSend => 'Send';
+
+  @override
+  String get commSent => 'Sent.';
+
+  @override
+  String get commMessagesEmpty => 'No messages yet.';
+
+  @override
+  String get commConversation => 'Conversation (newest first)';
+
+  @override
+  String get commYou => 'You';
+
+  @override
+  String get commOtherGuardian => 'The other guardian';
+
+  @override
+  String get commNoSpecialist =>
+      'The center has not chosen a specialist for your child yet, so messages cannot be sent now.';
+
+  @override
+  String get commBlockedConsent =>
+      'Sending is not possible because consent is not recorded or was withdrawn. You can still read what is here.';
+
+  @override
+  String get commBlockedInactive =>
+      'Your child is not active at the center, so sending is not possible. You can still read what is here.';
+
+  @override
+  String get commOfflineCached =>
+      'No connection. This is the last copy kept on this device.';
+
+  @override
+  String get commErrorOffline =>
+      'No internet connection. Nothing was sent. Try again when you are connected.';
+
+  @override
+  String get commErrorOpenOffline =>
+      'No internet connection. Opening the file needs a connection.';
+
+  @override
+  String get commErrorChanged =>
+      'The center changed this before your answer. Look at the new version, then answer.';
+
+  @override
+  String get commErrorSend => 'It was not sent. Please try again in a moment.';
+
+  @override
+  String get commUpcoming => 'Coming appointments';
+
+  @override
+  String get commPast => 'Past and cancelled appointments';
+
+  @override
+  String get commUpcomingEmpty => 'No coming appointments.';
+
+  @override
+  String get commStatusProposed => 'Waits for your answer';
+
+  @override
+  String get commStatusConfirmed => 'Confirmed';
+
+  @override
+  String get commStatusChange => 'You asked for another time';
+
+  @override
+  String get commStatusCancelled => 'Cancelled';
+
+  @override
+  String get commStatusPast => 'Past';
+
+  @override
+  String commMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commPlaceCenter => 'At the center';
+
+  @override
+  String get commPlacePhone => 'Phone call';
+
+  @override
+  String get commPlaceVideo => 'Video call';
+
+  @override
+  String get commPurposeSession => 'Session';
+
+  @override
+  String get commPurposeFollowUp => 'Follow-up';
+
+  @override
+  String get commPurposeAssessment => 'Assessment visit';
+
+  @override
+  String get commPurposeParentMeeting => 'Meeting with the parent';
+
+  @override
+  String get commPurposeOther => 'Other appointment';
+
+  @override
+  String get commConfirm => 'Confirm';
+
+  @override
+  String get commAskChange => 'Ask for another time';
+
+  @override
+  String get commChangeWhy => 'What suits you better?';
+
+  @override
+  String get commReasonOtherDay => 'Another day';
+
+  @override
+  String get commReasonOtherTime => 'Another hour on the same day';
+
+  @override
+  String get commReasonOtherPlace => 'Another place, or a call';
+
+  @override
+  String get commReasonNotNeeded => 'I do not need this appointment';
+
+  @override
+  String get commNoteOptional => 'Short note (optional)';
+
+  @override
+  String get commSendRequest => 'Send request';
+
+  @override
+  String get commCancel => 'Back';
+
+  @override
+  String get commDocumentsTitle => 'Documents';
+
+  @override
+  String get commDocumentsEmpty =>
+      'The center has not shared any documents yet.';
+
+  @override
+  String get commOpenFile => 'Open the file';
+
+  @override
+  String get commFilePdf => 'PDF file';
+
+  @override
+  String get commFileImage => 'Picture';
+
+  @override
+  String commSizeKb(String size) {
+    return '$size KB';
+  }
+
+  @override
+  String commSizeMb(String size) {
+    return '$size MB';
+  }
+
+  @override
+  String get commFileDemo => 'This is an example, there is no file to open.';
+
+  @override
+  String get commFileError =>
+      'The file did not open. Please try again in a moment.';
+
+  @override
+  String get commFormsTitle => 'Forms';
+
+  @override
+  String get commFormsEmpty => 'There are no forms to fill in.';
+
+  @override
+  String get commFormOpen => 'Waiting for you to fill it in';
+
+  @override
+  String commFormSent(String date) {
+    return 'Sent on $date';
+  }
+
+  @override
+  String get commFormOnce =>
+      'You can send this form once. Check your answers before you send it.';
+
+  @override
+  String get commFormOptional => 'Optional';
+
+  @override
+  String get commFormMissing => 'Please answer the required questions first.';
+
+  @override
+  String get commFormQuestionMissing => 'This question needs an answer.';
+
+  @override
+  String get commFormNoAnswer => 'No answer';
+
+  @override
+  String get commAnswerLabel => 'Your answer';
+
+  @override
+  String get commFormReaders =>
+      'Your child\'s specialist reads your answers. The management of the center can read them after recording a reason.';
+
+  @override
+  String get commYes => 'Yes';
+
+  @override
+  String get commNo => 'No';
+
+  @override
+  String get commNotifAnnouncement =>
+      'The center published a new announcement.';
+
+  @override
+  String get commNotifMessage => 'There is a new message from the center.';
+
+  @override
+  String get commNotifAppointment =>
+      'There is news about an appointment at the center.';
+
+  @override
+  String get commNotifDocument => 'The center shared a new document or form.';
+
+  @override
+  String get commNotifPref =>
+      'News, messages, appointments and documents of the center';
+
+  @override
+  String get commStaffTitle => 'Contact with families';
+
+  @override
+  String get commStaffSubtitle =>
+      'Announcements, messages, appointments, documents and forms for parents';
+
+  @override
+  String get commStaffAnnouncements => 'Announcements';
+
+  @override
+  String get commStaffDocuments => 'Documents';
+
+  @override
+  String get commStaffNoConsent =>
+      'The parent has not given consent, or withdrew it, so nothing can be sent about this child.';
+
+  @override
+  String get commStaffUploadFailed =>
+      'The file did not arrive. Please try again.';
+
+  @override
+  String get commStaffNoChildren =>
+      'There are no children whose families you can contact. The management of the center assigns children to specialists.';
+
+  @override
+  String get commStaffPickChild =>
+      'Choose a child to read the conversation with the family.';
+
+  @override
+  String get commStaffNoMessagesYet => 'No messages';
+
+  @override
+  String commStaffLastFamily(String date) {
+    return 'Last message from the family: $date';
+  }
+
+  @override
+  String commStaffLastCenter(String date) {
+    return 'Last message from the center: $date';
+  }
+
+  @override
+  String commStaffUnread(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new messages',
+      one: '1 new message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String commStaffThreadTitle(String name) {
+    return 'Conversation with the family of $name';
+  }
+
+  @override
+  String get commStaffThreadNotice =>
+      'All guardians linked to the child and all specialists assigned to the child read the messages. The app tells families that answers come in working hours and that this is not for emergencies.';
+
+  @override
+  String get commStaffReadOnly =>
+      'Only the specialists assigned to the child write messages.';
+
+  @override
+  String get commStaffFamily => 'Family';
+
+  @override
+  String get commStaffCenter => 'Center';
+
+  @override
+  String get commStaffNewAnnouncement => 'New announcement';
+
+  @override
+  String get commStaffEditAnnouncement => 'Edit announcement';
+
+  @override
+  String get commStaffAnnouncementsEmpty => 'No announcements yet.';
+
+  @override
+  String get commStaffTitleAr => 'Title in Arabic';
+
+  @override
+  String get commStaffTitleEn => 'Title in English';
+
+  @override
+  String get commStaffTextAr => 'Text in Arabic';
+
+  @override
+  String get commStaffTextEn => 'Text in English';
+
+  @override
+  String get commStaffOneLanguage =>
+      'One language is enough. Families who use the other language see the same text.';
+
+  @override
+  String get commStaffAudience => 'For whom?';
+
+  @override
+  String get commStaffAllFamilies => 'All families';
+
+  @override
+  String get commStaffChosenFamilies => 'Families of chosen children';
+
+  @override
+  String get commStaffChild => 'Child';
+
+  @override
+  String get commStaffOnlyConsent =>
+      'Only children whose parents gave consent are listed here.';
+
+  @override
+  String get commStaffDraft => 'Draft';
+
+  @override
+  String get commStaffPublished => 'Published';
+
+  @override
+  String get commStaffWithdrawn => 'Withdrawn';
+
+  @override
+  String get commStaffSaveDraft => 'Save as draft';
+
+  @override
+  String get commStaffPublish => 'Publish';
+
+  @override
+  String get commStaffPublishTitle => 'Publish for the families?';
+
+  @override
+  String get commStaffPublishBody =>
+      'The families get a notification without the text. After publishing it cannot be changed, but it can be withdrawn.';
+
+  @override
+  String get commStaffWithdraw => 'Withdraw';
+
+  @override
+  String get commStaffWithdrawTitle => 'Withdraw this?';
+
+  @override
+  String get commStaffWithdrawBody => 'The families will not see it any more.';
+
+  @override
+  String get commStaffEdit => 'Edit';
+
+  @override
+  String get commStaffEditAgain => 'Edit and publish again';
+
+  @override
+  String get commStaffSaved => 'Saved.';
+
+  @override
+  String get commStaffDone => 'Done.';
+
+  @override
+  String commStaffReadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Read by $count parents',
+      one: 'Read by 1 parent',
+      zero: 'Nobody has read it yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commStaffNewAppointment => 'New appointment';
+
+  @override
+  String get commStaffAppointmentsEmpty => 'No appointments.';
+
+  @override
+  String get commStaffDate => 'Date';
+
+  @override
+  String get commStaffTime => 'Time';
+
+  @override
+  String get commStaffDuration => 'Length';
+
+  @override
+  String get commStaffPlace => 'Place';
+
+  @override
+  String get commStaffPurpose => 'Purpose';
+
+  @override
+  String get commStaffPropose => 'Send to the family';
+
+  @override
+  String get commStaffPastTime => 'Choose a time that is still to come.';
+
+  @override
+  String get commStaffWaiting => 'Waiting for the family';
+
+  @override
+  String get commStaffConfirmed => 'Confirmed by the family';
+
+  @override
+  String get commStaffChange => 'The family asks for another time';
+
+  @override
+  String get commStaffNewTime => 'Propose another time';
+
+  @override
+  String get commStaffCancelAppointment => 'Cancel the appointment';
+
+  @override
+  String get commStaffCancelTitle => 'Cancel this appointment?';
+
+  @override
+  String get commStaffCancelBody => 'The family gets a notification.';
+
+  @override
+  String get commStaffShareDocument => 'Share a file';
+
+  @override
+  String get commStaffFileHint => 'A PDF file or a picture, up to 10 MB.';
+
+  @override
+  String get commStaffChooseFile => 'Choose a file';
+
+  @override
+  String get commStaffFileType =>
+      'This type of file is not supported. Choose a PDF file or a picture.';
+
+  @override
+  String get commStaffFileSize => 'The file is larger than 10 MB.';
+
+  @override
+  String get commStaffFileBrowser => 'Choosing files works in the web browser.';
+
+  @override
+  String get commStaffShare => 'Share';
+
+  @override
+  String get commStaffNewForm => 'New form';
+
+  @override
+  String get commStaffEditForm => 'Edit form';
+
+  @override
+  String get commStaffFormsEmpty => 'No forms yet.';
+
+  @override
+  String get commStaffIntroAr => 'Introduction in Arabic (optional)';
+
+  @override
+  String get commStaffIntroEn => 'Introduction in English (optional)';
+
+  @override
+  String commStaffQuestion(int number) {
+    return 'Question $number';
+  }
+
+  @override
+  String get commStaffQuestionAr => 'Question in Arabic';
+
+  @override
+  String get commStaffQuestionEn => 'Question in English';
+
+  @override
+  String get commStaffQuestionKind => 'Kind of answer';
+
+  @override
+  String get commStaffKindYesNo => 'Yes or no';
+
+  @override
+  String get commStaffKindChoice => 'One choice from a list';
+
+  @override
+  String get commStaffKindText => 'Short text';
+
+  @override
+  String get commStaffRequired => 'An answer is required';
+
+  @override
+  String commStaffChoiceAr(int number) {
+    return 'Choice $number in Arabic';
+  }
+
+  @override
+  String commStaffChoiceEn(int number) {
+    return 'Choice $number in English';
+  }
+
+  @override
+  String get commStaffAddChoice => 'Add a choice';
+
+  @override
+  String get commStaffAddQuestion => 'Add a question';
+
+  @override
+  String get commStaffRemove => 'Remove';
+
+  @override
+  String get commStaffFormIncomplete =>
+      'Write a title, the text of every question, and at least two choices for every list.';
+
+  @override
+  String get commStaffFormPrivacy =>
+      'Ask only for what you need. Do not ask for health data or identity numbers.';
+
+  @override
+  String commStaffAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers',
+      one: '1 answer',
+      zero: 'No answers yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commStaffShowAnswers => 'Read the answers';
+
+  @override
+  String get commRetention =>
+      'Contact with families (messages, appointments, documents and forms)';
+
+  @override
+  String get commAuditAnnouncementSaved => 'Announcement saved';
+
+  @override
+  String get commAuditAnnouncementPublished => 'Announcement published';
+
+  @override
+  String get commAuditAnnouncementWithdrawn => 'Announcement withdrawn';
+
+  @override
+  String get commAuditMessageSent => 'Message sent to or by the family';
+
+  @override
+  String get commAuditAppointmentProposed => 'Appointment proposed';
+
+  @override
+  String get commAuditAppointmentConfirmed => 'Appointment confirmed';
+
+  @override
+  String get commAuditAppointmentChange => 'Another time asked for';
+
+  @override
+  String get commAuditAppointmentCancelled => 'Appointment cancelled';
+
+  @override
+  String get commAuditDocumentShared => 'File shared';
+
+  @override
+  String get commAuditDocumentWithdrawn => 'File withdrawn';
+
+  @override
+  String get commAuditFormSaved => 'Form saved';
+
+  @override
+  String get commAuditFormPublished => 'Form published';
+
+  @override
+  String get commAuditFormWithdrawn => 'Form withdrawn';
+
+  @override
+  String get commAuditFormAnswered => 'Form answered';
 
   @override
   String get dashInviteOpenApp => 'Open the invitation in the Binaa app';
@@ -3970,4 +5779,245 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dashInviteOpenAppFailed =>
       'The app did not open. Install the Binaa app on this device, then try again.';
+
+  @override
+  String get playNextGame => 'Next game';
+
+  @override
+  String playSessionProgress(int done, int total) {
+    return '$done of $total games today';
+  }
+
+  @override
+  String playPopThese(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Pop these',
+      'other': 'Pop these',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playColourName(String colour) {
+    String _temp0 = intl.Intl.selectLogic(colour, {
+      'purple': 'purple',
+      'orange': 'orange',
+      'green': 'green',
+      'blue': 'blue',
+      'magenta': 'pink',
+      'yellow': 'yellow',
+      'other': 'colour',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playColourModel(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'Colour it like this picture',
+      'other': 'Colour it like this picture',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playPartColoured(String part, String colour) {
+    return '$part: $colour';
+  }
+
+  @override
+  String playPartBlank(String part) {
+    return '$part: no colour yet';
+  }
+
+  @override
+  String playFinished(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'My picture is finished',
+      'other': 'My picture is finished',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playBuildModel(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'This is what you will build',
+      'other': 'This is what you will build',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get playBuildStage => 'Built so far';
+
+  @override
+  String playNewSticker(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'A new sticker for you!',
+      'other': 'A new sticker for you!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String playAllStickers(String gender) {
+    String _temp0 = intl.Intl.selectLogic(gender, {
+      'female': 'All the stickers are yours!',
+      'other': 'All the stickers are yours!',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String parentTodayTitle(String name) {
+    return 'Today with $name';
+  }
+
+  @override
+  String get parentTodayPlay => 'Play now';
+
+  @override
+  String get parentTodayDone =>
+      'Nothing left for today. Thank you for the time together!';
+
+  @override
+  String parentTodayTimesLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more times this week',
+      two: 'Twice more this week',
+      one: 'Once more this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get parentWeekDays => 'Practice days';
+
+  @override
+  String get parentWeekWorlds => 'This week your child practised';
+
+  @override
+  String get parentWeekPrevious => 'Previous week';
+
+  @override
+  String get parentWeekNext => 'Next week';
+
+  @override
+  String get parentIdeasTile => 'Ideas to play together';
+
+  @override
+  String get parentIdeasTileHint => 'Short games without a screen';
+
+  @override
+  String get parentIdeasTitle => 'Ideas to play together';
+
+  @override
+  String get parentIdeasSubtitle => 'Without a screen, with things from home';
+
+  @override
+  String get parentIdeaToday => 'Idea of the day';
+
+  @override
+  String get parentIdeaMore => 'All ideas';
+
+  @override
+  String get parentIdeasNote =>
+      'These are general ideas, not part of your child\'s plan.';
+
+  @override
+  String get parentIdeasFilterLabel => 'Choose a world';
+
+  @override
+  String get parentIdeasAll => 'All';
+
+  @override
+  String get parentIdeasFavourites => 'Favourites';
+
+  @override
+  String get parentIdeasNoFavourites =>
+      'No favourites yet. Tap the heart beside an idea to find it here.';
+
+  @override
+  String parentIdeaKeep(String title) {
+    return 'Add to favourites: $title';
+  }
+
+  @override
+  String parentIdeaUnkeep(String title) {
+    return 'Remove from favourites: $title';
+  }
+
+  @override
+  String get parentIdeasShowMore => 'More ideas';
+
+  @override
+  String get parentGamesTile => 'What each game is for';
+
+  @override
+  String get parentGamesTileHint => 'What the games train and how to help';
+
+  @override
+  String get parentGamesTitle => 'What each game is for';
+
+  @override
+  String get parentGamesSubtitle => 'What it trains and how you can help';
+
+  @override
+  String get parentGamesNote =>
+      'These are general tips for playing together. The specialist makes your child\'s plan.';
+
+  @override
+  String get parentFeedbackTitle => 'How did it go?';
+
+  @override
+  String get parentFeedbackHint =>
+      'Optional: choose one or more answers. Your child\'s specialist sees them, and you can change them today.';
+
+  @override
+  String get parentFeedbackLiked => 'My child liked it';
+
+  @override
+  String get parentFeedbackTired => 'My child was tired';
+
+  @override
+  String get parentFeedbackTooEasy => 'Too easy';
+
+  @override
+  String get parentFeedbackTooDifficult => 'Too difficult';
+
+  @override
+  String get parentFeedbackNeededHelp => 'My child needed help';
+
+  @override
+  String get parentFeedbackFailed =>
+      'The answer was not saved. Check the connection and try again.';
+
+  @override
+  String get parentReminderSection => 'Reminder';
+
+  @override
+  String get parentReminderSwitch => 'Reminder to play together';
+
+  @override
+  String get parentReminderHint =>
+      'One message on this device at the time you choose. You can turn it off at any time.';
+
+  @override
+  String parentReminderTime(String time) {
+    return 'Time: $time';
+  }
+
+  @override
+  String get parentReminderNotAllowed =>
+      'This device does not allow reminders. You can allow them in the device settings.';
+
+  @override
+  String get parentReminderMessageTitle => 'Time to play together';
+
+  @override
+  String get parentReminderMessageBody =>
+      'If it is a good moment, there are short games and ideas in the app.';
 }

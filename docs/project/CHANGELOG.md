@@ -1,5 +1,38 @@
 # Changelog
 
+## BK-030, BK-124, BK-125, BK-129 – BK-133, BK-135, BK-136: the open points of the critique (2026-12-22, same branch and PR)
+- Three new kinds of game: pop the bubbles, colouring, build in steps. 30 new activities; every world has at least five. Own card pictures for path games.
+- Without a specialist's plan the next game follows the last results on the device (thresholds **[Assumption – pending D6]**); the child sees no level.
+- Five soft game sounds, a character that greets and cheers, a garden for the stickers.
+- Communication module (D81): announcements, messages, appointments, documents and forms in the app (P06) and the dashboard (W12), with access rules in the database.
+- Parents: 37 ideas without a screen, ready answers after an activity (D82), page P08 "What each game is for", optional reminder on the device.
+- Dashboard: names instead of codes, guided activity builder, plain texts.
+- Android asks for two more permissions, only for the reminder: `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`. `compileSdk` 37. The release check allows exactly these.
+- New packages: `flutter_local_notifications`, `timezone`; `url_launcher` also in the app.
+- Everything clinical is a draft (D6). Open: D83, BK-137.
+- Not verified: real devices, iOS build, file upload on a real server, recordings of the ten new instructions (BK-134).
+
+## BK-126, BK-127, BK-128: voices, continuous play, parents, critique (2026-12-22, branch claude/dreamy-gates-0a2dxy)
+- Voices: eight Arabic clips also said the instruction for the voice model. Seven generated again, one cut. A test compares the length of each clip with its text. The next question waits for the end of the sentence. More sentences for "well done" and "try again".
+- Games: 49 in the list instead of 15 (48 playable): 19 already built but not offered, 15 new variants. All nine worlds have games. All are drafts (D6). `STORY` waits for its recorded pages.
+- Daily session for a child without a plan: five games of five worlds, other games each day **[Assumption – pending D6]**. One tap to the next game. The end screen shows the session and the way to the next sticker. Larger game boards.
+- Parents: what is open today, days and worlds of the week, idea of the day, page P07 "Ideas to play together", eight past weeks.
+- `docs/23-critica-app.md`: critique with 12 fixed and 23 open findings, backlog BK-129 – BK-136, and a prompt for ChatGPT. ChatGPT has not reviewed the app yet: it is not reachable from the cloud session.
+- One content test had a mocked limit of 100 kB; the shorter clips are below it, so the mock is now 50 kB. The real budget (D79) is unchanged.
+- Not verified: listening by a person, sound and touch on a real device.
+
+## BK-119: picture words and the listening game (2026-12-22, PR from binaa/bk-119-picture-words)
+- Two activities of "Match sounds with pictures" (draft): `ACT-SOUND_WORD-0001`, `0002`. The world "Speech" now has games for a child playing alone.
+- New content set `CS-WORDS-01`: 36 words with draft voices (D18) in Egyptian Arabic and English, and the spoken instruction.
+- Not verified: listening by a person, sound on a device.
+
+## BK-119: draft voices of the questions and instructions (2026-12-22, PR from binaa/bk-119-voices)
+- 158 clips (text-to-speech, D18): Egyptian Arabic and English, checked by transcription.
+- The feelings world is back for a child playing alone, in both languages.
+- 29 activities have a spoken instruction (new version, still draft).
+- Two voice models of the same family, because of a daily limit; which clip comes from which is in `report.json`.
+- Not verified: listening by a person (except 5 samples and two doubtful clips), sound on a device.
+
 ## BK-125: one Arabic wording in the app and the games (2026-12-22, PR from binaa/ux-arabic)
 - Everything written on a screen is simple Modern Standard Arabic (D64): 21 games, their questions and answers, and the child, game and parent pages. One word per action ("المس" for touch), hamza and tanwin corrected. Rule in `docs/21-screen-guidelines.md`.
 - Voices stay Egyptian Arabic (D18, D49); advice for parents stays plain Egyptian.

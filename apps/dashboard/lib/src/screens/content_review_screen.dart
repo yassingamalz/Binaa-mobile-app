@@ -162,7 +162,7 @@ class _VersionRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      activityTitle(context, a.title, a.activityId),
+                      activityTitle(context, a.title, engineId: a.engineId),
                       style: theme.textTheme.titleSmall?.copyWith(
                         color: tokens.ink,
                         fontWeight: BinaaFonts.bold,
@@ -173,11 +173,8 @@ class _VersionRow extends StatelessWidget {
                       spacing: BinaaSpacing.xs,
                       runSpacing: BinaaSpacing.xxs,
                       children: [
-                        CodeChip(
-                          '${a.activityId} v${a.version}',
-                          tone: ChipTone.neutral,
-                        ),
-                        CodeChip(a.primarySkill),
+                        StatusChip(l.dashVersionTitle('${a.version}')),
+                        SkillChip(a.primarySkill),
                         for (final b in version.blockers)
                           StatusChip(
                             blockerLabel(l, b),
@@ -273,7 +270,7 @@ class _ReviewDialogState extends State<_ReviewDialog> {
     final user = DashboardScope.of(context).session.user;
     final v = widget.version;
     final a = v.activity;
-    final title = activityTitle(context, a.title, a.activityId);
+    final title = activityTitle(context, a.title, engineId: a.engineId);
     final status = v.status;
     final blocked = v.blockers.isNotEmpty;
     final reviewer = user?.isSpecialist ?? false;

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-MEMORY_ANIMAL-0002",
+  "version": 1,
+  "engineId": "ENG.MEMORY_CARDS",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.MEM",
+    "secondary": [
+      "VIS.MEM",
+      "ATT.VIS"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_memory.mp3",
+      "audioGirl": "ar/audio/instr/instr_memory_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_memory.mp3"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 0,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": null,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": null,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "pairCount": 6,
+    "pairType": "identical",
+    "flipBackDelayMs": 1200
+  },
+  "contentRef": {
+    "contentSetId": "CS-ANIMALS-01",
+    "selection": "random",
+    "itemTags": {
+      "kind": "home"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Harder variant of ACT-MEMORY_ANIMAL-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-BUILD_STEPS-0002",
+  "version": 1,
+  "engineId": "ENG.BUILD_STEPS",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "COG",
+  "targetSkills": {
+    "primary": "COG.SEQ",
+    "secondary": [
+      "COG.PLN"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_build_steps.mp3",
+      "audioGirl": "ar/audio/instr/instr_build_steps_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_build_steps.mp3"
+    }
+  },
+  "questionCount": 2,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "builds": [
+      {
+        "item": "build_plant",
+        "extras": [
+          "household_spoon"
+        ]
+      },
+      {
+        "item": "build_sandwich",
+        "extras": [
+          "household_toothbrush"
+        ]
+      }
+    ],
+    "showPlace": false
+  },
+  "contentRef": {
+    "contentSetId": "CS-BUILDS-01",
+    "selection": "random",
+    "itemTags": {
+      "use": "order"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Four or five parts and one thing that does not belong. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. The instruction voice is not recorded yet."
+  }
+}

@@ -18,7 +18,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'bk064_helpers.dart';
 import 'helpers/devices.dart';
-import 'helpers/layout_checks.dart';
 import 'helpers/pump_app.dart';
 import 'helpers/test_fonts.dart';
 
@@ -72,7 +71,7 @@ void main() {
     // No score, no lock.
     expect(find.byIcon(Icons.lock_rounded), findsNothing);
     expect(tester.takeException(), isNull);
-    expect(layoutProblems(tester), isEmpty);
+    expect(worldLayoutProblems(tester), isEmpty);
     handle.dispose();
   });
 
@@ -90,7 +89,7 @@ void main() {
     expect(check.center.dx, greaterThan(card.right - card.width * 0.25));
     expect(check.center.dy, lessThan(card.top + card.height * 0.2));
     expect(tester.takeException(), isNull);
-    expect(layoutProblems(tester), isEmpty);
+    expect(worldLayoutProblems(tester), isEmpty);
     handle.dispose();
   });
 
@@ -180,7 +179,7 @@ void main() {
         findsNothing,
       );
       expect(tester.takeException(), isNull);
-      expect(layoutProblems(tester), isEmpty);
+      expect(worldLayoutProblems(tester), isEmpty);
     });
   }
 

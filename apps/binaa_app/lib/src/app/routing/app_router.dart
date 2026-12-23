@@ -26,7 +26,7 @@ import '../../child/coming_soon_screen.dart';
 import '../../child/skill_world.dart';
 import '../../child/skills_world_screen.dart';
 import '../../child/world_activities.dart'
-    show nextDemoActivityProvider, playedTodayProvider;
+    show nextDemoActivityProvider, nextInWorldProvider, playedTodayProvider;
 import '../../child/world_activities_screen.dart';
 import '../../choice/child_choice_screen.dart';
 import '../../common/feedback.dart';
@@ -40,12 +40,21 @@ import '../../features/child/child_comfort.dart';
 import '../../features/child/child_data.dart';
 import '../../features/child/progress_screen.dart';
 import '../../features/child/rewards_screens.dart';
+import '../../features/child/sticker_garden_screen.dart';
 import '../../features/child/today_activities_screen.dart';
+import '../../features/communication/comm_announcements_screen.dart';
+import '../../features/communication/comm_appointments_screen.dart';
+import '../../features/communication/comm_documents_screen.dart';
+import '../../features/communication/comm_form_screen.dart';
+import '../../features/communication/comm_home_screen.dart';
+import '../../features/communication/comm_messages_screen.dart';
 import '../../features/notifications/notification_models.dart';
 import '../../features/notifications/notifications_screen.dart';
 import '../../features/parent/parent_activities_screen.dart';
 import '../../features/parent/parent_export_screen.dart';
+import '../../features/parent/parent_games.dart';
 import '../../features/parent/parent_home_screen.dart';
+import '../../features/parent/parent_ideas.dart';
 import '../../features/parent/parent_progress_screens.dart';
 import '../../features/parent/parent_providers.dart' show parentChildProvider;
 import '../../features/settings/settings_screen.dart';
@@ -112,15 +121,29 @@ enum AppRoute {
   /// P04 – Recommendations and notes (BK-077, D26).
   parentNotes('P04', '/parent/notes'),
 
+  /// P07 – Ideas to play together, away from the screen (BK-128).
+  parentIdeas('P07', '/parent/ideas'),
+
+  /// P08 – What each game is for (BK-136), from P02 and P07. `from=ideas`
+  /// leads back to P07.
+  parentGames('P08', '/parent/games'),
+
   /// P03 summary to keep or share (BK-088, FR-RP-03).
   parentExport('P03-EXPORT', '/parent/progress/export'),
 
   /// A08 – Guardian notifications and their settings (BK-087).
   parentNotifications('A08', '/parent/notifications'),
 
-  /// P06 – Communication with the center (BK-030): coming-soon page until
-  /// the module is built (user, 2026-12-22).
+  /// P06 – Communication with the center (BK-030, D81): hub with four
+  /// tiles, and its pages.
   parentCommunication('P06', '/parent/communication'),
+  commAnnouncements('P06-NEWS', '/parent/communication/news'),
+  commMessages('P06-MESSAGES', '/parent/communication/messages'),
+  commAppointments('P06-APPOINTMENTS', '/parent/communication/appointments'),
+  commDocuments('P06-DOCUMENTS', '/parent/communication/documents'),
+
+  /// One form. Path parameter `formId`.
+  commForm('P06-FORM', '/parent/communication/forms/:formId'),
 
   /// P05 – Comfort settings of the selected child (BK-066, FR-PA-06).
   parentChildComfort('P05', '/parent/child-settings'),
@@ -162,6 +185,10 @@ enum AppRoute {
 
   /// C08 – Rewards and avatar (BK-067, D24).
   rewards('C08', '/child/:childRef/rewards'),
+
+  /// C-GARDEN – The child's sticker garden (BK-133, D24), opened from C08
+  /// and from the end screen of a game.
+  stickers('C-GARDEN', '/child/:childRef/stickers'),
 
   /// C09 – My progress (BK-067, D23).
   progress('C09', '/child/:childRef/progress'),
@@ -236,7 +263,9 @@ ChildDestination _railDestination(GoRouterState state) {
     return ChildDestination.skills;
   }
   if (name == AppRoute.achievements.id) return ChildDestination.achievements;
-  if (name == AppRoute.rewards.id) return ChildDestination.rewards;
+  if (name == AppRoute.rewards.id || name == AppRoute.stickers.id) {
+    return ChildDestination.rewards;
+  }
   if (name == AppRoute.progress.id) return ChildDestination.progress;
   if (name == AppRoute.comingSoon.id) {
     final from = state.uri.queryParameters[comingSoonFromParameter];
@@ -660,6 +689,7 @@ GoRouter createAppRouter({
                 context.goNamed(AppRoute.parentActivities.id),
             onOpenProgress: () => context.goNamed(AppRoute.parentProgress.id),
             onOpenNotes: () => context.goNamed(AppRoute.parentNotes.id),
+            onOpenIdeas: () => context.goNamed(AppRoute.parentIdeas.id),
             onOpenCommunication: () =>
                 context.goNamed(AppRoute.parentCommunication.id),
             onOpenNotifications: () =>
@@ -687,6 +717,7 @@ GoRouter createAppRouter({
           key: state.pageKey,
           child: ParentActivitiesScreen(
             onBack: () => context.goNamed(AppRoute.parentHome.id),
+            onOpenGames: () => context.goNamed(AppRoute.parentGames.id),
             onStartChildMode: (child) => startChildMode(context, child),
           ),
         ),
@@ -724,6 +755,10 @@ GoRouter createAppRouter({
               NotificationKind.planChanged => AppRoute.parentActivities.id,
               NotificationKind.progressShared => AppRoute.parentProgress.id,
               NotificationKind.noteShared => AppRoute.parentNotes.id,
+              NotificationKind.announcement => AppRoute.commAnnouncements.id,
+              NotificationKind.message => AppRoute.commMessages.id,
+              NotificationKind.appointment => AppRoute.commAppointments.id,
+              NotificationKind.document => AppRoute.commDocuments.id,
             }),
           ),
         ),
@@ -739,15 +774,95 @@ GoRouter createAppRouter({
         ),
       ),
       GoRoute(
+        name: AppRoute.parentIdeas.id,
+        path: AppRoute.parentIdeas.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: ParentIdeasScreen(
+            onBack: () => context.goNamed(AppRoute.parentHome.id),
+            onOpenGames: () => context.goNamed(
+              AppRoute.parentGames.id,
+              queryParameters: {fromParameter: 'ideas'},
+            ),
+          ),
+        ),
+      ),
+      GoRoute(
+        name: AppRoute.parentGames.id,
+        path: AppRoute.parentGames.path,
+        pageBuilder: (context, state) => NoTransitionPage<void>(
+          key: state.pageKey,
+          child: ParentGamesScreen(
+            onBack: () => context.goNamed(
+              state.uri.queryParameters[fromParameter] == 'ideas'
+                  ? AppRoute.parentIdeas.id
+                  : AppRoute.parentActivities.id,
+            ),
+          ),
+        ),
+      ),
+      GoRoute(
         name: AppRoute.parentCommunication.id,
         path: AppRoute.parentCommunication.path,
         pageBuilder: (context, state) => NoTransitionPage<void>(
           key: state.pageKey,
-          child: PortraitComingSoonScreen(
+          child: CommHomeScreen(
             onBack: () => context.goNamed(AppRoute.parentHome.id),
+            onOpenAnnouncements: () =>
+                context.goNamed(AppRoute.commAnnouncements.id),
+            onOpenMessages: () => context.goNamed(AppRoute.commMessages.id),
+            onOpenAppointments: () =>
+                context.goNamed(AppRoute.commAppointments.id),
+            onOpenDocuments: () => context.goNamed(AppRoute.commDocuments.id),
           ),
         ),
       ),
+      for (final (route, page)
+          in <(AppRoute, Widget Function(BuildContext, GoRouterState))>[
+            (
+              AppRoute.commAnnouncements,
+              (context, _) => CommAnnouncementsScreen(
+                onBack: () => context.goNamed(AppRoute.parentCommunication.id),
+              ),
+            ),
+            (
+              AppRoute.commMessages,
+              (context, _) => CommMessagesScreen(
+                onBack: () => context.goNamed(AppRoute.parentCommunication.id),
+              ),
+            ),
+            (
+              AppRoute.commAppointments,
+              (context, _) => CommAppointmentsScreen(
+                onBack: () => context.goNamed(AppRoute.parentCommunication.id),
+              ),
+            ),
+            (
+              AppRoute.commDocuments,
+              (context, _) => CommDocumentsScreen(
+                onBack: () => context.goNamed(AppRoute.parentCommunication.id),
+                onOpenForm: (id) => context.goNamed(
+                  AppRoute.commForm.id,
+                  pathParameters: {'formId': id},
+                ),
+              ),
+            ),
+            (
+              AppRoute.commForm,
+              (context, state) => CommFormScreen(
+                formId: state.pathParameters['formId']!,
+                onBack: () => context.goNamed(AppRoute.commDocuments.id),
+              ),
+            ),
+          ])
+        GoRoute(
+          name: route.id,
+          path: route.path,
+          pageBuilder: (context, state) => NoTransitionPage<void>(
+            key: state.pageKey,
+            child: page(context, state),
+          ),
+        ),
       GoRoute(
         name: AppRoute.parentChildComfort.id,
         path: AppRoute.parentChildComfort.path,
@@ -861,18 +976,16 @@ GoRouter createAppRouter({
             final assignment = state.uri.queryParameters[assignmentParameter];
             final fromToday =
                 state.uri.queryParameters[playerFromParameter] == 'today';
+            final container = ProviderScope.containerOf(context, listen: false);
             // Today's list (BK-063): the next open item, or none when
             // this is the last one (C06 "day completed").
+            List<TodayItem> todayItems() =>
+                container.read(todayActivitiesProvider).value ?? const [];
+            Set<String> doneToday() =>
+                container.read(playedTodayProvider).value ?? const {};
             TodayItem? nextOfToday() {
-              final container = ProviderScope.containerOf(
-                context,
-                listen: false,
-              );
-              final items =
-                  container.read(todayActivitiesProvider).value ?? const [];
-              final done =
-                  container.read(playedTodayProvider).value ?? const {};
-              for (final item in items) {
+              final done = doneToday();
+              for (final item in todayItems()) {
                 if (item.activityId != activityId &&
                     !done.contains(item.activityId)) {
                   return item;
@@ -885,7 +998,13 @@ GoRouter createAppRouter({
               AppRoute.todayActivities.id,
               pathParameters: {'childRef': ref},
             );
+            void toStickers() => context.goNamed(
+              AppRoute.stickers.id,
+              pathParameters: {'childRef': ref},
+            );
             if (fromToday) {
+              final items = todayItems();
+              final done = {...doneToday(), activityId};
               return NoTransitionPage<void>(
                 key: state.pageKey,
                 child: ChildComfortScope(
@@ -893,17 +1012,30 @@ GoRouter createAppRouter({
                     activityId: activityId,
                     assignmentId: assignment,
                     lastOfToday: nextOfToday() == null,
+                    nextActivityId: nextOfToday()?.activityId,
+                    session: items.length < 2
+                        ? null
+                        : (
+                            done: items
+                                .where((i) => done.contains(i.activityId))
+                                .length,
+                            total: items.length,
+                          ),
                     onExit: toToday,
+                    onStickers: toStickers,
                     onNewActivity: () {
                       final next = nextOfToday();
                       if (next == null) return toToday();
+                      // Straight into the next game (BK-127): the child
+                      // asked for it, one tap is enough.
                       context.goNamed(
-                        AppRoute.activityDetails.id,
+                        AppRoute.activityPlayer.id,
                         pathParameters: {
                           'childRef': ref,
                           'activityId': next.activityId,
                         },
                         queryParameters: {
+                          playerFromParameter: 'today',
                           if (next.assignmentId case final a? when a.isNotEmpty)
                             assignmentParameter: a,
                         },
@@ -918,6 +1050,7 @@ GoRouter createAppRouter({
               child: ChildComfortScope(
                 child: ActivityPlayerScreen(
                   activityId: activityId,
+                  onStickers: toStickers,
                   onExit: () => world == null
                       ? context.goNamed(
                           AppRoute.childHome.id,
@@ -931,10 +1064,16 @@ GoRouter createAppRouter({
                           },
                         ),
                   onNewActivity: () async {
-                    final next = await ProviderScope.containerOf(
-                      context,
-                      listen: false,
-                    ).read(nextDemoActivityProvider(activityId).future);
+                    final next = await (world == null
+                        ? container.read(
+                            nextDemoActivityProvider(activityId).future,
+                          )
+                        : container.read(
+                            nextInWorldProvider((
+                              world: world,
+                              activityId: activityId,
+                            )).future,
+                          ));
                     if (!context.mounted) return;
                     context.goNamed(
                       AppRoute.activityPlayer.id,
@@ -965,6 +1104,8 @@ GoRouter createAppRouter({
                     ? ChildScene.comingSoon
                     : top == AppRoute.todayActivities.id
                     ? ChildScene.today
+                    : top == AppRoute.stickers.id
+                    ? ChildScene.stickers
                     : top == AppRoute.achievements.id ||
                           top == AppRoute.rewards.id ||
                           top == AppRoute.progress.id
@@ -1049,7 +1190,31 @@ GoRouter createAppRouter({
               path: AppRoute.rewards.path,
               pageBuilder: (context, state) => NoTransitionPage<void>(
                 key: state.pageKey,
-                child: const RewardsScreen(),
+                child: RewardsScreen(
+                  onOpenGarden: () => context.goNamed(
+                    AppRoute.stickers.id,
+                    pathParameters: {
+                      'childRef':
+                          state.pathParameters['childRef'] ?? childRef(),
+                    },
+                  ),
+                ),
+              ),
+            ),
+            GoRoute(
+              name: AppRoute.stickers.id,
+              path: AppRoute.stickers.path,
+              pageBuilder: (context, state) => NoTransitionPage<void>(
+                key: state.pageKey,
+                child: StickerGardenScreen(
+                  onBack: () => context.goNamed(
+                    AppRoute.rewards.id,
+                    pathParameters: {
+                      'childRef':
+                          state.pathParameters['childRef'] ?? childRef(),
+                    },
+                  ),
+                ),
               ),
             ),
             GoRoute(

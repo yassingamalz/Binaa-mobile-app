@@ -102,5 +102,7 @@ After batch 07 the work went by blocks and pull requests: see `TIMELINE.md` and 
 | 19 | Specialist review workflow | docs/18-specialist-review.md | BK-027 |
 | 20 | Scalability and commercialization strategy | docs/19-scalability-commercialization.md | BK-028 |
 
+What the app still lacks: `docs/23-critica-app.md` (critique of 2026-12-22, backlog BK-129 – BK-136).
+
 ## Inputs
 - ChatGPT PRD v0.1 (`docs/source/Binaa_Unified_Platform_PRD_v0.1.md`): input only; reviewed in BK-031; scope depends on D20.

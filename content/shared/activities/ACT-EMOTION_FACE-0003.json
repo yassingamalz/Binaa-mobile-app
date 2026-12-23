@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-EMOTION_FACE-0003",
+  "version": 1,
+  "engineId": "ENG.EMOTION_FACES",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "SOC",
+  "targetSkills": {
+    "primary": "SOC.EMR",
+    "secondary": [
+      "LNG.VOC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_emotion_face.mp3",
+      "audioGirl": "ar/audio/instr/instr_emotion_face_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_emotion_face.mp3"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "emotion_happy": {
+        "audio": "ar/audio/words/emotion_happy.mp3",
+        "audioGirl": "ar/audio/words/emotion_happy_girl.mp3"
+      },
+      "emotion_sad": {
+        "audio": "ar/audio/words/emotion_sad.mp3",
+        "audioGirl": "ar/audio/words/emotion_sad_girl.mp3"
+      },
+      "emotion_surprised": {
+        "audio": "ar/audio/words/emotion_surprised.mp3",
+        "audioGirl": "ar/audio/words/emotion_surprised_girl.mp3"
+      }
+    },
+    "en": {
+      "emotion_happy": {
+        "audio": "en/audio/words/emotion_happy.mp3"
+      },
+      "emotion_sad": {
+        "audio": "en/audio/words/emotion_sad.mp3"
+      },
+      "emotion_surprised": {
+        "audio": "en/audio/words/emotion_surprised.mp3"
+      }
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 1,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "taskMode": "word_to_face",
+    "optionsCount": 2,
+    "emotionSet": [
+      "happy",
+      "sad",
+      "surprised"
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-EMOTIONS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Two faces at a time, three feelings that look very different: the first step. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]."
+  }
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "guideId": "PG-MOT",
-  "version": 1,
+  "version": 2,
   "locales": [
     "ar",
     "en"
@@ -9,7 +9,11 @@
   "domain": "MOT",
   "skills": [
     "MOT.FIN",
-    "MOT.HEC"
+    "MOT.HEC",
+    "MOT.FNG",
+    "MOT.TRC",
+    "MOT.DND",
+    "MOT.PLN"
   ],
   "review": {
     "status": "draft",

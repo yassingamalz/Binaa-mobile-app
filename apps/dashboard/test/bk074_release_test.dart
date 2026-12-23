@@ -37,7 +37,7 @@ void main() {
     );
     expect(confirm.enabled, isFalse, reason: 'skill and text required');
     await _tap(tester, const Key('releaseSkill'));
-    await tester.tap(find.text('VIS.DSC').last);
+    await tester.tap(find.text('Visual discrimination').last);
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const Key('releaseAr')),

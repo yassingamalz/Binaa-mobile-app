@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-ROUTINE_ORDER-0001",
-  "version": 2,
+  "version": 3,
   "engineId": "ENG.ROUTINE_ORDER",
   "locales": [
     "ar",
@@ -18,10 +18,13 @@
   "difficulty": "D1",
   "instructions": {
     "ar": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_routine_order.mp3",
+      "audioGirl": "ar/audio/instr/instr_routine_order_girl.mp3"
     },
     "en": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_routine_order.mp3"
     }
   },
   "questionCount": 2,

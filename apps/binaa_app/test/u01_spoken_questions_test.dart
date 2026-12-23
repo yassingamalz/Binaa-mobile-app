@@ -113,6 +113,9 @@ void main() {
 
   test('today and the next activity skip it', () async {
     final c = _container();
+    // Listened to, as the screen does: the child's stored gender arrives
+    // while the session is made and starts it anew (BK-129).
+    c.listen(todayActivitiesProvider, (_, _) {});
     final today = await c.read(todayActivitiesProvider.future);
     expect(today, isNotEmpty);
     expect([for (final t in today) t.activityId], isNot(contains(_emotion)));
@@ -141,10 +144,15 @@ void main() {
         bundledContentFilesProvider.overrideWith((ref) async => _allDeclared()),
       ],
     );
-    final word = h.voice.played.single;
+    final instruction =
+        '${contentAssetRoot}ar/audio/instr/instr_emotion_face_girl.mp3';
+    expect(h.voice.played, hasLength(2));
+    expect(h.voice.played.first, instruction);
+    final word = h.voice.played.last;
     expect(word, startsWith('${contentAssetRoot}ar/audio/words/emotion_'));
     await tester.tap(find.byKey(const Key('promptReplay')));
-    expect(h.voice.played, [word, word]);
+    // The speaker repeats the instruction and the word.
+    expect(h.voice.played, [instruction, word, instruction, word]);
 
     // The next question says its own word.
     await tester.tap(answerCard(currentAnswer(tester).right));
@@ -164,7 +172,7 @@ void main() {
         bundledContentFilesProvider.overrideWith((ref) async => const {}),
       ],
     );
-    expect(h.voice.played, isEmpty);
+    expect(h.voice.played.where((p) => p.contains('/words/')), isEmpty);
   });
 
   testWidgets('a colour question shows the colour', (tester) async {

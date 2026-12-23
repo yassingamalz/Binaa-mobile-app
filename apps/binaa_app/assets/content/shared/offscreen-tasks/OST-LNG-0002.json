@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "taskId": "OST-LNG-0002",
+  "version": 1,
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "LNG",
+  "primarySkill": "LNG.DES",
+  "suggestedFrequencyPerWeek": 2,
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Demo draft of BK-135 [Assumption – pending D6]: wording and frequency are placeholders for the specialists; not a clinical setting."
+  }
+}

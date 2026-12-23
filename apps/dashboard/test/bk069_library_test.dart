@@ -49,7 +49,7 @@ void main() {
     // Without a child, the library offers preview only.
     expect(find.byKey(const Key('assign_ACT-ODD_SHAPE-0001')), findsNothing);
 
-    await _pick(tester, const Key('filterDomain'), 'COG');
+    await _pick(tester, const Key('filterDomain'), 'Cognitive skills');
     expect(find.byKey(const Key('activity_ACT-ODD_SHAPE-0001')), findsNothing);
     expect(
       find.byKey(const Key('activity_ACT-MEMORY_ANIMAL-0001')),
@@ -57,7 +57,7 @@ void main() {
     );
     await _pick(tester, const Key('filterDomain'), 'All');
 
-    await _pick(tester, const Key('filterSkill'), 'VIS.DSC');
+    await _pick(tester, const Key('filterSkill'), 'Visual discrimination');
     expect(
       find.byKey(const Key('activity_ACT-ODD_SHAPE-0001')),
       findsOneWidget,
@@ -68,7 +68,7 @@ void main() {
     );
     await _pick(tester, const Key('filterSkill'), 'All');
 
-    await _pick(tester, const Key('filterEngine'), 'ENG.MATCH_IDENTICAL');
+    await _pick(tester, const Key('filterEngine'), 'Match identical objects');
     expect(find.byKey(const Key('activity_ACT-ODD_SHAPE-0001')), findsNothing);
     expect(
       find.byKey(const Key('activity_ACT-MATCH_SHAPE-0001')),

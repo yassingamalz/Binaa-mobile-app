@@ -5,5 +5,31 @@
     "Do daily routines in the same order each day.",
     "Let your child do one more step alone each week.",
     "Praise the effort, not only the result."
-  ]
+  ],
+  "games": {
+    "DLS.HYG": {
+      "whatItTrains": "Knowing the steps of keeping clean, like washing hands.",
+      "howToHelp": "After the game, do the same steps together in the bathroom."
+    },
+    "DLS.DRS": {
+      "whatItTrains": "Knowing what to wear and in which order.",
+      "howToHelp": "Let your child put on one piece alone in the morning."
+    },
+    "DLS.ORG": {
+      "whatItTrains": "Putting each thing in its place.",
+      "howToHelp": "Give each kind of toy a box with a picture on it."
+    },
+    "DLS.RTN": {
+      "whatItTrains": "Knowing the order of the day.",
+      "howToHelp": "Say what comes next: \"We eat, then we wash our hands\"."
+    },
+    "DLS.SAF": {
+      "whatItTrains": "Knowing what is dangerous and what to do.",
+      "howToHelp": "Show the real thing while you are there and say \"This is hot, we do not touch it\"."
+    },
+    "DLS.IND": {
+      "whatItTrains": "Doing everyday things with less help.",
+      "howToHelp": "Wait before you help, and help only with the hard step."
+    }
+  }
 }

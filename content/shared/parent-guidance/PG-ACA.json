@@ -1,16 +1,20 @@
 {
   "schemaVersion": 1,
   "guideId": "PG-ACA",
-  "version": 1,
+  "version": 2,
   "locales": [
     "ar",
     "en"
   ],
   "domain": "ACA",
   "skills": [
-    "ACA.CNT",
     "ACA.NUM",
-    "ACA.LET"
+    "ACA.CNT",
+    "ACA.MTH",
+    "ACA.LET",
+    "ACA.PHO",
+    "ACA.RDR",
+    "ACA.WRR"
   ],
   "review": {
     "status": "draft",

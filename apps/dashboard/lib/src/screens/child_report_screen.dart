@@ -1,5 +1,6 @@
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -238,7 +239,7 @@ class _ReportPage extends StatelessWidget {
                   key: Key('reportGoal_${g.goal.id}'),
                   padding: const EdgeInsets.only(bottom: BinaaSpacing.xs),
                   child: Text(
-                    '${g.goal.skillId} · ${reportGoalState(l, g)}'
+                    '${skillName(l, g.goal.skillId)} · ${reportGoalState(l, g)}'
                     '${g.goal.clinicalText.isEmpty ? '' : ' — ${g.goal.clinicalText}'}',
                     style: body,
                   ),

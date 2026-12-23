@@ -1,0 +1,920 @@
+{
+  "contentSetId": "CS-PICTURES-01",
+  "version": 2,
+  "items": [
+    {
+      "itemId": "picture_fish",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "tail",
+            "label": "part_tail",
+            "color": "purple",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 61 60 L 99 36 Q 89 60 99 84 Z"
+              }
+            ]
+          },
+          {
+            "partId": "fin",
+            "label": "part_fin",
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 24 48 Q 34 3 64 5 Q 57 26 66 48 Z"
+              }
+            ]
+          },
+          {
+            "partId": "body",
+            "label": "part_body",
+            "color": "orange",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 40,
+                "cy": 63,
+                "rx": 36,
+                "ry": 24
+              }
+            ]
+          },
+          {
+            "partId": "eye",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 22,
+                "cy": 57,
+                "rx": 5.5,
+                "ry": 5.5
+              }
+            ]
+          },
+          {
+            "partId": "pupil",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 21,
+                "cy": 57,
+                "rx": 2.6,
+                "ry": 2.6
+              }
+            ]
+          },
+          {
+            "partId": "smile",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 8 69 Q 16 75 23 70 Q 16 78 8 69 Z"
+              }
+            ]
+          }
+        ]
+      },
+      "label": "picture_fish",
+      "tags": {
+        "use": "coloring",
+        "level": "easy"
+      }
+    },
+    {
+      "itemId": "picture_flower",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "stem",
+            "fixed": true,
+            "color": "green",
+            "tint": -0.2,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 48,
+                "y": 50,
+                "w": 4,
+                "h": 48,
+                "r": 2
+              }
+            ]
+          },
+          {
+            "partId": "leaves",
+            "label": "part_leaves",
+            "color": "green",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 50 97 Q 54 70 95 59 Q 91 97 50 97 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 50 97 Q 46 70 5 59 Q 9 97 50 97 Z"
+              }
+            ]
+          },
+          {
+            "partId": "petals",
+            "label": "part_petals",
+            "color": "magenta",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 14.2,
+                "rx": 13,
+                "ry": 13
+              },
+              {
+                "kind": "ellipse",
+                "cx": 69.8,
+                "cy": 25.2,
+                "rx": 13,
+                "ry": 13
+              },
+              {
+                "kind": "ellipse",
+                "cx": 69.8,
+                "cy": 43.9,
+                "rx": 13,
+                "ry": 13
+              },
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 54.9,
+                "rx": 13,
+                "ry": 13
+              },
+              {
+                "kind": "ellipse",
+                "cx": 30.2,
+                "cy": 43.9,
+                "rx": 13,
+                "ry": 13
+              },
+              {
+                "kind": "ellipse",
+                "cx": 30.2,
+                "cy": 25.2,
+                "rx": 13,
+                "ry": 13
+              }
+            ]
+          },
+          {
+            "partId": "centre",
+            "label": "part_centre",
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 34,
+                "rx": 18.6,
+                "ry": 18.6
+              }
+            ]
+          },
+          {
+            "partId": "eyes",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 44,
+                "cy": 32,
+                "rx": 2,
+                "ry": 2.6
+              },
+              {
+                "kind": "ellipse",
+                "cx": 56,
+                "cy": 32,
+                "rx": 2,
+                "ry": 2.6
+              }
+            ]
+          },
+          {
+            "partId": "smile",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 43 39 Q 50 46 57 39 Q 50 50 43 39 Z"
+              }
+            ]
+          }
+        ]
+      },
+      "label": "picture_flower",
+      "tags": {
+        "use": "coloring",
+        "level": "easy"
+      }
+    },
+    {
+      "itemId": "picture_house",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "sun",
+            "label": "part_sun",
+            "color": "orange",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 81,
+                "cy": 18.8,
+                "rx": 18.6,
+                "ry": 18.6
+              }
+            ]
+          },
+          {
+            "partId": "wall",
+            "label": "part_wall",
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 12,
+                "y": 48,
+                "w": 72,
+                "h": 50
+              }
+            ]
+          },
+          {
+            "partId": "roof",
+            "label": "part_roof",
+            "color": "magenta",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 3 50 L 48 8 L 93 50 Z"
+              }
+            ]
+          },
+          {
+            "partId": "door",
+            "label": "part_door",
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 43,
+                "y": 58,
+                "w": 38,
+                "h": 40,
+                "r": 3
+              }
+            ]
+          },
+          {
+            "partId": "window",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 17,
+                "y": 60,
+                "w": 20,
+                "h": 18,
+                "r": 2
+              }
+            ]
+          },
+          {
+            "partId": "frame",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 26.3,
+                "y": 60,
+                "w": 1.4,
+                "h": 18
+              },
+              {
+                "kind": "rect",
+                "x": 17,
+                "y": 68.3,
+                "w": 20,
+                "h": 1.4
+              }
+            ]
+          },
+          {
+            "partId": "knob",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 74,
+                "cy": 80,
+                "rx": 2,
+                "ry": 2
+              }
+            ]
+          }
+        ]
+      },
+      "label": "picture_house",
+      "tags": {
+        "use": "coloring",
+        "level": "medium"
+      }
+    },
+    {
+      "itemId": "picture_car",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "sun",
+            "label": "part_sun",
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 18.8,
+                "cy": 18.8,
+                "rx": 18.6,
+                "ry": 18.6
+              }
+            ]
+          },
+          {
+            "partId": "cabin",
+            "label": "part_cabin",
+            "color": "green",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 26 52 L 40 14 L 72 14 L 88 52 Z"
+              }
+            ]
+          },
+          {
+            "partId": "windows",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.7,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 36 48 L 45 25 L 54 25 L 54 48 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 58 48 L 58 25 L 69 25 L 79 48 Z"
+              }
+            ]
+          },
+          {
+            "partId": "body",
+            "label": "part_body",
+            "color": "orange",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 3,
+                "y": 44,
+                "w": 94,
+                "h": 38,
+                "r": 10
+              }
+            ]
+          },
+          {
+            "partId": "wheels",
+            "label": "part_wheels",
+            "color": "purple",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 26,
+                "cy": 81,
+                "rx": 18.6,
+                "ry": 18.6
+              },
+              {
+                "kind": "ellipse",
+                "cx": 74,
+                "cy": 81,
+                "rx": 18.6,
+                "ry": 18.6
+              }
+            ]
+          },
+          {
+            "partId": "hubs",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 26,
+                "cy": 81,
+                "rx": 6,
+                "ry": 6
+              },
+              {
+                "kind": "ellipse",
+                "cx": 74,
+                "cy": 81,
+                "rx": 6,
+                "ry": 6
+              }
+            ]
+          },
+          {
+            "partId": "light",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 92,
+                "cy": 56,
+                "rx": 4,
+                "ry": 5
+              }
+            ]
+          }
+        ]
+      },
+      "label": "picture_car",
+      "tags": {
+        "use": "coloring",
+        "level": "medium"
+      }
+    },
+    {
+      "itemId": "picture_boat",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "mast",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 48.6,
+                "y": 6,
+                "w": 2.8,
+                "h": 57,
+                "r": 1
+              }
+            ]
+          },
+          {
+            "partId": "big_sail",
+            "label": "part_big_sail",
+            "color": "magenta",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 53 6 L 53 57 L 94 57 Z"
+              }
+            ]
+          },
+          {
+            "partId": "small_sail",
+            "label": "part_small_sail",
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 47 14 L 47 57 L 8 57 Z"
+              }
+            ]
+          },
+          {
+            "partId": "hull",
+            "label": "part_hull",
+            "color": "orange",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 6 61 L 96 61 Q 88 98 70 98 L 30 98 Q 12 98 6 61 Z"
+              }
+            ]
+          },
+          {
+            "partId": "holes",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 34,
+                "cy": 80,
+                "rx": 4,
+                "ry": 4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 80,
+                "rx": 4,
+                "ry": 4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 66,
+                "cy": 80,
+                "rx": 4,
+                "ry": 4
+              }
+            ]
+          }
+        ]
+      },
+      "label": "picture_boat",
+      "tags": {
+        "use": "coloring",
+        "level": "medium"
+      }
+    },
+    {
+      "itemId": "picture_butterfly",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "low_wings",
+            "label": "part_low_wings",
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 50 56 Q 88 50 90 70 Q 88 97 70 95 Q 56 90 50 60 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 50 56 Q 12 50 10 70 Q 12 97 30 95 Q 44 90 50 60 Z"
+              }
+            ]
+          },
+          {
+            "partId": "big_wings",
+            "label": "part_big_wings",
+            "color": "magenta",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 50 54 Q 54 10 82 8 Q 99 14 97 34 Q 94 58 50 56 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 50 54 Q 46 10 18 8 Q 1 14 3 34 Q 6 58 50 56 Z"
+              }
+            ]
+          },
+          {
+            "partId": "spots",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 78,
+                "cy": 30,
+                "rx": 7,
+                "ry": 8
+              },
+              {
+                "kind": "ellipse",
+                "cx": 22,
+                "cy": 30,
+                "rx": 7,
+                "ry": 8
+              },
+              {
+                "kind": "ellipse",
+                "cx": 74,
+                "cy": 76,
+                "rx": 5,
+                "ry": 5
+              },
+              {
+                "kind": "ellipse",
+                "cx": 26,
+                "cy": 76,
+                "rx": 5,
+                "ry": 5
+              }
+            ]
+          },
+          {
+            "partId": "feelers",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 50 26 Q 52 10 62 5 L 63 7 Q 54 12 52 26 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 50 26 Q 48 10 38 5 L 37 7 Q 46 12 48 26 Z"
+              },
+              {
+                "kind": "ellipse",
+                "cx": 63,
+                "cy": 5.5,
+                "rx": 2.4,
+                "ry": 2.4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 37,
+                "cy": 5.5,
+                "rx": 2.4,
+                "ry": 2.4
+              }
+            ]
+          },
+          {
+            "partId": "body",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 46.5,
+                "y": 30,
+                "w": 7,
+                "h": 52,
+                "r": 3.5
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 28,
+                "rx": 6.5,
+                "ry": 6.5
+              }
+            ]
+          },
+          {
+            "partId": "eyes",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 47.6,
+                "cy": 27,
+                "rx": 1.5,
+                "ry": 1.5
+              },
+              {
+                "kind": "ellipse",
+                "cx": 52.4,
+                "cy": 27,
+                "rx": 1.5,
+                "ry": 1.5
+              }
+            ]
+          }
+        ]
+      },
+      "label": "picture_butterfly",
+      "tags": {
+        "use": "more_coloring",
+        "level": "medium"
+      }
+    },
+    {
+      "itemId": "picture_rocket",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "flame",
+            "fixed": true,
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 38 74 L 62 74 Q 64 88 50 100 Q 36 88 38 74 Z"
+              }
+            ]
+          },
+          {
+            "partId": "fins",
+            "label": "part_fins",
+            "color": "purple",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 34 44 Q 8 50 5 88 Q 20 78 36 80 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 66 44 Q 92 50 95 88 Q 80 78 64 80 Z"
+              }
+            ]
+          },
+          {
+            "partId": "rocket_body",
+            "label": "part_rocket_body",
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 28 34 L 72 34 Q 76 60 69 81 L 31 81 Q 24 60 28 34 Z"
+              }
+            ]
+          },
+          {
+            "partId": "nose",
+            "label": "part_nose",
+            "color": "orange",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 27 39 Q 29 13 50 0 Q 71 13 73 39 Z"
+              }
+            ]
+          },
+          {
+            "partId": "porthole",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 59,
+                "rx": 9.5,
+                "ry": 9.5
+              }
+            ]
+          },
+          {
+            "partId": "glass",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.6,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 59,
+                "rx": 6.5,
+                "ry": 6.5
+              }
+            ]
+          }
+        ]
+      },
+      "label": "picture_rocket",
+      "tags": {
+        "use": "more_coloring",
+        "level": "medium"
+      }
+    },
+    {
+      "itemId": "picture_ice_cream",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "ice_cone",
+            "label": "part_ice_cone",
+            "color": "orange",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 27 54 L 73 54 L 53 97 Q 50 101 47 97 Z"
+              }
+            ]
+          },
+          {
+            "partId": "waffle",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 39 57 L 40 57 L 58 85 L 57.4 86 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 61 57 L 60 57 L 42 85 L 42.6 86 Z"
+              }
+            ]
+          },
+          {
+            "partId": "scoop",
+            "label": "part_scoop",
+            "color": "magenta",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 22 58 Q 18 26 50 26 Q 82 26 78 58 Q 71 65 64 58 Q 57 65 50 58 Q 43 65 36 58 Q 29 65 22 58 Z"
+              }
+            ]
+          },
+          {
+            "partId": "top_scoop",
+            "label": "part_top_scoop",
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 31 34 Q 27 0 50 0 Q 73 0 69 34 Q 64 40 59.5 34 Q 55 40 50 34 Q 45 40 40.5 34 Q 36 40 31 34 Z"
+              }
+            ]
+          },
+          {
+            "partId": "eyes",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 44,
+                "cy": 18,
+                "rx": 1.9,
+                "ry": 2.4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 56,
+                "cy": 18,
+                "rx": 1.9,
+                "ry": 2.4
+              }
+            ]
+          },
+          {
+            "partId": "smile",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 44 24 Q 50 30 56 24 Q 50 33 44 24 Z"
+              }
+            ]
+          }
+        ]
+      },
+      "label": "picture_ice_cream",
+      "tags": {
+        "use": "more_coloring",
+        "level": "medium"
+      }
+    }
+  ]
+}

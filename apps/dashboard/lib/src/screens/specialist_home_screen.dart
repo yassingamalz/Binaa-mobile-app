@@ -1,5 +1,6 @@
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -176,7 +177,7 @@ class _ReviewTile extends StatelessWidget {
         Icons.flag_circle_outlined,
         ChipTone.positive,
         l.dashItemCriteriaMet,
-        l.dashItemCriteriaMetDetail(item.skillId ?? ''),
+        l.dashItemCriteriaMetDetail(skillName(l, item.skillId ?? '')),
       ),
       ReviewItemKind.newHomeResults => (
         Icons.home_outlined,

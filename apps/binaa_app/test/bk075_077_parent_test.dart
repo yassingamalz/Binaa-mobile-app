@@ -19,18 +19,25 @@ import 'package:binaa_app/src/features/auth/session.dart';
 import 'package:binaa_app/src/features/parent/fake_parent_repository.dart';
 import 'package:binaa_app/src/features/parent/parent_models.dart';
 import 'package:binaa_app/src/features/parent/parent_providers.dart';
+import 'package:binaa_app/src/features/parent/parent_reminder.dart';
 import 'package:binaa_app/src/features/parent/parent_repository.dart';
 import 'package:binaa_app/src/features/settings/device_data.dart';
+import 'package:binaa_app/src/play/activity_catalog.dart'
+    show contentReaderProvider;
+import 'package:binaa_core_models/binaa_core_models.dart'
+    show HomeFeedbackAnswer;
 import 'package:binaa_data/binaa_data.dart';
 import 'package:binaa_data/testing.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'helpers/devices.dart';
 import 'helpers/pump_app.dart';
 import 'helpers/pump_identity.dart';
+import 'helpers/pump_player.dart' show readBundledContent;
 import 'helpers/test_fonts.dart';
 
 /// Wednesday 3 February 2027: the week is Saturday 30/1 – Friday 5/2.
@@ -44,6 +51,9 @@ class ParentHarness {
 
   final FakeParentRepository repository;
   final bool accounts;
+
+  /// The device's reminder (BK-136); none when null.
+  ReminderScheduler? reminder;
   final FakeAuthRepository auth = FakeAuthRepository();
   final MemoryParentCacheStore cache = MemoryParentCacheStore();
   final LocalDatabase db = inMemoryDatabase();
@@ -56,6 +66,7 @@ Future<ParentHarness> pumpParent(
   String location = '/parent',
   Locale locale = const Locale('en'),
   ParentHarness? harness,
+  List<Override> overrides = const [],
 }) async {
   final h = harness ?? ParentHarness();
   await tester.pumpWidget(
@@ -73,10 +84,14 @@ Future<ParentHarness> pumpParent(
         initialLocaleProvider.overrideWithValue(locale),
         initialLocationProvider.overrideWithValue(location),
         clockProvider.overrideWithValue(() => _now),
+        contentReaderProvider.overrideWithValue(readBundledContent),
         syncServiceProvider.overrideWithValue(h.sync),
+        if (h.reminder != null)
+          reminderSchedulerProvider.overrideWithValue(h.reminder!),
         parentRepositoryProvider.overrideWithValue(
           CachedParentRepository(h.repository, h.cache),
         ),
+        ...overrides,
       ],
       child: const BinaaRouterApp(),
     ),
@@ -151,10 +166,10 @@ void main() {
         await settle(tester);
         expect(find.byKey(const Key('parentHomeScreen')), findsOneWidget);
       }
-      // BK-030: the communication module is "coming soon" for now.
+      // BK-030: contact with the center.
       await tapVisible(tester, find.byKey(const Key('parentNavCommunication')));
-      expect(find.byKey(const Key('portraitComingSoonScreen')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('portraitBackButton')));
+      expect(find.byKey(const Key('commHomeScreen')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('adultBackButton')));
       await settle(tester);
       expect(find.byKey(const Key('parentHomeScreen')), findsOneWidget);
       await tapVisible(tester, find.byKey(const Key('parentNavSettings')));
@@ -718,6 +733,20 @@ void main() {
         expect(rpc.calls.last.$1, 'guardian_report_task');
         expect(rpc.calls.last.$2['p_id'], 'id-1');
         expect(rpc.calls.last.$2['p_outcome'], 'done');
+        expect(rpc.calls.last.$2['p_day'], '2027-02-03');
+
+        // BK-136 (D82): the ready answers.
+        rpc.next = [const RpcResponse(200, 'saved')];
+        await repo.saveFeedback(
+          childRef: 'c1',
+          assignmentId: 'a2',
+          day: DateTime(2027, 2, 3),
+          answers: {HomeFeedbackAnswer.liked, HomeFeedbackAnswer.neededHelp},
+        );
+        expect(rpc.calls.last.$1, 'guardian_home_feedback');
+        expect(rpc.calls.last.$2['p_child'], 'c1');
+        expect(rpc.calls.last.$2['p_assignment'], 'a2');
+        expect(rpc.calls.last.$2['p_answers'], ['liked', 'needed_help']);
         expect(rpc.calls.last.$2['p_day'], '2027-02-03');
 
         rpc.offline = true;

@@ -6,6 +6,8 @@ import 'package:binaa_app/src/app.dart';
 import 'package:binaa_app/src/app/providers.dart';
 import 'package:binaa_app/src/app/routing/app_router.dart';
 import 'package:binaa_app/src/child/skill_world.dart';
+import 'package:binaa_app/src/child/world_activities.dart'
+    show assignedActivityIdsProvider;
 import 'package:binaa_app/src/data/local_results.dart';
 import 'package:binaa_app/src/demo/demo_child_profile.dart';
 import 'package:binaa_app/src/play/activity_catalog.dart';
@@ -17,7 +19,29 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'helpers/layout_checks.dart';
 import 'helpers/pump_app.dart';
+
+/// A plan of one shape game: the other worlds have none.
+const onlyShapes = ['ACT-ODD_SHAPE-0001'];
+
+/// C02 of a child whose plan holds [assigned] only.
+Future<void> pumpWorldsOfPlan(
+  WidgetTester tester,
+  Locale locale,
+  List<String> assigned,
+) async {
+  rootBundle.clear();
+  await tester.pumpWidget(
+    _app(locale, (_, _) async => const [], assigned: assigned),
+  );
+  for (var i = 0; i < 20; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
+  }
+}
 
 /// Reads the bundled content from the files, without the asset bundle
 /// (provider tests outside a widget tree).
@@ -32,7 +56,18 @@ Future<void> openWorld(
   Locale locale,
   SkillWorld world, {
   BinaaThemeMode themeMode = BinaaThemeMode.standard,
+  List<String>? assigned,
 }) async {
+  if (assigned != null) {
+    return openWorldWithResults(
+      tester,
+      locale,
+      const [],
+      themeMode: themeMode,
+      world: world,
+      assigned: assigned,
+    );
+  }
   // Futures cached by an earlier test never complete in this one.
   rootBundle.clear();
   await pumpBinaaApp(
@@ -111,6 +146,7 @@ Widget _app(
   Locale locale,
   StoredResultsReader reader, {
   BinaaThemeMode themeMode = BinaaThemeMode.standard,
+  List<String>? assigned,
 }) => ProviderScope(
   overrides: [
     initialLocaleProvider.overrideWithValue(locale),
@@ -123,6 +159,8 @@ Widget _app(
     ),
     clockProvider.overrideWithValue(() => playedTodayNow),
     storedResultsReaderProvider.overrideWithValue(reader),
+    if (assigned != null)
+      assignedActivityIdsProvider.overrideWithValue(assigned),
   ],
   child: const BinaaRouterApp(),
 );
@@ -136,6 +174,7 @@ Future<void> openWorldWithResults(
   BinaaThemeMode themeMode = BinaaThemeMode.standard,
   StoredResultsReader? reader,
   SkillWorld world = SkillWorld.shapesColours,
+  List<String>? assigned,
 }) async {
   rootBundle.clear();
   await tester.pumpWidget(
@@ -147,6 +186,7 @@ Future<void> openWorldWithResults(
               if (e.childRef == childRef) e,
           ],
       themeMode: themeMode,
+      assigned: assigned,
     ),
   );
   await tester.runAsync(() async {
@@ -173,4 +213,34 @@ Future<void> openWorldWithResults(
     }
   });
   await settle(tester);
+}
+
+/// [layoutProblems] of a world with more games than fit: the next card
+/// shows only its edge on purpose (BK-127, BK-131), so the title and the
+/// button of a card at the edge of the row may be cut (the caller scrolls
+/// to every button and checks it whole). Everything else counts.
+List<String> worldLayoutProblems(WidgetTester tester) {
+  final list = find.byKey(const Key('worldActivitiesList'));
+  if (list.evaluate().isEmpty) return layoutProblems(tester);
+  final row = tester.getRect(list);
+  final cut = <String>{};
+  for (final e
+      in find
+          .byWidgetPredicate((w) => '${w.key}'.contains("activityCard_"))
+          .evaluate()) {
+    final card = find.byKey(e.widget.key!);
+    final r = tester.getRect(card);
+    if (r.left >= row.left - 0.5 && r.right <= row.right + 0.5) continue;
+    for (final t in tester.widgetList<Text>(
+      find.descendant(of: card, matching: find.byType(Text)),
+    )) {
+      if (t.data case final text?) cut.add(text);
+    }
+  }
+  return [
+    for (final p in layoutProblems(tester))
+      if (!(p.startsWith('cut or outside the screen: "') &&
+          cut.any((t) => p.contains(t))))
+        p,
+  ];
 }

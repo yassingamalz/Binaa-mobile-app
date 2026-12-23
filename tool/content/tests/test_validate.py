@@ -218,11 +218,13 @@ class IdsAndReferences(Fixture):
         def keep_two_girl_faces(cs):
             cs["items"] = [i for i in cs["items"] if i["tags"]["character"] == "boy" or i["tags"]["emotion"] in ("happy", "sad")]
         self.edit("shared/content-sets/CS-EMOTIONS-01.json", keep_two_girl_faces)
-        # Both activities on the set report it (ACT-EMOTION_FACE-0002, BK-061, asks for four faces).
+        # Every activity on the set that asks for more faces reports it: 0002 (BK-061) and 0004
+        # (BK-131, only the three faces that look alike) ask for four; 0003 asks for happy and sad.
         self.assertOnlyErrors(
             run(self.root),
             (f"{EMOTION}.json", "contentRef", 'character "girl" has faces of 2 emotions'),
             ("ACT-EMOTION_FACE-0002.json", "contentRef", 'character "girl" has faces of 2 emotions'),
+            ("ACT-EMOTION_FACE-0004.json", "contentRef", 'character "girl" has faces of 1 emotions'),
         )
 
     def test_emotion_word_key_missing(self):
@@ -231,6 +233,8 @@ class IdsAndReferences(Fixture):
         self.assertTrue(has(report, "error", f"{EMOTION}.json", "engineParams.emotionSet[5]", '"emotion_calm" missing'))
 
     def test_spoken_word_without_a_file_is_a_warning(self):
+        self.edit(f"shared/activities/{EMOTION}.json",
+                  lambda a: a["promptAudio"]["ar"]["emotion_sad"].update(audioGirl="ar/audio/words/not_recorded.mp3"))
         report = run(self.root)
         self.assertEqual([str(f) for f in report.errors], [])
         self.assertTrue(has(report, "warning", f"{EMOTION}.json", "promptAudio.ar.emotion_sad.audioGirl", "audio not found"))
@@ -538,7 +542,7 @@ class HomeContent(Fixture):
         self.assertOnlyErrors(run(self.root), (f"ar/offscreen-tasks/{TASK}.json", "task", ""))
 
     def test_orphan_texts(self):
-        self.write("en/parent-guidance/PG-XYZ.json", {"title": "x", "intro": "y", "tips": ["z"]})
+        self.write("en/parent-guidance/PG-XYZ.json", {"title": "x", "intro": "y", "tips": ["z"], "games": {}})
         self.assertOnlyErrors(run(self.root), ("en/parent-guidance/PG-XYZ.json", "", "no shared/parent-guidance"))
 
     def test_tip_count_parity(self):
@@ -546,8 +550,27 @@ class HomeContent(Fixture):
         self.assertOnlyErrors(run(self.root), (f"ar/parent-guidance/{GUIDE}.json", "tips", "2 tips"))
 
     def test_guidance_skills_in_domain(self):
-        self.edit(f"shared/parent-guidance/{GUIDE}.json", lambda g: g["skills"].append("LNG.VOC"))
-        self.assertOnlyErrors(run(self.root), (f"{GUIDE}.json", "skills[3]", "not a skill of domain COG"))
+        self.edit(f"shared/parent-guidance/{GUIDE}.json", lambda g: g["skills"].__setitem__(0, "LNG.VOC"))
+        self.assertTrue(has(run(self.root), "error", f"{GUIDE}.json", "skills[0]", "not a skill of domain COG"))
+
+    def test_every_skill_of_a_guide_explains_its_games(self):
+        self.edit(f"ar/parent-guidance/{GUIDE}.json", lambda g: g["games"].pop("COG.MEM"))
+        self.assertOnlyErrors(run(self.root), (f"ar/parent-guidance/{GUIDE}.json", "games.COG.MEM", "text missing"))
+        self.edit(f"ar/parent-guidance/{GUIDE}.json",
+                  lambda g: g["games"].update({"COG.MEM": g["games"]["COG.LOG"], "COG.XYZ": g["games"]["COG.LOG"]}))
+        self.assertOnlyErrors(run(self.root), (f"ar/parent-guidance/{GUIDE}.json", "games.COG.XYZ", "not a skill"))
+
+    def test_the_guides_cover_the_whole_taxonomy(self):
+        """BK-136: a new activity or engine has its explanation without new texts."""
+        with open(os.path.join(REPO, v.TAXONOMY_DOC), encoding="utf-8") as f:
+            skills = set(re.findall(r"^\| `([A-Z]{3}\.[A-Z]{3})` \|", f.read(), re.M))
+        guided = set()
+        folder = os.path.join(REPO, "content", "shared", "parent-guidance")
+        for name in os.listdir(folder):
+            with open(os.path.join(folder, name), encoding="utf-8") as f:
+                guided |= set(json.load(f)["skills"])
+        self.assertGreater(len(skills), 60)
+        self.assertEqual(skills - guided, set())
 
 
 if __name__ == "__main__":

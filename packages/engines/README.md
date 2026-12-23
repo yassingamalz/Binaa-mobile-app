@@ -11,6 +11,11 @@ One sub-package per engine family (catalog docs/04-game-engine-catalog.md §5.1,
 | F5 Path | `path/` (`binaa_engine_path`, Flame per D3) | `ENG.TRACE`, `ENG.MAZE` |
 | F6 Recall | `recall/` (`binaa_engine_recall`) | `ENG.REPEAT_SEQUENCE`, `ENG.WHAT_IS_MISSING` |
 | F7 Story | `story/` (`binaa_engine_story`) | `ENG.STORY` |
+| F8 Bubbles | `bubbles/` (`binaa_engine_bubbles`) | `ENG.BUBBLES` |
+| F9 Coloring | `coloring/` (`binaa_engine_coloring`) | `ENG.COLORING` |
+| F10 Build | `build_steps/` (`binaa_engine_build_steps`) | `ENG.BUILD_STEPS` |
+
+F8–F10 were added after the 25 engines of the brief (BK-130, catalog §4.3).
 
 ## Gap drafts (BK-086)
 

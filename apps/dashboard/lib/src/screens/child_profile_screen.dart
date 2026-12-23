@@ -1,6 +1,7 @@
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,6 +11,7 @@ import '../router.dart';
 import '../scope.dart';
 import '../widgets/clinical_tabs.dart';
 import '../widgets/common.dart';
+import '../widgets/labels.dart';
 
 /// W03 – child profile, overview tab (BK-048; FR-CP-04, FR-CP-06,
 /// FR-CP-09, FR-CP-10): at a glance (plan status, last activity, last
@@ -98,7 +100,7 @@ class _ChildProfileScreenState extends State<ChildProfileScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           PageHeader(title: l.dashPurposeTitle, leading: back),
-          Expanded(child: _PurposeForm(onOpen: _openWith)),
+          Expanded(child: PurposeForm(onOpen: _openWith)),
         ],
       );
     }
@@ -113,16 +115,18 @@ class _ChildProfileScreenState extends State<ChildProfileScreen> {
   }
 }
 
-class _PurposeForm extends StatefulWidget {
-  const _PurposeForm({required this.onOpen});
+/// Asks an admin why a clinical record is read (D32, D41); also used by the
+/// conversations and form answers of W12.
+class PurposeForm extends StatefulWidget {
+  const PurposeForm({super.key, required this.onOpen});
 
   final ValueChanged<AccessPurpose> onOpen;
 
   @override
-  State<_PurposeForm> createState() => _PurposeFormState();
+  State<PurposeForm> createState() => _PurposeFormState();
 }
 
-class _PurposeFormState extends State<_PurposeForm> {
+class _PurposeFormState extends State<PurposeForm> {
   ClinicalReadPurpose? _purpose;
   final _note = TextEditingController();
 
@@ -552,7 +556,7 @@ class _DevelopmentalProfile extends StatelessWidget {
     final yes = await confirm(
       context,
       title: l.dashRemove,
-      body: l.dashRemoveEntryBody(entry.skillId),
+      body: l.dashRemoveEntryBody(skillName(l, entry.skillId)),
       action: l.dashRemove,
       destructive: true,
     );
@@ -681,10 +685,7 @@ class _EntryRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: StatusChip(entry.skillId, tone: ChipTone.brand),
-          ),
+          SkillChip(entry.skillId),
           const SizedBox(width: BinaaSpacing.sm),
           Expanded(
             child: Column(
@@ -821,11 +822,8 @@ class _AddEntryDialogState extends State<_AddEntryDialog> {
                 initialValue: _skill,
                 decoration: InputDecoration(labelText: l.dashEntrySkill),
                 items: [
-                  for (final s in skills)
-                    DropdownMenuItem(
-                      value: s,
-                      child: Text(s, textDirection: TextDirection.ltr),
-                    ),
+                  for (final s in skillsByName(l, skills))
+                    DropdownMenuItem(value: s, child: Text(skillName(l, s))),
                 ],
                 onChanged: (v) => setState(() => _skill = v),
               ),

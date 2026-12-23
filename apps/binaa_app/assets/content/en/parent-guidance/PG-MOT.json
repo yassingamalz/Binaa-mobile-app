@@ -5,5 +5,31 @@
     "Give small tasks with the hands, like opening lids or tearing paper.",
     "Let your child help in the kitchen, for example washing vegetables.",
     "Play with dough, crayons or building blocks."
-  ]
+  ],
+  "games": {
+    "MOT.FIN": {
+      "whatItTrains": "Moving the hand and the fingers.",
+      "howToHelp": "Let your child use a finger alone, and play with dough too."
+    },
+    "MOT.HEC": {
+      "whatItTrains": "Moving the hand while looking at it.",
+      "howToHelp": "Encourage your child to watch the moving finger, slowly."
+    },
+    "MOT.FNG": {
+      "whatItTrains": "Touching the right place with one finger.",
+      "howToHelp": "Show one finger with the others closed."
+    },
+    "MOT.TRC": {
+      "whatItTrains": "Following a line with a finger.",
+      "howToHelp": "Put your hand over your child's hand for the first line, then let go."
+    },
+    "MOT.DND": {
+      "whatItTrains": "Holding a thing and bringing it to its place.",
+      "howToHelp": "Say \"hold… move… let go\"."
+    },
+    "MOT.PLN": {
+      "whatItTrains": "Doing several movements one after the other.",
+      "howToHelp": "Show the movement once, slowly, before your child starts."
+    }
+  }
 }

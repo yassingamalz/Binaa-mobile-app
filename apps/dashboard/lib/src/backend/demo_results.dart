@@ -54,6 +54,10 @@ class _DemoParentReport {
 mixin _DemoResults on _DemoSpecialist {
   final List<_DemoSession> _sessions = [];
   final List<_DemoParentReport> _parentReports = [];
+
+  /// Ready answers of the parent (D82): child, assignment, day, answers.
+  final List<(String, String, DateTime, Set<HomeFeedbackAnswer>)>
+  _homeFeedback = [];
   final List<TimelineMarker> _difficultyMarkers = [];
   bool _resultsSeeded = false;
 
@@ -188,6 +192,19 @@ mixin _DemoResults on _DemoSpecialist {
           true,
         ),
       );
+    }
+    for (final (days, answers) in const [
+      (24, {HomeFeedbackAnswer.tooDifficult, HomeFeedbackAnswer.neededHelp}),
+      (17, {HomeFeedbackAnswer.tired}),
+      (10, {HomeFeedbackAnswer.liked, HomeFeedbackAnswer.neededHelp}),
+      (3, {HomeFeedbackAnswer.liked}),
+    ]) {
+      _homeFeedback.add((
+        nour,
+        'asg-nour-1',
+        thisWeek.subtract(Duration(days: days)),
+        answers,
+      ));
     }
     _difficultyMarkers.add(
       TimelineMarker(
@@ -365,7 +382,20 @@ mixin _DemoResults on _DemoSpecialist {
           ),
         );
       }
-      adherence.add(HomeAdherence(assignment: a, weeks: weeks));
+      adherence.add(
+        HomeAdherence(
+          assignment: a,
+          weeks: weeks,
+          feedback: [
+            for (final (child, assignment, day, answers)
+                in _homeFeedback.reversed)
+              if (child == childId &&
+                  assignment == a.id &&
+                  _inPeriod(day, from, to))
+                ParentFeedback(day: day, answers: answers),
+          ],
+        ),
+      );
     }
 
     return ChildResults(
@@ -453,7 +483,7 @@ mixin _DemoResults on _DemoSpecialist {
             activityVersion: s.activityVersion,
             title:
                 _version(s.activityId, s.activityVersion)?.title ??
-                BiText(ar: s.activityId, en: s.activityId),
+                const BiText(),
             context: s.context,
             startedAt: s.startedAt,
             completed: s.completed,

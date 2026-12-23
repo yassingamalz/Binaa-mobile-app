@@ -57,19 +57,33 @@ void main() {
       }
     });
 
-    test('no backup of local data; only the internet permission', () {
-      expect(manifest, contains('android:allowBackup="false"'));
-      expect(
-        manifest,
-        contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
-      );
-      expect(
-        RegExp('uses-permission[^>]*android:name="([^"]+)"')
-            .allMatches(manifest)
-            .map((m) => m.group(1)),
-        ['android.permission.INTERNET'],
-      );
-    });
+    test(
+      'no backup of local data; internet and the parent\'s reminder only',
+      () {
+        expect(manifest, contains('android:allowBackup="false"'));
+        expect(
+          manifest,
+          contains('android:dataExtractionRules="@xml/data_extraction_rules"'),
+        );
+        expect(
+          RegExp('uses-permission[^>]*android:name="([^"]+)"')
+              .allMatches(manifest)
+              .map((m) => m.group(1)),
+          [
+            'android.permission.INTERNET',
+            // BK-136: the parent's own reminder, asked for when turned on.
+            'android.permission.POST_NOTIFICATIONS',
+            'android.permission.RECEIVE_BOOT_COMPLETED',
+            // Listed only to take it out of the plugin's manifest.
+            'android.permission.VIBRATE',
+          ],
+        );
+        expect(
+          manifest,
+          contains('android.permission.VIBRATE" tools:node="remove"'),
+        );
+      },
+    );
   });
 
   group('iOS', () {

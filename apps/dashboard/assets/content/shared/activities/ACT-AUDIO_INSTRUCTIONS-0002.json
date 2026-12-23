@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-AUDIO_INSTRUCTIONS-0002",
+  "version": 1,
+  "engineId": "ENG.AUDIO_INSTRUCTIONS",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "AUD",
+  "targetSkills": {
+    "primary": "AUD.INS",
+    "secondary": [
+      "LNG.VOC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_audio_instructions.mp3",
+      "audioGirl": "ar/audio/instr/instr_audio_instructions_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_audio_instructions.mp3"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "animal_dog": {
+        "audio": "ar/audio/words/animal_dog.mp3"
+      },
+      "animal_fish": {
+        "audio": "ar/audio/words/animal_fish.mp3"
+      },
+      "animal_bird": {
+        "audio": "ar/audio/words/animal_bird.mp3"
+      },
+      "animal_cow": {
+        "audio": "ar/audio/words/animal_cow.mp3"
+      }
+    },
+    "en": {
+      "animal_dog": {
+        "audio": "en/audio/words/animal_dog.mp3"
+      },
+      "animal_fish": {
+        "audio": "en/audio/words/animal_fish.mp3"
+      },
+      "animal_bird": {
+        "audio": "en/audio/words/animal_bird.mp3"
+      },
+      "animal_cow": {
+        "audio": "en/audio/words/animal_cow.mp3"
+      }
+    }
+  },
+  "questionCount": 4,
+  "distractorCount": 2,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "commands": [
+      {
+        "text": "animal_dog",
+        "target": "animal_dog",
+        "actionType": "tap"
+      },
+      {
+        "text": "animal_fish",
+        "target": "animal_fish",
+        "actionType": "tap"
+      },
+      {
+        "text": "animal_bird",
+        "target": "animal_bird",
+        "actionType": "tap"
+      },
+      {
+        "text": "animal_cow",
+        "target": "animal_cow",
+        "actionType": "tap"
+      }
+    ],
+    "distractorCount": 2
+  },
+  "contentRef": {
+    "contentSetId": "CS-OBJECTS-01",
+    "selection": "random",
+    "itemTags": {
+      "group": "animal"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "One word at a time, few pictures. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]."
+  }
+}

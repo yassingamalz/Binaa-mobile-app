@@ -5,5 +5,31 @@
     "Stop and listen together to the sounds around you, then name them.",
     "Give one short instruction at a time.",
     "Turn off other sounds when you talk with your child."
-  ]
+  ],
+  "games": {
+    "AUD.REC": {
+      "whatItTrains": "Knowing what makes each sound.",
+      "howToHelp": "Make the sound together after you hear it."
+    },
+    "AUD.DSC": {
+      "whatItTrains": "Hearing the difference between two sounds.",
+      "howToHelp": "Play the two sounds one after the other and ask \"The same?\""
+    },
+    "AUD.MEM": {
+      "whatItTrains": "Remembering words that were heard.",
+      "howToHelp": "Let your child repeat the words before choosing."
+    },
+    "AUD.SEQ": {
+      "whatItTrains": "Remembering sounds in order.",
+      "howToHelp": "Clap the order together, slowly."
+    },
+    "AUD.INS": {
+      "whatItTrains": "Listening to an instruction and doing it.",
+      "howToHelp": "Let your child hear the whole sentence, and repeat it once if needed."
+    },
+    "AUD.ENV": {
+      "whatItTrains": "Knowing everyday sounds, like a car or a bird.",
+      "howToHelp": "When you hear the same sound outside, remind your child of the game."
+    }
+  }
 }

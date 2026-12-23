@@ -72,6 +72,9 @@ _TTS = {
     "aiGenerated": True,
 }
 
+# Question words (BK-119): same voices and terms, another use.
+_TTS_WORDS = {**_TTS, "origin": "Gemini API text-to-speech (D64), question voice for drafts (BK-119)"}
+
 # (path prefix, file names or None for every file under the prefix, fields)
 SEED: tuple[tuple[str, frozenset[str] | None, dict], ...] = (
     ("shared/images/fruit/", None, _codex("AR-028")),
@@ -85,6 +88,8 @@ SEED: tuple[tuple[str, frozenset[str] | None, dict], ...] = (
     ("shared/images/vehicles/", None, _codex("AR-034")),
     ("ar/audio/instr/", None, _TTS),
     ("en/audio/instr/", None, _TTS),
+    ("ar/audio/words/", None, _TTS_WORDS),
+    ("en/audio/words/", None, _TTS_WORDS),
 )
 
 

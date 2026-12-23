@@ -62,5 +62,5 @@ const DemoChildProfile demoChildProfile = DemoChildProfile(
   activitiesCompleted: 12,
   stars: 320,
   badges: 5,
-  todayActivityCount: 3,
+  todayActivityCount: 5,
 );

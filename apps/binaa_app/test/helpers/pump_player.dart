@@ -2,11 +2,13 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:binaa_app/src/choice/child_gender.dart';
+import 'package:binaa_app/src/common/game_sounds.dart';
 import 'package:binaa_app/src/common/voice_prompts.dart';
 import 'package:binaa_app/src/features/child/child_data.dart';
 import 'package:binaa_app/src/features/child/child_progress.dart';
 import 'package:binaa_app/src/play/activity_catalog.dart';
 import 'package:binaa_app/src/play/activity_player_screen.dart';
+import 'package:binaa_app/src/play/moving_character.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_engine_choice/binaa_engine_choice.dart';
 import 'package:binaa_engine_pairing/binaa_engine_pairing.dart';
@@ -68,10 +70,15 @@ Future<PlayerHarness> pumpPlayer(
   ContentReader? reader,
   String? assignmentId,
   bool lastOfToday = false,
+  RecordingVoice? withVoice,
+  GameSounds sounds = const SilentGameSounds(),
+  bool characterMotion = false,
+  VoidCallback? onStickers,
+  ChildProgressStore? progress,
   List<Override> overrides = const [],
 }) async {
   final sink = MemoryResultSink();
-  final voice = RecordingVoice();
+  final voice = withVoice ?? RecordingVoice();
   final exits = <String>[];
   final newActivities = <String>[];
   await tester.pumpWidget(
@@ -81,11 +88,16 @@ Future<PlayerHarness> pumpPlayer(
           MemoryChildGenderStore(gender),
         ),
         voicePromptsProvider.overrideWithValue(voice),
+        gameSoundsProvider.overrideWithValue(sounds),
+        // Still pictures by default, so the goldens do not depend on time.
+        characterMotionProvider.overrideWithValue(characterMotion),
         resultSinkProvider.overrideWithValue(sink),
         // The bundled files, read without real I/O waits.
         contentReaderProvider.overrideWithValue(reader ?? readBundledContent),
         // No database in widget tests: progress kept in memory (BK-067).
-        childProgressStoreProvider.overrideWithValue(ChildProgressStore(null)),
+        childProgressStoreProvider.overrideWithValue(
+          progress ?? ChildProgressStore(null),
+        ),
         ...overrides,
       ],
       child: MaterialApp(
@@ -99,6 +111,7 @@ Future<PlayerHarness> pumpPlayer(
           random: Random(seed),
           assignmentId: assignmentId,
           lastOfToday: lastOfToday,
+          onStickers: onStickers,
           onExit: () => exits.add(activityId),
           onNewActivity: () => newActivities.add(activityId),
         ),

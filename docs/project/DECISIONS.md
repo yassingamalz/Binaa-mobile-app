@@ -808,3 +808,29 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Date decided: 2026-12-22
 - Impact: BK-121 to BK-125; D45, D58, D71, FR-CM-09, FR-CM-03
 
+### D81 – Communication module now or later (BK-030)
+- Status: Decided
+- Question: On 2026-12-22 the user asked to leave center–parent communication "under build". With "completare il tutto", is it built now?
+- Options: A) Only the announcements  B) The whole module: announcements, messages with the specialist, appointments, documents and forms  C) Leave it under construction
+- Claude recommendation [Suggestion]: A.
+- User decision (2026-12-22, interactive question): "Tutto il modulo" – option B
+- Date decided: 2026-12-22
+- Impact: BK-030, P06, D7 (more personal data: covered by the legal text before real families)
+
+### D82 – "How it went": ready answers of the parent
+- Status: Decided
+- Question: After a home activity, may the parent tap a ready answer ("he liked it", "was tired", "too difficult") that the specialist sees? It is a new piece of data about the child.
+- Options: A) Yes, fixed optional answers, no free text, visible to the child's specialist  B) No
+- Claude recommendation [Suggestion]: A.
+- User decision (2026-12-22, interactive question): "Sì, risposte pronte (Recommended)" – option A
+- Date decided: 2026-12-22
+- Impact: BK-136, D7, D26
+
+### D83 – Messages of a family when the specialist is absent
+- Status: Open
+- Question: May an administrator answer a family in place of the assigned specialist?
+- Options: A) No, another specialist is assigned to the child (as built)  B) Yes, administrators may write in every conversation
+- Claude recommendation [Suggestion]: A. It keeps the circle of readers small; assigning a colleague takes a moment.
+- User decision:
+- Date decided:
+- Impact: BK-030. Built on A **[Assumption – pending D83]**. The time messages are kept (730 days) and the emergency wording belong to D7.

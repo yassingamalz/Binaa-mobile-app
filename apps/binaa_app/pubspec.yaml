@@ -19,7 +19,10 @@ dependencies:
   binaa_core_models: any
   binaa_game_engine: any
   binaa_data: any
+  binaa_engine_bubbles: any
+  binaa_engine_build_steps: any
   binaa_engine_choice: any
+  binaa_engine_coloring: any
   binaa_engine_pairing: any
   binaa_engine_path: any
   binaa_engine_recall: any
@@ -33,6 +36,9 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   path_provider: ^2.1.6
   supabase: ^2.16.6
+  url_launcher: ^6.3.0
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
 
 dev_dependencies:
   flutter_test:
@@ -48,13 +54,17 @@ flutter:
     # Spoken guidance per language (BK-109, D49, D64).
     - assets/audio/ar/
     - assets/audio/en/
+    # Soft game sounds (BK-132, design/explorations/2026-12-22_game_sounds/).
+    - assets/audio/sfx/
     # Bundled copy of content/ (D17, D71): activities, content sets, texts
     # and audio per locale. Made by tool/content/bundle.py; never edit here.
     - assets/content/ar/activities/
     - assets/content/ar/audio/instr/
+    - assets/content/ar/audio/words/
     - assets/content/ar/content-sets/
     - assets/content/en/activities/
     - assets/content/en/audio/instr/
+    - assets/content/en/audio/words/
     - assets/content/en/content-sets/
     - assets/content/shared/activities/
     - assets/content/shared/content-sets/

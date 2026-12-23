@@ -1,4 +1,7 @@
+import 'dart:async';
 import 'dart:js_interop';
+
+import 'browser_file.dart';
 
 @JS('open')
 external _Window? _open(JSString url, JSString target);
@@ -64,4 +67,63 @@ bool downloadTextFile(String fileName, String text, String mimeType) {
     ..click();
   _revokeObjectUrl(url);
   return true;
+}
+
+/// The browser's own file chooser is available.
+const bool canPickFile = true;
+
+@JS('document.createElement')
+external _FileInput _createInput(JSString tag);
+
+extension type _FileInput(JSObject _) implements JSObject {
+  external set type(JSString value);
+  external set accept(JSString value);
+  external _FileList? get files;
+  external void addEventListener(JSString name, JSFunction listener);
+  external void click();
+}
+
+extension type _FileList(JSObject _) implements JSObject {
+  external int get length;
+  external _File? item(int index);
+}
+
+extension type _File(JSObject _) implements JSObject {
+  external String get name;
+  external String get type;
+  external int get size;
+  external JSPromise<JSArrayBuffer> arrayBuffer();
+}
+
+/// Lets the person choose one file of the types [accept]; null when they
+/// close the chooser. A file above [maxBytes] is not read (BK-030).
+Future<BrowserFile?> pickBrowserFile(String accept, int maxBytes) async {
+  final chosen = Completer<_File?>();
+  final input = _createInput('input'.toJS)
+    ..type = 'file'.toJS
+    ..accept = accept.toJS;
+  void done(_File? f) {
+    if (!chosen.isCompleted) chosen.complete(f);
+  }
+
+  input
+    ..addEventListener(
+      'change'.toJS,
+      ((JSAny? _) {
+        final files = input.files;
+        done(files == null || files.length == 0 ? null : files.item(0));
+      }).toJS,
+    )
+    ..addEventListener('cancel'.toJS, ((JSAny? _) => done(null)).toJS)
+    ..click();
+  final file = await chosen.future;
+  if (file == null) return null;
+  return (
+    name: file.name,
+    type: file.type,
+    size: file.size,
+    bytes: file.size > maxBytes
+        ? null
+        : (await file.arrayBuffer().toDart).toDart.asUint8List(),
+  );
 }

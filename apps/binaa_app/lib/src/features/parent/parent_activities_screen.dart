@@ -20,7 +20,9 @@ import '../../common/secondary_button.dart';
 import '../../data/local_results.dart' show clockProvider;
 import '../auth/auth_models.dart';
 import '../common/adult_widgets.dart';
+import 'parent_feedback.dart';
 import 'parent_general_guidance.dart';
+import 'parent_ideas.dart' show ParentGamesTile;
 import 'parent_models.dart';
 import 'parent_providers.dart';
 import 'parent_widgets.dart';
@@ -30,9 +32,13 @@ class ParentActivitiesScreen extends ConsumerWidget {
     super.key,
     required this.onBack,
     required this.onStartChildMode,
+    this.onOpenGames,
   });
 
   final VoidCallback onBack;
+
+  /// P08, what each game is for (BK-136); no tile when null.
+  final VoidCallback? onOpenGames;
 
   /// Child mode for [LinkedChild] (C01 through the boy / girl choice).
   final ValueChanged<LinkedChild> onStartChildMode;
@@ -76,6 +82,7 @@ class ParentActivitiesScreen extends ConsumerWidget {
         },
       ],
       second: [
+        if (onOpenGames case final open?) ParentGamesTile(onTap: open),
         // General how-to-help tips per domain (BK-090, FR-PA-10).
         if (overview case AsyncData(:final value))
           GeneralGuidanceSection(
@@ -157,11 +164,9 @@ class _AssignmentCard extends ConsumerWidget {
           const SizedBox(height: BinaaSpacing.sm),
           ParentWeekMarks(overview: overview, assignmentId: assignment.id),
           if (offscreen)
-            _TaskMarks(
-              child: child,
-              overview: overview,
-              assignment: assignment,
-            ),
+            TaskMarks(child: child, overview: overview, assignment: assignment),
+          // BK-136 (D82): ready answers after an activity done today.
+          HowItWent(child: child, overview: overview, assignment: assignment),
           if (assignment.guidance case final guidance?)
             _Guidance(assignment: assignment, guidance: guidance),
         ],
@@ -170,7 +175,7 @@ class _AssignmentCard extends ConsumerWidget {
   }
 }
 
-/// "How to help" (FR-AS-06), closed at first so the list stays short.
+/// "How to help" (FR-AS-06) of one assignment.
 class _Guidance extends StatelessWidget {
   const _Guidance({required this.assignment, required this.guidance});
 
@@ -180,59 +185,23 @@ class _Guidance extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final tokens = BinaaTokens.of(context);
-    final text = Theme.of(context).textTheme;
     final code = Localizations.localeOf(context).languageCode;
-    Widget part(String title, LocalizedText? body) => body == null
-        ? const SizedBox.shrink()
-        : Padding(
-            padding: const EdgeInsets.only(bottom: BinaaSpacing.sm),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  title,
-                  style: text.titleSmall?.copyWith(
-                    color: tokens.ink,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Text(
-                  body.resolve(code),
-                  style: text.bodyLarge?.copyWith(color: tokens.ink),
-                ),
-              ],
-            ),
-          );
-    return Theme(
-      data: Theme.of(context).copyWith(dividerColor: tokens.surfaceCard),
-      child: ExpansionTile(
-        key: Key('parentGuidance_${assignment.id}'),
-        tilePadding: EdgeInsets.zero,
-        childrenPadding: EdgeInsets.zero,
-        leading: Icon(
-          Icons.lightbulb_outline_rounded,
-          color: tokens.primaryDark,
-        ),
-        title: Text(
-          l10n.parentHowToHelp,
-          style: text.titleMedium?.copyWith(color: tokens.primaryDark),
-        ),
-        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          part(l10n.parentGuidanceTrains, guidance.whatItTrains),
-          part(l10n.parentGuidanceHelp, guidance.howToHelp),
-          part(l10n.parentGuidanceDuration, guidance.howLong),
-          part(l10n.parentGuidanceFrustrated, guidance.ifFrustrated),
-        ],
-      ),
+    return HowToHelpTile(
+      key: Key('parentGuidance_${assignment.id}'),
+      parts: [
+        (l10n.parentGuidanceTrains, guidance.whatItTrains?.resolve(code)),
+        (l10n.parentGuidanceHelp, guidance.howToHelp?.resolve(code)),
+        (l10n.parentGuidanceDuration, guidance.howLong?.resolve(code)),
+        (l10n.parentGuidanceFrustrated, guidance.ifFrustrated?.resolve(code)),
+      ],
     );
   }
 }
 
 /// "We did it today" / "Not today" for an off-screen task (FR-PA-07).
-class _TaskMarks extends ConsumerStatefulWidget {
-  const _TaskMarks({
+class TaskMarks extends ConsumerStatefulWidget {
+  const TaskMarks({
+    super.key,
     required this.child,
     required this.overview,
     required this.assignment,
@@ -243,10 +212,10 @@ class _TaskMarks extends ConsumerStatefulWidget {
   final HomeAssignment assignment;
 
   @override
-  ConsumerState<_TaskMarks> createState() => _TaskMarksState();
+  ConsumerState<TaskMarks> createState() => _TaskMarksState();
 }
 
-class _TaskMarksState extends ConsumerState<_TaskMarks> {
+class _TaskMarksState extends ConsumerState<TaskMarks> {
   bool _busy = false;
   bool _failed = false;
 

@@ -1,0 +1,1531 @@
+{
+  "contentSetId": "CS-BUILDS-01",
+  "version": 2,
+  "items": [
+    {
+      "itemId": "build_tower",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "block_long",
+            "label": "part_block_long",
+            "color": "purple",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 14,
+                "y": 68,
+                "w": 72,
+                "h": 30,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "block_middle",
+            "label": "part_block_middle",
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 26,
+                "y": 38,
+                "w": 48,
+                "h": 30,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "block_roof",
+            "label": "part_block_roof",
+            "color": "orange",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 20 38 L 50 4 L 80 38 Z"
+              }
+            ]
+          }
+        ]
+      },
+      "label": "build_tower",
+      "tags": {
+        "level": "easy"
+      }
+    },
+    {
+      "itemId": "build_ice_cream",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "cone",
+            "label": "part_cone",
+            "color": "orange",
+            "tint": 0.35,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 28 50 L 72 50 L 52 98 Q 50 100 48 98 Z"
+              }
+            ]
+          },
+          {
+            "partId": "scoop_big",
+            "label": "part_scoop_big",
+            "color": "magenta",
+            "tint": 0.3,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 24 52 Q 22 28 50 28 Q 78 28 76 52 Q 70 58 63 52 Q 57 58 50 52 Q 43 58 37 52 Q 30 58 24 52 Z"
+              }
+            ]
+          },
+          {
+            "partId": "scoop_small",
+            "label": "part_scoop_small",
+            "color": "yellow",
+            "tint": 0.2,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 30 32 Q 28 6 50 6 Q 72 6 70 32 Q 65 37 60 32 Q 55 37 50 32 Q 45 37 40 32 Q 35 37 30 32 Z"
+              }
+            ]
+          }
+        ]
+      },
+      "label": "build_ice_cream",
+      "tags": {
+        "level": "easy"
+      }
+    },
+    {
+      "itemId": "build_sandwich",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "bread_bottom",
+            "label": "part_bread_bottom",
+            "color": "orange",
+            "tint": 0.35,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 12,
+                "y": 78,
+                "w": 76,
+                "h": 17,
+                "r": 7
+              }
+            ]
+          },
+          {
+            "partId": "lettuce",
+            "label": "part_lettuce",
+            "color": "green",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 6 76 Q 6 66 16 67 L 84 67 Q 94 66 94 76 Q 88 84 82 77 Q 76 85 70 77 Q 64 85 58 77 Q 52 85 46 77 Q 40 85 34 77 Q 28 85 22 77 Q 14 85 6 76 Z"
+              }
+            ]
+          },
+          {
+            "partId": "tomato",
+            "label": "part_tomato",
+            "color": "magenta",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 14,
+                "y": 57,
+                "w": 34,
+                "h": 11,
+                "r": 5.5
+              },
+              {
+                "kind": "rect",
+                "x": 52,
+                "y": 57,
+                "w": 34,
+                "h": 11,
+                "r": 5.5
+              }
+            ]
+          },
+          {
+            "partId": "cheese",
+            "label": "part_cheese",
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 10 48 L 90 48 L 90 57 L 74 57 L 64 66 L 54 57 L 10 57 Z"
+              }
+            ]
+          },
+          {
+            "partId": "bread_top",
+            "label": "part_bread_top",
+            "color": "orange",
+            "tint": 0.35,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 12 48 Q 10 16 50 16 Q 90 16 88 48 Q 88 50 84 50 L 16 50 Q 12 50 12 48 Z"
+              }
+            ]
+          }
+        ]
+      },
+      "label": "build_sandwich",
+      "tags": {
+        "level": "medium",
+        "use": "order"
+      }
+    },
+    {
+      "itemId": "build_plant",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "pot",
+            "label": "part_pot",
+            "color": "orange",
+            "tint": -0.1,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 24 62 L 76 62 L 68 98 L 32 98 Z"
+              },
+              {
+                "kind": "rect",
+                "x": 20,
+                "y": 56,
+                "w": 60,
+                "h": 12,
+                "r": 3
+              }
+            ]
+          },
+          {
+            "partId": "soil",
+            "label": "part_soil",
+            "color": "orange",
+            "tint": -0.6,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 57,
+                "rx": 25,
+                "ry": 6
+              }
+            ]
+          },
+          {
+            "partId": "stem",
+            "label": "part_stem",
+            "color": "green",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 48,
+                "y": 28,
+                "w": 4,
+                "h": 30,
+                "r": 2
+              },
+              {
+                "kind": "path",
+                "d": "M 50 52 Q 52 38 72 36 Q 70 52 50 52 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 50 46 Q 48 32 28 30 Q 30 46 50 46 Z"
+              }
+            ]
+          },
+          {
+            "partId": "flower",
+            "label": "part_flower",
+            "color": "magenta",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 9,
+                "rx": 7,
+                "ry": 7
+              },
+              {
+                "kind": "ellipse",
+                "cx": 60,
+                "cy": 16,
+                "rx": 7,
+                "ry": 7
+              },
+              {
+                "kind": "ellipse",
+                "cx": 56,
+                "cy": 27,
+                "rx": 7,
+                "ry": 7
+              },
+              {
+                "kind": "ellipse",
+                "cx": 44,
+                "cy": 27,
+                "rx": 7,
+                "ry": 7
+              },
+              {
+                "kind": "ellipse",
+                "cx": 40,
+                "cy": 16,
+                "rx": 7,
+                "ry": 7
+              },
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 18,
+                "rx": 7,
+                "ry": 7
+              }
+            ]
+          }
+        ]
+      },
+      "label": "build_plant",
+      "tags": {
+        "level": "medium",
+        "use": "order"
+      }
+    },
+    {
+      "itemId": "build_sunny_clothes",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "sun",
+            "fixed": true,
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 86,
+                "cy": 14,
+                "rx": 10,
+                "ry": 10
+              }
+            ]
+          },
+          {
+            "partId": "legs",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 39,
+                "y": 60,
+                "w": 9,
+                "h": 30,
+                "r": 4
+              },
+              {
+                "kind": "rect",
+                "x": 52,
+                "y": 60,
+                "w": 9,
+                "h": 30,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "arms",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 27,
+                "y": 37,
+                "w": 9,
+                "h": 28,
+                "r": 4
+              },
+              {
+                "kind": "rect",
+                "x": 64,
+                "y": 37,
+                "w": 9,
+                "h": 28,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "neck",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 45,
+                "y": 28,
+                "w": 10,
+                "h": 10
+              }
+            ]
+          },
+          {
+            "partId": "vest",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 36,
+                "y": 36,
+                "w": 28,
+                "h": 28,
+                "r": 5
+              }
+            ]
+          },
+          {
+            "partId": "shorts",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 37 58 L 63 58 L 63 70 L 51.5 70 L 50 66 L 48.5 70 L 37 70 Z"
+              }
+            ]
+          },
+          {
+            "partId": "ears",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 35,
+                "cy": 22,
+                "rx": 3,
+                "ry": 4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 65,
+                "cy": 22,
+                "rx": 3,
+                "ry": 4
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 21,
+                "rx": 15,
+                "ry": 14
+              }
+            ]
+          },
+          {
+            "partId": "hair",
+            "fixed": true,
+            "color": "orange",
+            "tint": -0.65,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 34.5 21 Q 34 5 50 5 Q 66 5 65.5 21 Q 60 12 50 13 Q 40 12 34.5 21 Z"
+              }
+            ]
+          },
+          {
+            "partId": "eyes",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 44.5,
+                "cy": 21,
+                "rx": 1.7,
+                "ry": 2.2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 55.5,
+                "cy": 21,
+                "rx": 1.7,
+                "ry": 2.2
+              }
+            ]
+          },
+          {
+            "partId": "smile",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 44 27 Q 50 32 56 27 Q 50 35 44 27 Z"
+              }
+            ]
+          },
+          {
+            "partId": "trousers",
+            "label": "part_shorts",
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 35.5 57 L 64.5 57 L 64 76 L 51.5 76 L 50 68 L 48.5 76 L 36 76 Z"
+              }
+            ]
+          },
+          {
+            "partId": "tshirt",
+            "label": "part_tshirt",
+            "color": "green",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 40 34 Q 50 40 60 34 L 77 46 L 71 55 L 65.5 52 L 65.5 64 L 34.5 64 L 34.5 52 L 29 55 L 23 46 Z"
+              }
+            ]
+          },
+          {
+            "partId": "sandals",
+            "label": "part_sandals",
+            "color": "purple",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 36 84 L 49 84 L 49 96 L 30 96 Q 30 88 36 84 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 51 84 L 64 84 Q 70 88 70 96 L 51 96 Z"
+              }
+            ]
+          },
+          {
+            "partId": "sun_hat",
+            "label": "part_sun_hat",
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 24 15 Q 34 13 37 11 Q 40 -1 50 -1 Q 60 -1 63 11 Q 66 13 76 15 Q 50 21 24 15 Z"
+              }
+            ]
+          }
+        ]
+      },
+      "label": "build_sunny_clothes",
+      "tags": {
+        "level": "medium",
+        "use": "clothes",
+        "weather": "sunny"
+      }
+    },
+    {
+      "itemId": "build_rainy_clothes",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "cloud",
+            "fixed": true,
+            "color": "blue",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 80,
+                "cy": 14,
+                "rx": 10,
+                "ry": 8
+              },
+              {
+                "kind": "ellipse",
+                "cx": 90,
+                "cy": 13,
+                "rx": 9,
+                "ry": 9
+              },
+              {
+                "kind": "rect",
+                "x": 74,
+                "y": 14,
+                "w": 24,
+                "h": 9,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "rain",
+            "fixed": true,
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 77,
+                "y": 27,
+                "w": 2,
+                "h": 7,
+                "r": 1
+              },
+              {
+                "kind": "rect",
+                "x": 84,
+                "y": 30,
+                "w": 2,
+                "h": 7,
+                "r": 1
+              },
+              {
+                "kind": "rect",
+                "x": 91,
+                "y": 27,
+                "w": 2,
+                "h": 7,
+                "r": 1
+              }
+            ]
+          },
+          {
+            "partId": "legs",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 39,
+                "y": 60,
+                "w": 9,
+                "h": 30,
+                "r": 4
+              },
+              {
+                "kind": "rect",
+                "x": 52,
+                "y": 60,
+                "w": 9,
+                "h": 30,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "arms",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 27,
+                "y": 37,
+                "w": 9,
+                "h": 28,
+                "r": 4
+              },
+              {
+                "kind": "rect",
+                "x": 64,
+                "y": 37,
+                "w": 9,
+                "h": 28,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "neck",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 45,
+                "y": 28,
+                "w": 10,
+                "h": 10
+              }
+            ]
+          },
+          {
+            "partId": "vest",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 36,
+                "y": 36,
+                "w": 28,
+                "h": 28,
+                "r": 5
+              }
+            ]
+          },
+          {
+            "partId": "shorts",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 37 58 L 63 58 L 63 70 L 51.5 70 L 50 66 L 48.5 70 L 37 70 Z"
+              }
+            ]
+          },
+          {
+            "partId": "ears",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 35,
+                "cy": 22,
+                "rx": 3,
+                "ry": 4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 65,
+                "cy": 22,
+                "rx": 3,
+                "ry": 4
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 21,
+                "rx": 15,
+                "ry": 14
+              }
+            ]
+          },
+          {
+            "partId": "hair",
+            "fixed": true,
+            "color": "orange",
+            "tint": -0.65,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 34.5 21 Q 34 5 50 5 Q 66 5 65.5 21 Q 60 12 50 13 Q 40 12 34.5 21 Z"
+              }
+            ]
+          },
+          {
+            "partId": "eyes",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 44.5,
+                "cy": 21,
+                "rx": 1.7,
+                "ry": 2.2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 55.5,
+                "cy": 21,
+                "rx": 1.7,
+                "ry": 2.2
+              }
+            ]
+          },
+          {
+            "partId": "smile",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 44 27 Q 50 32 56 27 Q 50 35 44 27 Z"
+              }
+            ]
+          },
+          {
+            "partId": "trousers",
+            "label": "part_trousers",
+            "color": "purple",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 35.5 57 L 64.5 57 L 63 89 L 51.5 89 L 50 68 L 48.5 89 L 37 89 Z"
+              }
+            ]
+          },
+          {
+            "partId": "coat",
+            "label": "part_coat",
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 40 33 Q 50 39 60 33 Q 72 35 75 44 L 77 64 L 65 66 L 65.5 74 L 34.5 74 L 35 66 L 23 64 L 25 44 Q 28 35 40 33 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 49.3 37 L 50.7 37 L 50.7 74 L 49.3 74 Z"
+              }
+            ]
+          },
+          {
+            "partId": "boots",
+            "label": "part_boots",
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 36 80 L 49 80 L 49 97 L 31 97 Q 31 91 36 90 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 51 80 L 64 80 L 64 90 Q 69 91 69 97 L 51 97 Z"
+              }
+            ]
+          },
+          {
+            "partId": "wool_hat",
+            "label": "part_wool_hat",
+            "color": "magenta",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 33 16 Q 33 1 50 1 Q 67 1 67 16 Z"
+              },
+              {
+                "kind": "rect",
+                "x": 31,
+                "y": 13,
+                "w": 38,
+                "h": 6,
+                "r": 3
+              },
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 0,
+                "rx": 5,
+                "ry": 4.5
+              }
+            ]
+          }
+        ]
+      },
+      "label": "build_rainy_clothes",
+      "tags": {
+        "level": "medium",
+        "use": "clothes",
+        "weather": "rainy"
+      }
+    },
+    {
+      "itemId": "household_toothbrush",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/toothbrush.webp"
+      },
+      "label": "household_toothbrush",
+      "tags": {
+        "use": "extra"
+      }
+    },
+    {
+      "itemId": "household_spoon",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/spoon.webp"
+      },
+      "label": "household_spoon",
+      "tags": {
+        "use": "extra"
+      }
+    },
+    {
+      "itemId": "clothes_jacket",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/jacket.webp"
+      },
+      "label": "clothes_jacket",
+      "tags": {
+        "use": "extra"
+      }
+    },
+    {
+      "itemId": "clothes_hat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/hat.webp"
+      },
+      "label": "clothes_hat",
+      "tags": {
+        "use": "extra"
+      }
+    },
+    {
+      "itemId": "build_feet",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "ground",
+            "fixed": true,
+            "color": "green",
+            "tint": 0.6,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 92,
+                "rx": 48,
+                "ry": 6
+              }
+            ]
+          },
+          {
+            "partId": "legs",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 14 0 L 30 0 L 30 62 Q 39 66 39 76 Q 39 84 32 84 L 18 84 Q 14 84 14 78 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 60 0 L 76 0 L 76 62 Q 85 66 85 76 Q 85 84 78 84 L 64 84 Q 60 84 60 78 Z"
+              }
+            ]
+          },
+          {
+            "partId": "trouser_ends",
+            "fixed": true,
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 10,
+                "y": -2,
+                "w": 24,
+                "h": 20,
+                "r": 4
+              },
+              {
+                "kind": "rect",
+                "x": 56,
+                "y": -2,
+                "w": 24,
+                "h": 20,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "socks",
+            "label": "part_socks",
+            "color": "magenta",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 12 32 L 32 32 L 32 61 Q 41 66 41 76 Q 41 87 33 87 L 18 87 Q 12 87 12 78 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 58 32 L 78 32 L 78 61 Q 87 66 87 76 Q 87 87 79 87 L 64 87 Q 58 87 58 78 Z"
+              }
+            ]
+          },
+          {
+            "partId": "shoes",
+            "label": "part_shoes",
+            "color": "purple",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 8 54 L 34 54 Q 34 62 42 65 Q 46 70 45 82 L 45 94 L 8 94 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 54 54 L 80 54 Q 80 62 88 65 Q 92 70 91 82 L 91 94 L 54 94 Z"
+              }
+            ]
+          }
+        ]
+      },
+      "label": "build_feet",
+      "tags": {
+        "use": "dress_order",
+        "level": "easy"
+      }
+    },
+    {
+      "itemId": "build_top",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "legs",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 39,
+                "y": 60,
+                "w": 9,
+                "h": 30,
+                "r": 4
+              },
+              {
+                "kind": "rect",
+                "x": 52,
+                "y": 60,
+                "w": 9,
+                "h": 30,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "arms",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 27,
+                "y": 37,
+                "w": 9,
+                "h": 28,
+                "r": 4
+              },
+              {
+                "kind": "rect",
+                "x": 64,
+                "y": 37,
+                "w": 9,
+                "h": 28,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "neck",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 45,
+                "y": 28,
+                "w": 10,
+                "h": 10
+              }
+            ]
+          },
+          {
+            "partId": "vest",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 36,
+                "y": 36,
+                "w": 28,
+                "h": 28,
+                "r": 5
+              }
+            ]
+          },
+          {
+            "partId": "shorts",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 37 58 L 63 58 L 63 70 L 51.5 70 L 50 66 L 48.5 70 L 37 70 Z"
+              }
+            ]
+          },
+          {
+            "partId": "ears",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 35,
+                "cy": 22,
+                "rx": 3,
+                "ry": 4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 65,
+                "cy": 22,
+                "rx": 3,
+                "ry": 4
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 21,
+                "rx": 15,
+                "ry": 14
+              }
+            ]
+          },
+          {
+            "partId": "hair",
+            "fixed": true,
+            "color": "orange",
+            "tint": -0.65,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 34.5 21 Q 34 5 50 5 Q 66 5 65.5 21 Q 60 12 50 13 Q 40 12 34.5 21 Z"
+              }
+            ]
+          },
+          {
+            "partId": "eyes",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 44.5,
+                "cy": 21,
+                "rx": 1.7,
+                "ry": 2.2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 55.5,
+                "cy": 21,
+                "rx": 1.7,
+                "ry": 2.2
+              }
+            ]
+          },
+          {
+            "partId": "smile",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 44 27 Q 50 32 56 27 Q 50 35 44 27 Z"
+              }
+            ]
+          },
+          {
+            "partId": "jeans",
+            "fixed": true,
+            "color": "blue",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 35.5 57 L 64.5 57 L 63 89 L 51.5 89 L 50 68 L 48.5 89 L 37 89 Z"
+              }
+            ]
+          },
+          {
+            "partId": "trainers",
+            "fixed": true,
+            "color": "purple",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 36 86 L 49 86 L 49 97 L 31 97 Q 31 90 36 86 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 51 86 L 64 86 Q 69 90 69 97 L 51 97 Z"
+              }
+            ]
+          },
+          {
+            "partId": "tshirt",
+            "label": "part_tshirt",
+            "color": "green",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 40 34 Q 50 40 60 34 L 77 46 L 71 55 L 65.5 52 L 65.5 64 L 34.5 64 L 34.5 52 L 29 55 L 23 46 Z"
+              }
+            ]
+          },
+          {
+            "partId": "open_jacket",
+            "label": "part_open_jacket",
+            "color": "orange",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 40 33 Q 42 40 44 70 L 32 70 L 32 62 L 21 62 L 23 44 Q 27 35 40 33 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 60 33 Q 58 40 56 70 L 68 70 L 68 62 L 79 62 L 77 44 Q 73 35 60 33 Z"
+              }
+            ]
+          }
+        ]
+      },
+      "label": "build_top",
+      "tags": {
+        "use": "dress_order",
+        "level": "easy"
+      }
+    },
+    {
+      "itemId": "build_bedtime",
+      "visual": {
+        "kind": "drawing",
+        "width": 100,
+        "height": 100,
+        "parts": [
+          {
+            "partId": "moon",
+            "fixed": true,
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 88 4 Q 74 8 76 20 Q 79 31 92 29 Q 82 24 82 16 Q 82 8 88 4 Z"
+              }
+            ]
+          },
+          {
+            "partId": "stars",
+            "fixed": true,
+            "color": "yellow",
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 12,
+                "cy": 12,
+                "rx": 2,
+                "ry": 2
+              },
+              {
+                "kind": "ellipse",
+                "cx": 22,
+                "cy": 24,
+                "rx": 1.6,
+                "ry": 1.6
+              },
+              {
+                "kind": "ellipse",
+                "cx": 8,
+                "cy": 32,
+                "rx": 1.6,
+                "ry": 1.6
+              }
+            ]
+          },
+          {
+            "partId": "legs",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 39,
+                "y": 60,
+                "w": 9,
+                "h": 30,
+                "r": 4
+              },
+              {
+                "kind": "rect",
+                "x": 52,
+                "y": 60,
+                "w": 9,
+                "h": 30,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "arms",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 27,
+                "y": 37,
+                "w": 9,
+                "h": 28,
+                "r": 4
+              },
+              {
+                "kind": "rect",
+                "x": 64,
+                "y": 37,
+                "w": 9,
+                "h": 28,
+                "r": 4
+              }
+            ]
+          },
+          {
+            "partId": "neck",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 45,
+                "y": 28,
+                "w": 10,
+                "h": 10
+              }
+            ]
+          },
+          {
+            "partId": "vest",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "rect",
+                "x": 36,
+                "y": 36,
+                "w": 28,
+                "h": 28,
+                "r": 5
+              }
+            ]
+          },
+          {
+            "partId": "shorts",
+            "fixed": true,
+            "color": "white",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 37 58 L 63 58 L 63 70 L 51.5 70 L 50 66 L 48.5 70 L 37 70 Z"
+              }
+            ]
+          },
+          {
+            "partId": "ears",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 35,
+                "cy": 22,
+                "rx": 3,
+                "ry": 4
+              },
+              {
+                "kind": "ellipse",
+                "cx": 65,
+                "cy": 22,
+                "rx": 3,
+                "ry": 4
+              }
+            ]
+          },
+          {
+            "partId": "head",
+            "fixed": true,
+            "color": "orange",
+            "tint": 0.55,
+            "shapes": [
+              {
+                "kind": "ellipse",
+                "cx": 50,
+                "cy": 21,
+                "rx": 15,
+                "ry": 14
+              }
+            ]
+          },
+          {
+            "partId": "hair",
+            "fixed": true,
+            "color": "orange",
+            "tint": -0.65,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 34.5 21 Q 34 5 50 5 Q 66 5 65.5 21 Q 60 12 50 13 Q 40 12 34.5 21 Z"
+              }
+            ]
+          },
+          {
+            "partId": "sleepy_eyes",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 41.5 21 Q 44.5 24.5 47.5 21 Q 44.5 26 41.5 21 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 52.5 21 Q 55.5 24.5 58.5 21 Q 55.5 26 52.5 21 Z"
+              }
+            ]
+          },
+          {
+            "partId": "smile",
+            "fixed": true,
+            "color": "ink",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 44 27 Q 50 32 56 27 Q 50 35 44 27 Z"
+              }
+            ]
+          },
+          {
+            "partId": "pyjama_trousers",
+            "label": "part_pyjama_trousers",
+            "color": "blue",
+            "tint": 0.3,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 35.5 57 L 64.5 57 L 65 90 L 51.5 90 L 50 68 L 48.5 90 L 35 90 Z"
+              }
+            ]
+          },
+          {
+            "partId": "pyjama_top",
+            "label": "part_pyjama_top",
+            "color": "blue",
+            "tint": 0.3,
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 40 34 Q 50 40 60 34 Q 71 36 74 46 L 77 64 L 66 67 L 65.5 55 L 65.5 68 L 34.5 68 L 34.5 55 L 34 67 L 23 64 L 26 46 Q 29 36 40 34 Z"
+              }
+            ]
+          },
+          {
+            "partId": "slippers",
+            "label": "part_slippers",
+            "color": "magenta",
+            "shapes": [
+              {
+                "kind": "path",
+                "d": "M 36 88 L 49 88 L 49 98 L 29 98 Q 29 90 36 88 Z"
+              },
+              {
+                "kind": "path",
+                "d": "M 51 88 L 64 88 Q 71 90 71 98 L 51 98 Z"
+              }
+            ]
+          }
+        ]
+      },
+      "label": "build_bedtime",
+      "tags": {
+        "use": "bedtime",
+        "level": "medium"
+      }
+    },
+    {
+      "itemId": "clothes_shoes",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/shoes.webp"
+      },
+      "label": "clothes_shoes",
+      "tags": {
+        "use": "extra"
+      }
+    }
+  ]
+}

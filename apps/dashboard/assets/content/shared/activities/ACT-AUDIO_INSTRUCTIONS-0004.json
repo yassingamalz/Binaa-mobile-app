@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-AUDIO_INSTRUCTIONS-0004",
+  "version": 1,
+  "engineId": "ENG.AUDIO_INSTRUCTIONS",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "AUD",
+  "targetSkills": {
+    "primary": "AUD.INS",
+    "secondary": [
+      "VIS.COL"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_audio_instructions.mp3",
+      "audioGirl": "ar/audio/instr/instr_audio_instructions_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_audio_instructions.mp3"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "colour_blue": {
+        "audio": "ar/audio/words/colour_blue.mp3"
+      },
+      "colour_green": {
+        "audio": "ar/audio/words/colour_green.mp3"
+      },
+      "colour_orange": {
+        "audio": "ar/audio/words/colour_orange.mp3"
+      }
+    },
+    "en": {
+      "colour_blue": {
+        "audio": "en/audio/words/colour_blue.mp3"
+      },
+      "colour_green": {
+        "audio": "en/audio/words/colour_green.mp3"
+      },
+      "colour_orange": {
+        "audio": "en/audio/words/colour_orange.mp3"
+      }
+    }
+  },
+  "questionCount": 3,
+  "distractorCount": 1,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "commands": [
+      {
+        "text": "colour_blue",
+        "target": "shape_star_blue",
+        "actionType": "tap"
+      },
+      {
+        "text": "colour_green",
+        "target": "shape_star_green",
+        "actionType": "tap"
+      },
+      {
+        "text": "colour_orange",
+        "target": "shape_star_orange",
+        "actionType": "tap"
+      }
+    ],
+    "distractorCount": 1
+  },
+  "contentRef": {
+    "contentSetId": "CS-C3A_SHAPES-01",
+    "selection": "random",
+    "itemTags": {
+      "shape": "star"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Only the colour word tells the stars apart. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]."
+  }
+}

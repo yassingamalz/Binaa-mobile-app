@@ -279,8 +279,14 @@ All child routes: landscape (D8), calm child-friendly states, no technical error
 | FR-PA-07 | **Off-screen task feedback:** guardian marks done / not done (FR-AS-09). | P02 | G | PER:P2 | MVP | The mark syncs and appears in W07 as `parent_report`. |
 | FR-PA-08 | Guardians never see raw trial data, staff-only suggestions, private observations or free-practice results (NFR-PRIV-13). | P01–P05 | G | D19, D26 | MVP | Negative authorization tests pass. |
 | FR-PA-09 | Guardians cannot change plans, goals, assignments or difficulty. | P01–P05 | G | B§7 | MVP | No write action on these resources exists in the parent area or API for G. |
-| FR-PA-10 | **Educational guidance:** general how-to-help content per skill or domain beyond per-assignment guidance. | P02 | G | B§7 (educational guidance) | Later | – |
-| FR-PA-11 | **Communication with specialists** (messages, note to specialist) is a future module (D9, D10). | – | G, Sp | B§7 | Later | – |
+| FR-PA-10 | **Educational guidance:** general how-to-help content per skill or domain beyond per-assignment guidance. | P01, P02, P07, P08 | G | B§7 (educational guidance) | MVP | Idea of the day on P01; P07 lists the ideas and general tips for all worlds, marked as not part of the child's plan (BK-128). The idea of the day comes from another world every day; P07 filters by world and keeps favourites on the device (BK-135). P08 explains every game offered in the app: what it trains and how to help (BK-136). |
+| FR-PA-11 | **Messages (BK-030):** one text conversation per child between the guardians and the assigned specialists, with unread marks. The page says who reads, that it is not for emergencies and that answers come in working hours. Admins read only with a purpose (D41) and do not write **[Assumption – pending D7]**. | P06, W12 | G, Sp, Ad | B§7, D81 | D81 | Another family, an unassigned specialist and an anonymous caller read nothing; without consent nothing can be sent. |
+| FR-PA-12 | **Announcements (BK-030):** draft, published or withdrawn; in Arabic, English or both (a missing language shows the other); to all families (admin) or to the families of chosen children. | P06, W12 | G, Sp, Ad | D81 | D81 | Drafts and withdrawn announcements are never visible to guardians. |
+| FR-PA-13 | **Appointments (BK-030):** staff propose date, time, place and purpose; the guardian confirms or asks for another time with a fixed reason and an optional short note; staff propose again or cancel. | P06, W12 | G, Sp, Ad | D81 | D81 | An answer to an older version is refused and the new version is shown. |
+| FR-PA-14 | **Documents (BK-030):** staff share a PDF, JPEG or PNG up to 10 MB with one family or (admin) with all. Opened through a link that works for one minute. | P06, W12 | G, Sp, Ad | D81 | D81 | A file cannot be opened by another family or after it was withdrawn (links already given out end after a minute). |
+| FR-PA-15 | **Simple forms (BK-030):** questions of three kinds (yes/no, one choice, short text); the family fills a form in once per child; a published form is never changed. | P06, W12 | G, Sp, Ad | D81 | D81 | A second answer for the same child is refused; staff read answers of their assigned children only. |
+| FR-PA-16 | Reading the last content of P06 works offline from the encrypted copy (NFR-OFF); sending needs a connection and the page says so. | P06 | G | D4, D81 | D81 | Offline, sending keeps the text and says that nothing was sent. |
+| FR-PA-17 | **How it went:** after a home activity done today (game or off-screen task) the guardian may choose ready answers: liked it, was tired, too easy, too difficult, needed help. Optional, no free text, changeable on the same day (D82). | P01, P02, W07 | G, Sp | D82 | MVP | The specialist sees the answers beside the home activity, marked as the family's view and not a measurement; they enter no figure. |
 
 ---
 
@@ -316,9 +322,10 @@ All child routes: landscape (D8), calm child-friendly states, no technical error
 | ID | Requirement | Routes | Roles | Source | Priority | Acceptance criterion |
 | --- | --- | --- | --- | --- | --- | --- |
 | FR-NT-01 | Specialists see new home results and review items inside the dashboard (W01 list); no push or email in the MVP. | W01 | Sp | UI-2 | MVP | New synced results appear in W01. |
-| FR-NT-02 | **Guardian notifications list:** new home activities assigned, plan changed, recommendation released. Content follows D26. | A08 | G | B§7 (notifications), SM A08 | Later (candidate for MVP, BK-023) | – |
+| FR-NT-02 | **Guardian notifications list:** new home activities assigned, plan changed, recommendation released; new announcement, message, appointment or document of the center (BK-030; the kind only, never the text). Content follows D26. | A08 | G | B§7 (notifications), SM A08 | Later (candidate for MVP, BK-023) | – |
 | FR-NT-03 | Push notifications to guardians with no personal or child data in the preview. | A08 | G | B§7, NFR-PRIV | Later | Preview text contains no child name or result. |
 | FR-NT-04 | No notifications are addressed to the child, and no engagement nudges ("come back", "don't lose your streak"). | – | Ch | B§11, D23 | MVP (rule) | Notification templates contain no child-directed or streak text. |
+| FR-NT-05 | **Reminder of the guardian:** one message a day on this device at the time the guardian chose (BK-136). Off by default; the device asks for permission only when it is turned on; off again at sign-out. | A06 | G | BK-136 | MVP | The text is general: no child name, no result, no days in a row, no pressure. Nothing is sent to a server. |
 
 ---
 
@@ -373,9 +380,9 @@ AI must support specialists, not replace professional diagnosis or clinical deci
 | §7 Parent application | Progress overview, progress reports | FR-PA-01, FR-PA-03, FR-RP-03 |
 | | Assigned home activities, daily/weekly plans | FR-PA-02 |
 | | Specialist recommendations | FR-PA-04 |
-| | Educational guidance | FR-AS-06, FR-PA-10 |
-| | Notifications | FR-NT-02, FR-NT-03 |
-| | Communication with specialists | FR-PA-11 |
+| | Educational guidance | FR-AS-06, FR-PA-10, FR-PA-17 |
+| | Notifications | FR-NT-02, FR-NT-03, FR-NT-05 |
+| | Communication with specialists | FR-PA-11 – FR-PA-16 |
 | §7 Administration | Center, specialist, child, parent accounts; RBAC | FR-ID-01 – FR-ID-04, FR-AD-01, FR-AD-02, section 2 |
 | | Activity library, content management | FR-LIB-07, FR-LIB-09, FR-AD-04 |
 | | Reporting | FR-RP-04 |

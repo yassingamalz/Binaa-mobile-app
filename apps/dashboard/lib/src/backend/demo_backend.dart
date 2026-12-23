@@ -18,6 +18,7 @@ import 'package:flutter/foundation.dart';
 import 'backend.dart';
 import 'models.dart';
 
+part 'demo_comm.dart';
 part 'demo_reports.dart';
 part 'demo_results.dart';
 part 'demo_builder.dart';
@@ -137,7 +138,7 @@ class _Consent {
 
 /// In-memory [DashboardBackend].
 class DemoDashboardBackend
-    with _DemoSpecialist, _DemoResults, _DemoBuilder, _DemoReports
+    with _DemoSpecialist, _DemoResults, _DemoBuilder, _DemoReports, _DemoComm
     implements DashboardBackend {
   /// Creates the backend with the fictional seed. [now] is the clock (tests
   /// move it to check invitation expiry); [latency] delays every call.
@@ -170,12 +171,12 @@ class DemoDashboardBackend
   final List<_Consent> _consents = [];
   final List<AuditEntry> _audit = [];
   final List<String> _skills = const [
-    'COG.ATT',
+    'ATT.SUS',
     'COG.MEM',
-    'COG.CAT',
-    'LAN.VOC',
-    'LAN.REC',
-    'SOC.EMO',
+    'COG.CLS',
+    'LNG.VOC',
+    'LNG.REC',
+    'SOC.EMR',
     'MOT.FIN',
   ];
   int _ids = 100;
@@ -259,7 +260,7 @@ class DemoDashboardBackend
       ..add(
         ProfileEntry(
           id: 'pe-2',
-          skillId: 'COG.ATT',
+          skillId: 'ATT.SUS',
           kind: ProfileEntryKind.difficulty,
           note: 'يحتاج إلى فترات قصيرة مع راحة.',
           authorName: 'ليلى سامي',
@@ -358,6 +359,9 @@ class DemoDashboardBackend
 
   @override
   List<_Link> get _guardianLinkList => _guardianLinks;
+
+  @override
+  List<_Consent> get _consentList => _consents;
 
   @override
   void _requireAdminRole() => _requireAdmin();
@@ -779,7 +783,7 @@ class DemoDashboardBackend
           guardianUserId: g.userId,
           guardianName: g.displayName,
           action: latest?.action ?? ConsentAction.none,
-          version: latest == null ? null : '2027-01-placeholder',
+          version: latest == null ? null : '2027-01',
           recordedAt: latest?.at,
           onPaper: latest?.onPaper ?? false,
         );

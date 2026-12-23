@@ -138,10 +138,27 @@ class AdherenceWeek {
 
 @immutable
 class HomeAdherence {
-  const HomeAdherence({required this.assignment, required this.weeks});
+  const HomeAdherence({
+    required this.assignment,
+    required this.weeks,
+    this.feedback = const [],
+  });
 
   final PlanAssignment assignment;
   final List<AdherenceWeek> weeks;
+
+  /// What the parent said after the activity (D82, BK-136), newest first.
+  final List<ParentFeedback> feedback;
+}
+
+/// The ready answers of a parent about one home activity on one day (D82).
+/// The family's words: not used in any figure, never a measurement.
+@immutable
+class ParentFeedback {
+  const ParentFeedback({required this.day, required this.answers});
+
+  final DateTime day;
+  final Set<HomeFeedbackAnswer> answers;
 }
 
 /// Everything W07 shows for one child and period.

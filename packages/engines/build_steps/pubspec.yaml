@@ -1,0 +1,25 @@
+name: binaa_engine_build_steps
+description: Engine family F10 Build (catalog §4.3) - preset ENG.BUILD_STEPS (BK-130).
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  binaa_design_system: any
+  binaa_game_engine: any
+  binaa_l10n: any
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

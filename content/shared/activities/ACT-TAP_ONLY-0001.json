@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-TAP_ONLY-0001",
-  "version": 2,
+  "version": 3,
   "engineId": "ENG.TAP_ONLY",
   "locales": [
     "ar",
@@ -16,10 +16,13 @@
   "difficulty": "D1",
   "instructions": {
     "ar": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_tap_only.mp3",
+      "audioGirl": "ar/audio/instr/instr_tap_only_girl.mp3"
     },
     "en": {
-      "text": "instruction"
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_tap_only.mp3"
     }
   },
   "questionCount": 8,

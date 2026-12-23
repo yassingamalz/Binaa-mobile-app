@@ -211,16 +211,20 @@ class TtsOnlyInDraft(Fixture):
 
 class Budget(Fixture):
     def test_activity_over_budget(self):
-        with mock.patch.object(v, "BUDGET_BYTES_PER_ACTIVITY", 100_000):
+        with mock.patch.object(v, "BUDGET_BYTES_PER_ACTIVITY", 50_000):
             report = run(self.root)
-        self.assertTrue(has(report, "error", f"{ODD}.json", "", "more than the budget of 100000 bytes"))
+        self.assertTrue(has(report, "error", f"{ODD}.json", "", "more than the budget of 50000 bytes"))
 
     def test_selection_follows_item_tags(self):
         a = _load(self.path("shared/activities/ACT-ODD_OBJECT-0002.json"))
         s = _load(self.path("shared/content-sets/CS-OBJECTS-01.json"))
         files = v.activity_assets(a, s)
-        self.assertEqual(len(files), 12)  # kind food: 6 fruits + 6 other food
-        self.assertTrue(all(f.startswith(("shared/images/fruit/", "shared/images/food/")) for f in files))
+        pictures = [f for f in files if "/images/" in f]
+        self.assertEqual(len(pictures), 12)  # kind food: 6 fruits + 6 other food
+        self.assertTrue(all(f.startswith(("shared/images/fruit/", "shared/images/food/")) for f in pictures))
+        voices = sorted(set(files) - set(pictures))  # the instruction (BK-119)
+        self.assertEqual(voices, sorted(f"{f}.mp3" for f in (
+            "ar/audio/instr/instr_odd_one_out", "ar/audio/instr/instr_odd_one_out_girl", "en/audio/instr/instr_odd_one_out")))
 
     def test_instruction_audio_of_declared_locales_only(self):
         a = _load(self.path(f"shared/activities/{ODD}.json"))

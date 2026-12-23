@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-AUDIO_INSTRUCTIONS-0003",
+  "version": 1,
+  "engineId": "ENG.AUDIO_INSTRUCTIONS",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "AUD",
+  "targetSkills": {
+    "primary": "AUD.INS",
+    "secondary": [
+      "LNG.VOC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_audio_instructions.mp3",
+      "audioGirl": "ar/audio/instr/instr_audio_instructions_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_audio_instructions.mp3"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "household_bed": {
+        "audio": "ar/audio/words/household_bed.mp3"
+      },
+      "household_lamp": {
+        "audio": "ar/audio/words/household_lamp.mp3"
+      },
+      "household_chair": {
+        "audio": "ar/audio/words/household_chair.mp3"
+      },
+      "household_spoon": {
+        "audio": "ar/audio/words/household_spoon.mp3"
+      }
+    },
+    "en": {
+      "household_bed": {
+        "audio": "en/audio/words/household_bed.mp3"
+      },
+      "household_lamp": {
+        "audio": "en/audio/words/household_lamp.mp3"
+      },
+      "household_chair": {
+        "audio": "en/audio/words/household_chair.mp3"
+      },
+      "household_spoon": {
+        "audio": "en/audio/words/household_spoon.mp3"
+      }
+    }
+  },
+  "questionCount": 4,
+  "distractorCount": 8,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "commands": [
+      {
+        "text": "household_bed",
+        "target": "household_bed",
+        "actionType": "tap"
+      },
+      {
+        "text": "household_lamp",
+        "target": "household_lamp",
+        "actionType": "tap"
+      },
+      {
+        "text": "household_chair",
+        "target": "household_chair",
+        "actionType": "tap"
+      },
+      {
+        "text": "household_spoon",
+        "target": "household_spoon",
+        "actionType": "tap"
+      }
+    ],
+    "distractorCount": 8
+  },
+  "contentRef": {
+    "contentSetId": "CS-OBJECTS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Things of the house among many others. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]."
+  }
+}

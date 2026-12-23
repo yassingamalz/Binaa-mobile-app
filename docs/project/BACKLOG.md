@@ -318,7 +318,7 @@ GitHub-ready issues. IDs are never reused. Status values: To do | In progress | 
 - Depends on: BK-006, BK-007; scheduled in Batch 02 by the user on 2026-12-06 ("Subito, nella Batch 02")
 
 ### BK-030 – Communication module (parents)
-- Phase: P5 · Batch: TBD · Status: Postponed by the user (2026-12-22: "parents comunication for now leave it under build") – "Soon" tile and page P06 in the parent home
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – D81 (2026-12-22, "Tutto il modulo"); files on a real server and a real phone not verified
 - Visual: yes
 - Labels: type:feature, area:parent, lang:ar, lang:en
 - Story: As the center, I want to communicate different things to parents in the Benaa app, so that one app serves the center and families.
@@ -600,7 +600,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Results leave only through a `ResultSink` interface (no dependency on `data`); events of FR-RA-01
   - [x] Shared contract test suite that every preset must pass (docs/12-architecture.md 8.7); golden harness for engine states × ar/en × devices
 - Progress (2026-12-09, D71): `packages/game_engine` built: ActivityConfig/ContentSet readers, EnginePreset contract, EngineRegistry (engine, schema, eligible skill, content set checks), ActivityRunner state machine (hints, modelling, pause, early exit), ResultSink with FR-RA-01 events (`MemoryResultSink` only; the outbox comes with BK-050). 14 runner tests. Open: shared contract test suite for every preset, difficulty hook.
-- Progress (2026-12-21, PR #20): `apps/binaa_app/test/engine_contract_test.dart` runs every activity in `content/` (no list in the code) through the app registry and the dashboard preview registry: planned trials = questionCount with a fixed seed, `answerOf` correct, every wrong option incorrect, a full run into a `MemoryResultSink` with the FR-RA-01 events in order; every registered engine has an activity (exception ENG.SOUND_PICTURE until BK-119); gap drafts refused by the child app. 75 tests. Engine golden harness: the goldens per engine and device already in the app. The first two criteria were met in D71 and wave C3.
+- Progress (2026-12-21, PR #20): `apps/binaa_app/test/engine_contract_test.dart` runs every activity in `content/` (no list in the code) through the app registry and the dashboard preview registry: planned trials = questionCount with a fixed seed, `answerOf` correct, every wrong option incorrect, a full run into a `MemoryResultSink` with the FR-RA-01 events in order; every registered engine has an activity (ENG.SOUND_PICTURE since BK-119); gap drafts refused by the child app. 75 tests. Engine golden harness: the goldens per engine and device already in the app. The first two criteria were met in D71 and wave C3.
 - Depends on: BK-035, D3, D15
 
 ### BK-053 – Activity schema, content validator and CI content job
@@ -653,7 +653,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [x] Preset `ENG.SOUND_PICTURE` on F1 (catalog #6): audio prompt, replay, picture options
   - [x] Works with sound off only through a visible notice to the adult, never as a failure for the child [Suggestion]
   - [x] Contract suite and goldens as in BK-055
-  - [ ] Demo activities on CS-OBJECTS-01 with the recorded words (BK-119)
+  - [x] Demo activities with the recorded words (BK-119; own set CS-WORDS-01)
 - Progress (PR binaa/bk-056-116-117-sound-odd-webp, 2026-12-21): user answers (interactive questions) block "BK-056 + BK-116 + BK-117 (Recommended)", sound "Parola parlata (Recommended)". Mode `soundType: "spoken_word"` with `optionsCount` 2–4, `showTextLabel`, `distractors` (`any` | `same_group`); error codes `semantic_lure` (same group) and `unrelated`, chosen item in `errorDetail`; `acoustic_lure`, `replayLimit` and `autoplay` not yet. Content items get per-locale `audio` (already in the content-set schema); presets get `promptAudio`; the player plays instruction + word on the first trial, the word on each next trial, instruction + word on replay and hint 1; the round «listen» button replays the word; with sound off it shows a muted speaker and the word for the adult. On a short phone play area the button sits beside the cards, on tablets above them [Suggestion]. Validator mirrors the preset (`ENGINES`). Egyptian Arabic words and the instruction written with Codex CLI (`design/explorations/2026-12-21_bk056_words/words.json`), with the Gemini TTS script; the voices come later (user: "in una chat futura faremo tutte le voci"), so no sound activity is bundled yet. Goldens BK-056_sound_word_* (8, Linux CI) from a demo activity served in the test.
 - Depends on: BK-055, D6, D18
 
@@ -1426,14 +1426,14 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-073, D78
 
 ### BK-119 – Voices of the content: sound–picture words and the missing instructions
-- Phase: P3 · Batch: TBD (a later chat, user: "in una chat futura faremo tutte le voci") · Status: To do
+- Phase: P3 · Batch: TBD (a later chat, user: "in una chat futura faremo tutte le voci") · Status: In progress – 158 clips (PR #33) and the 36 picture words with their game (PR binaa/bk-119-picture-words), 2026-12-22; open: the story, recorded voices, listening by a person
 - Visual: no
 - Labels: phase:3, type:content, area:engine, lang:ar, lang:en, needs-specialist-review, scope:mvp
 - Story: As a child who cannot read, I want to hear every word and instruction, so that I can play the games on my own.
 - Origin: BK-056 (2026-12-21): the engine is ready but has no recorded words; memory, emotions and the BK-061 activities have no instruction voice either.
 - Acceptance criteria:
   - [ ] Draft TTS (D18) with GEMINI_API_KEY from the environment, never in a file: the 36 CS-OBJECTS-01 words in Egyptian Arabic and English and the ENG.SOUND_PICTURE instruction (boy, girl, English) from `design/explorations/2026-12-21_bk056_words/` (`generate.py`, `check.py`, text by Codex CLI)
-  - [ ] Every clip checked with the phonetic transcription (L23) and its duration; `audio` paths in CS-OBJECTS-01; demo activities ACT-SOUND_WORD-0001/0002 in the app
+  - [x] Every clip checked with the phonetic transcription (L23) and its duration; demo activities ACT-SOUND_WORD-0001/0002 in the app. The `audio` paths are in a new set CS-WORDS-01, not in CS-OBJECTS-01: draft voices there would block the approval of every game that uses the pictures (D18)
   - [ ] Instruction voices for the activities that have none yet (memory, emotions, BK-061 slice, ACT-ODD_OBJECT-0002)
   - [ ] Recorded voice before release (D18)
   - [ ] In a cloud session with `GEMINI_API_KEY` (user, 2026-12-22: "LE VOCE LI FACCIAMO DAL CLOUD ENV"): 158 clips, texts and steps in `design/explorations/2026-12-22_question_voices/`
@@ -1497,7 +1497,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D80, D7
 
 ### BK-124 – UX review: dashboard
-- Phase: P4 · Batch: TBD · Status: To do
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: phase:4, type:feature, area:dashboard, lang:ar, lang:en, scope:mvp
 - Story: As a specialist, I want names instead of codes and an activity builder without code, so that I can work without a technical person.
@@ -1510,7 +1510,7 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: D80
 
 ### BK-125 – UX review: one Arabic wording
-- Phase: P3 · Batch: TBD · Status: In progress – app and games done; dashboard texts with BK-124
+- Phase: P3 · Batch: TBD · Status: Awaiting visual approval (final test) – reading by an Arabic editor open
 - Visual: yes
 - Labels: phase:3, type:content, lang:ar, needs-specialist-review, scope:mvp
 - Story: As a child or parent, I want the same correct Arabic words everywhere, so that I am not confused.
@@ -1522,3 +1522,222 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
   - [ ] Read by an Arabic editor before release
 - Depends on: BK-121, BK-122, BK-123, BK-124
 
+
+### BK-126 – Feedback voices without the spoken instruction
+- Phase: P3 · Batch: TBD · Status: Done – the user heard the voices (2026-12-22: "Le voci sono molto buoni")
+- Visual: no
+- Labels: phase:3, type:bug, area:child, lang:ar, lang:en, scope:mvp
+- Story: As a child, I want to hear only "well done", so that the voice makes sense.
+- Origin: user, 2026-12-22; `docs/23-critica-app.md`, C01–C03
+- Acceptance criteria:
+  - [x] The eight clips with the spoken instruction replaced (one cut by hand)
+  - [x] A test fails when a clip is much longer than its text
+  - [x] The next question waits for the end of the sentence, at most 4 seconds
+  - [x] More than one sentence for "well done" and "try again" in each language
+- Depends on: BK-119, D18
+
+### BK-127 – More games, a daily session and continuous play
+- Phase: P3 · Batch: TBD · Status: Awaiting visual approval (final test)
+- Visual: yes
+- Labels: phase:3, type:feature, area:child, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a child, I want different games that follow each other, so that I keep playing with pleasure.
+- Origin: user, 2026-12-22; `docs/23-critica-app.md`, C04–C09
+- Acceptance criteria:
+  - [x] 19 games built in BK-084 and BK-085 offered in the app; 15 new variants; every world has games
+  - [x] Daily session of five games from five worlds, other games each day **[Assumption – pending D6]** (number of games)
+  - [x] One tap to the next game, with its picture; the last game offers only the way back
+  - [x] Way to the next sticker on the end screen
+  - [x] Game boards use the full height
+  - [ ] All activities approved by a specialist (D6)
+- Depends on: BK-084, BK-085, D6, D23, D24
+
+### BK-128 – Parent area: today, past weeks, ideas
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test)
+- Visual: yes
+- Labels: phase:4, type:feature, area:parent, lang:ar, lang:en, needs-specialist-review, scope:mvp
+- Story: As a parent, I want to know what to do today and how to play with my child, so that the app helps me at home.
+- Origin: user, 2026-12-22; `docs/23-critica-app.md`, C10–C12; FR-PA-10
+- Acceptance criteria:
+  - [x] Home: activities open today with one action each; days and worlds of the week; idea of the day
+  - [x] Page P07 with the off-screen ideas and general tips for all nine worlds
+  - [x] Progress: up to eight past weeks, done / not done only
+  - [x] No results of trials, percentages or rows of days (FR-PA-08, D23, D26)
+  - [ ] Ideas approved by a specialist (D6)
+- Depends on: BK-075, BK-077, BK-090, D23, D26
+
+### BK-129 – Difficulty that follows the child
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – thresholds [Assumption – pending D6]
+- Visual: yes
+- Labels: phase:4, type:feature, area:child, needs-specialist-review
+- Story: As a child, I want games that are neither too easy nor too hard, so that I succeed and learn.
+- Origin: user, 2026-12-22; `docs/23-critica-app.md`, C20
+- Acceptance criteria:
+  - [ ] Rules and limits written by the clinical owner
+  - [ ] The next game or level follows the last results; a specialist's plan always wins
+  - [ ] The child never sees a level going down
+- Depends on: D6, BK-089
+
+### BK-130 – Games with new mechanics
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – drafts (D6, D29)
+- Visual: yes
+- Labels: phase:5, type:feature, area:child, needs-specialist-review
+- Story: As a child, I want games that feel different from each other, so that I do not get bored.
+- Origin: user, 2026-12-22; `docs/23-critica-app.md`, C21
+- Acceptance criteria:
+  - [ ] At least three new mechanics chosen with the user (colour, build, bubbles, rhythm, dress up, cook in steps) [Suggestion]
+  - [ ] Data-driven engine, low-stimulation mode and tests for each
+- Depends on: D6, BK-129
+
+### BK-131 – More content: at least five games per world
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – drafts (D6)
+- Visual: yes
+- Labels: phase:4, type:content, area:child, lang:ar, lang:en, needs-specialist-review
+- Story: As a child, I want new pictures and words, so that I do not see the same ones every week.
+- Origin: user, 2026-12-22; `docs/23-critica-app.md`, C22, C27, C29
+- Acceptance criteria:
+  - [ ] Sounds, Independence, Feelings, Learning, Focus, Movement and Speech have at least five games
+  - [ ] New picture sets (body, home, school, food, jobs, nature), generated with Codex CLI (D73)
+  - [ ] Own card picture for the path games
+- Depends on: BK-061, BK-119, D73
+
+### BK-132 – Soft game sounds and a character that moves
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – sounds not yet heard by a person
+- Visual: yes
+- Labels: phase:4, type:feature, area:child
+- Story: As a child, I want the game to answer my touch, so that it feels alive.
+- Origin: user, 2026-12-22; `docs/23-critica-app.md`, C23, C24
+- Acceptance criteria:
+  - [ ] Sounds for touch, match and end, own setting, off in low-stimulation mode
+  - [ ] Short character animations, still in low-stimulation mode
+- Depends on: D73
+
+### BK-133 – A place for the stickers
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test)
+- Visual: yes
+- Labels: phase:5, type:feature, area:child
+- Story: As a child, I want to use what I win, so that I look forward to the next game.
+- Origin: user, 2026-12-22; `docs/23-critica-app.md`, C25
+- Acceptance criteria:
+  - [ ] Album or room to decorate, no coins, no shop (D24)
+  - [ ] More stickers after the first six
+- Depends on: D24
+
+### BK-134 – Voices: human recordings, story pages, remaining clips
+- Phase: P4 · Batch: TBD · Status: In progress – waits for the daily limit of the voice service; human recordings with D18
+- Visual: no
+- Labels: phase:4, type:content, lang:ar, lang:en, needs-specialist-review
+- Story: As a child, I want a warm, natural voice, so that I like listening.
+- Origin: user, 2026-12-22; `docs/23-critica-app.md`, C26, C28
+- Acceptance criteria:
+  - [ ] English `praise_3` and Arabic `instr_odd_one_out_girl` generated again
+  - [ ] Story pages recorded and read by the game; the story is offered
+  - [ ] Every clip heard by a person
+  - [ ] Human voices before release (D18)
+- Depends on: BK-126, D18
+
+### BK-135 – At least 30 ideas without a screen
+- Phase: P4 · Batch: TBD · Status: Awaiting visual approval (final test) – 37 ideas, drafts (D6)
+- Visual: yes
+- Labels: phase:4, type:content, area:parent, lang:ar, lang:en, needs-specialist-review
+- Story: As a parent, I want many simple ideas, so that I do not read the same one every week.
+- Origin: user, 2026-12-22; `docs/23-critica-app.md`, C41, C45
+- Acceptance criteria:
+  - [ ] 30 ideas over the nine worlds, approved by a specialist
+  - [ ] Pictures in steps or short videos made by the Center
+- Depends on: BK-090, D6
+
+### BK-136 – Parent: how it went, what a game is for, reminder
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test) – D82; reminder not tried on a device
+- Visual: yes
+- Labels: phase:5, type:feature, area:parent, area:specialist, lang:ar, lang:en
+- Story: As a parent, I want to say how it went and know what each game trains, so that the specialist and I work together.
+- Origin: user, 2026-12-22; `docs/23-critica-app.md`, C42–C44
+- Acceptance criteria:
+  - [ ] Ready answers after a home activity, visible to the specialist (user decides, new data about the child)
+  - [ ] "What it is for" for every game
+  - [ ] Optional reminder at a chosen time, no rows of days (D23)
+- Depends on: D7, D23, BK-128
+
+### BK-137 – Server jobs for the files of the communication module
+- Phase: P5 · Batch: TBD · Status: Blocked – D7 picks the hosting
+- Visual: no
+- Labels: type:feature, area:backend
+- Story: As a center, I want files that were withdrawn or are older than the retention time removed from the server, so that no child data stays longer than allowed.
+- Acceptance criteria:
+  - [ ] A storage cleanup job removes the files of withdrawn, expired and unfinished uploads
+  - [ ] The deletion of a child also covers the `comm_*` tables and their files (security review G12)
+  - [ ] Upload, signed link and storage policies are tried on a real Supabase project
+- Depends on: BK-030, D7
+
+### BK-138 – Animals and birds: food, homes, differences
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:content, area:content, area:child, lang:ar, lang:en
+- Story: As a child, I want games about what animals and birds eat, where they live and how they differ, so that I know the world around me.
+- Source: user, 2026-12-22 (Arabic text word for word in `USER_INPUT.md`)
+- Engines [Suggestion]: existing ones – match related, category sort, odd one out. No new code expected.
+- Acceptance criteria:
+  - [ ] Food of pets (الحيوانات الأليفة) and food of predators (الحيوانات المفترسة): match the animal with its food
+  - [ ] Where pets live and where predators live: match and sort
+  - [ ] Birds and their food
+  - [ ] Differences between animals: pet or predator, and other visible differences
+  - [ ] Differences between birds, and between birds and animals: sort and odd one out
+  - [ ] New pictures through an asset request (Codex CLI, D73), Egyptian Arabic and English recordings, several levels of difficulty, draft until the specialist review
+- Depends on: BK-058, BK-059, D6
+
+### BK-139 – Body parts of animals and birds
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:content, area:content, area:child, lang:ar, lang:en
+- Story: As a child, I want to name and place the parts of an animal and of a bird, so that I look at the whole and its parts.
+- Source: user, 2026-12-22 (Arabic text word for word in `USER_INPUT.md`)
+- Engines [Suggestion]: existing ones – missing part, build in steps, listen and touch. No new code expected.
+- Acceptance criteria:
+  - [ ] Parts of the body of animals (head, ears, legs, tail…)
+  - [ ] Parts of the body of birds (beak, wings, feathers, legs…)
+  - [ ] Find the missing part, build the animal or bird from its parts, touch the part you hear
+  - [ ] New pictures through an asset request (Codex CLI, D73), Egyptian Arabic and English recordings, several levels of difficulty, draft until the specialist review
+- Depends on: BK-130, D6
+
+### BK-140 – Transport: parts and where it moves
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:content, area:content, area:child, lang:ar, lang:en
+- Story: As a child, I want to know the parts of vehicles and where each one moves, so that I understand the street around me.
+- Source: user, 2026-12-22 (Arabic text word for word in `USER_INPUT.md`)
+- Engines [Suggestion]: existing ones – missing part, build in steps, category sort, match related. No new code expected.
+- Acceptance criteria:
+  - [ ] Parts of vehicles (wheel, door, steering wheel, wing, sail…)
+  - [ ] Where each one moves: road, rails, water, air: sort and match
+  - [ ] New pictures through an asset request (Codex CLI, D73), Egyptian Arabic and English recordings, several levels of difficulty, draft until the specialist review
+- Depends on: BK-130, D6
+
+### BK-141 – Things that belong together and where things come from
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:content, area:content, area:child, lang:ar, lang:en
+- Story: As a child, I want to connect two things that belong together, so that I learn relations.
+- Source: user, 2026-12-22 (Arabic text word for word in `USER_INPUT.md`)
+- Engines [Suggestion]: existing ones – match related, memory cards with related pairs. No new code expected.
+- Acceptance criteria:
+  - [ ] Where things come from: hen and egg, cow and milk, bee and honey
+  - [ ] Things used together: charger and mobile phone, remote control and television, pen and notebook
+  - [ ] More pairs of both kinds proposed for the specialist review
+  - [ ] New pictures through an asset request (Codex CLI, D73), Egyptian Arabic and English recordings, several levels of difficulty, draft until the specialist review
+- Depends on: BK-058, D6
+
+### BK-142 – The home: names, functions, rooms, electrical devices
+- Phase: P5 · Batch: TBD · Status: To do
+- Visual: yes
+- Labels: type:content, area:content, area:child, lang:ar, lang:en
+- Story: As a child, I want to know the things of my home, what each is for and which room it is in, so that I become more independent.
+- Source: user, 2026-12-22 (Arabic text word for word in `USER_INPUT.md`)
+- Engines [Suggestion]: existing ones – object function, category sort, match related, sounds with pictures. No new code expected.
+- Acceptance criteria:
+  - [ ] Names of things and what each one is for
+  - [ ] Contents of the home and the function of each thing
+  - [ ] Contents of the bathroom and their functions
+  - [ ] Contents of each room; "which room is this in?"
+  - [ ] Electrical devices sorted from things that are not electrical, with a safety word reviewed by the specialist
+  - [ ] New pictures through an asset request (Codex CLI, D73), Egyptian Arabic and English recordings, several levels of difficulty, draft until the specialist review
+- Depends on: BK-059, D6

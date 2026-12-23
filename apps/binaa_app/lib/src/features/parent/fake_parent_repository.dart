@@ -6,6 +6,9 @@
 /// ([now]), so the summary is the same in every week.
 library;
 
+import 'package:binaa_core_models/binaa_core_models.dart'
+    show HomeFeedbackAnswer;
+
 import '../../play/activity_catalog.dart' show demoActivityIds;
 import 'parent_models.dart';
 import 'parent_repository.dart';
@@ -22,6 +25,9 @@ class FakeParentRepository implements ParentRepository {
 
   /// Marks of off-screen tasks: `childRef|assignmentId|YYYY-MM-DD` → done.
   final Map<String, bool> reports = {};
+
+  /// Ready answers (D82): same key → answers.
+  final Map<String, Set<HomeFeedbackAnswer>> feedback = {};
 
   /// Reads served (tests).
   int reads = 0;
@@ -282,6 +288,18 @@ class FakeParentRepository implements ParentRepository {
       assignments: assignments,
       completion: completion,
       releases: releasesOf(childRef, start),
+      feedback: [
+        for (final e in feedback.entries)
+          if (e.key.split('|') case [final child, final assignment, final date]
+              when child == childRef &&
+                  !DateTime.parse(date).isBefore(start) &&
+                  !DateTime.parse(date).isAfter(end))
+            HomeFeedback(
+              assignmentId: assignment,
+              day: DateTime.parse(date),
+              answers: e.value,
+            ),
+      ],
       fetchedAt: _now().toUtc(),
     );
   }
@@ -302,5 +320,25 @@ class FakeParentRepository implements ParentRepository {
       throw const ParentDataException(ParentDataFailure.notAllowed);
     }
     reports[_reportKey(childRef, assignmentId, dateOnly(day))] = done;
+  }
+
+  @override
+  Future<void> saveFeedback({
+    required String childRef,
+    required String assignmentId,
+    required DateTime day,
+    required Set<HomeFeedbackAnswer> answers,
+  }) async {
+    final failure = failWith;
+    if (failure != null) throw ParentDataException(failure);
+    if (!assignmentsOf(childRef).any((a) => a.id == assignmentId)) {
+      throw const ParentDataException(ParentDataFailure.notAllowed);
+    }
+    final key = _reportKey(childRef, assignmentId, dateOnly(day));
+    if (answers.isEmpty) {
+      feedback.remove(key);
+    } else {
+      feedback[key] = {...answers};
+    }
   }
 }

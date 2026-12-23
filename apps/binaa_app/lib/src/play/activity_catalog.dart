@@ -1,6 +1,9 @@
 import 'dart:convert';
 
+import 'package:binaa_engine_bubbles/binaa_engine_bubbles.dart';
+import 'package:binaa_engine_build_steps/binaa_engine_build_steps.dart';
 import 'package:binaa_engine_choice/binaa_engine_choice.dart';
+import 'package:binaa_engine_coloring/binaa_engine_coloring.dart';
 import 'package:binaa_engine_pairing/binaa_engine_pairing.dart';
 import 'package:binaa_engine_path/binaa_engine_path.dart';
 import 'package:binaa_engine_recall/binaa_engine_recall.dart';
@@ -36,6 +39,81 @@ const List<String> demoActivityIds = [
   'ACT-EMOTION_FACE-0002',
   // BK-116: different members of one kind.
   'ACT-ODD_OBJECT-0002',
+  // BK-119: spoken words and their pictures.
+  'ACT-SOUND_WORD-0001',
+  'ACT-SOUND_WORD-0002',
+  // BK-127: the engines of BK-084 and BK-085, until now only reachable by
+  // ID. A story comes back by itself when its pages are recorded
+  // ([LoadedActivity.needsReader]). The gap engines stay out (D29).
+  'ACT-SEQUENCE_COMPLETE-0001',
+  'ACT-MATCH_RELATED-0001',
+  'ACT-MISSING_PART-0001',
+  'ACT-DRAG_PUZZLE-0001',
+  'ACT-ROUTINE_ORDER-0001',
+  'ACT-COMPARE_SIZE-0001',
+  'ACT-SENTENCE_BUILDER-0001',
+  'ACT-SOCIAL_CHOICE-0001',
+  'ACT-OBJECT_FUNCTION-0001',
+  'ACT-COLOR_FIND-0001',
+  'ACT-COUNTING-0001',
+  'ACT-REPEAT_SEQUENCE-0001',
+  'ACT-WHAT_IS_MISSING-0001',
+  'ACT-HIDDEN_OBJECTS-0001',
+  'ACT-AUDIO_INSTRUCTIONS-0001',
+  'ACT-SPOT_DIFFERENCE-0001',
+  'ACT-TRACE-0001',
+  'ACT-MAZE-0001',
+  'ACT-STORY-0001',
+  // BK-127: harder variants of the same games (draft, D6).
+  'ACT-COUNTING-0002',
+  'ACT-MAZE-0002',
+  'ACT-SEQUENCE_COMPLETE-0002',
+  'ACT-MEMORY_ANIMAL-0002',
+  'ACT-REPEAT_SEQUENCE-0002',
+  'ACT-WHAT_IS_MISSING-0002',
+  'ACT-HIDDEN_OBJECTS-0002',
+  'ACT-SPOT_DIFFERENCE-0002',
+  'ACT-TRACE-0002',
+  'ACT-MISSING_PART-0002',
+  'ACT-COLOR_FIND-0002',
+  'ACT-SORT_COLOR-0002',
+  'ACT-SORT_FRUIT_ANIMAL-0002',
+  'ACT-DRAG_PUZZLE-0002',
+  'ACT-MATCH_OBJECT-0002',
+  // BK-130: games with another gesture. Their instruction is not recorded
+  // yet; the pictures beside the game show what to do.
+  'ACT-BUBBLES-0001',
+  'ACT-COLORING-0001',
+  'ACT-BUILD_STEPS-0001',
+  'ACT-COLORING-0003',
+  'ACT-BUBBLES-0002',
+  'ACT-COLORING-0002',
+  'ACT-BUILD_STEPS-0002',
+  'ACT-BUILD_STEPS-0003',
+  // BK-131: at least five games in every world (drafts, D6), a spread of
+  // easy and hard. No two neighbours of one world.
+  'ACT-AUDIO_INSTRUCTIONS-0002',
+  'ACT-ROUTINE_ORDER-0002',
+  'ACT-SOUND_WORD-0003',
+  'ACT-EMOTION_FACE-0003',
+  'ACT-TRACE-0004',
+  'ACT-BUBBLES-0003',
+  'ACT-COMPARE_SIZE-0002',
+  'ACT-SOUND_WORD-0004',
+  'ACT-BUILD_STEPS-0004',
+  'ACT-SENTENCE_BUILDER-0002',
+  'ACT-COLORING-0004',
+  'ACT-SPOT_DIFFERENCE-0003',
+  'ACT-AUDIO_INSTRUCTIONS-0004',
+  'ACT-TRACE-0003',
+  'ACT-EMOTION_FACE-0004',
+  'ACT-ROUTINE_ORDER-0003',
+  'ACT-OBJECT_FUNCTION-0002',
+  'ACT-AUDIO_INSTRUCTIONS-0003',
+  'ACT-BUILD_STEPS-0005',
+  'ACT-COUNTING-0003',
+  'ACT-SOUND_WORD-0005',
+  'ACT-TRACE-0005',
 ];
 
 /// Version of the app in result events (pubspec.yaml `version`).
@@ -90,8 +168,8 @@ class LoadedActivity {
 /// never offered (docs/12 §8.2) [pending D6].
 const bool gapEngineDraftsInChildApp = false;
 
-/// Engines of this app version (docs/12 §8.2): the seven families of the
-/// catalog (§5.1).
+/// Engines of this app version (docs/12 §8.2): the families of the
+/// catalog (§5.1, and §4.3 for BK-130).
 final engineRegistryProvider = Provider<EngineRegistry>((ref) {
   final registry = EngineRegistry();
   registerChoiceFamily(registry, gapDrafts: gapEngineDraftsInChildApp);
@@ -101,6 +179,10 @@ final engineRegistryProvider = Provider<EngineRegistry>((ref) {
   registerSceneFamily(registry);
   registerStoryFamily(registry);
   registerPathFamily(registry);
+  // BK-130: games with another gesture (catalog §4.3).
+  registerBubblesFamily(registry);
+  registerColoringFamily(registry);
+  registerBuildFamily(registry);
   return registry;
 });
 

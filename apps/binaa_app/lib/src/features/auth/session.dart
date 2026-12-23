@@ -342,5 +342,5 @@ DemoChildProfile childProfileFor(LinkedChild child) => DemoChildProfile(
   activitiesCompleted: 0,
   stars: 0,
   badges: 0,
-  todayActivityCount: demoActivityIds.length,
+  todayActivityCount: dailySessionSize,
 );

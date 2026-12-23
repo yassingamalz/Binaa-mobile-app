@@ -11,6 +11,7 @@ import '../platform/browser.dart';
 import '../router.dart';
 import '../scope.dart';
 import '../widgets/common.dart';
+import '../widgets/labels.dart';
 
 /// Tabs of the admin reports page.
 enum ReportsTab { usage, audit, data }
@@ -90,7 +91,7 @@ Widget _periodPicker(
     showSelectedIcon: false,
     segments: [
       for (final d in _periodDays)
-        ButtonSegment(value: d, label: Text(l.dashLastDays('$d'))),
+        ButtonSegment(value: d, label: Text(l.dashLastDays(d))),
     ],
     selected: {days},
     onSelectionChanged: (s) => onChanged(s.first),
@@ -410,7 +411,7 @@ String _purposeLabel(AppLocalizations l, String? code) {
       };
     }
   }
-  return code ?? '–';
+  return code == null ? '–' : l.dashPurposeOther;
 }
 
 String _clientLabel(AppLocalizations l, String? client) => switch (client) {
@@ -569,8 +570,7 @@ class _AuditTabState extends State<_AuditTab> {
                             ),
                             DataCell(
                               Text(
-                                r.action,
-                                textDirection: TextDirection.ltr,
+                                auditActionLabel(l, r.action),
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: tokens.ink,
                                   fontWeight: BinaaFonts.semiBold,
@@ -624,6 +624,7 @@ String retentionLabel(AppLocalizations l, RetentionDataType t) => switch (t) {
   RetentionDataType.exportFiles => l.dashRetentionExports,
   RetentionDataType.invitations => l.dashRetentionInvitations,
   RetentionDataType.notifications => l.dashRetentionNotifications,
+  RetentionDataType.communication => l.commRetention,
 };
 
 class _DataTab extends StatefulWidget {

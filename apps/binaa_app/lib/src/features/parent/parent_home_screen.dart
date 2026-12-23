@@ -2,8 +2,9 @@
 ///
 /// What parents came for first (UX U15): news from the center, the child
 /// switcher (siblings), "start playing" and the ways into P02 – P06, A06
-/// and A08, all on the first screen of a phone. Then a short summary of
-/// this week in plain words (activities done, times planned; no score),
+/// and A08, all on the first screen of a phone. Then what is open today,
+/// a short summary of this week in plain words (activities done, times
+/// planned; no score), the idea of the day (BK-128),
 /// "last updated" and the device's sync status (BK-051) in one line. Wide
 /// tablets show the menu beside the rest.
 /// Portrait on phones (the adult page holds it), both orientations on
@@ -21,7 +22,10 @@ import '../auth/auth_models.dart';
 import '../common/adult_widgets.dart';
 import '../notifications/notifications_providers.dart';
 import '../notifications/notifications_screen.dart' show notificationText;
+import 'parent_ideas.dart' show IdeaOfTheDayCard;
 import 'parent_providers.dart';
+import 'parent_reminder.dart';
+import 'parent_today.dart';
 import 'parent_widgets.dart';
 
 class ParentHomeScreen extends ConsumerWidget {
@@ -32,6 +36,7 @@ class ParentHomeScreen extends ConsumerWidget {
     required this.onOpenActivities,
     required this.onOpenProgress,
     required this.onOpenNotes,
+    this.onOpenIdeas,
     required this.onOpenSettings,
     this.onOpenCommunication,
     this.onOpenNotifications,
@@ -46,10 +51,12 @@ class ParentHomeScreen extends ConsumerWidget {
   final VoidCallback onOpenActivities;
   final VoidCallback onOpenProgress;
   final VoidCallback onOpenNotes;
+
+  /// P07 ideas to play together (BK-128); no tile when null.
+  final VoidCallback? onOpenIdeas;
   final VoidCallback onOpenSettings;
 
-  /// P06 communication with the center (BK-030), coming soon; no tile when
-  /// null.
+  /// P06 communication with the center (BK-030); no tile when null.
   final VoidCallback? onOpenCommunication;
 
   /// A08 notifications (BK-087); no tile when null.
@@ -66,6 +73,8 @@ class ParentHomeScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final children = ref.watch(parentChildrenProvider);
     final child = ref.watch(parentChildProvider);
+    // BK-136: a reminder that is on is set again when the area opens.
+    ref.listen(parentReminderProvider, (_, _) {});
     final wide = AdultPage.isWide(context);
     final menu = _Menu([
       if (child != null) ...[
@@ -91,6 +100,14 @@ class ParentHomeScreen extends ConsumerWidget {
           onTap: onOpenNotes,
         ),
       ],
+      if (onOpenIdeas case final open?)
+        ParentNavTile(
+          key: const Key('parentNavIdeas'),
+          icon: Icons.toys_outlined,
+          title: l10n.parentIdeasTile,
+          hint: l10n.parentIdeasTileHint,
+          onTap: open,
+        ),
       if (onOpenNotifications case final open?)
         ParentNavTile(
           key: const Key('parentNavNotifications'),
@@ -166,7 +183,14 @@ class ParentHomeScreen extends ConsumerWidget {
         ],
         if (!wide) menu,
         if (child != null) ...[
+          ParentTodayCard(
+            child: child,
+            onPlay: child.consentGiven == false
+                ? null
+                : () => onStartChildMode(child),
+          ),
           _WeekSummary(child: child),
+          if (onOpenIdeas case final open?) IdeaOfTheDayCard(onOpenAll: open),
           const SyncStatusCard(quiet: true),
         ],
       ],
@@ -346,6 +370,8 @@ class _WeekSummary extends ConsumerWidget {
               text: l10n.parentWeekEncourage,
             ),
             const SizedBox(height: BinaaSpacing.sm),
+            ParentWeekGlance(overview: value),
+            const SizedBox(height: BinaaSpacing.md),
             ParentFreshness(overview: value),
           ],
         ),

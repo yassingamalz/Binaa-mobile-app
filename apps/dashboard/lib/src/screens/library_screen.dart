@@ -1,6 +1,7 @@
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -110,8 +111,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
           for (final a in all)
             if (_filter.matches(a)) a,
         ];
-        List<String> values(Iterable<String?> v) =>
-            ({for (final x in v) ?x}.toList()..sort());
+        List<String> values(
+          Iterable<String?> v,
+          String Function(AppLocalizations, String) name,
+        ) =>
+            {for (final x in v) ?x}.toList()
+              ..sort((a, b) => name(l, a).compareTo(name(l, b)));
         final child = data.child;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -161,33 +166,40 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     key: const Key('filterDomain'),
                     label: l.dashFilterDomain,
                     value: _domain,
-                    values: values(all.map((a) => a.domain)),
+                    names: domainName,
+                    values: values(all.map((a) => a.domain), domainName),
                     onChanged: (v) => setState(() => _domain = v),
                   ),
                   _Filter(
                     key: const Key('filterSkill'),
                     label: l.dashFilterSkill,
                     value: _skill,
+                    names: skillName,
                     values: values([
                       for (final a in all) ...[
                         a.primarySkill,
                         ...a.secondarySkills,
                       ],
-                    ]),
+                    ], skillName),
                     onChanged: (v) => setState(() => _skill = v),
                   ),
                   _Filter(
                     key: const Key('filterLevel'),
                     label: l.dashFilterLevel,
                     value: _level,
-                    values: values(all.map((a) => a.difficulty ?? a.level)),
+                    names: levelName,
+                    values: values(
+                      all.map((a) => a.difficulty ?? a.level),
+                      levelName,
+                    ),
                     onChanged: (v) => setState(() => _level = v),
                   ),
                   _Filter(
                     key: const Key('filterEngine'),
                     label: l.dashFilterEngine,
                     value: _engine,
-                    values: values(all.map((a) => a.engineId)),
+                    names: gameTypeName,
+                    values: values(all.map((a) => a.engineId), gameTypeName),
                     onChanged: (v) => setState(() => _engine = v),
                   ),
                   SizedBox(
@@ -269,19 +281,23 @@ class _Filter extends StatelessWidget {
     required this.label,
     required this.value,
     required this.values,
+    required this.names,
     required this.onChanged,
   });
 
   final String label;
   final String? value;
   final List<String> values;
+
+  /// Name of a value in the interface language.
+  final String Function(AppLocalizations l, String value) names;
   final ValueChanged<String?> onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return SizedBox(
-      width: 170,
+      width: 220,
       child: DropdownButtonFormField<String?>(
         isExpanded: true,
         initialValue: value,
@@ -291,7 +307,7 @@ class _Filter extends StatelessWidget {
           for (final v in values)
             DropdownMenuItem(
               value: v,
-              child: Text(v, textDirection: TextDirection.ltr),
+              child: Text(names(l, v), overflow: TextOverflow.ellipsis),
             ),
         ],
         onChanged: onChanged,
@@ -317,7 +333,7 @@ class _ActivityCard extends StatelessWidget {
     final tokens = BinaaTokens.of(context);
     final theme = Theme.of(context);
     final a = activity;
-    final title = activityTitle(context, a.title, a.activityId);
+    final title = activityTitle(context, a.title, engineId: a.engineId);
     final objective = a.objective.of(uiLanguage(context));
     final localeMissing =
         childLocale != null && !a.locales.contains(childLocale);
@@ -345,7 +361,7 @@ class _ActivityCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                CodeChip('v${a.version}', tone: ChipTone.neutral),
+                StatusChip(l.dashVersionTitle('${a.version}')),
               ],
             ),
             const SizedBox(height: BinaaSpacing.xs),
@@ -353,12 +369,17 @@ class _ActivityCard extends StatelessWidget {
               spacing: BinaaSpacing.xs,
               runSpacing: BinaaSpacing.xxs,
               children: [
-                CodeChip(a.primarySkill),
+                SkillChip(a.primarySkill),
                 for (final s in a.secondarySkills)
-                  CodeChip(s, tone: ChipTone.neutral),
-                CodeChip(a.engineId, tone: ChipTone.neutral),
+                  SkillChip(s, tone: ChipTone.neutral),
+                StatusChip(
+                  gameTypeName(l, a.engineId),
+                  icon: Icons.extension_outlined,
+                ),
                 if (a.difficulty != null)
-                  StatusChip(l.dashDifficultyValue(a.difficulty!)),
+                  StatusChip(
+                    l.dashDifficultyValue(levelName(l, a.difficulty!)),
+                  ),
                 for (final c in a.locales) StatusChip(localeLabel(l, c)),
                 if (a.suitableForHome)
                   StatusChip(
@@ -386,7 +407,7 @@ class _ActivityCard extends StatelessWidget {
                     if (a.distractorCount != null)
                       l.dashDistractorsValue('${a.distractorCount}'),
                     if (a.hintLevels.isNotEmpty)
-                      l.dashHintLevelsValue(a.hintLevels.join('، ')),
+                      l.dashHintLevelsValue('${a.hintLevels.length}'),
                     a.timeLimitSeconds == null
                         ? l.dashTimeLimitOff
                         : l.dashTimeLimitValue('${a.timeLimitSeconds}'),

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "guideId": "PG-COG",
-  "version": 1,
+  "version": 2,
   "locales": [
     "ar",
     "en"
@@ -9,8 +9,13 @@
   "domain": "COG",
   "skills": [
     "COG.MEM",
+    "COG.LOG",
+    "COG.PRB",
     "COG.CLS",
-    "COG.SEQ"
+    "COG.SEQ",
+    "COG.CAE",
+    "COG.PLN",
+    "COG.REL"
   ],
   "review": {
     "status": "draft",

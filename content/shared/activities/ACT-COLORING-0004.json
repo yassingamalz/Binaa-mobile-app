@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-COLORING-0004",
+  "version": 1,
+  "engineId": "ENG.COLORING",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "MOT",
+  "targetSkills": {
+    "primary": "MOT.FIN",
+    "secondary": [
+      "MOT.HEC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_coloring_free.mp3",
+      "audioGirl": "ar/audio/instr/instr_coloring_free_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_coloring_free.mp3"
+    }
+  },
+  "questionCount": 3,
+  "distractorCount": null,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": null,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": null,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "participation",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "mode": "free",
+    "pictures": [
+      "picture_butterfly",
+      "picture_rocket",
+      "picture_ice_cream"
+    ],
+    "pots": 5
+  },
+  "contentRef": {
+    "contentSetId": "CS-PICTURES-01",
+    "selection": "random",
+    "itemTags": {
+      "use": "more_coloring"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "New pictures; free colouring has no right or wrong answer. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]."
+  }
+}

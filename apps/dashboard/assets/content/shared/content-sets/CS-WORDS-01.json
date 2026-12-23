@@ -1,0 +1,618 @@
+{
+  "contentSetId": "CS-WORDS-01",
+  "version": 1,
+  "items": [
+    {
+      "itemId": "fruit_apple",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/apple_red.webp"
+      },
+      "label": "fruit_apple",
+      "tags": {
+        "group": "fruit",
+        "kind": "food",
+        "name": "apple"
+      },
+      "audio": {
+        "ar": "ar/audio/words/fruit_apple.mp3",
+        "en": "en/audio/words/fruit_apple.mp3"
+      }
+    },
+    {
+      "itemId": "fruit_banana",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/banana.webp"
+      },
+      "label": "fruit_banana",
+      "tags": {
+        "group": "fruit",
+        "kind": "food",
+        "name": "banana"
+      },
+      "audio": {
+        "ar": "ar/audio/words/fruit_banana.mp3",
+        "en": "en/audio/words/fruit_banana.mp3"
+      }
+    },
+    {
+      "itemId": "fruit_orange",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/orange.webp"
+      },
+      "label": "fruit_orange",
+      "tags": {
+        "group": "fruit",
+        "kind": "food",
+        "name": "orange"
+      },
+      "audio": {
+        "ar": "ar/audio/words/fruit_orange.mp3",
+        "en": "en/audio/words/fruit_orange.mp3"
+      }
+    },
+    {
+      "itemId": "fruit_grapes",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/grapes.webp"
+      },
+      "label": "fruit_grapes",
+      "tags": {
+        "group": "fruit",
+        "kind": "food",
+        "name": "grapes"
+      },
+      "audio": {
+        "ar": "ar/audio/words/fruit_grapes.mp3",
+        "en": "en/audio/words/fruit_grapes.mp3"
+      }
+    },
+    {
+      "itemId": "fruit_strawberry",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/strawberry.webp"
+      },
+      "label": "fruit_strawberry",
+      "tags": {
+        "group": "fruit",
+        "kind": "food",
+        "name": "strawberry"
+      },
+      "audio": {
+        "ar": "ar/audio/words/fruit_strawberry.mp3",
+        "en": "en/audio/words/fruit_strawberry.mp3"
+      }
+    },
+    {
+      "itemId": "fruit_pear",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/fruit/pear.webp"
+      },
+      "label": "fruit_pear",
+      "tags": {
+        "group": "fruit",
+        "kind": "food",
+        "name": "pear"
+      },
+      "audio": {
+        "ar": "ar/audio/words/fruit_pear.mp3",
+        "en": "en/audio/words/fruit_pear.mp3"
+      }
+    },
+    {
+      "itemId": "food_carrot",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/carrot.webp"
+      },
+      "label": "food_carrot",
+      "tags": {
+        "group": "food",
+        "kind": "food",
+        "name": "carrot"
+      },
+      "audio": {
+        "ar": "ar/audio/words/food_carrot.mp3",
+        "en": "en/audio/words/food_carrot.mp3"
+      }
+    },
+    {
+      "itemId": "food_tomato",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/tomato.webp"
+      },
+      "label": "food_tomato",
+      "tags": {
+        "group": "food",
+        "kind": "food",
+        "name": "tomato"
+      },
+      "audio": {
+        "ar": "ar/audio/words/food_tomato.mp3",
+        "en": "en/audio/words/food_tomato.mp3"
+      }
+    },
+    {
+      "itemId": "food_bread",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/bread.webp"
+      },
+      "label": "food_bread",
+      "tags": {
+        "group": "food",
+        "kind": "food",
+        "name": "bread"
+      },
+      "audio": {
+        "ar": "ar/audio/words/food_bread.mp3",
+        "en": "en/audio/words/food_bread.mp3"
+      }
+    },
+    {
+      "itemId": "food_milk",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/milk.webp"
+      },
+      "label": "food_milk",
+      "tags": {
+        "group": "food",
+        "kind": "food",
+        "name": "milk"
+      },
+      "audio": {
+        "ar": "ar/audio/words/food_milk.mp3",
+        "en": "en/audio/words/food_milk.mp3"
+      }
+    },
+    {
+      "itemId": "food_egg",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/egg.webp"
+      },
+      "label": "food_egg",
+      "tags": {
+        "group": "food",
+        "kind": "food",
+        "name": "egg"
+      },
+      "audio": {
+        "ar": "ar/audio/words/food_egg.mp3",
+        "en": "en/audio/words/food_egg.mp3"
+      }
+    },
+    {
+      "itemId": "food_cheese",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/food/cheese.webp"
+      },
+      "label": "food_cheese",
+      "tags": {
+        "group": "food",
+        "kind": "food",
+        "name": "cheese"
+      },
+      "audio": {
+        "ar": "ar/audio/words/food_cheese.mp3",
+        "en": "en/audio/words/food_cheese.mp3"
+      }
+    },
+    {
+      "itemId": "animal_cat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cat.webp"
+      },
+      "label": "animal_cat",
+      "tags": {
+        "group": "animal",
+        "kind": "animal",
+        "name": "cat"
+      },
+      "audio": {
+        "ar": "ar/audio/words/animal_cat.mp3",
+        "en": "en/audio/words/animal_cat.mp3"
+      }
+    },
+    {
+      "itemId": "animal_dog",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/dog.webp"
+      },
+      "label": "animal_dog",
+      "tags": {
+        "group": "animal",
+        "kind": "animal",
+        "name": "dog"
+      },
+      "audio": {
+        "ar": "ar/audio/words/animal_dog.mp3",
+        "en": "en/audio/words/animal_dog.mp3"
+      }
+    },
+    {
+      "itemId": "animal_fish",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/fish.webp"
+      },
+      "label": "animal_fish",
+      "tags": {
+        "group": "animal",
+        "kind": "animal",
+        "name": "fish"
+      },
+      "audio": {
+        "ar": "ar/audio/words/animal_fish.mp3",
+        "en": "en/audio/words/animal_fish.mp3"
+      }
+    },
+    {
+      "itemId": "animal_bird",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/bird.webp"
+      },
+      "label": "animal_bird",
+      "tags": {
+        "group": "animal",
+        "kind": "animal",
+        "name": "bird"
+      },
+      "audio": {
+        "ar": "ar/audio/words/animal_bird.mp3",
+        "en": "en/audio/words/animal_bird.mp3"
+      }
+    },
+    {
+      "itemId": "animal_rabbit",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/rabbit.webp"
+      },
+      "label": "animal_rabbit",
+      "tags": {
+        "group": "animal",
+        "kind": "animal",
+        "name": "rabbit"
+      },
+      "audio": {
+        "ar": "ar/audio/words/animal_rabbit.mp3",
+        "en": "en/audio/words/animal_rabbit.mp3"
+      }
+    },
+    {
+      "itemId": "animal_cow",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/animals/cow.webp"
+      },
+      "label": "animal_cow",
+      "tags": {
+        "group": "animal",
+        "kind": "animal",
+        "name": "cow"
+      },
+      "audio": {
+        "ar": "ar/audio/words/animal_cow.mp3",
+        "en": "en/audio/words/animal_cow.mp3"
+      }
+    },
+    {
+      "itemId": "clothes_tshirt",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/tshirt.webp"
+      },
+      "label": "clothes_tshirt",
+      "tags": {
+        "group": "clothes",
+        "kind": "clothes",
+        "name": "tshirt"
+      },
+      "audio": {
+        "ar": "ar/audio/words/clothes_tshirt.mp3",
+        "en": "en/audio/words/clothes_tshirt.mp3"
+      }
+    },
+    {
+      "itemId": "clothes_trousers",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/trousers.webp"
+      },
+      "label": "clothes_trousers",
+      "tags": {
+        "group": "clothes",
+        "kind": "clothes",
+        "name": "trousers"
+      },
+      "audio": {
+        "ar": "ar/audio/words/clothes_trousers.mp3",
+        "en": "en/audio/words/clothes_trousers.mp3"
+      }
+    },
+    {
+      "itemId": "clothes_shoes",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/shoes.webp"
+      },
+      "label": "clothes_shoes",
+      "tags": {
+        "group": "clothes",
+        "kind": "clothes",
+        "name": "shoes"
+      },
+      "audio": {
+        "ar": "ar/audio/words/clothes_shoes.mp3",
+        "en": "en/audio/words/clothes_shoes.mp3"
+      }
+    },
+    {
+      "itemId": "clothes_hat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/hat.webp"
+      },
+      "label": "clothes_hat",
+      "tags": {
+        "group": "clothes",
+        "kind": "clothes",
+        "name": "hat"
+      },
+      "audio": {
+        "ar": "ar/audio/words/clothes_hat.mp3",
+        "en": "en/audio/words/clothes_hat.mp3"
+      }
+    },
+    {
+      "itemId": "clothes_socks",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/socks.webp"
+      },
+      "label": "clothes_socks",
+      "tags": {
+        "group": "clothes",
+        "kind": "clothes",
+        "name": "socks"
+      },
+      "audio": {
+        "ar": "ar/audio/words/clothes_socks.mp3",
+        "en": "en/audio/words/clothes_socks.mp3"
+      }
+    },
+    {
+      "itemId": "clothes_jacket",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/clothes/jacket.webp"
+      },
+      "label": "clothes_jacket",
+      "tags": {
+        "group": "clothes",
+        "kind": "clothes",
+        "name": "jacket"
+      },
+      "audio": {
+        "ar": "ar/audio/words/clothes_jacket.mp3",
+        "en": "en/audio/words/clothes_jacket.mp3"
+      }
+    },
+    {
+      "itemId": "household_cup",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/cup.webp"
+      },
+      "label": "household_cup",
+      "tags": {
+        "group": "household",
+        "kind": "household",
+        "name": "cup"
+      },
+      "audio": {
+        "ar": "ar/audio/words/household_cup.mp3",
+        "en": "en/audio/words/household_cup.mp3"
+      }
+    },
+    {
+      "itemId": "household_spoon",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/spoon.webp"
+      },
+      "label": "household_spoon",
+      "tags": {
+        "group": "household",
+        "kind": "household",
+        "name": "spoon"
+      },
+      "audio": {
+        "ar": "ar/audio/words/household_spoon.mp3",
+        "en": "en/audio/words/household_spoon.mp3"
+      }
+    },
+    {
+      "itemId": "household_chair",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/chair.webp"
+      },
+      "label": "household_chair",
+      "tags": {
+        "group": "household",
+        "kind": "household",
+        "name": "chair"
+      },
+      "audio": {
+        "ar": "ar/audio/words/household_chair.mp3",
+        "en": "en/audio/words/household_chair.mp3"
+      }
+    },
+    {
+      "itemId": "household_bed",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/bed.webp"
+      },
+      "label": "household_bed",
+      "tags": {
+        "group": "household",
+        "kind": "household",
+        "name": "bed"
+      },
+      "audio": {
+        "ar": "ar/audio/words/household_bed.mp3",
+        "en": "en/audio/words/household_bed.mp3"
+      }
+    },
+    {
+      "itemId": "household_lamp",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/lamp.webp"
+      },
+      "label": "household_lamp",
+      "tags": {
+        "group": "household",
+        "kind": "household",
+        "name": "lamp"
+      },
+      "audio": {
+        "ar": "ar/audio/words/household_lamp.mp3",
+        "en": "en/audio/words/household_lamp.mp3"
+      }
+    },
+    {
+      "itemId": "household_toothbrush",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/household/toothbrush.webp"
+      },
+      "label": "household_toothbrush",
+      "tags": {
+        "group": "household",
+        "kind": "household",
+        "name": "toothbrush"
+      },
+      "audio": {
+        "ar": "ar/audio/words/household_toothbrush.mp3",
+        "en": "en/audio/words/household_toothbrush.mp3"
+      }
+    },
+    {
+      "itemId": "vehicle_car",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/car.webp"
+      },
+      "label": "vehicle_car",
+      "tags": {
+        "group": "vehicle",
+        "kind": "vehicle",
+        "name": "car"
+      },
+      "audio": {
+        "ar": "ar/audio/words/vehicle_car.mp3",
+        "en": "en/audio/words/vehicle_car.mp3"
+      }
+    },
+    {
+      "itemId": "vehicle_bus",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/bus.webp"
+      },
+      "label": "vehicle_bus",
+      "tags": {
+        "group": "vehicle",
+        "kind": "vehicle",
+        "name": "bus"
+      },
+      "audio": {
+        "ar": "ar/audio/words/vehicle_bus.mp3",
+        "en": "en/audio/words/vehicle_bus.mp3"
+      }
+    },
+    {
+      "itemId": "vehicle_bicycle",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/bicycle.webp"
+      },
+      "label": "vehicle_bicycle",
+      "tags": {
+        "group": "vehicle",
+        "kind": "vehicle",
+        "name": "bicycle"
+      },
+      "audio": {
+        "ar": "ar/audio/words/vehicle_bicycle.mp3",
+        "en": "en/audio/words/vehicle_bicycle.mp3"
+      }
+    },
+    {
+      "itemId": "vehicle_train",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/train.webp"
+      },
+      "label": "vehicle_train",
+      "tags": {
+        "group": "vehicle",
+        "kind": "vehicle",
+        "name": "train"
+      },
+      "audio": {
+        "ar": "ar/audio/words/vehicle_train.mp3",
+        "en": "en/audio/words/vehicle_train.mp3"
+      }
+    },
+    {
+      "itemId": "vehicle_airplane",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/airplane.webp"
+      },
+      "label": "vehicle_airplane",
+      "tags": {
+        "group": "vehicle",
+        "kind": "vehicle",
+        "name": "airplane"
+      },
+      "audio": {
+        "ar": "ar/audio/words/vehicle_airplane.mp3",
+        "en": "en/audio/words/vehicle_airplane.mp3"
+      }
+    },
+    {
+      "itemId": "vehicle_boat",
+      "visual": {
+        "kind": "image",
+        "image": "shared/images/vehicles/boat.webp"
+      },
+      "label": "vehicle_boat",
+      "tags": {
+        "group": "vehicle",
+        "kind": "vehicle",
+        "name": "boat"
+      },
+      "audio": {
+        "ar": "ar/audio/words/vehicle_boat.mp3",
+        "en": "en/audio/words/vehicle_boat.mp3"
+      }
+    }
+  ]
+}

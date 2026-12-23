@@ -106,6 +106,7 @@ All metadata fields of brief section 6 are covered. Field names are proposals.
 | --- | --- |
 | `contentSetId`, `version` | Stable ID |
 | `items[]` | `{ itemId, image, audio[locale], label[locale], tags{} }`; tags drive engine logic (category, colour, shape, relation, emotion, step order, hit region) |
+| `items[].visual.kind: "drawing"` | BK-130: a picture made of named vector parts (`parts[]`: `partId`, `label`, `color`, `tint`, `fixed`, `shapes[]` of rect, ellipse or path), drawn by the app; for engines 29 and 31 of the catalog (4.3) |
 | `scenes[]` (optional) | Large images with hotspot regions in normalised coordinates (0–1), for scene engines |
 | `paths[]` (optional) | Vector paths with stroke order and direction, for trace and maze engines |
 | `assetManifest` | List of files, sizes, licence/origin note, locale, low-stimulation variant if any |
@@ -164,6 +165,20 @@ Performance consistency and skill mastery indicators are **derived on the backen
 | Override | Specialist override always wins (brief section 7) and locks the value (`lockedBy`) |
 | Logging | Every recommendation is logged as an event, applied or not |
 | AI | Adaptive difficulty by AI is a future item (brief section 10; project plan "Later") |
+
+**Games that follow the child (BK-129) [Assumption – pending D6].** A child **without a specialist's plan** gets games that fit the last results on that device. This does not change the table above: a plan always wins, and its games, order and levels are never touched. The rule is `apps/binaa_app/lib/src/child/fitting_games.dart`; all thresholds are in its `FitRules`, as placeholders until the clinical owner sets them.
+
+| Last games of one kind (one engine in one world) | Next game of that kind |
+| --- | --- |
+| The last 2 finished games each have at least 80 % of the answers right without help | The next higher level |
+| The last finished game has less than 40 % right without help, or the last 2 games were left before the end | The next lower level |
+| Anything else, or no results | As before: the games come round in turn |
+
+- Where: today's session (made from the days before, so it stays the same all day; still five games of five worlds) and the next game in a world (all results so far).
+- If the engine has no such level in that world, another game of the same skill there is taken; if there is none, the turn stays. A game never played still comes round after good results. After a hard game no harder one of that kind is offered while another is available.
+- The two percentages and the measure (right without help) are those of the specialist's suggestions in the dashboard (BK-089, `RecommendationRules`); a test keeps them equal. The dashboard counts a whole period of at least 20 trials per skill, the app only the last games.
+- Results older than 60 days are not used. Free colouring (§4.3) has no right or wrong answer and is ignored.
+- The child sees no level, no number and no word such as "easier"; parents are not shown it as a result. Nothing new is stored or sent.
 
 ### 2.7 Hint ladder (shared)
 
@@ -310,6 +325,8 @@ and plan; reviews; adjusts plan       derived: consistency, trends, indicators
 ## 4. Catalog of the 25 engines
 
 Numbers and names from brief section 5. Skill IDs from `docs/03-skill-taxonomy.md`. "Primary" and "secondary" are the **typical** skills; each activity chooses its own primary skill from the engine's eligible list, and content decides much of it (for example hygiene pictures in engine 13 make `DLS.HYG` the target).
+
+Three more engines were added after the brief (BK-130): section 4.3. They do not change the count of the brief.
 
 Columns: Family = shared code family (section 5). Interaction: tap, drag, trace, audio. Framework and size are **[Suggestion – pending D3]** and [Suggestion]: S = small, M = medium, L = large, relative to each other only.
 
@@ -577,6 +594,47 @@ Common to all engines (not repeated below): `questionCount`, `distractorCount`, 
 - RTL: a line of objects is counted from the start edge; numeral style per config (Q3).
 - Assets: object pictures (shared); number audio per locale.
 
+### 4.3 Added after the 25 engines of the brief (BK-130) [Suggestion]
+
+`docs/23-critica-app.md` C21: the 25 engines are nearly all "look and tap the right card". These three have another gesture and another rhythm. Numbers go on after the gap engines #26–#28 (6.2). They are **not** gap engines under a new name (D29 keeps those out of the child app until after the pilot): in none of them does the child have to hold back a tap (`ENG.TAP_ONLY`), change rule (`ENG.RULE_SWITCH`) or press something to see an effect (`ENG.CAUSE_EFFECT`). Skills, parameters and difficulty are a draft for the clinical owner [Assumption – pending D6].
+
+| # | Name | Engine ID [Suggestion] | Family | Interaction | Primary skills | Secondary skills | Framework | Size |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 29 | Pop the bubbles | `ENG.BUBBLES` | F8 Bubbles | tap moving targets | `ATT.SEL`, `ATT.VIS`, `ATT.VSR` | `VIS.COL`, `LNG.VOC` | Flutter | S |
+| 30 | Colour the picture | `ENG.COLORING` | F9 Coloring | tap a colour, tap a part | `VIS.COL`, `VIS.DSC`, `MOT.HEC`, `MOT.FIN` | `ATT.VIS` | Flutter | M |
+| 31 | Build it in steps | `ENG.BUILD_STEPS` | F10 Build | tap, drag | `COG.SEQ`, `COG.PLN`, `DLS.DRS` | `COG.CLS`, `MOT.DND` | Flutter | M |
+
+#### 29 · Pop the bubbles – `ENG.BUBBLES`
+- Description: a few calm bubbles float slowly, each with a picture inside; the child pops every bubble with the asked thing. One question is one sky. No time limit; a bubble that floats out comes back, so none is ever missed.
+- Params: `askTag` (a tag of the items), `asks[]` (its values, one per sky), `askLabels{}` (the word of each value, spoken after the instruction; required with more than one ask), `targetCount` 1–5, `otherCount` 1–7 (8 bubbles at most), `pace` 0–2 (0 = still).
+- Difficulty: number of bubbles and of targets; pace; how alike the others are.
+- Hints: 2 the other bubbles fade; 3 the others leave; 4 the bubbles to pop glow.
+- Error codes: `popped_other` (the bubble stays, nothing is lost).
+- Calm: in low-stimulation mode, with animations off and during switch scanning the bubbles stand still. Bubbles are at least 64 dp and never touch each other.
+- RTL: the example card is at the start edge.
+- Assets: item pictures (shared) or shapes drawn in code.
+- Not `ENG.TAP_ONLY`: all pictures are visible together from the start (visual search); nothing flashes up one by one and no response has to be held back.
+
+#### 30 · Colour the picture – `ENG.COLORING`
+- Description: a large simple picture in outlines; the child taps a colour, then a part of the picture, which fills. `model`: like the small coloured picture beside it. `free`: any colour anywhere, any change, and the child decides when it is finished.
+- Params: `mode` (model · free), `pictures[]` (items with a drawing), `pots` 2–6 (free: at most 5).
+- Difficulty: number of parts; number of colours, with or without colours the model does not use.
+- Hints (model): 2 the next part that differs from the model lights up; 3 its colour too; 4 the colour is taken for the child, only the part is tapped. Free colouring has only "hear it again".
+- Error codes: `part_differs` (model only: the whole picture is coloured and a part is not like the model). Until then a part can be coloured again as often as the child likes, and nothing is counted. What is coloured stays.
+- Results: free colouring has no wrong answer, so every result is "correct" and means only **the child took part**. It must not be read as accuracy; the demo activity uses the metric `participation`.
+- RTL: the model is at the start edge (phone) or above the colours (tablet); the picture is not mirrored.
+- Assets: none (vector parts in the content set). Every part to colour is at least 37 % of the picture wide and high, so it stays a 64 dp target on a small phone.
+
+#### 31 · Build it in steps – `ENG.BUILD_STEPS`
+- Description: the child puts one thing together on a stage – a tower, a sandwich, the clothes for a rainy day – and sees it grow. Tap a part or drag it to the stage; it finds its own place.
+- Params: `builds[]` (`item` with a drawing, `extras[]` that do not belong, `anyOrder` when only the choice of the parts matters, as with clothes), `showPlace` (the place of the next part is outlined). At most 6 things in the tray.
+- Difficulty: number of parts; place shown or not; extras; order needed or not.
+- Hints: 2 the place of the next part; 3 the part lights up; 4 only that part can be taken.
+- Error codes: `too_early`, `not_needed` (the part stays in the tray; what is built stays built).
+- RTL: the model is at the start edge (phone) or above the tray (tablet), the tray at the end edge.
+- Assets: none (vector parts), extras may be shared pictures.
+- Not `ENG.DRAG_PUZZLE` (tiles of one cut picture, in any order, in a grid) and not `ENG.ROUTINE_ORDER` (a row of pictures of steps): here each part is a thing that lands on the ones before it.
+
 ---
 
 ## 5. Engine families and shared components [Suggestion]
@@ -594,6 +652,9 @@ D5: the user builds alone with Claude Code. Building 25 separate engines is not 
 | F5 Path | Finger path on a canvas, collision with walls/tolerance | 11, 22 | 2 (Flame candidates) |
 | F6 Recall | Show → hide → recall (order or missing item) | 15, 16 | 2 |
 | F7 Story | Paged narration that embeds F1/F3 questions | 20 | 1 |
+| F8 Bubbles | Pop slowly floating targets | 29 (BK-130, 4.3) | 1 |
+| F9 Coloring | Pick a colour, fill a part of a drawing | 30 (BK-130, 4.3) | 1 |
+| F10 Build | Parts add up on a stage | 31 (BK-130, 4.3) | 1 |
 
 ### 5.2 Shared components (in `packages/game_engine/`)
 

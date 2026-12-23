@@ -1,6 +1,7 @@
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/backend.dart';
@@ -258,15 +259,30 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
                     DropdownMenuItem<String?>(
                       child: Text(l.dashOffscreenTemplateNone),
                     ),
-                    for (final t in list)
+                    for (final (i, t) in list.indexed) ...[
+                      // The catalogue is sorted by world: its name heads
+                      // each group (BK-135).
+                      if (i == 0 || _domainOf(list[i - 1]) != _domainOf(t))
+                        DropdownMenuItem<String?>(
+                          key: Key('templateWorld_${_domainOf(t)}'),
+                          value: 'world:${_domainOf(t)}',
+                          enabled: false,
+                          child: Text(
+                            domainName(l, _domainOf(t)),
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              color: tokens.primaryDark,
+                            ),
+                          ),
+                        ),
                       DropdownMenuItem<String?>(
                         key: Key('template_${t.taskId}'),
                         value: t.taskId,
                         child: Text(
-                          '${t.title.of(lang)} · ${t.primarySkill}',
+                          '${t.title.of(lang)} · ${skillName(l, t.primarySkill)}',
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
+                    ],
                   ],
                   onChanged: (v) => _useTemplate(
                     list.where((t) => t.taskId == v).firstOrNull,
@@ -296,16 +312,14 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
                 child: Text(
                   _skillId == null
                       ? l.dashOffscreenNoGoal
-                      : l.dashSkillOnly(_skillId!),
+                      : l.dashSkillOnly(skillName(l, _skillId!)),
                 ),
               ),
               for (final g in goals)
                 DropdownMenuItem<String?>(
                   value: g.id,
                   child: Text(
-                    g.clinicalText.isEmpty
-                        ? g.skillId
-                        : '${g.skillId} – ${g.clinicalText}',
+                    goalLabel(l, g.skillId, g.clinicalText),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -325,7 +339,7 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
                     : null,
               ),
               Text(
-                l.dashPerWeek('$_frequency'),
+                l.dashPerWeek(_frequency),
                 key: const Key('offscreenFrequency'),
               ),
               IconButton(
@@ -395,3 +409,6 @@ class _OffscreenTaskPanelState extends State<OffscreenTaskPanel> {
     );
   }
 }
+
+/// World of a task: the first part of its skill (`DLS.HYG`).
+String _domainOf(OffscreenTaskTemplate t) => t.primarySkill.split('.').first;

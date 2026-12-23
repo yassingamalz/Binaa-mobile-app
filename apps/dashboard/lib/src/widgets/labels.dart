@@ -5,6 +5,7 @@ library;
 
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:binaa_l10n/taxonomy_names.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../backend/specialist_models.dart';
@@ -110,16 +111,18 @@ String releaseKindLabel(AppLocalizations l, ReleaseKind k) => switch (k) {
 };
 
 /// Non-diagnostic text of a staff-only suggestion (FR-CP-07).
-String suggestionText(
-  AppLocalizations l,
-  StaffSuggestion s,
-) => switch (s.kind) {
-  SuggestionKind.criteriaMet => l.dashSuggestionCriteriaMet(s.skillId ?? ''),
-  SuggestionKind.manyAssisted => l.dashSuggestionManyAssisted(s.skillId ?? ''),
-  SuggestionKind.noHomeActivity => l.dashSuggestionNoHomeActivity(
-    '${s.days ?? 0}',
-  ),
-};
+String suggestionText(AppLocalizations l, StaffSuggestion s) =>
+    switch (s.kind) {
+      SuggestionKind.criteriaMet => l.dashSuggestionCriteriaMet(
+        skillName(l, s.skillId ?? ''),
+      ),
+      SuggestionKind.manyAssisted => l.dashSuggestionManyAssisted(
+        skillName(l, s.skillId ?? ''),
+      ),
+      SuggestionKind.noHomeActivity => l.dashSuggestionNoHomeActivity(
+        '${s.days ?? 0}',
+      ),
+    };
 
 String weekdayLabel(AppLocalizations l, int day) => switch (day) {
   1 => l.dashDayMon,
@@ -164,22 +167,161 @@ String historyChangeLabel(AppLocalizations l, String change) =>
 String weekProgress(AppLocalizations l, int done, int planned) =>
     l.dashWeekProgress('$done', '$planned');
 
-/// Title of an activity in the interface language.
-String activityTitle(BuildContext context, BiText title, String fallback) {
-  final t = title.of(uiLanguage(context));
-  return t.isEmpty ? fallback : t;
+/// Title of an activity in the interface language. Without a title the name
+/// of its game, or a calm general name: never the activity ID.
+String activityTitle(BuildContext context, BiText title, {String? engineId}) {
+  final t = title.of(uiLanguage(context)).trim();
+  if (t.isNotEmpty) return t;
+  final l = AppLocalizations.of(context);
+  return engineId == null ? l.dashActivityUnnamed : gameTypeName(l, engineId);
 }
 
-/// A small left-to-right code chip (skill IDs, activity IDs).
-class CodeChip extends StatelessWidget {
-  const CodeChip(this.code, {super.key, this.tone = ChipTone.brand});
+/// "Level 2" for the stored codes `D2` / `L2`; other text (written by a
+/// specialist) stays as it is.
+String levelName(AppLocalizations l, String level) {
+  final m = RegExp(r'^[DL](\d+)$').firstMatch(level.trim());
+  return m == null ? level : l.dashLevelValue(m.group(1)!);
+}
 
-  final String code;
+/// Goal in a list: its skill and, when written, the goal text.
+String goalLabel(AppLocalizations l, String skillId, String clinicalText) =>
+    clinicalText.isEmpty
+    ? skillName(l, skillId)
+    : '${skillName(l, skillId)} – $clinicalText';
+
+/// Skill IDs sorted by their name in the interface language.
+List<String> skillsByName(AppLocalizations l, Iterable<String> skills) =>
+    skills.toSet().toList()
+      ..sort((a, b) => skillName(l, a).compareTo(skillName(l, b)));
+
+/// What happened in a trial, in plain words. The games write about forty
+/// codes (`errorType`, docs/04 §4); one label covers those that mean the
+/// same to a specialist, and an unknown code is "another answer".
+String errorTypeLabel(AppLocalizations l, String code) => switch (code) {
+  'mismatch' || 'repeat_mismatch' => l.dashErrTypePairMismatch,
+  'semantic_lure' ||
+  'acoustic_lure' ||
+  'related_lure' ||
+  'visual_lure' ||
+  'content_lure' ||
+  'near_identical' => l.dashErrTypeSimilar,
+  'chose_member' => l.dashErrTypeInGroup,
+  'chose_present_item' => l.dashErrTypeStillThere,
+  'colour_confusion' => l.dashErrTypeColour,
+  'shape_confusion' => l.dashErrTypeShape,
+  'confused_with' => l.dashErrTypeFeeling,
+  'off_by_one' => l.dashErrTypeOffByOne,
+  'numeral_confusion' => l.dashErrTypeNumber,
+  'reversed' => l.dashErrTypeReversed,
+  'order_swap' ||
+  'order_wrong' ||
+  'wrong_order' ||
+  'wrong_position' ||
+  'wrong_item_at' => l.dashErrTypeOrder,
+  'omission' => l.dashErrTypeLeftOut,
+  'wrong_bin' ||
+  'wrong_slot' ||
+  'wrong_place' ||
+  'dropped_outside' => l.dashErrTypePlace,
+  'perseveration' => l.dashErrTypeOldRule,
+  'miss_tap' => l.dashErrTypeEmptyPlace,
+  'skipped_go' => l.dashErrTypeNoTouch,
+  'tapped_no_go' => l.dashErrTypeExtraTouch,
+  _ => l.dashErrTypeOther,
+};
+
+/// Name of an audit log action (`auditActions`, docs/11 §18).
+String auditActionLabel(AppLocalizations l, String action) => switch (action) {
+  'auth.staff_signed_in' => l.dashAuditActionSignedIn,
+  'clinical.read' => l.dashAuditActionClinicalRead,
+  'profile.opened' => l.dashAuditActionProfileOpened,
+  'account.deactivated' => l.dashAuditActionAccountDeactivated,
+  'account.roles_changed' ||
+  'membership.changed' => l.dashAuditActionRolesChanged,
+  'membership.granted' => l.dashAuditActionRoleGranted,
+  'membership.revoked' => l.dashAuditActionRoleRevoked,
+  'invitation.created' => l.dashAuditActionInvitationCreated,
+  'invitation.resent' => l.dashAuditActionInvitationResent,
+  'invitation.cancelled' => l.dashAuditActionInvitationCancelled,
+  'invitation.used' => l.dashAuditActionInvitationUsed,
+  'invitation.changed' => l.dashAuditActionInvitationChanged,
+  'child.created' => l.dashAuditActionChildCreated,
+  'child.updated' => l.dashAuditActionChildUpdated,
+  'child.deactivated' => l.dashAuditActionChildDeactivated,
+  'child.reactivated' => l.dashAuditActionChildReactivated,
+  'child.admin_note_changed' => l.dashAuditActionChildNote,
+  'guardian.linked' ||
+  'guardian.link_changed' => l.dashAuditActionGuardianLinked,
+  'guardian.unlinked' => l.dashAuditActionGuardianUnlinked,
+  'case.assigned' || 'case.changed' => l.dashAuditActionCaseAssigned,
+  'case.ended' => l.dashAuditActionCaseEnded,
+  'consent.given' => l.dashAuditActionConsentGiven,
+  'consent.withdrawn' => l.dashAuditActionConsentWithdrawn,
+  'plan.created' => l.dashAuditActionPlanCreated,
+  'plan.version_created' || 'plan.changed' => l.dashAuditActionPlanSaved,
+  'goal.created' => l.dashAuditActionGoalCreated,
+  'goal.changed' || 'goal.level_changed' => l.dashAuditActionGoalChanged,
+  'goal.closed' => l.dashAuditActionGoalClosed,
+  'assignment.created' => l.dashAuditActionAssignmentCreated,
+  'assignment.paused' => l.dashAuditActionAssignmentPaused,
+  'assignment.resumed' => l.dashAuditActionAssignmentResumed,
+  'assignment.replaced' => l.dashAuditActionAssignmentReplaced,
+  'assignment.ended' => l.dashAuditActionAssignmentEnded,
+  'assignment.difficulty_locked' => l.dashAuditActionDifficultyLocked,
+  'assignment.difficulty_unlocked' => l.dashAuditActionDifficultyUnlocked,
+  'free_practice.changed' => l.dashAuditActionFreePractice,
+  'observation.removed' => l.dashAuditActionObservationRemoved,
+  'observation.visibility_changed' => l.dashAuditActionObservationVisibility,
+  'review.marked' => l.dashAuditActionReviewMarked,
+  'release.created' => l.dashAuditActionReleaseCreated,
+  'release.revoked' => l.dashAuditActionReleaseRevoked,
+  'release.changed' => l.dashAuditActionReleaseChanged,
+  'content.builder_draft_saved' => l.dashAuditActionContentDraft,
+  'content.status_changed' => l.dashAuditActionContentStatus,
+  'content.published' => l.dashAuditActionContentPublished,
+  'content.imported' => l.dashAuditActionContentImported,
+  'settings.comfort_changed' => l.dashAuditActionComfortSettings,
+  'settings.accommodation_changed' => l.dashAuditActionAccommodations,
+  'center.changed' ||
+  'center.settings_changed' => l.dashAuditActionCenterSettings,
+  'data.exported' ||
+  'data.export_requested' ||
+  'data.export_status_changed' => l.dashAuditActionDataExported,
+  'deletion.requested' => l.dashAuditActionDeletionRequested,
+  'retention.dry_run' => l.dashAuditActionRetentionCounted,
+  'retention.executed' => l.dashAuditActionRetentionDeleted,
+  'ingest.rejected' => l.dashAuditActionUploadRefused,
+  _ when action.startsWith('assignment.') => l.dashAuditActionAssignmentEdited,
+  _ when action.startsWith('assessment.') => l.dashAuditActionAssessment,
+  _ when action.startsWith('observation.') => l.dashAuditActionObservation,
+  _ when action.startsWith('suggestion.') => l.dashAuditActionSuggestion,
+  _ when action.startsWith('deletion.') => l.dashAuditActionDeletionChanged,
+  'comm.announcement_saved' => l.commAuditAnnouncementSaved,
+  'comm.announcement_published' => l.commAuditAnnouncementPublished,
+  'comm.announcement_withdrawn' => l.commAuditAnnouncementWithdrawn,
+  'comm.message_sent' => l.commAuditMessageSent,
+  'comm.appointment_proposed' => l.commAuditAppointmentProposed,
+  'comm.appointment_confirmed' => l.commAuditAppointmentConfirmed,
+  'comm.appointment_change_requested' => l.commAuditAppointmentChange,
+  'comm.appointment_cancelled' => l.commAuditAppointmentCancelled,
+  'comm.document_shared' => l.commAuditDocumentShared,
+  'comm.document_withdrawn' => l.commAuditDocumentWithdrawn,
+  'comm.form_saved' => l.commAuditFormSaved,
+  'comm.form_published' => l.commAuditFormPublished,
+  'comm.form_withdrawn' => l.commAuditFormWithdrawn,
+  'comm.form_answered' => l.commAuditFormAnswered,
+  _ when action.startsWith('pin.') => l.dashAuditActionPin,
+  _ => l.dashAuditActionOther,
+};
+
+/// A small chip with the name of a skill.
+class SkillChip extends StatelessWidget {
+  const SkillChip(this.skillId, {super.key, this.tone = ChipTone.brand});
+
+  final String skillId;
   final ChipTone tone;
 
   @override
-  Widget build(BuildContext context) => Directionality(
-    textDirection: TextDirection.ltr,
-    child: StatusChip(code, tone: tone),
-  );
+  Widget build(BuildContext context) =>
+      StatusChip(skillName(AppLocalizations.of(context), skillId), tone: tone);
 }

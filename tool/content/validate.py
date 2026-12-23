@@ -484,11 +484,12 @@ ENGINES: dict[str, Engine] = {
 # Families added in Wave C (BK-084, BK-085, BK-086): one rules module per
 # track, merged here. A module never redefines an engine of another one.
 import rules_choice_pairing  # noqa: E402
+import rules_new_mechanics  # noqa: E402
 import rules_path  # noqa: E402
 import rules_scene_story  # noqa: E402
 import rules_slots_recall  # noqa: E402
 
-RULE_MODULES = (rules_choice_pairing, rules_slots_recall, rules_scene_story, rules_path)
+RULE_MODULES = (rules_choice_pairing, rules_slots_recall, rules_scene_story, rules_path, rules_new_mechanics)
 for _module in RULE_MODULES:
     for _engine_id, _engine in _module.ENGINES.items():
         if _engine_id in ENGINES:
@@ -668,6 +669,9 @@ class Validator:
                     ok = False
                 else:
                     seen[item["itemId"]] = i
+                for fld, message in rules_new_mechanics.drawing_errors(item):
+                    self.report.error(r, f"items[{i}].{fld}", message)
+                    ok = False
                 item.setdefault("tags", None)
                 if item["tags"] is None:
                     item["tags"] = {}
@@ -859,6 +863,12 @@ class Validator:
                             self.sets[set_id][0], f"items[{i}].label",
                             f'text key "{item["label"]}" missing in {st[0]}',
                         )
+                    for k, part in enumerate(rules_new_mechanics.drawing_parts(item)):
+                        if part.get("label") and part["label"] not in merged:
+                            rep.error(
+                                self.sets[set_id][0], f"items[{i}].visual.parts[{k}].label",
+                                f'text key "{part["label"]}" missing in {st[0]}',
+                            )
 
     def check_prompt_audio(self, r: str, a: dict, loc: str, engine: Engine | None, texts: dict) -> None:
         """U01: the words a question depends on are recorded. A missing
@@ -942,6 +952,7 @@ class Validator:
         shared_schema, texts_schema = self.home_schemas[kind]
         id_field = HOME_KINDS[kind][2]
         declared: dict[str, list[str]] = {}
+        guide_skills: dict[str, list[str]] = {}
         for path in self._json_files("shared", kind):
             r = rel(self.root, path)
             data = self._load_json(path)
@@ -964,6 +975,7 @@ class Validator:
                 elif skill.split(".")[0] != domain:
                     self.report.error(r, where, f"{skill} is not a skill of domain {domain}")
             declared[stem] = list(data["locales"])
+            guide_skills[stem] = [] if "primarySkill" in data else skills
         texts: dict[tuple[str, str], tuple[str, dict]] = {}
         for loc in LOCALES:
             for path in self._json_files(loc, kind):
@@ -976,6 +988,13 @@ class Validator:
                     self.report.error(r, "", f"no shared/{kind}/{stem}.json for these texts")
                     continue
                 texts[(loc, stem)] = (r, data)
+        # BK-136: P08 explains every game by its skill.
+        for (loc, stem), (r, data) in sorted(texts.items()):
+            if "games" in data and stem in guide_skills:
+                for skill in sorted(set(guide_skills[stem]) - set(data["games"])):
+                    self.report.error(r, f"games.{skill}", "text missing for a skill of this guide")
+                for skill in sorted(set(data["games"]) - set(guide_skills[stem])):
+                    self.report.error(r, f"games.{skill}", "not a skill of this guide")
         for stem, locales in sorted(declared.items()):
             for loc in locales:
                 if (loc, stem) not in texts and not os.path.isfile(os.path.join(self.content, loc, kind, stem + ".json")):

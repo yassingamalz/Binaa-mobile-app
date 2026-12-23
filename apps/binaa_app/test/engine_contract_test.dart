@@ -20,11 +20,7 @@ import 'support/engine_contract.dart';
 const String _contentRoot = '../../content/';
 
 /// Engines with no activity in content/ yet, each with the reason.
-const Map<String, String> _enginesWithoutActivity = {
-  'ENG.SOUND_PICTURE':
-      'waits for the recorded item words (voices, BK-119); its tests use '
-      'their own fixture (bk056_sound_picture_test.dart)',
-};
+const Map<String, String> _enginesWithoutActivity = {};
 
 List<String> _activityIds() {
   final dir = Directory('${_contentRoot}shared/activities');

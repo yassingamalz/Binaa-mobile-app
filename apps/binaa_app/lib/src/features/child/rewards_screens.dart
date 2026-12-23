@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../choice/child_gender.dart';
 import '../../common/illustrations.dart';
+import '../../common/secondary_button.dart';
 import 'child_data.dart';
 import 'child_page.dart';
 import 'child_progress.dart';
@@ -139,11 +140,29 @@ class _BadgeTile extends StatelessWidget {
 /// large tiles, the next one marked with a bar that fills with the child's
 /// stars (U19), and beside them the stars and «صورتي»: the boy or girl
 /// picture and the frames reached.
-class RewardsScreen extends ConsumerWidget {
-  const RewardsScreen({super.key});
+///
+/// The stickers come in pages of six (BK-133): the page of the next one
+/// opens first, two arrows turn the pages. «حديقتي» opens the garden where
+/// the child arranges them.
+class RewardsScreen extends ConsumerStatefulWidget {
+  const RewardsScreen({super.key, this.onOpenGarden});
+
+  /// Opens the sticker garden; null hides its button.
+  final VoidCallback? onOpenGarden;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<RewardsScreen> createState() => _RewardsScreenState();
+}
+
+class _RewardsScreenState extends ConsumerState<RewardsScreen> {
+  /// Share of the width of the column with the stars and the avatar.
+  static const double _sideShare = 0.3;
+
+  /// The page the child turned to; null = the page of the next sticker.
+  int? _page;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final tokens = BinaaTokens.of(context);
     final textTheme = Theme.of(context).textTheme;
@@ -156,7 +175,33 @@ class RewardsScreen extends ConsumerWidget {
     return KeyedSubtree(
       key: const Key('rewardsScreen'),
       child: ChildPage(
-        title: l10n.navRewards,
+        title: progress.nextReward == null
+            ? l10n.childRewardsAllYours
+            : l10n.navRewards,
+        titleEndShare: _sideShare,
+        action: widget.onOpenGarden == null
+            ? null
+            : (context, box, f) => Align(
+                alignment: AlignmentDirectional.bottomEnd,
+                child: SizedBox(
+                  width: math.min(190 * f, box.width * _sideShare),
+                  child: SecondaryButton(
+                    key: const Key('openStickers'),
+                    label: l10n.stickersTitle,
+                    icon: Icons.local_florist_rounded,
+                    mirrorIconInRtl: false,
+                    height: math.max(58 * f, BinaaSizes.childTouchTarget),
+                    horizontalPadding: 8 * f,
+                    centerLabel: true,
+                    textStyle: textTheme.titleLarge?.copyWith(
+                      fontSize: f * 18,
+                      fontWeight: BinaaFonts.extraBold,
+                    ),
+                    iconSize: 26 * f,
+                    onPressed: widget.onOpenGarden!,
+                  ),
+                ),
+              ),
         // The tiles take the character's place: the child's own picture is
         // in the side column.
         showCharacter: false,
@@ -164,14 +209,20 @@ class RewardsScreen extends ConsumerWidget {
           const columns = 3;
           final pillHeight = math.max(48 * f, BinaaSizes.minTouchTarget);
           final gap = 12 * f;
-          final rewards = ChildReward.values;
+          const perPage = 2 * columns;
           final next = progress.nextReward;
-          final side = math.min(190 * f, box.width * 0.3);
+          final pages = (ChildReward.values.length / perPage).ceil();
+          final page =
+              _page ?? (next == null ? pages - 1 : next.index ~/ perPage);
+          final rewards = ChildReward.values.skip(page * perPage).take(perPage);
+          final arrow = 48 * f;
+          final arrows = math.max(arrow, BinaaSizes.childTouchTarget);
+          final side = math.min(190 * f, box.width * _sideShare);
           final height = math.max(0.0, (box.height - gap) / 2);
           final width = math.max(
             0.0,
             math.min(
-              (box.width - side - gap * (columns + 1)) / columns,
+              (box.width - side - arrows - gap * (columns + 2)) / columns,
               height * 1.25,
             ),
           );
@@ -187,6 +238,8 @@ class RewardsScreen extends ConsumerWidget {
                     reward: r,
                     unlocked: r.unlockedBy(progress),
                     fill: r == next ? progress.towardsNextReward : null,
+                    // A narrow tile keeps its room for the bar.
+                    starWithBar: width > 115 * f,
                     f: f,
                   ),
                 ),
@@ -204,7 +257,53 @@ class RewardsScreen extends ConsumerWidget {
                   row(rewards.skip(columns)),
                 ],
               ),
-              SizedBox(width: gap * 2),
+              SizedBox(width: gap),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  RoundChildButton(
+                    key: const Key('rewardsPrevious'),
+                    icon: Icons.keyboard_arrow_up_rounded,
+                    label: l10n.childRewardsPrevious,
+                    size: arrow,
+                    onTap: page == 0
+                        ? null
+                        : () => setState(() => _page = page - 1),
+                  ),
+                  SizedBox(height: gap),
+                  // The page, as dots: nothing to read.
+                  ExcludeSemantics(
+                    child: Column(
+                      children: [
+                        for (var i = 0; i < pages; i++)
+                          Container(
+                            key: Key('rewardsDot_$i${i == page ? '_on' : ''}'),
+                            width: 10 * f,
+                            height: 10 * f,
+                            margin: EdgeInsets.symmetric(vertical: 3 * f),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: i == page
+                                  ? tokens.primary
+                                  : tokens.primary.withValues(alpha: 0.25),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: gap),
+                  RoundChildButton(
+                    key: const Key('rewardsNext'),
+                    icon: Icons.keyboard_arrow_down_rounded,
+                    label: l10n.childRewardsNext,
+                    size: arrow,
+                    onTap: page == pages - 1
+                        ? null
+                        : () => setState(() => _page = page + 1),
+                  ),
+                ],
+              ),
+              SizedBox(width: gap),
               SizedBox(
                 width: side,
                 child: Column(
@@ -284,6 +383,7 @@ class _RewardTile extends StatelessWidget {
     required this.unlocked,
     required this.f,
     this.fill,
+    this.starWithBar = true,
   });
 
   final ChildReward reward;
@@ -292,6 +392,9 @@ class _RewardTile extends StatelessWidget {
 
   /// Share 0–1 of the way to this reward when it is the next one.
   final double? fill;
+
+  /// Shows the star between the bar and the number of the next reward.
+  final bool starWithBar;
 
   @override
   Widget build(BuildContext context) {
@@ -302,12 +405,14 @@ class _RewardTile extends StatelessWidget {
     final milestone = Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          unlocked ? Icons.check_circle_rounded : Icons.star_rounded,
-          size: 22 * f,
-          color: unlocked ? tokens.success : tokens.star,
-        ),
-        SizedBox(width: 4 * f),
+        if (!next || starWithBar) ...[
+          Icon(
+            unlocked ? Icons.check_circle_rounded : Icons.star_rounded,
+            size: 22 * f,
+            color: unlocked ? tokens.success : tokens.star,
+          ),
+          SizedBox(width: 4 * f),
+        ],
         // The milestone (reference C08_01). No price, no buy action (D24).
         Text(
           '${reward.stars}',
@@ -321,9 +426,9 @@ class _RewardTile extends StatelessWidget {
     );
     return Semantics(
       key: Key('reward_${reward.name}'),
-      label: unlocked
-          ? l10n.childRewardYours
-          : l10n.childRewardOpensAt(reward.stars),
+      label:
+          '${l10n.stickerName(reward.name)}, '
+          '${unlocked ? l10n.childRewardYours : l10n.childRewardOpensAt(reward.stars)}',
       excludeSemantics: true,
       child: Stack(
         fit: StackFit.expand,
@@ -350,7 +455,7 @@ class _RewardTile extends StatelessWidget {
                     children: [
                       if (fill case final value?) ...[
                         Expanded(
-                          child: _StarBar(
+                          child: StarBar(
                             key: const Key('nextRewardBar'),
                             value: value,
                             height: 18 * f,
@@ -388,8 +493,8 @@ class _RewardTile extends StatelessWidget {
 }
 
 /// A bar that fills with the child's stars from the start side.
-class _StarBar extends StatelessWidget {
-  const _StarBar({super.key, required this.value, required this.height});
+class StarBar extends StatelessWidget {
+  const StarBar({super.key, required this.value, required this.height});
 
   final double value;
   final double height;

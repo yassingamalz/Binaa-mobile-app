@@ -186,18 +186,20 @@ class _CompactNavTile extends StatelessWidget {
   }
 }
 
-/// Seven marks, one per day of the week: a check for done, an empty ring
+/// Seven marks, one per day of the week, of one assignment or (without
+/// [assignmentId]) of all of them together: a check for done, an empty ring
 /// for not done (shape, not only colour, NFR-A11Y-13). Read out as
 /// "Saturday: done".
 class ParentWeekMarks extends StatelessWidget {
-  const ParentWeekMarks({
-    super.key,
-    required this.overview,
-    required this.assignmentId,
-  });
+  const ParentWeekMarks({super.key, required this.overview, this.assignmentId});
 
   final ParentOverview overview;
-  final String assignmentId;
+  final String? assignmentId;
+
+  bool _done(DateTime day) => switch (assignmentId) {
+    final id? => overview.doneOn(id, day),
+    null => overview.assignments.any((a) => overview.doneOn(a.id, day)),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -214,10 +216,10 @@ class ParentWeekMarks extends StatelessWidget {
           for (final day in overview.days)
             Expanded(
               child: () {
-                final done = overview.doneOn(assignmentId, day);
+                final done = _done(day);
                 final name = weekdayName(context, day);
                 return Semantics(
-                  key: Key('parentDay_${assignmentId}_${day.weekday}'),
+                  key: Key('parentDay_${assignmentId ?? 'all'}_${day.weekday}'),
                   label: done
                       ? l10n.parentDayDone(name)
                       : l10n.parentDayNotDone(name),
@@ -278,6 +280,60 @@ class ParentWeekMarks extends StatelessWidget {
 
   /// Widest room of one day (tablets).
   static const double _dayWidth = 56;
+}
+
+/// "How to help", closed at first so lists stay short: a heading and a
+/// text per part; a part without text is left out.
+class HowToHelpTile extends StatelessWidget {
+  const HowToHelpTile({super.key, required this.parts});
+
+  final List<(String, String?)> parts;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final tokens = BinaaTokens.of(context);
+    final text = Theme.of(context).textTheme;
+    return Theme(
+      data: Theme.of(context).copyWith(dividerColor: tokens.surfaceCard),
+      child: ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        childrenPadding: EdgeInsets.zero,
+        leading: Icon(
+          Icons.lightbulb_outline_rounded,
+          color: tokens.primaryDark,
+        ),
+        title: Text(
+          l10n.parentHowToHelp,
+          style: text.titleMedium?.copyWith(color: tokens.primaryDark),
+        ),
+        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (title, body) in parts)
+            if (body != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: BinaaSpacing.sm),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      title,
+                      style: text.titleSmall?.copyWith(
+                        color: tokens.ink,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    Text(
+                      body,
+                      style: text.bodyLarge?.copyWith(color: tokens.ink),
+                    ),
+                  ],
+                ),
+              ),
+        ],
+      ),
+    );
+  }
 }
 
 /// Loading, error and empty states of a parent page.

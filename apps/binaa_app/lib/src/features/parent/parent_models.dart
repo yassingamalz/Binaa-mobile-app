@@ -10,6 +10,8 @@
 /// them. The `toString` methods print no names or texts (NFR-PRIV-04).
 library;
 
+import 'package:binaa_core_models/binaa_core_models.dart'
+    show HomeFeedbackAnswer;
 import 'package:flutter/foundation.dart';
 
 /// A text the center wrote per language (`{"ar": …, "en": …}`).
@@ -226,6 +228,41 @@ class CompletionMark {
   };
 }
 
+/// The parent's ready answers after one home activity on one day (D82,
+/// BK-136). Said by the family, never a measurement.
+@immutable
+class HomeFeedback {
+  const HomeFeedback({
+    required this.assignmentId,
+    required this.day,
+    required this.answers,
+  });
+
+  static HomeFeedback? fromJson(Object? json) {
+    if (json is! Map || json['assignmentId'] is! String) return null;
+    final day = DateTime.tryParse('${json['day']}');
+    final answers = HomeFeedbackAnswer.parseAll(json['answers']);
+    if (day == null || answers.isEmpty) return null;
+    return HomeFeedback(
+      assignmentId: json['assignmentId'] as String,
+      day: dateOnly(day),
+      answers: answers,
+    );
+  }
+
+  final String assignmentId;
+
+  /// Local date (no time).
+  final DateTime day;
+  final Set<HomeFeedbackAnswer> answers;
+
+  Map<String, Object?> toJson() => {
+    'assignmentId': assignmentId,
+    'day': isoDate(day),
+    'answers': [for (final a in answers) a.wire],
+  };
+}
+
 /// What the specialist released (D26, FR-PA-03 – FR-PA-05).
 enum ReleaseKind {
   skillSummary,
@@ -322,6 +359,7 @@ class ParentOverview {
     required this.completion,
     required this.releases,
     required this.fetchedAt,
+    this.feedback = const [],
     this.fromCache = false,
   });
 
@@ -348,6 +386,7 @@ class ParentOverview {
       assignments: list(json['assignments'], HomeAssignment.fromJson),
       completion: list(json['completion'], CompletionMark.fromJson),
       releases: list(json['releases'], ReleasedItem.fromJson),
+      feedback: list(json['feedback'], HomeFeedback.fromJson),
       fetchedAt: fetchedAt,
       fromCache: fromCache,
     );
@@ -359,6 +398,9 @@ class ParentOverview {
   final List<HomeAssignment> assignments;
   final List<CompletionMark> completion;
   final List<ReleasedItem> releases;
+
+  /// The guardian's own ready answers of this period (D82).
+  final List<HomeFeedback> feedback;
 
   /// When the server answered (the cache keeps the original time).
   final DateTime fetchedAt;
@@ -373,6 +415,7 @@ class ParentOverview {
     'assignments': [for (final a in assignments) a.toJson()],
     'completion': [for (final c in completion) c.toJson()],
     'releases': [for (final r in releases) r.toJson()],
+    'feedback': [for (final f in feedback) f.toJson()],
   };
 
   ParentOverview copyWith({
@@ -385,6 +428,7 @@ class ParentOverview {
     assignments: assignments,
     completion: completion ?? this.completion,
     releases: releases,
+    feedback: feedback,
     fetchedAt: fetchedAt,
     fromCache: fromCache ?? this.fromCache,
   );
@@ -412,6 +456,12 @@ class ParentOverview {
     }
     return null;
   }
+
+  /// The guardian's ready answers for [assignmentId] on [day].
+  Set<HomeFeedbackAnswer> feedbackOn(String assignmentId, DateTime day) => {
+    for (final f in feedback)
+      if (f.assignmentId == assignmentId && sameDay(f.day, day)) ...f.answers,
+  };
 
   /// Days of this week on which [assignmentId] was done.
   int doneDays(String assignmentId) =>

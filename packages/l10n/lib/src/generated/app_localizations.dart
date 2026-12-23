@@ -895,6 +895,648 @@ abstract class AppLocalizations {
   /// **'لعبة'**
   String get activityNameDefault;
 
+  /// Name of the skill domain COG (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات المعرفية'**
+  String get taxonomyDomainCog;
+
+  /// Name of the skill domain ATT (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الانتباه والتركيز'**
+  String get taxonomyDomainAtt;
+
+  /// Name of the skill domain VIS (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الإدراك البصري'**
+  String get taxonomyDomainVis;
+
+  /// Name of the skill domain AUD (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الإدراك السمعي'**
+  String get taxonomyDomainAud;
+
+  /// Name of the skill domain LNG (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلام واللغة'**
+  String get taxonomyDomainLng;
+
+  /// Name of the skill domain MOT (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات الحركية'**
+  String get taxonomyDomainMot;
+
+  /// Name of the skill domain SOC (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات الاجتماعية والانفعالية'**
+  String get taxonomyDomainSoc;
+
+  /// Name of the skill domain ACA (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستعداد الأكاديمي'**
+  String get taxonomyDomainAca;
+
+  /// Name of the skill domain DLS (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارات الحياة اليومية'**
+  String get taxonomyDomainDls;
+
+  /// Name of the skill COG.MEM (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الذاكرة'**
+  String get taxonomySkillCogMem;
+
+  /// Name of the skill COG.LOG (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التفكير المنطقي'**
+  String get taxonomySkillCogLog;
+
+  /// Name of the skill COG.PRB (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'حل المشكلات'**
+  String get taxonomySkillCogPrb;
+
+  /// Name of the skill COG.CLS (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيف'**
+  String get taxonomySkillCogCls;
+
+  /// Name of the skill COG.SEQ (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب التسلسل'**
+  String get taxonomySkillCogSeq;
+
+  /// Name of the skill COG.CAE (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'السبب والنتيجة'**
+  String get taxonomySkillCogCae;
+
+  /// Name of the skill COG.PLN (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التخطيط'**
+  String get taxonomySkillCogPln;
+
+  /// Name of the skill COG.REL (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'فهم العلاقات'**
+  String get taxonomySkillCogRel;
+
+  /// Name of the skill ATT.VIS (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الانتباه البصري'**
+  String get taxonomySkillAttVis;
+
+  /// Name of the skill ATT.AUD (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الانتباه السمعي'**
+  String get taxonomySkillAttAud;
+
+  /// Name of the skill ATT.SEL (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الانتباه الانتقائي'**
+  String get taxonomySkillAttSel;
+
+  /// Name of the skill ATT.SUS (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الانتباه المستمر'**
+  String get taxonomySkillAttSus;
+
+  /// Name of the skill ATT.SHF (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'تحويل الانتباه'**
+  String get taxonomySkillAttShf;
+
+  /// Name of the skill ATT.INH (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'كفّ الاستجابة'**
+  String get taxonomySkillAttInh;
+
+  /// Name of the skill ATT.VSR (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث البصري'**
+  String get taxonomySkillAttVsr;
+
+  /// Name of the skill VIS.DSC (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التمييز البصري'**
+  String get taxonomySkillVisDsc;
+
+  /// Name of the skill VIS.SHP (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرّف على الأشكال'**
+  String get taxonomySkillVisShp;
+
+  /// Name of the skill VIS.COL (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرّف على الألوان'**
+  String get taxonomySkillVisCol;
+
+  /// Name of the skill VIS.MEM (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الذاكرة البصرية'**
+  String get taxonomySkillVisMem;
+
+  /// Name of the skill VIS.FGR (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'إدراك الشكل والخلفية'**
+  String get taxonomySkillVisFgr;
+
+  /// Name of the skill VIS.SPA (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'العلاقات المكانية'**
+  String get taxonomySkillVisSpa;
+
+  /// Name of the skill VIS.CLO (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الإغلاق البصري'**
+  String get taxonomySkillVisClo;
+
+  /// Name of the skill VIS.MAS (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'المطابقة والفرز'**
+  String get taxonomySkillVisMas;
+
+  /// Name of the skill AUD.REC (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرّف على الأصوات'**
+  String get taxonomySkillAudRec;
+
+  /// Name of the skill AUD.DSC (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التمييز السمعي'**
+  String get taxonomySkillAudDsc;
+
+  /// Name of the skill AUD.MEM (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الذاكرة السمعية'**
+  String get taxonomySkillAudMem;
+
+  /// Name of the skill AUD.SEQ (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب الأصوات'**
+  String get taxonomySkillAudSeq;
+
+  /// Name of the skill AUD.INS (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'اتباع التعليمات المنطوقة'**
+  String get taxonomySkillAudIns;
+
+  /// Name of the skill AUD.ENV (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرّف على أصوات البيئة'**
+  String get taxonomySkillAudEnv;
+
+  /// Name of the skill LNG.REC (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة الاستقبالية'**
+  String get taxonomySkillLngRec;
+
+  /// Name of the skill LNG.EXP (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة التعبيرية'**
+  String get taxonomySkillLngExp;
+
+  /// Name of the skill LNG.VOC (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'تنمية الحصيلة اللغوية'**
+  String get taxonomySkillLngVoc;
+
+  /// Name of the skill LNG.NAM (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'تسمية الأشياء'**
+  String get taxonomySkillLngNam;
+
+  /// Name of the skill LNG.SEN (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'بناء الجملة'**
+  String get taxonomySkillLngSen;
+
+  /// Name of the skill LNG.QST (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'فهم الأسئلة'**
+  String get taxonomySkillLngQst;
+
+  /// Name of the skill LNG.INS (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'اتباع التعليمات'**
+  String get taxonomySkillLngIns;
+
+  /// Name of the skill LNG.STO (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'فهم القصة'**
+  String get taxonomySkillLngSto;
+
+  /// Name of the skill LNG.DES (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف الصور'**
+  String get taxonomySkillLngDes;
+
+  /// Name of the skill MOT.FIN (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'المهارات الحركية الدقيقة'**
+  String get taxonomySkillMotFin;
+
+  /// Name of the skill MOT.HEC (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التآزر البصري الحركي'**
+  String get taxonomySkillMotHec;
+
+  /// Name of the skill MOT.FNG (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التحكم في الأصابع'**
+  String get taxonomySkillMotFng;
+
+  /// Name of the skill MOT.TRC (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'تتبّع الخطوط والأشكال'**
+  String get taxonomySkillMotTrc;
+
+  /// Name of the skill MOT.DND (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'السحب والإفلات'**
+  String get taxonomySkillMotDnd;
+
+  /// Name of the skill MOT.PLN (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التخطيط الحركي'**
+  String get taxonomySkillMotPln;
+
+  /// Name of the skill SOC.EMR (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرّف على المشاعر'**
+  String get taxonomySkillSocEmr;
+
+  /// Name of the skill SOC.SIT (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'فهم المواقف الاجتماعية'**
+  String get taxonomySkillSocSit;
+
+  /// Name of the skill SOC.RSP (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستجابات الاجتماعية المناسبة'**
+  String get taxonomySkillSocRsp;
+
+  /// Name of the skill SOC.TRN (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'تبادل الأدوار'**
+  String get taxonomySkillSocTrn;
+
+  /// Name of the skill SOC.COM (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التواصل'**
+  String get taxonomySkillSocCom;
+
+  /// Name of the skill SOC.REG (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'تنظيم الانفعالات'**
+  String get taxonomySkillSocReg;
+
+  /// Name of the skill SOC.DLY (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'مواقف الحياة اليومية'**
+  String get taxonomySkillSocDly;
+
+  /// Name of the skill ACA.NUM (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرّف على الأرقام'**
+  String get taxonomySkillAcaNum;
+
+  /// Name of the skill ACA.CNT (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'العدّ'**
+  String get taxonomySkillAcaCnt;
+
+  /// Name of the skill ACA.MTH (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'المفاهيم الرياضية الأساسية'**
+  String get taxonomySkillAcaMth;
+
+  /// Name of the skill ACA.LET (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرّف على الحروف'**
+  String get taxonomySkillAcaLet;
+
+  /// Name of the skill ACA.PHO (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الوعي الصوتي'**
+  String get taxonomySkillAcaPho;
+
+  /// Name of the skill ACA.RDR (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستعداد للقراءة'**
+  String get taxonomySkillAcaRdr;
+
+  /// Name of the skill ACA.WRR (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستعداد للكتابة'**
+  String get taxonomySkillAcaWrr;
+
+  /// Name of the skill DLS.HYG (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'النظافة الشخصية'**
+  String get taxonomySkillDlsHyg;
+
+  /// Name of the skill DLS.DRS (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'ارتداء الملابس'**
+  String get taxonomySkillDlsDrs;
+
+  /// Name of the skill DLS.ORG (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'تنظيم الأغراض الشخصية'**
+  String get taxonomySkillDlsOrg;
+
+  /// Name of the skill DLS.RTN (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'فهم الروتين اليومي'**
+  String get taxonomySkillDlsRtn;
+
+  /// Name of the skill DLS.SAF (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الوعي بالسلامة'**
+  String get taxonomySkillDlsSaf;
+
+  /// Name of the skill DLS.IND (docs/03-skill-taxonomy.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستقلالية'**
+  String get taxonomySkillDlsInd;
+
+  /// Calm name for a skill domain this version does not know
+  ///
+  /// In ar, this message translates to:
+  /// **'مجال آخر'**
+  String get taxonomyDomainOther;
+
+  /// Calm name for a skill this version does not know
+  ///
+  /// In ar, this message translates to:
+  /// **'مهارة أخرى'**
+  String get taxonomySkillOther;
+
+  /// Name of the game type ENG.MEMORY_CARDS (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'بطاقات الذاكرة'**
+  String get gameNameMemoryCards;
+
+  /// Name of the game type ENG.ODD_ONE_OUT (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن المختلف'**
+  String get gameNameOddOneOut;
+
+  /// Name of the game type ENG.SEQUENCE_COMPLETE (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل التسلسل'**
+  String get gameNameSequenceComplete;
+
+  /// Name of the game type ENG.MATCH_IDENTICAL (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'مطابقة الصور المتماثلة'**
+  String get gameNameMatchIdentical;
+
+  /// Name of the game type ENG.MATCH_RELATED (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'مطابقة الأشياء المترابطة'**
+  String get gameNameMatchRelated;
+
+  /// Name of the game type ENG.SOUND_PICTURE (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'مطابقة الصوت بالصورة'**
+  String get gameNameSoundPicture;
+
+  /// Name of the game type ENG.CATEGORY_SORT (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيف في مجموعات'**
+  String get gameNameCategorySort;
+
+  /// Name of the game type ENG.HIDDEN_OBJECTS (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث عن الأشياء المختبئة'**
+  String get gameNameHiddenObjects;
+
+  /// Name of the game type ENG.MISSING_PART (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل الصورة الناقصة'**
+  String get gameNameMissingPart;
+
+  /// Name of the game type ENG.DRAG_PUZZLE (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'تركيب الصورة'**
+  String get gameNameDragPuzzle;
+
+  /// Name of the game type ENG.TRACE (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'تتبّع الخطوط والأشكال'**
+  String get gameNameTrace;
+
+  /// Name of the game type ENG.EMOTION_FACES (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التعرّف على المشاعر من الوجوه'**
+  String get gameNameEmotionFaces;
+
+  /// Name of the game type ENG.ROUTINE_ORDER (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب الروتين اليومي'**
+  String get gameNameRoutineOrder;
+
+  /// Name of the game type ENG.AUDIO_INSTRUCTIONS (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'اتباع التعليمات الصوتية'**
+  String get gameNameAudioInstructions;
+
+  /// Name of the game type ENG.REPEAT_SEQUENCE (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكّر التسلسل وتكراره'**
+  String get gameNameRepeatSequence;
+
+  /// Name of the game type ENG.WHAT_IS_MISSING (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي اختفى؟'**
+  String get gameNameWhatIsMissing;
+
+  /// Name of the game type ENG.COMPARE (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'مقارنة الأحجام والكميات'**
+  String get gameNameCompare;
+
+  /// Name of the game type ENG.SENTENCE_BUILDER (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'تكوين الجمل بالصور'**
+  String get gameNameSentenceBuilder;
+
+  /// Name of the game type ENG.SOCIAL_CHOICE (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار السلوك الاجتماعي المناسب'**
+  String get gameNameSocialChoice;
+
+  /// Name of the game type ENG.STORY (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'القصص التفاعلية'**
+  String get gameNameStory;
+
+  /// Name of the game type ENG.OBJECT_FUNCTION (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'معرفة استخدام الأشياء'**
+  String get gameNameObjectFunction;
+
+  /// Name of the game type ENG.MAZE (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'المتاهة'**
+  String get gameNameMaze;
+
+  /// Name of the game type ENG.SPOT_DIFFERENCE (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشاف الاختلافات'**
+  String get gameNameSpotDifference;
+
+  /// Name of the game type ENG.COLORS_SHAPES (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'الألوان والأشكال'**
+  String get gameNameColorsShapes;
+
+  /// Name of the game type ENG.COUNTING (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'العدّ التفاعلي'**
+  String get gameNameCounting;
+
+  /// Name of the game type ENG.RULE_SWITCH (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيف مع تغيير القاعدة'**
+  String get gameNameRuleSwitch;
+
+  /// Name of the game type ENG.TAP_ONLY (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'المس المطلوب فقط'**
+  String get gameNameTapOnly;
+
+  /// Name of the game type ENG.CAUSE_EFFECT (docs/04-game-engine-catalog.md)
+  ///
+  /// In ar, this message translates to:
+  /// **'السبب والنتيجة'**
+  String get gameNameCauseEffect;
+
+  /// Name of the game type ENG.BUBBLES
+  ///
+  /// In ar, this message translates to:
+  /// **'فرقعة الفقاعات'**
+  String get gameNameBubbles;
+
+  /// Name of the game type ENG.COLORING
+  ///
+  /// In ar, this message translates to:
+  /// **'تلوين الصورة'**
+  String get gameNameColoring;
+
+  /// Name of the game type ENG.BUILD_STEPS
+  ///
+  /// In ar, this message translates to:
+  /// **'البناء خطوة بخطوة'**
+  String get gameNameBuildSteps;
+
+  /// Calm name for a game type this version does not know
+  ///
+  /// In ar, this message translates to:
+  /// **'لعبة أخرى'**
+  String get gameNameOther;
+
   /// BK-045 – BK-048 dashboard: browser tab title of the web dashboard.
   ///
   /// In ar, this message translates to:
@@ -1143,7 +1785,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: form validation.
   ///
   /// In ar, this message translates to:
-  /// **'أدخل بريداً إلكترونياً صحيحاً.'**
+  /// **'أدخل بريدًا إلكترونيًا صحيحًا.'**
   String get dashEmailInvalid;
 
   /// BK-045 – BK-048 dashboard: sign-in title.
@@ -1185,7 +1827,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: non-revealing recovery message.
   ///
   /// In ar, this message translates to:
-  /// **'إذا كان هذا البريد مسجلاً، فستصلك رسالة لإعادة تعيين كلمة المرور.'**
+  /// **'إذا كان هذا البريد مسجلًا، فستصلك رسالة لإعادة تعيين كلمة المرور.'**
   String get dashResetSent;
 
   /// BK-045 – BK-048 dashboard: staff session expiry (NFR-SEC-11).
@@ -1221,7 +1863,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: validation.
   ///
   /// In ar, this message translates to:
-  /// **'كلمة المرور قصيرة جداً.'**
+  /// **'كلمة المرور قصيرة جدًا.'**
   String get dashPasswordTooShort;
 
   /// BK-045 – BK-048 dashboard: button.
@@ -1317,7 +1959,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: confirmation body.
   ///
   /// In ar, this message translates to:
-  /// **'لن يتمكن هذا الحساب من الدخول، ويبقى سجله محفوظاً. يمكن إعادة تفعيله بمنحه دوراً من جديد.'**
+  /// **'لن يتمكن هذا الحساب من الدخول، ويبقى سجله محفوظًا. يمكن إعادة تفعيله بمنحه دورًا من جديد.'**
   String get dashDeactivateConfirmBody;
 
   /// BK-045 – BK-048 dashboard: roles dialog title.
@@ -1329,7 +1971,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: roles dialog validation.
   ///
   /// In ar, this message translates to:
-  /// **'اختر دوراً واحداً على الأقل. لإزالة كل الأدوار استخدم إيقاف الحساب.'**
+  /// **'اختر دورًا واحدًا على الأقل. لإزالة كل الأدوار استخدم إيقاف الحساب.'**
   String get dashRolesAtLeastOne;
 
   /// BK-045 – BK-048 dashboard: invite dialog title.
@@ -1365,7 +2007,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: note in the invitation link dialog [Assumption – pending D7].
   ///
   /// In ar, this message translates to:
-  /// **'الإرسال التلقائي بالبريد سيتوفر بعد قرار الاستضافة (D7). حتى ذلك الحين انسخ الرابط وأرسله بنفسك.'**
+  /// **'لا تُرسل الدعوات بالبريد تلقائيًا بعد. انسخ الرابط وأرسله بنفسك.'**
   String get dashInviteEmailPending;
 
   /// BK-045 – BK-048 dashboard: button.
@@ -1515,7 +2157,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: W09 empty detail pane.
   ///
   /// In ar, this message translates to:
-  /// **'اختر طفلاً لعرض التفاصيل.'**
+  /// **'اختر طفلًا لعرض التفاصيل.'**
   String get dashSelectChild;
 
   /// BK-045 – BK-048 dashboard: W09 empty list.
@@ -1599,13 +2241,13 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: dialog title.
   ///
   /// In ar, this message translates to:
-  /// **'اختر أخصائياً'**
+  /// **'اختر أخصائيًا'**
   String get dashChooseSpecialist;
 
   /// BK-045 – BK-048 dashboard: empty picker.
   ///
   /// In ar, this message translates to:
-  /// **'لا يوجد حساب متاح. ادعُ الشخص أولاً من صفحة المستخدمين.'**
+  /// **'لا يوجد حساب متاح. ادعُ الشخص أولًا من صفحة المستخدمين.'**
   String get dashNoCandidates;
 
   /// BK-045 – BK-048 dashboard: consent status.
@@ -1677,7 +2319,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: confirmation (FR-CP-11).
   ///
   /// In ar, this message translates to:
-  /// **'سيختفي الطفل من الأجهزة عند المزامنة التالية، ويبقى سجله محفوظاً.'**
+  /// **'سيختفي الطفل من الأجهزة عند المزامنة التالية، ويبقى سجله محفوظًا.'**
   String get dashDeactivateChildBody;
 
   /// BK-045 – BK-048 dashboard: button.
@@ -1695,7 +2337,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: confirmation [Assumption – pending D7].
   ///
   /// In ar, this message translates to:
-  /// **'يُسجَّل الطلب ويختفي الطفل من الأجهزة فوراً. يتم الحذف حسب سياسة الاحتفاظ بالبيانات التي ما زالت قيد القرار (D7). لا يمكن التراجع عن الطلب من هنا.'**
+  /// **'يُسجَّل الطلب ويختفي الطفل من الأجهزة فورًا. لا تُحذف البيانات الآن: يبدأ الحذف بعد اكتمال المراجعة القانونية لحماية البيانات. لا يمكن التراجع عن الطلب من هنا.'**
   String get dashRequestDeletionBody;
 
   /// BK-045 – BK-048 dashboard: label.
@@ -1809,13 +2451,13 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: W03 tile.
   ///
   /// In ar, this message translates to:
-  /// **'المنزل والمركز'**
+  /// **'البيت والمركز'**
   String get dashContextMix;
 
   /// BK-045 – BK-048 dashboard: number of play sessions at home and at the center.
   ///
   /// In ar, this message translates to:
-  /// **'المنزل {home} · المركز {center}'**
+  /// **'البيت {home} · المركز {center}'**
   String dashContextMixValue(String home, String center);
 
   /// BK-045 – BK-048 dashboard: W03 section (FR-CP-04).
@@ -1881,7 +2523,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: confirmation.
   ///
   /// In ar, this message translates to:
-  /// **'حذف المدخل الخاص بالمهارة {skill} من الملف التطوري؟'**
+  /// **'هل تريد حذف «{skill}» من الملف التطوري؟'**
   String dashRemoveEntryBody(String skill);
 
   /// BK-045 – BK-048 dashboard: W03 section (FR-CP-09, D33).
@@ -1929,7 +2571,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: setting.
   ///
   /// In ar, this message translates to:
-  /// **'النقر بدلاً من السحب'**
+  /// **'اللمس بدلًا من السحب'**
   String get dashTapToPlace;
 
   /// BK-045 – BK-048 dashboard: setting.
@@ -1941,7 +2583,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: value placeholder [Assumption – pending D6].
   ///
   /// In ar, this message translates to:
-  /// **'تُحدَّد القيم مع المسؤول السريري (D6)'**
+  /// **'يحدد المسؤول السريري القيم لاحقًا'**
   String get dashPendingClinicalOwner;
 
   /// BK-045 – BK-048 dashboard: note (FR-MON-09).
@@ -1971,7 +2613,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: purpose prompt (D32, D41).
   ///
   /// In ar, this message translates to:
-  /// **'اختر سبب الاطلاع. يُسجَّل اطلاع الإدارة على البيانات السريرية مع السبب.'**
+  /// **'اختر سبب الاطلاع. يُسجَّل اطلاع الإدارة على بيانات المتابعة مع السبب.'**
   String get dashPurposeBody;
 
   /// BK-045 – BK-048 dashboard: purpose (clinical_read_purposes).
@@ -2073,7 +2715,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: session expiry rule (NFR-SEC-11).
   ///
   /// In ar, this message translates to:
-  /// **'تنتهي الجلسة تلقائياً بعد {minutes} دقيقة من عدم النشاط.'**
+  /// **'تنتهي الجلسة تلقائيًا عند عدم النشاط. المدة بالدقائق: {minutes}'**
   String dashSessionNote(String minutes);
 
   /// BK-045 – BK-048 dashboard: W11 label.
@@ -2085,7 +2727,7 @@ abstract class AppLocalizations {
   /// BK-045 – BK-048 dashboard: MFA not available yet [Unverified].
   ///
   /// In ar, this message translates to:
-  /// **'لاحقاً'**
+  /// **'غير متاح بعد'**
   String get dashMfaLater;
 
   /// BK-051: small heading of the sync status card (P01, S01, A06; never in child mode, FR-CM-18). [Suggestion] Arabic copy to be reviewed by Binaa Center.
@@ -2688,6 +3330,18 @@ abstract class AppLocalizations {
   /// **'التعليمات المسموعة'**
   String get settingsSoundHint;
 
+  /// BK-132 A06 and P05: switch of the soft sounds of the games.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصوات اللعب'**
+  String get settingsGameSounds;
+
+  /// BK-132: hint under the game sounds switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'نغمات قصيرة وهادئة. في وضع الهدوء تبقى متوقفة إلا إذا شُغّلت هنا'**
+  String get settingsGameSoundsHint;
+
   /// BK-044 A06: switch of animations.
   ///
   /// In ar, this message translates to:
@@ -2877,7 +3531,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): error: publish blocked (docs/18 §2.1)
   ///
   /// In ar, this message translates to:
-  /// **'لا يمكن الاعتماد أو النشر: النسخة فيها صوت مولّد آلياً أو ملاحظات صور ناقصة.'**
+  /// **'لا يمكن الاعتماد أو النشر: النسخة فيها صوت مولّد آليًا أو ملاحظات صور ناقصة.'**
   String get dashErrorPublishBlocked;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): error: activity not assignable (FR-AS-01)
@@ -2961,7 +3615,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 empty state (D19)
   ///
   /// In ar, this message translates to:
-  /// **'لا توجد تقييمات مسجّلة. يمكن العمل بدون تقييم.'**
+  /// **'لا توجد تقييمات مسجّلة. يمكن العمل دون تقييم.'**
   String get dashAssessmentsEmpty;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 assessments note
@@ -3003,7 +3657,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment status
   ///
   /// In ar, this message translates to:
-  /// **'موقوف مؤقتاً'**
+  /// **'موقوف مؤقتًا'**
   String get dashAssignmentPaused;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment status
@@ -3045,7 +3699,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 blocker
   ///
   /// In ar, this message translates to:
-  /// **'فيها صوت مولّد آلياً'**
+  /// **'فيها صوت مولّد آليًا'**
   String get dashBlockerTts;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview addressee
@@ -3219,7 +3873,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 criteria summary
   ///
   /// In ar, this message translates to:
-  /// **'{metric} {threshold}٪ في {sessions} جلسات · {contexts}'**
+  /// **'{metric}: {threshold}٪ · عدد الجلسات: {sessions} · {contexts}'**
   String dashCriteriaSummary(
     String metric,
     String threshold,
@@ -3293,6 +3947,12 @@ abstract class AppLocalizations {
   /// **'الصعوبة: {value}'**
   String dashDifficultyValue(String value);
 
+  /// Name of a level, e.g. Level 2. The code D2 or L2 is never shown
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى {level}'**
+  String dashLevelValue(String level);
+
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 suggestion dismiss
   ///
   /// In ar, this message translates to:
@@ -3302,7 +3962,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 distractors
   ///
   /// In ar, this message translates to:
-  /// **'{count} خيارات مشتتة'**
+  /// **'الخيارات الأخرى: {count}'**
   String dashDistractorsValue(String count);
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): edit action
@@ -3362,7 +4022,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 free practice
   ///
   /// In ar, this message translates to:
-  /// **'اللعب الحر'**
+  /// **'التدريب الحر'**
   String get dashFreePractice;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 free practice help
@@ -3374,7 +4034,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 free practice switch
   ///
   /// In ar, this message translates to:
-  /// **'السماح باللعب الحر'**
+  /// **'السماح بالتدريب الحر'**
   String get dashFreePracticeSwitch;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 frequency
@@ -3458,13 +4118,13 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 hint levels
   ///
   /// In ar, this message translates to:
-  /// **'مستويات المساعدة: {levels}'**
+  /// **'خطوات التلميح: {levels}'**
   String dashHintLevelsValue(String levels);
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 override
   ///
   /// In ar, this message translates to:
-  /// **'المساعدة مفعّلة'**
+  /// **'التلميحات مفعّلة'**
   String get dashHintsOn;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): history title
@@ -3506,7 +4166,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history
   ///
   /// In ar, this message translates to:
-  /// **'أُوقف مؤقتاً'**
+  /// **'أُوقف مؤقتًا'**
   String get dashHistoryPaused;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): assignment history
@@ -3542,7 +4202,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 title
   ///
   /// In ar, this message translates to:
-  /// **'مرحباً {name}'**
+  /// **'مرحبًا {name}'**
   String dashHomeTitle(String name);
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item kind
@@ -3554,7 +4214,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item detail
   ///
   /// In ar, this message translates to:
-  /// **'هدف المهارة {skill} بلغ المعيار المحدد'**
+  /// **'هدف «{skill}» بلغ المعيار المحدد'**
   String dashItemCriteriaMetDetail(String skill);
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item kind
@@ -3566,7 +4226,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item detail
   ///
   /// In ar, this message translates to:
-  /// **'{count} جلسات منذ آخر مراجعة'**
+  /// **'الجلسات منذ آخر مراجعة: {count}'**
   String dashItemNewResultsDetail(String count);
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W01 item kind
@@ -3608,7 +4268,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 subtitle
   ///
   /// In ar, this message translates to:
-  /// **'الأنشطة المنشورة، مع المعاينة بدون تسجيل أي نتائج'**
+  /// **'الأنشطة المنشورة، مع المعاينة دون تسجيل أي نتائج'**
   String get dashLibrarySubtitle;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 title
@@ -3616,6 +4276,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'مكتبة الأنشطة'**
   String get dashLibraryTitle;
+
+  /// Calm name of an activity whose title is not available
+  ///
+  /// In ar, this message translates to:
+  /// **'نشاط'**
+  String get dashActivityUnnamed;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05/W06 locale warning (FR-AS-07)
   ///
@@ -3686,7 +4352,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): criteria metric
   ///
   /// In ar, this message translates to:
-  /// **'دقة بدون مساعدة'**
+  /// **'دقة دون مساعدة'**
   String get dashMetricIndependent;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): criteria metric
@@ -3734,7 +4400,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 observations note
   ///
   /// In ar, this message translates to:
-  /// **'الملاحظات الخاصة لا تظهر للأهل أبداً. القابلة للمشاركة تظهر فقط بعد أن تشاركها.'**
+  /// **'الملاحظات الخاصة لا تظهر للأهل أبدًا. القابلة للمشاركة تظهر فقط بعد أن تشاركها.'**
   String get dashObservationsNote;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): open W04
@@ -3779,17 +4445,11 @@ abstract class AppLocalizations {
   /// **'إيقاف مؤقت'**
   String get dashPause;
 
-  /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): pending decision note
-  ///
-  /// In ar, this message translates to:
-  /// **'بانتظار القرار {id}'**
-  String dashPendingDecision(String id);
-
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): frequency
   ///
   /// In ar, this message translates to:
-  /// **'{count} مرات في الأسبوع'**
-  String dashPerWeek(String count);
+  /// **'{count, plural, =1{مرة واحدة في الأسبوع} =2{مرتان في الأسبوع} few{{count} مرات في الأسبوع} other{{count} مرة في الأسبوع}}'**
+  String dashPerWeek(int count);
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W06 place
   ///
@@ -3872,7 +4532,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview hint
   ///
   /// In ar, this message translates to:
-  /// **'مساعدة'**
+  /// **'تلميح'**
   String get dashPreviewHint;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview banner (FR-LIB-05)
@@ -3908,7 +4568,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): preview unavailable
   ///
   /// In ar, this message translates to:
-  /// **'المعاينة غير متوفرة لهذا النشاط في هذه النسخة من لوحة التحكم.'**
+  /// **'المعاينة غير متاحة لهذا النشاط.'**
   String get dashPreviewUnavailable;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W10 publish
@@ -3932,7 +4592,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 questions
   ///
   /// In ar, this message translates to:
-  /// **'{count} أسئلة'**
+  /// **'عدد الأسئلة: {count}'**
   String dashQuestionsValue(String count);
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W04 version viewer
@@ -4190,19 +4850,19 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): suggestion, non-diagnostic (FR-CP-07)
   ///
   /// In ar, this message translates to:
-  /// **'قد يكون هدف المهارة {skill} جاهزاً للمراجعة'**
+  /// **'قد يكون هدف «{skill}» جاهزًا للمراجعة'**
   String dashSuggestionCriteriaMet(String skill);
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): suggestion, non-diagnostic
   ///
   /// In ar, this message translates to:
-  /// **'محاولات كثيرة بمساعدة في {skill}: قد يفيد تعديل المستوى'**
+  /// **'محاولات كثيرة بمساعدة في «{skill}»: قد يفيد تعديل المستوى'**
   String dashSuggestionManyAssisted(String skill);
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): suggestion, non-diagnostic
   ///
   /// In ar, this message translates to:
-  /// **'لا نشاط في البيت منذ {days} أيام'**
+  /// **'عدد الأيام دون نشاط في البيت: {days}'**
   String dashSuggestionNoHomeActivity(String days);
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 empty
@@ -4214,7 +4874,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W03 suggestions note
   ///
   /// In ar, this message translates to:
-  /// **'اقتراحات محسوبة من البيانات للفريق فقط. ليست تشخيصاً ولا تظهر للأهل.'**
+  /// **'اقتراحات محسوبة من البيانات للفريق فقط. ليست تشخيصًا ولا تظهر للأهل.'**
   String get dashSuggestionsNote;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): W05 badge
@@ -4274,7 +4934,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): time limit off
   ///
   /// In ar, this message translates to:
-  /// **'بدون حد زمني'**
+  /// **'دون حد زمني'**
   String get dashTimeLimitOff;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): time limit value
@@ -4310,7 +4970,7 @@ abstract class AppLocalizations {
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation visibility help
   ///
   /// In ar, this message translates to:
-  /// **'لا تظهر للأهل أبداً.'**
+  /// **'لا تظهر للأهل أبدًا.'**
   String get dashVisibilityPrivateHelp;
 
   /// Wave B1 dashboard (BK-049, BK-062, BK-068 – BK-070, BK-073, BK-074): observation visibility
@@ -4724,8 +5384,8 @@ abstract class AppLocalizations {
   /// Wave B4 dashboard (BK-072 W07, BK-118): period option
   ///
   /// In ar, this message translates to:
-  /// **'{count} أسابيع'**
-  String dashPeriodWeeks(String count);
+  /// **'{count, plural, =1{أسبوع واحد} =2{أسبوعان} few{{count} أسابيع} other{{count} أسبوعًا}}'**
+  String dashPeriodWeeks(int count);
 
   /// Wave B4 dashboard (BK-072 W07, BK-118): context filter: all
   ///
@@ -4820,7 +5480,7 @@ abstract class AppLocalizations {
   /// Wave B4 dashboard (BK-072 W07, BK-118): source game
   ///
   /// In ar, this message translates to:
-  /// **'النشاط'**
+  /// **'لعبة'**
   String get dashSourceGame;
 
   /// Wave B4 dashboard (BK-072 W07, BK-118): source parent_report
@@ -4928,7 +5588,7 @@ abstract class AppLocalizations {
   /// Wave B4 dashboard (BK-072 W07, BK-118): goal figures
   ///
   /// In ar, this message translates to:
-  /// **'آخر الجلسات: {trials} محاولات، {pct}٪ صحيح دون مساعدة'**
+  /// **'آخر الجلسات: عدد المحاولات {trials}، الصحيح دون مساعدة {pct}٪'**
   String dashGoalFigures(String trials, String pct);
 
   /// Wave B4 dashboard (BK-072 W07, BK-118): goal assignments label
@@ -4961,6 +5621,54 @@ abstract class AppLocalizations {
   /// **'ولي الأمر: {count} منجز'**
   String dashAdherenceParent(String count);
 
+  /// BK-136 W07 (D82): above the ready answers of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما قاله ولي الأمر عن النشاط'**
+  String get dashFeedbackTitle;
+
+  /// BK-136 W07: what the answers are.
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابات جاهزة اختارها ولي الأمر بعد النشاط. هذا رأي الأسرة وليس قياسًا.'**
+  String get dashFeedbackHelp;
+
+  /// BK-136 W07: ready answer of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعجب الطفل'**
+  String get dashFeedbackLiked;
+
+  /// BK-136 W07: ready answer of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان الطفل متعبًا'**
+  String get dashFeedbackTired;
+
+  /// BK-136 W07: ready answer of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'سهل جدًا'**
+  String get dashFeedbackTooEasy;
+
+  /// BK-136 W07: ready answer of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'صعب جدًا'**
+  String get dashFeedbackTooDifficult;
+
+  /// BK-136 W07: ready answer of the parent.
+  ///
+  /// In ar, this message translates to:
+  /// **'احتاج الطفل إلى مساعدة'**
+  String get dashFeedbackNeededHelp;
+
+  /// BK-136 W07: shows the older answers too.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض كل الإجابات'**
+  String get dashFeedbackAll;
+
   /// Wave B4 dashboard (BK-072 W07, BK-118): section
   ///
   /// In ar, this message translates to:
@@ -4988,7 +5696,7 @@ abstract class AppLocalizations {
   /// Wave B4 dashboard (BK-072 W07, BK-118): session line
   ///
   /// In ar, this message translates to:
-  /// **'{date} · {place} · v{version}'**
+  /// **'{date} · {place} · النسخة {version}'**
   String dashSessionLine(String date, String place, String version);
 
   /// Wave B4 dashboard (BK-072 W07, BK-118): dialog title
@@ -5026,6 +5734,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'نوع الخطأ'**
   String get dashColErrorType;
+
+  /// Kind of answer in the trial list: any other wrong answer
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابة أخرى'**
+  String get dashErrTypeOther;
+
+  /// Kind of answer: memory cards
+  ///
+  /// In ar, this message translates to:
+  /// **'بطاقتان غير متطابقتين'**
+  String get dashErrTypePairMismatch;
+
+  /// Kind of answer: look-alike or related option
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار شيء مشابه أو قريب'**
+  String get dashErrTypeSimilar;
+
+  /// Kind of answer: odd one out
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار شيء من نفس المجموعة'**
+  String get dashErrTypeInGroup;
+
+  /// Kind of answer: what is missing
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار شيء لم يختفِ'**
+  String get dashErrTypeStillThere;
+
+  /// Kind of answer: colours
+  ///
+  /// In ar, this message translates to:
+  /// **'خلط بين الألوان'**
+  String get dashErrTypeColour;
+
+  /// Kind of answer: shapes
+  ///
+  /// In ar, this message translates to:
+  /// **'خلط بين الأشكال'**
+  String get dashErrTypeShape;
+
+  /// Kind of answer: feelings
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار شعور آخر'**
+  String get dashErrTypeFeeling;
+
+  /// Kind of answer: counting
+  ///
+  /// In ar, this message translates to:
+  /// **'أكثر أو أقل بواحد'**
+  String get dashErrTypeOffByOne;
+
+  /// Kind of answer: counting
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار رقم آخر'**
+  String get dashErrTypeNumber;
+
+  /// Kind of answer: comparing
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار العكس'**
+  String get dashErrTypeReversed;
+
+  /// Kind of answer: order of steps, cards or pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب مختلف'**
+  String get dashErrTypeOrder;
+
+  /// Kind of answer: sequence with an item missing
+  ///
+  /// In ar, this message translates to:
+  /// **'عنصر ناقص'**
+  String get dashErrTypeLeftOut;
+
+  /// Kind of answer: baskets, puzzle places
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع في مكان آخر'**
+  String get dashErrTypePlace;
+
+  /// Kind of answer: sort with a changing rule
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستمرار على القاعدة السابقة'**
+  String get dashErrTypeOldRule;
+
+  /// Kind of answer: hidden objects
+  ///
+  /// In ar, this message translates to:
+  /// **'لمس مكان فارغ'**
+  String get dashErrTypeEmptyPlace;
+
+  /// Kind of answer: touch only the right pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يلمس الصورة المطلوبة'**
+  String get dashErrTypeNoTouch;
+
+  /// Kind of answer: touch only the right pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'لمس صورة غير مطلوبة'**
+  String get dashErrTypeExtraTouch;
 
   /// Wave B4 dashboard (BK-072 W07, BK-118): trial outcome
   ///
@@ -5084,7 +5900,7 @@ abstract class AppLocalizations {
   /// Wave B4 dashboard (BK-072 W07, BK-118): W11 setting label (D78)
   ///
   /// In ar, this message translates to:
-  /// **'\"نتائج جديدة من البيت\" في صفحة الأخصائي'**
+  /// **'«نتائج جديدة من البيت» في صفحة الأخصائي'**
   String get dashNewResultsWindow;
 
   /// Wave B4 dashboard (BK-072 W07, BK-118): W11 option
@@ -5102,7 +5918,7 @@ abstract class AppLocalizations {
   /// Wave B4 dashboard (BK-072 W07, BK-118): W01 item detail (D78)
   ///
   /// In ar, this message translates to:
-  /// **'{count} جلسات في آخر 7 أيام'**
+  /// **'الجلسات في آخر 7 أيام: {count}'**
   String dashItemNewResults7Days(String count);
 
   /// C03 (BK-063): title when every activity of today is done (NFR-SAFE-04). Egyptian Arabic via Codex CLI. gender: female or other.
@@ -5176,6 +5992,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'أصبحت لك!'**
   String get childRewardYours;
+
+  /// BK-133 C08: title when every sticker is open.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الملصقات لك!'**
+  String get childRewardsAllYours;
+
+  /// BK-133 C08: button to the page of stickers before.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملصقات السابقة'**
+  String get childRewardsPrevious;
+
+  /// BK-133 C08 and the garden: button to the next page of stickers.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصقات أخرى'**
+  String get childRewardsNext;
+
+  /// BK-133: the place where the child arranges the stickers (title and button).
+  ///
+  /// In ar, this message translates to:
+  /// **'حديقتي'**
+  String get stickersTitle;
+
+  /// BK-133: screen-reader label of the button to the sticker garden.
+  ///
+  /// In ar, this message translates to:
+  /// **'افتح حديقتي'**
+  String get stickersOpen;
+
+  /// BK-133: screen-reader label of the back button of the garden.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى مكافأتي'**
+  String get stickersBack;
+
+  /// BK-133: shown in the garden while it is empty. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{اختاري ملصقًا وضعيه في الحديقة} other{اختر ملصقًا وضعه في الحديقة}}'**
+  String stickersHint(String gender);
+
+  /// BK-133: shown in the garden while the child has no sticker yet.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصقك الأول قريب!'**
+  String get stickersSoon;
+
+  /// BK-133: screen-reader label of the garden scene; a tap puts the picked sticker there.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحديقة'**
+  String get stickersGarden;
+
+  /// BK-133: screen-reader label of the tray beside the garden.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملصقات لم توضع بعد'**
+  String get stickersTray;
+
+  /// BK-133: name of a sticker for screen readers.
+  ///
+  /// In ar, this message translates to:
+  /// **'{sticker, select, headphones{سماعة} books{كتب} puzzle{أحجية} trophy{كأس} rocket{صاروخ} kite{طائرة ورقية} cat{قطة} car{سيارة} butterfly{فراشة} apple{تفاحة} boat{قارب} rabbit{أرنب} train{قطار} fish{سمكة} strawberry{فراولة} airplane{طائرة} elephant{فيل} hat{قبعة} bird{عصفور} bus{حافلة} turtle{سلحفاة} banana{موزة} bicycle{دراجة} lion{أسد} other{ملصق}}'**
+  String stickerName(String sticker);
 
   /// C08: section where the child picks the avatar and its frame.
   ///
@@ -5336,7 +6218,7 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-088 reports): print not available here
   ///
   /// In ar, this message translates to:
-  /// **'الطباعة متاحة في لوحة التحكم على الويب. افتح هذه الصفحة في متصفح.'**
+  /// **'الطباعة متاحة عند فتح لوحة المتابعة في متصفح الإنترنت.'**
   String get dashReportPrintUnavailable;
 
   /// Wave C1 dashboard (BK-088 reports): section
@@ -5402,7 +6284,7 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-088 reports): tab
   ///
   /// In ar, this message translates to:
-  /// **'سجل المراجعة'**
+  /// **'سجل التدقيق'**
   String get dashTabAudit;
 
   /// Wave C1 dashboard (BK-088 reports): tab
@@ -5414,8 +6296,8 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-088 reports): period option
   ///
   /// In ar, this message translates to:
-  /// **'آخر {days} يومًا'**
-  String dashLastDays(String days);
+  /// **'{days, plural, =1{آخر يوم} =2{آخر يومين} few{آخر {days} أيام} other{آخر {days} يومًا}}'**
+  String dashLastDays(int days);
 
   /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): notice
   ///
@@ -5462,13 +6344,13 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): section
   ///
   /// In ar, this message translates to:
-  /// **'الأنشطة المعيّنة'**
+  /// **'الأنشطة المسندة'**
   String get dashUsageAssignments;
 
   /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
   ///
   /// In ar, this message translates to:
-  /// **'نشطة في المنزل'**
+  /// **'نشطة في البيت'**
   String get dashUsageActiveHome;
 
   /// Wave C1 dashboard (BK-088 FR-RP-04 usage report): figure
@@ -5546,7 +6428,7 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): help
   ///
   /// In ar, this message translates to:
-  /// **'من قام بماذا ومتى. لا يمكن تعديل السجلات، وهي تحتوي على رموز فقط، وليس على نصوص ملاحظات المتابعة.'**
+  /// **'من قام بماذا ومتى. لا يمكن تعديل السجلات، ولا تحتوي على نصوص ملاحظات المتابعة.'**
   String get dashAuditHelp;
 
   /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter label
@@ -5618,7 +6500,7 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
   ///
   /// In ar, this message translates to:
-  /// **'الأنشطة المعيّنة'**
+  /// **'الأنشطة المسندة'**
   String get dashAuditAssignments;
 
   /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
@@ -5648,8 +6530,374 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): filter
   ///
   /// In ar, this message translates to:
-  /// **'مهمة الحفظ'**
+  /// **'حفظ البيانات'**
   String get dashAuditRetention;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل دخول أحد أعضاء الفريق'**
+  String get dashAuditActionSignedIn;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلاع الإدارة على بيانات المتابعة'**
+  String get dashAuditActionClinicalRead;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح ملف طفل'**
+  String get dashAuditActionProfileOpened;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف حساب'**
+  String get dashAuditActionAccountDeactivated;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير أدوار حساب'**
+  String get dashAuditActionRolesChanged;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'منح دور'**
+  String get dashAuditActionRoleGranted;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة دور'**
+  String get dashAuditActionRoleRevoked;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء دعوة'**
+  String get dashAuditActionInvitationCreated;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة إرسال دعوة'**
+  String get dashAuditActionInvitationResent;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء دعوة'**
+  String get dashAuditActionInvitationCancelled;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول دعوة'**
+  String get dashAuditActionInvitationUsed;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل دعوة'**
+  String get dashAuditActionInvitationChanged;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة طفل'**
+  String get dashAuditActionChildCreated;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل بيانات طفل'**
+  String get dashAuditActionChildUpdated;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف ملف طفل'**
+  String get dashAuditActionChildDeactivated;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة تفعيل ملف طفل'**
+  String get dashAuditActionChildReactivated;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الملاحظة الإدارية'**
+  String get dashAuditActionChildNote;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'ربط ولي أمر'**
+  String get dashAuditActionGuardianLinked;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء ربط ولي أمر'**
+  String get dashAuditActionGuardianUnlinked;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إسناد طفل إلى أخصائي'**
+  String get dashAuditActionCaseAssigned;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء إسناد أخصائي'**
+  String get dashAuditActionCaseEnded;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل موافقة'**
+  String get dashAuditActionConsentGiven;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب موافقة'**
+  String get dashAuditActionConsentWithdrawn;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء خطة'**
+  String get dashAuditActionPlanCreated;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ نسخة جديدة من الخطة'**
+  String get dashAuditActionPlanSaved;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة هدف'**
+  String get dashAuditActionGoalCreated;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل هدف'**
+  String get dashAuditActionGoalChanged;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق هدف'**
+  String get dashAuditActionGoalClosed;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إسناد نشاط'**
+  String get dashAuditActionAssignmentCreated;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف نشاط مؤقتًا'**
+  String get dashAuditActionAssignmentPaused;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'استئناف نشاط'**
+  String get dashAuditActionAssignmentResumed;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'استبدال نشاط'**
+  String get dashAuditActionAssignmentReplaced;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء نشاط'**
+  String get dashAuditActionAssignmentEnded;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل نشاط مسند'**
+  String get dashAuditActionAssignmentEdited;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تثبيت مستوى الصعوبة'**
+  String get dashAuditActionDifficultyLocked;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء تثبيت مستوى الصعوبة'**
+  String get dashAuditActionDifficultyUnlocked;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير إعداد التدريب الحر'**
+  String get dashAuditActionFreePractice;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل تقييم أو تعديله'**
+  String get dashAuditActionAssessment;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل ملاحظة أو تعديلها'**
+  String get dashAuditActionObservation;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف ملاحظة'**
+  String get dashAuditActionObservationRemoved;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير من يرى الملاحظة'**
+  String get dashAuditActionObservationVisibility;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'التعامل مع اقتراح'**
+  String get dashAuditActionSuggestion;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة نتائج طفل'**
+  String get dashAuditActionReviewMarked;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة معلومة مع الأهل'**
+  String get dashAuditActionReleaseCreated;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب مشاركة مع الأهل'**
+  String get dashAuditActionReleaseRevoked;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل مشاركة مع الأهل'**
+  String get dashAuditActionReleaseChanged;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ مسودة نشاط'**
+  String get dashAuditActionContentDraft;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير حالة مراجعة نشاط'**
+  String get dashAuditActionContentStatus;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر نشاط'**
+  String get dashAuditActionContentPublished;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة أنشطة إلى المكتبة'**
+  String get dashAuditActionContentImported;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير إعدادات الراحة'**
+  String get dashAuditActionComfortSettings;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير التسهيلات'**
+  String get dashAuditActionAccommodations;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير إعدادات المركز'**
+  String get dashAuditActionCenterSettings;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تصدير بيانات طفل'**
+  String get dashAuditActionDataExported;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب حذف بيانات طفل'**
+  String get dashAuditActionDeletionRequested;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث طلب حذف'**
+  String get dashAuditActionDeletionChanged;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّ البيانات التي تجاوزت مدة الحفظ'**
+  String get dashAuditActionRetentionCounted;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف البيانات التي تجاوزت مدة الحفظ'**
+  String get dashAuditActionRetentionDeleted;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'رفض نتائج مُرسلة من جهاز'**
+  String get dashAuditActionUploadRefused;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'ضبط الرمز السري أو قفله'**
+  String get dashAuditActionPin;
+
+  /// Audit log: name of an action
+  ///
+  /// In ar, this message translates to:
+  /// **'إجراء آخر'**
+  String get dashAuditActionOther;
 
   /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): column
   ///
@@ -5702,7 +6950,7 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): client
   ///
   /// In ar, this message translates to:
-  /// **'لوحة التحكم'**
+  /// **'لوحة المتابعة'**
   String get dashAuditClientDashboard;
 
   /// Wave C1 dashboard (BK-088 FR-AD-06 audit log viewer): client
@@ -5738,25 +6986,25 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): pending notice
   ///
   /// In ar, this message translates to:
-  /// **'هذه المدد مقترحة إلى أن تكتمل المراجعة القانونية لحماية البيانات (القرار D7). حتى ذلك الحين، لا يُحذف أي شيء؛ تقتصر المهمة على العد.'**
+  /// **'هذه المدد مسودة وتُعتمد بعد المراجعة القانونية لحماية البيانات. حتى ذلك الحين لا يُحذف أي شيء، ويقتصر النظام على العدّ.'**
   String get dashRetentionPending;
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type
   ///
   /// In ar, this message translates to:
-  /// **'بيانات التدريب بعد إيقاف الطفل'**
+  /// **'بيانات التدريب بعد إيقاف ملف الطفل'**
   String get dashRetentionResults;
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type
   ///
   /// In ar, this message translates to:
-  /// **'الخطط وملاحظات المتابعة بعد إيقاف الطفل'**
+  /// **'الخطط وملاحظات المتابعة بعد إيقاف ملف الطفل'**
   String get dashRetentionClinical;
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type
   ///
   /// In ar, this message translates to:
-  /// **'سجل المراجعة'**
+  /// **'سجل التدقيق'**
   String get dashRetentionAudit;
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): data type
@@ -5816,25 +7064,25 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): section
   ///
   /// In ar, this message translates to:
-  /// **'تشغيل تجريبي'**
+  /// **'عدّ تجريبي'**
   String get dashRetentionRunTitle;
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): help
   ///
   /// In ar, this message translates to:
-  /// **'يحسب ما ستعالجه مهمة الحفظ اليوم. لا يغيّر التشغيل التجريبي شيئًا، ويُسجَّل في سجل المراجعة.'**
+  /// **'يحسب كم سجلًا تجاوز مدة الحفظ اليوم. لا يغيّر العدّ شيئًا، ويُسجَّل في سجل التدقيق.'**
   String get dashRetentionRunHelp;
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button
   ///
   /// In ar, this message translates to:
-  /// **'تشغيل تجريبي'**
+  /// **'ابدأ العدّ'**
   String get dashRetentionRunAction;
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): result line
   ///
   /// In ar, this message translates to:
-  /// **'تشغيل تجريبي بتاريخ {date}: لم يُحذف أي شيء.'**
+  /// **'عدّ تجريبي بتاريخ {date}: لم يُحذف أي شيء.'**
   String dashRetentionRunDone(String date);
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): column
@@ -5846,7 +7094,7 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): chip
   ///
   /// In ar, this message translates to:
-  /// **'الحذف متوقف حتى القرار D7'**
+  /// **'لا يُحذف أي شيء الآن'**
   String get dashRetentionDeletionOff;
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): section
@@ -5858,7 +7106,7 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): help
   ///
   /// In ar, this message translates to:
-  /// **'يصدّر كل البيانات المحفوظة عن طفل واحد في ملف JSON، بناءً على طلب الأسرة. تُسجَّل كل عملية تصدير في سجل المراجعة.'**
+  /// **'يصدّر كل البيانات المحفوظة عن طفل واحد في ملف، بناءً على طلب الأسرة. تُسجَّل كل عملية تصدير في سجل التدقيق.'**
   String get dashExportHelp;
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): field
@@ -5882,13 +7130,13 @@ abstract class AppLocalizations {
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button
   ///
   /// In ar, this message translates to:
-  /// **'تنزيل JSON'**
+  /// **'تنزيل الملف'**
   String get dashExportDownload;
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): button
   ///
   /// In ar, this message translates to:
-  /// **'نسخ JSON'**
+  /// **'نسخ المحتوى'**
   String get dashExportCopy;
 
   /// Wave C1 dashboard (BK-091 retention and export, values [Assumption – pending D7]): snackbar
@@ -6164,7 +7412,7 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task explanation (FR-PA-07, FR-RA-06)
   ///
   /// In ar, this message translates to:
-  /// **'نشاط واقعي يُنفذ في المنزل. يحدد ولي الأمر في التطبيق إن كان قد تم أو لم يتم؛ وتظهر هذه العلامات في النتائج كتقارير من ولي الأمر، بشكل منفصل عن نتائج الألعاب.'**
+  /// **'نشاط واقعي يُنفّذ في البيت. يحدد ولي الأمر في التطبيق هل تم النشاط أم لا، وتظهر إجابته في النتائج منفصلة عن نتائج الألعاب.'**
   String get dashOffscreenNote;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: catalogue dropdown label
@@ -6182,7 +7430,7 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06: catalogue tasks are drafts (pending D6)
   ///
   /// In ar, this message translates to:
-  /// **'مهام القائمة تكون مسودات حتى يراجعها المسؤول الإكلينيكي'**
+  /// **'مهام القائمة مسودات حتى يراجعها المسؤول السريري'**
   String get dashOffscreenDraftNote;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: text for the guardian
@@ -6194,7 +7442,7 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: goal dropdown when no skill is set
   ///
   /// In ar, this message translates to:
-  /// **'لا يوجد هدف: اختر هدفا أو مهمة من القائمة'**
+  /// **'لا يوجد هدف: اختر هدفًا أو مهمة من القائمة'**
   String get dashOffscreenNoGoal;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: validation error
@@ -6206,7 +7454,7 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 off-screen task: validation error
   ///
   /// In ar, this message translates to:
-  /// **'اختر هدفا أو مهمة من القائمة لتحديد المهارة.'**
+  /// **'اختر هدفًا أو مهمة من القائمة لتحديد المهارة.'**
   String get dashOffscreenNeedSkill;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 difficulty mode recommend (FR-AS-05)
@@ -6218,13 +7466,13 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 hint for mode recommend
   ///
   /// In ar, this message translates to:
-  /// **'ستعرض صفحة النتائج اقتراحا لتغيير مستوى الصعوبة عندما تستوفي نتائج التدريب القواعد. لا يتغير شيء حتى تحفظه.'**
+  /// **'ستعرض صفحة النتائج اقتراحًا لتغيير مستوى الصعوبة عندما تستوفي نتائج التدريب القواعد. لا يتغير شيء حتى تحفظه.'**
   String get dashModeRecommendHint;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W06 hint: locked assignment gets no suggestion
   ///
   /// In ar, this message translates to:
-  /// **'مستوى الصعوبة مقفل: لا تظهر اقتراحات ما دام القفل مفعلا.'**
+  /// **'مستوى الصعوبة مثبّت: لا تظهر اقتراحات ما دام التثبيت مفعّلًا.'**
   String get dashModeRecommendLocked;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 card title: rule-based suggestions (BK-089)
@@ -6236,13 +7484,13 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestions notice (NFR-SAFE-05)
   ///
   /// In ar, this message translates to:
-  /// **'تأتي الاقتراحات من قواعد بسيطة تطبق على نتائج التدريب في هذه الفترة. وهي ليست تقييما أو تشخيصا. القرار لك: لا يتغير شيء حتى تحفظه في لوحة التكليف.'**
+  /// **'تأتي الاقتراحات من قواعد بسيطة تُطبَّق على نتائج التدريب في هذه الفترة. وهي ليست تقييمًا أو تشخيصًا. القرار لك: لا يتغير شيء حتى تحفظه في صفحة الإسناد.'**
   String get dashRecNotice;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 thresholds chip (pending D6)
   ///
   /// In ar, this message translates to:
-  /// **'قواعد مؤقتة حتى يحددها المسؤول الإكلينيكي: {trials} محاولات على الأقل، زيادة عند {raise}% إجابات صحيحة دون مساعدة، ومزيد من الدعم أقل من {lower}%'**
+  /// **'قواعد مبدئية إلى أن يعتمدها المسؤول السريري. الحد الأدنى للمحاولات: {trials}. رفع المستوى عند {raise}٪ إجابات صحيحة دون مساعدة، ودعم إضافي عند أقل من {lower}٪.'**
   String dashRecPendingD6(String trials, String raise, String lower);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 no suggestions
@@ -6272,25 +7520,25 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: related activity (FR-AI-02)
   ///
   /// In ar, this message translates to:
-  /// **'{activity} يسير بشكل جيد في أعلى مستوى: يُقترح أيضا {other}'**
+  /// **'{activity} يسير بشكل جيد في أعلى مستوى: يُقترح أيضًا {other}'**
   String dashRecRelated(String activity, String other);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion: activity for a goal (FR-AI-02)
   ///
   /// In ar, this message translates to:
-  /// **'الهدف {goal} ليس له نشاط بعد: يُقترح {other}'**
+  /// **'الهدف «{goal}» ليس له نشاط بعد: يُقترح {other}'**
   String dashRecGoal(String goal, String other);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion evidence
   ///
   /// In ar, this message translates to:
-  /// **'استنادا إلى {trials} محاولة: {independent}% إجابات صحيحة دون مساعدة، و{assisted}% إجابات صحيحة مع المساعدة'**
+  /// **'عدد المحاولات: {trials}. الإجابات الصحيحة دون مساعدة: {independent}٪، وبمساعدة: {assisted}٪'**
   String dashRecEvidence(String trials, String independent, String assisted);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: open W06 prefilled
   ///
   /// In ar, this message translates to:
-  /// **'المراجعة في لوحة التكليف'**
+  /// **'المراجعة في صفحة الإسناد'**
   String get dashRecOpenW06;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 suggestion action: open W05
@@ -6320,13 +7568,13 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: disabled default (pending D7)
   ///
   /// In ar, this message translates to:
-  /// **'متوقف: يلزم أولا اتخاذ قرار الاستضافة وحماية البيانات'**
+  /// **'غير متاح بعد'**
   String get dashAiOff;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card: de-identified input (NFR-PRIV-12)
   ///
   /// In ar, this message translates to:
-  /// **'تُرسل رموز المهارات والأعداد فقط. لا يُرسل اسم أو معرّف أو تاريخ ميلاد أو ملاحظات.'**
+  /// **'تُرسل المهارات والأعداد فقط. لا يُرسل اسم أو تاريخ ميلاد أو ملاحظات.'**
   String get dashAiPrivacy;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI card button
@@ -6344,7 +7592,7 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft note (FR-AI-06)
   ///
   /// In ar, this message translates to:
-  /// **'لا يُحفظ أو يُشارك أي شيء تلقائيا. استخدم النص بعد مراجعته فقط.'**
+  /// **'لا يُحفظ أو يُشارك أي شيء تلقائيًا. استخدم النص بعد مراجعته فقط.'**
   String get dashAiDraftNote;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI draft discard
@@ -6356,19 +7604,19 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W07 AI error
   ///
   /// In ar, this message translates to:
-  /// **'تعذر إعداد مسودة الذكاء الاصطناعي. حاول لاحقا.'**
+  /// **'تعذر إعداد مسودة الذكاء الاصطناعي. حاول لاحقًا.'**
   String get dashAiFailed;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder page title and W10 button (BK-092)
   ///
   /// In ar, this message translates to:
-  /// **'منشئ الأنشطة'**
+  /// **'إنشاء الأنشطة'**
   String get dashBuilderTitle;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder page subtitle
   ///
   /// In ar, this message translates to:
-  /// **'أنشئ نشاطا جديدا للعبة موجودة من بنك الصور. يُحفظ كمسودة ويمر بالمراجعة قبل أن يتمكن الأطفال من استخدامه.'**
+  /// **'أنشئ نشاطًا جديدًا من لعبة موجودة ومن الصور المتاحة. يُحفظ مسودةً ويمر بالمراجعة قبل أن يلعبه الأطفال.'**
   String get dashBuilderSubtitle;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder form card title
@@ -6380,7 +7628,7 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder notice: validator and W10 review (D28, D48)
   ///
   /// In ar, this message translates to:
-  /// **'ابدأ بلعبة موجودة في التطبيق. يُفحص كل نشاط وفقا لقواعد التطبيق نفسها، ثم يعتمده مراجع لم ينشئه، وينشره مسؤول. لا يمكن تكليف الأطفال إلا بالأنشطة المنشورة.'**
+  /// **'ابدأ بلعبة موجودة في التطبيق. بعد الحفظ يراجع النشاط شخص آخر غير من أنشأه ويعتمده، ثم تنشره الإدارة. لا يمكن إسناد إلا الأنشطة المنشورة.'**
   String get dashBuilderNotice;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: engine dropdown
@@ -6392,25 +7640,25 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: content set dropdown
   ///
   /// In ar, this message translates to:
-  /// **'بنك الصور'**
+  /// **'الصور'**
   String get dashBuilderBank;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: number of items of a picture bank
   ///
   /// In ar, this message translates to:
-  /// **'{count} صورة'**
+  /// **'عدد الصور: {count}'**
   String dashBuilderPictures(String count);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: item tag filter
   ///
   /// In ar, this message translates to:
-  /// **'الصور المطلوبة'**
+  /// **'أي مجموعة من الصور'**
   String get dashBuilderTags;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: no tag filter
   ///
   /// In ar, this message translates to:
-  /// **'كل صور البنك'**
+  /// **'كل الصور'**
   String get dashBuilderAllPictures;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: primary skill
@@ -6422,7 +7670,7 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: suitable for home switch
   ///
   /// In ar, this message translates to:
-  /// **'مناسب للمنزل'**
+  /// **'مناسب للبيت'**
   String get dashBuilderHome;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: engine parameters heading
@@ -6449,6 +7697,822 @@ abstract class AppLocalizations {
   /// **'للبنت'**
   String get dashBuilderGirl;
 
+  /// Builder: help under the game field
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر اللعبة التي سيلعبها الطفل.'**
+  String get dashBuilderGameHelp;
+
+  /// Builder: help under the picture bank field
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر فقط الصور المناسبة لهذه اللعبة.'**
+  String get dashBuilderBankHelp;
+
+  /// Builder: help under the skill field
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر فقط المهارات التي تدرّبها هذه اللعبة.'**
+  String get dashBuilderSkillHelp;
+
+  /// Builder: help under the number of questions
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر فقط الأعداد المناسبة لهذه اللعبة.'**
+  String get dashBuilderQuestionsHelp;
+
+  /// Builder: some settings of the game cannot be changed here
+  ///
+  /// In ar, this message translates to:
+  /// **'صور هذه اللعبة وإجاباتها محددة مسبقًا وتبقى كما هي. يمكنك تعديل النصوص في الأسفل.'**
+  String get dashBuilderSettingsKept;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'الحيوانات'**
+  String get dashBuilderBankAnimals;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء من الحياة اليومية'**
+  String get dashBuilderBankObjects;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'الأشكال الملونة'**
+  String get dashBuilderBankShapes;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'صور مع كلمات مسموعة'**
+  String get dashBuilderBankWords;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'وجوه ومشاعر'**
+  String get dashBuilderBankEmotions;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء للاختيار والعدّ'**
+  String get dashBuilderBankChoices;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'الأشكال الأساسية والألوان'**
+  String get dashBuilderBankBasicShapes;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا يحدث بعد ذلك'**
+  String get dashBuilderBankCause;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'مواقف اجتماعية'**
+  String get dashBuilderBankSocial;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمات الجملة'**
+  String get dashBuilderBankSentence;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'صور القصة'**
+  String get dashBuilderBankStory;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'رسوم للتلوين'**
+  String get dashBuilderBankColoring;
+
+  /// Picture bank
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء للبناء'**
+  String get dashBuilderBankBuilds;
+
+  /// Picture bank without a known name
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموعة صور أخرى'**
+  String get dashBuilderBankOther;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'الحيوانات'**
+  String get dashBuilderTagAnimal;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'الحيوانات البرية'**
+  String get dashBuilderTagWild;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'الحيوانات الأليفة وحيوانات المزرعة'**
+  String get dashBuilderTagHomeAnimals;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'الفواكه'**
+  String get dashBuilderTagFruit;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'الطعام'**
+  String get dashBuilderTagFood;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'الطعام والفواكه'**
+  String get dashBuilderTagFoodAll;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'الملابس'**
+  String get dashBuilderTagClothes;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء البيت'**
+  String get dashBuilderTagHousehold;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء المطبخ'**
+  String get dashBuilderTagKitchen;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء غرفة النوم'**
+  String get dashBuilderTagBedroom;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء غرفة الجلوس'**
+  String get dashBuilderTagLivingRoom;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء الحمّام'**
+  String get dashBuilderTagBathroom;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'المركبات'**
+  String get dashBuilderTagVehicle;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'الدوائر'**
+  String get dashBuilderTagCircle;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'المربعات'**
+  String get dashBuilderTagSquare;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'المثلثات'**
+  String get dashBuilderTagTriangle;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'النجوم'**
+  String get dashBuilderTagStar;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'القلوب'**
+  String get dashBuilderTagHeart;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'المعينات'**
+  String get dashBuilderTagDiamond;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'البنفسجي'**
+  String get dashBuilderTagPurple;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'البرتقالي'**
+  String get dashBuilderTagOrange;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'الأخضر'**
+  String get dashBuilderTagGreen;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'الأزرق'**
+  String get dashBuilderTagBlue;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'وجوه الولد'**
+  String get dashBuilderTagBoyFaces;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'وجوه البنت'**
+  String get dashBuilderTagGirlFaces;
+
+  /// Group of pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'الصور التي يمكن تقسيمها'**
+  String get dashBuilderTagWhole;
+
+  /// Group of pictures without a known name
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموعة مختارة'**
+  String get dashBuilderTagOther;
+
+  /// Game setting
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد البطاقات في كل سؤال'**
+  String get dashBuilderParamCards;
+
+  /// Game setting
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الإجابات المعروضة'**
+  String get dashBuilderParamAnswers;
+
+  /// Game setting
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد أزواج البطاقات'**
+  String get dashBuilderParamPairs;
+
+  /// Game setting
+  ///
+  /// In ar, this message translates to:
+  /// **'كم تبقى البطاقتان مفتوحتين'**
+  String get dashBuilderParamFlipBack;
+
+  /// Game setting
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الصور الأخرى'**
+  String get dashBuilderParamOtherPictures;
+
+  /// Game setting help
+  ///
+  /// In ar, this message translates to:
+  /// **'صور إضافية لا يبحث عنها الطفل. العدد الأكبر أصعب.'**
+  String get dashBuilderParamOtherPicturesHelp;
+
+  /// Game setting
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الأشياء المختبئة'**
+  String get dashBuilderParamTargets;
+
+  /// Game setting (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'فقاعات يفرقعها الطفل'**
+  String get dashBuilderParamBubbles;
+
+  /// Game setting (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'الفقاعات الأخرى'**
+  String get dashBuilderParamOtherBubbles;
+
+  /// Game setting (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'سرعة الفقاعات'**
+  String get dashBuilderParamPace;
+
+  /// Game setting value (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'ثابتة'**
+  String get dashBuilderOptionStill;
+
+  /// Game setting value (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'بطيئة'**
+  String get dashBuilderOptionSlow;
+
+  /// Game setting value (bubbles)
+  ///
+  /// In ar, this message translates to:
+  /// **'أسرع قليلًا'**
+  String get dashBuilderOptionSteady;
+
+  /// Game setting (colouring)
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الألوان المعروضة'**
+  String get dashBuilderParamPots;
+
+  /// Game setting (build in steps)
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار مكان القطعة التالية'**
+  String get dashBuilderParamShowPlace;
+
+  /// Game setting: counting
+  ///
+  /// In ar, this message translates to:
+  /// **'أصغر عدد'**
+  String get dashBuilderParamLowest;
+
+  /// Game setting: counting
+  ///
+  /// In ar, this message translates to:
+  /// **'أكبر عدد'**
+  String get dashBuilderParamHighest;
+
+  /// Game setting: counting
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب الصور'**
+  String get dashBuilderParamLayout;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'في صفوف مرتبة'**
+  String get dashBuilderOptionLine;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'متفرقة'**
+  String get dashBuilderOptionScattered;
+
+  /// Game setting: comparing
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال'**
+  String get dashBuilderParamQuestion;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'أيها أكبر؟'**
+  String get dashBuilderOptionBigger;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'أيها أصغر؟'**
+  String get dashBuilderOptionSmaller;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'أيها أكثر؟'**
+  String get dashBuilderOptionMore;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'أيها أقل؟'**
+  String get dashBuilderOptionLess;
+
+  /// Game setting: puzzle
+  ///
+  /// In ar, this message translates to:
+  /// **'وضوح الصورة خلف القطع'**
+  String get dashBuilderParamGhost;
+
+  /// Game setting help
+  ///
+  /// In ar, this message translates to:
+  /// **'الصورة الأوضح تساعد الطفل أكثر.'**
+  String get dashBuilderParamGhostHelp;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'مخفية'**
+  String get dashBuilderOptionHidden;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'خفيفة'**
+  String get dashBuilderOptionFaint;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسطة'**
+  String get dashBuilderOptionMedium;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'واضحة'**
+  String get dashBuilderOptionClear;
+
+  /// Game setting: matching, odd one out
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي يحدد الإجابة'**
+  String get dashBuilderParamBasis;
+
+  /// Game setting: odd one out
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي يختلف'**
+  String get dashBuilderParamOddBasis;
+
+  /// Game setting: sequence
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي يتكرر في النمط'**
+  String get dashBuilderParamPatternBy;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'الصورة نفسها'**
+  String get dashBuilderOptionSamePicture;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'اللون'**
+  String get dashBuilderOptionColour;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'الشكل'**
+  String get dashBuilderOptionShape;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'المجموعة'**
+  String get dashBuilderOptionGroup;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'الشعور'**
+  String get dashBuilderOptionFeeling;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'الشخصية'**
+  String get dashBuilderOptionCharacter;
+
+  /// Game setting: maze
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المتاهة'**
+  String get dashBuilderParamColumns;
+
+  /// Game setting: maze
+  ///
+  /// In ar, this message translates to:
+  /// **'ارتفاع المتاهة'**
+  String get dashBuilderParamRows;
+
+  /// Game setting: maze
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان البداية'**
+  String get dashBuilderParamStart;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'أعلى اليمين'**
+  String get dashBuilderOptionTopRight;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'أعلى اليسار'**
+  String get dashBuilderOptionTopLeft;
+
+  /// Game setting: maze
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف يتحرك الطفل في المتاهة'**
+  String get dashBuilderParamMove;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'بالسحب'**
+  String get dashBuilderOptionDrag;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'باللمس'**
+  String get dashBuilderOptionTap;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'بأزرار الأسهم'**
+  String get dashBuilderOptionPad;
+
+  /// Game setting: repeat a sequence
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الصور المعروضة'**
+  String get dashBuilderParamPads;
+
+  /// Game setting: repeat a sequence
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الخطوات التي يتذكرها الطفل'**
+  String get dashBuilderParamLength;
+
+  /// Game setting: repeat a sequence
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت بين كل خطوة وأخرى'**
+  String get dashBuilderParamSpeed;
+
+  /// Game setting: routines
+  ///
+  /// In ar, this message translates to:
+  /// **'خطوات موضوعة من البداية'**
+  String get dashBuilderParamPrefilled;
+
+  /// Game setting: changing rule
+  ///
+  /// In ar, this message translates to:
+  /// **'تتغير القاعدة بعد كم سؤال'**
+  String get dashBuilderParamSwitch;
+
+  /// Game setting: sequence
+  ///
+  /// In ar, this message translates to:
+  /// **'النمط'**
+  String get dashBuilderParamPattern;
+
+  /// Game setting choice: pattern AB
+  ///
+  /// In ar, this message translates to:
+  /// **'يتبادل اثنان'**
+  String get dashBuilderOptionPatternAB;
+
+  /// Game setting choice: pattern ABB
+  ///
+  /// In ar, this message translates to:
+  /// **'واحد ثم اثنان متماثلان'**
+  String get dashBuilderOptionPatternABB;
+
+  /// Game setting choice: pattern AAB
+  ///
+  /// In ar, this message translates to:
+  /// **'اثنان متماثلان ثم واحد'**
+  String get dashBuilderOptionPatternAAB;
+
+  /// Game setting choice: pattern ABC
+  ///
+  /// In ar, this message translates to:
+  /// **'يتبادل ثلاثة'**
+  String get dashBuilderOptionPatternABC;
+
+  /// Game setting: sequence
+  ///
+  /// In ar, this message translates to:
+  /// **'طول الصف'**
+  String get dashBuilderParamVisible;
+
+  /// Game setting
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الأشياء في الصورة'**
+  String get dashBuilderParamItems;
+
+  /// Game setting: spot the difference
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الاختلافات'**
+  String get dashBuilderParamDifferences;
+
+  /// Game setting: touch only the right pictures
+  ///
+  /// In ar, this message translates to:
+  /// **'نسبة الصور المطلوب لمسها'**
+  String get dashBuilderParamGoShare;
+
+  /// Game setting: tracing
+  ///
+  /// In ar, this message translates to:
+  /// **'المسافة المسموح بها حول الخط'**
+  String get dashBuilderParamTolerance;
+
+  /// A percentage
+  ///
+  /// In ar, this message translates to:
+  /// **'{value}٪'**
+  String dashPercentValue(String value);
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'ضيقة (أصعب)'**
+  String get dashBuilderOptionNarrow;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'واسعة (أسهل)'**
+  String get dashBuilderOptionWide;
+
+  /// Game setting: tracing
+  ///
+  /// In ar, this message translates to:
+  /// **'الخط الذي يتبعه الطفل'**
+  String get dashBuilderParamGuide;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'خط منقط'**
+  String get dashBuilderOptionDotted;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'خط خفيف'**
+  String get dashBuilderOptionFaded;
+
+  /// Game setting choice
+  ///
+  /// In ar, this message translates to:
+  /// **'نقطة البداية فقط'**
+  String get dashBuilderOptionStartDot;
+
+  /// Game setting: tracing
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار أسهم الاتجاه'**
+  String get dashBuilderParamArrows;
+
+  /// Game setting: what is missing
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الأشياء المعروضة أولًا'**
+  String get dashBuilderParamShown;
+
+  /// Builder text field
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم النشاط'**
+  String get dashBuilderTextTitle;
+
+  /// Builder text field
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يُطلب من الطفل'**
+  String get dashBuilderTextInstruction;
+
+  /// Builder text field
+  ///
+  /// In ar, this message translates to:
+  /// **'وصف ظهر البطاقة لقارئ الشاشة'**
+  String get dashBuilderTextCardBack;
+
+  /// Builder text field
+  ///
+  /// In ar, this message translates to:
+  /// **'التعليمة {number}'**
+  String dashBuilderTextCommand(String number);
+
+  /// Builder text field
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال {number}'**
+  String dashBuilderTextQuestion(String number);
+
+  /// Builder text field
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المجموعة {number}'**
+  String dashBuilderTextBasket(String number);
+
+  /// Builder text field
+  ///
+  /// In ar, this message translates to:
+  /// **'القاعدة {number}'**
+  String dashBuilderTextRule(String number);
+
+  /// Builder text field
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة البطاقة {number}'**
+  String dashBuilderTextWord(String number);
+
+  /// Builder text field
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة القصة {number}'**
+  String dashBuilderTextPage(String number);
+
+  /// Builder text field
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال {number}، الإجابة {answer}'**
+  String dashBuilderTextAnswerOf(String number, String answer);
+
+  /// Builder text field
+  ///
+  /// In ar, this message translates to:
+  /// **'النص {number}'**
+  String dashBuilderTextOther(String number);
+
+  /// Builder: what to do to fix a field
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب النص: {field}'**
+  String dashBuilderFixText(String field);
+
+  /// Builder: what to do to fix a field
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر قيمة أخرى في «{field}».'**
+  String dashBuilderFixSetting(String field);
+
+  /// Builder: what to do to fix a field
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد صور كافية لهذا الاختيار. اختر عددًا أقل في «{field}»، أو مجموعة صور أكبر.'**
+  String dashBuilderFixPictures(String field);
+
+  /// Builder: what to do to fix a field
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصور لا تناسب هذه اللعبة. اختر صورًا أخرى.'**
+  String get dashBuilderFixBank;
+
+  /// Builder: what to do to fix a field
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه اللعبة لا تدرّب هذه المهارة. اختر مهارة أخرى.'**
+  String get dashBuilderFixSkill;
+
+  /// Builder: what to do when the problem has no single field
+  ///
+  /// In ar, this message translates to:
+  /// **'الاختيارات لا تناسب بعضها. أعد اختيار اللعبة لبدء النشاط من جديد.'**
+  String get dashBuilderFixOther;
+
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: AI draft button (FR-AI-04)
   ///
   /// In ar, this message translates to:
@@ -6464,26 +8528,14 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: validation passed
   ///
   /// In ar, this message translates to:
-  /// **'جاهز: النشاط يلتزم بقواعد التطبيق'**
+  /// **'كل شيء جاهز. يمكنك المعاينة أو الحفظ.'**
   String get dashBuilderValid;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: validation failed
   ///
   /// In ar, this message translates to:
-  /// **'أصلح هذه الحقول أولا:'**
+  /// **'قبل المتابعة:'**
   String get dashBuilderInvalid;
-
-  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: show the generated JSON files
-  ///
-  /// In ar, this message translates to:
-  /// **'عرض الملفات'**
-  String get dashBuilderFiles;
-
-  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder files dialog note
-  ///
-  /// In ar, this message translates to:
-  /// **'هي نفس الملفات الموجودة في مجلد المحتوى في المستودع. ويمكن إضافتها هناك أيضا.'**
-  String get dashBuilderFilesNote;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: save draft
   ///
@@ -6491,11 +8543,11 @@ abstract class AppLocalizations {
   /// **'حفظ كمسودة'**
   String get dashBuilderSave;
 
-  /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: saved message
+  /// Builder: the draft is saved
   ///
   /// In ar, this message translates to:
-  /// **'حُفظت كمسودة {id}. أرسلها إلى المراجعة عندما تكون جاهزة.'**
-  String dashBuilderSaved(String id);
+  /// **'حُفظت المسودة «{title}». أرسلها إلى المراجعة عندما تكون جاهزة.'**
+  String dashBuilderSaved(String title);
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: draft to in review
   ///
@@ -6512,13 +8564,13 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: versions card title
   ///
   /// In ar, this message translates to:
-  /// **'الأنشطة المنشأة بالمنشئ'**
+  /// **'أنشطة صُنعت هنا'**
   String get dashBuilderVersions;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: empty list
   ///
   /// In ar, this message translates to:
-  /// **'لا توجد أنشطة منشأة بالمنشئ حتى الآن.'**
+  /// **'لم يُصنع أي نشاط هنا بعد.'**
   String get dashBuilderNoVersions;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: go to W10
@@ -6530,13 +8582,13 @@ abstract class AppLocalizations {
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): Builder: no template
   ///
   /// In ar, this message translates to:
-  /// **'لا توجد لعبة متاحة للمنشئ.'**
+  /// **'لا توجد لعبة متاحة الآن.'**
   String get dashBuilderNoEngines;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W10 chip of a builder version
   ///
   /// In ar, this message translates to:
-  /// **'أُنشئ بالمنشئ'**
+  /// **'صُنع في أداة إنشاء الأنشطة'**
   String get dashBuilderMade;
 
   /// Wave C2 specialist tools (BK-089, BK-090, BK-092): W10 chip: the author of a builder activity cannot approve it (docs/18)
@@ -6647,17 +8699,1151 @@ abstract class AppLocalizations {
   /// **'الاختلافات التي وُجدت: {found} من {total}'**
   String playDifferencesFound(String found, String total);
 
-  /// BK-030 parent home P01: tile of the communication module (coming soon).
+  /// BK-030 parent home P01: tile that opens the communication module P06.
   ///
   /// In ar, this message translates to:
   /// **'التواصل مع المركز'**
   String get parentCommunicationTile;
 
-  /// BK-030 parent home P01: hint of the communication tile while the module is not built.
+  /// BK-030 parent home P01: hint of the communication tile.
   ///
   /// In ar, this message translates to:
-  /// **'قريبًا: رسائل ومواعيد وإعلانات'**
+  /// **'الإعلانات والرسائل والمواعيد والمستندات'**
   String get parentCommunicationTileHint;
+
+  /// BK-030 communication P06, parents: subtitle of the hub, name of the child
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يخص {name}'**
+  String commHomeAbout(String name);
+
+  /// BK-030 communication P06, parents: tile and page title of the announcements
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلانات المركز'**
+  String get commAnnouncements;
+
+  /// BK-030 communication P06, parents: tile and page title of the conversation
+  ///
+  /// In ar, this message translates to:
+  /// **'الرسائل'**
+  String get commMessages;
+
+  /// BK-030 communication P06, parents: tile and page title
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد'**
+  String get commAppointments;
+
+  /// BK-030 communication P06, parents: tile and page title
+  ///
+  /// In ar, this message translates to:
+  /// **'المستندات والنماذج'**
+  String get commDocuments;
+
+  /// BK-030 communication P06, parents: unread count of a tile
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا جديد} =1{واحد جديد} =2{اثنان جديدان} few{{count} جديدة} many{{count} جديدًا} other{{count} جديد}}'**
+  String commUnread(int count);
+
+  /// BK-030 communication P06, parents: appointments the parent has not answered
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا شيء ينتظر ردك} =1{موعد واحد ينتظر ردك} =2{موعدان ينتظران ردك} few{{count} مواعيد تنتظر ردك} many{{count} موعدًا ينتظر ردك} other{{count} موعد ينتظر ردك}}'**
+  String commWaiting(int count);
+
+  /// BK-030 communication P06, parents: mark of an unread item
+  ///
+  /// In ar, this message translates to:
+  /// **'جديد'**
+  String get commNew;
+
+  /// BK-030 communication P06, parents: button that reads everything again
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديث'**
+  String get commRefresh;
+
+  /// BK-030 communication P06, parents: no linked child
+  ///
+  /// In ar, this message translates to:
+  /// **'عندما يربط المركز طفلك بحسابك، ستجد كل شيء هنا.'**
+  String get commNoChild;
+
+  /// BK-030 communication P06, parents: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إعلانات الآن.'**
+  String get commAnnouncementsEmpty;
+
+  /// BK-030 communication P06, parents: plain note on top of the messages
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه الصفحة ليست للطوارئ. الردود تصل في ساعات عمل المركز. في الحالات الطارئة اتصل بالطوارئ أو اذهب إلى أقرب مستشفى.'**
+  String get commNotUrgent;
+
+  /// BK-030 communication P06, parents: who reads: names of the assigned specialists
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ رسائلك: {names}'**
+  String commReaders(String names);
+
+  /// BK-030 communication P06, parents: who reads: another guardian exists
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرؤها أيضًا ولي الأمر الآخر المرتبط بالطفل.'**
+  String get commReadersGuardian;
+
+  /// BK-030 communication P06, parents: who reads: admin rule D41
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكن لإدارة المركز قراءتها عند الحاجة فقط، مع تسجيل السبب.'**
+  String get commReadersAdmin;
+
+  /// BK-030 communication P06, parents: label of the message field
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب رسالتك'**
+  String get commMessageLabel;
+
+  /// BK-030 communication P06, parents: send button
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get commSend;
+
+  /// BK-030 communication P06, parents: a message, an answer or a form was sent
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الإرسال.'**
+  String get commSent;
+
+  /// BK-030 communication P06, parents: empty conversation
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد رسائل بعد.'**
+  String get commMessagesEmpty;
+
+  /// BK-030 communication P06, parents: heading above the messages
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثة (الأحدث أولًا)'**
+  String get commConversation;
+
+  /// BK-030 communication P06, parents: sender: the signed-in person
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت'**
+  String get commYou;
+
+  /// BK-030 communication P06, parents: sender: another guardian of the child
+  ///
+  /// In ar, this message translates to:
+  /// **'ولي الأمر الآخر'**
+  String get commOtherGuardian;
+
+  /// BK-030 communication P06, parents: no assigned specialist
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يحدد المركز أخصائيًا لطفلك بعد، لذلك لا يمكن إرسال رسائل الآن.'**
+  String get commNoSpecialist;
+
+  /// BK-030 communication P06, parents: consent missing or withdrawn
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن الإرسال لأن الموافقة غير مسجلة أو تم سحبها. يمكنك قراءة ما سبق.'**
+  String get commBlockedConsent;
+
+  /// BK-030 communication P06, parents: child not active
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف طفلك غير نشط في المركز، لذلك لا يمكن الإرسال. يمكنك قراءة ما سبق.'**
+  String get commBlockedInactive;
+
+  /// BK-030 communication P06, parents: content from the encrypted copy
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال. هذه آخر نسخة محفوظة على هذا الجهاز.'**
+  String get commOfflineCached;
+
+  /// BK-030 communication P06, parents: sending without a connection
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت. لم يتم الإرسال. حاول مرة أخرى عند عودة الاتصال.'**
+  String get commErrorOffline;
+
+  /// BK-030 communication P06, parents: opening a file without a connection
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت. فتح الملف يحتاج إلى اتصال.'**
+  String get commErrorOpenOffline;
+
+  /// BK-030 communication P06, parents: answer to an old version
+  ///
+  /// In ar, this message translates to:
+  /// **'تغير هذا في المركز قبل ردك. راجع الجديد ثم أجب.'**
+  String get commErrorChanged;
+
+  /// BK-030 communication P06, parents: sending failed
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يتم الإرسال. حاول مرة أخرى بعد قليل.'**
+  String get commErrorSend;
+
+  /// BK-030 communication P06, parents: heading
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد القادمة'**
+  String get commUpcoming;
+
+  /// BK-030 communication P06, parents: heading
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد السابقة والملغاة'**
+  String get commPast;
+
+  /// BK-030 communication P06, parents: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مواعيد قادمة.'**
+  String get commUpcomingEmpty;
+
+  /// BK-030 communication P06, parents: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر ردك'**
+  String get commStatusProposed;
+
+  /// BK-030 communication P06, parents: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤكد'**
+  String get commStatusConfirmed;
+
+  /// BK-030 communication P06, parents: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'طلبت موعدًا آخر'**
+  String get commStatusChange;
+
+  /// BK-030 communication P06, parents: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغى'**
+  String get commStatusCancelled;
+
+  /// BK-030 communication P06, parents: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهى'**
+  String get commStatusPast;
+
+  /// BK-030 communication: length of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, few{{count} دقائق} other{{count} دقيقة}}'**
+  String commMinutes(int count);
+
+  /// BK-030 communication: place of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'في المركز'**
+  String get commPlaceCenter;
+
+  /// BK-030 communication: place of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'مكالمة هاتفية'**
+  String get commPlacePhone;
+
+  /// BK-030 communication: place of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'مكالمة فيديو'**
+  String get commPlaceVideo;
+
+  /// BK-030 communication: purpose of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'جلسة'**
+  String get commPurposeSession;
+
+  /// BK-030 communication: purpose of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get commPurposeFollowUp;
+
+  /// BK-030 communication: purpose of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييم'**
+  String get commPurposeAssessment;
+
+  /// BK-030 communication: purpose of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'لقاء مع ولي الأمر'**
+  String get commPurposeParentMeeting;
+
+  /// BK-030 communication: purpose of an appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد آخر'**
+  String get commPurposeOther;
+
+  /// BK-030 communication P06, parents: button: confirm the appointment
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الموعد'**
+  String get commConfirm;
+
+  /// BK-030 communication P06, parents: button: ask for another time
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب موعد آخر'**
+  String get commAskChange;
+
+  /// BK-030 communication P06, parents: question above the fixed reasons
+  ///
+  /// In ar, this message translates to:
+  /// **'ما الذي يناسبك أكثر؟'**
+  String get commChangeWhy;
+
+  /// BK-030 communication: reason for asking for another time
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم آخر'**
+  String get commReasonOtherDay;
+
+  /// BK-030 communication: reason
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعة أخرى في اليوم نفسه'**
+  String get commReasonOtherTime;
+
+  /// BK-030 communication: reason
+  ///
+  /// In ar, this message translates to:
+  /// **'مكان آخر أو مكالمة'**
+  String get commReasonOtherPlace;
+
+  /// BK-030 communication: reason
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أحتاج إلى هذا الموعد'**
+  String get commReasonNotNeeded;
+
+  /// BK-030 communication P06, parents: label of the optional note
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة قصيرة (اختياري)'**
+  String get commNoteOptional;
+
+  /// BK-030 communication P06, parents: button: send the request for another time
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الطلب'**
+  String get commSendRequest;
+
+  /// BK-030 communication P06, parents: button: close the request form
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get commCancel;
+
+  /// BK-030 communication P06, parents: heading
+  ///
+  /// In ar, this message translates to:
+  /// **'المستندات'**
+  String get commDocumentsTitle;
+
+  /// BK-030 communication P06, parents: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يشارك المركز أي مستندات بعد.'**
+  String get commDocumentsEmpty;
+
+  /// BK-030 communication P06, parents: button
+  ///
+  /// In ar, this message translates to:
+  /// **'فتح الملف'**
+  String get commOpenFile;
+
+  /// BK-030 communication: file type
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف PDF'**
+  String get commFilePdf;
+
+  /// BK-030 communication: file type
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة'**
+  String get commFileImage;
+
+  /// BK-030 communication: file size
+  ///
+  /// In ar, this message translates to:
+  /// **'{size} كيلوبايت'**
+  String commSizeKb(String size);
+
+  /// BK-030 communication: file size
+  ///
+  /// In ar, this message translates to:
+  /// **'{size} ميجابايت'**
+  String commSizeMb(String size);
+
+  /// BK-030 communication P06, parents: demo build
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا مثال تجريبي، ولا يوجد ملف لفتحه.'**
+  String get commFileDemo;
+
+  /// BK-030 communication P06, parents: opening failed
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يفتح الملف. حاول مرة أخرى بعد قليل.'**
+  String get commFileError;
+
+  /// BK-030 communication P06, parents: heading
+  ///
+  /// In ar, this message translates to:
+  /// **'النماذج'**
+  String get commFormsTitle;
+
+  /// BK-030 communication P06, parents: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نماذج لملئها.'**
+  String get commFormsEmpty;
+
+  /// BK-030 communication P06, parents: form status
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتظر أن تملأه'**
+  String get commFormOpen;
+
+  /// BK-030 communication P06, parents: form status
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إرساله في {date}'**
+  String commFormSent(String date);
+
+  /// BK-030 communication P06, parents: note above the send button
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك إرسال هذا النموذج مرة واحدة. راجع إجاباتك قبل الإرسال.'**
+  String get commFormOnce;
+
+  /// BK-030 communication P06, parents: mark of a question that may stay empty
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري'**
+  String get commFormOptional;
+
+  /// BK-030 communication P06, parents: required questions are empty
+  ///
+  /// In ar, this message translates to:
+  /// **'أجب عن الأسئلة المطلوبة أولًا.'**
+  String get commFormMissing;
+
+  /// BK-030 communication P06, parents: under an empty required question
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا السؤال مطلوب.'**
+  String get commFormQuestionMissing;
+
+  /// BK-030 communication: a question left empty
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون إجابة'**
+  String get commFormNoAnswer;
+
+  /// BK-030 communication P06, parents: label of a short text answer
+  ///
+  /// In ar, this message translates to:
+  /// **'إجابتك'**
+  String get commAnswerLabel;
+
+  /// BK-030 communication P06, parents: who reads the answers
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ إجاباتك أخصائي طفلك، وتقرؤها إدارة المركز بعد تسجيل السبب.'**
+  String get commFormReaders;
+
+  /// BK-030 communication: answer of a yes/no question
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم'**
+  String get commYes;
+
+  /// BK-030 communication: answer of a yes/no question
+  ///
+  /// In ar, this message translates to:
+  /// **'لا'**
+  String get commNo;
+
+  /// BK-030 notification A08: kind only, no content
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر المركز إعلانًا جديدًا.'**
+  String get commNotifAnnouncement;
+
+  /// BK-030 notification A08: kind only, no content
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت رسالة جديدة من المركز.'**
+  String get commNotifMessage;
+
+  /// BK-030 notification A08: kind only, no content
+  ///
+  /// In ar, this message translates to:
+  /// **'يوجد جديد عن موعد في المركز.'**
+  String get commNotifAppointment;
+
+  /// BK-030 notification A08: kind only, no content
+  ///
+  /// In ar, this message translates to:
+  /// **'شارك المركز مستندًا أو نموذجًا جديدًا.'**
+  String get commNotifDocument;
+
+  /// BK-030 notification settings A08: one switch for the four kinds
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلانات المركز ورسائله ومواعيده ومستنداته'**
+  String get commNotifPref;
+
+  /// BK-030 dashboard W12: menu entry and page title
+  ///
+  /// In ar, this message translates to:
+  /// **'التواصل مع العائلات'**
+  String get commStaffTitle;
+
+  /// BK-030 dashboard W12: subtitle
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلانات ورسائل ومواعيد ومستندات ونماذج لأولياء الأمور'**
+  String get commStaffSubtitle;
+
+  /// BK-030 dashboard W12: tab
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعلانات'**
+  String get commStaffAnnouncements;
+
+  /// BK-030 dashboard W12: tab
+  ///
+  /// In ar, this message translates to:
+  /// **'المستندات'**
+  String get commStaffDocuments;
+
+  /// BK-030 dashboard W12: error and notice
+  ///
+  /// In ar, this message translates to:
+  /// **'موافقة ولي الأمر غير مسجلة أو تم سحبها، لذلك لا يمكن إرسال شيء عن هذا الطفل.'**
+  String get commStaffNoConsent;
+
+  /// BK-030 dashboard W12: error
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يصل الملف. حاول مرة أخرى.'**
+  String get commStaffUploadFailed;
+
+  /// BK-030 dashboard W12: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد أطفال يمكنك التواصل مع عائلاتهم. تحدد إدارة المركز الأطفال لكل أخصائي.'**
+  String get commStaffNoChildren;
+
+  /// BK-030 dashboard W12: empty pane
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر طفلًا لقراءة المحادثة مع عائلته.'**
+  String get commStaffPickChild;
+
+  /// BK-030 dashboard W12: under a child name
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد رسائل'**
+  String get commStaffNoMessagesYet;
+
+  /// BK-030 dashboard W12: under a child name
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر رسالة من العائلة: {date}'**
+  String commStaffLastFamily(String date);
+
+  /// BK-030 dashboard W12: under a child name
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر رسالة من المركز: {date}'**
+  String commStaffLastCenter(String date);
+
+  /// BK-030 dashboard W12: unread count
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{رسالة جديدة} =2{رسالتان جديدتان} few{{count} رسائل جديدة} many{{count} رسالة جديدة} other{{count} رسالة جديدة}}'**
+  String commStaffUnread(int count);
+
+  /// BK-030 dashboard W12: title of the conversation
+  ///
+  /// In ar, this message translates to:
+  /// **'المحادثة مع عائلة {name}'**
+  String commStaffThreadTitle(String name);
+
+  /// BK-030 dashboard W12: notice above the conversation
+  ///
+  /// In ar, this message translates to:
+  /// **'يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.'**
+  String get commStaffThreadNotice;
+
+  /// BK-030 dashboard W12: admins read only
+  ///
+  /// In ar, this message translates to:
+  /// **'يكتب الرسائل الأخصائيون المكلفون بالطفل فقط.'**
+  String get commStaffReadOnly;
+
+  /// BK-030 dashboard W12: mark of a message from a guardian
+  ///
+  /// In ar, this message translates to:
+  /// **'العائلة'**
+  String get commStaffFamily;
+
+  /// BK-030 dashboard W12: mark of a message from staff
+  ///
+  /// In ar, this message translates to:
+  /// **'المركز'**
+  String get commStaffCenter;
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان جديد'**
+  String get commStaffNewAnnouncement;
+
+  /// BK-030 dashboard W12: dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الإعلان'**
+  String get commStaffEditAnnouncement;
+
+  /// BK-030 dashboard W12: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إعلانات بعد.'**
+  String get commStaffAnnouncementsEmpty;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان بالعربية'**
+  String get commStaffTitleAr;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان بالإنجليزية'**
+  String get commStaffTitleEn;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'النص بالعربية'**
+  String get commStaffTextAr;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'النص بالإنجليزية'**
+  String get commStaffTextEn;
+
+  /// BK-030 dashboard W12: hint
+  ///
+  /// In ar, this message translates to:
+  /// **'لغة واحدة تكفي. من يستخدم اللغة الأخرى يرى النص نفسه.'**
+  String get commStaffOneLanguage;
+
+  /// BK-030 dashboard W12: heading of the audience choice
+  ///
+  /// In ar, this message translates to:
+  /// **'لمن؟'**
+  String get commStaffAudience;
+
+  /// BK-030 dashboard W12: audience
+  ///
+  /// In ar, this message translates to:
+  /// **'كل العائلات'**
+  String get commStaffAllFamilies;
+
+  /// BK-030 dashboard W12: audience
+  ///
+  /// In ar, this message translates to:
+  /// **'عائلات أطفال محددين'**
+  String get commStaffChosenFamilies;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'الطفل'**
+  String get commStaffChild;
+
+  /// BK-030 dashboard W12: hint
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر هنا أسماء الأطفال الذين وافق أولياء أمورهم فقط.'**
+  String get commStaffOnlyConsent;
+
+  /// BK-030 dashboard W12: status
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة'**
+  String get commStaffDraft;
+
+  /// BK-030 dashboard W12: status
+  ///
+  /// In ar, this message translates to:
+  /// **'منشور'**
+  String get commStaffPublished;
+
+  /// BK-030 dashboard W12: status
+  ///
+  /// In ar, this message translates to:
+  /// **'تم سحبه'**
+  String get commStaffWithdrawn;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ كمسودة'**
+  String get commStaffSaveDraft;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر'**
+  String get commStaffPublish;
+
+  /// BK-030 dashboard W12: question
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر للعائلات؟'**
+  String get commStaffPublishTitle;
+
+  /// BK-030 dashboard W12: question text
+  ///
+  /// In ar, this message translates to:
+  /// **'ستصل إشعارات إلى العائلات بدون النص. بعد النشر لا يمكن التعديل، لكن يمكن السحب.'**
+  String get commStaffPublishBody;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب'**
+  String get commStaffWithdraw;
+
+  /// BK-030 dashboard W12: question
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب هذا؟'**
+  String get commStaffWithdrawTitle;
+
+  /// BK-030 dashboard W12: question text
+  ///
+  /// In ar, this message translates to:
+  /// **'لن تراه العائلات بعد الآن.'**
+  String get commStaffWithdrawBody;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get commStaffEdit;
+
+  /// BK-030 dashboard W12: button on a withdrawn announcement
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل ونشر من جديد'**
+  String get commStaffEditAgain;
+
+  /// BK-030 dashboard W12: done
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الحفظ.'**
+  String get commStaffSaved;
+
+  /// BK-030 dashboard W12: done
+  ///
+  /// In ar, this message translates to:
+  /// **'تم.'**
+  String get commStaffDone;
+
+  /// BK-030 dashboard W12: number of readers
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لم يقرأه أحد بعد} =1{قرأه ولي أمر واحد} =2{قرأه اثنان من أولياء الأمور} few{قرأه {count} من أولياء الأمور} many{قرأه {count} من أولياء الأمور} other{قرأه {count} من أولياء الأمور}}'**
+  String commStaffReadCount(int count);
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'موعد جديد'**
+  String get commStaffNewAppointment;
+
+  /// BK-030 dashboard W12: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مواعيد.'**
+  String get commStaffAppointmentsEmpty;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get commStaffDate;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة'**
+  String get commStaffTime;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة'**
+  String get commStaffDuration;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'المكان'**
+  String get commStaffPlace;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'الغرض'**
+  String get commStaffPurpose;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال إلى العائلة'**
+  String get commStaffPropose;
+
+  /// BK-030 dashboard W12: the chosen time is over
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر وقتًا لم يمر بعد.'**
+  String get commStaffPastTime;
+
+  /// BK-030 dashboard W12: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'بانتظار رد العائلة'**
+  String get commStaffWaiting;
+
+  /// BK-030 dashboard W12: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'أكدته العائلة'**
+  String get commStaffConfirmed;
+
+  /// BK-030 dashboard W12: appointment status
+  ///
+  /// In ar, this message translates to:
+  /// **'العائلة تطلب موعدًا آخر'**
+  String get commStaffChange;
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراح موعد آخر'**
+  String get commStaffNewTime;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الموعد'**
+  String get commStaffCancelAppointment;
+
+  /// BK-030 dashboard W12: question
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء هذا الموعد؟'**
+  String get commStaffCancelTitle;
+
+  /// BK-030 dashboard W12: question text
+  ///
+  /// In ar, this message translates to:
+  /// **'سيصل إشعار إلى العائلة.'**
+  String get commStaffCancelBody;
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة ملف'**
+  String get commStaffShareDocument;
+
+  /// BK-030 dashboard W12: hint
+  ///
+  /// In ar, this message translates to:
+  /// **'ملف PDF أو صورة، حتى 10 ميجابايت.'**
+  String get commStaffFileHint;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار ملف'**
+  String get commStaffChooseFile;
+
+  /// BK-030 dashboard W12: error
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا النوع من الملفات غير مدعوم. اختر ملف PDF أو صورة.'**
+  String get commStaffFileType;
+
+  /// BK-030 dashboard W12: error
+  ///
+  /// In ar, this message translates to:
+  /// **'الملف أكبر من 10 ميجابايت.'**
+  String get commStaffFileSize;
+
+  /// BK-030 dashboard W12: not in a browser
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار الملفات يعمل في متصفح الإنترنت.'**
+  String get commStaffFileBrowser;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة'**
+  String get commStaffShare;
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'نموذج جديد'**
+  String get commStaffNewForm;
+
+  /// BK-030 dashboard W12: dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل النموذج'**
+  String get commStaffEditForm;
+
+  /// BK-030 dashboard W12: empty list
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نماذج بعد.'**
+  String get commStaffFormsEmpty;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدمة بالعربية (اختياري)'**
+  String get commStaffIntroAr;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'مقدمة بالإنجليزية (اختياري)'**
+  String get commStaffIntroEn;
+
+  /// BK-030 dashboard W12: heading of a question
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال {number}'**
+  String commStaffQuestion(int number);
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال بالعربية'**
+  String get commStaffQuestionAr;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'السؤال بالإنجليزية'**
+  String get commStaffQuestionEn;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الإجابة'**
+  String get commStaffQuestionKind;
+
+  /// BK-030 dashboard W12: kind of answer
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم أو لا'**
+  String get commStaffKindYesNo;
+
+  /// BK-030 dashboard W12: kind of answer
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار واحد من قائمة'**
+  String get commStaffKindChoice;
+
+  /// BK-030 dashboard W12: kind of answer
+  ///
+  /// In ar, this message translates to:
+  /// **'نص قصير'**
+  String get commStaffKindText;
+
+  /// BK-030 dashboard W12: switch
+  ///
+  /// In ar, this message translates to:
+  /// **'الإجابة مطلوبة'**
+  String get commStaffRequired;
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'الاختيار {number} بالعربية'**
+  String commStaffChoiceAr(int number);
+
+  /// BK-030 dashboard W12: field
+  ///
+  /// In ar, this message translates to:
+  /// **'الاختيار {number} بالإنجليزية'**
+  String commStaffChoiceEn(int number);
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة اختيار'**
+  String get commStaffAddChoice;
+
+  /// BK-030 dashboard W12: button
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة سؤال'**
+  String get commStaffAddQuestion;
+
+  /// BK-030 dashboard W12: button: remove a question or a choice
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف'**
+  String get commStaffRemove;
+
+  /// BK-030 dashboard W12: the form is not complete
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب عنوانًا ونص كل سؤال، واختيارين على الأقل لكل قائمة.'**
+  String get commStaffFormIncomplete;
+
+  /// BK-030 dashboard W12: hint in the form editor
+  ///
+  /// In ar, this message translates to:
+  /// **'اطلب ما تحتاج إليه فقط. لا تطلب بيانات صحية أو أرقام هوية.'**
+  String get commStaffFormPrivacy;
+
+  /// BK-030 dashboard W12: number of answers
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا إجابات بعد} =1{إجابة واحدة} =2{إجابتان} few{{count} إجابات} many{{count} إجابة} other{{count} إجابة}}'**
+  String commStaffAnswers(int count);
+
+  /// BK-030 dashboard W12: button and dialog title
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة الإجابات'**
+  String get commStaffShowAnswers;
+
+  /// BK-030 retention W08 data tab: kind of data
+  ///
+  /// In ar, this message translates to:
+  /// **'التواصل مع العائلات (رسائل ومواعيد ومستندات ونماذج)'**
+  String get commRetention;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ إعلان'**
+  String get commAuditAnnouncementSaved;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر إعلان'**
+  String get commAuditAnnouncementPublished;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب إعلان'**
+  String get commAuditAnnouncementWithdrawn;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال رسالة إلى العائلة أو منها'**
+  String get commAuditMessageSent;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'اقتراح موعد'**
+  String get commAuditAppointmentProposed;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد موعد'**
+  String get commAuditAppointmentConfirmed;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'طلب موعد آخر'**
+  String get commAuditAppointmentChange;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء موعد'**
+  String get commAuditAppointmentCancelled;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة ملف'**
+  String get commAuditDocumentShared;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب ملف'**
+  String get commAuditDocumentWithdrawn;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ نموذج'**
+  String get commAuditFormSaved;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'نشر نموذج'**
+  String get commAuditFormPublished;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'سحب نموذج'**
+  String get commAuditFormWithdrawn;
+
+  /// BK-030 audit log action
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال إجابات نموذج'**
+  String get commAuditFormAnswered;
 
   /// BK-046 invitation page: button that opens the invitation in the mobile app.
   ///
@@ -6676,6 +9862,330 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'لم يُفتح التطبيق. ثبّت تطبيق بناء على هذا الجهاز ثم حاول مرة أخرى.'**
   String get dashInviteOpenAppFailed;
+
+  /// BK-127 C06: main button of the end screen inside today's list: opens the next game.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللعبة التالية'**
+  String get playNextGame;
+
+  /// BK-127 C06: screen-reader label of the dots: games of today finished.
+  ///
+  /// In ar, this message translates to:
+  /// **'{done} من {total} من ألعاب اليوم'**
+  String playSessionProgress(int done, int total);
+
+  /// BK-130 ENG.BUBBLES: screen-reader name of the panel with the pictures to look for; the asked word may follow it. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{فرقعي هذه} other{فرقع هذه}}'**
+  String playPopThese(String gender);
+
+  /// BK-130 ENG.COLORING: screen-reader name of a paint pot. colour: colour name of the content (purple, orange, …).
+  ///
+  /// In ar, this message translates to:
+  /// **'{colour, select, purple{بنفسجي} orange{برتقالي} green{أخضر} blue{أزرق} magenta{وردي} yellow{أصفر} other{لون}}'**
+  String playColourName(String colour);
+
+  /// BK-130 ENG.COLORING: screen-reader name of the small coloured model. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{لوّني مثل هذه الصورة} other{لوّن مثل هذه الصورة}}'**
+  String playColourModel(String gender);
+
+  /// BK-130 ENG.COLORING: screen-reader name of a coloured part of the picture, e.g. «السقف: أزرق».
+  ///
+  /// In ar, this message translates to:
+  /// **'{part}: {colour}'**
+  String playPartColoured(String part, String colour);
+
+  /// BK-130 ENG.COLORING: screen-reader name of a part without a colour.
+  ///
+  /// In ar, this message translates to:
+  /// **'{part}: بدون لون'**
+  String playPartBlank(String part);
+
+  /// BK-130 ENG.COLORING: screen-reader name of the tick button that ends free colouring. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{انتهيتُ من التلوين} other{انتهيتُ من التلوين}}'**
+  String playFinished(String gender);
+
+  /// BK-130 ENG.BUILD_STEPS: screen-reader name of the small picture of the finished thing. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{هذا ما ستبنينه} other{هذا ما ستبنيه}}'**
+  String playBuildModel(String gender);
+
+  /// BK-130 ENG.BUILD_STEPS: screen-reader name of the stage; the names of the parts in place follow it.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما بُني حتى الآن'**
+  String get playBuildStage;
+
+  /// BK-127 C06: this game opened a reward (D24: a milestone, no price). gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{ملصق جديد لكِ!} other{ملصق جديد لك!}}'**
+  String playNewSticker(String gender);
+
+  /// BK-133 C06: end screen when the child already has every sticker. gender: female or other.
+  ///
+  /// In ar, this message translates to:
+  /// **'{gender, select, female{كل الملصقات لكِ!} other{كل الملصقات لك!}}'**
+  String playAllStickers(String gender);
+
+  /// BK-128 P01: title of the card with the home activities still open today.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم مع {name}'**
+  String parentTodayTitle(String name);
+
+  /// BK-128 P01: button beside an open game: opens child mode.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ اللعب الآن'**
+  String get parentTodayPlay;
+
+  /// BK-128 P01: every home activity is done, answered for today, or complete for the week.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا شيء متبقٍ لليوم. شكرًا على وقتكم معًا!'**
+  String get parentTodayDone;
+
+  /// BK-128 P01: times an activity is still planned this week.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{باقي مرة واحدة هذا الأسبوع} =2{باقي مرتان هذا الأسبوع} few{باقي {count} مرات هذا الأسبوع} other{باقي {count} مرة هذا الأسبوع}}'**
+  String parentTodayTimesLeft(int count);
+
+  /// BK-128 P01: heading above the seven day marks (days are marked, never counted in a row, D23).
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام التدريب'**
+  String get parentWeekDays;
+
+  /// BK-128 P01: heading above the skill worlds with a home activity done this week.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدرّب طفلك هذا الأسبوع على'**
+  String get parentWeekWorlds;
+
+  /// BK-128 P03: button, one week back.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع السابق'**
+  String get parentWeekPrevious;
+
+  /// BK-128 P03: button, one week forward.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأسبوع التالي'**
+  String get parentWeekNext;
+
+  /// BK-128 P01: tile that opens P07.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفكار للعب معًا'**
+  String get parentIdeasTile;
+
+  /// BK-128 P01: hint of the ideas tile.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألعاب قصيرة بدون شاشة'**
+  String get parentIdeasTileHint;
+
+  /// BK-128 P07: title.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفكار للعب معًا'**
+  String get parentIdeasTitle;
+
+  /// BK-128 P07: subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون شاشة، بأشياء من البيت'**
+  String get parentIdeasSubtitle;
+
+  /// BK-128 P01: label of the idea card.
+  ///
+  /// In ar, this message translates to:
+  /// **'فكرة اليوم'**
+  String get parentIdeaToday;
+
+  /// BK-128 P01: link to P07.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الأفكار'**
+  String get parentIdeaMore;
+
+  /// BK-128 P07: note under the list.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه أفكار عامة، وليست جزءًا من خطة طفلك.'**
+  String get parentIdeasNote;
+
+  /// BK-135 P07 and P08: read out before the row of worlds.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر عالمًا'**
+  String get parentIdeasFilterLabel;
+
+  /// BK-135 P07 and P08: every world.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get parentIdeasAll;
+
+  /// BK-135 P07: only the ideas kept as favourites.
+  ///
+  /// In ar, this message translates to:
+  /// **'المفضلة'**
+  String get parentIdeasFavourites;
+
+  /// BK-135 P07: empty list of favourites.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أفكار مفضلة بعد. المس القلب بجانب أي فكرة لتجدها هنا.'**
+  String get parentIdeasNoFavourites;
+
+  /// BK-135 P07: heart button, not chosen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة إلى المفضلة: {title}'**
+  String parentIdeaKeep(String title);
+
+  /// BK-135 P07: heart button, chosen.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة من المفضلة: {title}'**
+  String parentIdeaUnkeep(String title);
+
+  /// BK-135 P07: shows the next ideas of the list.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفكار أخرى'**
+  String get parentIdeasShowMore;
+
+  /// BK-136: way from P02 and P07 to P08.
+  ///
+  /// In ar, this message translates to:
+  /// **'فائدة كل لعبة'**
+  String get parentGamesTile;
+
+  /// BK-136: hint of the way to P08.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا تدرّب الألعاب وكيف تساعد طفلك'**
+  String get parentGamesTileHint;
+
+  /// BK-136 P08: page title.
+  ///
+  /// In ar, this message translates to:
+  /// **'فائدة كل لعبة'**
+  String get parentGamesTitle;
+
+  /// BK-136 P08: subtitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا تدرّب، وكيف تساعد طفلك'**
+  String get parentGamesSubtitle;
+
+  /// BK-136 P08: note under the list.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه نصائح عامة للعب معًا. خطة طفلك يضعها الأخصائي.'**
+  String get parentGamesNote;
+
+  /// BK-136 (D82): above the ready answers after a home activity.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف كان النشاط؟'**
+  String get parentFeedbackTitle;
+
+  /// BK-136: who sees the answers.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك اختيار إجابة أو أكثر. تصل إلى أخصائي طفلك، ويمكنك تغييرها اليوم.'**
+  String get parentFeedbackHint;
+
+  /// BK-136: ready answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'أعجب طفلي'**
+  String get parentFeedbackLiked;
+
+  /// BK-136: ready answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان طفلي متعبًا'**
+  String get parentFeedbackTired;
+
+  /// BK-136: ready answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان سهلًا جدًا'**
+  String get parentFeedbackTooEasy;
+
+  /// BK-136: ready answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'كان صعبًا جدًا'**
+  String get parentFeedbackTooDifficult;
+
+  /// BK-136: ready answer.
+  ///
+  /// In ar, this message translates to:
+  /// **'احتاج طفلي إلى مساعدة'**
+  String get parentFeedbackNeededHelp;
+
+  /// BK-136: saving an answer failed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُحفظ الإجابة. تحقق من الاتصال وحاول مرة أخرى.'**
+  String get parentFeedbackFailed;
+
+  /// BK-136 A06: heading of the reminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'التذكير'**
+  String get parentReminderSection;
+
+  /// BK-136 A06: switch, off at first.
+  ///
+  /// In ar, this message translates to:
+  /// **'تذكير بوقت للعب معًا'**
+  String get parentReminderSwitch;
+
+  /// BK-136 A06: hint of the reminder switch.
+  ///
+  /// In ar, this message translates to:
+  /// **'رسالة واحدة على هذا الجهاز في الوقت الذي تختاره. يمكنك إيقافها في أي وقت.'**
+  String get parentReminderHint;
+
+  /// BK-136 A06: button that changes the time.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت: {time}'**
+  String parentReminderTime(String time);
+
+  /// BK-136 A06: permission refused.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجهاز لا يسمح بالتذكير. يمكنك السماح به من إعدادات الجهاز.'**
+  String get parentReminderNotAllowed;
+
+  /// BK-136: title of the reminder on the device. Never a name.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت للعب معًا'**
+  String get parentReminderMessageTitle;
+
+  /// BK-136: text of the reminder. No name, no pressure.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا كان الوقت مناسبًا، ستجد في التطبيق ألعابًا وأفكارًا قصيرة.'**
+  String get parentReminderMessageBody;
 }
 
 class _AppLocalizationsDelegate

@@ -10,81 +10,128 @@ This list is made by a script from the content files of the app. It shows what i
 
 | What | Number |
 | --- | --- |
-| Activities | 36 |
-| … with status draft | 36 |
+| Activities | 83 |
+| … with status draft | 83 |
 | … of the gap engines, not shown to children | 3 |
-| … without a developmental level | 36 |
-| … without a value for the pass criterion | 36 |
-| … with an instruction voice missing | 32 |
-| Texts of the activities | 133 (322 wordings: Arabic to a boy, Arabic to a girl, English) |
-| Instruction voices needed | 108 |
-| … missing | 96 |
-| … filled with a computer test voice, for drafts only (D18) | 12 |
-| Picture sets | 10 (151 items, 61 different picture files) |
-| … items without a spoken name | 151 |
-| Off-screen tasks | 8 |
+| … without a developmental level | 83 |
+| … without a value for the pass criterion | 83 |
+| … with an instruction voice missing | 14 |
+| Texts of the activities | 272 (654 wordings: Arabic to a boy, Arabic to a girl, English) |
+| Instruction voices needed | 249 |
+| … missing | 42 |
+| … filled with a computer test voice, for drafts only (D18) | 207 |
+| Picture sets | 14 (217 items, 61 different picture files) |
+| … items without a spoken name | 181 |
+| Off-screen tasks | 37 |
 | Parent guidance pages | 9 |
 
 The instruction, the item names and the questions (commands, questions, answers) have a place for a voice in the files. All other texts (story pages, cards, baskets) have none.
 
 | Skill area | Activities |
 | --- | --- |
-| Cognitive skills / <span dir="rtl">المهارات المعرفية</span> (`COG`) | 14 |
-| Attention and concentration / <span dir="rtl">الانتباه والتركيز</span> (`ATT`) | 3 |
-| Visual perception / <span dir="rtl">الإدراك البصري</span> (`VIS`) | 9 |
-| Auditory perception / <span dir="rtl">الإدراك السمعي</span> (`AUD`) | 1 |
-| Speech and language / <span dir="rtl">الكلام واللغة</span> (`LNG`) | 2 |
-| Motor skills / <span dir="rtl">المهارات الحركية</span> (`MOT`) | 1 |
-| Social and emotional skills / <span dir="rtl">المهارات الاجتماعية والانفعالية</span> (`SOC`) | 3 |
-| Academic readiness / <span dir="rtl">الاستعداد الأكاديمي</span> (`ACA`) | 2 |
-| Daily living skills / <span dir="rtl">مهارات الحياة اليومية</span> (`DLS`) | 1 |
+| Cognitive skills / <span dir="rtl">المهارات المعرفية</span> (`COG`) | 22 |
+| Attention and concentration / <span dir="rtl">الانتباه والتركيز</span> (`ATT`) | 8 |
+| Visual perception / <span dir="rtl">الإدراك البصري</span> (`VIS`) | 17 |
+| Auditory perception / <span dir="rtl">الإدراك السمعي</span> (`AUD`) | 6 |
+| Speech and language / <span dir="rtl">الكلام واللغة</span> (`LNG`) | 7 |
+| Motor skills / <span dir="rtl">المهارات الحركية</span> (`MOT`) | 6 |
+| Social and emotional skills / <span dir="rtl">المهارات الاجتماعية والانفعالية</span> (`SOC`) | 5 |
+| Academic readiness / <span dir="rtl">الاستعداد الأكاديمي</span> (`ACA`) | 6 |
+| Daily living skills / <span dir="rtl">مهارات الحياة اليومية</span> (`DLS`) | 6 |
 
-Games that are built but have no activity: Match sounds with pictures (`ENG.SOUND_PICTURE`).
+Games that are built but have no activity: none.
 
 ### All activities
 
 | Activity | English name | Arabic name | Primary skill | Level | Difficulty | Criterion | Voice |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [`ACT-AUDIO_INSTRUCTIONS-0001`](#act-audio_instructions-0001) | Listen and touch | <span dir="rtl">اسمع والمس</span> | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) | not set | D1 | not set | missing |
-| [`ACT-CAUSE_EFFECT-0001`](#act-cause_effect-0001) | What happens next? | <span dir="rtl">ماذا يحدث بعد ذلك؟</span> | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) | not set | D1 | not set | missing |
-| [`ACT-COLOR_FIND-0001`](#act-color_find-0001) | Find the colour | <span dir="rtl">ابحث عن اللون</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | missing |
-| [`ACT-COMPARE_SIZE-0001`](#act-compare_size-0001) | Big and small | <span dir="rtl">كبير وصغير</span> | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) | not set | D1 | not set | missing |
-| [`ACT-COUNTING-0001`](#act-counting-0001) | Let's count | <span dir="rtl">هيا نعدّ</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D1 | not set | missing |
-| [`ACT-DRAG_PUZZLE-0001`](#act-drag_puzzle-0001) | Picture puzzle | <span dir="rtl">أحجية الصورة</span> | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) | not set | D1 | not set | missing |
-| [`ACT-EMOTION_FACE-0001`](#act-emotion_face-0001) | Feelings | <span dir="rtl">المشاعر</span> | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) | not set | D1 | not set | missing |
-| [`ACT-EMOTION_FACE-0002`](#act-emotion_face-0002) | Feelings: four faces | <span dir="rtl">المشاعر: أربعة وجوه</span> | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) | not set | D2 | not set | missing |
-| [`ACT-HIDDEN_OBJECTS-0001`](#act-hidden_objects-0001) | Find the hidden things | <span dir="rtl">الأشياء المختبئة</span> | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) | not set | D1 | not set | missing |
-| [`ACT-MATCH_OBJECT-0001`](#act-match_object-0001) | The same picture | <span dir="rtl">الصورة المطابقة</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D1 | not set | missing |
-| [`ACT-MATCH_RELATED-0001`](#act-match_related-0001) | What goes together? | <span dir="rtl">ما الذي يناسبه؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | missing |
+| [`ACT-AUDIO_INSTRUCTIONS-0001`](#act-audio_instructions-0001) | Listen and touch | <span dir="rtl">اسمع والمس</span> | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) | not set | D1 | not set | computer test voice |
+| [`ACT-AUDIO_INSTRUCTIONS-0002`](#act-audio_instructions-0002) | Where is the animal? | <span dir="rtl">أين الحيوان؟</span> | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) | not set | D1 | not set | computer test voice |
+| [`ACT-AUDIO_INSTRUCTIONS-0003`](#act-audio_instructions-0003) | At home | <span dir="rtl">في البيت</span> | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) | not set | D2 | not set | computer test voice |
+| [`ACT-AUDIO_INSTRUCTIONS-0004`](#act-audio_instructions-0004) | Coloured stars | <span dir="rtl">نجوم ملوّنة</span> | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) | not set | D1 | not set | computer test voice |
+| [`ACT-BUBBLES-0001`](#act-bubbles-0001) | Colour bubbles | <span dir="rtl">فقاعات الألوان</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D1 | not set | missing |
+| [`ACT-BUBBLES-0002`](#act-bubbles-0002) | Animal bubbles | <span dir="rtl">فقاعات الحيوانات</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D2 | not set | missing |
+| [`ACT-BUBBLES-0003`](#act-bubbles-0003) | Fruit bubbles | <span dir="rtl">فقاعات الفواكه</span> | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) | not set | D2 | not set | missing |
+| [`ACT-BUILD_STEPS-0001`](#act-build_steps-0001) | Build it step by step | <span dir="rtl">ابنِ خطوة خطوة</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D1 | not set | missing |
+| [`ACT-BUILD_STEPS-0002`](#act-build_steps-0002) | A sandwich and a flower | <span dir="rtl">ساندويتش وزهرة</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D2 | not set | missing |
+| [`ACT-BUILD_STEPS-0003`](#act-build_steps-0003) | Dress for the weather | <span dir="rtl">ملابس مناسبة للجو</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D2 | not set | missing |
+| [`ACT-BUILD_STEPS-0004`](#act-build_steps-0004) | First and then | <span dir="rtl">أولًا ثم بعد ذلك</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D1 | not set | missing |
+| [`ACT-BUILD_STEPS-0005`](#act-build_steps-0005) | Clothes for bed | <span dir="rtl">ملابس النوم</span> | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) | not set | D2 | not set | missing |
+| [`ACT-CAUSE_EFFECT-0001`](#act-cause_effect-0001) | What happens next? | <span dir="rtl">ماذا يحدث بعد ذلك؟</span> | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) | not set | D1 | not set | computer test voice |
+| [`ACT-COLORING-0001`](#act-coloring-0001) | Colour it the same | <span dir="rtl">لوّن مثل الصورة</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | missing |
+| [`ACT-COLORING-0002`](#act-coloring-0002) | House, car and boat | <span dir="rtl">بيت وسيارة ومركب</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | missing |
+| [`ACT-COLORING-0003`](#act-coloring-0003) | Colour as you like | <span dir="rtl">لوّن كما تحب</span> | Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`) | not set | D1 | not set | missing |
+| [`ACT-COLORING-0004`](#act-coloring-0004) | Butterfly and rocket | <span dir="rtl">فراشة وصاروخ</span> | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) | not set | D2 | not set | missing |
+| [`ACT-COLOR_FIND-0001`](#act-color_find-0001) | Find the colour | <span dir="rtl">ابحث عن اللون</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D1 | not set | computer test voice |
+| [`ACT-COLOR_FIND-0002`](#act-color_find-0002) | More colours | <span dir="rtl">ألوان أكثر</span> | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) | not set | D2 | not set | computer test voice |
+| [`ACT-COMPARE_SIZE-0001`](#act-compare_size-0001) | Big and small | <span dir="rtl">كبير وصغير</span> | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) | not set | D1 | not set | computer test voice |
+| [`ACT-COMPARE_SIZE-0002`](#act-compare_size-0002) | The biggest animal | <span dir="rtl">الحيوان الأكبر</span> | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) | not set | D2 | not set | computer test voice |
+| [`ACT-COUNTING-0001`](#act-counting-0001) | Let's count | <span dir="rtl">هيا نعدّ</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D1 | not set | computer test voice |
+| [`ACT-COUNTING-0002`](#act-counting-0002) | Let's count animals | <span dir="rtl">هيا نعدّ الحيوانات</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D2 | not set | computer test voice |
+| [`ACT-COUNTING-0003`](#act-counting-0003) | How many vehicles? | <span dir="rtl">كم مركبة هنا؟</span> | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) | not set | D3 | not set | computer test voice |
+| [`ACT-DRAG_PUZZLE-0001`](#act-drag_puzzle-0001) | Picture puzzle | <span dir="rtl">أحجية الصورة</span> | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) | not set | D1 | not set | computer test voice |
+| [`ACT-DRAG_PUZZLE-0002`](#act-drag_puzzle-0002) | Vehicle puzzle | <span dir="rtl">أحجية المركبات</span> | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) | not set | D2 | not set | computer test voice |
+| [`ACT-EMOTION_FACE-0001`](#act-emotion_face-0001) | Feelings | <span dir="rtl">المشاعر</span> | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) | not set | D1 | not set | computer test voice |
+| [`ACT-EMOTION_FACE-0002`](#act-emotion_face-0002) | Feelings: four faces | <span dir="rtl">المشاعر: أربعة وجوه</span> | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) | not set | D2 | not set | computer test voice |
+| [`ACT-EMOTION_FACE-0003`](#act-emotion_face-0003) | Which face? | <span dir="rtl">أيّ وجه؟</span> | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) | not set | D1 | not set | computer test voice |
+| [`ACT-EMOTION_FACE-0004`](#act-emotion_face-0004) | Feelings that look alike | <span dir="rtl">مشاعر متقاربة</span> | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) | not set | D3 | not set | computer test voice |
+| [`ACT-HIDDEN_OBJECTS-0001`](#act-hidden_objects-0001) | Find the hidden things | <span dir="rtl">الأشياء المختبئة</span> | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) | not set | D1 | not set | computer test voice |
+| [`ACT-HIDDEN_OBJECTS-0002`](#act-hidden_objects-0002) | A bigger search | <span dir="rtl">بحث أكبر</span> | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) | not set | D2 | not set | computer test voice |
+| [`ACT-MATCH_OBJECT-0001`](#act-match_object-0001) | The same picture | <span dir="rtl">الصورة المطابقة</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D1 | not set | computer test voice |
+| [`ACT-MATCH_OBJECT-0002`](#act-match_object-0002) | Same pictures | <span dir="rtl">صور متطابقة</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D2 | not set | computer test voice |
+| [`ACT-MATCH_RELATED-0001`](#act-match_related-0001) | What goes together? | <span dir="rtl">ما الذي يناسبه؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | computer test voice |
 | [`ACT-MATCH_SHAPE-0001`](#act-match_shape-0001) | The same shape | <span dir="rtl">الشكل المطابق</span> | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) | not set | D1 | not set | computer test voice |
-| [`ACT-MAZE-0001`](#act-maze-0001) | Help the rabbit | <span dir="rtl">ساعد الأرنب</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D1 | not set | missing |
-| [`ACT-MEMORY_ANIMAL-0001`](#act-memory_animal-0001) | Memory game | <span dir="rtl">لعبة الذاكرة</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | missing |
-| [`ACT-MEMORY_FRUIT-0001`](#act-memory_fruit-0001) | Fruit memory | <span dir="rtl">ذاكرة الفواكه</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | missing |
-| [`ACT-MEMORY_SHAPE-0001`](#act-memory_shape-0001) | Memory game | <span dir="rtl">لعبة الذاكرة</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | missing |
-| [`ACT-MISSING_PART-0001`](#act-missing_part-0001) | The missing piece | <span dir="rtl">القطعة الناقصة</span> | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) | not set | D1 | not set | missing |
-| [`ACT-OBJECT_FUNCTION-0001`](#act-object_function-0001) | What is it for? | <span dir="rtl">فيمَ نستخدمه؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | missing |
+| [`ACT-MAZE-0001`](#act-maze-0001) | Help the rabbit | <span dir="rtl">ساعد الأرنب</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D1 | not set | computer test voice |
+| [`ACT-MAZE-0002`](#act-maze-0002) | A bigger maze | <span dir="rtl">متاهة أكبر</span> | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) | not set | D2 | not set | computer test voice |
+| [`ACT-MEMORY_ANIMAL-0001`](#act-memory_animal-0001) | Memory game | <span dir="rtl">لعبة الذاكرة</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | computer test voice |
+| [`ACT-MEMORY_ANIMAL-0002`](#act-memory_animal-0002) | Memory: six pairs | <span dir="rtl">الذاكرة: ستة أزواج</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D2 | not set | computer test voice |
+| [`ACT-MEMORY_FRUIT-0001`](#act-memory_fruit-0001) | Fruit memory | <span dir="rtl">ذاكرة الفواكه</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | computer test voice |
+| [`ACT-MEMORY_SHAPE-0001`](#act-memory_shape-0001) | Memory game | <span dir="rtl">لعبة الذاكرة</span> | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) | not set | D1 | not set | computer test voice |
+| [`ACT-MISSING_PART-0001`](#act-missing_part-0001) | The missing piece | <span dir="rtl">القطعة الناقصة</span> | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) | not set | D1 | not set | computer test voice |
+| [`ACT-MISSING_PART-0002`](#act-missing_part-0002) | Finish the picture | <span dir="rtl">أكمل الصورة</span> | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) | not set | D2 | not set | computer test voice |
+| [`ACT-OBJECT_FUNCTION-0001`](#act-object_function-0001) | What is it for? | <span dir="rtl">فيمَ نستخدمه؟</span> | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) | not set | D1 | not set | computer test voice |
+| [`ACT-OBJECT_FUNCTION-0002`](#act-object_function-0002) | Doing words | <span dir="rtl">كلمات الأفعال</span> | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) | not set | D2 | not set | computer test voice |
 | [`ACT-ODD_COLOR-0001`](#act-odd_color-0001) | The different colour | <span dir="rtl">اللون المختلف</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D1 | not set | computer test voice |
-| [`ACT-ODD_OBJECT-0001`](#act-odd_object-0001) | The odd picture | <span dir="rtl">الصورة المختلفة</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | missing |
-| [`ACT-ODD_OBJECT-0002`](#act-odd_object-0002) | The odd food | <span dir="rtl">الطعام المختلف</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | missing |
+| [`ACT-ODD_OBJECT-0001`](#act-odd_object-0001) | The odd picture | <span dir="rtl">الصورة المختلفة</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
+| [`ACT-ODD_OBJECT-0002`](#act-odd_object-0002) | The odd food | <span dir="rtl">الطعام المختلف</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
 | [`ACT-ODD_SHAPE-0001`](#act-odd_shape-0001) | The different shape | <span dir="rtl">الشكل المختلف</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D1 | not set | computer test voice |
-| [`ACT-REPEAT_SEQUENCE-0001`](#act-repeat_sequence-0001) | Watch and repeat | <span dir="rtl">انظر وكرر</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D1 | not set | missing |
-| [`ACT-ROUTINE_ORDER-0001`](#act-routine_order-0001) | My morning | <span dir="rtl">صباحي</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D1 | not set | missing |
-| [`ACT-RULE_SWITCH-0001`](#act-rule_switch-0001) | Colour, then shape | <span dir="rtl">اللون ثم الشكل</span> | Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`) | not set | D1 | not set | missing |
-| [`ACT-SENTENCE_BUILDER-0001`](#act-sentence_builder-0001) | Build the sentence | <span dir="rtl">تكوين الجملة</span> | Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`) | not set | D1 | not set | missing |
-| [`ACT-SEQUENCE_COMPLETE-0001`](#act-sequence_complete-0001) | What comes next? | <span dir="rtl">ماذا يأتي بعد ذلك؟</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D1 | not set | missing |
-| [`ACT-SOCIAL_CHOICE-0001`](#act-social_choice-0001) | What do I do? | <span dir="rtl">ماذا أفعل؟</span> | Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`) | not set | D1 | not set | missing |
-| [`ACT-SORT_CLOTHES_HOME-0001`](#act-sort_clothes_home-0001) | Clothes or home things? | <span dir="rtl">ملابس أم أشياء البيت؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | missing |
+| [`ACT-REPEAT_SEQUENCE-0001`](#act-repeat_sequence-0001) | Watch and repeat | <span dir="rtl">انظر وكرر</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D1 | not set | computer test voice |
+| [`ACT-REPEAT_SEQUENCE-0002`](#act-repeat_sequence-0002) | Repeat more | <span dir="rtl">كرر أكثر</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D2 | not set | computer test voice |
+| [`ACT-ROUTINE_ORDER-0001`](#act-routine_order-0001) | My morning | <span dir="rtl">صباحي</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D1 | not set | computer test voice |
+| [`ACT-ROUTINE_ORDER-0002`](#act-routine_order-0002) | My evening | <span dir="rtl">مسائي</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D1 | not set | missing |
+| [`ACT-ROUTINE_ORDER-0003`](#act-routine_order-0003) | I wash my hands | <span dir="rtl">أغسل يديّ</span> | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) | not set | D2 | not set | missing |
+| [`ACT-RULE_SWITCH-0001`](#act-rule_switch-0001) | Colour, then shape | <span dir="rtl">اللون ثم الشكل</span> | Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`) | not set | D1 | not set | computer test voice |
+| [`ACT-SENTENCE_BUILDER-0001`](#act-sentence_builder-0001) | Build the sentence | <span dir="rtl">تكوين الجملة</span> | Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`) | not set | D1 | not set | computer test voice |
+| [`ACT-SENTENCE_BUILDER-0002`](#act-sentence_builder-0002) | A longer sentence | <span dir="rtl">جملة أطول</span> | Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`) | not set | D2 | not set | computer test voice |
+| [`ACT-SEQUENCE_COMPLETE-0001`](#act-sequence_complete-0001) | What comes next? | <span dir="rtl">ماذا يأتي بعد ذلك؟</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D1 | not set | computer test voice |
+| [`ACT-SEQUENCE_COMPLETE-0002`](#act-sequence_complete-0002) | A new pattern | <span dir="rtl">نمط جديد</span> | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) | not set | D2 | not set | computer test voice |
+| [`ACT-SOCIAL_CHOICE-0001`](#act-social_choice-0001) | What do I do? | <span dir="rtl">ماذا أفعل؟</span> | Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`) | not set | D1 | not set | computer test voice |
+| [`ACT-SORT_CLOTHES_HOME-0001`](#act-sort_clothes_home-0001) | Clothes or home things? | <span dir="rtl">ملابس أم أشياء البيت؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
 | [`ACT-SORT_COLOR-0001`](#act-sort_color-0001) | Sort the colours | <span dir="rtl">صنّف الألوان</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
-| [`ACT-SORT_FRUIT_ANIMAL-0001`](#act-sort_fruit_animal-0001) | Fruit or animal? | <span dir="rtl">فواكه أم حيوانات؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | missing |
-| [`ACT-SPOT_DIFFERENCE-0001`](#act-spot_difference-0001) | Spot the difference | <span dir="rtl">الاختلافات</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D1 | not set | missing |
-| [`ACT-STORY-0001`](#act-story-0001) | The picnic | <span dir="rtl">النزهة</span> | Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`) | not set | D1 | not set | missing |
-| [`ACT-TAP_ONLY-0001`](#act-tap_only-0001) | Only animals | <span dir="rtl">الحيوانات فقط</span> | Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`) | not set | D1 | not set | missing |
-| [`ACT-TRACE-0001`](#act-trace-0001) | Draw along the line | <span dir="rtl">اتبع الخط</span> | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) | not set | D1 | not set | missing |
-| [`ACT-WHAT_IS_MISSING-0001`](#act-what_is_missing-0001) | What is missing? | <span dir="rtl">ما الذي اختفى؟</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D1 | not set | missing |
+| [`ACT-SORT_COLOR-0002`](#act-sort_color-0002) | Colour baskets | <span dir="rtl">سلال الألوان</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
+| [`ACT-SORT_FRUIT_ANIMAL-0001`](#act-sort_fruit_animal-0001) | Fruit or animal? | <span dir="rtl">فواكه أم حيوانات؟</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D1 | not set | computer test voice |
+| [`ACT-SORT_FRUIT_ANIMAL-0002`](#act-sort_fruit_animal-0002) | Three baskets | <span dir="rtl">ثلاث سلال</span> | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) | not set | D2 | not set | computer test voice |
+| [`ACT-SOUND_WORD-0001`](#act-sound_word-0001) | Hear the word | <span dir="rtl">اسمع الكلمة</span> | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`) | not set | D1 | not set | computer test voice |
+| [`ACT-SOUND_WORD-0002`](#act-sound_word-0002) | Words that belong together | <span dir="rtl">كلمات متقاربة</span> | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) | not set | D2 | not set | computer test voice |
+| [`ACT-SOUND_WORD-0003`](#act-sound_word-0003) | Animal names | <span dir="rtl">أسماء الحيوانات</span> | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) | not set | D1 | not set | computer test voice |
+| [`ACT-SOUND_WORD-0004`](#act-sound_word-0004) | Hear the vehicle | <span dir="rtl">اسمع المركبة</span> | Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`) | not set | D1 | not set | computer test voice |
+| [`ACT-SOUND_WORD-0005`](#act-sound_word-0005) | Food I hear | <span dir="rtl">طعام أسمعه</span> | Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`) | not set | D3 | not set | computer test voice |
+| [`ACT-SPOT_DIFFERENCE-0001`](#act-spot_difference-0001) | Spot the difference | <span dir="rtl">الاختلافات</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D1 | not set | computer test voice |
+| [`ACT-SPOT_DIFFERENCE-0002`](#act-spot_difference-0002) | More differences | <span dir="rtl">اختلافات أكثر</span> | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) | not set | D2 | not set | computer test voice |
+| [`ACT-SPOT_DIFFERENCE-0003`](#act-spot_difference-0003) | What has changed? | <span dir="rtl">ماذا تغيّر؟</span> | Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) | not set | D2 | not set | computer test voice |
+| [`ACT-STORY-0001`](#act-story-0001) | The picnic | <span dir="rtl">النزهة</span> | Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`) | not set | D1 | not set | computer test voice |
+| [`ACT-TAP_ONLY-0001`](#act-tap_only-0001) | Only animals | <span dir="rtl">الحيوانات فقط</span> | Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`) | not set | D1 | not set | computer test voice |
+| [`ACT-TRACE-0001`](#act-trace-0001) | Draw along the line | <span dir="rtl">اتبع الخط</span> | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) | not set | D1 | not set | computer test voice |
+| [`ACT-TRACE-0002`](#act-trace-0002) | Draw the shapes | <span dir="rtl">ارسم الأشكال</span> | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) | not set | D2 | not set | computer test voice |
+| [`ACT-TRACE-0003`](#act-trace-0003) | Getting ready to write | <span dir="rtl">أستعد للكتابة</span> | Writing readiness / <span dir="rtl">الاستعداد للكتابة</span> (`ACA.WRR`) | not set | D2 | not set | computer test voice |
+| [`ACT-TRACE-0004`](#act-trace-0004) | My first line | <span dir="rtl">خطي الأول</span> | Finger control / <span dir="rtl">التحكم في الأصابع</span> (`MOT.FNG`) | not set | D1 | not set | computer test voice |
+| [`ACT-TRACE-0005`](#act-trace-0005) | Careful lines | <span dir="rtl">خطوط دقيقة</span> | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) | not set | D3 | not set | computer test voice |
+| [`ACT-WHAT_IS_MISSING-0001`](#act-what_is_missing-0001) | What is missing? | <span dir="rtl">ما الذي اختفى؟</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D1 | not set | computer test voice |
+| [`ACT-WHAT_IS_MISSING-0002`](#act-what_is_missing-0002) | Which one left? | <span dir="rtl">أي مركبة اختفت؟</span> | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) | not set | D2 | not set | computer test voice |
 
 ## Part 1: activities, by picture set
 
-### Picture set `CS-ANIMALS-01` (version 1, 10 items, 1 activity)
+### Picture set `CS-ANIMALS-01` (version 1, 10 items, 2 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -107,7 +154,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MEMORY_ANIMAL-0001`, version 1 |
+| ID and version | `ACT-MEMORY_ANIMAL-0001`, version 2 |
 | Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
 | Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
 | Other skills | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -126,16 +173,285 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Kind of pair | identical |
 | Setting: Time before cards turn back (milliseconds) | 1200 |
 | Pictures | the game picks from 4 of the 10 pictures of the set: lion, elephant, turtle, butterfly |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity (BK-058, reference BK-032\_04: lion, elephant, turtle, butterfly from AR-029), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes; own name (same name as `ACT-MEMORY_SHAPE-0001`) |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes; own name (same name as `ACT-MEMORY_SHAPE-0001`) |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">لعبة الذاكرة</span> | same | Memory game |
 | Instruction | <span dir="rtl">ابحث عن الأزواج المتطابقة</span> | <span dir="rtl">ابحثي عن الأزواج المتطابقة</span> | Find the matching pairs |
 | Card back | <span dir="rtl">بطاقة مقلوبة</span> | same | Face-down card |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-memory_animal-0002"></a>
+
+#### Memory: six pairs – <span dir="rtl">الذاكرة: ستة أزواج</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-MEMORY_ANIMAL-0002`, version 1 |
+| Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
+| Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
+| Other skills | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 0 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | never |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: never, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Pairs | 6 |
+| Setting: Kind of pair | identical |
+| Setting: Time before cards turn back (milliseconds) | 1200 |
+| Pictures | the game picks from 6 of the 10 pictures of the set: cat, dog, fish, bird, rabbit, cow |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-MEMORY\_ANIMAL-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">الذاكرة: ستة أزواج</span> | same | Memory: six pairs |
+| Instruction | <span dir="rtl">ابحث عن الأزواج المتطابقة</span> | <span dir="rtl">ابحثي عن الأزواج المتطابقة</span> | Find the matching pairs |
+| Card back | <span dir="rtl">بطاقة مقلوبة</span> | same | Face-down card |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+### Picture set `CS-BUILDS-01` (version 2, 14 items, 5 activities)
+
+Item names are read by the screen reader; some games also show them as text.
+
+| Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| drawn by the app from parts: المكعب الطويل / long block: purple; المكعب المتوسط / middle block: blue; المثلث / triangle: orange | <span dir="rtl">برج</span> | tower | level: easy | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: البسكويت / cone: orange; الكرة الكبيرة / big scoop: magenta; الكرة الصغيرة / small scoop: yellow | <span dir="rtl">آيس كريم</span> | ice cream | level: easy | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الخبز السفلي / bottom bread: orange; الخس / lettuce: green; الطماطم / tomato: magenta; الجبن / cheese: yellow; الخبز العلوي / top bread: orange | <span dir="rtl">ساندويتش</span> | sandwich | level: medium, use: order | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الأصيص / pot: orange; التراب / soil: orange; الساق والأوراق / stem and leaves: green; الزهرة / flower: magenta | <span dir="rtl">زهرة في أصيص</span> | flower in a pot | level: medium, use: order | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الشورت / shorts: blue; التيشيرت / T-shirt: green; الصندل / sandals: purple; قبعة الشمس / sun hat: yellow | <span dir="rtl">ملابس لليوم المشمس</span> | clothes for a sunny day | level: medium, use: clothes, weather: sunny | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: البنطلون / trousers: purple; المعطف / coat: yellow; الحذاء الطويل / boots: blue; القبعة الصوف / woolly hat: magenta | <span dir="rtl">ملابس لليوم الممطر</span> | clothes for a rainy day | level: medium, use: clothes, weather: rainy | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | use: extra | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/spoon.webp" width="64" alt=""> | <span dir="rtl">ملعقة</span> | spoon | use: extra | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/jacket.webp" width="64" alt=""> | <span dir="rtl">جاكيت</span> | jacket | use: extra | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/hat.webp" width="64" alt=""> | <span dir="rtl">قبعة</span> | hat | use: extra | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الجورب / socks: magenta; الحذاء / shoes: purple | <span dir="rtl">الجورب ثم الحذاء</span> | socks, then shoes | use: dress\_order, level: easy | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: التيشيرت / T-shirt: green; الجاكيت / jacket: orange | <span dir="rtl">التيشيرت ثم الجاكيت</span> | T-shirt, then jacket | use: dress\_order, level: easy | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: بنطلون البيجاما / pyjama trousers: blue; قميص البيجاما / pyjama top: blue; الشبشب / slippers: magenta | <span dir="rtl">ملابس النوم</span> | clothes for bed | use: bedtime, level: medium | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/shoes.webp" width="64" alt=""> | <span dir="rtl">حذاء</span> | shoes | use: extra | none | ☐ | ☐ | ☐ |   |
+
+<a id="act-build_steps-0001"></a>
+
+#### Build it step by step – <span dir="rtl">ابنِ خطوة خطوة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUILD_STEPS-0001`, version 1 |
+| Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
+| Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Other skills | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Things to build | 1. item: tower (picture)<br>2. item: ice cream (picture) |
+| Setting: Shows the place of the next part | yes |
+| Pictures | only these 2: tower, ice cream |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Three parts; the place of the next one is shown. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">ابنِ خطوة خطوة</span> | same | Build it step by step |
+| Instruction | <span dir="rtl">ابنِ مثل الصورة، ابدأ من تحت</span> | <span dir="rtl">ابني مثل الصورة، ابدئي من تحت</span> | Build it like the picture. Start at the bottom |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-build_steps-0002"></a>
+
+#### A sandwich and a flower – <span dir="rtl">ساندويتش وزهرة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUILD_STEPS-0002`, version 1 |
+| Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
+| Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Other skills | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Things to build | 1. item: flower in a pot (picture), extras: spoon (picture)<br>2. item: sandwich (picture), extras: toothbrush (picture) |
+| Setting: Shows the place of the next part | no |
+| Pictures | only these 4: flower in a pot, spoon, sandwich, toothbrush |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Four or five parts and one thing that does not belong. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">ساندويتش وزهرة</span> | same | A sandwich and a flower |
+| Instruction | <span dir="rtl">ابنِ مثل الصورة، ابدأ من تحت</span> | <span dir="rtl">ابني مثل الصورة، ابدئي من تحت</span> | Build it like the picture. Start at the bottom |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-build_steps-0003"></a>
+
+#### Dress for the weather – <span dir="rtl">ملابس مناسبة للجو</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUILD_STEPS-0003`, version 1 |
+| Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
+| Primary skill | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) |
+| Other skills | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Things to build | 1. item: clothes for a sunny day (picture), extras: jacket (picture), anyOrder: yes<br>2. item: clothes for a rainy day (picture), extras: hat (picture), anyOrder: yes |
+| Setting: Shows the place of the next part | no |
+| Pictures | only these 4: clothes for a sunny day, jacket, clothes for a rainy day, hat |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | The clothes can go on in any order; one does not fit the weather. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">ملابس مناسبة للجو</span> | same | Dress for the weather |
+| Instruction | <span dir="rtl">اختر الملابس المناسبة للجو</span> | <span dir="rtl">اختاري الملابس المناسبة للجو</span> | Choose the clothes for the weather |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-build_steps-0004"></a>
+
+#### First and then – <span dir="rtl">أولًا ثم بعد ذلك</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUILD_STEPS-0004`, version 1 |
+| Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
+| Primary skill | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) |
+| Other skills | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Things to build | 1. item: socks, then shoes (picture)<br>2. item: T-shirt, then jacket (picture) |
+| Setting: Shows the place of the next part | yes |
+| Pictures | only these 2: socks, then shoes, T-shirt, then jacket |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Two things each time: what is under comes first. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">أولًا ثم بعد ذلك</span> | same | First and then |
+| Instruction | <span dir="rtl">البس بالترتيب: ماذا نلبس أولًا؟</span> | <span dir="rtl">البسي بالترتيب: ماذا نلبس أولًا؟</span> | Get dressed in order. What goes on first? |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-build_steps-0005"></a>
+
+#### Clothes for bed – <span dir="rtl">ملابس النوم</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUILD_STEPS-0005`, version 1 |
+| Game (engine) | Build it in steps (`ENG.BUILD_STEPS`) |
+| Primary skill | Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`) |
+| Other skills | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`)<br>Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 1 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Things to build | 1. item: clothes for bed (picture), extras: shoes (picture), hat (picture), anyOrder: yes |
+| Setting: Shows the place of the next part | no |
+| Pictures | only these 3: clothes for bed, shoes, hat |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | The clothes can go on in any order; two are for going out. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">ملابس النوم</span> | same | Clothes for bed |
+| Instruction | <span dir="rtl">اختر ملابس النوم</span> | <span dir="rtl">اختاري ملابس النوم</span> | Choose the clothes for bed |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -165,7 +481,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-CAUSE_EFFECT-0001`, version 3 |
+| ID and version | `ACT-CAUSE_EFFECT-0001`, version 4 |
 | Game (engine) | What happens next? (gap engine #28) (`ENG.CAUSE_EFFECT`) |
 | Shown to children? | no: gap engine draft, kept out of the child app until the clinical owner approves it (D29) |
 | Primary skill | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) |
@@ -184,10 +500,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Answers to choose from | 3 |
 | Setting: Pairs | 1. cause: bed (picture), effect: calm boy (picture), prompt: “The boy goes to his warm bed. How does he feel?”<br>2. cause: strawberry (picture), effect: happy girl (picture), prompt: “The girl gets her favourite fruit. How does she feel?”<br>3. cause: dog (picture), effect: scared boy (picture), prompt: “A big dog barks loudly at the boy. How does he feel?”<br>4. cause: aeroplane (picture), effect: surprised girl (picture), prompt: “A plane suddenly flies low over the girl. How does she feel?” |
 | Pictures | only these 8: bed, calm boy, strawberry, happy girl, dog, scared boy, aeroplane, surprised girl |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). Gap engine draft (BK-086, D29: after the pilot, with clinical-owner approval): stays draft and out of the child app \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 8 of 8, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -230,7 +546,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SOCIAL_CHOICE-0001`, version 4 |
+| ID and version | `ACT-SOCIAL_CHOICE-0001`, version 5 |
 | Game (engine) | Identify appropriate social behavior (`ENG.SOCIAL_CHOICE`) |
 | Primary skill | Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`) |
 | Other skills | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |
@@ -247,10 +563,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Reward | type: stars, animation: gentle, sound: soft |
 | Setting: Situations | 1. picture: sad boy (picture), prompt: “Your friend is sad. What do you do?”, options: (1) text: “I ask him why”, picture: A child puts a hand on a sad friend's shoulder (picture), fitting: yes; (2) text: “I laugh at him”, picture: A child laughs at a sad friend (picture), tag: unkind; (3) text: “I walk away”, picture: A child walks away from a sad friend (picture), tag: ignores<br>2. picture: scared girl (picture), prompt: “Your friend is scared of the dark. What do you do?”, options: (1) text: “I stay with her”, picture: A child stays with a scared friend, the lamp is on (picture), fitting: yes; (2) text: “I tease her”, picture: A child makes fun of a scared friend (picture), tag: unkind; (3) text: “I make it dark”, picture: A child turns off the lamp, the friend is scared (picture), tag: unhelpful<br>3. picture: happy girl (picture), prompt: “Your friend shows you her drawing. What do you do?”, options: (1) text: “I say: "Nice!"”, picture: A child likes a friend's drawing (picture), fitting: yes; (2) text: “I say: "Ugly!"”, picture: A child does not like a friend's drawing (picture), tag: unkind; (3) text: “I look away”, picture: A child does not look at a friend's drawing (picture), tag: ignores |
 | Pictures | only these 12: sad boy, A child puts a hand on a sad friend's shoulder, A child laughs at a sad friend, A child walks away from a sad friend, scared girl, A child stays with a scared friend, the lamp is on, A child makes fun of a scared friend, A child turns off the lamp, the friend is scared, happy girl, A child likes a friend's drawing, A child does not like a friend's drawing, A child does not look at a friend's drawing |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 27 of 27, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -276,7 +592,7 @@ Notes:
 
 ---
 
-### Picture set `CS-C3A_OBJECTS-01` (version 3, 22 items, 6 activities)
+### Picture set `CS-C3A_OBJECTS-01` (version 3, 22 items, 11 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -311,7 +627,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COMPARE_SIZE-0001`, version 2 |
+| ID and version | `ACT-COMPARE_SIZE-0001`, version 3 |
 | Game (engine) | Compare sizes and quantities (`ENG.COMPARE`) |
 | Primary skill | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -326,19 +642,62 @@ Item names are read by the screen reader; some games also show them as text.
 | Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
 | Automatic change of difficulty | fixed |
 | Reward | type: stars, animation: gentle, sound: soft |
-| Setting: Task | select one |
+| Setting: Way of colouring | select one |
 | Setting: Compared by | size |
 | Setting: Question | bigger |
 | Setting: Items to compare | 3 |
 | Pictures | the game picks from 4 of the 22 pictures of the set: apple, banana, orange, strawberry |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">كبير وصغير</span> | same | Big and small |
+| Instruction | <span dir="rtl">المس الصورة الأكبر</span> | <span dir="rtl">المسي الصورة الأكبر</span> | Tap the biggest one |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-compare_size-0002"></a>
+
+#### The biggest animal – <span dir="rtl">الحيوان الأكبر</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COMPARE_SIZE-0002`, version 1 |
+| Game (engine) | Compare sizes and quantities (`ENG.COMPARE`) |
+| Primary skill | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) |
+| Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 3 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Way of colouring | select one |
+| Setting: Compared by | size |
+| Setting: Question | bigger |
+| Setting: Items to compare | 4 |
+| Pictures | the game picks from 4 of the 22 pictures of the set: cat, dog, rabbit, fish |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Four sizes of the same animal. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">الحيوان الأكبر</span> | same | The biggest animal |
 | Instruction | <span dir="rtl">المس الصورة الأكبر</span> | <span dir="rtl">المسي الصورة الأكبر</span> | Tap the biggest one |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -354,7 +713,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COUNTING-0001`, version 2 |
+| ID and version | `ACT-COUNTING-0001`, version 3 |
 | Game (engine) | Interactive counting activities (`ENG.COUNTING`) |
 | Primary skill | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) |
 | Other skills | Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`) |
@@ -375,14 +734,102 @@ Notes:
 | Setting: Largest number | 5 |
 | Setting: Answers to choose from | 3 |
 | Pictures | the game picks from 4 of the 22 pictures of the set: apple, banana, orange, strawberry |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">هيا نعدّ</span> | same | Let's count |
+| Instruction | <span dir="rtl">عُدّ ثم المس الرقم</span> | <span dir="rtl">عُدّي ثم المسي الرقم</span> | Count, then tap the number |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-counting-0002"></a>
+
+#### Let's count animals – <span dir="rtl">هيا نعدّ الحيوانات</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COUNTING-0002`, version 1 |
+| Game (engine) | Interactive counting activities (`ENG.COUNTING`) |
+| Primary skill | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) |
+| Other skills | Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 3 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: How the child answers | tap numeral |
+| Setting: Layout | line |
+| Setting: Smallest number | 3 |
+| Setting: Largest number | 8 |
+| Setting: Answers to choose from | 4 |
+| Pictures | the game picks from 4 of the 22 pictures of the set: cat, dog, rabbit, fish |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-COUNTING-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">هيا نعدّ الحيوانات</span> | same | Let's count animals |
+| Instruction | <span dir="rtl">عُدّ ثم المس الرقم</span> | <span dir="rtl">عُدّي ثم المسي الرقم</span> | Count, then tap the number |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-counting-0003"></a>
+
+#### How many vehicles? – <span dir="rtl">كم مركبة هنا؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COUNTING-0003`, version 1 |
+| Game (engine) | Interactive counting activities (`ENG.COUNTING`) |
+| Primary skill | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) |
+| Other skills | Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D3 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 3 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: How the child answers | tap numeral |
+| Setting: Layout | scattered |
+| Setting: Smallest number | 4 |
+| Setting: Largest number | 10 |
+| Setting: Answers to choose from | 4 |
+| Pictures | the game picks from 3 of the 22 pictures of the set: car, bus, aeroplane |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Up to ten, not in a line. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">كم مركبة هنا؟</span> | same | How many vehicles? |
 | Instruction | <span dir="rtl">عُدّ ثم المس الرقم</span> | <span dir="rtl">عُدّي ثم المسي الرقم</span> | Count, then tap the number |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -398,7 +845,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_RELATED-0001`, version 2 |
+| ID and version | `ACT-MATCH_RELATED-0001`, version 3 |
 | Game (engine) | Match related objects (`ENG.MATCH_RELATED`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | none |
@@ -417,10 +864,10 @@ Notes:
 | Setting: Items per question | 3 |
 | Setting: Pairs | 1. item: cup (picture), related: milk (picture)<br>2. item: socks (picture), related: shoes (picture)<br>3. item: rabbit (picture), related: carrot (picture)<br>4. item: bread (picture), related: cheese (picture) |
 | Pictures | only these 8: cup, milk, socks, shoes, rabbit, carrot, bread, cheese |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -440,7 +887,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MISSING_PART-0001`, version 3 |
+| ID and version | `ACT-MISSING_PART-0001`, version 4 |
 | Game (engine) | Complete the missing picture (`ENG.MISSING_PART`) |
 | Primary skill | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
@@ -458,14 +905,55 @@ Notes:
 | Setting: How the child answers | tap |
 | Setting: Answers to choose from | 3 |
 | Pictures | the game picks from 19 of the 22 pictures of the set: apple, orange, strawberry, milk, bread, cheese, carrot, cup, bed, chair, socks, shoes, car, bus, aeroplane, cat, dog, rabbit, fish |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">القطعة الناقصة</span> | same | The missing piece |
+| Instruction | <span dir="rtl">ابحث عن القطعة التي تكمل الصورة</span> | <span dir="rtl">ابحثي عن القطعة التي تكمل الصورة</span> | Find the piece that completes the picture |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-missing_part-0002"></a>
+
+#### Finish the picture – <span dir="rtl">أكمل الصورة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-MISSING_PART-0002`, version 1 |
+| Game (engine) | Complete the missing picture (`ENG.MISSING_PART`) |
+| Primary skill | Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`) |
+| Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 3 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: How the child answers | tap |
+| Setting: Answers to choose from | 4 |
+| Pictures | the game picks from 19 of the 22 pictures of the set: apple, orange, strawberry, milk, bread, cheese, carrot, cup, bed, chair, socks, shoes, car, bus, aeroplane, cat, dog, rabbit, fish |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-MISSING\_PART-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">أكمل الصورة</span> | same | Finish the picture |
 | Instruction | <span dir="rtl">ابحث عن القطعة التي تكمل الصورة</span> | <span dir="rtl">ابحثي عن القطعة التي تكمل الصورة</span> | Find the piece that completes the picture |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -481,7 +969,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-OBJECT_FUNCTION-0001`, version 3 |
+| ID and version | `ACT-OBJECT_FUNCTION-0001`, version 4 |
 | Game (engine) | Identify objects by their functions (`ENG.OBJECT_FUNCTION`) |
 | Primary skill | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -500,14 +988,61 @@ Notes:
 | Setting: Answers to choose from | 3 |
 | Setting: Uses asked about | drink, eat, sleep, sit, brush teeth |
 | Pictures | the game picks from 5 of the 22 pictures of the set: cup, spoon, bed, chair, toothbrush |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 10 of 10, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">فيمَ نستخدمه؟</span> | same | What is it for? |
+| Instruction | <span dir="rtl">المس الصورة الصحيحة</span> | <span dir="rtl">المسي الصورة الصحيحة</span> | Tap the right thing |
+| Question 1 | <span dir="rtl">من أي شيء نشرب؟</span> | same | Which one do we drink from? |
+| Question 2 | <span dir="rtl">بأي شيء نأكل؟</span> | same | Which one do we eat with? |
+| Question 3 | <span dir="rtl">على أي شيء ننام؟</span> | same | Which one do we sleep on? |
+| Question 4 | <span dir="rtl">على أي شيء نجلس؟</span> | same | Which one do we sit on? |
+| Question 5 | <span dir="rtl">بأي شيء ننظف أسناننا؟</span> | same | Which one do we brush our teeth with? |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-object_function-0002"></a>
+
+#### Doing words – <span dir="rtl">كلمات الأفعال</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-OBJECT_FUNCTION-0002`, version 1 |
+| Game (engine) | Identify objects by their functions (`ENG.OBJECT_FUNCTION`) |
+| Primary skill | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
+| Other skills | Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 3 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Kind of question | function to object |
+| Setting: Answers to choose from | 4 |
+| Setting: Uses asked about | drink, eat, sleep, sit, brush teeth |
+| Pictures | the game picks from 5 of the 22 pictures of the set: cup, spoon, bed, chair, toothbrush |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | The word is an action, the answer the thing used for it. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">كلمات الأفعال</span> | same | Doing words |
 | Instruction | <span dir="rtl">المس الصورة الصحيحة</span> | <span dir="rtl">المسي الصورة الصحيحة</span> | Tap the right thing |
 | Question 1 | <span dir="rtl">من أي شيء نشرب؟</span> | same | Which one do we drink from? |
 | Question 2 | <span dir="rtl">بأي شيء نأكل؟</span> | same | Which one do we eat with? |
@@ -528,7 +1063,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-TAP_ONLY-0001`, version 2 |
+| ID and version | `ACT-TAP_ONLY-0001`, version 3 |
 | Game (engine) | Tap only the … (gap engine #27) (`ENG.TAP_ONLY`) |
 | Shown to children? | no: gap engine draft, kept out of the child app until the clinical owner approves it (D29) |
 | Primary skill | Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`) |
@@ -548,10 +1083,10 @@ Notes:
 | Setting: Tap only | animal |
 | Setting: Share of pictures to tap (percent) | 50 |
 | Pictures | the game picks from all 22 pictures of the set: apple, banana, orange, strawberry, milk, bread, cheese, carrot, cup, spoon, bed, chair, toothbrush, socks, shoes, car, bus, aeroplane, cat, dog, rabbit, fish |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). Gap engine draft (BK-086, D29: after the pilot, with clinical-owner approval): stays draft and out of the child app \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -565,7 +1100,7 @@ Notes:
 
 ---
 
-### Picture set `CS-C3A_SHAPES-01` (version 2, 16 items, 1 activity)
+### Picture set `CS-C3A_SHAPES-01` (version 2, 16 items, 4 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -588,13 +1123,105 @@ Item names are read by the screen reader; some games also show them as text.
 | drawn by the app: green star | <span dir="rtl">نجمة خضراء</span> | green star | shape: star, color: green | none | ☐ | ☐ | ☐ |   |
 | drawn by the app: blue star | <span dir="rtl">نجمة زرقاء</span> | blue star | shape: star, color: blue | none | ☐ | ☐ | ☐ |   |
 
+<a id="act-audio_instructions-0004"></a>
+
+#### Coloured stars – <span dir="rtl">نجوم ملوّنة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-AUDIO_INSTRUCTIONS-0004`, version 1 |
+| Game (engine) | Follow audio instructions (`ENG.AUDIO_INSTRUCTIONS`) |
+| Primary skill | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) |
+| Other skills | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 3 |
+| Wrong answers or other items per question | 1 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Commands | 1. text: “blue”, target: blue star (picture), actionType: tap<br>2. text: “green”, target: green star (picture), actionType: tap<br>3. text: “orange”, target: orange star (picture), actionType: tap |
+| Setting: Other items on the screen | 1 |
+| Pictures | named in the settings: blue star, green star, orange star<br>the game picks from 4 of the 16 pictures of the set: purple star, orange star, green star, blue star |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Only the colour word tells the stars apart. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">نجوم ملوّنة</span> | same | Coloured stars |
+| Instruction | <span dir="rtl">اسمع والمس الصورة الصحيحة</span> | <span dir="rtl">اسمعي والمسي الصورة الصحيحة</span> | Listen and touch the right thing |
+| Command 1 | <span dir="rtl">أزرق</span> | same | blue |
+| Command 2 | <span dir="rtl">أخضر</span> | same | green |
+| Command 3 | <span dir="rtl">برتقالي</span> | same | orange |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-bubbles-0001"></a>
+
+#### Colour bubbles – <span dir="rtl">فقاعات الألوان</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUBBLES-0001`, version 1 |
+| Game (engine) | Pop the bubbles (`ENG.BUBBLES`) |
+| Primary skill | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
+| Other skills | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 3 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Asked by | color |
+| Setting: Asked, one per question | green, blue, orange |
+| Setting: Word of each question | green: “green”, blue: “blue”, orange: “orange” |
+| Setting: Things to find | 2 |
+| Setting: Other bubbles | 3 |
+| Setting: Pace (0 = still, 2 = a little faster) | 1 |
+| Pictures | the game picks from all 16 pictures of the set: purple circle, orange circle, green circle, blue circle, purple square, orange square, green square, blue square, purple triangle, orange triangle, green triangle, blue triangle, purple star, orange star, green star, blue star |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Slow bubbles, one colour at a time. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">فقاعات الألوان</span> | same | Colour bubbles |
+| Instruction | <span dir="rtl">فرقع الفقاعات التي بهذا اللون</span> | <span dir="rtl">فرقعي الفقاعات التي بهذا اللون</span> | Pop the bubbles with this colour |
+| Asked word: green | <span dir="rtl">أخضر</span> | same | green |
+| Asked word: blue | <span dir="rtl">أزرق</span> | same | blue |
+| Asked word: orange | <span dir="rtl">برتقالي</span> | same | orange |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
 <a id="act-color_find-0001"></a>
 
 #### Find the colour – <span dir="rtl">ابحث عن اللون</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-COLOR_FIND-0001`, version 3 |
+| ID and version | `ACT-COLOR_FIND-0001`, version 4 |
 | Game (engine) | Identify colors and shapes (`ENG.COLORS_SHAPES`) |
 | Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
 | Other skills | none |
@@ -613,10 +1240,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Answers to choose from | 3 |
 | Setting: Colours asked | purple, orange, green, blue |
 | Pictures | the game picks from all 16 pictures of the set: purple circle, orange circle, green circle, blue circle, purple square, orange square, green square, blue square, purple triangle, orange triangle, green triangle, blue triangle, purple star, orange star, green star, blue star |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-084 (C3 engines; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 8 of 8, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -634,7 +1261,53 @@ Notes:
 
 ---
 
-### Picture set `CS-C3B_SENTENCE-01` (version 2, 3 items, 1 activity)
+<a id="act-color_find-0002"></a>
+
+#### More colours – <span dir="rtl">ألوان أكثر</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COLOR_FIND-0002`, version 1 |
+| Game (engine) | Identify colors and shapes (`ENG.COLORS_SHAPES`) |
+| Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
+| Other skills | none |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 3 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Task | find colour |
+| Setting: Answers to choose from | 4 |
+| Setting: Colours asked | purple, orange, green, blue |
+| Pictures | the game picks from all 16 pictures of the set: purple circle, orange circle, green circle, blue circle, purple square, orange square, green square, blue square, purple triangle, orange triangle, green triangle, blue triangle, purple star, orange star, green star, blue star |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-COLOR\_FIND-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">ألوان أكثر</span> | same | More colours |
+| Instruction | <span dir="rtl">ابحث عن هذا اللون</span> | <span dir="rtl">ابحثي عن هذا اللون</span> | Find this colour |
+| Colour word 1 | <span dir="rtl">بنفسجي</span> | same | purple |
+| Colour word 2 | <span dir="rtl">برتقالي</span> | same | orange |
+| Colour word 3 | <span dir="rtl">أخضر</span> | same | green |
+| Colour word 4 | <span dir="rtl">أزرق</span> | same | blue |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+### Picture set `CS-C3B_SENTENCE-01` (version 3, 7 items, 2 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -643,6 +1316,10 @@ Item names are read by the screen reader; some games also show them as text.
 | <img src="../../content/shared/images/emotions/girl_happy.webp" width="64" alt=""> | <span dir="rtl">بنت</span> | girl | name: girl | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/food/milk.webp" width="64" alt=""> | <span dir="rtl">حليب</span> | milk | name: milk | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/food/bread.webp" width="64" alt=""> | <span dir="rtl">خبز</span> | bread | name: bread | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/emotions/boy_happy.webp" width="64" alt=""> | <span dir="rtl">ولد</span> | boy | name: boy | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/hat.webp" width="64" alt=""> | <span dir="rtl">قبعة</span> | hat | name: hat | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/jacket.webp" width="64" alt=""> | <span dir="rtl">جاكيت</span> | jacket | name: jacket | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/apple_red.webp" width="64" alt=""> | <span dir="rtl">تفاحة</span> | apple | name: apple | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-sentence_builder-0001"></a>
 
@@ -650,7 +1327,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SENTENCE_BUILDER-0001`, version 2 |
+| ID and version | `ACT-SENTENCE_BUILDER-0001`, version 3 |
 | Game (engine) | Build sentences using pictures (`ENG.SENTENCE_BUILDER`) |
 | Primary skill | Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`) |
 | Other skills | none |
@@ -671,10 +1348,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Sentence is read aloud at the end | no |
 | Setting: Words shown on the cards | yes |
 | Pictures | only these 3: girl, milk, bread |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Sentence builder activity (BK-084). Parameters, hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -684,6 +1361,55 @@ Item names are read by the screen reader; some games also show them as text.
 | Card 2 | <span dir="rtl">تشرب</span> | same | drinks |
 | Card 3 | <span dir="rtl">الحليب</span> | same | milk |
 | Extra card 1 | <span dir="rtl">الخبز</span> | same | bread |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-sentence_builder-0002"></a>
+
+#### A longer sentence – <span dir="rtl">جملة أطول</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SENTENCE_BUILDER-0002`, version 1 |
+| Game (engine) | Build sentences using pictures (`ENG.SENTENCE_BUILDER`) |
+| Primary skill | Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`) |
+| Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Sentence, in the right order | 1. text: “The boy”, item: boy (picture)<br>2. text: “wears”<br>3. text: “a hat”, item: hat (picture)<br>4. text: “and a jacket”, item: jacket (picture) |
+| Setting: Extra cards that do not belong | 1. text: “an apple”, item: apple (picture) |
+| Setting: Other accepted orders | none |
+| Setting: Sentence is read aloud at the end | no |
+| Setting: Words shown on the cards | yes |
+| Pictures | only these 4: boy, hat, jacket, apple |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Four cards; "and" fixes the place of the last one. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">جملة أطول</span> | same | A longer sentence |
+| Instruction | <span dir="rtl">رتّب البطاقات لتكوّن الجملة</span> | <span dir="rtl">رتّبي البطاقات لتكوّني الجملة</span> | Put the cards in order to make the sentence |
+| Card 1 | <span dir="rtl">الولد</span> | same | The boy |
+| Card 2 | <span dir="rtl">يلبس</span> | same | wears |
+| Card 3 | <span dir="rtl">القبعة</span> | same | a hat |
+| Card 4 | <span dir="rtl">والجاكيت</span> | same | and a jacket |
+| Extra card 1 | <span dir="rtl">التفاحة</span> | same | an apple |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -713,7 +1439,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-STORY-0001`, version 2 |
+| ID and version | `ACT-STORY-0001`, version 3 |
 | Game (engine) | Interactive educational stories (`ENG.STORY`) |
 | Primary skill | Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`) |
 | Other skills | Understanding questions / <span dir="rtl">فهم الأسئلة</span> (`LNG.QST`)<br>Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`) |
@@ -731,10 +1457,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Story pages | 1. picture: happy boy (picture), text: “Today the boy is happy. It is picnic day!”<br>2. picture: apple (picture), text: “He puts an apple in his bag.”<br>3. picture: dog (picture), text: “In the park he sees a little dog.”<br>4. picture: surprised boy (picture), text: “The dog runs to him. The boy is surprised and laughs.” |
 | Setting: Questions | 1. text: “What did the boy put in his bag?”, afterPage: 2, answerPage: 2, answer: apple (picture), options: apple (picture), banana (picture), cup (picture)<br>2. text: “What did the boy see in the park?”, afterPage: 4, answerPage: 3, answer: dog (picture), options: dog (picture), cat (picture), cow (picture) |
 | Pictures | only these 8: happy boy, apple, dog, surprised boy, banana, cup, cat, cow |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Story activity (BK-085). Fictional story; pages reuse existing pictures. Hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 12 of 12, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; question voices: 12 of 12, so the app offers it only in a center session; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -754,7 +1480,7 @@ Notes:
 
 ---
 
-### Picture set `CS-EMOTIONS-01` (version 1, 12 items, 2 activities)
+### Picture set `CS-EMOTIONS-01` (version 1, 12 items, 4 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -779,7 +1505,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-EMOTION_FACE-0001`, version 2 |
+| ID and version | `ACT-EMOTION_FACE-0001`, version 3 |
 | Game (engine) | Recognize facial emotions (`ENG.EMOTION_FACES`) |
 | Primary skill | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -798,10 +1524,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Answers to choose from | 3 |
 | Setting: Feelings used | happy, sad, angry, scared, surprised, calm |
 | Pictures | the game picks from all 12 pictures of the set: happy boy, sad boy, angry boy, scared boy, surprised boy, calm boy, happy girl, sad girl, angry girl, scared girl, surprised girl, calm girl |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity (BK-083): six emotions on the boy and the girl from AR-030 (Codex CLI, D73), word to face, 3 faces per trial. Emotion set, values and wording are placeholders pending D6; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 18 of 18, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -827,7 +1553,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-EMOTION_FACE-0002`, version 2 |
+| ID and version | `ACT-EMOTION_FACE-0002`, version 3 |
 | Game (engine) | Recognize facial emotions (`ENG.EMOTION_FACES`) |
 | Primary skill | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |
 | Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
@@ -846,10 +1572,10 @@ Notes:
 | Setting: Answers to choose from | 4 |
 | Setting: Feelings used | happy, sad, angry, scared, surprised, calm |
 | Pictures | the game picks from all 12 pictures of the set: happy boy, sad boy, angry boy, scared boy, surprised boy, calm boy, happy girl, sad girl, angry girl, scared girl, surprised girl, calm girl |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-061 (first MVP content slice, pictures generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 18 of 18, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -869,7 +1595,98 @@ Notes:
 
 ---
 
-### Picture set `CS-OBJECTS-01` (version 1, 36 items, 13 activities)
+<a id="act-emotion_face-0003"></a>
+
+#### Which face? – <span dir="rtl">أيّ وجه؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-EMOTION_FACE-0003`, version 1 |
+| Game (engine) | Recognize facial emotions (`ENG.EMOTION_FACES`) |
+| Primary skill | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |
+| Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 1 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Task | word to face |
+| Setting: Answers to choose from | 2 |
+| Setting: Feelings used | happy, sad, surprised |
+| Pictures | the game picks from 6 of the 12 pictures of the set: happy boy, sad boy, surprised boy, happy girl, sad girl, surprised girl |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Two faces at a time, three feelings that look very different: the first step. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">أيّ وجه؟</span> | same | Which face? |
+| Instruction | <span dir="rtl">اختر الوجه المناسب</span> | <span dir="rtl">اختاري الوجه المناسب</span> | Pick the matching face |
+| Feeling word 1 (boy or girl is the face, not the child) | <span dir="rtl">سعيد</span> | <span dir="rtl">سعيدة</span> | happy |
+| Feeling word 2 (boy or girl is the face, not the child) | <span dir="rtl">حزين</span> | <span dir="rtl">حزينة</span> | sad |
+| Feeling word 3 (boy or girl is the face, not the child) | <span dir="rtl">متفاجئ</span> | <span dir="rtl">متفاجئة</span> | surprised |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-emotion_face-0004"></a>
+
+#### Feelings that look alike – <span dir="rtl">مشاعر متقاربة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-EMOTION_FACE-0004`, version 1 |
+| Game (engine) | Recognize facial emotions (`ENG.EMOTION_FACES`) |
+| Primary skill | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |
+| Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D3 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 3 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Task | word to face |
+| Setting: Answers to choose from | 4 |
+| Setting: Feelings used | sad, angry, scared, surprised |
+| Pictures | the game picks from 8 of the 12 pictures of the set: sad boy, angry boy, scared boy, surprised boy, sad girl, angry girl, scared girl, surprised girl |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | The four feelings that are mixed up most easily, always together. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">مشاعر متقاربة</span> | same | Feelings that look alike |
+| Instruction | <span dir="rtl">اختر الوجه المناسب</span> | <span dir="rtl">اختاري الوجه المناسب</span> | Pick the matching face |
+| Feeling word 1 (boy or girl is the face, not the child) | <span dir="rtl">حزين</span> | <span dir="rtl">حزينة</span> | sad |
+| Feeling word 2 (boy or girl is the face, not the child) | <span dir="rtl">غاضب</span> | <span dir="rtl">غاضبة</span> | angry |
+| Feeling word 3 (boy or girl is the face, not the child) | <span dir="rtl">خائف</span> | <span dir="rtl">خائفة</span> | scared |
+| Feeling word 4 (boy or girl is the face, not the child) | <span dir="rtl">متفاجئ</span> | <span dir="rtl">متفاجئة</span> | surprised |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+### Picture set `CS-OBJECTS-01` (version 1, 36 items, 26 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -918,7 +1735,7 @@ Item names are read by the screen reader; some games also show them as text.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-AUDIO_INSTRUCTIONS-0001`, version 3 |
+| ID and version | `ACT-AUDIO_INSTRUCTIONS-0001`, version 4 |
 | Game (engine) | Follow audio instructions (`ENG.AUDIO_INSTRUCTIONS`) |
 | Primary skill | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) |
 | Other skills | Following instructions / <span dir="rtl">اتباع التعليمات</span> (`LNG.INS`) |
@@ -936,10 +1753,10 @@ Item names are read by the screen reader; some games also show them as text.
 | Setting: Commands | 1. text: “Touch the cup”, target: cup (picture), actionType: tap<br>2. text: “Touch the car”, target: car (picture), actionType: tap<br>3. text: “Touch the cat”, target: cat (picture), actionType: tap |
 | Setting: Other items on the screen | 5 |
 | Pictures | named in the settings: cup, car, cat<br>the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Scene (audio instructions) activity (BK-085). Commands are shown as text; recorded audio comes later. Hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; question voices: 9 of 9, so the app offers it only in a center session; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -956,13 +1773,195 @@ Notes:
 
 ---
 
+<a id="act-audio_instructions-0002"></a>
+
+#### Where is the animal? – <span dir="rtl">أين الحيوان؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-AUDIO_INSTRUCTIONS-0002`, version 1 |
+| Game (engine) | Follow audio instructions (`ENG.AUDIO_INSTRUCTIONS`) |
+| Primary skill | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) |
+| Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 4 |
+| Wrong answers or other items per question | 2 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Commands | 1. text: dog (picture), target: dog (picture), actionType: tap<br>2. text: fish (picture), target: fish (picture), actionType: tap<br>3. text: bird (picture), target: bird (picture), actionType: tap<br>4. text: cow (picture), target: cow (picture), actionType: tap |
+| Setting: Other items on the screen | 2 |
+| Pictures | named in the settings: dog, fish, bird, cow<br>the game picks from 6 of the 36 pictures of the set: cat, dog, fish, bird, rabbit, cow |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | One word at a time, few pictures. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">أين الحيوان؟</span> | same | Where is the animal? |
+| Instruction | <span dir="rtl">اسمع والمس الصورة الصحيحة</span> | <span dir="rtl">اسمعي والمسي الصورة الصحيحة</span> | Listen and touch the right thing |
+| Command 1 | <span dir="rtl">كلب</span> | same | dog |
+| Command 2 | <span dir="rtl">سمكة</span> | same | fish |
+| Command 3 | <span dir="rtl">عصفور</span> | same | bird |
+| Command 4 | <span dir="rtl">بقرة</span> | same | cow |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-audio_instructions-0003"></a>
+
+#### At home – <span dir="rtl">في البيت</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-AUDIO_INSTRUCTIONS-0003`, version 1 |
+| Game (engine) | Follow audio instructions (`ENG.AUDIO_INSTRUCTIONS`) |
+| Primary skill | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) |
+| Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 4 |
+| Wrong answers or other items per question | 8 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Commands | 1. text: bed (picture), target: bed (picture), actionType: tap<br>2. text: lamp (picture), target: lamp (picture), actionType: tap<br>3. text: chair (picture), target: chair (picture), actionType: tap<br>4. text: spoon (picture), target: spoon (picture), actionType: tap |
+| Setting: Other items on the screen | 8 |
+| Pictures | named in the settings: bed, lamp, chair, spoon<br>the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Things of the house among many others. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">في البيت</span> | same | At home |
+| Instruction | <span dir="rtl">اسمع والمس الصورة الصحيحة</span> | <span dir="rtl">اسمعي والمسي الصورة الصحيحة</span> | Listen and touch the right thing |
+| Command 1 | <span dir="rtl">سرير</span> | same | bed |
+| Command 2 | <span dir="rtl">مصباح</span> | same | lamp |
+| Command 3 | <span dir="rtl">كرسي</span> | same | chair |
+| Command 4 | <span dir="rtl">ملعقة</span> | same | spoon |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-bubbles-0002"></a>
+
+#### Animal bubbles – <span dir="rtl">فقاعات الحيوانات</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUBBLES-0002`, version 1 |
+| Game (engine) | Pop the bubbles (`ENG.BUBBLES`) |
+| Primary skill | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
+| Other skills | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 3 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Asked by | group |
+| Setting: Asked, one per question | animal |
+| Setting: Things to find | 3 |
+| Setting: Other bubbles | 5 |
+| Setting: Pace (0 = still, 2 = a little faster) | 2 |
+| Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | More bubbles, a little faster; the same task in every sky, so the instruction names it. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">فقاعات الحيوانات</span> | same | Animal bubbles |
+| Instruction | <span dir="rtl">فرقع الفقاعات التي فيها حيوانات</span> | <span dir="rtl">فرقعي الفقاعات التي فيها حيوانات</span> | Pop the bubbles with animals |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-bubbles-0003"></a>
+
+#### Fruit bubbles – <span dir="rtl">فقاعات الفواكه</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-BUBBLES-0003`, version 1 |
+| Game (engine) | Pop the bubbles (`ENG.BUBBLES`) |
+| Primary skill | Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
+| Other skills | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`)<br>Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 3 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Asked by | name |
+| Setting: Asked, one per question | apple, banana, grapes |
+| Setting: Word of each question | apple: apple (picture), banana: banana (picture), grapes: grapes (picture) |
+| Setting: Things to find | 3 |
+| Setting: Other bubbles | 4 |
+| Setting: Pace (0 = still, 2 = a little faster) | 1 |
+| Pictures | the game picks from 6 of the 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Another fruit is asked in every sky. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">فقاعات الفواكه</span> | same | Fruit bubbles |
+| Instruction | <span dir="rtl">فرقع الفقاعات التي فيها هذه الفاكهة</span> | <span dir="rtl">فرقعي الفقاعات التي فيها هذه الفاكهة</span> | Pop the bubbles with this fruit |
+| Asked word: apple | <span dir="rtl">تفاحة</span> | same | apple |
+| Asked word: banana | <span dir="rtl">موزة</span> | same | banana |
+| Asked word: grapes | <span dir="rtl">عنب</span> | same | grapes |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
 <a id="act-drag_puzzle-0001"></a>
 
 #### Picture puzzle – <span dir="rtl">أحجية الصورة</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-DRAG_PUZZLE-0001`, version 2 |
+| ID and version | `ACT-DRAG_PUZZLE-0001`, version 3 |
 | Game (engine) | Drag and drop puzzles (`ENG.DRAG_PUZZLE`) |
 | Primary skill | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) |
 | Other skills | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
@@ -983,14 +1982,58 @@ Notes:
 | Setting: Faint picture under the puzzle (percent) | 25 |
 | Setting: Tapping works instead of dragging | yes |
 | Pictures | the game picks from 6 of the 36 pictures of the set: cat, dog, fish, bird, rabbit, cow |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Drag puzzle activity (BK-084). Parameters, hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">أحجية الصورة</span> | same | Picture puzzle |
+| Instruction | <span dir="rtl">ركّب القطع لتكمل الصورة</span> | <span dir="rtl">ركّبي القطع لتكملي الصورة</span> | Put the pieces together to make the picture |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-drag_puzzle-0002"></a>
+
+#### Vehicle puzzle – <span dir="rtl">أحجية المركبات</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-DRAG_PUZZLE-0002`, version 1 |
+| Game (engine) | Drag and drop puzzles (`ENG.DRAG_PUZZLE`) |
+| Primary skill | Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`) |
+| Other skills | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 4 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Pieces | 4 |
+| Setting: Piece shape | grid |
+| Setting: Pieces can be turned | no |
+| Setting: Faint picture under the puzzle (percent) | 10 |
+| Setting: Tapping works instead of dragging | yes |
+| Pictures | the game picks from 6 of the 36 pictures of the set: car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-DRAG\_PUZZLE-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">أحجية المركبات</span> | same | Vehicle puzzle |
 | Instruction | <span dir="rtl">ركّب القطع لتكمل الصورة</span> | <span dir="rtl">ركّبي القطع لتكملي الصورة</span> | Put the pieces together to make the picture |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -1006,7 +2049,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-HIDDEN_OBJECTS-0001`, version 2 |
+| ID and version | `ACT-HIDDEN_OBJECTS-0001`, version 3 |
 | Game (engine) | Find hidden objects (`ENG.HIDDEN_OBJECTS`) |
 | Primary skill | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) |
 | Other skills | Figure-ground perception / <span dir="rtl">إدراك الشكل والخلفية</span> (`VIS.FGR`) |
@@ -1024,14 +2067,55 @@ Notes:
 | Setting: Things to find | 3 |
 | Setting: Other items on the screen | 9 |
 | Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Scene (hidden objects) activity (BK-085). Scene composed in code from existing pictures. Hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">الأشياء المختبئة</span> | same | Find the hidden things |
+| Instruction | <span dir="rtl">ابحث في الصورة عن الأشياء التي في الشريط</span> | <span dir="rtl">ابحثي في الصورة عن الأشياء التي في الشريط</span> | Find the things from the strip in the picture |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-hidden_objects-0002"></a>
+
+#### A bigger search – <span dir="rtl">بحث أكبر</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-HIDDEN_OBJECTS-0002`, version 1 |
+| Game (engine) | Find hidden objects (`ENG.HIDDEN_OBJECTS`) |
+| Primary skill | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) |
+| Other skills | Figure-ground perception / <span dir="rtl">إدراك الشكل والخلفية</span> (`VIS.FGR`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 8 |
+| Wrong answers or other items per question | 12 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Things to find | 4 |
+| Setting: Other items on the screen | 12 |
+| Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-HIDDEN\_OBJECTS-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">بحث أكبر</span> | same | A bigger search |
 | Instruction | <span dir="rtl">ابحث في الصورة عن الأشياء التي في الشريط</span> | <span dir="rtl">ابحثي في الصورة عن الأشياء التي في الشريط</span> | Find the things from the strip in the picture |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -1047,7 +2131,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MATCH_OBJECT-0001`, version 1 |
+| ID and version | `ACT-MATCH_OBJECT-0001`, version 2 |
 | Game (engine) | Match identical objects (`ENG.MATCH_IDENTICAL`) |
 | Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -1065,14 +2149,55 @@ Notes:
 | Setting: Items per question | 4 |
 | Setting: Items are compared by | name |
 | Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-061 (first MVP content slice, pictures generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">الصورة المطابقة</span> | same | The same picture |
+| Instruction | <span dir="rtl">اختر الصورة المطابقة</span> | <span dir="rtl">اختاري الصورة المطابقة</span> | Find the same picture |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-match_object-0002"></a>
+
+#### Same pictures – <span dir="rtl">صور متطابقة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-MATCH_OBJECT-0002`, version 1 |
+| Game (engine) | Match identical objects (`ENG.MATCH_IDENTICAL`) |
+| Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 5 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Items per question | 6 |
+| Setting: Items are compared by | name |
+| Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-MATCH\_OBJECT-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">صور متطابقة</span> | same | Same pictures |
 | Instruction | <span dir="rtl">اختر الصورة المطابقة</span> | <span dir="rtl">اختاري الصورة المطابقة</span> | Find the same picture |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -1088,7 +2213,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MAZE-0001`, version 2 |
+| ID and version | `ACT-MAZE-0001`, version 3 |
 | Game (engine) | Visual maze activities (`ENG.MAZE`) |
 | Primary skill | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
 | Other skills | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
@@ -1110,14 +2235,59 @@ Notes:
 | Setting: Character | rabbit (picture) |
 | Setting: Goal | carrot (picture) |
 | Pictures | only these 2: rabbit, carrot |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-085 (C3 Path family, Flame per D3; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">ساعد الأرنب</span> | same | Help the rabbit |
+| Instruction | <span dir="rtl">خذ الأرنب إلى الجزرة</span> | <span dir="rtl">خذي الأرنب إلى الجزرة</span> | Take the rabbit to the carrot |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-maze-0002"></a>
+
+#### A bigger maze – <span dir="rtl">متاهة أكبر</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-MAZE-0002`, version 1 |
+| Game (engine) | Visual maze activities (`ENG.MAZE`) |
+| Primary skill | Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`) |
+| Other skills | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 3 |
+| Wrong answers or other items per question | 0 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | never |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: never, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Maze columns | 7 |
+| Setting: Maze rows | 4 |
+| Setting: Start corner | top right |
+| Setting: How the child moves | tap |
+| Setting: Character | rabbit (picture) |
+| Setting: Goal | carrot (picture) |
+| Pictures | only these 2: rabbit, carrot |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-MAZE-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">متاهة أكبر</span> | same | A bigger maze |
 | Instruction | <span dir="rtl">خذ الأرنب إلى الجزرة</span> | <span dir="rtl">خذي الأرنب إلى الجزرة</span> | Take the rabbit to the carrot |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -1133,7 +2303,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MEMORY_FRUIT-0001`, version 1 |
+| ID and version | `ACT-MEMORY_FRUIT-0001`, version 2 |
 | Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
 | Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
 | Other skills | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -1152,10 +2322,10 @@ Notes:
 | Setting: Kind of pair | identical |
 | Setting: Time before cards turn back (milliseconds) | 1200 |
 | Pictures | the game picks from 6 of the 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-061 (first MVP content slice, pictures generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1176,7 +2346,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ODD_OBJECT-0001`, version 2 |
+| ID and version | `ACT-ODD_OBJECT-0001`, version 3 |
 | Game (engine) | Find the odd one out (`ENG.ODD_ONE_OUT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -1195,10 +2365,10 @@ Notes:
 | Setting: Items are compared by | kind |
 | Setting: Items that belong together | distinct |
 | Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-061 (first MVP content slice, pictures generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. BK-116: different members of one kind (three vehicles and one food). No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1218,7 +2388,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ODD_OBJECT-0002`, version 1 |
+| ID and version | `ACT-ODD_OBJECT-0002`, version 2 |
 | Game (engine) | Find the odd one out (`ENG.ODD_ONE_OUT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`) |
@@ -1237,10 +2407,10 @@ Notes:
 | Setting: Items are compared by | group |
 | Setting: Items that belong together | distinct |
 | Pictures | the game picks from 12 of the 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-116 (pictures of CS-OBJECTS-01, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. Three fruits and one other food (or the other way round): a closer category than ACT-ODD\_OBJECT-0001. No instruction audio yet. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1260,7 +2430,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-REPEAT_SEQUENCE-0001`, version 2 |
+| ID and version | `ACT-REPEAT_SEQUENCE-0001`, version 3 |
 | Game (engine) | Remember and repeat sequences (`ENG.REPEAT_SEQUENCE`) |
 | Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
 | Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
@@ -1282,14 +2452,59 @@ Notes:
 | Setting: Order to repeat | forward |
 | Setting: Sequence grows during the activity | no |
 | Pictures | the game picks from 6 of the 36 pictures of the set: cat, dog, fish, bird, rabbit, cow |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Repeat sequence activity (BK-085). Parameters, hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">انظر وكرر</span> | same | Watch and repeat |
+| Instruction | <span dir="rtl">انظر إلى الصور وهي تضيء، ثم المسها بالترتيب نفسه</span> | <span dir="rtl">انظري إلى الصور وهي تضيء، ثم المسيها بالترتيب نفسه</span> | Watch the pictures light up, then tap them in the same order |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-repeat_sequence-0002"></a>
+
+#### Repeat more – <span dir="rtl">كرر أكثر</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-REPEAT_SEQUENCE-0002`, version 1 |
+| Game (engine) | Remember and repeat sequences (`ENG.REPEAT_SEQUENCE`) |
+| Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
+| Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 4 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Shown as | visual |
+| Setting: Pictures on the screen | 4 |
+| Setting: Sequence length | 4 |
+| Setting: Time per picture (milliseconds) | 1000 |
+| Setting: Order to repeat | forward |
+| Setting: Sequence grows during the activity | no |
+| Pictures | the game picks from 6 of the 36 pictures of the set: car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-REPEAT\_SEQUENCE-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">كرر أكثر</span> | same | Repeat more |
 | Instruction | <span dir="rtl">انظر إلى الصور وهي تضيء، ثم المسها بالترتيب نفسه</span> | <span dir="rtl">انظري إلى الصور وهي تضيء، ثم المسيها بالترتيب نفسه</span> | Watch the pictures light up, then tap them in the same order |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -1305,7 +2520,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-ROUTINE_ORDER-0001`, version 2 |
+| ID and version | `ACT-ROUTINE_ORDER-0001`, version 3 |
 | Game (engine) | Arrange daily routines (`ENG.ROUTINE_ORDER`) |
 | Primary skill | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) |
 | Other skills | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
@@ -1325,15 +2540,58 @@ Notes:
 | Setting: Layout | row |
 | Setting: Tapping works instead of dragging | yes |
 | Pictures | only these 5: bed, toothbrush, T-shirt, bread, bus |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Routine order activity (BK-084). Parameters, hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">صباحي</span> | same | My morning |
 | Instruction | <span dir="rtl">رتّب خطوات الصباح، وابدأ بأول خطوة</span> | <span dir="rtl">رتّبي خطوات الصباح، وابدئي بأول خطوة</span> | Put the morning steps in order, starting with the first |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-routine_order-0002"></a>
+
+#### My evening – <span dir="rtl">مسائي</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-ROUTINE_ORDER-0002`, version 1 |
+| Game (engine) | Arrange daily routines (`ENG.ROUTINE_ORDER`) |
+| Primary skill | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) |
+| Other skills | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Steps, in the right order | milk (picture), toothbrush (picture), bed (picture) |
+| Setting: Steps already in place | 0 |
+| Setting: Layout | row |
+| Setting: Tapping works instead of dragging | yes |
+| Pictures | only these 3: milk, toothbrush, bed |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Three steps: supper, teeth, bed. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">مسائي</span> | same | My evening |
+| Instruction | <span dir="rtl">رتّب خطوات المساء، وابدأ بأول خطوة</span> | <span dir="rtl">رتّبي خطوات المساء، وابدئي بأول خطوة</span> | Put the evening steps in order, starting with the first |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
@@ -1348,7 +2606,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_CLOTHES_HOME-0001`, version 1 |
+| ID and version | `ACT-SORT_CLOTHES_HOME-0001`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -1368,10 +2626,10 @@ Notes:
 | Setting: Basket names | clothes: “Clothes”, household: “Home things” |
 | Setting: Example picture on each basket | clothes: T-shirt (picture), household: cup (picture) |
 | Pictures | named in the settings: T-shirt, cup<br>the game picks from 12 of the 36 pictures of the set: T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-061 (first MVP content slice, pictures generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1393,7 +2651,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SORT_FRUIT_ANIMAL-0001`, version 1 |
+| ID and version | `ACT-SORT_FRUIT_ANIMAL-0001`, version 2 |
 | Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
 | Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
 | Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
@@ -1413,10 +2671,10 @@ Notes:
 | Setting: Basket names | fruit: “Fruit”, animal: “Animals” |
 | Setting: Example picture on each basket | fruit: apple (picture), animal: cat (picture) |
 | Pictures | named in the settings: apple, cat<br>the game picks from 12 of the 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, cat, dog, fish, bird, rabbit, cow |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-061 (first MVP content slice, pictures generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1432,13 +2690,101 @@ Notes:
 
 ---
 
+<a id="act-sort_fruit_animal-0002"></a>
+
+#### Three baskets – <span dir="rtl">ثلاث سلال</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SORT_FRUIT_ANIMAL-0002`, version 1 |
+| Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
+| Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
+| Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 2 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Sorted by | group |
+| Setting: Baskets | fruit, animal, vehicle |
+| Setting: Basket names | fruit: “Fruit”, animal: “Animals”, vehicle: “Vehicles” |
+| Setting: Example picture on each basket | fruit: apple (picture), animal: cat (picture), vehicle: car (picture) |
+| Pictures | named in the settings: apple, cat, car<br>the game picks from 18 of the 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, cat, dog, fish, bird, rabbit, cow, car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-SORT\_FRUIT\_ANIMAL-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">ثلاث سلال</span> | same | Three baskets |
+| Instruction | <span dir="rtl">ضع كل صورة في سلتها</span> | <span dir="rtl">ضعي كل صورة في سلتها</span> | Put each picture in its basket |
+| Basket name: fruit | <span dir="rtl">فواكه</span> | same | Fruit |
+| Basket name: animal | <span dir="rtl">حيوانات</span> | same | Animals |
+| Basket name: vehicle | <span dir="rtl">مركبات</span> | same | Vehicles |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-spot_difference-0003"></a>
+
+#### What has changed? – <span dir="rtl">ماذا تغيّر؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SPOT_DIFFERENCE-0003`, version 1 |
+| Game (engine) | Spot the differences (`ENG.SPOT_DIFFERENCE`) |
+| Primary skill | Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
+| Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 0 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Items in the picture | 6 |
+| Setting: Differences per picture | 3 |
+| Setting: Kinds of difference | swap, missing |
+| Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Real pictures in place of shapes. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">ماذا تغيّر؟</span> | same | What has changed? |
+| Instruction | <span dir="rtl">ابحث عن ثلاثة اختلافات بين الصورتين</span> | <span dir="rtl">ابحثي عن ثلاثة اختلافات بين الصورتين</span> | Find 3 differences between the two pictures |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
 <a id="act-what_is_missing-0001"></a>
 
 #### What is missing? – <span dir="rtl">ما الذي اختفى؟</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-WHAT_IS_MISSING-0001`, version 2 |
+| ID and version | `ACT-WHAT_IS_MISSING-0001`, version 3 |
 | Game (engine) | Identify missing objects (`ENG.WHAT_IS_MISSING`) |
 | Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
 | Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
@@ -1459,10 +2805,10 @@ Notes:
 | Setting: How the child answers | choose option |
 | Setting: Items change place | no |
 | Pictures | the game picks from 6 of the 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first What is missing activity (BK-085). Parameters, hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1476,7 +2822,234 @@ Notes:
 
 ---
 
-### Picture set `CS-SHAPES-01` (version 1, 24 items, 9 activities)
+<a id="act-what_is_missing-0002"></a>
+
+#### Which one left? – <span dir="rtl">أي مركبة اختفت؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-WHAT_IS_MISSING-0002`, version 1 |
+| Game (engine) | Identify missing objects (`ENG.WHAT_IS_MISSING`) |
+| Primary skill | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`) |
+| Other skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 4 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Items shown | 5 |
+| Setting: Items taken away | 1 |
+| Setting: Answers to choose from | 4 |
+| Setting: How the child answers | choose option |
+| Setting: Items change place | no |
+| Pictures | the game picks from 6 of the 36 pictures of the set: car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-WHAT\_IS\_MISSING-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">أي مركبة اختفت؟</span> | same | Which one left? |
+| Instruction | <span dir="rtl">انظر إلى الصور. عندما تكون جاهزًا، ابحث عن الصورة التي اختفت</span> | <span dir="rtl">انظري إلى الصور. عندما تكونين جاهزة، ابحثي عن الصورة التي اختفت</span> | Look at the pictures. When you are ready, find the one that went away |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+### Picture set `CS-PICTURES-01` (version 2, 8 items, 4 activities)
+
+Item names are read by the screen reader; some games also show them as text.
+
+| Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| drawn by the app from parts: الذيل / tail: purple; الزعنفة / fin: blue; الجسم / body: orange | <span dir="rtl">سمكة</span> | fish | use: coloring, level: easy | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الأوراق / leaves: green; البتلات / petals: magenta; وسط الزهرة / middle of the flower: yellow | <span dir="rtl">زهرة</span> | flower | use: coloring, level: easy | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الشمس / sun: orange; الحائط / wall: yellow; السقف / roof: magenta; الباب / door: blue | <span dir="rtl">بيت</span> | house | use: coloring, level: medium | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الشمس / sun: yellow; أعلى السيارة / top of the car: green; الجسم / body: orange; العجلات / wheels: purple | <span dir="rtl">سيارة</span> | car | use: coloring, level: medium | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الشراع الكبير / big sail: magenta; الشراع الصغير / small sail: yellow; جسم المركب / hull: orange | <span dir="rtl">مركب</span> | boat | use: coloring, level: medium | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: الجناحان الصغيران / small wings: blue; الجناحان الكبيران / big wings: magenta | <span dir="rtl">فراشة</span> | butterfly | use: more\_coloring, level: medium | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: جناحا الصاروخ / fins: purple; جسم الصاروخ / rocket body: blue; مقدمة الصاروخ / nose of the rocket: orange | <span dir="rtl">صاروخ</span> | rocket | use: more\_coloring, level: medium | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts: البسكويت / cone: orange; الكرة الكبيرة / big scoop: magenta; الكرة الصغيرة / small scoop: yellow | <span dir="rtl">آيس كريم</span> | ice cream | use: more\_coloring, level: medium | none | ☐ | ☐ | ☐ |   |
+
+<a id="act-coloring-0001"></a>
+
+#### Colour it the same – <span dir="rtl">لوّن مثل الصورة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COLORING-0001`, version 1 |
+| Game (engine) | Colour the picture (`ENG.COLORING`) |
+| Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
+| Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Way of colouring | model |
+| Setting: Pictures to colour | fish (picture), flower (picture) |
+| Setting: Colours to choose from | 3 |
+| Pictures | only these 2: fish, flower |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Three parts and only the colours of the model. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">لوّن مثل الصورة</span> | same | Colour it the same |
+| Instruction | <span dir="rtl">لوّن الصورة الكبيرة مثل الصغيرة</span> | <span dir="rtl">لوّني الصورة الكبيرة مثل الصغيرة</span> | Colour the big picture like the small one |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-coloring-0002"></a>
+
+#### House, car and boat – <span dir="rtl">بيت وسيارة ومركب</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COLORING-0002`, version 1 |
+| Game (engine) | Colour the picture (`ENG.COLORING`) |
+| Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
+| Other skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 3 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Way of colouring | model |
+| Setting: Pictures to colour | house (picture), car (picture), boat (picture) |
+| Setting: Colours to choose from | 6 |
+| Pictures | only these 3: house, car, boat |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Three or four parts and all six colours. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">بيت وسيارة ومركب</span> | same | House, car and boat |
+| Instruction | <span dir="rtl">لوّن الصورة الكبيرة مثل الصغيرة</span> | <span dir="rtl">لوّني الصورة الكبيرة مثل الصغيرة</span> | Colour the big picture like the small one |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-coloring-0003"></a>
+
+#### Colour as you like – <span dir="rtl">لوّن كما تحب</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COLORING-0003`, version 1 |
+| Game (engine) | Colour the picture (`ENG.COLORING`) |
+| Primary skill | Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`) |
+| Other skills | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `participation`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | never |
+| Help (hints) | steps 1, help button: yes, by itself after wrong answers: never, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Way of colouring | free |
+| Setting: Pictures to colour | flower (picture), fish (picture), car (picture), boat (picture), house (picture) |
+| Setting: Colours to choose from | 5 |
+| Pictures | only these 5: flower, fish, car, boat, house |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Free colouring: no right or wrong answer; every result only says that the child took part. BK-130, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">لوّن كما تحب</span> | same | Colour as you like |
+| Instruction | <span dir="rtl">لوّن كما تحب، ثم المس علامة الصح</span> | <span dir="rtl">لوّني كما تحبين، ثم المسي علامة الصح</span> | Colour as you like, then tap the tick |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-coloring-0004"></a>
+
+#### Butterfly and rocket – <span dir="rtl">فراشة وصاروخ</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-COLORING-0004`, version 1 |
+| Game (engine) | Colour the picture (`ENG.COLORING`) |
+| Primary skill | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) |
+| Other skills | Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `participation`) |
+| Questions per activity | 3 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | never |
+| Help (hints) | steps 1, help button: yes, by itself after wrong answers: never, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Way of colouring | free |
+| Setting: Pictures to colour | butterfly (picture), rocket (picture), ice cream (picture) |
+| Setting: Colours to choose from | 5 |
+| Pictures | only these 3: butterfly, rocket, ice cream |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | New pictures; free colouring has no right or wrong answer. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">فراشة وصاروخ</span> | same | Butterfly and rocket |
+| Instruction | <span dir="rtl">لوّن كما تحب، ثم المس علامة الصح</span> | <span dir="rtl">لوّني كما تحبين، ثم المسي علامة الصح</span> | Colour as you like, then tap the tick |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+### Picture set `CS-SHAPES-01` (version 1, 24 items, 16 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
@@ -1554,7 +3127,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-MEMORY_SHAPE-0001`, version 1 |
+| ID and version | `ACT-MEMORY_SHAPE-0001`, version 2 |
 | Game (engine) | Memory matching cards (`ENG.MEMORY_CARDS`) |
 | Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
 | Other skills | Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -1573,10 +3146,10 @@ Notes:
 | Setting: Kind of pair | identical |
 | Setting: Time before cards turn back (milliseconds) | 1200 |
 | Pictures | the game picks from all 24 pictures of the set: purple circle, orange circle, green circle, blue circle, purple square, orange square, green square, blue square, purple triangle, orange triangle, green triangle, blue triangle, purple star, orange star, green star, blue star, purple heart, orange heart, green heart, blue heart, purple diamond, orange diamond, green diamond, blue diamond |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity (BK-058), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes; own name (same name as `ACT-MEMORY_ANIMAL-0001`) |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes; own name (same name as `ACT-MEMORY_ANIMAL-0001`) |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1679,7 +3252,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-RULE_SWITCH-0001`, version 2 |
+| ID and version | `ACT-RULE_SWITCH-0001`, version 3 |
 | Game (engine) | Sort, then the rule changes (gap engine #26) (`ENG.RULE_SWITCH`) |
 | Shown to children? | no: gap engine draft, kept out of the child app until the clinical owner approves it (D29) |
 | Primary skill | Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`) |
@@ -1700,10 +3273,10 @@ Notes:
 | Setting: Rule changes after (questions) | 4 |
 | Setting: Rule texts | color: “Sort by colour”, shape: “Sort by shape” |
 | Pictures | named in the settings: blue circle, orange square<br>the game picks from 2 of the 24 pictures of the set: orange circle, blue square |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Rule switch (gap draft #26) activity (BK-086). Parameters, hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. Gap engine #26: D29 (after the pilot, with the clinical owner's approval); draft only. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1725,7 +3298,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SEQUENCE_COMPLETE-0001`, version 2 |
+| ID and version | `ACT-SEQUENCE_COMPLETE-0001`, version 3 |
 | Game (engine) | Complete the sequence (`ENG.SEQUENCE_COMPLETE`) |
 | Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
 | Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
@@ -1748,14 +3321,60 @@ Notes:
 | Setting: How the child answers | tap option |
 | Setting: Answers to choose from | 3 |
 | Pictures | the game picks from 6 of the 24 pictures of the set: blue circle, blue square, blue triangle, blue star, blue heart, blue diamond |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Complete the sequence activity (BK-084). Parameters, hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">ماذا يأتي بعد ذلك؟</span> | same | What comes next? |
+| Instruction | <span dir="rtl">اختر الشكل الذي يأتي بعد ذلك</span> | <span dir="rtl">اختاري الشكل الذي يأتي بعد ذلك</span> | Choose the shape that comes next |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-sequence_complete-0002"></a>
+
+#### A new pattern – <span dir="rtl">نمط جديد</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SEQUENCE_COMPLETE-0002`, version 1 |
+| Game (engine) | Complete the sequence (`ENG.SEQUENCE_COMPLETE`) |
+| Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Other skills | Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 5 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Kind of sequence | pattern |
+| Setting: Pattern | ABC |
+| Setting: Pattern made with | shape |
+| Setting: Places in the row, gap included | 6 |
+| Setting: Position of the gap | last |
+| Setting: How the child answers | tap option |
+| Setting: Answers to choose from | 4 |
+| Pictures | the game picks from 6 of the 24 pictures of the set: orange circle, orange square, orange triangle, orange star, orange heart, orange diamond |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-SEQUENCE\_COMPLETE-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">نمط جديد</span> | same | A new pattern |
 | Instruction | <span dir="rtl">اختر الشكل الذي يأتي بعد ذلك</span> | <span dir="rtl">اختاري الشكل الذي يأتي بعد ذلك</span> | Choose the shape that comes next |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -1809,13 +3428,58 @@ Notes:
 
 ---
 
+<a id="act-sort_color-0002"></a>
+
+#### Colour baskets – <span dir="rtl">سلال الألوان</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SORT_COLOR-0002`, version 1 |
+| Game (engine) | Sort objects into categories (`ENG.CATEGORY_SORT`) |
+| Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
+| Other skills | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 2 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Sorted by | color |
+| Setting: Baskets | blue, orange, green |
+| Setting: Basket names | blue: “Blue”, orange: “Orange”, green: “Green” |
+| Pictures | the game picks from 18 of the 24 pictures of the set: orange circle, green circle, blue circle, orange square, green square, blue square, orange triangle, green triangle, blue triangle, orange star, green star, blue star, orange heart, green heart, blue heart, orange diamond, green diamond, blue diamond |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-SORT\_COLOR-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">سلال الألوان</span> | same | Colour baskets |
+| Instruction | <span dir="rtl">ضع كل شكل في سلة لونه</span> | <span dir="rtl">ضعي كل شكل في سلة لونه</span> | Put each shape in the basket of its colour |
+| Basket name: blue | <span dir="rtl">أزرق</span> | same | Blue |
+| Basket name: orange | <span dir="rtl">برتقالي</span> | same | Orange |
+| Basket name: green | <span dir="rtl">أخضر</span> | same | Green |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
 <a id="act-spot_difference-0001"></a>
 
 #### Spot the difference – <span dir="rtl">الاختلافات</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-SPOT_DIFFERENCE-0001`, version 2 |
+| ID and version | `ACT-SPOT_DIFFERENCE-0001`, version 3 |
 | Game (engine) | Spot the differences (`ENG.SPOT_DIFFERENCE`) |
 | Primary skill | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
 | Other skills | Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
@@ -1834,14 +3498,56 @@ Notes:
 | Setting: Differences per picture | 3 |
 | Setting: Kinds of difference | swap, missing, recolor |
 | Pictures | the game picks from all 24 pictures of the set: purple circle, orange circle, green circle, blue circle, purple square, orange square, green square, blue square, purple triangle, orange triangle, green triangle, blue triangle, purple star, orange star, green star, blue star, purple heart, orange heart, green heart, blue heart, purple diamond, orange diamond, green diamond, blue diamond |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | demo placeholder pending D6: first Scene (spot the difference) activity (BK-085). Pictures composed in code from drawn shapes. Hint levels, attempts and trial count are placeholders for the specialists; not a clinical setting \[pending D6\]. |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
 | Name | <span dir="rtl">الاختلافات</span> | same | Spot the difference |
+| Instruction | <span dir="rtl">ابحث عن ثلاثة اختلافات بين الصورتين</span> | <span dir="rtl">ابحثي عن ثلاثة اختلافات بين الصورتين</span> | Find 3 differences between the two pictures |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-spot_difference-0002"></a>
+
+#### More differences – <span dir="rtl">اختلافات أكثر</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SPOT_DIFFERENCE-0002`, version 1 |
+| Game (engine) | Spot the differences (`ENG.SPOT_DIFFERENCE`) |
+| Primary skill | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
+| Other skills | Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 0 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Items in the picture | 8 |
+| Setting: Differences per picture | 3 |
+| Setting: Kinds of difference | swap, missing, recolor |
+| Pictures | the game picks from all 24 pictures of the set: purple circle, orange circle, green circle, blue circle, purple square, orange square, green square, blue square, purple triangle, orange triangle, green triangle, blue triangle, purple star, orange star, green star, blue star, purple heart, orange heart, green heart, blue heart, purple diamond, orange diamond, green diamond, blue diamond |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-SPOT\_DIFFERENCE-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">اختلافات أكثر</span> | same | More differences |
 | Instruction | <span dir="rtl">ابحث عن ثلاثة اختلافات بين الصورتين</span> | <span dir="rtl">ابحثي عن ثلاثة اختلافات بين الصورتين</span> | Find 3 differences between the two pictures |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
@@ -1857,7 +3563,7 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `ACT-TRACE-0001`, version 2 |
+| ID and version | `ACT-TRACE-0001`, version 3 |
 | Game (engine) | Trace paths and shapes (`ENG.TRACE`) |
 | Primary skill | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) |
 | Other skills | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) |
@@ -1877,10 +3583,10 @@ Notes:
 | Setting: Guide line | dotted |
 | Setting: Arrows on the line | no |
 | Pictures | none: the app draws the lines |
-| Instruction voice | **no voice** |
+| Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Demo activity of BK-085 (C3 Path family, Flame per D3; pictures reused from the MVP content slice, generated with Codex CLI, D73), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting \[pending D6\]. No instruction audio yet (voices postponed by the user). |
-| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
 
 | Text | Arabic, to a boy | Arabic, to a girl | English |
 | --- | --- | --- | --- |
@@ -1894,9 +3600,933 @@ Notes:
 
 ---
 
+<a id="act-trace-0002"></a>
+
+#### Draw the shapes – <span dir="rtl">ارسم الأشكال</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-TRACE-0002`, version 1 |
+| Game (engine) | Trace paths and shapes (`ENG.TRACE`) |
+| Primary skill | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) |
+| Other skills | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 4 |
+| Wrong answers or other items per question | 0 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | never |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: never, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Lines to trace | circle, square, triangle, wave |
+| Setting: Tolerance (1 = narrow, 3 = wide) | 2 |
+| Setting: Guide line | faded |
+| Setting: Arrows on the line | no |
+| Pictures | none: the app draws the lines |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Harder variant of ACT-TRACE-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">ارسم الأشكال</span> | same | Draw the shapes |
+| Instruction | <span dir="rtl">ضع إصبعك على النقطة الخضراء واتبع الخط</span> | <span dir="rtl">ضعي إصبعك على النقطة الخضراء واتبعي الخط</span> | Put your finger on the green dot and follow the line |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-trace-0003"></a>
+
+#### Getting ready to write – <span dir="rtl">أستعد للكتابة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-TRACE-0003`, version 1 |
+| Game (engine) | Trace paths and shapes (`ENG.TRACE`) |
+| Primary skill | Writing readiness / <span dir="rtl">الاستعداد للكتابة</span> (`ACA.WRR`) |
+| Other skills | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 4 |
+| Wrong answers or other items per question | 0 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | never |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: never, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Lines to trace | zigzag, line, wave, circle |
+| Setting: Tolerance (1 = narrow, 3 = wide) | 1 |
+| Setting: Guide line | dotted |
+| Setting: Arrows on the line | yes |
+| Pictures | none: the app draws the lines |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | The strokes letters are made of, with arrows and a narrow path. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">أستعد للكتابة</span> | same | Getting ready to write |
+| Instruction | <span dir="rtl">ضع إصبعك على النقطة الخضراء واتبع الخط</span> | <span dir="rtl">ضعي إصبعك على النقطة الخضراء واتبعي الخط</span> | Put your finger on the green dot and follow the line |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-trace-0004"></a>
+
+#### My first line – <span dir="rtl">خطي الأول</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-TRACE-0004`, version 1 |
+| Game (engine) | Trace paths and shapes (`ENG.TRACE`) |
+| Primary skill | Finger control / <span dir="rtl">التحكم في الأصابع</span> (`MOT.FNG`) |
+| Other skills | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | 0 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | never |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: never, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Lines to trace | wave, line |
+| Setting: Tolerance (1 = narrow, 3 = wide) | 3 |
+| Setting: Guide line | dotted |
+| Setting: Arrows on the line | yes |
+| Pictures | none: the app draws the lines |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | The two easiest lines, a wide path and arrows: the first step. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">خطي الأول</span> | same | My first line |
+| Instruction | <span dir="rtl">ضع إصبعك على النقطة الخضراء واتبع الخط</span> | <span dir="rtl">ضعي إصبعك على النقطة الخضراء واتبعي الخط</span> | Put your finger on the green dot and follow the line |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-trace-0005"></a>
+
+#### Careful lines – <span dir="rtl">خطوط دقيقة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-TRACE-0005`, version 1 |
+| Game (engine) | Trace paths and shapes (`ENG.TRACE`) |
+| Primary skill | Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`) |
+| Other skills | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`)<br>Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D3 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 4 |
+| Wrong answers or other items per question | 0 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | never |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: never, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Lines to trace | triangle, square, zigzag, circle |
+| Setting: Tolerance (1 = narrow, 3 = wide) | 1 |
+| Setting: Guide line | faded |
+| Setting: Arrows on the line | no |
+| Pictures | none: the app draws the lines |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Corners on a narrow, pale path. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">خطوط دقيقة</span> | same | Careful lines |
+| Instruction | <span dir="rtl">ضع إصبعك على النقطة الخضراء واتبع الخط</span> | <span dir="rtl">ضعي إصبعك على النقطة الخضراء واتبعي الخط</span> | Put your finger on the green dot and follow the line |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+### Picture set `CS-WASHING-01` (version 1, 4 items, 1 activity)
+
+Item names are read by the screen reader; some games also show them as text.
+
+| Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| drawn by the app from parts:  | <span dir="rtl">الصابون</span> | soap | step: soap | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">فرك اليدين</span> | rubbing the hands | step: rub | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">الشطف بالماء</span> | rinsing with water | step: rinse | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">التجفيف بالمنشفة</span> | drying with the towel | step: dry | none | ☐ | ☐ | ☐ |   |
+
+<a id="act-routine_order-0003"></a>
+
+#### I wash my hands – <span dir="rtl">أغسل يديّ</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-ROUTINE_ORDER-0003`, version 1 |
+| Game (engine) | Arrange daily routines (`ENG.ROUTINE_ORDER`) |
+| Primary skill | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) |
+| Other skills | Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`)<br>Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 2 |
+| Wrong answers or other items per question | not in the file |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Steps, in the right order | soap (picture), rubbing the hands (picture), rinsing with water (picture), drying with the towel (picture) |
+| Setting: Steps already in place | 0 |
+| Setting: Layout | row |
+| Setting: Tapping works instead of dragging | yes |
+| Pictures | only these 4: soap, rubbing the hands, rinsing with water, drying with the towel |
+| Instruction voice | **file missing** |
+| Status in the file | draft |
+| Note in the file | Four drawn steps: soap, rub, rinse, dry. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. The instruction voice is not recorded yet. |
+| Missing in the files | developmental level; value of the pass criterion; instruction voice: Arabic (boy), Arabic (girl), English; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">أغسل يديّ</span> | same | I wash my hands |
+| Instruction | <span dir="rtl">رتّب خطوات غسل اليدين، وابدأ بأول خطوة</span> | <span dir="rtl">رتّبي خطوات غسل اليدين، وابدئي بأول خطوة</span> | Put the steps of washing hands in order, starting with the first |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+### Picture set `CS-WORDS-01` (version 1, 36 items, 5 activities)
+
+Item names are read by the screen reader; some games also show them as text.
+
+| Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| <img src="../../content/shared/images/fruit/apple_red.webp" width="64" alt=""> | <span dir="rtl">تفاحة</span> | apple | group: fruit, kind: food, name: apple | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/banana.webp" width="64" alt=""> | <span dir="rtl">موزة</span> | banana | group: fruit, kind: food, name: banana | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/orange.webp" width="64" alt=""> | <span dir="rtl">برتقالة</span> | orange | group: fruit, kind: food, name: orange | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/grapes.webp" width="64" alt=""> | <span dir="rtl">عنب</span> | grapes | group: fruit, kind: food, name: grapes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/strawberry.webp" width="64" alt=""> | <span dir="rtl">فراولة</span> | strawberry | group: fruit, kind: food, name: strawberry | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/fruit/pear.webp" width="64" alt=""> | <span dir="rtl">كمثرى</span> | pear | group: fruit, kind: food, name: pear | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/carrot.webp" width="64" alt=""> | <span dir="rtl">جزرة</span> | carrot | group: food, kind: food, name: carrot | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/tomato.webp" width="64" alt=""> | <span dir="rtl">طماطم</span> | tomato | group: food, kind: food, name: tomato | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/bread.webp" width="64" alt=""> | <span dir="rtl">خبز</span> | bread | group: food, kind: food, name: bread | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/milk.webp" width="64" alt=""> | <span dir="rtl">حليب</span> | milk | group: food, kind: food, name: milk | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/egg.webp" width="64" alt=""> | <span dir="rtl">بيضة</span> | egg | group: food, kind: food, name: egg | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/cheese.webp" width="64" alt=""> | <span dir="rtl">جبنة</span> | cheese | group: food, kind: food, name: cheese | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/cat.webp" width="64" alt=""> | <span dir="rtl">قطة</span> | cat | group: animal, kind: animal, name: cat | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/dog.webp" width="64" alt=""> | <span dir="rtl">كلب</span> | dog | group: animal, kind: animal, name: dog | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/fish.webp" width="64" alt=""> | <span dir="rtl">سمكة</span> | fish | group: animal, kind: animal, name: fish | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/bird.webp" width="64" alt=""> | <span dir="rtl">عصفور</span> | bird | group: animal, kind: animal, name: bird | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/rabbit.webp" width="64" alt=""> | <span dir="rtl">أرنب</span> | rabbit | group: animal, kind: animal, name: rabbit | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/cow.webp" width="64" alt=""> | <span dir="rtl">بقرة</span> | cow | group: animal, kind: animal, name: cow | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/tshirt.webp" width="64" alt=""> | <span dir="rtl">تي شيرت</span> | T-shirt | group: clothes, kind: clothes, name: tshirt | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/trousers.webp" width="64" alt=""> | <span dir="rtl">بنطلون</span> | trousers | group: clothes, kind: clothes, name: trousers | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/shoes.webp" width="64" alt=""> | <span dir="rtl">حذاء</span> | shoes | group: clothes, kind: clothes, name: shoes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/hat.webp" width="64" alt=""> | <span dir="rtl">قبعة</span> | hat | group: clothes, kind: clothes, name: hat | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/socks.webp" width="64" alt=""> | <span dir="rtl">جوارب</span> | socks | group: clothes, kind: clothes, name: socks | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/clothes/jacket.webp" width="64" alt=""> | <span dir="rtl">جاكيت</span> | jacket | group: clothes, kind: clothes, name: jacket | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/cup.webp" width="64" alt=""> | <span dir="rtl">كوب</span> | cup | group: household, kind: household, name: cup | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/spoon.webp" width="64" alt=""> | <span dir="rtl">ملعقة</span> | spoon | group: household, kind: household, name: spoon | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/chair.webp" width="64" alt=""> | <span dir="rtl">كرسي</span> | chair | group: household, kind: household, name: chair | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/bed.webp" width="64" alt=""> | <span dir="rtl">سرير</span> | bed | group: household, kind: household, name: bed | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/lamp.webp" width="64" alt=""> | <span dir="rtl">مصباح</span> | lamp | group: household, kind: household, name: lamp | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | group: household, kind: household, name: toothbrush | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/car.webp" width="64" alt=""> | <span dir="rtl">سيارة</span> | car | group: vehicle, kind: vehicle, name: car | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/bus.webp" width="64" alt=""> | <span dir="rtl">حافلة</span> | bus | group: vehicle, kind: vehicle, name: bus | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/bicycle.webp" width="64" alt=""> | <span dir="rtl">دراجة</span> | bicycle | group: vehicle, kind: vehicle, name: bicycle | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/train.webp" width="64" alt=""> | <span dir="rtl">قطار</span> | train | group: vehicle, kind: vehicle, name: train | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/airplane.webp" width="64" alt=""> | <span dir="rtl">طائرة</span> | aeroplane | group: vehicle, kind: vehicle, name: airplane | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/vehicles/boat.webp" width="64" alt=""> | <span dir="rtl">قارب</span> | boat | group: vehicle, kind: vehicle, name: boat | yes | ☐ | ☐ | ☐ |   |
+
+<a id="act-sound_word-0001"></a>
+
+#### Hear the word – <span dir="rtl">اسمع الكلمة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SOUND_WORD-0001`, version 1 |
+| Game (engine) | Match sounds with pictures (`ENG.SOUND_PICTURE`) |
+| Primary skill | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`) |
+| Other skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`)<br>Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 2 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Kind of sound | spoken word |
+| Setting: Answers to choose from | 3 |
+| Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Demo activity of BK-119 (spoken words of CS-WORDS-01, text-to-speech drafts, D18), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">اسمع الكلمة</span> | same | Hear the word |
+| Instruction | <span dir="rtl">اسمع الكلمة، ثم المس صورتها</span> | <span dir="rtl">اسمعي الكلمة، ثم المسي صورتها</span> | Listen to the word, then tap its picture |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-sound_word-0002"></a>
+
+#### Words that belong together – <span dir="rtl">كلمات متقاربة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SOUND_WORD-0002`, version 1 |
+| Game (engine) | Match sounds with pictures (`ENG.SOUND_PICTURE`) |
+| Primary skill | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
+| Other skills | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`)<br>Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D2 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 3 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Kind of sound | spoken word |
+| Setting: Answers to choose from | 4 |
+| Setting: Wrong answers come from | same group |
+| Pictures | the game picks from all 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese, cat, dog, fish, bird, rabbit, cow, T-shirt, trousers, shoes, hat, socks, jacket, cup, spoon, chair, bed, lamp, toothbrush, car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Demo activity of BK-119 (spoken words of CS-WORDS-01, text-to-speech drafts, D18), demo placeholder pending D6: values are placeholders for the specialists; not a clinical setting. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">كلمات متقاربة</span> | same | Words that belong together |
+| Instruction | <span dir="rtl">اسمع الكلمة، ثم المس صورتها</span> | <span dir="rtl">اسمعي الكلمة، ثم المسي صورتها</span> | Listen to the word, then tap its picture |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-sound_word-0003"></a>
+
+#### Animal names – <span dir="rtl">أسماء الحيوانات</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SOUND_WORD-0003`, version 1 |
+| Game (engine) | Match sounds with pictures (`ENG.SOUND_PICTURE`) |
+| Primary skill | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`) |
+| Other skills | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`)<br>Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 2 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Kind of sound | spoken word |
+| Setting: Answers to choose from | 3 |
+| Pictures | the game picks from 6 of the 36 pictures of the set: cat, dog, fish, bird, rabbit, cow |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | The names of six animals. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">أسماء الحيوانات</span> | same | Animal names |
+| Instruction | <span dir="rtl">اسمع الكلمة، ثم المس صورتها</span> | <span dir="rtl">اسمعي الكلمة، ثم المسي صورتها</span> | Listen to the word, then tap its picture |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-sound_word-0004"></a>
+
+#### Hear the vehicle – <span dir="rtl">اسمع المركبة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SOUND_WORD-0004`, version 1 |
+| Game (engine) | Match sounds with pictures (`ENG.SOUND_PICTURE`) |
+| Primary skill | Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`) |
+| Other skills | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`)<br>Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D1 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 6 |
+| Wrong answers or other items per question | 1 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Kind of sound | spoken word |
+| Setting: Answers to choose from | 2 |
+| Pictures | the game picks from 6 of the 36 pictures of the set: car, bus, bicycle, train, aeroplane, boat |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Two pictures: the first step. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">اسمع المركبة</span> | same | Hear the vehicle |
+| Instruction | <span dir="rtl">اسمع الكلمة، ثم المس صورتها</span> | <span dir="rtl">اسمعي الكلمة، ثم المسي صورتها</span> | Listen to the word, then tap its picture |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
+<a id="act-sound_word-0005"></a>
+
+#### Food I hear – <span dir="rtl">طعام أسمعه</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `ACT-SOUND_WORD-0005`, version 1 |
+| Game (engine) | Match sounds with pictures (`ENG.SOUND_PICTURE`) |
+| Primary skill | Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`) |
+| Other skills | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`)<br>Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`) |
+| Age | not in the files (there is no age field) |
+| Developmental level | **not set** |
+| Difficulty label | D3 (what the label means is not defined yet) |
+| Pass criterion | value **not set** (measure in the file: `accuracy_independent`) |
+| Questions per activity | 8 |
+| Wrong answers or other items per question | 3 |
+| Time limit | none |
+| Wrong answers before the app shows the answer by itself | 3 |
+| Help (hints) | steps 1 → 2 → 3 → 4, help button: yes, by itself after wrong answers: 2, by itself after waiting: never |
+| Automatic change of difficulty | fixed |
+| Reward | type: stars, animation: gentle, sound: soft |
+| Setting: Kind of sound | spoken word |
+| Setting: Answers to choose from | 4 |
+| Setting: Wrong answers come from | same group |
+| Pictures | the game picks from 12 of the 36 pictures of the set: apple, banana, orange, grapes, strawberry, pear, carrot, tomato, bread, milk, egg, cheese |
+| Instruction voice | computer test voice |
+| Status in the file | draft |
+| Note in the file | Twelve words of food, the pictures close to each other. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
+| Missing in the files | developmental level; value of the pass criterion; learning objective; specialist notes |
+
+| Text | Arabic, to a boy | Arabic, to a girl | English |
+| --- | --- | --- | --- |
+| Name | <span dir="rtl">طعام أسمعه</span> | same | Food I hear |
+| Instruction | <span dir="rtl">اسمع الكلمة، ثم المس صورتها</span> | <span dir="rtl">اسمعي الكلمة، ثم المسي صورتها</span> | Listen to the word, then tap its picture |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Developmental level to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Pass criterion to use: \_\_\_\_\_\_\_\_\_\_\_\_  
+Notes:
+
+---
+
 ## Part 2: off-screen tasks
 
 Tasks for parents and child away from the screen.
+
+<a id="ost-aca-0001"></a>
+
+### Counting the stairs – <span dir="rtl">نعدّ السلم</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ACA-0001`, version 1 |
+| Primary skill | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نعدّ السلم</span> | Counting the stairs |
+| Task | <span dir="rtl">وإنتوا طالعين السلم، عدّوا كل سلمة مع بعض بصوت عالي.</span> | On the way up the stairs, count each step together out loud. |
+| What it trains | <span dir="rtl">عدّ الحاجات واحدة واحدة.</span> | Counting things one by one. |
+| How to help | <span dir="rtl">امسكوا إيد طفلك طول الوقت. قولوا رقم مع كل خطوة، وابدأوا بـ 3 سلالم بس. لو مفيش سلم، عدّوا خطواتكم في الصالة.</span> | Hold your child's hand all the time. Say one number with each step and start with only three steps. No stairs? Count your steps in the living room. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">عدّوا إنتوا، وخلّوا طفلك يقول آخر رقم بس.</span> | You count, and let your child say only the last number. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aca-0002"></a>
+
+### Number hunt – <span dir="rtl">ندوّر على الأرقام</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ACA-0002`, version 1 |
+| Primary skill | Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">ندوّر على الأرقام</span> | Number hunt |
+| Task | <span dir="rtl">لفّوا في البيت ودوّروا على الأرقام: على الساعة، والنتيجة، والريموت، وباب الشقة.</span> | Walk around the home and look for numbers: on the clock, the calendar, the remote control and the front door. |
+| What it trains | <span dir="rtl">معرفة شكل الأرقام وأسمائها.</span> | Knowing what numbers look like and what they are called. |
+| How to help | <span dir="rtl">اختاروا رقم واحد النهارده، زي 2، ودوّروا عليه في كل حتة. شاوروا عليه وقولوا اسمه.</span> | Choose one number for today, like 2, and look for it everywhere. Point to it and say its name. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">شاوروا على الرقم بنفسكم، وخلّوا طفلك يحط صباعه عليه.</span> | Point to the number yourself and let your child put a finger on it. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aca-0003"></a>
+
+### More or fewer? – <span dir="rtl">أكتر ولا أقل؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ACA-0003`, version 1 |
+| Primary skill | Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">أكتر ولا أقل؟</span> | More or fewer? |
+| Task | <span dir="rtl">حطوا معلقتين في طبق و5 معالق في طبق تاني، وشوفوا مع بعض أنهي طبق فيه أكتر.</span> | Put two spoons on one plate and five on another, and see together which plate has more. |
+| What it trains | <span dir="rtl">معرفة الأكتر والأقل.</span> | Knowing more and fewer. |
+| How to help | <span dir="rtl">اسألوا: "فين الأكتر؟" واستنوا طفلك يشاور. بعدها انقلوا معالق من طبق للتاني واسألوا تاني.</span> | Ask "Which one has more?" and wait for your child to point. Then move some spoons to the other plate and ask again. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">خلّوا الفرق كبير وواضح: معلقة واحدة قدام معالق كتير.</span> | Make the difference big and clear: one spoon next to many spoons. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aca-0004"></a>
+
+### Drawing in flour – <span dir="rtl">نرسم في الدقيق</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ACA-0004`, version 1 |
+| Primary skill | Writing readiness / <span dir="rtl">الاستعداد للكتابة</span> (`ACA.WRR`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نرسم في الدقيق</span> | Drawing in flour |
+| Task | <span dir="rtl">افردوا شوية دقيق في صينية، وارسموا فيها خطوط ودواير بالصباع.</span> | Spread a little flour on a tray and draw lines and circles in it with a finger. |
+| What it trains | <span dir="rtl">الاستعداد للكتابة بحركة الصباع.</span> | Getting ready to write by moving a finger. |
+| How to help | <span dir="rtl">ارسموا خط الأول، وخلّوا طفلك يمشي عليه بصباعه، وبعدها يرسم لوحده. هزّوا الصينية وابدأوا من جديد. خليكم جنبه عشان الدقيق ما يروحش في العين أو البق.</span> | Draw a line first, let your child follow it with a finger, then draw alone. Shake the tray and start again. Stay close so that the flour stays away from eyes and mouth. |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">سيبوا طفلك يلعب بالدقيق زي ما يحب، وارسموا إنتوا خط واحد جنبه.</span> | Let your child play with the flour freely, and draw one line next to them. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-att-0001"></a>
+
+### Move and stop – <span dir="rtl">نمشي ونقف</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ATT-0001`, version 1 |
+| Primary skill | Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نمشي ونقف</span> | Move and stop |
+| Task | <span dir="rtl">شغّلوا أغنية واتحركوا مع بعض. لما الأغنية تقف، كله يقف زي التمثال.</span> | Play a song and move together. When the song stops, everybody stands still like a statue. |
+| What it trains | <span dir="rtl">إنه يوقّف حركته لما يسمع العلامة.</span> | Stopping a movement when there is a signal. |
+| How to help | <span dir="rtl">فضّوا مكان على الأرض الأول. العبوا مع طفلك وقفوا إنتوا كمان. قولوا "نقف!" مع وقوف الأغنية.</span> | Clear a space on the floor first. Play along and stop too. Say "stop!" when the song stops. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">امسكوا إيد طفلك وقفوا مع بعض، وخلّوا وقت الوقوف ثانية واحدة.</span> | Hold your child's hand, stop together, and keep the stop only one second long. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-att-0002"></a>
+
+### Where is the toy? – <span dir="rtl">فين اللعبة؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ATT-0002`, version 1 |
+| Primary skill | Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">فين اللعبة؟</span> | Where is the toy? |
+| Task | <span dir="rtl">حطوا لعبة بيحبها طفلك في مكان باين وسط حاجات الأوضة، وخلّوه يدوّر عليها بعينيه.</span> | Put a toy your child likes in plain sight among the things in the room, and let your child look for it. |
+| What it trains | <span dir="rtl">التدوير بالعين على حاجة وسط حاجات كتير.</span> | Searching with the eyes among many things. |
+| How to help | <span dir="rtl">خلّوا اللعبة باينة ومش عالية، عشان طفلك ما يطلعش على حاجة. قولوا "قرّبت" لما يقرّب. بدّلوا: طفلك يحطها وإنتوا تدوّروا.</span> | Keep the toy visible and low, so that nobody climbs. Say "getting close" when your child is near. Then swap: your child places it and you look. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">حطوا اللعبة وسط 3 حاجات بس، وشاوروا ناحيتها.</span> | Put the toy among only three things and point towards it. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-att-0003"></a>
+
+### Folding towels – <span dir="rtl">نطبّق الفوط</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ATT-0003`, version 1 |
+| Primary skill | Sustained attention / <span dir="rtl">الانتباه المستمر</span> (`ATT.SUS`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نطبّق الفوط</span> | Folding towels |
+| Task | <span dir="rtl">بعد الغسيل، طبّقوا 4 فوط صغيرة مع بعض لحد ما تخلص.</span> | After the laundry, fold four small towels together until they are all done. |
+| What it trains | <span dir="rtl">إنه يكمّل حاجة واحدة لحد آخرها.</span> | Staying with one thing until it is finished. |
+| How to help | <span dir="rtl">حطوا الفوط الأربعة قدام طفلك عشان يشوف فاضل كام. اقعدوا جنبه واقفلوا التليفزيون. لما تخلصوا، قولوا "خلصنا!"</span> | Put all four towels in front of your child to show how many are left. Sit close and turn the TV off. When you finish, say "all done!" |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">طبّقوا فوطة واحدة بس، وخلّوا طفلك يعمل آخر طبقة.</span> | Fold only one towel and let your child do the last fold. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-att-0004"></a>
+
+### Change the move – <span dir="rtl">نبدّل الحركة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-ATT-0004`, version 1 |
+| Primary skill | Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نبدّل الحركة</span> | Change the move |
+| Task | <span dir="rtl">قولوا أسماء حيوانات، وطفلك يسقّف مع كل اسم. بعد شوية بدّلوا: بدل التسقيف يرفع إيده.</span> | Say names of animals; your child claps at each one. After a while, change: raise a hand instead of clapping. |
+| What it trains | <span dir="rtl">إنه يبدّل من طريقة لطريقة تانية.</span> | Changing from one way of playing to another. |
+| How to help | <span dir="rtl">قولوا بوضوح: "دلوقتي هنبدّل!" ووروا الحركة الجديدة مرتين قبل ما تبدأوا.</span> | Say clearly "Now we change!" and show the new move twice before you start. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">خلّيكم على حركة واحدة النهارده، وجربوا التبديل يوم تاني.</span> | Keep one move for today and try the change another day. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aud-0001"></a>
+
+### Sounds of our home – <span dir="rtl">أصوات بيتنا</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-AUD-0001`, version 1 |
+| Primary skill | Identifying environmental sounds / <span dir="rtl">التعرّف على أصوات البيئة</span> (`AUD.ENV`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">أصوات بيتنا</span> | Sounds of our home |
+| Task | <span dir="rtl">اقعدوا ساكتين دقيقة، واسمعوا مع بعض أصوات البيت والشارع، وبعدها قولوا سمعتوا إيه.</span> | Sit quietly for a minute, listen to the sounds of the home and the street together, then say what you heard. |
+| What it trains | <span dir="rtl">معرفة الأصوات اللي حوالينا.</span> | Knowing the sounds around us. |
+| How to help | <span dir="rtl">اقفلوا التليفزيون. لما تسمعوا صوت، زي التلاجة أو الأسانسير أو عربية، اسألوا: "إيه ده؟" لو هتقفوا جنب الشباك، يكون مقفول وإنتوا جنبه.</span> | Turn the TV off. When you hear a sound, like the fridge, the lift or a car, ask "What is that?" If you stand by a window, keep it closed and stay close. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">اعملوا إنتوا صوت واحد معروف، زي خبط الباب، وخلّوا طفلك يعرفه.</span> | Make one well-known sound yourself, like a knock on the door, and let your child guess it. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aud-0002"></a>
+
+### Bring it, put it – <span dir="rtl">هات وحطّ</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-AUD-0002`, version 1 |
+| Primary skill | Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">هات وحطّ</span> | Bring it, put it |
+| Task | <span dir="rtl">اطلبوا من طفلك طلب قصير بالكلام بس: "هات المخدة"، وبعدها "حطها على الكنبة".</span> | Ask for something short with words only: "Bring the pillow", then "Put it on the sofa". |
+| What it trains | <span dir="rtl">إنه يسمع الطلب ويعمله.</span> | Listening to a request and doing it. |
+| How to help | <span dir="rtl">قولوا الطلب مرة واحدة بهدوء واستنوا شوية. لما ينجح طلب واحد، جربوا طلبين ورا بعض. اختاروا حاجات خفيفة وما بتتكسرش.</span> | Say it once, calmly, and wait a little. When one request works, try two in a row. Choose light things that do not break. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">شاوروا على الحاجة وإنتوا بتتكلموا، وروحوا مع بعض تجيبوها.</span> | Point to the thing while you speak and fetch it together. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aud-0003"></a>
+
+### Shopping list – <span dir="rtl">طلبات السوبرماركت</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-AUD-0003`, version 1 |
+| Primary skill | Auditory memory / <span dir="rtl">الذاكرة السمعية</span> (`AUD.MEM`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">طلبات السوبرماركت</span> | Shopping list |
+| Task | <span dir="rtl">العبوا سوبرماركت في المطبخ: قولوا حاجتين، زي "عيش وخيار"، وطفلك يفتكرهم ويجيبهم.</span> | Play shop in the kitchen: name two things, like "bread and cucumber", and your child remembers and brings them. |
+| What it trains | <span dir="rtl">إنه يفتكر الكلام اللي سمعه.</span> | Remembering words that were heard. |
+| How to help | <span dir="rtl">حطوا 5 حاجات خفيفة على الترابيزة، بعيد عن البوتاجاز والسكاكين. قولوا الحاجتين وخلّوا طفلك يكررهم قبل ما يروح.</span> | Put five light things on the table, away from the cooker and knives. Name the two things and let your child repeat them before going. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">ابدأوا بحاجة واحدة، وقولوها تاني لما يطلب.</span> | Start with one thing and say it again when asked. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-aud-0004"></a>
+
+### Tap like me – <span dir="rtl">خبّط زيي</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-AUD-0004`, version 1 |
+| Primary skill | Sound sequencing / <span dir="rtl">ترتيب الأصوات</span> (`AUD.SEQ`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">خبّط زيي</span> | Tap like me |
+| Task | <span dir="rtl">خبّطوا على الترابيزة بإيديكم خبطتين، وطفلك يخبّط زيكم. بعدها غيّروا الخبطات.</span> | Tap twice on the table with your hands and let your child tap the same. Then change the taps. |
+| What it trains | <span dir="rtl">إنه يفتكر ترتيب الأصوات ويعيده.</span> | Remembering the order of sounds and repeating it. |
+| How to help | <span dir="rtl">ابدأوا بخبطتين هاديين، وبعدها خبطة عالية وخبطة واطية. خلّوا طفلك يعمل هو كمان خبطات وإنتوا تقلّدوه.</span> | Start with two soft taps, then one loud and one soft. Let your child make taps too, and copy them. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">ارجعوا لخبطة واحدة، وخبّطوا مع بعض في نفس الوقت.</span> | Go back to one tap and tap together at the same time. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-cog-0001"></a>
+
+### What is missing? – <span dir="rtl">إيه اللي اختفى؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-COG-0001`, version 1 |
+| Primary skill | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">إيه اللي اختفى؟</span> | What is missing? |
+| Task | <span dir="rtl">حطوا 3 حاجات من البيت تحت فوطة، زي كوباية بلاستيك ومعلقة ولعبة. شيلوا واحدة من غير ما طفلك يشوف، واسألوا: "إيه اللي اختفى؟"</span> | Put three things from home under a towel, like a plastic cup, a spoon and a toy. Take one away secretly and ask "What is missing?" |
+| What it trains | <span dir="rtl">إنه يفتكر حاجات شافها.</span> | Remembering things that were seen. |
+| How to help | <span dir="rtl">سمّوا الحاجات التلاتة مع بعض الأول. ادّوا طفلك وقت يفكّر. بدّلوا الأدوار: طفلك يخبّي وإنتوا تعرفوا.</span> | Name the three things together first. Give your child time to think. Swap roles: your child hides and you guess. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">استخدموا حاجتين بس، أو ورّوا طرف الحاجة المستخبية.</span> | Use only two things, or show a corner of the hidden one. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-cog-0002"></a>
+
+### Vegetable or fruit? – <span dir="rtl">خضار ولا فاكهة؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-COG-0002`, version 1 |
+| Primary skill | Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">خضار ولا فاكهة؟</span> | Vegetable or fruit? |
+| Task | <span dir="rtl">وإنتوا بتفضّوا شنطة السوق، حطوا الخضار في طبق والفاكهة في طبق تاني.</span> | While you empty the shopping bag, put the vegetables in one bowl and the fruit in another. |
+| What it trains | <span dir="rtl">تقسيم الحاجات لمجموعات.</span> | Putting things into groups. |
+| How to help | <span dir="rtl">امسكوا حاجة وقولوا اسمها واسألوا: "دي تروح فين؟" ابدأوا بنوعين بس: طماطم وبرتقان. خليكم جنب طفلك، والحاجات الصغيرة زي العنب تتشال بعيد.</span> | Hold one thing, say its name and ask "Where does it go?" Start with only two kinds: tomatoes and oranges. Stay close and keep small things such as grapes away. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">حطوا إنتوا أول حاجة في كل طبق، وخلّوا طفلك يكمّل الباقي.</span> | Put the first one in each bowl yourself and let your child do the rest. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-cog-0003"></a>
+
+### A sandwich in order – <span dir="rtl">ساندوتش بالترتيب</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-COG-0003`, version 1 |
+| Primary skill | Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">ساندوتش بالترتيب</span> | A sandwich in order |
+| Task | <span dir="rtl">اعملوا ساندوتش جبنة مع بعض، وقولوا الخطوات: الأول العيش، بعدين الجبنة، وفي الآخر نقفله.</span> | Make a cheese sandwich together and say the steps: first the bread, then the cheese, and last we close it. |
+| What it trains | <span dir="rtl">ترتيب خطوات حاجة بيعملها كل يوم.</span> | Putting the steps of an everyday thing in order. |
+| How to help | <span dir="rtl">جهّزوا العيش مفتوح، وخلّوا طفلك يفرد الجبنة بضهر المعلقة، من غير سكينة. اسألوا قبل كل خطوة: "وبعدين؟"</span> | Open the bread yourself and let your child spread the cheese with the back of a spoon, no knife. Before each step ask "And then?" |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">اعملوا إنتوا أول خطوتين، وخلّوا طفلك يقفل الساندوتش.</span> | Do the first two steps yourself and let your child close the sandwich. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-cog-0004"></a>
+
+### Float or sink? – <span dir="rtl">يعوم ولا يغرق؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-COG-0004`, version 1 |
+| Primary skill | Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">يعوم ولا يغرق؟</span> | Float or sink? |
+| Task | <span dir="rtl">املوا طبق غويط بشوية مية، وجربوا: المعلقة تعوم ولا تغرق؟ والكوباية البلاستيك؟</span> | Put a little water in a deep dish and try: does the spoon float or sink? And the plastic cup? |
+| What it trains | <span dir="rtl">معرفة إن كل حاجة بنعملها بيحصل بعدها حاجة.</span> | Seeing that what we do makes something happen. |
+| How to help | <span dir="rtl">اسألوا قبل كل مرة: "هيحصل إيه؟" وبعدها جربوا. استخدموا حاجات كبيرة ما تتبلعش. ما تسيبوش طفلك لوحده مع المية ولا دقيقة، وفضّوا الطبق أول ما تخلصوا.</span> | Before each try ask "What will happen?", then test it. Use big things that cannot be swallowed. Never leave your child alone with the water, not even for a minute, and empty the dish as soon as you finish. |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">سيبوا طفلك يحط الحاجات بنفسه من غير أسئلة، وقولوا إنتوا اللي حصل.</span> | Let your child drop the things in without questions, and say what happened yourself. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
 
 <a id="ost-dls-0001"></a>
 
@@ -1982,6 +4612,62 @@ Notes:
 
 ---
 
+<a id="ost-dls-0004"></a>
+
+### Steps before sleep – <span dir="rtl">خطوات قبل النوم</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-DLS-0004`, version 1 |
+| Primary skill | Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) |
+| Times per week | 5 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">خطوات قبل النوم</span> | Steps before sleep |
+| Task | <span dir="rtl">اعملوا نفس الـ 3 خطوات كل ليلة: البيجاما، غسيل السنان، وبعدها الحدوتة.</span> | Do the same three steps every night: pyjamas, brushing teeth, then the story. |
+| What it trains | <span dir="rtl">معرفة ترتيب خطوات اليوم.</span> | Knowing the order of the day. |
+| How to help | <span dir="rtl">قولوا قبل كل خطوة: "الأول البيجاما، وبعدين السنان". بعد كام يوم اسألوا طفلك: "وبعدين إيه؟" خليكم جنبه في الحمام.</span> | Before each step say "First pyjamas, then teeth". After a few days ask your child "And then?" Stay close in the bathroom. |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، 5 مرات في الأسبوع.</span> | About 10 minutes, five times a week. |
+| If the child gets frustrated | <span dir="rtl">ساعدوا في الخطوة اللي مش حابّها، وخلّوا الحدوتة دايمًا في الآخر.</span> | Help with the step your child does not like, and always keep the story for the end. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-dls-0005"></a>
+
+### Setting the table – <span dir="rtl">نجهّز السفرة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-DLS-0005`, version 1 |
+| Primary skill | Independence / <span dir="rtl">الاستقلالية</span> (`DLS.IND`) |
+| Times per week | 5 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نجهّز السفرة</span> | Setting the table |
+| Task | <span dir="rtl">قبل الغدا، خلّوا طفلك يحط طبق بلاستيك ومعلقة لكل واحد في العيلة.</span> | Before lunch, let your child put a plastic plate and a spoon for everybody in the family. |
+| What it trains | <span dir="rtl">إنه يعمل حاجات في البيت بمساعدة أقل.</span> | Doing things at home with less help. |
+| How to help | <span dir="rtl">ادّوا طفلك حاجة واحدة كل مرة، وقولوا: "دي لبابا". السكاكين والإزاز والأكل السخن عليكم إنتوا.</span> | Give your child one thing at a time and say "This is for Daddy". You take care of knives, glasses and hot food. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 5 مرات في الأسبوع.</span> | About 5 to 10 minutes, five times a week. |
+| If the child gets frustrated | <span dir="rtl">خلّوا طفلك يحط طبقه هو بس، واشكروه.</span> | Let your child put only their own plate, and say thank you. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
 <a id="ost-lng-0001"></a>
 
 ### Naming things at home – <span dir="rtl">تسمية حاجات البيت</span>
@@ -2010,13 +4696,97 @@ Notes:
 
 ---
 
+<a id="ost-lng-0002"></a>
+
+### Family photos – <span dir="rtl">صور العيلة</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-LNG-0002`, version 1 |
+| Primary skill | Describing pictures / <span dir="rtl">وصف الصور</span> (`LNG.DES`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">صور العيلة</span> | Family photos |
+| Task | <span dir="rtl">اتفرجوا على صورة من صور العيلة، واحكوا مع بعض: مين ده؟ وبيعمل إيه؟</span> | Look at a family photo and talk about it together: who is this? What are they doing? |
+| What it trains | <span dir="rtl">إنه يوصف اللي شايفه في الصورة.</span> | Telling what is in a picture. |
+| How to help | <span dir="rtl">قولوا جملة قصيرة الأول: "تيتة بتضحك"، وبعدها استنوا طفلك يقول حاجة. الكلمة الواحدة كويسة، والإشارة كمان كويسة.</span> | Say a short sentence first, like "Grandma is laughing", then wait for your child to say something. One word is good, and pointing is good too. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">اسألوا "فين بابا؟" وخلّوا طفلك يشاور بس.</span> | Ask "Where is Daddy?" and let your child only point. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-lng-0003"></a>
+
+### Bedtime story – <span dir="rtl">حدوتة قبل النوم</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-LNG-0003`, version 1 |
+| Primary skill | Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">حدوتة قبل النوم</span> | Bedtime story |
+| Task | <span dir="rtl">احكوا حدوتة قصيرة قبل النوم، وبعدها اسألوا سؤال واحد: "مين كان في الحدوتة؟"</span> | Tell a short story before sleep, then ask one question: "Who was in the story?" |
+| What it trains | <span dir="rtl">فهم الحدوتة.</span> | Understanding a story. |
+| How to help | <span dir="rtl">احكوا بهدوء وبجُمل قصيرة، واحكوا نفس الحدوتة كذا يوم ورا بعض. وقّفوا شوية قبل الآخر، وخلّوا طفلك يقول إيه اللي هيحصل.</span> | Speak calmly in short sentences, and tell the same story a few days in a row. Pause before the end and let your child say what will happen. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">قصّروا الحدوتة، وجاوبوا على السؤال مع بعض.</span> | Make the story shorter and answer the question together. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-lng-0004"></a>
+
+### Which one would you like? – <span dir="rtl">تحب إيه؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-LNG-0004`, version 1 |
+| Primary skill | Expressive language / <span dir="rtl">اللغة التعبيرية</span> (`LNG.EXP`) |
+| Times per week | 5 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">تحب إيه؟</span> | Which one would you like? |
+| Task | <span dir="rtl">قبل الأكل أو اللبس، ورّوا طفلك حاجتين واسألوا: "عايز ده ولا ده؟" واستنوا يختار.</span> | Before eating or dressing, show your child two things and ask "This one or this one?", then wait for a choice. |
+| What it trains | <span dir="rtl">إنه يعبّر عن اللي عايزه.</span> | Showing what one wants. |
+| How to help | <span dir="rtl">امسكوا الحاجتين قدام عينيه وقولوا اسم كل واحدة. اقبلوا الكلمة أو الإشارة أو البصّة، وقولوا إنتوا الكلمة: "عايز موز!"</span> | Hold both things at eye level and name each one. Accept a word, a point or a look, and say the word yourself: "You want the banana!" |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 5 مرات في الأسبوع.</span> | About 5 to 10 minutes, five times a week. |
+| If the child gets frustrated | <span dir="rtl">قدّموا الحاجة اللي بيحبها وحاجة تانية مش بيحبها، عشان الاختيار يبقى سهل.</span> | Offer something your child loves and something your child does not like, so that choosing is easy. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
 <a id="ost-mot-0001"></a>
 
 ### Threading big beads – <span dir="rtl">خرز كبير في خيط</span>
 
 | What | In the files |
 | --- | --- |
-| ID and version | `OST-MOT-0001`, version 1 |
+| ID and version | `OST-MOT-0001`, version 2 |
 | Primary skill | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) |
 | Times per week | 3 |
 | Age and level | not in the files (there is no field for them) |
@@ -2029,7 +4799,7 @@ Notes:
 | Name | <span dir="rtl">خرز كبير في خيط</span> | Threading big beads |
 | Task | <span dir="rtl">خرّزوا خرز كبير أو مكرونة في رباط جزمة مع بعض.</span> | Thread big beads or pasta onto a shoelace together. |
 | What it trains | <span dir="rtl">استخدام عضلات الإيد والصوابع الصغيرة.</span> | Using the small muscles of the hands and fingers. |
-| How to help | <span dir="rtl">ثبّتوا الرباط عشان طفلك بس يزق الخرزة. ابدأوا بخرز كبير.</span> | Hold the lace still so your child only pushes the bead. Use big beads first. |
+| How to help | <span dir="rtl">ثبّتوا الرباط عشان طفلك بس يزق الخرزة. ابدأوا بخرز كبير. خليكم جنب طفلك: الخرز والمكرونة ما يتحطوش في البق.</span> | Hold the lace still so your child only pushes the bead. Use big beads first. Stay close: beads and pasta do not go in the mouth. |
 | How long and how often | <span dir="rtl">حوالي 10 دقايق، 3 مرات في الأسبوع.</span> | About 10 minutes, three times a week. |
 | If the child gets frustrated | <span dir="rtl">استخدموا خرز أقل وأكبر، أو حطوا إيدكم فوق إيد طفلك في أول كام خرزة.</span> | Use fewer and bigger beads, or put your hand over your child's hand for the first ones. |
 
@@ -2060,6 +4830,62 @@ Notes:
 | How to help | <span dir="rtl">ورّوا طفلك شكل واحد، وبعدها خلّوه يقلّده. سمّوا كل شكل بتعملوه.</span> | Show one shape, then let your child copy it. Name each shape you make. |
 | How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
 | If the child gets frustrated | <span dir="rtl">خلّوا العجين أنعم، واكتفوا بشكل واحد: الكورة.</span> | Make the dough softer and keep only one shape, the ball. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-mot-0003"></a>
+
+### Pillow path – <span dir="rtl">طريق المخدات</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-MOT-0003`, version 1 |
+| Primary skill | Motor planning / <span dir="rtl">التخطيط الحركي</span> (`MOT.PLN`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">طريق المخدات</span> | Pillow path |
+| Task | <span dir="rtl">اعملوا طريق على الأرض بالمخدات: نمشي عليها، ونلف حوالين الكرسي، ونزحف تحت الترابيزة.</span> | Make a path on the floor with pillows: step on them, walk around the chair and crawl under the table. |
+| What it trains | <span dir="rtl">إنه يخطّط حركته وينفّذها.</span> | Planning a movement and doing it. |
+| How to help | <span dir="rtl">اعملوا الطريق قدام طفلك وهو يتفرج، وبعدها يجرّب. خلّوا المخدات على سجادة ما بتزحلقش، بعيد عن الحروف الحادة والبلكونة، وخليكم جنبه.</span> | Go through the path while your child watches, then let your child try. Put the pillows on a rug that does not slip, away from sharp corners and the balcony, and stay close. |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">خلّوها خطوتين بس، وامسكوا إيد طفلك.</span> | Keep only two steps and hold your child's hand. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-mot-0004"></a>
+
+### Tearing paper – <span dir="rtl">نقطّع ورق بإيدينا</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-MOT-0004`, version 1 |
+| Primary skill | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نقطّع ورق بإيدينا</span> | Tearing paper |
+| Task | <span dir="rtl">قطّعوا ورق جرايد قديم بإيديكم حتت كبيرة، من غير مقص، واعملوا منها كورة.</span> | Tear old newspaper into big pieces with your hands, no scissors, and make a ball out of them. |
+| What it trains | <span dir="rtl">تقوية استخدام الصوابع.</span> | Using the fingers with more practice. |
+| How to help | <span dir="rtl">ابدأوا القطع بنفسكم من طرف الورقة، وخلّوا طفلك يكمّل الشد. اغسلوا إيديكم بعدها، وخلّوا الورق بعيد عن البق.</span> | Start the tear at the edge of the paper and let your child pull it further. Wash hands afterwards and keep the paper away from the mouth. |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">استخدموا ورق مناديل، بيتقطع أسهل.</span> | Use paper tissues; they tear more easily. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -2122,6 +4948,174 @@ Notes:
 
 ---
 
+<a id="ost-soc-0003"></a>
+
+### Faces in the mirror – <span dir="rtl">وشوش في المراية</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-SOC-0003`, version 1 |
+| Primary skill | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">وشوش في المراية</span> | Faces in the mirror |
+| Task | <span dir="rtl">اقفوا قدام المراية مع بعض، واعملوا وش فرحان، وبعدها زعلان، وبعدها مستغرب.</span> | Stand in front of the mirror together and make a happy face, then a sad one, then a surprised one. |
+| What it trains | <span dir="rtl">معرفة المشاعر من الوش.</span> | Knowing feelings from a face. |
+| How to help | <span dir="rtl">سمّوا كل وش: "أنا فرحان!" وخلّوا طفلك يقلّده، وبعدها يعمل هو وش وإنتوا تعرفوه.</span> | Name each face: "I am happy!" Let your child copy it, then make a face for you to guess. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">اكتفوا بالوش الفرحان، واضحكوا مع بعض.</span> | Keep only the happy face and laugh together. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-soc-0004"></a>
+
+### Hello and goodbye – <span dir="rtl">نسلّم ونقول باي</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-SOC-0004`, version 1 |
+| Primary skill | Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">نسلّم ونقول باي</span> | Hello and goodbye |
+| Task | <span dir="rtl">اتدرّبوا على السلام بالعروسة أو الدبدوب: نخبّط على الباب، نقول "أهلًا"، وفي الآخر "باي".</span> | Practise greetings with a doll or teddy: knock on the door, say "hello", and at the end "goodbye". |
+| What it trains | <span dir="rtl">معرفة نقول إيه لما نقابل حد ولما يمشي.</span> | Knowing what to say when we meet somebody and when they leave. |
+| How to help | <span dir="rtl">خلّوا الدبدوب يسلّم على طفلك الأول. شاوروا بإيديكم وإنتوا بتتكلموا. بعدها جربوا مع حد من العيلة.</span> | Let the teddy greet your child first. Wave while you speak. Later, try it with someone from the family. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">التلويح بالإيد كفاية. ما تضغطوش على طفلك يسلّم على حد.</span> | A wave of the hand is enough. Do not push your child to greet anybody. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-vis-0001"></a>
+
+### Colour of the day – <span dir="rtl">لون النهارده</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-VIS-0001`, version 1 |
+| Primary skill | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`) |
+| Times per week | 3 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">لون النهارده</span> | Colour of the day |
+| Task | <span dir="rtl">اختاروا لون، زي الأحمر، ولمّوا 3 حاجات من البيت بنفس اللون في صندوق.</span> | Choose a colour, like red, and collect three things of that colour from the home in a box. |
+| What it trains | <span dir="rtl">معرفة الألوان.</span> | Knowing colours. |
+| How to help | <span dir="rtl">البسوا أو امسكوا حاجة باللون ده عشان طفلك يقارن. قولوا اسم اللون مع كل حاجة: "كوباية حمرا". اختاروا حاجات ما بتتكسرش.</span> | Wear or hold something of that colour so that your child can compare. Say the colour with each thing: "a red cup". Choose things that do not break. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، 3 مرات في الأسبوع.</span> | About 5 to 10 minutes, three times a week. |
+| If the child gets frustrated | <span dir="rtl">حطوا قدام طفلك حاجتين بس، واسألوا: "فين الأحمر؟"</span> | Put only two things in front of your child and ask "Which one is red?" |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-vis-0002"></a>
+
+### Pairs of socks – <span dir="rtl">كل شراب وأخوه</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-VIS-0002`, version 1 |
+| Primary skill | Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">كل شراب وأخوه</span> | Pairs of socks |
+| Task | <span dir="rtl">بعد الغسيل، حطوا الشرابات على السرير، ودوّروا مع بعض على كل شراب وأخوه.</span> | After the laundry, put the socks on the bed and find the two that go together. |
+| What it trains | <span dir="rtl">إنه يلاقي الحاجات اللي زي بعض.</span> | Finding things that are the same. |
+| How to help | <span dir="rtl">ابدأوا بـ 3 أجواز مختلفين خالص. ارفعوا شراب واسألوا: "فين اللي زيه؟"</span> | Start with three pairs that look very different. Hold up a sock and ask "Where is the same one?" |
+| How long and how often | <span dir="rtl">حوالي 10 دقايق، مرتين في الأسبوع.</span> | About 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">حطوا قدام طفلك شرابين بس، أو قرّبوا الاتنين الصح من بعض.</span> | Show only two socks, or move the right two closer together. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-vis-0003"></a>
+
+### Where is the pillow? – <span dir="rtl">المخدة فين؟</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-VIS-0003`, version 1 |
+| Primary skill | Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">المخدة فين؟</span> | Where is the pillow? |
+| Task | <span dir="rtl">العبوا بمخدة صغيرة: حطوها فوق الكرسي، تحت الترابيزة، جنب الباب، وقولوا المكان مع بعض.</span> | Play with a small pillow: put it on the chair, under the table, next to the door, and say the place together. |
+| What it trains | <span dir="rtl">معرفة فوق وتحت وجنب.</span> | Knowing on, under and next to. |
+| How to help | <span dir="rtl">خلّوا طفلك يحطها مرة وإنتوا تقولوا المكان، وبعدها بدّلوا. الأماكن تكون واطية عشان محدش يطلع على كرسي.</span> | Let your child place it while you say where it is, then swap. Keep the places low so that nobody climbs on a chair. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">العبوا بكلمتين بس: فوق وتحت.</span> | Play with only two words: on and under. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
+<a id="ost-vis-0004"></a>
+
+### Shapes at home – <span dir="rtl">أشكال في بيتنا</span>
+
+| What | In the files |
+| --- | --- |
+| ID and version | `OST-VIS-0004`, version 1 |
+| Primary skill | Shape recognition / <span dir="rtl">التعرّف على الأشكال</span> (`VIS.SHP`) |
+| Times per week | 2 |
+| Age and level | not in the files (there is no field for them) |
+| Voice and pictures | none (text for parents) |
+| Status in the file | draft |
+| Note in the file | Demo draft of BK-135 \[Assumption – pending D6\]: wording and frequency are placeholders for the specialists; not a clinical setting. |
+
+| Text | Arabic | English |
+| --- | --- | --- |
+| Name | <span dir="rtl">أشكال في بيتنا</span> | Shapes at home |
+| Task | <span dir="rtl">لفّوا في البيت ودوّروا على حاجات مدوّرة، زي الطبق والساعة، وبعدها حاجات مربّعة، زي المخدة.</span> | Walk around the home and look for round things, like a plate or a clock, then square things, like a cushion. |
+| What it trains | <span dir="rtl">معرفة الأشكال.</span> | Knowing shapes. |
+| How to help | <span dir="rtl">مشّوا صباعكم مع بعض حوالين الشكل وقولوا اسمه. اختاروا شكل واحد كل مرة.</span> | Run a finger around the shape together and say its name. Choose one shape each time. |
+| How long and how often | <span dir="rtl">حوالي 5 إلى 10 دقايق، مرتين في الأسبوع.</span> | About 5 to 10 minutes, twice a week. |
+| If the child gets frustrated | <span dir="rtl">ورّوا طفلك طبق، ودوّروا على حاجة واحدة بس زيه.</span> | Show your child a plate and look for only one thing like it. |
+
+**Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
+Notes:
+
+---
+
 ## Part 3: parent guidance
 
 General advice for parents, one page per skill area.
@@ -2132,9 +5126,9 @@ General advice for parents, one page per skill area.
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-ACA`, version 1 |
+| ID and version | `PG-ACA`, version 2 |
 | Skill area | Academic readiness / <span dir="rtl">الاستعداد الأكاديمي</span> (`ACA`) |
-| Skills | Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`)<br>Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`)<br>Letter recognition / <span dir="rtl">التعرّف على الحروف</span> (`ACA.LET`) |
+| Skills | Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`)<br>Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`)<br>Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`)<br>Letter recognition / <span dir="rtl">التعرّف على الحروف</span> (`ACA.LET`)<br>Phonological awareness / <span dir="rtl">الوعي الصوتي</span> (`ACA.PHO`)<br>Reading readiness / <span dir="rtl">الاستعداد للقراءة</span> (`ACA.RDR`)<br>Writing readiness / <span dir="rtl">الاستعداد للكتابة</span> (`ACA.WRR`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -2147,6 +5141,20 @@ General advice for parents, one page per skill area.
 | Tip 1 | <span dir="rtl">عدّوا حاجات مع بعض: السلم، المعلَق، التفاح.</span> | Count things together: stairs, spoons, apples. |
 | Tip 2 | <span dir="rtl">شاوروا على الأرقام في الساعات والأبواب والعلب.</span> | Point to numbers on clocks, doors and packets. |
 | Tip 3 | <span dir="rtl">قولوا أول حرف من اسم طفلك لما تشوفوه.</span> | Say the first letter of your child's name when you see it. |
+| Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`): What it trains | <span dir="rtl">معرفة شكل الأرقام.</span> | Knowing what numbers look like. |
+| Number recognition / <span dir="rtl">التعرّف على الأرقام</span> (`ACA.NUM`): How to help | <span dir="rtl">شاوروا على نفس الرقم في البيت، زي على الساعة.</span> | Point to the same number at home, like on the clock. |
+| Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`): What it trains | <span dir="rtl">عدّ الحاجات واحدة واحدة.</span> | Counting things one by one. |
+| Counting / <span dir="rtl">العدّ</span> (`ACA.CNT`): How to help | <span dir="rtl">عدّوا بصوت عالي مع بعض، ولمسة لكل حاجة.</span> | Count aloud together, one touch for each thing. |
+| Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`): What it trains | <span dir="rtl">معرفة الكبير والصغير، والأكتر والأقل.</span> | Knowing big and small, more and fewer. |
+| Basic mathematical concepts / <span dir="rtl">المفاهيم الرياضية الأساسية</span> (`ACA.MTH`): How to help | <span dir="rtl">قارنوا حاجات حقيقية: كوباية كبيرة وكوباية صغيرة.</span> | Compare real things: a big cup and a small cup. |
+| Letter recognition / <span dir="rtl">التعرّف على الحروف</span> (`ACA.LET`): What it trains | <span dir="rtl">معرفة شكل الحروف.</span> | Knowing what letters look like. |
+| Letter recognition / <span dir="rtl">التعرّف على الحروف</span> (`ACA.LET`): How to help | <span dir="rtl">ابدأوا بأول حرف من اسمه.</span> | Start with the first letter of your child's name. |
+| Phonological awareness / <span dir="rtl">الوعي الصوتي</span> (`ACA.PHO`): What it trains | <span dir="rtl">إنه يسمع الأصوات اللي جوه الكلمة.</span> | Hearing the sounds inside a word. |
+| Phonological awareness / <span dir="rtl">الوعي الصوتي</span> (`ACA.PHO`): How to help | <span dir="rtl">قولوا الكلمة ببطء، وطوّلوا في أول صوت.</span> | Say the word slowly and stretch the first sound. |
+| Reading readiness / <span dir="rtl">الاستعداد للقراءة</span> (`ACA.RDR`): What it trains | <span dir="rtl">الاستعداد للقراءة.</span> | Getting ready to read. |
+| Reading readiness / <span dir="rtl">الاستعداد للقراءة</span> (`ACA.RDR`): How to help | <span dir="rtl">اقروا مع بعض، وخلّوه يقلب الصفحة ويشاور.</span> | Read together and let your child turn the page and point. |
+| Writing readiness / <span dir="rtl">الاستعداد للكتابة</span> (`ACA.WRR`): What it trains | <span dir="rtl">الاستعداد للكتابة.</span> | Getting ready to write. |
+| Writing readiness / <span dir="rtl">الاستعداد للكتابة</span> (`ACA.WRR`): How to help | <span dir="rtl">خلّوه يرسم خطوط ودواير على ورقة كبيرة.</span> | Let your child draw lines and circles on a big sheet of paper. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -2159,9 +5167,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-ATT`, version 1 |
+| ID and version | `PG-ATT`, version 2 |
 | Skill area | Attention and concentration / <span dir="rtl">الانتباه والتركيز</span> (`ATT`) |
-| Skills | Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`)<br>Sustained attention / <span dir="rtl">الانتباه المستمر</span> (`ATT.SUS`) |
+| Skills | Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`)<br>Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`)<br>Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`)<br>Sustained attention / <span dir="rtl">الانتباه المستمر</span> (`ATT.SUS`)<br>Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`)<br>Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`)<br>Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -2174,6 +5182,20 @@ Notes:
 | Tip 1 | <span dir="rtl">اتدرّبوا في مكان هادي والتلفزيون مقفول.</span> | Practise in a quiet place without a TV on. |
 | Tip 2 | <span dir="rtl">خلّوا الأنشطة قصيرة، ووقفوا قبل ما طفلك يتعب.</span> | Keep activities short and stop before your child gets tired. |
 | Tip 3 | <span dir="rtl">بصّوا لطفلك وقولوا اسمه قبل ما تدّوا له تعليمات.</span> | Look at your child and say their name before you give an instruction. |
+| Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`): What it trains | <span dir="rtl">إنه يركّز بعينيه على حاجة واحدة.</span> | Keeping the eyes on one thing. |
+| Visual attention / <span dir="rtl">الانتباه البصري</span> (`ATT.VIS`): How to help | <span dir="rtl">خلّوا المكان هادي، وشيلوا أي حاجة تانية من قدامه.</span> | Keep the place calm and put other things away. |
+| Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`): What it trains | <span dir="rtl">إنه يركّز مع اللي بيسمعه.</span> | Paying attention to what is heard. |
+| Auditory attention / <span dir="rtl">الانتباه السمعي</span> (`ATT.AUD`): How to help | <span dir="rtl">اقفلوا التليفزيون، وقولوا "اسمع" قبل الصوت.</span> | Turn the TV off and say "listen" before the sound. |
+| Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`): What it trains | <span dir="rtl">إنه يختار الحاجة المطلوبة ويسيب الباقي.</span> | Picking the right thing and leaving the others. |
+| Selective attention / <span dir="rtl">الانتباه الانتقائي</span> (`ATT.SEL`): How to help | <span dir="rtl">فكّروه بالمطلوب بكلمة واحدة، وما تستعجلوهوش.</span> | Remind your child of the target with one word, and do not hurry. |
+| Sustained attention / <span dir="rtl">الانتباه المستمر</span> (`ATT.SUS`): What it trains | <span dir="rtl">إنه يكمّل حاجة واحدة لحد آخرها.</span> | Staying with one thing until the end. |
+| Sustained attention / <span dir="rtl">الانتباه المستمر</span> (`ATT.SUS`): How to help | <span dir="rtl">اختاروا وقت هو مرتاح فيه، ووقفوا وهو لسه مبسوط.</span> | Choose a time when your child is rested, and stop while it is still fun. |
+| Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`): What it trains | <span dir="rtl">إنه يبدّل من طريقة لطريقة تانية.</span> | Changing from one way of playing to another. |
+| Attention shifting / <span dir="rtl">تحويل الانتباه</span> (`ATT.SHF`): How to help | <span dir="rtl">قولوا بوضوح: "دلوقتي بنعمل حاجة تانية"، وورّوه أول مرة.</span> | Say clearly "Now we do something else", and show the first one. |
+| Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`): What it trains | <span dir="rtl">إنه يستنى قبل ما يلمس.</span> | Waiting before touching. |
+| Response inhibition / <span dir="rtl">كفّ الاستجابة</span> (`ATT.INH`): How to help | <span dir="rtl">قولوا "استنى… دلوقتي!" مع بعض، وعدّوا لحد اتنين.</span> | Say "wait… now!" together and count to two. |
+| Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`): What it trains | <span dir="rtl">إنه يدوّر بعينيه على حاجة وسط حاجات كتير.</span> | Searching for one thing among many. |
+| Visual search / <span dir="rtl">البحث البصري</span> (`ATT.VSR`): How to help | <span dir="rtl">دوّروا من فوق لتحت مع بعض، ومن غير ما تقولوا المكان على طول.</span> | Look from top to bottom together, and do not say the place at once. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -2186,9 +5208,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-AUD`, version 1 |
+| ID and version | `PG-AUD`, version 2 |
 | Skill area | Auditory perception / <span dir="rtl">الإدراك السمعي</span> (`AUD`) |
-| Skills | Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`)<br>Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`)<br>Identifying environmental sounds / <span dir="rtl">التعرّف على أصوات البيئة</span> (`AUD.ENV`) |
+| Skills | Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`)<br>Auditory discrimination / <span dir="rtl">التمييز السمعي</span> (`AUD.DSC`)<br>Auditory memory / <span dir="rtl">الذاكرة السمعية</span> (`AUD.MEM`)<br>Sound sequencing / <span dir="rtl">ترتيب الأصوات</span> (`AUD.SEQ`)<br>Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`)<br>Identifying environmental sounds / <span dir="rtl">التعرّف على أصوات البيئة</span> (`AUD.ENV`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -2201,6 +5223,18 @@ Notes:
 | Tip 1 | <span dir="rtl">قفوا واسمعوا مع بعض الأصوات حواليكم، وبعدها سمّوها.</span> | Stop and listen together to the sounds around you, then name them. |
 | Tip 2 | <span dir="rtl">ادّوا تعليمات قصيرة واحدة كل مرة.</span> | Give one short instruction at a time. |
 | Tip 3 | <span dir="rtl">اقفلوا أي أصوات تانية وإنتوا بتتكلموا مع طفلك.</span> | Turn off other sounds when you talk with your child. |
+| Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`): What it trains | <span dir="rtl">إنه يعرف كل صوت بتاع إيه.</span> | Knowing what makes each sound. |
+| Sound recognition / <span dir="rtl">التعرّف على الأصوات</span> (`AUD.REC`): How to help | <span dir="rtl">قلّدوا الصوت مع بعض بعد ما تسمعوه.</span> | Make the sound together after you hear it. |
+| Auditory discrimination / <span dir="rtl">التمييز السمعي</span> (`AUD.DSC`): What it trains | <span dir="rtl">إنه يسمع الفرق بين صوتين.</span> | Hearing the difference between two sounds. |
+| Auditory discrimination / <span dir="rtl">التمييز السمعي</span> (`AUD.DSC`): How to help | <span dir="rtl">عيدوا الصوتين ورا بعض، واسألوا: "زي بعض؟"</span> | Play the two sounds one after the other and ask "The same?" |
+| Auditory memory / <span dir="rtl">الذاكرة السمعية</span> (`AUD.MEM`): What it trains | <span dir="rtl">إنه يفتكر الكلام اللي سمعه.</span> | Remembering words that were heard. |
+| Auditory memory / <span dir="rtl">الذاكرة السمعية</span> (`AUD.MEM`): How to help | <span dir="rtl">خلّوه يكرر الكلام قبل ما يختار.</span> | Let your child repeat the words before choosing. |
+| Sound sequencing / <span dir="rtl">ترتيب الأصوات</span> (`AUD.SEQ`): What it trains | <span dir="rtl">إنه يفتكر الأصوات بالترتيب.</span> | Remembering sounds in order. |
+| Sound sequencing / <span dir="rtl">ترتيب الأصوات</span> (`AUD.SEQ`): How to help | <span dir="rtl">سقّفوا الترتيب مع بعض ببطء.</span> | Clap the order together, slowly. |
+| Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`): What it trains | <span dir="rtl">إنه يسمع التعليمات ويعملها.</span> | Listening to an instruction and doing it. |
+| Following spoken instructions / <span dir="rtl">اتباع التعليمات المنطوقة</span> (`AUD.INS`): How to help | <span dir="rtl">خلّوه يسمع الجملة لآخرها، وعيدوها مرة لو محتاج.</span> | Let your child hear the whole sentence, and repeat it once if needed. |
+| Identifying environmental sounds / <span dir="rtl">التعرّف على أصوات البيئة</span> (`AUD.ENV`): What it trains | <span dir="rtl">معرفة أصوات كل يوم، زي العربية والعصفور.</span> | Knowing everyday sounds, like a car or a bird. |
+| Identifying environmental sounds / <span dir="rtl">التعرّف على أصوات البيئة</span> (`AUD.ENV`): How to help | <span dir="rtl">لما تسمعوا نفس الصوت في الشارع، فكّروه باللعبة.</span> | When you hear the same sound outside, remind your child of the game. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -2213,9 +5247,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-COG`, version 1 |
+| ID and version | `PG-COG`, version 2 |
 | Skill area | Cognitive skills / <span dir="rtl">المهارات المعرفية</span> (`COG`) |
-| Skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`)<br>Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`)<br>Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`) |
+| Skills | Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`)<br>Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`)<br>Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`)<br>Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`)<br>Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`)<br>Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`)<br>Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`)<br>Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -2228,6 +5262,22 @@ Notes:
 | Tip 1 | <span dir="rtl">اطلبوا من طفلك يجيب حاجتين تقولوا عليهم، وبعدها 3 حاجات.</span> | Ask your child to bring two things you name, then three. |
 | Tip 2 | <span dir="rtl">صنّفوا حاجات البيت مع بعض، زي المعلَق والشوك.</span> | Sort things at home together, like spoons and forks. |
 | Tip 3 | <span dir="rtl">اتكلموا عن خطوات حاجة يومية بالترتيب: الأول، بعدين، في الآخر.</span> | Talk about the steps of a daily task in order: first, then, last. |
+| Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`): What it trains | <span dir="rtl">إنه يفتكر حاجات شافها بعد ما تستخبى.</span> | Remembering things after they are hidden. |
+| Memory / <span dir="rtl">الذاكرة</span> (`COG.MEM`): How to help | <span dir="rtl">سمّوا كل صورة وهي باينة، واستنوا شوية قبل ما تساعدوا.</span> | Name each picture while it is showing, and wait a little before you help. |
+| Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`): What it trains | <span dir="rtl">إنه يلاقي القاعدة، زي مين المختلف أو إيه اللي ييجي بعده.</span> | Finding the rule, like which one is different or what comes next. |
+| Logical thinking / <span dir="rtl">التفكير المنطقي</span> (`COG.LOG`): How to help | <span dir="rtl">اسألوا: "إيه اللي زي بعضه هنا؟" وخلّوه يشاور قبل ما يختار.</span> | Ask "What is the same here?" and let your child point before choosing. |
+| Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`): What it trains | <span dir="rtl">إنه يدوّر على حل لما الطريق مش واضح.</span> | Looking for a way when it is not clear at first. |
+| Problem-solving / <span dir="rtl">حل المشكلات</span> (`COG.PRB`): How to help | <span dir="rtl">سيبوه يجرّب مرة واتنين، وبعدها ورّوه خطوة واحدة بس.</span> | Let your child try once or twice, then show only one step. |
+| Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`): What it trains | <span dir="rtl">إنه يحط الحاجات اللي من نوع واحد مع بعض.</span> | Putting things of the same kind together. |
+| Classification / <span dir="rtl">التصنيف</span> (`COG.CLS`): How to help | <span dir="rtl">قولوا اسم المجموعة بصوت عالي: "دي فاكهة". وكرروا نفس الفكرة وإنتوا بترتّبوا البيت.</span> | Say the name of the group: "This is fruit". Do the same while you tidy up at home. |
+| Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`): What it trains | <span dir="rtl">إنه يعرف إيه الأول وإيه اللي بعده.</span> | Knowing what comes first and what comes next. |
+| Sequencing / <span dir="rtl">ترتيب التسلسل</span> (`COG.SEQ`): How to help | <span dir="rtl">قولوا مع بعض: الأول، بعدين، في الآخر.</span> | Say it together: first, then, last. |
+| Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`): What it trains | <span dir="rtl">إنه يعرف إن الحاجة اللي بنعملها بيحصل بعدها حاجة.</span> | Seeing that what we do makes something happen. |
+| Cause and effect / <span dir="rtl">السبب والنتيجة</span> (`COG.CAE`): How to help | <span dir="rtl">اسألوا قبل اللمسة: "هيحصل إيه؟"</span> | Before the touch, ask "What will happen?" |
+| Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`): What it trains | <span dir="rtl">إنه يفكّر في الخطوات قبل ما يبدأ.</span> | Thinking about the steps before starting. |
+| Planning / <span dir="rtl">التخطيط</span> (`COG.PLN`): How to help | <span dir="rtl">قبل ما يتحرك، مشّوا صباعكم على الطريق مع بعض من بعيد.</span> | Before moving, follow the way together with a finger in the air. |
+| Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`): What it trains | <span dir="rtl">إنه يعرف إيه يروح مع إيه، زي الفرشة والمعجون.</span> | Knowing which things go together, like a brush and toothpaste. |
+| Understanding relationships / <span dir="rtl">فهم العلاقات</span> (`COG.REL`): How to help | <span dir="rtl">اسألوا: "بنستخدم ده مع إيه؟" وورّوه الحاجة الحقيقية في البيت.</span> | Ask "What do we use this with?" and show the real thing at home. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -2240,9 +5290,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-DLS`, version 1 |
+| ID and version | `PG-DLS`, version 2 |
 | Skill area | Daily living skills / <span dir="rtl">مهارات الحياة اليومية</span> (`DLS`) |
-| Skills | Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`)<br>Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`)<br>Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`) |
+| Skills | Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`)<br>Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`)<br>Organizing belongings / <span dir="rtl">تنظيم الأغراض الشخصية</span> (`DLS.ORG`)<br>Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`)<br>Safety awareness / <span dir="rtl">الوعي بالسلامة</span> (`DLS.SAF`)<br>Independence / <span dir="rtl">الاستقلالية</span> (`DLS.IND`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -2255,6 +5305,18 @@ Notes:
 | Tip 1 | <span dir="rtl">اعملوا الروتين اليومي بنفس الترتيب كل يوم.</span> | Do daily routines in the same order each day. |
 | Tip 2 | <span dir="rtl">خلّوا طفلك يعمل خطوة زيادة لوحده كل أسبوع.</span> | Let your child do one more step alone each week. |
 | Tip 3 | <span dir="rtl">شجّعوا المجهود، مش النتيجة بس.</span> | Praise the effort, not only the result. |
+| Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`): What it trains | <span dir="rtl">معرفة خطوات النضافة، زي غسل الإيدين.</span> | Knowing the steps of keeping clean, like washing hands. |
+| Personal hygiene / <span dir="rtl">النظافة الشخصية</span> (`DLS.HYG`): How to help | <span dir="rtl">بعد اللعبة، اعملوا نفس الخطوات مع بعض في الحمام.</span> | After the game, do the same steps together in the bathroom. |
+| Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`): What it trains | <span dir="rtl">معرفة نلبس إيه وبأنهي ترتيب.</span> | Knowing what to wear and in which order. |
+| Dressing / <span dir="rtl">ارتداء الملابس</span> (`DLS.DRS`): How to help | <span dir="rtl">سيبوه يلبس حتة واحدة لوحده الصبح.</span> | Let your child put on one piece alone in the morning. |
+| Organizing belongings / <span dir="rtl">تنظيم الأغراض الشخصية</span> (`DLS.ORG`): What it trains | <span dir="rtl">إنه يحط كل حاجة في مكانها.</span> | Putting each thing in its place. |
+| Organizing belongings / <span dir="rtl">تنظيم الأغراض الشخصية</span> (`DLS.ORG`): How to help | <span dir="rtl">خلّوا لكل نوع لعب صندوق عليه صورة.</span> | Give each kind of toy a box with a picture on it. |
+| Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`): What it trains | <span dir="rtl">معرفة ترتيب اليوم.</span> | Knowing the order of the day. |
+| Understanding daily routines / <span dir="rtl">فهم الروتين اليومي</span> (`DLS.RTN`): How to help | <span dir="rtl">قولوا اللي جاي: "هناكل، وبعدين نغسل إيدينا".</span> | Say what comes next: "We eat, then we wash our hands". |
+| Safety awareness / <span dir="rtl">الوعي بالسلامة</span> (`DLS.SAF`): What it trains | <span dir="rtl">معرفة الحاجات الخطر ونعمل إيه.</span> | Knowing what is dangerous and what to do. |
+| Safety awareness / <span dir="rtl">الوعي بالسلامة</span> (`DLS.SAF`): How to help | <span dir="rtl">ورّوه الحاجة الحقيقية وإنتوا معاه، وقولوا: "دي سخنة، ما نلمسهاش".</span> | Show the real thing while you are there and say "This is hot, we do not touch it". |
+| Independence / <span dir="rtl">الاستقلالية</span> (`DLS.IND`): What it trains | <span dir="rtl">إنه يعمل حاجات كل يوم بمساعدة أقل.</span> | Doing everyday things with less help. |
+| Independence / <span dir="rtl">الاستقلالية</span> (`DLS.IND`): How to help | <span dir="rtl">استنوا قبل ما تساعدوا، وساعدوا في الخطوة الصعبة بس.</span> | Wait before you help, and help only with the hard step. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -2267,9 +5329,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-LNG`, version 1 |
+| ID and version | `PG-LNG`, version 2 |
 | Skill area | Speech and language / <span dir="rtl">الكلام واللغة</span> (`LNG`) |
-| Skills | Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`)<br>Naming objects / <span dir="rtl">تسمية الأشياء</span> (`LNG.NAM`)<br>Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`) |
+| Skills | Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`)<br>Expressive language / <span dir="rtl">اللغة التعبيرية</span> (`LNG.EXP`)<br>Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`)<br>Naming objects / <span dir="rtl">تسمية الأشياء</span> (`LNG.NAM`)<br>Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`)<br>Understanding questions / <span dir="rtl">فهم الأسئلة</span> (`LNG.QST`)<br>Following instructions / <span dir="rtl">اتباع التعليمات</span> (`LNG.INS`)<br>Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`)<br>Describing pictures / <span dir="rtl">وصف الصور</span> (`LNG.DES`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -2282,6 +5344,24 @@ Notes:
 | Tip 1 | <span dir="rtl">سمّوا الحاجة اللي طفلك باصص عليها أو بيعملها.</span> | Name what your child is looking at or doing. |
 | Tip 2 | <span dir="rtl">استنوا شوية بعد ما تتكلموا عشان طفلك ياخد وقته ويرد.</span> | Wait a little after you speak so your child has time to answer. |
 | Tip 3 | <span dir="rtl">اقروا كتاب صور مع بعض وشاوروا على الصور.</span> | Read a picture book together and point to the pictures. |
+| Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`): What it trains | <span dir="rtl">فهم الكلام والجمل.</span> | Understanding words and sentences. |
+| Receptive language / <span dir="rtl">اللغة الاستقبالية</span> (`LNG.REC`): How to help | <span dir="rtl">اتكلموا بجُمل قصيرة، وشاوروا وإنتوا بتتكلموا.</span> | Speak in short sentences and point while you speak. |
+| Expressive language / <span dir="rtl">اللغة التعبيرية</span> (`LNG.EXP`): What it trains | <span dir="rtl">إنه يعبّر عن اللي عايز يقوله.</span> | Showing or saying what one wants. |
+| Expressive language / <span dir="rtl">اللغة التعبيرية</span> (`LNG.EXP`): How to help | <span dir="rtl">ادّوه وقت يتكلم، واقبلوا الكلمة أو الإشارة.</span> | Give your child time, and accept a word or a sign. |
+| Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`): What it trains | <span dir="rtl">معرفة كلمات جديدة.</span> | Learning new words. |
+| Vocabulary development / <span dir="rtl">تنمية الحصيلة اللغوية</span> (`LNG.VOC`): How to help | <span dir="rtl">استخدموا الكلمة الجديدة في البيت أكتر من مرة في اليوم.</span> | Use the new word at home several times that day. |
+| Naming objects / <span dir="rtl">تسمية الأشياء</span> (`LNG.NAM`): What it trains | <span dir="rtl">معرفة أسماء الحاجات.</span> | Knowing the names of things. |
+| Naming objects / <span dir="rtl">تسمية الأشياء</span> (`LNG.NAM`): How to help | <span dir="rtl">قولوا الاسم مع بعض، وبعدها ورّوه نفس الحاجة في البيت.</span> | Say the name together, then show the same thing at home. |
+| Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`): What it trains | <span dir="rtl">إنه يركّب جملة من كلمات وصور.</span> | Putting words and pictures together into a sentence. |
+| Sentence construction / <span dir="rtl">بناء الجملة</span> (`LNG.SEN`): How to help | <span dir="rtl">اقروا الجملة بصوت عالي بعد ما تخلص، وشاوروا على كل صورة.</span> | Read the finished sentence aloud and point to each picture. |
+| Understanding questions / <span dir="rtl">فهم الأسئلة</span> (`LNG.QST`): What it trains | <span dir="rtl">فهم الأسئلة، زي مين وفين.</span> | Understanding questions, like who and where. |
+| Understanding questions / <span dir="rtl">فهم الأسئلة</span> (`LNG.QST`): How to help | <span dir="rtl">اسألوا سؤال واحد كل مرة، واستنوا الإجابة.</span> | Ask one question at a time and wait for the answer. |
+| Following instructions / <span dir="rtl">اتباع التعليمات</span> (`LNG.INS`): What it trains | <span dir="rtl">إنه يفهم المطلوب ويعمله.</span> | Understanding what is asked and doing it. |
+| Following instructions / <span dir="rtl">اتباع التعليمات</span> (`LNG.INS`): How to help | <span dir="rtl">قولوا الطلب بكلمات قليلة، خطوة خطوة.</span> | Say it in few words, one step at a time. |
+| Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`): What it trains | <span dir="rtl">فهم الحدوتة: مين، وعمل إيه.</span> | Understanding a story: who, and what they did. |
+| Story comprehension / <span dir="rtl">فهم القصة</span> (`LNG.STO`): How to help | <span dir="rtl">وقّفوا بعد كل صفحة واسألوا: "إيه اللي حصل؟"</span> | Pause after each page and ask "What happened?" |
+| Describing pictures / <span dir="rtl">وصف الصور</span> (`LNG.DES`): What it trains | <span dir="rtl">إنه يحكي إيه اللي في الصورة.</span> | Telling what is in a picture. |
+| Describing pictures / <span dir="rtl">وصف الصور</span> (`LNG.DES`): How to help | <span dir="rtl">ابدأوا إنتوا بجملة قصيرة، وخلّوه يزوّد كلمة.</span> | Start with a short sentence yourself and let your child add a word. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -2294,9 +5374,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-MOT`, version 1 |
+| ID and version | `PG-MOT`, version 2 |
 | Skill area | Motor skills / <span dir="rtl">المهارات الحركية</span> (`MOT`) |
-| Skills | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`)<br>Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`) |
+| Skills | Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`)<br>Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`)<br>Finger control / <span dir="rtl">التحكم في الأصابع</span> (`MOT.FNG`)<br>Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`)<br>Dragging and dropping / <span dir="rtl">السحب والإفلات</span> (`MOT.DND`)<br>Motor planning / <span dir="rtl">التخطيط الحركي</span> (`MOT.PLN`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -2309,6 +5389,18 @@ Notes:
 | Tip 1 | <span dir="rtl">ادّوا مهام صغيرة بالإيد، زي فتح الغطا أو تقطيع الورق.</span> | Give small tasks with the hands, like opening lids or tearing paper. |
 | Tip 2 | <span dir="rtl">خلّوا طفلك يساعد في المطبخ، زي غسل الخضار.</span> | Let your child help in the kitchen, for example washing vegetables. |
 | Tip 3 | <span dir="rtl">العبوا بالعجين أو الألوان أو المكعبات.</span> | Play with dough, crayons or building blocks. |
+| Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`): What it trains | <span dir="rtl">حركة الإيد والصوابع.</span> | Moving the hand and the fingers. |
+| Fine motor skills / <span dir="rtl">المهارات الحركية الدقيقة</span> (`MOT.FIN`): How to help | <span dir="rtl">سيبوه يستخدم صباعه بنفسه، وجربوا كمان اللعب بالصلصال.</span> | Let your child use a finger alone, and play with dough too. |
+| Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`): What it trains | <span dir="rtl">إنه يحرّك إيده وهو باصص لها.</span> | Moving the hand while looking at it. |
+| Hand-eye coordination / <span dir="rtl">التآزر البصري الحركي</span> (`MOT.HEC`): How to help | <span dir="rtl">شجّعوه يبص على صباعه وهو ماشي، بالراحة.</span> | Encourage your child to watch the moving finger, slowly. |
+| Finger control / <span dir="rtl">التحكم في الأصابع</span> (`MOT.FNG`): What it trains | <span dir="rtl">إنه يلمس بصباع واحد في المكان اللي هو عايزه.</span> | Touching the right place with one finger. |
+| Finger control / <span dir="rtl">التحكم في الأصابع</span> (`MOT.FNG`): How to help | <span dir="rtl">ورّوه صباع واحد بس، والباقي مقفول.</span> | Show one finger with the others closed. |
+| Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`): What it trains | <span dir="rtl">إنه يمشي على خط بصباعه.</span> | Following a line with a finger. |
+| Tracing / <span dir="rtl">تتبّع الخطوط والأشكال</span> (`MOT.TRC`): How to help | <span dir="rtl">حطوا إيدكم فوق إيده في أول خط، وبعدها سيبوه لوحده.</span> | Put your hand over your child's hand for the first line, then let go. |
+| Dragging and dropping / <span dir="rtl">السحب والإفلات</span> (`MOT.DND`): What it trains | <span dir="rtl">إنه يمسك الحاجة ويوصّلها لمكانها.</span> | Holding a thing and bringing it to its place. |
+| Dragging and dropping / <span dir="rtl">السحب والإفلات</span> (`MOT.DND`): How to help | <span dir="rtl">قولوا: "امسك… حرّك… سيب".</span> | Say "hold… move… let go". |
+| Motor planning / <span dir="rtl">التخطيط الحركي</span> (`MOT.PLN`): What it trains | <span dir="rtl">إنه يعمل كذا حركة ورا بعض بالترتيب.</span> | Doing several movements one after the other. |
+| Motor planning / <span dir="rtl">التخطيط الحركي</span> (`MOT.PLN`): How to help | <span dir="rtl">ورّوه الحركة مرة بالراحة قبل ما يبدأ.</span> | Show the movement once, slowly, before your child starts. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -2321,9 +5413,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-SOC`, version 1 |
+| ID and version | `PG-SOC`, version 2 |
 | Skill area | Social and emotional skills / <span dir="rtl">المهارات الاجتماعية والانفعالية</span> (`SOC`) |
-| Skills | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`)<br>Turn-taking / <span dir="rtl">تبادل الأدوار</span> (`SOC.TRN`)<br>Emotional regulation / <span dir="rtl">تنظيم الانفعالات</span> (`SOC.REG`) |
+| Skills | Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`)<br>Understanding social situations / <span dir="rtl">فهم المواقف الاجتماعية</span> (`SOC.SIT`)<br>Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`)<br>Turn-taking / <span dir="rtl">تبادل الأدوار</span> (`SOC.TRN`)<br>Communication / <span dir="rtl">التواصل</span> (`SOC.COM`)<br>Emotional regulation / <span dir="rtl">تنظيم الانفعالات</span> (`SOC.REG`)<br>Daily life scenarios / <span dir="rtl">مواقف الحياة اليومية</span> (`SOC.DLY`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -2336,6 +5428,20 @@ Notes:
 | Tip 1 | <span dir="rtl">سمّوا المشاعر خلال اليوم: شكلك مبسوط، شكلك تعبان.</span> | Name feelings during the day: you look happy, you look tired. |
 | Tip 2 | <span dir="rtl">العبوا ألعاب قصيرة فيها كل واحد ياخد دوره.</span> | Play short games where you take turns. |
 | Tip 3 | <span dir="rtl">لما طفلك يتضايق، اقعدوا قريب وهاديين، واتكلموا بعدين.</span> | When your child is upset, stay close and calm, and talk later. |
+| Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`): What it trains | <span dir="rtl">معرفة المشاعر من الوش.</span> | Knowing feelings from a face. |
+| Emotion recognition / <span dir="rtl">التعرّف على المشاعر</span> (`SOC.EMR`): How to help | <span dir="rtl">قلّدوا الوش مع بعض في المراية وسمّوه.</span> | Make the same face together in the mirror and name it. |
+| Understanding social situations / <span dir="rtl">فهم المواقف الاجتماعية</span> (`SOC.SIT`): What it trains | <span dir="rtl">فهم اللي بيحصل بين الناس.</span> | Understanding what happens between people. |
+| Understanding social situations / <span dir="rtl">فهم المواقف الاجتماعية</span> (`SOC.SIT`): How to help | <span dir="rtl">اسألوا: "هو حاسس بإيه؟ وليه؟"</span> | Ask "How does this person feel? Why?" |
+| Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`): What it trains | <span dir="rtl">إنه يختار تصرف مناسب في الموقف.</span> | Choosing a fitting thing to do or say. |
+| Appropriate social responses / <span dir="rtl">الاستجابات الاجتماعية المناسبة</span> (`SOC.RSP`): How to help | <span dir="rtl">اتكلموا عن موقف زيه حصل معاكم في البيت.</span> | Talk about something similar that happened at home. |
+| Turn-taking / <span dir="rtl">تبادل الأدوار</span> (`SOC.TRN`): What it trains | <span dir="rtl">إنه يستنى دوره وياخد دوره.</span> | Waiting for a turn and taking a turn. |
+| Turn-taking / <span dir="rtl">تبادل الأدوار</span> (`SOC.TRN`): How to help | <span dir="rtl">العبوا مع بعض، وقولوا "دوري" و"دورك".</span> | Play together and say "my turn" and "your turn". |
+| Communication / <span dir="rtl">التواصل</span> (`SOC.COM`): What it trains | <span dir="rtl">إنه يوصّل للناس اللي محتاجه.</span> | Letting people know what is needed. |
+| Communication / <span dir="rtl">التواصل</span> (`SOC.COM`): How to help | <span dir="rtl">لما يطلب بأي طريقة، ردّوا عليه وقولوا الكلمة.</span> | When your child asks in any way, answer and say the word. |
+| Emotional regulation / <span dir="rtl">تنظيم الانفعالات</span> (`SOC.REG`): What it trains | <span dir="rtl">معرفة طريقة نهدى بيها.</span> | Knowing a way to calm down. |
+| Emotional regulation / <span dir="rtl">تنظيم الانفعالات</span> (`SOC.REG`): How to help | <span dir="rtl">جربوا نفس الطريقة مع بعض وهو هادي.</span> | Try the same way together at a calm moment. |
+| Daily life scenarios / <span dir="rtl">مواقف الحياة اليومية</span> (`SOC.DLY`): What it trains | <span dir="rtl">معرفة نتصرف إزاي في مواقف كل يوم.</span> | Knowing what to do in everyday situations. |
+| Daily life scenarios / <span dir="rtl">مواقف الحياة اليومية</span> (`SOC.DLY`): How to help | <span dir="rtl">فكّروه باللعبة قبل الموقف الحقيقي، زي زيارة أو سوبرماركت.</span> | Remind your child of the game before the real thing, like a visit or shopping. |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:
@@ -2348,9 +5454,9 @@ Notes:
 
 | What | In the files |
 | --- | --- |
-| ID and version | `PG-VIS`, version 1 |
+| ID and version | `PG-VIS`, version 2 |
 | Skill area | Visual perception / <span dir="rtl">الإدراك البصري</span> (`VIS`) |
-| Skills | Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`)<br>Shape recognition / <span dir="rtl">التعرّف على الأشكال</span> (`VIS.SHP`)<br>Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`) |
+| Skills | Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`)<br>Shape recognition / <span dir="rtl">التعرّف على الأشكال</span> (`VIS.SHP`)<br>Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`)<br>Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`)<br>Figure-ground perception / <span dir="rtl">إدراك الشكل والخلفية</span> (`VIS.FGR`)<br>Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`)<br>Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`)<br>Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`) |
 | Age and level | not in the files (there is no field for them) |
 | Voice and pictures | none (text for parents) |
 | Status in the file | draft |
@@ -2363,6 +5469,22 @@ Notes:
 | Tip 1 | <span dir="rtl">دوروا مع بعض على لون واحد وإنتوا ماشيين.</span> | Look for one colour together on a walk. |
 | Tip 2 | <span dir="rtl">اسألوا إيه المختلف بين حاجتين.</span> | Ask which of two things is different. |
 | Tip 3 | <span dir="rtl">سمّوا أشكال الحاجات في البيت: طبق مدور، علبة مربعة.</span> | Name the shapes of things at home: round plate, square box. |
+| Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`): What it trains | <span dir="rtl">إنه يلاحظ الشبه والفرق بين الصور.</span> | Noticing what is the same and what is different. |
+| Visual discrimination / <span dir="rtl">التمييز البصري</span> (`VIS.DSC`): How to help | <span dir="rtl">اسألوا: "إيه المختلف؟" واستنوا يشاور.</span> | Ask "What is different?" and wait for your child to point. |
+| Shape recognition / <span dir="rtl">التعرّف على الأشكال</span> (`VIS.SHP`): What it trains | <span dir="rtl">معرفة الأشكال، زي الدايرة والمربع.</span> | Knowing shapes, like a circle and a square. |
+| Shape recognition / <span dir="rtl">التعرّف على الأشكال</span> (`VIS.SHP`): How to help | <span dir="rtl">دوّروا في البيت على حاجة بنفس الشكل بعد اللعبة.</span> | After the game, look for something of the same shape at home. |
+| Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`): What it trains | <span dir="rtl">معرفة الألوان.</span> | Knowing colours. |
+| Color recognition / <span dir="rtl">التعرّف على الألوان</span> (`VIS.COL`): How to help | <span dir="rtl">قولوا اسم اللون كل مرة، زي "تفاحة حمرا".</span> | Say the colour each time, like "a red apple". |
+| Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`): What it trains | <span dir="rtl">إنه يفتكر الصور اللي شافها.</span> | Remembering pictures that were seen. |
+| Visual memory / <span dir="rtl">الذاكرة البصرية</span> (`VIS.MEM`): How to help | <span dir="rtl">سمّوا الصور بالترتيب مع بعض قبل ما تختفي.</span> | Name the pictures in order together before they go away. |
+| Figure-ground perception / <span dir="rtl">إدراك الشكل والخلفية</span> (`VIS.FGR`): What it trains | <span dir="rtl">إنه يشوف الحاجة وسط زحمة صور.</span> | Seeing one thing in a busy picture. |
+| Figure-ground perception / <span dir="rtl">إدراك الشكل والخلفية</span> (`VIS.FGR`): How to help | <span dir="rtl">غطّوا جزء من الشاشة بإيديكم عشان يدوّر في جزء واحد.</span> | Cover part of the screen with your hand so that your child searches one part. |
+| Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`): What it trains | <span dir="rtl">معرفة الأماكن: فوق، تحت، جنب.</span> | Knowing places: on, under, next to. |
+| Spatial relationships / <span dir="rtl">العلاقات المكانية</span> (`VIS.SPA`): How to help | <span dir="rtl">استخدموا نفس الكلمات في البيت: "الكورة تحت الكرسي".</span> | Use the same words at home: "The ball is under the chair". |
+| Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`): What it trains | <span dir="rtl">إنه يعرف الصورة حتى لو ناقصة حتة.</span> | Knowing a picture even when a part is missing. |
+| Visual closure / <span dir="rtl">الإغلاق البصري</span> (`VIS.CLO`): How to help | <span dir="rtl">اسألوا: "إيه اللي ناقص؟" قبل ما يختار.</span> | Ask "What is missing?" before your child chooses. |
+| Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`): What it trains | <span dir="rtl">إنه يلاقي الاتنين اللي زي بعض.</span> | Finding two that are the same. |
+| Matching and sorting / <span dir="rtl">المطابقة والفرز</span> (`VIS.MAS`): How to help | <span dir="rtl">حطوا صباعكم على الصورة الأولى وقولوا: "فين اللي زيها؟"</span> | Put a finger on the first picture and say "Where is the same one?" |
 
 **Specialist:** ☐ Approve   ☐ Change   ☐ Remove  
 Notes:

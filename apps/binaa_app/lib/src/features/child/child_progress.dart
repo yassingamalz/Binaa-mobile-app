@@ -69,22 +69,49 @@ enum ChildBadge {
 /// The rewards of C08 (reference C08_01): stickers that unlock by
 /// themselves when the child's stars reach [stars]. The number is a
 /// milestone, never a price (D24).
+///
+/// The six of the reference, then pictures the games already use (BK-133),
+/// one every 60 stars (20 finished games). [Assumption – pending D6] the
+/// numbers. New stickers go at the end; the milestone of a sticker never
+/// goes up, so nobody loses one. The names are stored with the garden:
+/// never rename one.
 enum ChildReward {
   headphones('reward_headphones.png', 30),
   books('reward_books.png', 60),
   puzzle('reward_puzzle.png', 90),
   trophy('reward_trophy.png', 150),
   rocket('reward_rocket.png', 240),
-  kite('reward_kite.png', 360);
+  kite('reward_kite.png', 360),
+  cat.picture('animals/cat.webp', 420),
+  car.picture('vehicles/car.webp', 480),
+  butterfly.picture('animals/butterfly.webp', 540),
+  apple.picture('fruit/apple_red.webp', 600),
+  boat.picture('vehicles/boat.webp', 660),
+  rabbit.picture('animals/rabbit.webp', 720),
+  train.picture('vehicles/train.webp', 780),
+  fish.picture('animals/fish.webp', 840),
+  strawberry.picture('fruit/strawberry.webp', 900),
+  airplane.picture('vehicles/airplane.webp', 960),
+  elephant.picture('animals/elephant.webp', 1020),
+  hat.picture('clothes/hat.webp', 1080),
+  bird.picture('animals/bird.webp', 1140),
+  bus.picture('vehicles/bus.webp', 1200),
+  turtle.picture('animals/turtle.webp', 1260),
+  banana.picture('fruit/banana.webp', 1320),
+  bicycle.picture('vehicles/bicycle.webp', 1380),
+  lion.picture('animals/lion.webp', 1440);
 
-  const ChildReward(this.fileName, this.stars);
+  const ChildReward(String fileName, this.stars)
+    : assetPath = 'assets/illustrations/rewards/$fileName';
 
-  final String fileName;
+  /// A picture of the shared game content.
+  const ChildReward.picture(String path, this.stars)
+    : assetPath = 'assets/content/shared/images/$path';
+
+  final String assetPath;
 
   /// Stars at which the reward unlocks.
   final int stars;
-
-  String get assetPath => 'assets/illustrations/rewards/$fileName';
 
   bool unlockedBy(ChildProgress p) => p.stars >= stars;
 }
@@ -256,6 +283,42 @@ class ChildProgress {
 
   @override
   int get hashCode => Object.hash(stars, completed, perDomain.length);
+}
+
+/// What one completed activity adds on the way to the stickers (BK-127):
+/// shown on the end screen, so the child sees where the stars go.
+@immutable
+class RewardStep {
+  const RewardStep({
+    required this.reward,
+    required this.from,
+    required this.to,
+    required this.unlocked,
+  });
+
+  /// The step between two states; null when every sticker is open already.
+  static RewardStep? between(ChildProgress before, ChildProgress after) {
+    for (final r in ChildReward.values) {
+      if (r.unlockedBy(before)) continue;
+      final unlocked = r.unlockedBy(after);
+      return RewardStep(
+        reward: r,
+        from: before.towardsNextReward,
+        to: unlocked ? 1 : after.towardsNextReward,
+        unlocked: unlocked,
+      );
+    }
+    return null;
+  }
+
+  final ChildReward reward;
+
+  /// Share 0–1 of the way before and after the activity.
+  final double from;
+  final double to;
+
+  /// This activity opened [reward].
+  final bool unlocked;
 }
 
 /// The FICTIONAL journey of the demo child (no accounts): the numbers of

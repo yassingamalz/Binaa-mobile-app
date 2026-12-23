@@ -221,3 +221,27 @@ Written into: DECISIONS D79, BACKLOG BK-115, tool/content/validate.py, tool/cont
 
 Interpretation: the goal is the complete application for one center. The four parts of BK-030 are its later scope; for now the parent home shows a "Soon" tile. Multi-center (BK-093) stays out. First the connections (internet permission, invitation links, sync status), then the rename BK-112 with the new application ID.
 Written into: DECISIONS D6, D7, D21, D30, BACKLOG BK-030, BK-040, BK-051, BK-093, BK-112, BK-120, CHANGELOG.
+
+## 2026-12-22 – Voices, stronger games, parents, critique
+> Controlli un attimo le app perché le voci, soprattutto quando le dice che provi un'altra volta o bravo perché sia andata bene, secondo me è stata tolta in modo sbagliato perché si sente l'indicazione a Gemini. Sistemali. L'app secondo me è ancora scarso, deve essere ancora più forte, giochi diversi, giochi ancora più buoni, si gioca in modo costante, quello che per i parenti ad oggi è molto scarso. Fai che ChatGPT ti farebbe anche te una critica approfondita dell'app in modo tale che lo custodiamo quello che manca.
+
+Interpretation: replace every clip that says the instruction and prevent it from coming back; more and more varied games that follow each other; a richer parent area ("parenti" read as parents); a critique kept in the repository. ChatGPT is on the user's PC, so its critique needs the user (prompt ready).
+Written into: BACKLOG BK-126 – BK-136, docs/23-critica-app.md, docs/07, docs/08, CHANGELOG, TIMELINE, PLAN, LESSONS_LEARNED L43 – L44.
+
+## 2026-12-22 – Complete everything with agents
+> Le voci sono molto buoni lanci n agenti e gesticali x completare il tutto
+> Answers (interactive questions): communication "Tutto il modulo" · how it went "Sì, risposte pronte (Recommended)" · delivery "PR e merge con CI verde (Recommended)"
+
+Interpretation: the user heard the new voices and approves them. The open backlog items are built by subagents, at most three at a time, managed by the orchestrator. One PR to `main` (it includes #33 and #34), merged by Claude when CI is green.
+Written into: DECISIONS D81, D82, BACKLOG BK-030, BK-124, BK-129 – BK-136.
+
+## 2026-12-22 – New content topics for the backlog
+> حُط في الbacklog إن إحنا محتاجين أكلات الحيوانات، طعام الحيوانات الأليفة، طعام الحيوانات الأليفة، طعام الحيوانات المفترسة، ومكان معيشة الحيوانات الأليفة ومكان معيشة الحيوانات المفترسة، والطيور وطعامها، والفرق بين الطيور والفرق بين الحيوانات، وأجزاء جسم الطيور وأجزاء جسم الحيوانات، وأجزاء المواصلات وأماكن سير المواصلات، العلاقات بين الأشياء اللي هي مصادر الأشياء، العلاقة بين الفرخة والبيضة، العلاقة بين البقرة واللبن، العلاقة بين النحلة والعسل، العلاقة بين الشاحن والموبايل، العلاقة بين الريموت والتلفزيون، العلاقة بين القلم والكراسة، أساء الأشياء ووظايفها، محتويات المنزل الوظايف بتاعت كل حاجة، الأجهزة الكهربائية من تصنيفها من الأجهزة اللي مش كهربائية، محتويات الحمام ووظايفها، محتويات المنزل، محتويات الحجرات، الحاجات دي موجودة في أوضة ايه، وكل حاجة ووظيفة الحاجة دي.
+
+Interpretation: content topics to add to the backlog, not a request to build them now ("أساء الأشياء" read as "أسماء الأشياء", names of things).
+Written into: BACKLOG BK-138 – BK-142.
+
+## 2026-12-22 – Start of the new topics
+> ابدأ في البنود دي بعد ما تخلص الشغل الحالي
+
+Written into: BACKLOG BK-138 – BK-142 (start after the current wave).

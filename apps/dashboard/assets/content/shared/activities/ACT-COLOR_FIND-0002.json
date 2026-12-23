@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-COLOR_FIND-0002",
+  "version": 1,
+  "engineId": "ENG.COLORS_SHAPES",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "VIS",
+  "targetSkills": {
+    "primary": "VIS.COL",
+    "secondary": []
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_color_find.mp3",
+      "audioGirl": "ar/audio/instr/instr_color_find_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_color_find.mp3"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "colour_purple": {
+        "audio": "ar/audio/words/colour_purple.mp3"
+      },
+      "colour_orange": {
+        "audio": "ar/audio/words/colour_orange.mp3"
+      },
+      "colour_green": {
+        "audio": "ar/audio/words/colour_green.mp3"
+      },
+      "colour_blue": {
+        "audio": "ar/audio/words/colour_blue.mp3"
+      }
+    },
+    "en": {
+      "colour_purple": {
+        "audio": "en/audio/words/colour_purple.mp3"
+      },
+      "colour_orange": {
+        "audio": "en/audio/words/colour_orange.mp3"
+      },
+      "colour_green": {
+        "audio": "en/audio/words/colour_green.mp3"
+      },
+      "colour_blue": {
+        "audio": "en/audio/words/colour_blue.mp3"
+      }
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 3,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "taskMode": "find_colour",
+    "optionsCount": 4,
+    "colours": [
+      "purple",
+      "orange",
+      "green",
+      "blue"
+    ]
+  },
+  "contentRef": {
+    "contentSetId": "CS-C3A_SHAPES-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Harder variant of ACT-COLOR_FIND-0001 (BK-127): same engine and voices, other values. Placeholders for the specialists (D6); not a clinical setting."
+  }
+}

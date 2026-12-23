@@ -1,6 +1,6 @@
 // Wave C3 engines (BK-084 presets, BK-085 families, BK-086 gap drafts) in
-// the app player. The demo activities are drafts [pending D6] and are not
-// in the child's demo rotation; they load by ID.
+// the app player. The demo activities are drafts [pending D6]; since BK-127
+// they are in the child's demo rotation (the gap drafts are not, D29).
 // - start of every C3 demo: 2 languages x iphone (+ ipad11 for the Flame
 //   Path family) = 34 goldens
 // Files in test/goldens/. The goldens are generated on CI (Linux):
@@ -72,13 +72,13 @@ void main() {
   setUpAll(loadTestFonts);
 
   group('C3 behaviour', () {
-    test('every C3 demo loads in the child app, as a draft', () async {
+    test('every C3 demo is offered in the child app, still a draft', () async {
       final container = _container();
       addTearDown(container.dispose);
       for (final id in [..._playable, ..._path]) {
         final a = await container.read(activityProvider(id).future);
         expect(a.config.reviewStatus, ReviewStatus.draft, reason: id);
-        expect(demoActivityIds, isNot(contains(id)), reason: id);
+        expect(demoActivityIds, contains(id), reason: id);
       }
     });
 

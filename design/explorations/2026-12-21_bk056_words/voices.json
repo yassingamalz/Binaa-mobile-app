@@ -1,0 +1,467 @@
+{
+ "clips": [
+  {
+   "file": "ar/audio/words/fruit_apple.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "تُفّاحة"
+  },
+  {
+   "file": "en/audio/words/fruit_apple.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "apple"
+  },
+  {
+   "file": "ar/audio/words/fruit_banana.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "موزة"
+  },
+  {
+   "file": "en/audio/words/fruit_banana.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "banana"
+  },
+  {
+   "file": "ar/audio/words/fruit_orange.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "برتقانة"
+  },
+  {
+   "file": "en/audio/words/fruit_orange.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "orange"
+  },
+  {
+   "file": "ar/audio/words/fruit_grapes.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "عِنَب"
+  },
+  {
+   "file": "en/audio/words/fruit_grapes.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "grapes"
+  },
+  {
+   "file": "ar/audio/words/fruit_strawberry.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "فراولة"
+  },
+  {
+   "file": "en/audio/words/fruit_strawberry.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "strawberry"
+  },
+  {
+   "file": "ar/audio/words/fruit_pear.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "كمثرى"
+  },
+  {
+   "file": "en/audio/words/fruit_pear.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "pear"
+  },
+  {
+   "file": "ar/audio/words/food_carrot.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "جَزَرة"
+  },
+  {
+   "file": "en/audio/words/food_carrot.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "carrot"
+  },
+  {
+   "file": "ar/audio/words/food_tomato.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "طماطماية"
+  },
+  {
+   "file": "en/audio/words/food_tomato.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "tomato"
+  },
+  {
+   "file": "ar/audio/words/food_bread.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "رغيف"
+  },
+  {
+   "file": "en/audio/words/food_bread.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "bread"
+  },
+  {
+   "file": "ar/audio/words/food_milk.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "لبن"
+  },
+  {
+   "file": "en/audio/words/food_milk.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "milk"
+  },
+  {
+   "file": "ar/audio/words/food_egg.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بيضة"
+  },
+  {
+   "file": "en/audio/words/food_egg.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "egg"
+  },
+  {
+   "file": "ar/audio/words/food_cheese.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "جبنة"
+  },
+  {
+   "file": "en/audio/words/food_cheese.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "cheese"
+  },
+  {
+   "file": "ar/audio/words/animal_cat.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "قطة"
+  },
+  {
+   "file": "en/audio/words/animal_cat.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "cat"
+  },
+  {
+   "file": "ar/audio/words/animal_dog.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "كلب"
+  },
+  {
+   "file": "en/audio/words/animal_dog.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "dog"
+  },
+  {
+   "file": "ar/audio/words/animal_fish.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "سمكة"
+  },
+  {
+   "file": "en/audio/words/animal_fish.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "fish"
+  },
+  {
+   "file": "ar/audio/words/animal_bird.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "عصفورة"
+  },
+  {
+   "file": "en/audio/words/animal_bird.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "bird"
+  },
+  {
+   "file": "ar/audio/words/animal_rabbit.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "أرنب"
+  },
+  {
+   "file": "en/audio/words/animal_rabbit.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "rabbit"
+  },
+  {
+   "file": "ar/audio/words/animal_cow.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بقرة"
+  },
+  {
+   "file": "en/audio/words/animal_cow.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "cow"
+  },
+  {
+   "file": "ar/audio/words/clothes_tshirt.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "تي شيرت"
+  },
+  {
+   "file": "en/audio/words/clothes_tshirt.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "t-shirt"
+  },
+  {
+   "file": "ar/audio/words/clothes_trousers.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنطلون"
+  },
+  {
+   "file": "en/audio/words/clothes_trousers.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "trousers"
+  },
+  {
+   "file": "ar/audio/words/clothes_shoes.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "جزم"
+  },
+  {
+   "file": "en/audio/words/clothes_shoes.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "shoes"
+  },
+  {
+   "file": "ar/audio/words/clothes_hat.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "كاب"
+  },
+  {
+   "file": "en/audio/words/clothes_hat.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "hat"
+  },
+  {
+   "file": "ar/audio/words/clothes_socks.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "شرابات"
+  },
+  {
+   "file": "en/audio/words/clothes_socks.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "socks"
+  },
+  {
+   "file": "ar/audio/words/clothes_jacket.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "جاكت"
+  },
+  {
+   "file": "en/audio/words/clothes_jacket.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "jacket"
+  },
+  {
+   "file": "ar/audio/words/household_cup.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "كباية"
+  },
+  {
+   "file": "en/audio/words/household_cup.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "cup"
+  },
+  {
+   "file": "ar/audio/words/household_spoon.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "معلقة"
+  },
+  {
+   "file": "en/audio/words/household_spoon.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "spoon"
+  },
+  {
+   "file": "ar/audio/words/household_chair.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "كرسي"
+  },
+  {
+   "file": "en/audio/words/household_chair.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "chair"
+  },
+  {
+   "file": "ar/audio/words/household_bed.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "سرير"
+  },
+  {
+   "file": "en/audio/words/household_bed.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "bed"
+  },
+  {
+   "file": "ar/audio/words/household_lamp.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "لمبة"
+  },
+  {
+   "file": "en/audio/words/household_lamp.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "lamp"
+  },
+  {
+   "file": "ar/audio/words/household_toothbrush.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "فرشة أسنان"
+  },
+  {
+   "file": "en/audio/words/household_toothbrush.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "toothbrush"
+  },
+  {
+   "file": "ar/audio/words/vehicle_car.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "عربية"
+  },
+  {
+   "file": "en/audio/words/vehicle_car.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "car"
+  },
+  {
+   "file": "ar/audio/words/vehicle_bus.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "أتوبيس"
+  },
+  {
+   "file": "en/audio/words/vehicle_bus.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "bus"
+  },
+  {
+   "file": "ar/audio/words/vehicle_bicycle.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "عَجَلة"
+  },
+  {
+   "file": "en/audio/words/vehicle_bicycle.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "bicycle"
+  },
+  {
+   "file": "ar/audio/words/vehicle_train.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "قطر"
+  },
+  {
+   "file": "en/audio/words/vehicle_train.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "train"
+  },
+  {
+   "file": "ar/audio/words/vehicle_airplane.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "طيارة"
+  },
+  {
+   "file": "en/audio/words/vehicle_airplane.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "airplane"
+  },
+  {
+   "file": "ar/audio/words/vehicle_boat.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "مركب"
+  },
+  {
+   "file": "en/audio/words/vehicle_boat.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "boat"
+  },
+  {
+   "file": "ar/audio/instr/instr_sound_picture.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اسمع الكلمة، وبعدين دوس على صورتها!",
+   "activities": [
+    "SOUND_WORD-0001",
+    "SOUND_WORD-0002"
+   ]
+  },
+  {
+   "file": "ar/audio/instr/instr_sound_picture_girl.mp3",
+   "locale": "ar",
+   "kind": "instruction",
+   "text": "اسمعي الكلمة، وبعدين دوسي على صورتها!",
+   "activities": [
+    "SOUND_WORD-0001",
+    "SOUND_WORD-0002"
+   ]
+  },
+  {
+   "file": "en/audio/instr/instr_sound_picture.mp3",
+   "locale": "en",
+   "kind": "instruction",
+   "text": "Listen to the word, then tap its picture!",
+   "activities": [
+    "SOUND_WORD-0001",
+    "SOUND_WORD-0002"
+   ]
+  }
+ ],
+ "reuse": {}
+}

@@ -19,11 +19,14 @@ import 'package:material_ui/material_ui.dart';
 import 'bk064_helpers.dart';
 import 'helpers/pump_app.dart';
 
-/// The first three demo activities: today's list of the demo child.
+/// The session of the demo child on the day of [playedTodayNow] (BK-127,
+/// BK-131), in the order of the screen.
 const todayIds = [
-  'ACT-ODD_SHAPE-0001',
-  'ACT-MATCH_SHAPE-0001',
-  'ACT-SORT_COLOR-0001',
+  'ACT-COLORING-0003',
+  'ACT-SOUND_WORD-0003',
+  'ACT-COLORING-0002',
+  'ACT-BUILD_STEPS-0002',
+  'ACT-EMOTION_FACE-0004',
 ];
 
 /// The app on C01 of the demo child with the clock at [playedTodayNow]

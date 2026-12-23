@@ -10,7 +10,8 @@ library;
 import 'package:flutter/foundation.dart';
 
 /// What happened (the server writes the same codes, see
-/// `20261221800002_guardian_notifications.sql`).
+/// `20261221800002_guardian_notifications.sql` and
+/// `20261222220001_communication_notify_retention.sql`).
 enum NotificationKind {
   /// A new home activity was assigned (opens P02).
   homeActivity('home_activity'),
@@ -22,7 +23,19 @@ enum NotificationKind {
   noteShared('note_shared'),
 
   /// A skill summary or goal progress was released (opens P03).
-  progressShared('progress_shared');
+  progressShared('progress_shared'),
+
+  /// The center published an announcement (opens P06 announcements, BK-030).
+  announcement('announcement'),
+
+  /// A message of the child's specialist (opens P06 messages).
+  message('message'),
+
+  /// An appointment was proposed, moved or cancelled (P06 appointments).
+  appointment('appointment'),
+
+  /// A document or a form was shared (P06 documents).
+  document('document');
 
   const NotificationKind(this.wire);
 
@@ -129,6 +142,7 @@ class NotificationPrefs {
     this.planChanges = true,
     this.notesShared = true,
     this.progressShared = true,
+    this.centerContact = true,
     this.pushEnabled = false,
     this.quietEnabled = true,
     this.quietStart = const DayTime(20, 0),
@@ -144,6 +158,7 @@ class NotificationPrefs {
       planChanges: b('planChanges', d.planChanges),
       notesShared: b('notesShared', d.notesShared),
       progressShared: b('progressShared', d.progressShared),
+      centerContact: b('centerContact', d.centerContact),
       pushEnabled: b('pushEnabled', d.pushEnabled),
       quietEnabled: b('quietEnabled', d.quietEnabled),
       quietStart: DayTime.parse(json['quietStart']) ?? d.quietStart,
@@ -155,6 +170,9 @@ class NotificationPrefs {
   final bool planChanges;
   final bool notesShared;
   final bool progressShared;
+
+  /// Announcements, messages, appointments and documents (BK-030).
+  final bool centerContact;
 
   /// Phone alerts wanted (delivery waits for D30/D7).
   final bool pushEnabled;
@@ -168,6 +186,10 @@ class NotificationPrefs {
     NotificationKind.planChanged => planChanges,
     NotificationKind.noteShared => notesShared,
     NotificationKind.progressShared => progressShared,
+    NotificationKind.announcement ||
+    NotificationKind.message ||
+    NotificationKind.appointment ||
+    NotificationKind.document => centerContact,
   };
 
   /// Whether [local] (phone time) falls in the quiet hours. Hours may
@@ -200,6 +222,7 @@ class NotificationPrefs {
     bool? planChanges,
     bool? notesShared,
     bool? progressShared,
+    bool? centerContact,
     bool? pushEnabled,
     bool? quietEnabled,
     DayTime? quietStart,
@@ -209,6 +232,7 @@ class NotificationPrefs {
     planChanges: planChanges ?? this.planChanges,
     notesShared: notesShared ?? this.notesShared,
     progressShared: progressShared ?? this.progressShared,
+    centerContact: centerContact ?? this.centerContact,
     pushEnabled: pushEnabled ?? this.pushEnabled,
     quietEnabled: quietEnabled ?? this.quietEnabled,
     quietStart: quietStart ?? this.quietStart,
@@ -220,6 +244,7 @@ class NotificationPrefs {
     'planChanges': planChanges,
     'notesShared': notesShared,
     'progressShared': progressShared,
+    'centerContact': centerContact,
     'pushEnabled': pushEnabled,
     'quietEnabled': quietEnabled,
     'quietStart': quietStart.wire,

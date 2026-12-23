@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-TRACE-0004",
+  "version": 1,
+  "engineId": "ENG.TRACE",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "MOT",
+  "targetSkills": {
+    "primary": "MOT.FNG",
+    "secondary": [
+      "MOT.TRC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_trace.mp3",
+      "audioGirl": "ar/audio/instr/instr_trace_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_trace.mp3"
+    }
+  },
+  "questionCount": 2,
+  "distractorCount": 0,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": null,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": null,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "paths": [
+      "wave",
+      "line"
+    ],
+    "tolerance": 3,
+    "guidance": "dotted",
+    "showArrows": true
+  },
+  "contentRef": {
+    "contentSetId": "CS-SHAPES-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "The two easiest lines, a wide path and arrows: the first step. BK-131, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]."
+  }
+}

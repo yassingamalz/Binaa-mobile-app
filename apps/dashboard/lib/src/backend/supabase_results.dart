@@ -3,7 +3,7 @@ part of 'supabase_backend.dart';
 // W07 results on Supabase (BK-072). Reads the BK-071 RPCs
 // (child_skill_results, goal_criteria_status) and, under RLS for assigned
 // specialists, skill_summaries, plan_versions, assignment_history,
-// play_sessions, parent_reports and trial_facts. Nothing is written.
+// play_sessions, parent_reports, home_feedback and trial_facts. Nothing is written.
 //
 // [Unverified] Not run against a live project yet (no project until D7).
 // The SQL is covered by backend/supabase/tests/sql/50, 51 and 70.
@@ -194,6 +194,15 @@ mixin _SupabaseResults on _SupabaseSpecialist {
             .gte('reported_for_date', _day(firstWeek))
             .lte('reported_for_date', _day(to)),
       );
+      final feedback = _SupabaseSpecialist._list(
+        await _db
+            .from('home_feedback')
+            .select('assignment_id, for_date, answers')
+            .eq('child_id', childId)
+            .gte('for_date', _day(from))
+            .lte('for_date', _day(to))
+            .order('for_date', ascending: false),
+      );
       for (final a in home) {
         final weeks = <AdherenceWeek>[];
         for (
@@ -234,7 +243,22 @@ mixin _SupabaseResults on _SupabaseSpecialist {
             ),
           );
         }
-        adherence.add(HomeAdherence(assignment: a, weeks: weeks));
+        adherence.add(
+          HomeAdherence(
+            assignment: a,
+            weeks: weeks,
+            feedback: [
+              for (final f in feedback)
+                if (f['assignment_id'] == a.id)
+                  if (HomeFeedbackAnswer.parseAll(f['answers']) case final said
+                      when said.isNotEmpty)
+                    ParentFeedback(
+                      day: DateTime.parse('${f['for_date']}'),
+                      answers: said,
+                    ),
+            ],
+          ),
+        );
       }
     }
 
@@ -306,7 +330,7 @@ mixin _SupabaseResults on _SupabaseSpecialist {
           id: e.key,
           activityId: id,
           activityVersion: version,
-          title: lib['$id@$version']?.title ?? BiText(ar: id, en: id),
+          title: lib['$id@$version']?.title ?? const BiText(),
           context: PlayContext.fromWire(e.value.first['context']),
           freePractice: e.value.first['is_free_practice'] as bool? ?? false,
           startedAt:
