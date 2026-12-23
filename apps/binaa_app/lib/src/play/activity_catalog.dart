@@ -114,6 +114,27 @@ const List<String> demoActivityIds = [
   'ACT-COUNTING-0003',
   'ACT-SOUND_WORD-0005',
   'ACT-TRACE-0005',
+  // BK-138, BK-139: animals and birds – food, homes, differences, parts of
+  // the body (drafts, D6; drawings until the pictures are made). The two
+  // listening games come back by themselves when their words are recorded.
+  'ACT-CATEGORY_SORT-0101',
+  'ACT-BUBBLES-0101',
+  'ACT-MATCH_RELATED-0101',
+  'ACT-ODD_OBJECT-0101',
+  'ACT-SOUND_WORD-0101',
+  'ACT-BUILD_STEPS-0101',
+  'ACT-CATEGORY_SORT-0105',
+  'ACT-CATEGORY_SORT-0102',
+  'ACT-AUDIO_INSTRUCTIONS-0101',
+  'ACT-MATCH_RELATED-0102',
+  'ACT-MISSING_PART-0101',
+  'ACT-CATEGORY_SORT-0103',
+  'ACT-MATCH_RELATED-0103',
+  'ACT-BUILD_STEPS-0102',
+  'ACT-MATCH_RELATED-0105',
+  'ACT-CATEGORY_SORT-0104',
+  'ACT-MATCH_RELATED-0104',
+  'ACT-MATCH_RELATED-0106',
 ];
 
 /// Version of the app in result events (pubspec.yaml `version`).

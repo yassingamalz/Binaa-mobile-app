@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-ODD_OBJECT-0101",
+  "version": 1,
+  "engineId": "ENG.ODD_ONE_OUT",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "VIS",
+  "targetSkills": {
+    "primary": "VIS.DSC",
+    "secondary": [
+      "COG.CLS",
+      "ATT.SEL"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D1",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_odd_one_out.mp3",
+      "audioGirl": "ar/audio/instr/instr_odd_one_out_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_odd_one_out.mp3"
+    }
+  },
+  "questionCount": 6,
+  "distractorCount": 2,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "itemsPerTrial": 3,
+    "basis": "animal_or_bird",
+    "members": "distinct"
+  },
+  "contentRef": {
+    "contentSetId": "CS-NATURE_BIRDS-01",
+    "selection": "random",
+    "itemTags": {}
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "Two birds and one animal with four legs, or the other way round. The drawings are temporary, until the pictures are made. BK-138, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]."
+  }
+}

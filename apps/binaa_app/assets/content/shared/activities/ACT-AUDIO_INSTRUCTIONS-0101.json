@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "activityId": "ACT-AUDIO_INSTRUCTIONS-0101",
+  "version": 1,
+  "engineId": "ENG.AUDIO_INSTRUCTIONS",
+  "locales": [
+    "ar",
+    "en"
+  ],
+  "domain": "AUD",
+  "targetSkills": {
+    "primary": "AUD.INS",
+    "secondary": [
+      "LNG.VOC"
+    ]
+  },
+  "developmentalLevel": null,
+  "difficulty": "D2",
+  "instructions": {
+    "ar": {
+      "text": "instruction",
+      "audio": "ar/audio/instr/instr_audio_instructions.mp3",
+      "audioGirl": "ar/audio/instr/instr_audio_instructions_girl.mp3"
+    },
+    "en": {
+      "text": "instruction",
+      "audio": "en/audio/instr/instr_audio_instructions.mp3"
+    }
+  },
+  "promptAudio": {
+    "ar": {
+      "body_beak": {
+        "audio": "ar/audio/words/body_beak.mp3"
+      },
+      "body_wing": {
+        "audio": "ar/audio/words/body_wing.mp3"
+      },
+      "body_legs": {
+        "audio": "ar/audio/words/body_legs.mp3"
+      },
+      "body_feather": {
+        "audio": "ar/audio/words/body_feather.mp3"
+      }
+    },
+    "en": {
+      "body_beak": {
+        "audio": "en/audio/words/body_beak.mp3"
+      },
+      "body_wing": {
+        "audio": "en/audio/words/body_wing.mp3"
+      },
+      "body_legs": {
+        "audio": "en/audio/words/body_legs.mp3"
+      },
+      "body_feather": {
+        "audio": "en/audio/words/body_feather.mp3"
+      }
+    }
+  },
+  "questionCount": 4,
+  "distractorCount": 1,
+  "timeLimit": null,
+  "hints": {
+    "levels": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "trigger": {
+      "button": true,
+      "afterWrongAttempts": 2,
+      "afterIdleSeconds": null
+    }
+  },
+  "attemptsBeforeModel": 3,
+  "reinforcement": {
+    "type": "stars",
+    "animation": "gentle",
+    "sound": "soft"
+  },
+  "successCriteria": {
+    "metric": "accuracy_independent",
+    "value": null,
+    "setBy": "specialist"
+  },
+  "adaptation": {
+    "mode": "fixed",
+    "bounds": {},
+    "lockedBy": null
+  },
+  "engineParams": {
+    "commands": [
+      {
+        "text": "body_beak",
+        "target": "bird_part_beak",
+        "actionType": "tap"
+      },
+      {
+        "text": "body_wing",
+        "target": "bird_part_wing",
+        "actionType": "tap"
+      },
+      {
+        "text": "body_legs",
+        "target": "bird_part_legs",
+        "actionType": "tap"
+      },
+      {
+        "text": "body_feather",
+        "target": "bird_part_feather",
+        "actionType": "tap"
+      }
+    ],
+    "distractorCount": 1
+  },
+  "contentRef": {
+    "contentSetId": "CS-NATURE_PARTS-01",
+    "selection": "random",
+    "itemTags": {
+      "group": "bird_part"
+    }
+  },
+  "review": {
+    "status": "draft",
+    "approvedBy": null,
+    "date": null,
+    "note": "The part is in colour, the rest of the bird is pale. The drawings are temporary, until the pictures are made. BK-139, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting [Assumption – pending D6]. The words of the parts are not recorded yet: until then only with an adult."
+  }
+}
