@@ -2266,7 +2266,7 @@ Item names are read by the screen reader; some games also show them as text.
 | drawn by the app from parts:  | <span dir="rtl">سمكة قرش</span> | shark | category: animal, lives: sea | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/fish.webp" width="64" alt=""> | <span dir="rtl">سمكة</span> | fish | category: animal, lives: sea | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/elephant.webp" width="64" alt=""> | <span dir="rtl">فيل</span> | elephant | category: animal, eats: plants, lives: forest, quarters: full | none | ☐ | ☐ | ☐ |   |
-| <img src="../../content/shared/images/animals/bird.webp" width="64" alt=""> | <span dir="rtl">عصفور</span> | small bird | category: bird, bird\_food: seeds | none | ☐ | ☐ | ☐ |   |
+| drawn by the app from parts:  | <span dir="rtl">حمامة</span> | pigeon | category: bird, bird\_food: seeds, swims: no, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">دجاجة</span> | hen | category: bird, bird\_food: seeds, lives: farm, animal\_or\_bird: bird, quarters: full | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">صقر</span> | falcon | category: bird, swims: no, bird\_food: meat, eats: meat, animal\_or\_bird: bird | none | ☐ | ☐ | ☐ |   |
 | drawn by the app from parts:  | <span dir="rtl">بيت الكلب</span> | kennel | category: place | none | ☐ | ☐ | ☐ |   |
@@ -2347,8 +2347,8 @@ Notes:
 | Reward | type: stars, animation: gentle, sound: soft |
 | Setting: Relation | goes with |
 | Setting: Items per question | 4 |
-| Setting: Pairs | 1. item: dog (picture), related: kennel (picture)<br>2. item: small bird (picture), related: nest (picture)<br>3. item: fish (picture), related: fish bowl (picture)<br>4. item: cow (picture), related: farm (picture) |
-| Pictures | only these 8: dog, kennel, small bird, nest, fish, fish bowl, cow, farm |
+| Setting: Pairs | 1. item: dog (picture), related: kennel (picture)<br>2. item: pigeon (picture), related: nest (picture)<br>3. item: fish (picture), related: fish bowl (picture)<br>4. item: cow (picture), related: farm (picture) |
+| Pictures | only these 8: dog, kennel, pigeon, nest, fish, fish bowl, cow, farm |
 | Instruction voice | computer test voice |
 | Status in the file | draft |
 | Note in the file | Where animals that live near people sleep. The drawings are temporary, until the pictures are made. BK-138, demo placeholder pending D6: parameters, hint levels, attempts and question count are placeholders for the specialists; not a clinical setting \[Assumption – pending D6\]. |
