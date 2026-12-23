@@ -283,6 +283,10 @@ class SupabaseAuthRepository implements AuthRepository {
   });
 
   @override
+  Future<bool> hasStaffPin() =>
+      _guard(() async => await _client.rpc<dynamic>('has_staff_pin') == true);
+
+  @override
   Future<void> setStaffPin(String pin) => _guard(
     () => _client.rpc<dynamic>('set_staff_pin', params: {'p_pin': pin}),
   );

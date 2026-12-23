@@ -21,8 +21,9 @@ Planned dates come only from the user; until then `TBD`. Actual date = date the 
 | BK-126 – BK-128 | P3/P4 | Voices, more games and daily session, parent area, critique (`docs/23-critica-app.md`) | TBD | 2026-12-22 | Delivered on branch claude/dreamy-gates-0a2dxy – awaiting visual approval (final test) |
 | BK-030, BK-124, BK-125, BK-129 – BK-133, BK-135, BK-136 | P3–P5 | Open points of the critique, communication module | TBD | 2026-12-22 | Delivered in PR #35 (merged 2026-12-23) – awaiting visual approval (final test) |
 | BK-138 – BK-142 | P5 | New topics: animals, birds, transport, relations, home | TBD | 2026-12-23 | Delivered – awaiting visual approval (final test) |
-| BK-145 | P5 | Independent critique, group A: the start of a game. Group F: BK-150 | TBD | 2026-12-23 | Delivered – to be heard on a real phone (final test) |
+| BK-145 | P5 | Independent critique, group A: the start of a game | TBD | 2026-12-23 | Delivered – to be heard on a real phone (final test) |
 | BK-146 | P5 | Independent critique, group B: right answers and clear questions | TBD | 2026-12-23 | Delivered – awaiting visual approval (final test) |
 | BK-147 | P5 | Independent critique, group C: what the parent chooses reaches the child | TBD | 2026-12-23 | Delivered – awaiting visual approval (final test) |
 | BK-148 | P5 | Independent critique, group D: gestures, help and visible answers | TBD | 2026-12-23 | Delivered – awaiting visual approval (final test) |
 | BK-149 | P5 | Independent critique, group E: readable on a small phone | TBD | 2026-12-23 | Delivered – awaiting visual approval (final test) |
+| BK-150 | P5 | Independent critique, group F: specialist and dashboard | TBD | 2026-12-23 | Delivered – awaiting visual approval (final test); publishing on a real server waits for D7 |

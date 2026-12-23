@@ -85,7 +85,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context);
-    if (!(_form.currentState?.validate() ?? false)) return;
+    if (_busy || !(_form.currentState?.validate() ?? false)) return;
     setState(() {
       _busy = true;
       _error = null;
@@ -182,6 +182,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                   keyboard: TextInputType.emailAddress,
                   autofill: const [AutofillHints.email],
                   validator: _emailCheck,
+                  onSubmit: _mode == SignInMode.recovery ? _submit : null,
                 ),
                 if (_mode == SignInMode.invitation)
                   _Field(
@@ -212,6 +213,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                       }
                       return null;
                     },
+                    onSubmit: _mode == SignInMode.signIn ? _submit : null,
                   ),
                 if (_mode == SignInMode.invitation)
                   _Field(
@@ -221,6 +223,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                     obscure: true,
                     validator: (v) =>
                         v != _password.text ? l10n.passwordsDoNotMatch : null,
+                    onSubmit: _submit,
                   ),
               ],
             ),
@@ -279,6 +282,7 @@ class _Field extends StatelessWidget {
     this.obscure = false,
     this.keyboard,
     this.autofill,
+    this.onSubmit,
   });
 
   final Key fieldKey;
@@ -288,6 +292,10 @@ class _Field extends StatelessWidget {
   final bool obscure;
   final TextInputType? keyboard;
   final List<String>? autofill;
+
+  /// Given to the last field: the keyboard sends the form (BK-150). The
+  /// other fields go to the next one.
+  final VoidCallback? onSubmit;
 
   @override
   Widget build(BuildContext context) {
@@ -304,6 +312,11 @@ class _Field extends StatelessWidget {
         obscureText: obscure,
         keyboardType: keyboard,
         autofillHints: autofill,
+        textInputAction: onSubmit == null
+            ? TextInputAction.next
+            : TextInputAction.done,
+        // The keyboard stays open when a value is missing or wrong.
+        onEditingComplete: onSubmit,
         autocorrect: false,
         enableSuggestions: !obscure,
         validator: validator,

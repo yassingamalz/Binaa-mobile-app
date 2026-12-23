@@ -263,7 +263,7 @@ Core tables have full DDL in section 11. This section lists the fields of every 
 | `profiles` | `id: uuid` (= `auth.users.id`) · `display_name: text` · `ui_locale: text` · `status: text` (`active`, `deactivated`) · `created_at` | Email and password stay in Supabase Auth only. No phone number, address or national ID |
 | `memberships` | `id: uuid` · `center_id` · `user_id → profiles` · `role: app_role` (`admin`, `specialist`, `guardian`) · `granted_by`, `granted_at` · `revoked_by`, `revoked_at` | Unique active (`center_id`, `user_id`, `role`). Revoking keeps the row |
 | `invitations` | `id: uuid` · `center_id` · `email: citext` · `role: app_role` · `token_hash: text` · `expires_at` · `used_at` · `used_by` · `invited_by`, `created_at` | Token stored as hash only. [Suggestion] `email` is cleared after use or expiry |
-| `staff_pins` | `user_id` (PK) · `center_id` · `pin_hash: text` (slow hash) · `updated_at` · `failed_attempts: smallint` | Readable by nobody through the API. Checked by a function. Open: Q3 (device-only PIN instead) |
+| `staff_pins` | `user_id` (PK) · `center_id` · `pin_hash: text` (slow hash) · `updated_at` · `failed_attempts: smallint` | Readable by nobody through the API. Checked by a function; `has_staff_pin` answers only whether the caller chose one (BK-150). Open: Q3 (device-only PIN instead) |
 
 ### 6.2 Child
 

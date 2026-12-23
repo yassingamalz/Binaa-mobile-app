@@ -59,6 +59,21 @@ String formatDay(BuildContext context, DateTime date) {
   return westernDigits(DateFormat.yMMMd(locale).format(date.toLocal()));
 }
 
+/// "12 Mar" in the current language, with the year only when it is not the
+/// year of [now]: for narrow columns (BK-150).
+String formatDayShort(BuildContext context, DateTime date, DateTime now) {
+  final day = date.toLocal();
+  if (day.year != now.toLocal().year) return formatDay(context, date);
+  final locale = Localizations.localeOf(context).toLanguageTag();
+  return westernDigits(DateFormat.MMMd(locale).format(day));
+}
+
+/// "14:05".
+String formatTime(BuildContext context, DateTime date) {
+  final locale = Localizations.localeOf(context).toLanguageTag();
+  return westernDigits(DateFormat.Hm(locale).format(date.toLocal()));
+}
+
 /// "12 Mar 2027, 14:05" in the current language.
 String formatDayTime(BuildContext context, DateTime date) {
   final locale = Localizations.localeOf(context).toLanguageTag();

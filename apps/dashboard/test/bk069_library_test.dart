@@ -13,6 +13,17 @@ const nour = DemoDashboardBackend.childNour;
 Future<void> _pick(WidgetTester tester, Key key, String item) async {
   await tester.tap(find.byKey(key));
   await tester.pumpAndSettle();
+  // A long menu builds only the choices in view: look from its top.
+  final menu = tester
+      .state<ScrollableState>(find.byType(Scrollable).last)
+      .position;
+  menu.jumpTo(0);
+  await tester.pump();
+  while (find.text(item).evaluate().isEmpty &&
+      menu.pixels < menu.maxScrollExtent) {
+    menu.jumpTo((menu.pixels + 200).clamp(0, menu.maxScrollExtent));
+    await tester.pump();
+  }
   await tester.tap(find.text(item).last);
   await tester.pumpAndSettle();
 }
@@ -28,66 +39,50 @@ void main() {
       locale: const Locale('en'),
     );
     expect(find.byKey(const Key('libraryGrid')), findsOneWidget);
+    Future<void> offered(String id, Matcher matcher, {String? reason}) async {
+      await searchLibrary(tester, id);
+      expect(find.byKey(Key('activity_$id')), matcher, reason: reason ?? id);
+    }
+
     for (final id in [
       'ACT-ODD_SHAPE-0001',
       'ACT-ODD_COLOR-0001',
       'ACT-MATCH_SHAPE-0001',
       'ACT-SORT_COLOR-0001',
       'ACT-MEMORY_ANIMAL-0001',
+      // Version 1 is published, version 2 waits for its review.
+      'ACT-EMOTION_FACE-0001',
     ]) {
-      expect(find.byKey(Key('activity_$id')), findsOneWidget, reason: id);
+      await offered(id, findsOneWidget);
     }
-    // Drafts and versions in review are not offered.
-    expect(
-      find.byKey(const Key('activity_ACT-MEMORY_SHAPE-0001')),
-      findsNothing,
-    );
-    expect(
-      find.byKey(const Key('activity_ACT-EMOTION_FACE-0001')),
-      findsNothing,
-    );
+    // Drafts are not offered.
+    await offered('ACT-RULE_SWITCH-0001', findsNothing);
     // Without a child, the library offers preview only.
+    await searchLibrary(tester, 'ACT-ODD_SHAPE-0001');
     expect(find.byKey(const Key('assign_ACT-ODD_SHAPE-0001')), findsNothing);
 
     await _pick(tester, const Key('filterDomain'), 'Cognitive skills');
-    expect(find.byKey(const Key('activity_ACT-ODD_SHAPE-0001')), findsNothing);
-    expect(
-      find.byKey(const Key('activity_ACT-MEMORY_ANIMAL-0001')),
-      findsOneWidget,
-    );
+    await offered('ACT-ODD_SHAPE-0001', findsNothing);
+    await offered('ACT-MEMORY_ANIMAL-0001', findsOneWidget);
     await _pick(tester, const Key('filterDomain'), 'All');
 
     await _pick(tester, const Key('filterSkill'), 'Visual discrimination');
-    expect(
-      find.byKey(const Key('activity_ACT-ODD_SHAPE-0001')),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(const Key('activity_ACT-MEMORY_ANIMAL-0001')),
-      findsNothing,
-    );
+    await offered('ACT-ODD_SHAPE-0001', findsOneWidget);
+    await offered('ACT-MEMORY_ANIMAL-0001', findsNothing);
     await _pick(tester, const Key('filterSkill'), 'All');
 
     await _pick(tester, const Key('filterEngine'), 'Match identical objects');
-    expect(find.byKey(const Key('activity_ACT-ODD_SHAPE-0001')), findsNothing);
-    expect(
-      find.byKey(const Key('activity_ACT-MATCH_SHAPE-0001')),
-      findsOneWidget,
-    );
+    await offered('ACT-ODD_SHAPE-0001', findsNothing);
+    await offered('ACT-MATCH_SHAPE-0001', findsOneWidget);
     await _pick(tester, const Key('filterEngine'), 'All');
 
     await tester.tap(find.byKey(const Key('filterHome')));
     await tester.pumpAndSettle();
-    expect(
-      find.byKey(const Key('activity_ACT-MEMORY_ANIMAL-0001')),
-      findsNothing,
-      reason: 'center only',
-    );
+    await offered('ACT-MEMORY_ANIMAL-0001', findsNothing, reason: 'center');
     await tester.tap(find.byKey(const Key('filterHome')));
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byKey(const Key('librarySearch')), 'odd');
-    await tester.pumpAndSettle();
+    await searchLibrary(tester, 'different shape');
     expect(
       find.byKey(const Key('activity_ACT-ODD_SHAPE-0001')),
       findsOneWidget,
@@ -102,6 +97,7 @@ void main() {
       location: '/library',
       locale: const Locale('en'),
     );
+    await searchLibrary(tester, 'ACT-ODD_SHAPE-0001');
     final before = backend.auditLog.length;
     await tester.tap(find.byKey(const Key('preview_ACT-ODD_SHAPE-0001')));
     await tester.pumpAndSettle();
@@ -167,6 +163,7 @@ void main() {
       signInAs: DemoAccounts.specialist,
       location: '/library?child=$nour',
     );
+    await searchLibrary(tester, 'ACT-ODD_SHAPE-0001');
     expect(find.byKey(const Key('assign_ACT-ODD_SHAPE-0001')), findsOneWidget);
     expect(find.byKey(const Key('libraryBack')), findsOneWidget);
   });

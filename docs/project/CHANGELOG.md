@@ -1,5 +1,12 @@
 # Changelog
 
+## BK-150: specialist and dashboard (2026-12-23)
+- Group F of the independent critique, the last one. The library of the test data offers all 117 games of the child app, not 5; it is written from `content/` by `tool/bundle_content.py`.
+- Specialist home and children's cards: short dates with the time below, no cut text at 1280 × 800 and on a landscape tablet.
+- App sign-in: Enter goes to the next field and sends the form. The first sign-in of a specialist says at once to choose a code (new server function `has_staff_pin`, migration `20261223180000_staff_pin_exists.sql`).
+- Dashboard page without a fixed direction: the regions of a screen reader lie on their buttons.
+- Not verified: publishing on a real server (D7), a real screen reader (final test).
+
 ## BK-149: readable on a small phone (2026-12-23)
 - Group E of the independent critique. Story: large words, pages and answers use the whole height. "What is missing", matching, counting, hidden things, maze: larger pictures. The pieces of a picture fill their cards.
 - The names of the baskets are inside the cards. Each feelings game has its own card picture; the two memory games have different names.

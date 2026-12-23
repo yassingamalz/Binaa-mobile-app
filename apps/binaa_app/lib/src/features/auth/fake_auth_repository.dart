@@ -341,6 +341,16 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<bool> hasStaffPin() async {
+    _check();
+    final me = _me;
+    if (!me.roles.contains(AdultRole.specialist)) {
+      throw const AuthException(AuthFailure.notAllowed);
+    }
+    return _pins.containsKey(me.userId);
+  }
+
+  @override
   Future<void> setStaffPin(String pin) async {
     _check();
     final me = _me;

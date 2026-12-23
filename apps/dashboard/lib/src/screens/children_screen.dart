@@ -200,7 +200,7 @@ class _ChildCard extends StatelessWidget {
                     ),
                     if (monitor case final m?)
                       Text(
-                        '${l.dashColThisWeek}: ${weekProgress(l, m.homeDoneThisWeek, m.homePlannedThisWeek)} · ${l.dashLastSyncLabel}: ${m.lastSyncAt == null ? l.dashNever : formatDay(context, m.lastSyncAt!)}',
+                        '${l.dashColThisWeek}: ${weekProgress(l, m.homeDoneThisWeek, m.homePlannedThisWeek)}\n${l.dashLastSyncLabel}: ${m.lastSyncAt == null ? l.dashNever : formatDayShort(context, m.lastSyncAt!, DashboardScope.of(context).now())}',
                         key: Key('childFigures_${child.id}'),
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodySmall?.copyWith(

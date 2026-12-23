@@ -1,7 +1,9 @@
 -- Specialist PIN (D42): server-side bcrypt hash, never plaintext, never readable; lockout.
 begin;
 select tests.login(tests.u('spec_one'));
+select tests.is(public.has_staff_pin()::text, 'false', 'no PIN chosen yet (BK-150)');
 select tests.lives($$select public.set_staff_pin('4826')$$, 'specialist sets a PIN');
+select tests.is(public.has_staff_pin()::text, 'true', 'the PIN exists after it was set (BK-150)');
 select tests.throws($$select public.set_staff_pin('12')$$, '22023', 'too short PIN refused');
 select tests.throws($$select public.set_staff_pin('12ab')$$, '22023', 'non-digit PIN refused');
 select tests.throws($$select public.set_staff_pin('1111')$$, '22023', 'repeated-digit PIN refused');
@@ -28,8 +30,10 @@ select tests.ok(not exists (select 1 from public.audit_log where details::text l
 
 -- Other specialist has no PIN yet; a guardian cannot verify.
 select tests.login(tests.u('spec_two'));
+select tests.is(public.has_staff_pin()::text, 'false', 'another specialist''s PIN does not count (BK-150)');
 select tests.is(public.verify_staff_pin('4826')->>'reason', 'not_set', 'specialist without PIN gets not_set');
 select tests.logout();
 select tests.login(tests.u('guardian_one'));
 select tests.throws($$select public.verify_staff_pin('4826')$$, '42501', 'guardian cannot verify a specialist PIN');
+select tests.throws('select public.has_staff_pin()', '42501', 'guardian cannot ask about a specialist PIN (BK-150)');
 rollback;

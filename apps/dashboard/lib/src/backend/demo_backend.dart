@@ -16,6 +16,7 @@ import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:flutter/foundation.dart';
 
 import 'backend.dart';
+import 'demo_library.g.dart';
 import 'models.dart';
 
 part 'demo_comm.dart';

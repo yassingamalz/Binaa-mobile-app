@@ -49,6 +49,10 @@ abstract interface class AuthRepository {
     required bool given,
   });
 
+  /// Whether the signed-in specialist already chose a PIN (BK-150). Asking
+  /// is not a try.
+  Future<bool> hasStaffPin();
+
   /// Sets the specialist's PIN for center tablets (D42).
   Future<void> setStaffPin(String pin);
 
