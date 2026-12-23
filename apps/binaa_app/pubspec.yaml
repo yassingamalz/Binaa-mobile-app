@@ -87,6 +87,7 @@ flutter:
     - assets/content/shared/images/household/
     - assets/content/shared/images/parts/
     - assets/content/shared/images/places/
+    - assets/content/shared/images/relations/
     - assets/content/shared/images/social/
     - assets/content/shared/images/vehicles/
     # Illustrations AR-003 – AR-006 (integrated 2026-12-06, used by BK-033;

@@ -20,7 +20,7 @@ This list is made by a script from the content files of the app. It shows what i
 | Instruction voices needed | 363 |
 | … missing | 0 |
 | … filled with a computer test voice, for drafts only (D18) | 363 |
-| Picture sets | 22 (411 items, 117 different picture files) |
+| Picture sets | 22 (411 items, 160 different picture files) |
 | … items without a spoken name | 347 |
 | Off-screen tasks | 37 |
 | Parent guidance pages | 9 |
@@ -1724,42 +1724,42 @@ Notes:
 
 ---
 
-### Picture set `CS-HOME-01` (version 2, 30 items, 7 activities)
+### Picture set `CS-HOME-01` (version 3, 30 items, 7 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| drawn by the app from parts:  | <span dir="rtl">ثلاجة</span> | Fridge | kind: household, group: kitchen, power: electric, function: keep\_cold, named: yes, room: kitchen | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">موقد</span> | Cooker | kind: household, group: kitchen, function: cook, named: yes, room: kitchen | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">قدر</span> | Cooking pot | kind: household, group: kitchen, power: none, room: kitchen | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">طبق</span> | Plate | kind: household, group: kitchen, room: kitchen | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/fridge.webp" width="64" alt=""> | <span dir="rtl">ثلاجة</span> | Fridge | kind: household, group: kitchen, power: electric, function: keep\_cold, named: yes, room: kitchen | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/cooker.webp" width="64" alt=""> | <span dir="rtl">موقد</span> | Cooker | kind: household, group: kitchen, function: cook, named: yes, room: kitchen | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pot.webp" width="64" alt=""> | <span dir="rtl">قدر</span> | Cooking pot | kind: household, group: kitchen, power: none, room: kitchen | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/plate.webp" width="64" alt=""> | <span dir="rtl">طبق</span> | Plate | kind: household, group: kitchen, room: kitchen | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/spoon.webp" width="64" alt=""> | <span dir="rtl">ملعقة</span> | spoon | kind: household, power: none, named: yes | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/bed.webp" width="64" alt=""> | <span dir="rtl">سرير</span> | bed | kind: household, group: bedroom, named: yes, room: bedroom | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">وسادة</span> | Pillow | kind: household, group: bedroom, power: none, named: yes, room: bedroom | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">خزانة ملابس</span> | Wardrobe | kind: household, group: bedroom, named: yes, room: bedroom | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">حوض استحمام</span> | Bathtub | kind: household, group: bathroom, function: bathe, room: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مغسلة</span> | Washbasin | kind: household, group: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">صابون</span> | Soap | kind: household, group: bathroom, function: wash\_hands, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شامبو</span> | Shampoo | kind: household, group: bathroom, room: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pillow.webp" width="64" alt=""> | <span dir="rtl">وسادة</span> | Pillow | kind: household, group: bedroom, power: none, named: yes, room: bedroom | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/wardrobe.webp" width="64" alt=""> | <span dir="rtl">خزانة ملابس</span> | Wardrobe | kind: household, group: bedroom, named: yes, room: bedroom | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/bathtub.webp" width="64" alt=""> | <span dir="rtl">حوض استحمام</span> | Bathtub | kind: household, group: bathroom, function: bathe, room: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/washbasin.webp" width="64" alt=""> | <span dir="rtl">مغسلة</span> | Washbasin | kind: household, group: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/soap.webp" width="64" alt=""> | <span dir="rtl">صابون</span> | Soap | kind: household, group: bathroom, function: wash\_hands, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/shampoo.webp" width="64" alt=""> | <span dir="rtl">شامبو</span> | Shampoo | kind: household, group: bathroom, room: bathroom | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | kind: household, group: bathroom, function: brush\_teeth, named: yes, room: bathroom | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">معجون أسنان</span> | Toothpaste | kind: household, group: bathroom, room: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">منشفة</span> | Towel | kind: household, function: dry\_hands, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مشط</span> | Comb | kind: household, power: none, function: comb\_hair, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">تلفاز</span> | Television | kind: household, power: electric, function: watch, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أريكة</span> | Sofa | kind: household, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/toothpaste.webp" width="64" alt=""> | <span dir="rtl">معجون أسنان</span> | Toothpaste | kind: household, group: bathroom, room: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/towel.webp" width="64" alt=""> | <span dir="rtl">منشفة</span> | Towel | kind: household, function: dry\_hands, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/comb.webp" width="64" alt=""> | <span dir="rtl">مشط</span> | Comb | kind: household, power: none, function: comb\_hair, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/tv.webp" width="64" alt=""> | <span dir="rtl">تلفاز</span> | Television | kind: household, power: electric, function: watch, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/sofa.webp" width="64" alt=""> | <span dir="rtl">أريكة</span> | Sofa | kind: household, named: yes | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/chair.webp" width="64" alt=""> | <span dir="rtl">كرسي</span> | chair | kind: household, power: none, named: yes | yes | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/lamp.webp" width="64" alt=""> | <span dir="rtl">مصباح</span> | lamp | kind: household, power: electric, function: light, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">غسالة</span> | Washing machine | kind: household, power: electric, function: wash\_clothes, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مروحة</span> | Fan | kind: household, power: electric, function: fan\_air, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مكواة</span> | Iron | kind: household, power: electric, function: iron\_clothes | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مكنسة</span> | Broom | kind: household, power: none, function: sweep, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مفتاح</span> | Key | kind: household, power: none, named: yes | yes | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">المطبخ</span> | Kitchen | room: kitchen | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">الحمّام</span> | Bathroom | room: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">غرفة النوم</span> | Bedroom | room: bedroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">يعمل بالكهرباء</span> | Uses electricity | power: electric | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">لا يعمل بالكهرباء</span> | No electricity | power: none | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/washing_machine.webp" width="64" alt=""> | <span dir="rtl">غسالة</span> | Washing machine | kind: household, power: electric, function: wash\_clothes, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/fan.webp" width="64" alt=""> | <span dir="rtl">مروحة</span> | Fan | kind: household, power: electric, function: fan\_air, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/iron.webp" width="64" alt=""> | <span dir="rtl">مكواة</span> | Iron | kind: household, power: electric, function: iron\_clothes | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/broom.webp" width="64" alt=""> | <span dir="rtl">مكنسة</span> | Broom | kind: household, power: none, function: sweep, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/key.webp" width="64" alt=""> | <span dir="rtl">مفتاح</span> | Key | kind: household, power: none, named: yes | yes | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/kitchen.webp" width="64" alt=""> | <span dir="rtl">المطبخ</span> | Kitchen | room: kitchen | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/bathroom.webp" width="64" alt=""> | <span dir="rtl">الحمّام</span> | Bathroom | room: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/bedroom.webp" width="64" alt=""> | <span dir="rtl">غرفة النوم</span> | Bedroom | room: bedroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/sign_electric.webp" width="64" alt=""> | <span dir="rtl">يعمل بالكهرباء</span> | Uses electricity | power: electric | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/sign_not_electric.webp" width="64" alt=""> | <span dir="rtl">لا يعمل بالكهرباء</span> | No electricity | power: none | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-hidden_objects-0201"></a>
 
@@ -2075,38 +2075,38 @@ Notes:
 
 ---
 
-### Picture set `CS-HOME-02` (version 1, 26 items, 4 activities)
+### Picture set `CS-HOME-02` (version 2, 26 items, 4 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| drawn by the app from parts:  | <span dir="rtl">ثلاجة</span> | Fridge | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">قدر</span> | Cooking pot | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">طبق</span> | Plate | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/fridge.webp" width="64" alt=""> | <span dir="rtl">ثلاجة</span> | Fridge | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pot.webp" width="64" alt=""> | <span dir="rtl">قدر</span> | Cooking pot | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/plate.webp" width="64" alt=""> | <span dir="rtl">طبق</span> | Plate | kind: household, use: food | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/spoon.webp" width="64" alt=""> | <span dir="rtl">ملعقة</span> | spoon | kind: household, use: food, why: home | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/bed.webp" width="64" alt=""> | <span dir="rtl">سرير</span> | bed | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">وسادة</span> | Pillow | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">صابون</span> | Soap | kind: household, use: washing, why: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شامبو</span> | Shampoo | kind: household, use: washing | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pillow.webp" width="64" alt=""> | <span dir="rtl">وسادة</span> | Pillow | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/soap.webp" width="64" alt=""> | <span dir="rtl">صابون</span> | Soap | kind: household, use: washing, why: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/shampoo.webp" width="64" alt=""> | <span dir="rtl">شامبو</span> | Shampoo | kind: household, use: washing | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | kind: household, use: washing, why: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">منشفة</span> | Towel | kind: household, use: washing, why: home | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مشط</span> | Comb | kind: household, why: bathroom | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أريكة</span> | Sofa | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/towel.webp" width="64" alt=""> | <span dir="rtl">منشفة</span> | Towel | kind: household, use: washing, why: home | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/comb.webp" width="64" alt=""> | <span dir="rtl">مشط</span> | Comb | kind: household, why: bathroom | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/sofa.webp" width="64" alt=""> | <span dir="rtl">أريكة</span> | Sofa | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/chair.webp" width="64" alt=""> | <span dir="rtl">كرسي</span> | chair | kind: household, use: rest | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/lamp.webp" width="64" alt=""> | <span dir="rtl">مصباح</span> | lamp | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مكواة</span> | Iron | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مكنسة</span> | Broom | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مفتاح</span> | Key | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">حساء</span> | Soup | use: food | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">يد متسخة</span> | A dirty hand | use: washing | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">باب</span> | Door |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أسنان</span> | Teeth |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شعر</span> | Hair |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">يد مبللة</span> | A wet hand |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">أرض متسخة</span> | A dirty floor |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">غرفة مظلمة</span> | A dark room |  | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">قميص مجعد</span> | A creased T-shirt |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/iron.webp" width="64" alt=""> | <span dir="rtl">مكواة</span> | Iron | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/broom.webp" width="64" alt=""> | <span dir="rtl">مكنسة</span> | Broom | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/key.webp" width="64" alt=""> | <span dir="rtl">مفتاح</span> | Key | kind: household, why: home | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/soup.webp" width="64" alt=""> | <span dir="rtl">حساء</span> | Soup | use: food | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/dirty_hand.webp" width="64" alt=""> | <span dir="rtl">يد متسخة</span> | A dirty hand | use: washing | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/door.webp" width="64" alt=""> | <span dir="rtl">باب</span> | Door |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/teeth.webp" width="64" alt=""> | <span dir="rtl">أسنان</span> | Teeth |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/messy_hair.webp" width="64" alt=""> | <span dir="rtl">شعر</span> | Hair |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/wet_hand.webp" width="64" alt=""> | <span dir="rtl">يد مبللة</span> | A wet hand |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/dirty_floor.webp" width="64" alt=""> | <span dir="rtl">أرض متسخة</span> | A dirty floor |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/dark_room.webp" width="64" alt=""> | <span dir="rtl">غرفة مظلمة</span> | A dark room |  | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/relations/creased_shirt.webp" width="64" alt=""> | <span dir="rtl">قميص مجعد</span> | A creased T-shirt |  | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-counting-0201"></a>
 
@@ -4541,32 +4541,32 @@ Notes:
 
 ---
 
-### Picture set `CS-RELATIONS-01` (version 1, 20 items, 4 activities)
+### Picture set `CS-RELATIONS-01` (version 2, 20 items, 4 activities)
 
 Item names are read by the screen reader; some games also show them as text.
 
 | Picture | Arabic name | English name | Grouped as | Voice | Approve | Change | Remove | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | <img src="../../content/shared/images/food/egg.webp" width="64" alt=""> | <span dir="rtl">بيضة</span> | egg | kind: source | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">دجاجة</span> | hen | kind: source | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/birds/hen.webp" width="64" alt=""> | <span dir="rtl">دجاجة</span> | hen | kind: source | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/food/milk.webp" width="64" alt=""> | <span dir="rtl">حليب</span> | milk | kind: source | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/animals/cow.webp" width="64" alt=""> | <span dir="rtl">بقرة</span> | cow | kind: source | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">عسل</span> | Honey | kind: source | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">نحلة</span> | Bee | kind: source | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/food/honey.webp" width="64" alt=""> | <span dir="rtl">عسل</span> | Honey | kind: source | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/animals/bee.webp" width="64" alt=""> | <span dir="rtl">نحلة</span> | Bee | kind: source | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/fruit/apple_red.webp" width="64" alt=""> | <span dir="rtl">تفاحة</span> | apple | kind: source | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شجرة تفاح</span> | Apple tree | kind: source | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">شاحن</span> | Charger | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">هاتف محمول</span> | Mobile phone | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">جهاز التحكم</span> | Remote control | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">تلفاز</span> | Television | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">قلم</span> | Pen | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">كراسة</span> | Notebook | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/places/apple_tree.webp" width="64" alt=""> | <span dir="rtl">شجرة تفاح</span> | Apple tree | kind: source | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/charger.webp" width="64" alt=""> | <span dir="rtl">شاحن</span> | Charger | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/mobile.webp" width="64" alt=""> | <span dir="rtl">هاتف محمول</span> | Mobile phone | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/remote.webp" width="64" alt=""> | <span dir="rtl">جهاز التحكم</span> | Remote control | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/tv.webp" width="64" alt=""> | <span dir="rtl">تلفاز</span> | Television | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pen.webp" width="64" alt=""> | <span dir="rtl">قلم</span> | Pen | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/notebook.webp" width="64" alt=""> | <span dir="rtl">كراسة</span> | Notebook | kind: used\_together | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/toothbrush.webp" width="64" alt=""> | <span dir="rtl">فرشاة أسنان</span> | toothbrush | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">معجون أسنان</span> | Toothpaste | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/toothpaste.webp" width="64" alt=""> | <span dir="rtl">معجون أسنان</span> | Toothpaste | kind: used\_together | none | ☐ | ☐ | ☐ |   |
 | <img src="../../content/shared/images/household/bed.webp" width="64" alt=""> | <span dir="rtl">سرير</span> | bed | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">وسادة</span> | Pillow | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">مكنسة</span> | Broom | kind: used\_together | none | ☐ | ☐ | ☐ |   |
-| drawn by the app from parts:  | <span dir="rtl">جاروف</span> | Dustpan | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/pillow.webp" width="64" alt=""> | <span dir="rtl">وسادة</span> | Pillow | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/broom.webp" width="64" alt=""> | <span dir="rtl">مكنسة</span> | Broom | kind: used\_together | none | ☐ | ☐ | ☐ |   |
+| <img src="../../content/shared/images/household/dustpan.webp" width="64" alt=""> | <span dir="rtl">جاروف</span> | Dustpan | kind: used\_together | none | ☐ | ☐ | ☐ |   |
 
 <a id="act-match_related-0202"></a>
 
