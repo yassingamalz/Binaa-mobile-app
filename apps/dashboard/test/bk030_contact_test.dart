@@ -58,12 +58,22 @@ void main() {
       await b.signIn(DemoAccounts.specialist, demoPassword);
       expect(await b.commUnread(), 2);
       final t = await b.commThread(_nour);
-      expect(t.mayWrite, isTrue);
-      expect(t.messages, hasLength(3));
+      expect(t.messages, hasLength(4));
+      // The answer of the administration, with the name (BK-144).
+      final answer = t.messages.singleWhere((m) => m.fromAdministration);
+      expect((answer.fromStaff, answer.sender), (true, 'منى حسن'));
       expect(await b.commUnread(), 0);
       await b.sendCommMessage(_nour, id: 'x', body: 'Hello');
       await b.sendCommMessage(_nour, id: 'x', body: 'Hello');
-      expect((await b.commThread(_nour)).messages, hasLength(4));
+      expect((await b.commThread(_nour)).messages, hasLength(5));
+      expect(
+        (await b.commThread(_nour)).messages.first,
+        isA<StaffMessage>().having(
+          (m) => m.fromAdministration,
+          'fromAdministration',
+          isFalse,
+        ),
+      );
       // Not assigned; no consent; nothing written.
       await expectLater(
         b.commThread(_mariam),
@@ -80,19 +90,25 @@ void main() {
       );
     });
 
-    test('admins read with a purpose and never write', () async {
+    test('admins read with a purpose and answer (D83)', () async {
       await b.signIn(DemoAccounts.admin, demoPassword);
       expect(await b.commUnread(), 0);
+      expect(await b.commWaiting(), 1);
       await expectLater(
         b.commThread(_nour),
         _fails(BackendErrorKind.purposeRequired),
       );
-      final t = await b.commThread(_nour, purpose: _review);
-      expect(t.mayWrite, isFalse);
+      await b.commThread(_nour, purpose: _review);
       expect(b.auditLog.last.action, 'clinical.read');
+      await b.sendCommMessage(_nour, id: 'y', body: 'Hello');
+      final row = b.auditLog.last;
+      expect((row.action, row.targetId), ('comm.message_sent', 'y'));
+      expect(await b.commWaiting(), 0);
+      final m = (await b.commThread(_nour, purpose: _review)).messages.first;
+      expect((m.mine, m.fromAdministration), (true, true));
       await expectLater(
-        b.sendCommMessage(_nour, id: 'y', body: 'Hello'),
-        _fails(BackendErrorKind.notAllowed),
+        b.sendCommMessage(_salma, id: 'z', body: 'Hello'),
+        _fails(BackendErrorKind.consentMissing),
       );
       await expectLater(
         b.formAnswers('cf-1'),
@@ -101,8 +117,28 @@ void main() {
       expect(await b.formAnswers('cf-1', purpose: _review), hasLength(1));
     });
 
+    test('an unassigned specialist cannot write or count', () async {
+      await b.signIn(DemoAccounts.specialist, demoPassword);
+      await expectLater(
+        b.sendCommMessage(_mariam, id: 'x', body: 'Hello'),
+        _fails(BackendErrorKind.notAllowed),
+      );
+      await expectLater(b.commWaiting(), _fails(BackendErrorKind.notAllowed));
+    });
+
+    test('who is admin and assigned writes as the specialist', () async {
+      await b.signIn(DemoAccounts.lead, demoPassword);
+      await b.sendCommMessage(_mariam, id: 'x', body: 'Hello');
+      final m = (await b.commThread(_mariam)).messages.first;
+      expect((m.mine, m.fromAdministration), (true, false));
+    });
+
     test('a guardian account gets nothing', () async {
       b.debugActAs(DemoDashboardBackend.guardianId);
+      await expectLater(
+        b.sendCommMessage(_nour, id: 'x', body: 'Hello'),
+        _fails(BackendErrorKind.notAllowed),
+      );
       await expectLater(b.commOverview(), _fails(BackendErrorKind.notAllowed));
       await expectLater(
         b.commThread(_nour),
@@ -275,13 +311,21 @@ void main() {
       await _tap(tester, 'threadSend');
       expect((await b.commThread(_nour)).messages.first.body, contains('day'));
       expect(find.text('Twice a day is fine.'), findsOneWidget);
+      expect(_key('asAdministration'), findsNothing);
+      expect(_key('needsAnswer_$_nour'), findsNothing);
+      // Further down: the answer of the administration, with the name.
+      await tester.dragUntilVisible(
+        find.text('Administration · منى حسن'),
+        _key('contactThread'),
+        const Offset(0, -200),
+      );
 
       await _tap(tester, 'contactChild_$_salma');
       expect(_key('threadBlocked'), findsOneWidget);
       expect(_key('threadText'), findsNothing);
     });
 
-    testWidgets('admin: purpose first, then read only', (tester) async {
+    testWidgets('admin: purpose first, then an answer', (tester) async {
       final b = await pumpDashboard(
         tester,
         signInAs: DemoAccounts.admin,
@@ -292,9 +336,27 @@ void main() {
       await _tap(tester, 'purpose_case_review');
       await _tap(tester, 'purposeOpen');
       expect(_key('message_cm-3'), findsOneWidget);
-      expect(find.text(_en.commStaffReadOnly), findsOneWidget);
-      expect(_key('threadText'), findsNothing);
+      expect(find.text(_en.commStaffAsAdministration), findsOneWidget);
       expect(b.auditLog.last.action, 'clinical.read');
+
+      // The list and the menu say who waits, until the answer is sent.
+      Finder badge() =>
+          find.descendant(of: _key('menu_contact'), matching: find.text('1'));
+      expect(badge(), findsOneWidget);
+      expect(_key('needsAnswer_$_nour'), findsOneWidget);
+      await _type(tester, 'threadText', 'Twice a day is fine.');
+      await _tap(tester, 'threadSend');
+      expect(find.text('Twice a day is fine.'), findsOneWidget);
+      expect(find.text('Administration · You'), findsOneWidget);
+      expect(_key('needsAnswer_$_nour'), findsNothing);
+      expect(badge(), findsNothing);
+      // Reading it again after the answer is recorded with the same reason.
+      final last = b.auditLog.last;
+      expect((last.action, last.purpose), ('clinical.read', 'case_review'));
+
+      // Another family: the reason is asked again.
+      await _tap(tester, 'contactChild_$_mariam');
+      expect(_key('purposeForm'), findsOneWidget);
     });
 
     testWidgets('announcement: written, published, withdrawn', (tester) async {

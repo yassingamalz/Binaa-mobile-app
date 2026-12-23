@@ -164,7 +164,7 @@ Future<bool> runCommAction(
     show(switch (e.failure) {
       CommFailure.offline => l10n.commErrorOffline,
       CommFailure.consent => l10n.commBlockedConsent,
-      CommFailure.noSpecialist => l10n.commNoSpecialist,
+      CommFailure.nobodyAnswers => l10n.commNobodyAnswers,
       CommFailure.changed => l10n.commErrorChanged,
       CommFailure.notAllowed || CommFailure.server => l10n.commErrorSend,
     });

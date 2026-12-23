@@ -2,6 +2,8 @@
 // the hub P06 and its pages, in ar and en, on phone_small in portrait and
 // ipad11 in landscape. Regenerate:
 //   flutter test --update-goldens test/bk030_golden_test.dart
+import 'package:binaa_app/src/features/parent/fake_parent_repository.dart';
+import 'package:binaa_app/src/features/parent/parent_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,6 +17,8 @@ const _pages = {
   'hub': '',
   'announcements': '/news',
   'messages': '/messages',
+  // BK-144: no specialist, the administration of the center answers.
+  'messages_administration': '/messages',
   'appointments': '/appointments',
   'documents': '/documents',
   'form': '/forms/f-demo-0001',
@@ -36,11 +40,17 @@ void main() {
             testDevices.firstWhere((d) => d.id == deviceId),
             orientation,
           );
-          await pumpParent(
+          final h = await pumpParent(
             tester,
             location: '/parent/communication$path',
             locale: Locale(code),
           );
+          if (page == 'messages_administration') {
+            h.container
+                .read(selectedParentChildRefProvider.notifier)
+                .select(FakeParentRepository.youssef);
+            await settle(tester);
+          }
           await precacheImages(tester);
           await settle(tester);
           expect(tester.takeException(), isNull);

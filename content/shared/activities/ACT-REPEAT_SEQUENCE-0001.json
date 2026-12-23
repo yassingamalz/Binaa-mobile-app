@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-REPEAT_SEQUENCE-0001",
-  "version": 3,
+  "version": 4,
   "engineId": "ENG.REPEAT_SEQUENCE",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "VIS",
+  "topic": "animals",
   "targetSkills": {
     "primary": "VIS.MEM",
     "secondary": [

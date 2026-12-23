@@ -1,5 +1,16 @@
 # Changelog
 
+## BK-143: topics in large worlds (2026-12-23)
+- A world with more than 12 games opens on picture tiles of its topics, then the games of one topic. Thinking has 8 topics, Shapes and colours 4; smaller worlds and a specialist's plan are unchanged.
+- "Next game" stays inside the topic first. The topic is a new optional field `topic` in the activity content.
+- Not verified: opening time on a real cheap phone.
+
+## BK-144: administrators answer families (2026-12-23)
+- D83: an administrator of the center writes in the conversation of any family. Opening it still needs a purpose and is recorded; the family sees "Administration of the center".
+- A family without an assigned specialist can now write. Administrators see how many families wait for an answer.
+- New migration `20261223110000_admin_answers_families.sql`; 1056 database checks pass.
+- Not verified: a real Supabase project (D7).
+
 ## BK-138 – BK-142: animals, birds, transport, relations, home (2026-12-23)
 - 38 new activities on existing engines (all drafts, D6): food, homes and body parts of animals and birds; parts of vehicles and where they move; where things come from and things used together; names, functions and rooms of the things of the home; electrical or not.
 - 33 play now for a child alone; 5 appear when their words are recorded (BK-134).

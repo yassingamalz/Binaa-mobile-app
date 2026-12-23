@@ -1,6 +1,6 @@
 // Golden screenshots of BK-064 (CLAUDE.md section 6): a skill world opened
 // from C02, inside the child shell (rail D68 B).
-// - world_list (shapes & colours, more than three games) and world_empty
+// - world_list (shapes & colours, a row of twelve games) and world_empty
 //   (focus, with a plan of one shape game): 2 languages x 5 devices x landscape = 20 (D8)
 // - world_list in low-stimulation and high-contrast mode: ipad11 and
 //   iphone landscape, 2 languages = 8
@@ -40,7 +40,7 @@ void main() {
       Locale(languageCode),
       world,
       themeMode: themeMode,
-      assigned: world == SkillWorld.focus ? onlyShapes : null,
+      assigned: world == SkillWorld.focus ? onlyShapes : manyVisIds,
     );
     expect(tester.takeException(), isNull);
     await expectLater(

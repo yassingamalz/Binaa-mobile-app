@@ -180,6 +180,7 @@ void main() {
       ])
         for (final d in ['phone_small', 'ipad11']) (w, 'ar', d),
       (SkillWorld.movement, 'en', 'phone_small'),
+      // The row of cards; all games of this world have topics (BK-143).
       (SkillWorld.thinking, 'ar', 'phone_small'),
       (SkillWorld.thinking, 'ar', 'ipad11'),
     ]) {
@@ -190,7 +191,12 @@ void main() {
           testDevices.firstWhere((d) => d.id == device),
           Orientation.landscape,
         );
-        await openWorld(tester, Locale(code), world);
+        await openWorld(
+          tester,
+          Locale(code),
+          world,
+          assigned: world == SkillWorld.thinking ? manyCogIds : null,
+        );
         expect(tester.takeException(), isNull);
         await expectLater(
           find.byType(MaterialApp),

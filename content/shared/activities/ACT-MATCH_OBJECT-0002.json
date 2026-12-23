@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-MATCH_OBJECT-0002",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.MATCH_IDENTICAL",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "VIS",
+  "topic": "around_us",
   "targetSkills": {
     "primary": "VIS.MAS",
     "secondary": [

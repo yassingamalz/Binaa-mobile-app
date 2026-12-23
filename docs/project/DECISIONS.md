@@ -827,10 +827,10 @@ Accepted decisions get an ADR in `docs/decisions/` (template: `0000-template.md`
 - Impact: BK-136, D7, D26
 
 ### D83 – Messages of a family when the specialist is absent
-- Status: Open
+- Status: Decided
 - Question: May an administrator answer a family in place of the assigned specialist?
 - Options: A) No, another specialist is assigned to the child (as built)  B) Yes, administrators may write in every conversation
 - Claude recommendation [Suggestion]: A. It keeps the circle of readers small; assigning a colleague takes a moment.
-- User decision:
-- Date decided:
-- Impact: BK-030. Built on A **[Assumption – pending D83]**. The time messages are kept (730 days) and the emergency wording belong to D7.
+- User decision (2026-12-23, interactive question, options in Arabic): "الإدارة ترد بنفسها" – option B ("أي حد من الإدارة يقدر يكتب في محادثات كل الأسر.")
+- Date decided: 2026-12-23
+- Impact: BK-030. First built on A, changed to B with BK-144. The time messages are kept (730 days) and the emergency wording belong to D7.

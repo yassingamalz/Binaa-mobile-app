@@ -517,6 +517,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get skillWorldOtherWorlds => 'عوالم أخرى';
 
   @override
+  String get topicAnimals => 'الحيوانات';
+
+  @override
+  String get topicAnimalLife => 'طعام الحيوانات وبيوتها';
+
+  @override
+  String get topicBirds => 'الطيور';
+
+  @override
+  String get topicTransport => 'وسائل المواصلات';
+
+  @override
+  String get topicHome => 'في البيت';
+
+  @override
+  String get topicFood => 'الطعام والفاكهة';
+
+  @override
+  String get topicColoursShapes => 'الألوان والأشكال';
+
+  @override
+  String get topicRelations => 'أشياء مترابطة';
+
+  @override
+  String get topicAroundUs => 'أشياء من حولنا';
+
+  @override
+  String get topicMore => 'ألعاب أخرى';
+
+  @override
   String get skillWorldPlayedToday => 'لعبتها اليوم';
 
   @override
@@ -5201,7 +5231,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commReadersAdmin =>
-      'يمكن لإدارة المركز قراءتها عند الحاجة فقط، مع تسجيل السبب.';
+      'يمكن لإدارة المركز أيضًا قراءة الرسائل والرد عليك، مثلًا عند غياب الأخصائي. ويُسجَّل سبب القراءة كل مرة.';
+
+  @override
+  String get commReadersOnlyAdmin =>
+      'لا يوجد الآن أخصائي محدد لطفلك. يمكن لإدارة المركز قراءة رسائلك والرد عليك، ويُسجَّل سبب القراءة كل مرة.';
+
+  @override
+  String get commAdministration => 'إدارة المركز';
 
   @override
   String get commMessageLabel => 'اكتب رسالتك';
@@ -5225,8 +5262,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commOtherGuardian => 'ولي الأمر الآخر';
 
   @override
-  String get commNoSpecialist =>
-      'لم يحدد المركز أخصائيًا لطفلك بعد، لذلك لا يمكن إرسال رسائل الآن.';
+  String get commNobodyAnswers =>
+      'لا يوجد الآن في المركز من يرد على الرسائل، لذلك لا يمكن إرسالها. تواصل مع المركز مباشرة.';
 
   @override
   String get commBlockedConsent =>
@@ -5494,11 +5531,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commStaffThreadNotice =>
-      'يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.';
+      'يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. ويمكن لإدارة المركز قراءتها والرد عليها بعد تسجيل السبب. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.';
 
   @override
-  String get commStaffReadOnly =>
-      'يكتب الرسائل الأخصائيون المكلفون بالطفل فقط.';
+  String get commStaffAsAdministration =>
+      'ترى العائلة أن الرد من إدارة المركز. ويرى الأخصائيون اسمك أيضًا.';
+
+  @override
+  String get commStaffAdministration => 'الإدارة';
+
+  @override
+  String get commStaffNeedsAnswer => 'تنتظر ردًا';
+
+  @override
+  String commStaffNeedAnswerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عائلة تنتظر ردًا',
+      many: '$count عائلة تنتظر ردًا',
+      few: '$count عائلات تنتظر ردًا',
+      two: 'عائلتان تنتظران ردًا',
+      one: 'عائلة واحدة تنتظر ردًا',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get commStaffFamily => 'العائلة';

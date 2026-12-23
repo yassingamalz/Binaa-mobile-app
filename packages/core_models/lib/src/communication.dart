@@ -6,7 +6,8 @@ import 'localized_text.dart';
 
 /// Shared values of the communication module (BK-030, D81): the parent area
 /// P06 and the dashboard page W12 read the same answers of the RPCs of
-/// `20261222220000_communication.sql`. No `toString` prints a text.
+/// `20261222220000_communication.sql` and
+/// `20261223110000_admin_answers_families.sql`. No `toString` prints a text.
 
 /// Limits checked by the server; the forms use them to help while typing.
 abstract final class CommLimits {

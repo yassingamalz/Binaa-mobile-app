@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:binaa_design_system/binaa_design_system.dart';
 import 'package:binaa_l10n/binaa_l10n.dart';
+import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -21,8 +22,9 @@ enum ContactTab { messages, announcements, appointments, documents, forms }
 
 /// W12 – contact with families (BK-030, D81): conversations about the
 /// assigned children, announcements, appointments, documents and forms.
-/// Admins address all families and read conversations and answers only
-/// with a purpose (D41); the database checks every right.
+/// Admins address all families; they read conversations and answers only
+/// with a purpose (D41) and answer as the administration of the center
+/// (D83, BK-144). The database checks every right.
 class ContactScreen extends StatefulWidget {
   const ContactScreen({
     super.key,
@@ -55,6 +57,20 @@ class _ContactScreenState extends State<ContactScreen> {
     if (!mounted) return;
     setState(() {
       _data = _backend.commOverview();
+    });
+  }
+
+  /// Reads the list again and keeps the page as it is meanwhile.
+  Future<void> _refreshList() async {
+    final StaffComm data;
+    try {
+      data = await _backend.commOverview();
+    } on Object {
+      return; // The list stays as it was until the page is opened again.
+    }
+    if (!mounted) return;
+    setState(() {
+      _data = SynchronousFuture(data);
     });
   }
 
@@ -135,6 +151,7 @@ class _ContactScreenState extends State<ContactScreen> {
               ContactTab.messages => _MessagesTab(
                 data: data,
                 childId: widget.childId,
+                onSent: _refreshList,
               ),
               ContactTab.announcements => _announcements(l, data),
               ContactTab.appointments => _appointments(l, data),
@@ -623,10 +640,18 @@ class _Item extends StatelessWidget {
 // --- messages ---------------------------------------------------------------
 
 class _MessagesTab extends StatelessWidget {
-  const _MessagesTab({required this.data, required this.childId});
+  const _MessagesTab({
+    required this.data,
+    required this.childId,
+    required this.onSent,
+  });
 
   final StaffComm data;
   final String? childId;
+  final VoidCallback onSent;
+
+  /// The family wrote last and can still be answered.
+  bool _waits(CommChild c) => c.open && (data.thread(c.id)?.waiting ?? false);
 
   @override
   Widget build(BuildContext context) {
@@ -637,10 +662,15 @@ class _MessagesTab extends StatelessWidget {
         message: l.commStaffNoChildren,
       );
     }
-    // Families who wrote last come first, then the others by name.
-    final children = [
+    // Families who wait for an answer come first, then the newest
+    // conversations, then the others by name.
+    final written = [
       for (final t in data.threads)
         ...data.children.where((c) => c.id == t.childId),
+    ];
+    final children = [
+      ...written.where(_waits),
+      ...written.where((c) => !_waits(c)),
       for (final c in data.children)
         if (data.thread(c.id) == null) c,
     ];
@@ -669,7 +699,11 @@ class _MessagesTab extends StatelessWidget {
                   icon: Icons.forum_outlined,
                   message: l.commStaffPickChild,
                 )
-              : _ThreadPane(child: selected),
+              : _ThreadPane(
+                  key: ValueKey(selected.id),
+                  child: selected,
+                  onSent: onSent,
+                ),
         ),
       ],
     );
@@ -707,6 +741,13 @@ class _MessagesTab extends StatelessWidget {
               l.commStaffUnread(unread),
               tone: ChipTone.brand,
               icon: Icons.mark_chat_unread_outlined,
+            )
+          else if (_waits(c))
+            StatusChip(
+              key: Key('needsAnswer_${c.id}'),
+              l.commStaffNeedsAnswer,
+              tone: ChipTone.attention,
+              icon: Icons.schedule,
             ),
         ],
       ),
@@ -716,9 +757,10 @@ class _MessagesTab extends StatelessWidget {
 }
 
 class _ThreadPane extends StatefulWidget {
-  const _ThreadPane({required this.child});
+  const _ThreadPane({super.key, required this.child, required this.onSent});
 
   final CommChild child;
+  final VoidCallback onSent;
 
   @override
   State<_ThreadPane> createState() => _ThreadPaneState();
@@ -728,6 +770,9 @@ class _ThreadPaneState extends State<_ThreadPane> {
   final _text = TextEditingController();
   Future<StaffThread>? _thread;
   bool _sending = false;
+
+  /// Why an admin opened the conversation; used again after sending.
+  AccessPurpose? _purpose;
 
   /// Kept while the same text is sent again: a lost answer never makes two
   /// messages.
@@ -747,9 +792,9 @@ class _ThreadPaneState extends State<_ThreadPane> {
     super.dispose();
   }
 
-  Future<StaffThread> _load([AccessPurpose? purpose]) async {
+  Future<StaffThread> _load() async {
     final thread = await DashboardScope.of(context).backend
-        .commThread(widget.child.id, purpose: purpose);
+        .commThread(widget.child.id, purpose: _purpose);
     // Reading it cleared its unread mark.
     contactChanged.value++;
     return thread;
@@ -778,6 +823,7 @@ class _ThreadPaneState extends State<_ThreadPane> {
         _thread = _load();
       }
     });
+    if (sent) widget.onSent();
   }
 
   @override
@@ -786,7 +832,8 @@ class _ThreadPaneState extends State<_ThreadPane> {
     if (_thread == null) {
       return PurposeForm(
         onOpen: (p) => setState(() {
-          _thread = _load(p);
+          _purpose = p;
+          _thread = _load();
         }),
       );
     }
@@ -812,9 +859,15 @@ class _ThreadPaneState extends State<_ThreadPane> {
               l.commStaffNoConsent,
               icon: Icons.block,
             )
-          else if (!thread.mayWrite)
-            ContactNotice(l.commStaffReadOnly, icon: Icons.visibility_outlined)
           else ...[
+            if (!widget.child.assigned) ...[
+              ContactNotice(
+                key: const Key('asAdministration'),
+                l.commStaffAsAdministration,
+                icon: Icons.badge_outlined,
+              ),
+              const SizedBox(height: BinaaSpacing.md),
+            ],
             TextField(
               key: const Key('threadText'),
               controller: _text,
@@ -867,7 +920,11 @@ class _ThreadPaneState extends State<_ThreadPane> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${m.fromStaff ? l.commStaffCenter : l.commStaffFamily} · '
+                '${m.fromAdministration
+                    ? l.commStaffAdministration
+                    : m.fromStaff
+                    ? l.commStaffCenter
+                    : l.commStaffFamily} · '
                 '${m.mine ? l.commYou : m.sender}',
                 style: theme.labelLarge?.copyWith(color: tokens.ink),
               ),

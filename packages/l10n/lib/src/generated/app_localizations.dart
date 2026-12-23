@@ -859,6 +859,66 @@ abstract class AppLocalizations {
   /// **'عوالم أخرى'**
   String get skillWorldOtherWorlds;
 
+  /// BK-143: topic tile of a world with many games, and title of its page: games about animals: kinds, parts of the body.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحيوانات'**
+  String get topicAnimals;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: what animals eat and where they live.
+  ///
+  /// In ar, this message translates to:
+  /// **'طعام الحيوانات وبيوتها'**
+  String get topicAnimalLife;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: games about birds.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطيور'**
+  String get topicBirds;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: vehicles and where they move.
+  ///
+  /// In ar, this message translates to:
+  /// **'وسائل المواصلات'**
+  String get topicTransport;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: rooms and things of the home.
+  ///
+  /// In ar, this message translates to:
+  /// **'في البيت'**
+  String get topicHome;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: games about food and fruit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطعام والفاكهة'**
+  String get topicFood;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: colours, shapes and patterns.
+  ///
+  /// In ar, this message translates to:
+  /// **'الألوان والأشكال'**
+  String get topicColoursShapes;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: things that belong together, such as the cow and the milk.
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء مترابطة'**
+  String get topicRelations;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: everyday things of several kinds.
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء من حولنا'**
+  String get topicAroundUs;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: games without a topic.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألعاب أخرى'**
+  String get topicMore;
+
   /// BK-064: screen-reader label of the small green check on an activity card of a skill world when the child already finished that activity today (no score, no penalty).
   ///
   /// In ar, this message translates to:
@@ -8843,11 +8903,23 @@ abstract class AppLocalizations {
   /// **'يقرؤها أيضًا ولي الأمر الآخر المرتبط بالطفل.'**
   String get commReadersGuardian;
 
-  /// BK-030 communication P06, parents: who reads: admin rule D41
+  /// BK-144 communication P06, parents: who reads and answers besides the specialists (D41, D83)
   ///
   /// In ar, this message translates to:
-  /// **'يمكن لإدارة المركز قراءتها عند الحاجة فقط، مع تسجيل السبب.'**
+  /// **'يمكن لإدارة المركز أيضًا قراءة الرسائل والرد عليك، مثلًا عند غياب الأخصائي. ويُسجَّل سبب القراءة كل مرة.'**
   String get commReadersAdmin;
+
+  /// BK-144 communication P06, parents: who reads and answers while no specialist is assigned (D83)
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد الآن أخصائي محدد لطفلك. يمكن لإدارة المركز قراءة رسائلك والرد عليك، ويُسجَّل سبب القراءة كل مرة.'**
+  String get commReadersOnlyAdmin;
+
+  /// BK-144 communication P06, parents: sender of an answer from an admin
+  ///
+  /// In ar, this message translates to:
+  /// **'إدارة المركز'**
+  String get commAdministration;
 
   /// BK-030 communication P06, parents: label of the message field
   ///
@@ -8891,11 +8963,11 @@ abstract class AppLocalizations {
   /// **'ولي الأمر الآخر'**
   String get commOtherGuardian;
 
-  /// BK-030 communication P06, parents: no assigned specialist
+  /// BK-144 communication P06, parents: neither an assigned specialist nor an administrator
   ///
   /// In ar, this message translates to:
-  /// **'لم يحدد المركز أخصائيًا لطفلك بعد، لذلك لا يمكن إرسال رسائل الآن.'**
-  String get commNoSpecialist;
+  /// **'لا يوجد الآن في المركز من يرد على الرسائل، لذلك لا يمكن إرسالها. تواصل مع المركز مباشرة.'**
+  String get commNobodyAnswers;
 
   /// BK-030 communication P06, parents: consent missing or withdrawn
   ///
@@ -9344,14 +9416,32 @@ abstract class AppLocalizations {
   /// BK-030 dashboard W12: notice above the conversation
   ///
   /// In ar, this message translates to:
-  /// **'يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.'**
+  /// **'يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. ويمكن لإدارة المركز قراءتها والرد عليها بعد تسجيل السبب. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.'**
   String get commStaffThreadNotice;
 
-  /// BK-030 dashboard W12: admins read only
+  /// BK-144 dashboard W12: note above the text field of an admin
   ///
   /// In ar, this message translates to:
-  /// **'يكتب الرسائل الأخصائيون المكلفون بالطفل فقط.'**
-  String get commStaffReadOnly;
+  /// **'ترى العائلة أن الرد من إدارة المركز. ويرى الأخصائيون اسمك أيضًا.'**
+  String get commStaffAsAdministration;
+
+  /// BK-144 dashboard W12: mark of a message from an admin, followed by the name
+  ///
+  /// In ar, this message translates to:
+  /// **'الإدارة'**
+  String get commStaffAdministration;
+
+  /// BK-144 dashboard W12: under a child name: the family wrote last
+  ///
+  /// In ar, this message translates to:
+  /// **'تنتظر ردًا'**
+  String get commStaffNeedsAnswer;
+
+  /// BK-144 dashboard W12: badge of the menu for admins, read by screen readers
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{عائلة واحدة تنتظر ردًا} =2{عائلتان تنتظران ردًا} few{{count} عائلات تنتظر ردًا} many{{count} عائلة تنتظر ردًا} other{{count} عائلة تنتظر ردًا}}'**
+  String commStaffNeedAnswerCount(int count);
 
   /// BK-030 dashboard W12: mark of a message from a guardian
   ///

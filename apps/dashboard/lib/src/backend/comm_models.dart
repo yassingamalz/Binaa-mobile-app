@@ -2,7 +2,8 @@ import 'package:binaa_core_models/binaa_core_models.dart';
 import 'package:flutter/foundation.dart';
 
 /// Contact with families (W12, BK-030, D81): the answers of the RPCs
-/// `staff_comm_*` of `20261222220000_communication.sql`. The `toString`
+/// `staff_comm_*` of `20261222220000_communication.sql` and
+/// `20261223110000_admin_answers_families.sql`. The `toString`
 /// methods print no text and no name (NFR-PRIV-04).
 
 /// A child whose family the signed-in person may contact.
@@ -25,7 +26,8 @@ class CommChild {
   final String id;
   final String name;
 
-  /// Assigned to the signed-in specialist: only then a conversation.
+  /// Assigned to the signed-in specialist: opens the conversation without a
+  /// purpose.
   final bool assigned;
 
   /// Active consent: without it nothing new is sent about the child.
@@ -53,6 +55,9 @@ class CommThreadInfo {
   final DateTime lastAt;
   final bool lastFromStaff;
   final int unread;
+
+  /// The family wrote last: it waits for an answer.
+  bool get waiting => !lastFromStaff;
 }
 
 @immutable
@@ -64,12 +69,14 @@ class StaffMessage {
     required this.sender,
     required this.body,
     required this.createdAt,
+    this.fromAdministration = false,
   });
 
   factory StaffMessage.fromJson(Map<String, Object?> json) => StaffMessage(
     id: json['id']! as String,
     mine: json['mine'] == true,
     fromStaff: json['fromStaff'] == true,
+    fromAdministration: json['fromAdministration'] == true,
     sender: json['sender']! as String,
     body: json['body']! as String,
     createdAt: _time(json['createdAt'])!,
@@ -78,6 +85,9 @@ class StaffMessage {
   final String id;
   final bool mine;
   final bool fromStaff;
+
+  /// Written by an admin who is not assigned to the child (D83).
+  final bool fromAdministration;
   final String sender;
   final String body;
   final DateTime createdAt;
@@ -89,22 +99,14 @@ class StaffMessage {
 /// The conversation about one child, newest first.
 @immutable
 class StaffThread {
-  const StaffThread({
-    required this.messages,
-    required this.mayWrite,
-    this.blocked = false,
-  });
+  const StaffThread({required this.messages, this.blocked = false});
 
   factory StaffThread.fromJson(Map<String, Object?> json) => StaffThread(
     messages: _list(json['messages'], StaffMessage.fromJson),
-    mayWrite: json['mayWrite'] == true,
     blocked: json['blocked'] != null,
   );
 
   final List<StaffMessage> messages;
-
-  /// Only specialists assigned to the child write.
-  final bool mayWrite;
 
   /// No consent, or the child is not active.
   final bool blocked;

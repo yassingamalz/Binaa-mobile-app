@@ -1,0 +1,665 @@
+{
+ "clips": [
+  {
+   "file": "ar/audio/instr/instr_bubbles_animals.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "فرقع الفقاقيع اللي فيها حيوانات!"
+  },
+  {
+   "file": "ar/audio/instr/instr_bubbles_animals_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "فرقعي الفقاقيع اللي فيها حيوانات!"
+  },
+  {
+   "file": "en/audio/instr/instr_bubbles_animals.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Pop the bubbles with animals!"
+  },
+  {
+   "file": "ar/audio/instr/instr_bubbles_colour.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "فرقع الفقاقيع اللي باللون ده!"
+  },
+  {
+   "file": "ar/audio/instr/instr_bubbles_colour_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "فرقعي الفقاقيع اللي باللون ده!"
+  },
+  {
+   "file": "en/audio/instr/instr_bubbles_colour.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Pop the bubbles of this colour!"
+  },
+  {
+   "file": "ar/audio/instr/instr_bubbles_birds.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "فرقع الفقاقيع اللي فيها طيور!"
+  },
+  {
+   "file": "ar/audio/instr/instr_bubbles_birds_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "فرقعي الفقاقيع اللي فيها طيور!"
+  },
+  {
+   "file": "en/audio/instr/instr_bubbles_birds.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Pop the bubbles with birds!"
+  },
+  {
+   "file": "ar/audio/instr/instr_bubbles_this_fruit.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "فرقع الفقاقيع اللي فيها الفاكهة دي!"
+  },
+  {
+   "file": "ar/audio/instr/instr_bubbles_this_fruit_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "فرقعي الفقاقيع اللي فيها الفاكهة دي!"
+  },
+  {
+   "file": "en/audio/instr/instr_bubbles_this_fruit.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Pop the bubbles with this fruit!"
+  },
+  {
+   "file": "ar/audio/instr/instr_build_steps.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "ابني زي الصورة، وابدأ من تحت."
+  },
+  {
+   "file": "ar/audio/instr/instr_build_steps_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "ابني زي الصورة، وابدئي من تحت."
+  },
+  {
+   "file": "en/audio/instr/instr_build_steps.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Build it like the picture. Start at the bottom."
+  },
+  {
+   "file": "ar/audio/instr/instr_build_dress.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "اختار الهدوم المناسبة للجو."
+  },
+  {
+   "file": "ar/audio/instr/instr_build_dress_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "اختاري الهدوم المناسبة للجو."
+  },
+  {
+   "file": "en/audio/instr/instr_build_dress.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Choose the clothes for the weather."
+  },
+  {
+   "file": "ar/audio/instr/instr_build_dress_order.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "البس بالترتيب. نلبس إيه الأول؟"
+  },
+  {
+   "file": "ar/audio/instr/instr_build_dress_order_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "البسي بالترتيب. نلبس إيه الأول؟"
+  },
+  {
+   "file": "en/audio/instr/instr_build_dress_order.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Get dressed in order. What goes on first?"
+  },
+  {
+   "file": "ar/audio/instr/instr_build_bedtime.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "اختار هدوم النوم."
+  },
+  {
+   "file": "ar/audio/instr/instr_build_bedtime_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "اختاري هدوم النوم."
+  },
+  {
+   "file": "en/audio/instr/instr_build_bedtime.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Choose the clothes for bed."
+  },
+  {
+   "file": "ar/audio/instr/instr_build_body.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "اختار أجزاء الجسم وركّبها."
+  },
+  {
+   "file": "ar/audio/instr/instr_build_body_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "اختاري أجزاء الجسم وركّبيها."
+  },
+  {
+   "file": "en/audio/instr/instr_build_body.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Choose the parts of the body and put them on."
+  },
+  {
+   "file": "ar/audio/instr/instr_build_vehicle.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "ركّب الأجزاء زي الصورة."
+  },
+  {
+   "file": "ar/audio/instr/instr_build_vehicle_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "ركّبي الأجزاء زي الصورة."
+  },
+  {
+   "file": "en/audio/instr/instr_build_vehicle.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Put the parts on, like the picture."
+  },
+  {
+   "file": "ar/audio/instr/instr_coloring_model.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "لوّن الصورة الكبيرة زي الصغيرة."
+  },
+  {
+   "file": "ar/audio/instr/instr_coloring_model_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "لوّني الصورة الكبيرة زي الصغيرة."
+  },
+  {
+   "file": "en/audio/instr/instr_coloring_model.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Colour the big picture like the small one."
+  },
+  {
+   "file": "ar/audio/instr/instr_coloring_free.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "لوّن زي ما تحب، وبعدين المس علامة الصح."
+  },
+  {
+   "file": "ar/audio/instr/instr_coloring_free_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "لوّني زي ما تحبي، وبعدين المسي علامة الصح."
+  },
+  {
+   "file": "en/audio/instr/instr_coloring_free.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Colour it as you like, then touch the tick."
+  },
+  {
+   "file": "ar/audio/instr/instr_routine_evening.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "رتّب خطوات بالليل، وابدأ بأول خطوة."
+  },
+  {
+   "file": "ar/audio/instr/instr_routine_evening_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "رتّبي خطوات بالليل، وابدئي بأول خطوة."
+  },
+  {
+   "file": "en/audio/instr/instr_routine_evening.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Put the evening steps in order, starting with the first."
+  },
+  {
+   "file": "ar/audio/instr/instr_routine_hands.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "رتّب خطوات غسيل الإيدين، وابدأ بأول خطوة."
+  },
+  {
+   "file": "ar/audio/instr/instr_routine_hands_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "رتّبي خطوات غسيل الإيدين، وابدئي بأول خطوة."
+  },
+  {
+   "file": "en/audio/instr/instr_routine_hands.mp3",
+   "locale": "en",
+   "kind": "instr",
+   "text": "Put the steps of washing hands in order, starting with the first."
+  },
+  {
+   "file": "ar/audio/words/body_head.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "الراس"
+  },
+  {
+   "file": "en/audio/words/body_head.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "head"
+  },
+  {
+   "file": "ar/audio/words/body_ears.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "الودان"
+  },
+  {
+   "file": "en/audio/words/body_ears.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "ears"
+  },
+  {
+   "file": "ar/audio/words/body_legs.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "الرجلين"
+  },
+  {
+   "file": "en/audio/words/body_legs.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "legs"
+  },
+  {
+   "file": "ar/audio/words/body_tail.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "الديل"
+  },
+  {
+   "file": "en/audio/words/body_tail.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "tail"
+  },
+  {
+   "file": "ar/audio/words/body_eyes.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "العينين"
+  },
+  {
+   "file": "en/audio/words/body_eyes.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "eyes"
+  },
+  {
+   "file": "ar/audio/words/body_beak.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "المنقار"
+  },
+  {
+   "file": "en/audio/words/body_beak.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "beak"
+  },
+  {
+   "file": "ar/audio/words/body_wing.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "الجناح"
+  },
+  {
+   "file": "en/audio/words/body_wing.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "wing"
+  },
+  {
+   "file": "ar/audio/words/body_feather.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "الريشة"
+  },
+  {
+   "file": "en/audio/words/body_feather.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "feather"
+  },
+  {
+   "file": "ar/audio/words/home_fridge.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "تلاجة"
+  },
+  {
+   "file": "en/audio/words/home_fridge.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "fridge"
+  },
+  {
+   "file": "ar/audio/words/home_cooker.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بوتاجاز"
+  },
+  {
+   "file": "en/audio/words/home_cooker.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "cooker"
+  },
+  {
+   "file": "ar/audio/words/thing_pillow.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "مخدة"
+  },
+  {
+   "file": "en/audio/words/thing_pillow.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "pillow"
+  },
+  {
+   "file": "ar/audio/words/home_wardrobe.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "دولاب"
+  },
+  {
+   "file": "en/audio/words/home_wardrobe.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "wardrobe"
+  },
+  {
+   "file": "ar/audio/words/home_soap.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "صابون"
+  },
+  {
+   "file": "en/audio/words/home_soap.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "soap"
+  },
+  {
+   "file": "ar/audio/words/home_towel.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "فوطة"
+  },
+  {
+   "file": "en/audio/words/home_towel.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "towel"
+  },
+  {
+   "file": "ar/audio/words/home_comb.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "مشط"
+  },
+  {
+   "file": "en/audio/words/home_comb.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "comb"
+  },
+  {
+   "file": "ar/audio/words/thing_tv.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "تليفزيون"
+  },
+  {
+   "file": "en/audio/words/thing_tv.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "television"
+  },
+  {
+   "file": "ar/audio/words/home_sofa.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "كنبة"
+  },
+  {
+   "file": "en/audio/words/home_sofa.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "sofa"
+  },
+  {
+   "file": "ar/audio/words/home_washing_machine.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "غسالة"
+  },
+  {
+   "file": "en/audio/words/home_washing_machine.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "washing machine"
+  },
+  {
+   "file": "ar/audio/words/home_fan.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "مروحة"
+  },
+  {
+   "file": "en/audio/words/home_fan.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "fan"
+  },
+  {
+   "file": "ar/audio/words/thing_broom.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "مكنسة"
+  },
+  {
+   "file": "en/audio/words/thing_broom.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "broom"
+  },
+  {
+   "file": "ar/audio/words/home_key.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "مفتاح"
+  },
+  {
+   "file": "en/audio/words/home_key.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "key"
+  },
+  {
+   "file": "ar/audio/words/function_wash_hands.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنغسل إيدينا بإيه؟"
+  },
+  {
+   "file": "en/audio/words/function_wash_hands.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "What do we wash our hands with?"
+  },
+  {
+   "file": "ar/audio/words/function_dry_hands.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بننشّف إيدينا بإيه؟"
+  },
+  {
+   "file": "en/audio/words/function_dry_hands.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "What do we dry our hands with?"
+  },
+  {
+   "file": "ar/audio/words/function_comb_hair.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنسرّح شعرنا بإيه؟"
+  },
+  {
+   "file": "en/audio/words/function_comb_hair.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "What do we comb our hair with?"
+  },
+  {
+   "file": "ar/audio/words/function_bathe.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنستحمّى فين؟"
+  },
+  {
+   "file": "en/audio/words/function_bathe.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Where do we have a bath?"
+  },
+  {
+   "file": "ar/audio/words/function_keep_cold.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنحط الأكل فين عشان يفضل ساقع؟"
+  },
+  {
+   "file": "en/audio/words/function_keep_cold.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "Where do we keep food cold?"
+  },
+  {
+   "file": "ar/audio/words/function_cook.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنطبخ الأكل على إيه؟"
+  },
+  {
+   "file": "en/audio/words/function_cook.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "What do we cook food on?"
+  },
+  {
+   "file": "ar/audio/words/function_wash_clothes.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "إيه اللي بيغسل الهدوم؟"
+  },
+  {
+   "file": "en/audio/words/function_wash_clothes.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "What washes our clothes?"
+  },
+  {
+   "file": "ar/audio/words/function_iron_clothes.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "الكبار بيكووا الهدوم بإيه؟"
+  },
+  {
+   "file": "en/audio/words/function_iron_clothes.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "What do grown-ups iron clothes with?"
+  },
+  {
+   "file": "ar/audio/words/function_fan_air.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "إيه اللي بيحرّك الهوا في الحر؟"
+  },
+  {
+   "file": "en/audio/words/function_fan_air.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "What moves the air when it is hot?"
+  },
+  {
+   "file": "ar/audio/words/function_watch.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنتفرّج على الكرتون على إيه؟"
+  },
+  {
+   "file": "en/audio/words/function_watch.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "What do we watch cartoons on?"
+  },
+  {
+   "file": "ar/audio/words/function_light.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "إيه اللي بينوّر الأوضة؟"
+  },
+  {
+   "file": "en/audio/words/function_light.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "What lights up the room?"
+  },
+  {
+   "file": "ar/audio/words/function_sweep.mp3",
+   "locale": "ar",
+   "kind": "word",
+   "text": "بنكنس الأرض بإيه؟"
+  },
+  {
+   "file": "en/audio/words/function_sweep.mp3",
+   "locale": "en",
+   "kind": "word",
+   "text": "What do we sweep the floor with?"
+  },
+  {
+   "file": "ar/audio/instr/instr_odd_one_out_girl.mp3",
+   "locale": "ar",
+   "kind": "instr",
+   "text": "دوّري على الحاجة المختلفة، ودوسي عليها!"
+  },
+  {
+   "file": "app/en/praise_3.mp3",
+   "locale": "en",
+   "kind": "app",
+   "text": "Wonderful! You did it!"
+  }
+ ],
+ "reuse": {}
+}

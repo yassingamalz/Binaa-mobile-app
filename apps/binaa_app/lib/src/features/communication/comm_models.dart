@@ -42,6 +42,7 @@ class CommMessage {
     required this.mine,
     required this.fromStaff,
     required this.read,
+    this.fromAdministration = false,
     this.sender,
   });
 
@@ -51,6 +52,7 @@ class CommMessage {
     createdAt: DateTime.parse(json['createdAt']! as String).toUtc(),
     mine: json['mine'] == true,
     fromStaff: json['fromStaff'] == true,
+    fromAdministration: json['fromAdministration'] == true,
     read: json['read'] == true,
     sender: json['sender'] as String?,
   );
@@ -61,6 +63,9 @@ class CommMessage {
   final bool mine;
   final bool fromStaff;
   final bool read;
+
+  /// Answer of the administration of the center (D83); [sender] is null.
+  final bool fromAdministration;
 
   /// Name of the specialist; null for another guardian.
   final String? sender;
@@ -176,6 +181,7 @@ class CommOverview {
     required this.json,
     this.blocked,
     this.readers = const [],
+    this.administration = false,
     this.otherGuardians = false,
     this.messages = const [],
     this.announcements = const [],
@@ -200,6 +206,7 @@ class CommOverview {
       json: json,
       blocked: CommBlocked.fromWire(json['blocked']),
       readers: (json['readers']! as List<Object?>).cast<String>(),
+      administration: json['administration'] == true,
       otherGuardians: json['otherGuardians'] == true,
       messages: list('messages', CommMessage.fromJson),
       announcements: list('announcements', CommAnnouncement.fromJson),
@@ -218,6 +225,9 @@ class CommOverview {
 
   /// Names of the assigned specialists.
   final List<String> readers;
+
+  /// The administration of the center can answer too (D83).
+  final bool administration;
   final bool otherGuardians;
 
   /// Newest first.
@@ -229,6 +239,9 @@ class CommOverview {
   final List<CommDocument> documents;
   final List<CommForm> forms;
   final bool fromCache;
+
+  /// Whether anybody at the center can answer a message.
+  bool get canBeAnswered => readers.isNotEmpty || administration;
 
   int get unreadMessages => messages.where((m) => !m.read).length;
   int get unreadAnnouncements => announcements.where((a) => !a.read).length;

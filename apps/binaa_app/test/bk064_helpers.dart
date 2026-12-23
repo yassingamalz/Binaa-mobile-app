@@ -8,6 +8,7 @@ import 'package:binaa_app/src/app/routing/app_router.dart';
 import 'package:binaa_app/src/child/skill_world.dart';
 import 'package:binaa_app/src/child/world_activities.dart'
     show assignedActivityIdsProvider;
+import 'package:binaa_app/src/child/world_topics.dart';
 import 'package:binaa_app/src/data/local_results.dart';
 import 'package:binaa_app/src/demo/demo_child_profile.dart';
 import 'package:binaa_app/src/play/activity_catalog.dart';
@@ -24,6 +25,66 @@ import 'helpers/pump_app.dart';
 
 /// A plan of one shape game: the other worlds have none.
 const onlyShapes = ['ACT-ODD_SHAPE-0001'];
+
+/// VIS games that stay one row of cards: as many as a world may have before
+/// it shows its topics (BK-143), in the order of the demo list.
+const manyVisIds = [
+  'ACT-ODD_SHAPE-0001',
+  'ACT-MATCH_SHAPE-0001',
+  'ACT-ODD_COLOR-0001',
+  'ACT-MATCH_OBJECT-0001',
+  'ACT-MISSING_PART-0001',
+  'ACT-COLOR_FIND-0001',
+  'ACT-REPEAT_SEQUENCE-0001',
+  'ACT-WHAT_IS_MISSING-0001',
+  'ACT-SPOT_DIFFERENCE-0001',
+  'ACT-REPEAT_SEQUENCE-0002',
+  'ACT-WHAT_IS_MISSING-0002',
+  'ACT-SPOT_DIFFERENCE-0002',
+];
+
+/// The same for COG, the largest world.
+const manyCogIds = [
+  'ACT-SORT_COLOR-0001',
+  'ACT-MEMORY_ANIMAL-0001',
+  'ACT-ODD_OBJECT-0001',
+  'ACT-SORT_FRUIT_ANIMAL-0001',
+  'ACT-MEMORY_FRUIT-0001',
+  'ACT-SORT_CLOTHES_HOME-0001',
+  'ACT-ODD_OBJECT-0002',
+  'ACT-SEQUENCE_COMPLETE-0001',
+  'ACT-MATCH_RELATED-0001',
+  'ACT-DRAG_PUZZLE-0001',
+  'ACT-OBJECT_FUNCTION-0001',
+  'ACT-MAZE-0001',
+];
+
+/// Scrolls the cards of a world until the widget with [key] is whole on the
+/// screen; the cards are only built near it (BK-143).
+Future<void> showCard(WidgetTester tester, String key) async {
+  final list = find.byKey(const Key('worldActivitiesList'));
+  final target = find.byKey(Key(key));
+  await tester.scrollUntilVisible(
+    target,
+    100,
+    scrollable: find.descendant(of: list, matching: find.byType(Scrollable)),
+  );
+  await tester.ensureVisible(target);
+  await tester.pump(const Duration(milliseconds: 300));
+}
+
+/// Opens [topic] of the world on the screen and waits for its pictures.
+Future<void> openTopic(WidgetTester tester, WorldTopic topic) async {
+  await tester.tap(find.byKey(Key('topic_${topic.name}')));
+  await settle(tester);
+  await tester.runAsync(() async {
+    for (final element in find.byType(Image).evaluate()) {
+      final image = element.widget as Image;
+      await precacheImage(image.image, element, onError: (_, _) {});
+    }
+  });
+  await settle(tester);
+}
 
 /// C02 of a child whose plan holds [assigned] only.
 Future<void> pumpWorldsOfPlan(
@@ -166,7 +227,8 @@ Widget _app(
 );
 
 /// Like [openWorld], on [_app] with the stored results [stored] (or
-/// [reader]) and the clock at [playedTodayNow].
+/// [reader]) and the clock at [playedTodayNow]. Without [assigned] the
+/// world of shapes and colours has [manyVisIds] and shows its cards.
 Future<void> openWorldWithResults(
   WidgetTester tester,
   Locale locale,
@@ -186,7 +248,8 @@ Future<void> openWorldWithResults(
               if (e.childRef == childRef) e,
           ],
       themeMode: themeMode,
-      assigned: assigned,
+      assigned:
+          assigned ?? (world == SkillWorld.shapesColours ? manyVisIds : null),
     ),
   );
   await waitForWorlds(tester);

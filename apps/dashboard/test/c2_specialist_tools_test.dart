@@ -463,6 +463,12 @@ void main() {
         checkBuilderDraft(odd, bank).map((i) => i.field),
         contains('engineParams.itemsPerTrial'),
       );
+      // The topic (BK-143) is about the pictures of the template.
+      final topic = odd.template.config['topic'];
+      expect(topic, isNotNull);
+      expect(odd.configJson()['topic'], topic);
+      odd.itemTags = {'group': 'other'};
+      expect(odd.configJson().containsKey('topic'), isFalse);
       final empty = BuilderDraft.fromTemplate(catalog.templates.first)
         ..texts[ContentLocale.en]!['title'] = ' ';
       expect(

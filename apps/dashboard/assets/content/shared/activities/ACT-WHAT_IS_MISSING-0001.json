@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-WHAT_IS_MISSING-0001",
-  "version": 3,
+  "version": 4,
   "engineId": "ENG.WHAT_IS_MISSING",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "VIS",
+  "topic": "around_us",
   "targetSkills": {
     "primary": "VIS.MEM",
     "secondary": [

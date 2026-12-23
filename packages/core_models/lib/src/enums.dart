@@ -147,6 +147,60 @@ enum ReviewStatus implements WireEnum {
   String toJson() => wire;
 }
 
+/// What a game is about (BK-143): the optional `topic` of an activity
+/// configuration (docs/04 2.2). Only for finding a game: a world with many
+/// games shows its topics first. Not a skill, not part of any result. The
+/// order is the order of the tiles.
+enum ActivityTopic implements WireEnum {
+  /// `animals` – Animals: kinds, parts of the body, animal characters.
+  animals('animals'),
+
+  /// `animal_life` – What animals eat and where they live.
+  animalLife('animal_life'),
+
+  /// `birds` – Birds.
+  birds('birds'),
+
+  /// `transport` – Vehicles and where they move.
+  transport('transport'),
+
+  /// `home` – Rooms and things of the home.
+  home('home'),
+
+  /// `food` – Food and fruit.
+  food('food'),
+
+  /// `colours_shapes` – Colours, shapes and patterns.
+  coloursShapes('colours_shapes'),
+
+  /// `relations` – Things that belong together.
+  relations('relations'),
+
+  /// `around_us` – Everyday things of several kinds.
+  aroundUs('around_us');
+
+  const ActivityTopic(this.wire);
+
+  @override
+  final String wire;
+
+  /// Parses a wire value. Throws [ModelValidationException] if unknown.
+  static ActivityTopic fromWire(Object? wire) =>
+      _fromWire(values, wire, 'ActivityTopic');
+
+  /// The topic named [wire], or null: newer content with a topic this app
+  /// version does not know stays playable.
+  static ActivityTopic? tryFromWire(Object? wire) {
+    for (final t in values) {
+      if (t.wire == wire) return t;
+    }
+    return null;
+  }
+
+  /// JSON form: [wire].
+  String toJson() => wire;
+}
+
 /// Where an assignment is done: Postgres enum `assignment_place` (docs/11 11.1, 9.3).
 enum AssignmentPlace implements WireEnum {
   /// `center`

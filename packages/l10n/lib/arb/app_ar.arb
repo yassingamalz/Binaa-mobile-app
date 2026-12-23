@@ -612,6 +612,46 @@
   "@skillWorldOtherWorlds": {
     "description": "BK-064: button of the empty state, back to the skills world C02."
   },
+  "topicAnimals": "الحيوانات",
+  "@topicAnimals": {
+    "description": "BK-143: topic tile of a world with many games, and title of its page: games about animals: kinds, parts of the body."
+  },
+  "topicAnimalLife": "طعام الحيوانات وبيوتها",
+  "@topicAnimalLife": {
+    "description": "BK-143: topic tile of a world with many games, and title of its page: what animals eat and where they live."
+  },
+  "topicBirds": "الطيور",
+  "@topicBirds": {
+    "description": "BK-143: topic tile of a world with many games, and title of its page: games about birds."
+  },
+  "topicTransport": "وسائل المواصلات",
+  "@topicTransport": {
+    "description": "BK-143: topic tile of a world with many games, and title of its page: vehicles and where they move."
+  },
+  "topicHome": "في البيت",
+  "@topicHome": {
+    "description": "BK-143: topic tile of a world with many games, and title of its page: rooms and things of the home."
+  },
+  "topicFood": "الطعام والفاكهة",
+  "@topicFood": {
+    "description": "BK-143: topic tile of a world with many games, and title of its page: games about food and fruit."
+  },
+  "topicColoursShapes": "الألوان والأشكال",
+  "@topicColoursShapes": {
+    "description": "BK-143: topic tile of a world with many games, and title of its page: colours, shapes and patterns."
+  },
+  "topicRelations": "أشياء مترابطة",
+  "@topicRelations": {
+    "description": "BK-143: topic tile of a world with many games, and title of its page: things that belong together, such as the cow and the milk."
+  },
+  "topicAroundUs": "أشياء من حولنا",
+  "@topicAroundUs": {
+    "description": "BK-143: topic tile of a world with many games, and title of its page: everyday things of several kinds."
+  },
+  "topicMore": "ألعاب أخرى",
+  "@topicMore": {
+    "description": "BK-143: topic tile of a world with many games, and title of its page: games without a topic."
+  },
   "skillWorldPlayedToday": "لعبتها اليوم",
   "@skillWorldPlayedToday": {
     "description": "BK-064: screen-reader label of the small green check on an activity card of a skill world when the child already finished that activity today (no score, no penalty)."
@@ -6785,9 +6825,17 @@
   "@commReadersGuardian": {
     "description": "BK-030 communication P06, parents: who reads: another guardian exists"
   },
-  "commReadersAdmin": "يمكن لإدارة المركز قراءتها عند الحاجة فقط، مع تسجيل السبب.",
+  "commReadersAdmin": "يمكن لإدارة المركز أيضًا قراءة الرسائل والرد عليك، مثلًا عند غياب الأخصائي. ويُسجَّل سبب القراءة كل مرة.",
   "@commReadersAdmin": {
-    "description": "BK-030 communication P06, parents: who reads: admin rule D41"
+    "description": "BK-144 communication P06, parents: who reads and answers besides the specialists (D41, D83)"
+  },
+  "commReadersOnlyAdmin": "لا يوجد الآن أخصائي محدد لطفلك. يمكن لإدارة المركز قراءة رسائلك والرد عليك، ويُسجَّل سبب القراءة كل مرة.",
+  "@commReadersOnlyAdmin": {
+    "description": "BK-144 communication P06, parents: who reads and answers while no specialist is assigned (D83)"
+  },
+  "commAdministration": "إدارة المركز",
+  "@commAdministration": {
+    "description": "BK-144 communication P06, parents: sender of an answer from an admin"
   },
   "commMessageLabel": "اكتب رسالتك",
   "@commMessageLabel": {
@@ -6817,9 +6865,9 @@
   "@commOtherGuardian": {
     "description": "BK-030 communication P06, parents: sender: another guardian of the child"
   },
-  "commNoSpecialist": "لم يحدد المركز أخصائيًا لطفلك بعد، لذلك لا يمكن إرسال رسائل الآن.",
-  "@commNoSpecialist": {
-    "description": "BK-030 communication P06, parents: no assigned specialist"
+  "commNobodyAnswers": "لا يوجد الآن في المركز من يرد على الرسائل، لذلك لا يمكن إرسالها. تواصل مع المركز مباشرة.",
+  "@commNobodyAnswers": {
+    "description": "BK-144 communication P06, parents: neither an assigned specialist nor an administrator"
   },
   "commBlockedConsent": "لا يمكن الإرسال لأن الموافقة غير مسجلة أو تم سحبها. يمكنك قراءة ما سبق.",
   "@commBlockedConsent": {
@@ -7157,13 +7205,30 @@
       }
     }
   },
-  "commStaffThreadNotice": "يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.",
+  "commStaffThreadNotice": "يقرأ الرسائل كل أولياء الأمور المرتبطين بالطفل وكل الأخصائيين المكلفين به. ويمكن لإدارة المركز قراءتها والرد عليها بعد تسجيل السبب. التطبيق يخبر العائلات أن الرد يكون في ساعات العمل وأن الصفحة ليست للطوارئ.",
   "@commStaffThreadNotice": {
     "description": "BK-030 dashboard W12: notice above the conversation"
   },
-  "commStaffReadOnly": "يكتب الرسائل الأخصائيون المكلفون بالطفل فقط.",
-  "@commStaffReadOnly": {
-    "description": "BK-030 dashboard W12: admins read only"
+  "commStaffAsAdministration": "ترى العائلة أن الرد من إدارة المركز. ويرى الأخصائيون اسمك أيضًا.",
+  "@commStaffAsAdministration": {
+    "description": "BK-144 dashboard W12: note above the text field of an admin"
+  },
+  "commStaffAdministration": "الإدارة",
+  "@commStaffAdministration": {
+    "description": "BK-144 dashboard W12: mark of a message from an admin, followed by the name"
+  },
+  "commStaffNeedsAnswer": "تنتظر ردًا",
+  "@commStaffNeedsAnswer": {
+    "description": "BK-144 dashboard W12: under a child name: the family wrote last"
+  },
+  "commStaffNeedAnswerCount": "{count, plural, =1{عائلة واحدة تنتظر ردًا} =2{عائلتان تنتظران ردًا} few{{count} عائلات تنتظر ردًا} many{{count} عائلة تنتظر ردًا} other{{count} عائلة تنتظر ردًا}}",
+  "@commStaffNeedAnswerCount": {
+    "description": "BK-144 dashboard W12: badge of the menu for admins, read by screen readers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "commStaffFamily": "العائلة",
   "@commStaffFamily": {

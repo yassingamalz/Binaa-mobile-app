@@ -139,6 +139,12 @@ class JsonAndSchema(Fixture):
         self.edit(f"shared/activities/{ODD}.json", lambda a: a["hints"]["trigger"].update(afterWrongAttemps=2))
         self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "hints.trigger.afterWrongAttemps", "unknown field"))
 
+    def test_topic_is_optional_and_from_the_list(self):
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a.pop("topic", None))
+        self.assertOnlyErrors(run(self.root))
+        self.edit(f"shared/activities/{ODD}.json", lambda a: a.update(topic="animal"))
+        self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "topic", ""))
+
     def test_required_field(self):
         self.edit(f"shared/activities/{ODD}.json", lambda a: a.pop("engineParams"))
         self.assertOnlyErrors(run(self.root), (f"{ODD}.json", "engineParams", "required"))
@@ -484,6 +490,8 @@ class DriftWithDart(unittest.TestCase):
         wires = re.findall(r"^\s+\w+\('(\w+)'\)", body, re.M)
         act = v.load_schema("activity.v1.schema.json")
         self.assertEqual(wires, act["properties"]["review"]["properties"]["status"]["enum"])
+        body = re.search(r"enum ActivityTopic implements WireEnum \{(.*?)\n\}", enums, re.S).group(1)
+        self.assertEqual(re.findall(r"^\s+\w+\('(\w+)'\)", body, re.M), act["properties"]["topic"]["enum"])
         self.assertIn(f"const int activitySchemaVersion = {max(v.ACTIVITY_SCHEMA_VERSIONS)};",
                       self.read("packages/game_engine/lib/src/activity_config.dart"))
 

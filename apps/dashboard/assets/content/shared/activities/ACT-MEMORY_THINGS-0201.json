@@ -1,13 +1,14 @@
 {
   "schemaVersion": 1,
   "activityId": "ACT-MEMORY_THINGS-0201",
-  "version": 1,
+  "version": 2,
   "engineId": "ENG.MEMORY_CARDS",
   "locales": [
     "ar",
     "en"
   ],
   "domain": "VIS",
+  "topic": "around_us",
   "targetSkills": {
     "primary": "VIS.MEM",
     "secondary": [

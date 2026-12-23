@@ -1743,13 +1743,25 @@ Source: docs/13-epics-user-stories.md, docs/14-mvp-scope.md, docs/15-roadmap.md.
 - Depends on: BK-059, D6
 
 ### BK-143 – Large worlds: games grouped by topic
-- Phase: P5 · Batch: TBD · Status: To do
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test)
 - Visual: yes
 - Labels: type:feature, area:child, lang:ar, lang:en
 - Story: As a child, I want to find a game quickly in a world with many games, so that I am not lost in a long row.
 - Why: with BK-138 – BK-142 the world "Thinking" has more than 40 games, about 15 screens of sideways scrolling on a small phone.
 - Acceptance criteria:
-  - [ ] Topics with a picture (animals, birds, transport, home, colours…) lead to a few games each; no more than two steps to a game
-  - [ ] Cards are built only when they are visible; opening time measured on a cheap phone
-  - [ ] Phone and tablet, ar and en, calm mode
+  - [x] Topics with a picture (animals, birds, transport, home, colours…) lead to a few games each; no more than two steps to a game
+  - [ ] Cards are built only when they are visible; opening time measured on a cheap phone (cards done; the time on a real phone is still to be measured)
+  - [x] Phone and tablet, ar and en, calm mode
 - Depends on: BK-131
+
+### BK-144 – Administrators answer families
+- Phase: P5 · Batch: TBD · Status: Awaiting visual approval (final test)
+- Visual: yes
+- Labels: type:feature, area:dashboard, area:parent, area:backend, lang:ar, lang:en
+- Story: As an administrator, I want to answer a family myself when the specialist is absent, so that no family waits.
+- Acceptance criteria:
+  - [x] An administrator writes in the conversation of any child of the center (D83); opening it still asks for a purpose and is recorded (D41)
+  - [x] The family sees that the answer comes from the administration, and the page says who may read and answer
+  - [x] The specialist sees the answer in the same conversation
+  - [x] Another center, an unassigned specialist and a child without consent stay closed (negative tests)
+- Depends on: BK-030, D83

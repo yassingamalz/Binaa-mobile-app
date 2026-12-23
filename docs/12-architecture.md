@@ -291,7 +291,7 @@ A **module** is a folder under `features/` with its own routes, providers and sc
 | `parent` | guardian | portrait on phone, both on tablet | `data` |
 | `specialist_tools` | specialist | landscape | `data`, `skill_building` (via routes) |
 | `settings` | guardian, specialist | free | `data` |
-| `communication` | guardian (P06) | portrait on phone, both on tablet | `data` (RPC transport, `StorageLinks`), `core_models` (`communication.dart`, shared with the dashboard page W12), `parent` (selected child, encrypted copy) |
+| `communication` | guardian (P06) | portrait on phone, both on tablet | `data` (RPC transport, `StorageLinks`), `core_models` (`communication.dart`, shared with the dashboard page W12, where specialists and the administration answer, D83), `parent` (selected child, encrypted copy) |
 
 A module can be switched off per build with a feature flag (§11) so unfinished modules never ship [Suggestion].
 

@@ -79,6 +79,7 @@ All metadata fields of brief section 6 are covered. Field names are proposals.
 | `activityId`, `version`, `schemaVersion` | – | Stable ID; version increments on every change; result events carry the version |
 | `engineId` | – | One of the IDs in section 4, e.g. `ENG.MEMORY_CARDS` |
 | `domain` | Developmental domain | Domain code from the taxonomy (`COG`, `ATT`, `VIS`, `AUD`, `LNG`, `MOT`, `SOC`, `ACA`, `DLS`) |
+| `topic` | – | Optional (BK-143): what the game is about, so a child finds it among many: `animals`, `animal_life` (what animals eat, where they live), `birds`, `transport`, `home`, `food`, `colours_shapes`, `relations` (things that belong together), `around_us` (everyday things of several kinds). Used only for the topic tiles of a world with many games; not a skill, not in results. Written by the author, not derived from the content set: one set holds several topics (`CS-OBJECTS-01`: fruit, animals, vehicles…). Required in practice for a world with more games than `topicsAbove` (a test checks it) |
 | `targetSkills.primary`, `targetSkills.secondary[]` | Target skill | Skill IDs from `docs/03-skill-taxonomy.md`; primary must be in the engine's eligible list (taxonomy question 15: one target or primary + secondary is open) |
 | `developmentalLevel` | Developmental level | Placeholder label (`L1`…); levels are defined by the clinical owner, not by this document |
 | `difficulty` | Difficulty level | Ordinal label + the concrete engine values in `engineParams` (2.6) |

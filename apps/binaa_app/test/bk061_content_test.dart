@@ -200,7 +200,12 @@ void main() {
       final world = '${_bk}_world_thinking_${lang}_iphone_landscape';
       testWidgets(world, (tester) async {
         setDevice(tester, _device('iphone'), Orientation.landscape);
-        await openWorld(tester, Locale(lang), SkillWorld.thinking);
+        await openWorld(
+          tester,
+          Locale(lang),
+          SkillWorld.thinking,
+          assigned: manyCogIds,
+        );
         await precacheAll(tester);
         await _shot(tester, world);
       });
