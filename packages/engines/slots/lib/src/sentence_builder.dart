@@ -10,6 +10,7 @@ typedef SentenceBuilderParams = ({
   List<SlotCard> sentence,
   List<SlotCard> distractors,
   List<List<String>> acceptedOrders,
+  Map<ContentLocale, List<List<String>>> localeOrders,
   String? scene,
 });
 
@@ -44,6 +45,8 @@ class SentenceBuilderPreset extends EnginePreset<OrderedSlotsTrial> {
   ///   `d2`).
   /// - `acceptedOrders`: other right orders, e.g. `"c2>c1>c3"` (the
   ///   sentence order is always accepted).
+  /// - `localeOrders`: more right orders in one language, e.g.
+  ///   `{"ar": ["c2>c1>c3"]}` (verb first, BK-146).
   /// - `scene`: an item ID drawn above the slots.
   /// - `readBack`, `showText`: not supported yet (no audio here; text is
   ///   always shown).
@@ -61,11 +64,11 @@ class SentenceBuilderPreset extends EnginePreset<OrderedSlotsTrial> {
         : <SlotCard>[];
     final ids = [for (final c in sentence) c.cardId];
     final accepted = <List<String>>[ids];
-    if (r.has('acceptedOrders')) {
-      final raw = r.list('acceptedOrders');
+    void read(JsonFields from, String key, List<List<String>> into) {
+      final raw = from.list(key);
       for (var i = 0; i < raw.length; i++) {
         final v = raw[i];
-        final path = '${r.path('acceptedOrders')}[$i]';
+        final path = '${from.path(key)}[$i]';
         if (v is! String) {
           throw ActivityDataException(path, 'expected an order like "c2>c1"');
         }
@@ -78,13 +81,29 @@ class SentenceBuilderPreset extends EnginePreset<OrderedSlotsTrial> {
             'expected every sentence card once (${ids.join(', ')})',
           );
         }
-        if (!accepted.any((o) => o.join('>') == v)) accepted.add(order);
+        final known = [...accepted, ...into];
+        if (!known.any((o) => o.join('>') == v)) into.add(order);
+      }
+    }
+
+    if (r.has('acceptedOrders')) read(r, 'acceptedOrders', accepted);
+    final byLocale = <ContentLocale, List<List<String>>>{};
+    if (r.has('localeOrders')) {
+      final o = JsonFields(
+        config.engineParams['localeOrders'],
+        r.path('localeOrders'),
+      );
+      for (final key in o.raw.keys) {
+        final locale = ContentLocale.values.where((l) => l.wire == key);
+        if (locale.isEmpty) throw o.error(key, 'unknown language');
+        read(o, key, byLocale[locale.single] = []);
       }
     }
     return (
       sentence: sentence,
       distractors: distractors,
       acceptedOrders: List.unmodifiable(accepted),
+      localeOrders: Map.unmodifiable(byLocale),
       scene: r.optString('scene'),
     );
   }
@@ -144,7 +163,7 @@ class SentenceBuilderPreset extends EnginePreset<OrderedSlotsTrial> {
     Random random,
   ) {
     final p = params(config);
-    final right = [for (final c in p.sentence) c.cardId];
+    final ids = [for (final c in p.sentence) c.cardId];
     final trials = <OrderedSlotsTrial>[];
     for (var t = 0; t < config.questionCount; t++) {
       final cards = [...p.sentence, ...p.distractors];
@@ -153,9 +172,13 @@ class SentenceBuilderPreset extends EnginePreset<OrderedSlotsTrial> {
         cards.shuffle(random);
         final first = [
           for (final c in cards)
-            if (right.contains(c.cardId)) c.cardId,
+            if (ids.contains(c.cardId)) c.cardId,
         ];
-        if (!p.acceptedOrders.any((o) => o.join('>') == first.join('>'))) {
+        final right = [
+          ...p.acceptedOrders,
+          for (final l in p.localeOrders.values) ...l,
+        ];
+        if (!right.any((o) => o.join('>') == first.join('>'))) {
           break;
         }
       }
@@ -165,6 +188,7 @@ class SentenceBuilderPreset extends EnginePreset<OrderedSlotsTrial> {
           cards: cards,
           slotCount: p.sentence.length,
           acceptedOrders: p.acceptedOrders,
+          localeOrders: p.localeOrders,
           sceneItemId: p.scene,
         ),
       );

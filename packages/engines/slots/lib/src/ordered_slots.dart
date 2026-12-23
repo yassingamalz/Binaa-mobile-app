@@ -32,6 +32,7 @@ class OrderedSlotsTrial extends Trial {
     required List<SlotCard> cards,
     required this.slotCount,
     required List<List<String>> acceptedOrders,
+    this.localeOrders = const {},
     Map<int, String> prefilled = const {},
     this.sceneItemId,
   }) : cards = List.unmodifiable(cards),
@@ -59,6 +60,17 @@ class OrderedSlotsTrial extends Trial {
   /// catalog §4.2 #18). The first is the one the engine models.
   final List<List<String>> acceptedOrders;
 
+  /// More right orders in one language only: a verb may come first in
+  /// Arabic, not in English (BK-146). The play area knows the language; it
+  /// reports such a row as the answer.
+  final Map<ContentLocale, List<List<String>>> localeOrders;
+
+  /// Every right order in [locale].
+  List<List<String>> ordersIn(ContentLocale locale) => [
+    ...acceptedOrders,
+    ...?localeOrders[locale],
+  ];
+
   /// Slots already filled by the engine (slot index → card ID).
   final Map<int, String> prefilled;
 
@@ -76,10 +88,10 @@ class OrderedSlotsTrial extends Trial {
   SlotCard card(String cardId) => cards.firstWhere((c) => c.cardId == cardId);
 
   /// The card that goes into [slot] next, given the cards [placed] so far
-  /// (slot index → card ID): the card of the first accepted order that
-  /// agrees with them, else of the first order.
-  String expectedAt(int slot, Map<int, String> placed) {
-    for (final order in acceptedOrders) {
+  /// (slot index → card ID): the card of the first order right in [locale]
+  /// that agrees with them, else of the first order.
+  String expectedAt(int slot, Map<int, String> placed, ContentLocale locale) {
+    for (final order in ordersIn(locale)) {
       final agrees = placed.entries.every(
         (e) => e.key < order.length && order[e.key] == e.value,
       );
@@ -222,7 +234,9 @@ class _OrderedSlotsPlayAreaState extends State<OrderedSlotsPlayArea> {
 
   String? get _expected {
     final slot = _firstEmpty;
-    return slot == null ? null : trial.expectedAt(slot, _placed);
+    return slot == null
+        ? null
+        : trial.expectedAt(slot, _placed, props.strings.locale);
   }
 
   bool _canPlace(SlotCard card) {
@@ -243,11 +257,13 @@ class _OrderedSlotsPlayAreaState extends State<OrderedSlotsPlayArea> {
     setState(() => _placed[target] = card.cardId);
     if (_placed.length == trial.slotCount) {
       _submitted = true;
-      props.onChoose(
-        OrderedSlotsTrial.optionOf([
-          for (var i = 0; i < trial.slotCount; i++) _placed[i]!,
-        ]),
-      );
+      final row = OrderedSlotsTrial.optionOf([
+        for (var i = 0; i < trial.slotCount; i++) _placed[i]!,
+      ]);
+      final right = trial
+          .ordersIn(props.strings.locale)
+          .any((o) => OrderedSlotsTrial.optionOf(o) == row);
+      props.onChoose(right ? trial.answerOptionId : row);
     }
   }
 

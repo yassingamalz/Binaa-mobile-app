@@ -53,6 +53,16 @@ void main() {
   });
 
   group('preset', () {
+    // BK-146 (C87): a colour is shown as a colour, a thing as a thing.
+    test('a colour is asked with a patch of it', () {
+      for (final t in plan(_colours, shapes)) {
+        expect(t.askColor, t.ask);
+      }
+      for (final t in plan(_animals, objects)) {
+        expect(t.askColor, isNull);
+      }
+    });
+
     test('params are checked', () {
       void bad(Map<String, Object?> params, String path) => expect(
         () => _preset.validate(demoActivity(_colours, params: params), shapes),

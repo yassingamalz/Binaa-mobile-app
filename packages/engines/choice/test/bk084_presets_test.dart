@@ -425,6 +425,37 @@ void main() {
 
   group('ENG.OBJECT_FUNCTION', () {
     const preset = ObjectFunctionPreset();
+
+    // BK-146 (C80): a bathtub full of water also washes hands.
+    test('soap and the bathtub never answer the same question', () {
+      const id = 'ACT-OBJECT_FUNCTION-0201';
+      final home = contentSet('CS-HOME-01');
+      for (var seed = 0; seed < 60; seed++) {
+        for (final t in preset.planTrials(activity(id), home, Random(seed))) {
+          final items = {t.itemId, ...t.errorDetails.values};
+          expect(items, hasLength(3));
+          // Asked for one of the two, the other is not there.
+          if (t.itemId == 'home_soap' || t.itemId == 'home_bathtub') {
+            expect(items.containsAll(['home_soap', 'home_bathtub']), isFalse);
+          }
+        }
+      }
+      for (final pairs in [
+        [
+          ['wash_hands', 'fly'],
+        ],
+        [
+          ['wash_hands', 'bathe'],
+          ['wash_hands', 'dry_hands'],
+          ['wash_hands', 'comb_hair'],
+        ],
+      ]) {
+        expect(
+          () => preset.validate(withParams(id, {'notTogether': pairs}), home),
+          throwsA(isA<ActivityDataException>()),
+        );
+      }
+    });
     final config = activity('ACT-OBJECT_FUNCTION-0001');
 
     test('one object per function; a same-room object is a related_lure', () {
