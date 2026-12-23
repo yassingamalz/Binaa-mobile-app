@@ -859,6 +859,66 @@ abstract class AppLocalizations {
   /// **'عوالم أخرى'**
   String get skillWorldOtherWorlds;
 
+  /// BK-143: topic tile of a world with many games, and title of its page: games about animals: kinds, parts of the body.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحيوانات'**
+  String get topicAnimals;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: what animals eat and where they live.
+  ///
+  /// In ar, this message translates to:
+  /// **'طعام الحيوانات وبيوتها'**
+  String get topicAnimalLife;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: games about birds.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطيور'**
+  String get topicBirds;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: vehicles and where they move.
+  ///
+  /// In ar, this message translates to:
+  /// **'وسائل المواصلات'**
+  String get topicTransport;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: rooms and things of the home.
+  ///
+  /// In ar, this message translates to:
+  /// **'في البيت'**
+  String get topicHome;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: games about food and fruit.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطعام والفاكهة'**
+  String get topicFood;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: colours, shapes and patterns.
+  ///
+  /// In ar, this message translates to:
+  /// **'الألوان والأشكال'**
+  String get topicColoursShapes;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: things that belong together, such as the cow and the milk.
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء مترابطة'**
+  String get topicRelations;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: everyday things of several kinds.
+  ///
+  /// In ar, this message translates to:
+  /// **'أشياء من حولنا'**
+  String get topicAroundUs;
+
+  /// BK-143: topic tile of a world with many games, and title of its page: games without a topic.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألعاب أخرى'**
+  String get topicMore;
+
   /// BK-064: screen-reader label of the small green check on an activity card of a skill world when the child already finished that activity today (no score, no penalty).
   ///
   /// In ar, this message translates to:

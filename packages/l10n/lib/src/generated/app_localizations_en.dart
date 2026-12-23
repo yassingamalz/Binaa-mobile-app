@@ -489,6 +489,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skillWorldOtherWorlds => 'Other worlds';
 
   @override
+  String get topicAnimals => 'Animals';
+
+  @override
+  String get topicAnimalLife => 'Animal food and homes';
+
+  @override
+  String get topicBirds => 'Birds';
+
+  @override
+  String get topicTransport => 'Transport';
+
+  @override
+  String get topicHome => 'At home';
+
+  @override
+  String get topicFood => 'Food and fruit';
+
+  @override
+  String get topicColoursShapes => 'Colours and shapes';
+
+  @override
+  String get topicRelations => 'Things that go together';
+
+  @override
+  String get topicAroundUs => 'Things around us';
+
+  @override
+  String get topicMore => 'More games';
+
+  @override
   String get skillWorldPlayedToday => 'Played today';
 
   @override

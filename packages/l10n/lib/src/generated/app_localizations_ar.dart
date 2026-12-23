@@ -517,6 +517,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get skillWorldOtherWorlds => 'عوالم أخرى';
 
   @override
+  String get topicAnimals => 'الحيوانات';
+
+  @override
+  String get topicAnimalLife => 'طعام الحيوانات وبيوتها';
+
+  @override
+  String get topicBirds => 'الطيور';
+
+  @override
+  String get topicTransport => 'وسائل المواصلات';
+
+  @override
+  String get topicHome => 'في البيت';
+
+  @override
+  String get topicFood => 'الطعام والفاكهة';
+
+  @override
+  String get topicColoursShapes => 'الألوان والأشكال';
+
+  @override
+  String get topicRelations => 'أشياء مترابطة';
+
+  @override
+  String get topicAroundUs => 'أشياء من حولنا';
+
+  @override
+  String get topicMore => 'ألعاب أخرى';
+
+  @override
   String get skillWorldPlayedToday => 'لعبتها اليوم';
 
   @override

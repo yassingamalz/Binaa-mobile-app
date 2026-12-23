@@ -13,7 +13,9 @@ import '../common/portrait_backdrop.dart' show PortraitBackButton;
 import '../play/activity_catalog.dart';
 import 'path_card_picture.dart';
 import 'skill_world.dart';
+import 'topic_tiles.dart';
 import 'world_activities.dart';
+import 'world_topics.dart';
 
 /// One skill world opened from the skills world C02 (BK-064, FR-CM-03):
 /// the child's assigned activities of the world's domain as cards like
@@ -27,6 +29,9 @@ import 'world_activities.dart';
 ///   decision 2026-12-19): the card stays playable, no score, no penalty.
 /// - A world with no assigned activity shows a calm empty state, never
 ///   locked items (FR-CM-03, D27).
+/// - A world with many games ([topicsAbove], BK-143) first shows its topics
+///   as large tiles; a tile opens the cards of that topic ([topic]), and
+///   back returns to the tiles. Never with a specialist's plan.
 ///
 /// D61: text, buttons and the back button have fixed sizes
 /// ([BinaaFixedSizes.factor], as C02); the cards take the room left: one row
@@ -36,11 +41,17 @@ class WorldActivitiesScreen extends ConsumerWidget {
     super.key,
     required this.world,
     required this.compact,
+    this.topic,
     required this.onBack,
+    required this.onOpenTopic,
     required this.onPlay,
   });
 
   final SkillWorld world;
+
+  /// The topic opened in a world with many games; without effect in a
+  /// world that has no topics (any more).
+  final WorldTopic? topic;
 
   /// Phone layout (short side < 600).
   final bool compact;
@@ -48,8 +59,12 @@ class WorldActivitiesScreen extends ConsumerWidget {
   /// Back to the skills world C02.
   final VoidCallback onBack;
 
-  /// Opens the activity player C05 for an activity id.
-  final ValueChanged<String> onPlay;
+  /// Opens a topic of the world, or its topic tiles (null).
+  final ValueChanged<WorldTopic?> onOpenTopic;
+
+  /// Opens the activity player C05 for an activity id, chosen in a topic of
+  /// the world or in the world itself (null).
+  final void Function(String activityId, WorldTopic? topic) onPlay;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,6 +74,11 @@ class WorldActivitiesScreen extends ConsumerWidget {
     // No check while the results load or cannot be read.
     final playedToday = ref.watch(playedTodayProvider).value ?? const {};
 
+    final topics = ref.watch(topicsAllowedProvider)
+        ? topicsOf(activities.value ?? const [])
+        : const <TopicGames>[];
+    final open = topics.where((t) => t.topic == topic).firstOrNull;
+
     return LayoutBuilder(
       key: const Key('worldActivitiesScreen'),
       builder: (context, constraints) {
@@ -66,7 +86,8 @@ class WorldActivitiesScreen extends ConsumerWidget {
           f,
           constraints.biggest,
           compact: compact,
-          cards: activities.value?.length ?? 0,
+          cards: (open?.games ?? activities.value)?.length ?? 0,
+          topics: open == null ? topics.length : 0,
           scaler: MediaQuery.textScalerOf(context),
         );
         return Padding(
@@ -80,7 +101,15 @@ class WorldActivitiesScreen extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _Header(world: world, m: m, onBack: onBack),
+              _Header(
+                world: world,
+                title: (open?.topic.title ?? world.title)(
+                  AppLocalizations.of(context),
+                ),
+                m: m,
+                // One step at a time: games, topics, worlds.
+                onBack: open == null ? onBack : () => onOpenTopic(null),
+              ),
               SizedBox(height: m.gapHeader),
               SizedBox(
                 height: m.listHeight,
@@ -90,12 +119,20 @@ class WorldActivitiesScreen extends ConsumerWidget {
                     m: m,
                     onBack: onBack,
                   ),
+                  AsyncData() when m.topicTiles != null => TopicTiles(
+                    key: const Key('worldTopics'),
+                    groups: topics,
+                    world: world,
+                    layout: m.topicTiles!,
+                    f: f,
+                    onOpen: onOpenTopic,
+                  ),
                   AsyncData(:final value) => _CardRow(
-                    activities: value,
+                    activities: open?.games ?? value,
                     playedToday: playedToday,
                     world: world,
                     m: m,
-                    onPlay: onPlay,
+                    onPlay: (id) => onPlay(id, open?.topic),
                   ),
                   // The provider leaves out activities that fail; an error
                   // here is unexpected: show the calm empty state.
@@ -131,6 +168,7 @@ class _WorldSizes {
     Size content, {
     required this.compact,
     required int cards,
+    required int topics,
     required TextScaler scaler,
   }) {
     headerHeight = math.max(backButton, scaler.scale(titleFont) * 1.4);
@@ -167,7 +205,10 @@ class _WorldSizes {
       cardWidth = math.max(0, (width - full * gap) / (full + edge));
     }
     cardHeight = math.max(0, math.min(rowHeight, cardWidth / 0.75));
-    listHeight = rows * cardHeight + (rows - 1) * gap;
+    topicTiles = topics == 0
+        ? null
+        : TopicTilesLayout(topics, Size(width, math.max(0, height)), f);
+    listHeight = topicTiles?.height ?? rows * cardHeight + (rows - 1) * gap;
   }
 
   /// Least height of a card for two rows, before [f].
@@ -184,6 +225,9 @@ class _WorldSizes {
   /// Rows of cards, and their height together.
   late final int rows;
   late final double listHeight;
+
+  /// The topic tiles in place of the cards (BK-143), or null.
+  late final TopicTilesLayout? topicTiles;
 
   double get padSide => BinaaChildSizes.pageSide(compact: compact);
   double get padVertical => BinaaChildSizes.pageVertical(compact: compact);
@@ -209,18 +253,24 @@ class _WorldSizes {
   double get emptyHintFont => BinaaChildTypeScale.hint * f;
 }
 
-/// Back button on the start side, the world's icon and name in the middle.
+/// Back button on the start side, the world's icon and the name of the
+/// world (or of its open topic) in the middle.
 class _Header extends StatelessWidget {
-  const _Header({required this.world, required this.m, required this.onBack});
+  const _Header({
+    required this.world,
+    required this.title,
+    required this.m,
+    required this.onBack,
+  });
 
   final SkillWorld world;
+  final String title;
   final _WorldSizes m;
   final VoidCallback onBack;
 
   @override
   Widget build(BuildContext context) {
     final tokens = BinaaTokens.of(context);
-    final l10n = AppLocalizations.of(context);
     final highContrast = tokens.mode == BinaaThemeMode.highContrast;
     return SizedBox(
       height: m.headerHeight,
@@ -249,7 +299,7 @@ class _Header extends StatelessWidget {
                     Semantics(
                       header: true,
                       child: Text(
-                        world.title(l10n),
+                        title,
                         key: const Key('worldActivitiesTitle'),
                         maxLines: 1,
                         style: Theme.of(context).textTheme.headlineMedium
@@ -277,7 +327,8 @@ class _Header extends StatelessWidget {
 }
 
 /// The cards side by side, centred, in one or two rows ([_WorldSizes.rows],
-/// column by column); more than fit scroll sideways.
+/// column by column); more than fit scroll sideways. Cards are only built
+/// when they come near the screen (BK-143).
 class _CardRow extends StatelessWidget {
   const _CardRow({
     required this.activities,
@@ -297,31 +348,26 @@ class _CardRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final columns = (activities.length / m.rows).ceil();
+    final width = columns * (m.cardWidth + m.gap) - m.gap;
     return LayoutBuilder(
-      builder: (context, box) => SingleChildScrollView(
+      builder: (context, box) => ListView.separated(
         key: const Key('worldActivitiesList'),
         scrollDirection: Axis.horizontal,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(minWidth: box.maxWidth),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              for (var i = 0; i < activities.length; i += m.rows) ...[
-                if (i > 0) SizedBox(width: m.gap),
-                Column(
-                  children: [
-                    for (var k = i; k < i + m.rows; k++) ...[
-                      if (k > i) SizedBox(height: m.gap),
-                      if (k < activities.length)
-                        _card(activities[k])
-                      else
-                        SizedBox(width: m.cardWidth, height: m.cardHeight),
-                    ],
-                  ],
-                ),
-              ],
+        // Centred while all cards fit.
+        padding: EdgeInsets.symmetric(
+          horizontal: math.max(0, (box.maxWidth - width) / 2),
+        ),
+        itemCount: columns,
+        separatorBuilder: (_, _) => SizedBox(width: m.gap),
+        itemBuilder: (context, column) => Column(
+          children: [
+            for (var row = 0; row < m.rows; row++) ...[
+              if (row > 0) SizedBox(height: m.gap),
+              if (column * m.rows + row < activities.length)
+                _card(activities[column * m.rows + row]),
             ],
-          ),
+          ],
         ),
       ),
     );

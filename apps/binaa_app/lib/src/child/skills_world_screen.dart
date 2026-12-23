@@ -9,6 +9,7 @@ import '../app/providers.dart';
 import '../common/illustrations.dart';
 import 'child_nav_rail.dart';
 import 'child_shell.dart';
+import 'child_widgets.dart';
 import 'skill_world.dart';
 import 'world_activities.dart';
 
@@ -315,37 +316,10 @@ class _WorldTile extends StatelessWidget {
                       ),
                     ),
                   ),
-                  // Two lines of room: long names wrap; with large system
-                  // text a name that needs more shrinks to fit (never cut).
-                  SizedBox(
-                    height:
-                        MediaQuery.textScalerOf(context).scale(labelFont) *
-                        1.15 *
-                        2,
-                    child: LayoutBuilder(
-                      builder: (context, box) => FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: SizedBox(
-                          // A single long word shrinks, it never breaks.
-                          width: world.title(l10n).contains(' ')
-                              ? box.maxWidth
-                              : null,
-                          child: Text(
-                            world.title(l10n),
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(
-                                  fontSize: labelFont,
-                                  fontWeight: BinaaFonts.extraBold,
-                                  color: standard
-                                      ? tokens.primaryDark
-                                      : tokens.ink,
-                                  height: 1.15,
-                                ),
-                          ),
-                        ),
-                      ),
-                    ),
+                  TileLabel(
+                    world.title(l10n),
+                    fontSize: labelFont,
+                    color: standard ? tokens.primaryDark : tokens.ink,
                   ),
                 ],
               ),

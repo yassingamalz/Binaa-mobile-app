@@ -11,6 +11,7 @@ import '../features/child/child_data.dart';
 import '../play/activity_catalog.dart';
 import 'fitting_games.dart';
 import 'skill_world.dart';
+import 'world_topics.dart';
 
 /// Activities assigned to the current child (BK-064).
 ///
@@ -191,6 +192,80 @@ final nextInWorldProvider = FutureProvider.autoDispose
         link.close();
       }
     });
+
+/// The game after `activityId` for a child who chose `topic` in a world with
+/// many games (BK-143), and the topic it belongs to. First the other games
+/// of the topic the child has not finished today, in their order; when none
+/// is left the child goes on in the world, from the next game of another
+/// topic. The difficulty rule ([GameFit]) looks at the whole world as always
+/// and is never overruled: a game of the topic it would replace by one of
+/// another topic is passed over.
+final nextInTopicProvider = FutureProvider.autoDispose
+    .family<
+      ({String activityId, WorldTopic topic}),
+      ({SkillWorld world, WorldTopic topic, String activityId})
+    >((ref, from) async {
+      final link = ref.keepAlive();
+      try {
+        final runs = await _playRuns(ref);
+        final list = await ref.watch(
+          worldActivitiesProvider(from.world).future,
+        );
+        final at = list.indexWhere((a) => _id(a) == from.activityId);
+        final next = at < 0
+            ? null
+            : _nextOfTopic(
+                list,
+                at,
+                from.topic,
+                runs,
+                ref.read(clockProvider)().toLocal(),
+              );
+        return next == null
+            ? (activityId: from.activityId, topic: from.topic)
+            : (activityId: _id(next), topic: WorldTopic.of(next));
+      } finally {
+        link.close();
+      }
+    });
+
+String _id(LoadedActivity a) => a.config.activityId.value;
+
+LoadedActivity? _nextOfTopic(
+  List<LoadedActivity> list,
+  int at,
+  WorldTopic topic,
+  List<PlayRun> runs,
+  DateTime now,
+) {
+  final played = list[at];
+  bool own(LoadedActivity a) => WorldTopic.of(a) == topic;
+  final fit = GameFit(list, runs);
+  final asked = fit.after(played);
+  if (asked != null && own(asked)) return asked;
+
+  final today = {
+    for (final r in runs)
+      if (r.completed &&
+          r.endedAt != null &&
+          _sameDate(r.endedAt!.toLocal(), now))
+        r.activityId,
+  };
+  // Without readable results the topic is walked through once, to its end:
+  // the child never goes round in it for ever.
+  final known = today.contains(_id(played));
+  final rest = [...list.skip(at + 1), if (known) ...list.take(at)];
+  for (final planned in rest) {
+    if (!own(planned) || today.contains(_id(planned))) continue;
+    final game = fit.inPlaceOf(planned, taken: {played});
+    if (own(game) && !today.contains(_id(game))) return game;
+  }
+  if (asked != null) return asked;
+  for (final planned in [...list.skip(at + 1), ...list.take(at)]) {
+    if (!own(planned)) return fit.inPlaceOf(planned, taken: {played});
+  }
+  return null;
+}
 
 /// Games of one day for a child without a specialist's plan (BK-127): a
 /// short, varied session, other games every day. Short on purpose: the

@@ -14,6 +14,7 @@ User (verbatim): "Le schermate devono essere playful [...] sono playful e molto 
 | G3 Recurring frame elements (from the references) | Light blush/lilac gradient background · purple–magenta and orange waves in the corners · white rounded cards with soft shadow · logo visible on entry screens · primary action = purple pill button, secondary = white/outlined pill · page dots on onboarding | Visible in BK-032_01, _02, _03, BK-101_01 |
 | G4 Two illustration families only | A = soft 2D characters/scenes, B = soft 3D glossy icons | `design/asset-style.md` §1 |
 | G5 Lively but calm for the child | Lively ≠ crowded: one main action per screen, clear grouping. Low-stimulation mode removes decorations and lowers saturation; high-contrast mode stays readable. | NFR, `docs/10` §9; user phone test 2026-12-06 ("tanti contenuti messi insieme") |
+| G6 Many games: topics first | A child never searches a long row. A world with more than 12 games shows 2–8 large topic tiles (two pictures of the topic's own games and its name), all visible without scrolling; a tile opens 3–8 games. Cards are built only when they come near the screen. | BK-143, approved by the user |
 
 ## 2. Match the reference
 

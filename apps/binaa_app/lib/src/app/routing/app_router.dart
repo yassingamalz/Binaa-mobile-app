@@ -26,8 +26,13 @@ import '../../child/coming_soon_screen.dart';
 import '../../child/skill_world.dart';
 import '../../child/skills_world_screen.dart';
 import '../../child/world_activities.dart'
-    show nextDemoActivityProvider, nextInWorldProvider, playedTodayProvider;
+    show
+        nextDemoActivityProvider,
+        nextInTopicProvider,
+        nextInWorldProvider,
+        playedTodayProvider;
 import '../../child/world_activities_screen.dart';
+import '../../child/world_topics.dart';
 import '../../choice/child_choice_screen.dart';
 import '../../common/feedback.dart';
 import '../../common/states/binaa_state_view.dart';
@@ -239,6 +244,11 @@ const String comingSoonFromParameter = 'from';
 /// [SkillWorld] the activity was opened from; leaving the player goes back
 /// to that world instead of the child home.
 const String playerWorldParameter = 'world';
+
+/// Query parameter of [AppRoute.skillWorld] and [AppRoute.activityPlayer]
+/// (BK-143): name of the [WorldTopic] the child opened in a world with many
+/// games. Leaving the player goes back to that topic.
+const String topicParameter = 'topic';
 
 /// Query parameter of [AppRoute.activityDetails] and
 /// [AppRoute.activityPlayer] (BK-063): the plan assignment played.
@@ -973,6 +983,9 @@ GoRouter createAppRouter({
             final world = _worldNamed(
               state.uri.queryParameters[playerWorldParameter],
             );
+            final topic = WorldTopic.named(
+              state.uri.queryParameters[topicParameter],
+            );
             final assignment = state.uri.queryParameters[assignmentParameter];
             final fromToday =
                 state.uri.queryParameters[playerFromParameter] == 'today';
@@ -1062,8 +1075,32 @@ GoRouter createAppRouter({
                             'childRef': ref,
                             'world': world.name,
                           },
+                          queryParameters: {
+                            if (topic != null) topicParameter: topic.name,
+                          },
                         ),
                   onNewActivity: () async {
+                    if (world != null && topic != null) {
+                      final next = await container.read(
+                        nextInTopicProvider((
+                          world: world,
+                          topic: topic,
+                          activityId: activityId,
+                        )).future,
+                      );
+                      if (!context.mounted) return;
+                      return context.goNamed(
+                        AppRoute.activityPlayer.id,
+                        pathParameters: {
+                          'childRef': ref,
+                          'activityId': next.activityId,
+                        },
+                        queryParameters: {
+                          playerWorldParameter: world.name,
+                          topicParameter: next.topic.name,
+                        },
+                      );
+                    }
                     final next = await (world == null
                         ? container.read(
                             nextDemoActivityProvider(activityId).future,
@@ -1260,18 +1297,31 @@ GoRouter createAppRouter({
                   key: state.pageKey,
                   child: WorldActivitiesScreen(
                     world: world,
+                    topic: WorldTopic.named(
+                      state.uri.queryParameters[topicParameter],
+                    ),
                     compact: _compact(context),
                     onBack: () => context.goNamed(
                       AppRoute.skillsWorld.id,
                       pathParameters: {'childRef': ref},
                     ),
-                    onPlay: (activityId) => context.goNamed(
+                    onOpenTopic: (topic) => context.goNamed(
+                      AppRoute.skillWorld.id,
+                      pathParameters: {'childRef': ref, 'world': world.name},
+                      queryParameters: {
+                        if (topic != null) topicParameter: topic.name,
+                      },
+                    ),
+                    onPlay: (activityId, topic) => context.goNamed(
                       AppRoute.activityPlayer.id,
                       pathParameters: {
                         'childRef': ref,
                         'activityId': activityId,
                       },
-                      queryParameters: {playerWorldParameter: world.name},
+                      queryParameters: {
+                        playerWorldParameter: world.name,
+                        if (topic != null) topicParameter: topic.name,
+                      },
                     ),
                   ),
                 );

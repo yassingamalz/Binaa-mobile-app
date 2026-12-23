@@ -27,32 +27,6 @@ import 'helpers/test_fonts.dart';
 
 TestDevice _device(String id) => testDevices.firstWhere((d) => d.id == id);
 
-/// The VIS activities of the demo list, in assignment order.
-const _visIds = [
-  'ACT-ODD_SHAPE-0001',
-  'ACT-MATCH_SHAPE-0001',
-  'ACT-ODD_COLOR-0001',
-  'ACT-MATCH_OBJECT-0001',
-  'ACT-MISSING_PART-0001',
-  'ACT-COLOR_FIND-0001',
-  'ACT-REPEAT_SEQUENCE-0001',
-  'ACT-WHAT_IS_MISSING-0001',
-  'ACT-SPOT_DIFFERENCE-0001',
-  'ACT-REPEAT_SEQUENCE-0002',
-  'ACT-WHAT_IS_MISSING-0002',
-  'ACT-SPOT_DIFFERENCE-0002',
-  'ACT-MISSING_PART-0002',
-  'ACT-COLOR_FIND-0002',
-  'ACT-MATCH_OBJECT-0002',
-  'ACT-COLORING-0001',
-  'ACT-COLORING-0002',
-  'ACT-ODD_OBJECT-0101',
-  'ACT-MISSING_PART-0101',
-  'ACT-MISSING_PART-0201',
-  'ACT-WHAT_IS_MISSING-0201',
-  'ACT-MEMORY_THINGS-0201',
-];
-
 /// The VIS activities among the shape and colour activities.
 const _shapeVisIds = [
   'ACT-ODD_SHAPE-0001',
@@ -67,16 +41,27 @@ void main() {
       'that domain', (tester) async {
     setDevice(tester, _device('ipad11'), Orientation.landscape);
     final handle = tester.ensureSemantics();
-    await openWorld(tester, const Locale('ar'), SkillWorld.shapesColours);
+    await openWorld(
+      tester,
+      const Locale('ar'),
+      SkillWorld.shapesColours,
+      assigned: manyVisIds,
+    );
     expect(find.byKey(const Key('worldActivitiesScreen')), findsOneWidget);
     expect(appRouter(tester).state.topRoute?.name, AppRoute.skillWorld.id);
     expect(find.text('عالم الأشكال والألوان'), findsOneWidget);
-    // The VIS activities of the demo list, in assignment order.
-    final xs = <double>[];
-    for (final id in _visIds) {
-      expect(find.byKey(Key('activityCard_$id')), findsOneWidget, reason: id);
-      xs.add(tester.getCenter(find.byKey(Key('activityCard_$id'))).dx);
-    }
+    // The cards near the screen, in assignment order; two rows on a tablet.
+    final built = [
+      for (final id in manyVisIds)
+        if (find.byKey(Key('activityCard_$id')).evaluate().isNotEmpty) id,
+    ];
+    expect(built, manyVisIds.take(built.length));
+    // Only those: the others are built when the child scrolls to them.
+    expect(built.length, allOf(greaterThan(5), lessThan(manyVisIds.length)));
+    final xs = [
+      for (final id in built)
+        tester.getCenter(find.byKey(Key('activityCard_$id'))).dx,
+    ];
     // RTL: the first card is on the right.
     expect(xs, [...xs]..sort((a, b) => b.compareTo(a)));
     // The COG activity is not in this world.
@@ -89,9 +74,9 @@ void main() {
     expect(find.text('الشكل المطابق'), findsOneWidget);
     expect(find.text('اللون المختلف'), findsOneWidget);
     expect(find.text('الصورة المطابقة'), findsOneWidget);
-    expect(find.text('العب'), findsNWidgets(_visIds.length));
+    expect(find.text('العب'), findsNWidgets(built.length));
     // Pictures drawn from the content set, never placeholders.
-    expect(find.byKey(const Key('cardItem_0')), findsNWidgets(_visIds.length));
+    expect(find.byKey(const Key('cardItem_0')), findsNWidgets(built.length));
     expect(find.byKey(const Key('itemPlaceholder')), findsNothing);
     // No lock, no score on the cards.
     expect(find.byIcon(Icons.lock_rounded), findsNothing);
@@ -100,6 +85,10 @@ void main() {
     // Skills stays highlighted in the rail.
     expect(railSelected(tester, 'skills'), isTrue);
     expect(railSelected(tester, 'home'), isFalse);
+    // The others come when the child scrolls.
+    for (final id in manyVisIds) {
+      await showCard(tester, 'playActivity_$id');
+    }
     handle.dispose();
   });
 
@@ -107,7 +96,12 @@ void main() {
     tester,
   ) async {
     setDevice(tester, _device('iphone'), Orientation.landscape);
-    await openWorld(tester, const Locale('en'), SkillWorld.thinking);
+    await openWorld(
+      tester,
+      const Locale('en'),
+      SkillWorld.thinking,
+      assigned: ['ACT-SORT_COLOR-0001', 'ACT-ODD_SHAPE-0001'],
+    );
     expect(
       find.byKey(const Key('activityCard_ACT-SORT_COLOR-0001')),
       findsOneWidget,
@@ -142,7 +136,12 @@ void main() {
   testWidgets('«العب» opens the player with that activity; leaving it goes '
       'back to the world', (tester) async {
     setDevice(tester, _device('ipad11'), Orientation.landscape);
-    await openWorld(tester, const Locale('ar'), SkillWorld.shapesColours);
+    await openWorld(
+      tester,
+      const Locale('ar'),
+      SkillWorld.shapesColours,
+      assigned: manyVisIds,
+    );
     await tester.tap(
       find.byKey(const Key('playActivity_ACT-MATCH_SHAPE-0001')),
     );
@@ -162,7 +161,12 @@ void main() {
     tester,
   ) async {
     setDevice(tester, _device('ipad11'), Orientation.landscape);
-    await openWorld(tester, const Locale('en'), SkillWorld.shapesColours);
+    await openWorld(
+      tester,
+      const Locale('en'),
+      SkillWorld.shapesColours,
+      assigned: manyVisIds,
+    );
     await tester.tap(find.byKey(const Key('playActivity_ACT-ODD_SHAPE-0001')));
     await tester.pump();
     await tester.pump();
@@ -193,7 +197,12 @@ void main() {
   ) async {
     setDevice(tester, _device('iphone'), Orientation.landscape);
     final handle = tester.ensureSemantics();
-    await openWorld(tester, const Locale('ar'), SkillWorld.shapesColours);
+    await openWorld(
+      tester,
+      const Locale('ar'),
+      SkillWorld.shapesColours,
+      assigned: manyVisIds,
+    );
     expect(find.bySemanticsLabel('رجوع'), findsOneWidget);
     await tester.tap(find.byKey(const Key('worldBackButton')));
     await settle(tester);
@@ -336,7 +345,7 @@ void main() {
               tester,
               Locale(code),
               world,
-              assigned: world == SkillWorld.focus ? onlyShapes : null,
+              assigned: world == SkillWorld.focus ? onlyShapes : manyVisIds,
             );
             expect(tester.takeException(), isNull);
             expect(worldLayoutProblems(tester), isEmpty);
@@ -347,12 +356,11 @@ void main() {
                 ? ['worldBackButton', 'worldEmptyBack']
                 : [
                     'worldBackButton',
-                    for (final id in _visIds) 'playActivity_$id',
+                    for (final id in manyVisIds) 'playActivity_$id',
                   ];
             for (final k in keys) {
               // More cards than fit scroll sideways (_CardRow).
-              await tester.ensureVisible(find.byKey(Key(k)));
-              await tester.pump(const Duration(milliseconds: 300));
+              if (k.startsWith('play')) await showCard(tester, k);
               final rect = tester.getRect(find.byKey(Key(k)));
               expect(
                 screen.contains(rect.topLeft) &&
@@ -384,10 +392,11 @@ void main() {
         const Locale('ar'),
         SkillWorld.shapesColours,
         themeMode: mode,
+        assigned: manyVisIds,
       );
       expect(tester.takeException(), isNull);
       expect(worldLayoutProblems(tester), isEmpty);
-      expect(find.text('العب'), findsNWidgets(_visIds.length));
+      expect(find.text('العب'), findsWidgets);
     });
   }
 }
